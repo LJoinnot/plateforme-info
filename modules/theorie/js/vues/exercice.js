@@ -11,9 +11,9 @@ import { annoncerGains } from "../../../../noyau/js/boosters.js";
 import { academie } from "../../../../noyau/js/academie.js";
 import { blocActivite } from "../activites.js";
 
-// Le moteur Python (AstroPython) corrige les activités « programme », le simulateur AstroReseau les activités « reseau » :
+// Le moteur Python (AstroPython) corrige les activités « programme », le simulateur AstroReseau les activités « reseau », le moteur de jeu AstroMoteur les activités « scene » :
 // chargés avec le moteur des activités.
-export const chargerMoteur = () => Promise.all([chargerScript("modules/theorie/js/moteur/theorie-engine.js"), chargerScript("modules/programmation/js/moteur/astro-python.js"), chargerScript("modules/reseau/js/moteur/astro-reseau.js")]);
+export const chargerMoteur = () => Promise.all([chargerScript("modules/theorie/js/moteur/theorie-engine.js"), chargerScript("modules/programmation/js/moteur/astro-python.js"), chargerScript("modules/reseau/js/moteur/astro-reseau.js"), chargerScript("modules/unity/js/moteur/astro-moteur.js")]);
 
 // Missions chronométrées (rover, drone) : la correction donne le temps de la mission et une médaille
 const MEDAILLES = { bronze: { rang: 1, icone: "🥉", nom: "de bronze" }, argent: { rang: 2, icone: "🥈", nom: "d'argent" }, or: { rang: 3, icone: "🥇", nom: "d'or" } };

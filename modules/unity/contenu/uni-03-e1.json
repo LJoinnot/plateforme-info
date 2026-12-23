@@ -1,0 +1,194 @@
+{
+ "titre": "Le script qui ne compile pas",
+ "enonce": "<p>Lire une erreur, c'est la compétence numéro un. Une erreur à la fois, en commençant par la première.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "ordonner",
+   "consigne": "Dans quel ordre le moteur appelle-t-il ces fonctions ?",
+   "elements": [
+    "Update",
+    "Awake",
+    "LateUpdate",
+    "Start"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2,
+   "astuce": "Awake veut dire « se réveiller »."
+  },
+  {
+   "id": "b",
+   "type": "scene",
+   "consigne": "Le haut-parleur doit accueillir les élèves, mais le script Accueil a quatre fautes. Corrige-les grâce à la Console, puis pose le script sur HautParleur. Avec ▶ Play, la Console doit afficher « Bienvenue à l'école ! » puis le volume.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 3
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "h",
+      "nom": "HautParleur",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "bulle",
+        "couleur": "#ffffff"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Accueil": "using UnityEngine;\n\npublic class Accueil : MonoBehaviour\n{\n    [SerializeField] private float volume = 0.5;\n\n    void start()\n    {\n        Debug.log(\"Bienvenue à l'école !\");\n        Debug.Log($\"Volume : {volume}\")\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "composant",
+     "message": "Pose le script Accueil sur HautParleur (Add Component).",
+     "objet": "HautParleur",
+     "comp": "Script:Accueil"
+    },
+    {
+     "type": "joue",
+     "message": "La Console doit afficher « Bienvenue à l'école ! ».",
+     "scenario": {
+      "duree": 1,
+      "touches": []
+     },
+     "attend": [
+      {
+       "console": "Bienvenue à l'école !",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "La Console doit afficher « Volume : … ».",
+     "scenario": {
+      "duree": 1,
+      "touches": []
+     },
+     "attend": [
+      {
+       "console": "Volume : "
+      }
+     ]
+    }
+   ],
+   "points": 3,
+   "astuce": "Dans l'ordre : un f après 0.5, une majuscule à Log, un point-virgule… et la quatrième ne donne qu'un avertissement jaune : le moteur cherche Start, avec une majuscule."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "Tu écris « vitesse = 8f » dans le code, mais l'objet garde sa vitesse de 4. Pourquoi ?",
+   "choix": [
+    "Le script est cassé",
+    "L'Inspector affiche toujours 4, et c'est lui qui gagne",
+    "Il faut redémarrer l'ordinateur"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Une variable [SerializeField] garde la valeur de l'Inspector."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "La classe s'appelle « Joueur » et le fichier « joueur2.cs ». Que faire ?",
+   "choix": [
+    "Rien, c'est pareil",
+    "Donner exactement le même nom aux deux",
+    "Effacer la classe"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Majuscules comprises."
+  }
+ ]
+}

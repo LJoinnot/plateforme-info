@@ -1,0 +1,101 @@
+{
+ "titre": "Choisir sa piste",
+ "enonce": "<p>Avant d'ouvrir l'éditeur, vérifie que tu sais où tu vas.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "classer",
+   "consigne": "Range chaque idée de jeu dans la piste qui lui va le mieux.",
+   "categories": [
+    "2D (à plat)",
+    "2D isométrique",
+    "3D"
+   ],
+   "elements": [
+    "Sauter de banc en banc, vu de côté",
+    "Visiter la bibliothèque à la première personne",
+    "Organiser la cantine, vue de trois quarts en images",
+    "Entrer dans une salle et regarder sous les tables",
+    "Un couloir vu exactement d'en haut",
+    "Poser des meubles sur des cases en losange"
+   ],
+   "solution": [
+    0,
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   "points": 3,
+   "astuce": "En 2D iso, tout est image, mais les cases sont des losanges. En 3D, la caméra tourne autour d'un vrai volume."
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Un élève de l'équipe a une version plus récente de l'éditeur. Que faites-vous ?",
+   "choix": [
+    "Chacun garde la sienne, ça ne change rien",
+    "Tout le monde installe exactement la même version",
+    "On envoie le projet en photo"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Ouvrir un projet avec une version plus récente le convertit."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "Quel modèle de projet pour un jeu en 2D isométrique ?",
+   "choix": [
+    "Universal 3D",
+    "Un modèle spécial « isométrique »",
+    "Universal 2D"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "L'isométrique, ce sont des images à plat."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "Où ranger le projet ?",
+   "choix": [
+    "Dans un dossier du disque de l'ordinateur",
+    "Dans un dossier synchronisé avec le cloud",
+    "Directement sur une vieille clé USB"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "L'éditeur lit et écrit des milliers de petits fichiers."
+  },
+  {
+   "id": "e",
+   "type": "ordonner",
+   "consigne": "Remets la création du projet dans l'ordre.",
+   "elements": [
+    "Cliquer sur New project",
+    "Créer les dossiers Scenes, Scripts, Images…",
+    "Installer Unity Hub",
+    "Choisir le modèle 2D ou 3D",
+    "Ajouter une version LTS de l'éditeur"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "points": 2,
+   "astuce": "Le Hub vient avant l'éditeur, l'éditeur avant le projet."
+  }
+ ]
+}

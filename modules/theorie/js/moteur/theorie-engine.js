@@ -28,6 +28,9 @@
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
+ *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
+ *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
+ *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -37,7 +40,7 @@
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -667,6 +670,23 @@
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vr.resultats.length + " à revoir, dont : " + rates[0];
         break;
       }
+      case "scene": {
+        // Même règle que le réseau : ce que la scène de départ remplit déjà ne rapporte rien ; le casser coûte la moitié des points gagnés.
+        var AM = root.AstroMoteur;
+        if (!AM) { r.message = "Le simulateur de jeu n'est pas chargé."; break; }
+        var vs = AM.verifier(t, reponse);
+        if (vs.vide) { r.message = "La scène est vide."; break; }
+        var s0 = AM.verifier(t, t.depart || {}), enfreintS = 0;
+        vs.resultats.forEach(function (x, k) {
+          if (x.garde || (s0.resultats[k] && s0.resultats[k].ok)) { if (!x.ok) { enfreintS++; rates.push(x.message); } return; }
+          total++;
+          if (x.ok) bons++; else rates.push(x.message);
+        });
+        r.ok = total > 0 && bons === total && !enfreintS;
+        if (enfreintS) bons = bons / 2;
+        if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vs.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
       default:
         r.message = "Type d'activité inconnu.";
     }
@@ -712,12 +732,13 @@
       else if (t.type === "diaporama") propres[t.id] = nettoyerDiaporama(v);
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
+      else if (t.type === "scene") propres[t.id] = root.AstroMoteur ? root.AstroMoteur.nettoyer(v) : { objets: [], scripts: {}, scenes: [] };
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu" };
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {

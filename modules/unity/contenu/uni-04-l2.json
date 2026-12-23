@@ -1,0 +1,21 @@
+{
+ "titre": "Lire le clavier et agir",
+ "sections": [
+  {
+   "titre": "Le nouveau système : des actions, pas des touches",
+   "html": "<p>Depuis la version 6, un projet neuf utilise l'<strong>Input System</strong>. On ne demande plus « la touche Z est-elle enfoncée ? » mais « le joueur veut-il <strong>avancer</strong> ? ». Le même code marche alors au clavier et à la manette.</p><table><tr><th>Action</th><th>Au clavier</th><th>On la lit avec</th></tr><tr><td><code>Move</code></td><td>flèches ou ZQSD</td><td><code>ReadValue&lt;Vector2&gt;()</code></td></tr><tr><td><code>Look</code></td><td>souris</td><td><code>ReadValue&lt;Vector2&gt;()</code></td></tr><tr><td><code>Jump</code></td><td>Espace</td><td><code>WasPressedThisFrame()</code></td></tr><tr><td><code>Interact</code></td><td>E</td><td><code>WasPressedThisFrame()</code></td></tr><tr><td><code>Sprint</code></td><td>Maj gauche</td><td><code>IsPressed()</code></td></tr></table><p>Le système lit la <strong>place</strong> des touches : WASD sur un clavier QWERTY devient tout seul ZQSD sur ton AZERTY.</p>"
+  },
+  {
+   "titre": "Le code à connaître",
+   "html": "<pre class=\"code-lecon\"><code>using UnityEngine.InputSystem;   // tout en haut du fichier\n\nprivate InputAction bouger;\n\nvoid Awake()\n{\n    bouger = InputSystem.actions.FindAction(\"Move\");\n}\n\nvoid Update()\n{\n    Vector2 direction = bouger.ReadValue&lt;Vector2&gt;();   // x et y entre -1 et 1\n}</code></pre><ul><li><code>IsPressed()</code> : vrai <strong>tant que</strong> la touche est enfoncée (courir).</li><li><code>WasPressedThisFrame()</code> : vrai <strong>une seule fois</strong>, au moment de l'appui (sauter, ouvrir).</li></ul>"
+  },
+  {
+   "titre": "Attention aux vieux tutos",
+   "html": "<p>Beaucoup de vidéos utilisent <code>Input.GetAxis(\"Horizontal\")</code> ou <code>Input.GetKeyDown(KeyCode.E)</code> : c'est l'<strong>ancien</strong> système. Dans un projet neuf, tu obtiens <code>InvalidOperationException: You are trying to read Input using the UnityEngine.Input class…</code>. Traduis le code avec le tableau ci-dessus.</p><p>Autre changement de la version 6 : <code>rb.velocity</code> s'appelle maintenant <code>rb.linearVelocity</code>.</p><p><code>FindAction</code> renvoie du vide ? Ouvre <strong>Edit &gt; Project Settings &gt; Input System Package</strong> et crée les actions par défaut avec le bouton proposé.</p>"
+  },
+  {
+   "titre": "« Appuie sur E » près d'un objet",
+   "html": "<p>On combine un <strong>déclencheur</strong> (le joueur est-il tout près ?) et une <strong>touche</strong>. Ce script du kit fait les deux et appelle la fonction de ton choix :</p><div class=\"code-kit\" data-fichier=\"ZoneInteraction2D.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing UnityEngine.Events;\nusing UnityEngine.InputSystem;\n\n// PISTES 2D et ISO : « Appuie sur E » près d'un objet (porte, casier, professeur…).\n// Sur l'objet : un Collider 2D plus grand que lui, Is Trigger coché. Le joueur porte le tag Player.\n// Dans l'Inspector, « Quand On Appuie » : clique sur + et choisis l'objet et la fonction à lancer.\npublic class ZoneInteraction2D : MonoBehaviour\n{\n    [SerializeField] private GameObject bulle; // le petit texte « E », facultatif\n    [SerializeField] private UnityEvent quandOnAppuie;\n\n    private bool joueurProche = false;\n    private InputAction agir;\n\n    void Awake()\n    {\n        agir = InputSystem.actions.FindAction(\"Interact\");\n        if (bulle != null) bulle.SetActive(false);\n    }\n\n    void Update()\n    {\n        if (joueurProche &amp;&amp; agir.WasPressedThisFrame()) quandOnAppuie.Invoke();\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Player\")) Proche(true);\n    }\n\n    void OnTriggerExit2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Player\")) Proche(false);\n    }\n\n    private void Proche(bool oui)\n    {\n        joueurProche = oui;\n        if (bulle != null) bulle.SetActive(oui);\n    }\n}</code></pre></div><p>En 3D, prends <code>ZoneInteraction3D</code> : seuls les « 2D » disparaissent. Dans l'Inspector, sous <strong>Quand On Appuie</strong>, clique sur <strong>+</strong>, glisse l'objet et choisis sa fonction <code>public</code>.</p>"
+  }
+ ]
+}

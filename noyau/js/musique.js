@@ -105,13 +105,19 @@ const AMBIANCES = {
     chip: { tempo: 116, basse: [0, 5, 3, 4],
       melodies: [[7, 9, 7, -1, 4, -1, 7, -1, 9, 8, 7, -1, 4, -1, -1, -1], [5, -1, 7, 9, -1, 7, 5, -1, 4, -1, 5, -1, 7, -1, -1, -1], [3, 5, 7, -1, 8, -1, 7, 5, 3, -1, 5, -1, 3, -1, -1, -1], [4, -1, 6, -1, 8, 9, 8, -1, 6, -1, 4, -1, 4, -1, -1, -1]],
       bruit: [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1] } },
+  "chantier-orbital": { // Unity (5e) : majeur pentatonique, sautillant comme un jeu de plateforme
+    gamme: [174.61, 196.0, 220.0, 261.63, 293.66, 349.23, 392.0, 440.0, 523.25, 587.33],
+    accords: [[0, 2, 3], [4, 5, 7], [1, 3, 4], [3, 5, 6]], filtre: 2400,
+    chip: { tempo: 108, basse: [0, 4, 1, 3],
+      melodies: [[5, -1, 7, -1, 8, -1, 7, 5, 3, -1, 5, -1, -1, -1, 2, -1], [4, -1, 5, 7, -1, 5, 4, -1, 2, -1, 4, -1, 5, -1, -1, -1], [6, -1, 5, -1, 4, -1, 3, -1, 4, 5, 6, -1, 8, -1, -1, -1], [7, -1, 5, -1, 3, 5, -1, 6, 5, -1, -1, -1, 3, -1, -1, -1]],
+      bruit: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0] } },
 };
 // Les boucles 8 bits ont la durée d'une mesure de 16 doubles-croches
 Object.values(AMBIANCES).forEach((a) => { if (a.chip) a.dureeAccord = 16 * 60 / a.chip.tempo / 4; });
 // Ambiance par défaut de chaque contexte (si l'élève n'a pas choisi la sienne dans la boutique)
 const PAR_DEFAUT = { tableur: "station-calme", web: "atelier-orbital", materiel: "forge-douce", logiciels: "flux-systeme", clavier: "touches-lunaires", "traitement-texte": "plume-calme", presentations: "projecteur-doux", boutique: "station-calme",
   blocs: "pixel-orbite", "python-editeur": "code-cosmique", python: "serpent-stellaire", securite: "bouclier-quantique",
-  reseau: "nebuleuse-reseau" };
+  reseau: "nebuleuse-reseau", unity: "chantier-orbital" };
 
 let ctx = null, sortie = null, filtre = null, echo = null;
 let ambianceVoulue = null, ambianceJouee = null, minuteur = null, pas = 0;

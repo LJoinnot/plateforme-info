@@ -7,7 +7,8 @@
 //   document    : le traitement de texte AstroTexte joue une suite d'actions (taper, sélectionner, cliquer dans le ruban) ;
 //   diaporama   : le logiciel de présentation AstroDiapo joue une suite d'actions (diapositives, texte, ruban, transitions, animations) ;
 //   programme   : l'atelier de programmation (blocs ou Python) montre un programme, l'écrit, l'exécute, appuie sur les boutons de la carte ;
-//   reseau      : l'atelier AstroRéseau pose des appareils, tire des câbles, règle les adresses et tape des commandes (les paquets voyagent).
+//   reseau      : l'atelier AstroRéseau pose des appareils, tire des câbles, règle les adresses et tape des commandes (les paquets voyagent) ;
+//   scene       : le mini-éditeur de jeu AstroStudio pose des objets, ajoute des composants, écrit un script C# et joue la scène.
 // Mouvement réduit (réglage du système) : pauses raccourcies, pas d'animation CSS.
 import { el, chargerCss } from "../../../noyau/js/outils.js";
 import { ClavierVirtuel, touchesPour, doigtDe, NOMS_DOIGTS, RANGEE_DE_REPOS } from "../../clavier/js/clavier-virtuel.js";
@@ -74,6 +75,13 @@ export class Demo {
       await chargerMoteurReseau();
       this.sim = new AtelierReseau({ depart: d.depart || { appareils: [], cables: [] } }, { lectureSeule: true });
       this.scene.append(this.sim.noeud);
+    } else if (d.type === "scene") {
+      await chargerCss("modules/unity/css/astrostudio.css");
+      const { AstroStudio, chargerMoteurJeu } = await import("../../unity/js/astrostudio.js");
+      await chargerMoteurJeu();
+      this.sim = new AstroStudio({ vue: d.vue || "2d", depart: d.depart || {}, scenesProjet: d.scenesProjet }, { lectureSeule: true });
+      this.scene.append(this.sim.noeud);
+      await this.sim.monter();
     }
   }
 
@@ -105,6 +113,7 @@ export class Demo {
       else if (this.demo.type === "diaporama") await this.actionDiaporama(pas, signal);
       else if (this.demo.type === "programme") await this.actionProgramme(pas, signal);
       else if (this.demo.type === "reseau") await this.actionReseau(pas, signal);
+      else if (this.demo.type === "scene") await this.actionScene(pas, signal);
       await attendre(pas.pause || 2600);
     }
     if (!signal.annule) this.scene.querySelectorAll(".demo-allume").forEach((n) => n.classList.remove("demo-allume"));
@@ -262,6 +271,24 @@ export class Demo {
       }
     }
     (p.allumer || []).forEach((id) => { const n = a.calqueApp.querySelector(`[data-id="${id}"]`); if (n) n.classList.add("allume"); });
+  }
+
+  // Scène de jeu : { action: creer (modele, id, nom, pos, ech) | selectionner (id) | composant (id, comp) | regler (id, comp, cle, val)
+  //            | ecrire (nom, code) | jouer | arreter | touches (touches: [noms], pendant ms) | vue ("scene" | "jeu") }
+  async actionScene(p, signal) {
+    const a = this.sim;
+    if (!a || signal.annule) return;
+    switch (p.action) {
+      case "creer": a.creer(p.modele, { id: p.id, nom: p.nom, pos: p.pos, ech: p.ech }); break;
+      case "selectionner": a.selectionner(p.id || null); break;
+      case "composant": a.composant(p.id, p.comp); break;
+      case "regler": a.regler(p.id, p.comp, p.cle, p.val); break;
+      case "ecrire": a.ecrire(p.nom, p.code); break;
+      case "jouer": a.jouer(); break;
+      case "arreter": a.arreter(); break;
+      case "touches": (p.touches || []).forEach((k) => { a.touches[k] = true; }); await new Promise((ok) => setTimeout(ok, p.pendant || 1000)); (p.touches || []).forEach((k) => { a.touches[k] = false; }); break;
+      case "vue": a.montrer(p.vue); break;
+    }
   }
 
   async actionProgramme(p, signal) {

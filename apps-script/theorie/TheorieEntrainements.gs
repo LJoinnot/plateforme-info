@@ -14008,5 +14008,9619 @@ var THEORIE_ENTRAINEMENTS = {
     "points": 2
    }
   ]
+ },
+ "uni-01-e1": {
+  "titre": "Choisir sa piste",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "2D (à plat)",
+     "2D isométrique",
+     "3D"
+    ],
+    "elements": [
+     "Sauter de banc en banc, vu de côté",
+     "Visiter la bibliothèque à la première personne",
+     "Organiser la cantine, vue de trois quarts en images",
+     "Entrer dans une salle et regarder sous les tables",
+     "Un couloir vu exactement d'en haut",
+     "Poser des meubles sur des cases en losange"
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Chacun garde la sienne, ça ne change rien",
+     "Tout le monde installe exactement la même version",
+     "On envoie le projet en photo"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Universal 3D",
+     "Un modèle spécial « isométrique »",
+     "Universal 2D"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Dans un dossier du disque de l'ordinateur",
+     "Dans un dossier synchronisé avec le cloud",
+     "Directement sur une vieille clé USB"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur New project",
+     "Créer les dossiers Scenes, Scripts, Images…",
+     "Installer Unity Hub",
+     "Choisir le modèle 2D ou 3D",
+     "Ajouter une version LTS de l'éditeur"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-01-e2": {
+  "titre": "Premiers pas dans l'éditeur",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "etiqueter",
+    "schema": "medias/editeur-muet.svg",
+    "zones": [
+     {
+      "id": "h",
+      "x": 10,
+      "y": 40
+     },
+     {
+      "id": "s",
+      "x": 47,
+      "y": 32
+     },
+     {
+      "id": "i",
+      "x": 86,
+      "y": 14.5
+     },
+     {
+      "id": "p",
+      "x": 21,
+      "y": 91
+     },
+     {
+      "id": "c",
+      "x": 62,
+      "y": 90
+     }
+    ],
+    "etiquettes": [
+     "Hierarchy",
+     "Scene",
+     "Inspector",
+     "Project",
+     "Console"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Les réglages sont enregistrés",
+     "Les réglages sont perdus",
+     "L'éditeur demande quoi faire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "GameObject",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "L'objet doit s'appeler Joueur.",
+      "nom": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit porter le tag Player.",
+      "objet": "Joueur",
+      "prop": "tag",
+      "val": "Player"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit être en X = −4.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit rester posé sur le sol (Y = 0,5).",
+      "objet": "Joueur",
+      "prop": "y",
+      "val": 0.5
+     }
+    ],
+    "points": 4
+   }
+  ]
+ },
+ "uni-02-e1": {
+  "titre": "Meubler le couloir",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Il faut un objet vide nommé Casiers.",
+      "nom": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 1 doit être un enfant de Casiers.",
+      "nom": "Casier 1",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 2 doit être un enfant de Casiers.",
+      "nom": "Casier 2",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 3 doit être un enfant de Casiers.",
+      "nom": "Casier 3",
+      "parent": "Casiers"
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en X = 5.",
+      "objet": "Porte",
+      "prop": "x",
+      "val": 5
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en Y = 1.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit avoir Scale Y = 2.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2
+     },
+     {
+      "type": "regle",
+      "message": "Ne déplace pas le Joueur.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -5,
+      "garde": true
+     }
+    ],
+    "points": 7
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Ils restent sur place",
+     "Ils se déplacent aussi de 3",
+     "Ils disparaissent"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "uni-02-e2": {
+  "titre": "Composants et prefabs",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "Transform",
+     "Sprite Renderer",
+     "Collider",
+     "Rigidbody",
+     "Audio Source"
+    ],
+    "droite": [
+     "Position, rotation, taille",
+     "Dessine une image 2D",
+     "Forme solide de l'objet",
+     "Vitesse et gravité",
+     "Joue un son"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Table",
+       "tag": "Untagged",
+       "pos": [
+        -4,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "La Table doit exister en prefab (Project › Prefabs).",
+      "nom": "Table",
+      "prefab": true
+     },
+     {
+      "type": "composant",
+      "message": "Le prefab doit garder son Box Collider 2D.",
+      "objet": "Table",
+      "prefab": true,
+      "comp": "BoxCollider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Il faut au moins 3 tables dans la scène.",
+      "scenario": {
+       "duree": 0.1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "compte": "Table",
+        "min": 3
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Seulement la première",
+     "Toutes les tables nées de ce prefab",
+     "Aucune : il faut les refaire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Remettre la caméra en Z = −10",
+     "Agrandir les images",
+     "Réinstaller l'éditeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e1": {
+  "titre": "Le script qui ne compile pas",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "ordonner",
+    "elements": [
+     "Update",
+     "Awake",
+     "LateUpdate",
+     "Start"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "h",
+       "nom": "HautParleur",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bulle",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Accueil": "using UnityEngine;\n\npublic class Accueil : MonoBehaviour\n{\n    [SerializeField] private float volume = 0.5;\n\n    void start()\n    {\n        Debug.log(\"Bienvenue à l'école !\");\n        Debug.Log($\"Volume : {volume}\")\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "composant",
+      "message": "Pose le script Accueil sur HautParleur (Add Component).",
+      "objet": "HautParleur",
+      "comp": "Script:Accueil"
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Bienvenue à l'école ! ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Bienvenue à l'école !",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Volume : … ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Volume : "
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le script est cassé",
+     "L'Inspector affiche toujours 4, et c'est lui qui gagne",
+     "Il faut redémarrer l'ordinateur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Rien, c'est pareil",
+     "Donner exactement le même nom aux deux",
+     "Effacer la classe"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e2": {
+  "titre": "Le chariot du concierge",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Chariot",
+       "tag": "Untagged",
+       "pos": [
+        -6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "Script",
+         "nom": "Chariot",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Chariot": "using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 0.04f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "fps",
+      "message": "Le chariot doit avancer pareil à 25 et à 100 images par seconde.",
+      "scenario": {
+       "duree": 2
+      },
+      "objet": "Chariot",
+      "prop": "x"
+     },
+     {
+      "type": "joue",
+      "message": "En 2 secondes, le chariot doit avancer de 6 unités.",
+      "scenario": {
+       "duree": 2,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Chariot",
+        "prop": "x",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit rester réglable dans l'Inspector et valoir 3.",
+      "objet": "Chariot",
+      "script": "Chariot",
+      "champ": "vitesse",
+      "val": 3
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 20,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "L'objet monte à 2",
+     "Une erreur : on change le vecteur entier avec new Vector3(…)",
+     "L'objet tourne"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e1": {
+  "titre": "Le mur traversé",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Rigidbody2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m",
+       "nom": "Mur",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "joue",
+      "message": "Sans toucher au clavier, le Joueur doit rester sur place (regarde Gravity Scale).",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": -0.1,
+        "max": 0.1
+       }
+      ]
+     },
+     {
+      "type": "composant",
+      "message": "Le Joueur a besoin d'un collider 2D.",
+      "objet": "Joueur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "composant",
+      "message": "Le Mur a besoin d'un collider 2D.",
+      "objet": "Mur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Le Mur doit arrêter le Joueur.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 0.7
+       }
+      ]
+     },
+     {
+      "type": "regle",
+      "message": "Le Mur ne doit pas bouger.",
+      "objet": "Mur",
+      "prop": "x",
+      "val": 1,
+      "garde": true
+     }
+    ],
+    "points": 4
+   },
+   {
+    "id": "b",
+    "type": "classer",
+    "categories": [
+     "Solide",
+     "Zone fantôme"
+    ],
+    "elements": [
+     "Un mur",
+     "Une clé à ramasser",
+     "La zone « Appuie sur E » devant un casier",
+     "Un banc",
+     "La ligne d'arrivée",
+     "Une porte fermée"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La clé est ramassée",
+     "Rien du tout",
+     "Une erreur rouge s'affiche"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e2": {
+  "titre": "La clé et la porte",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "SacADos": "using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Si l'autre objet porte le tag \"Cle\" :\n        //   - détruis-le\n        //   - cache la porte\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le collider de la Cle doit être un déclencheur (Is Trigger).",
+      "objet": "Cle",
+      "prop": "BoxCollider2D.declencheur",
+      "val": true
+     },
+     {
+      "type": "regle",
+      "message": "La Cle doit porter le tag Cle.",
+      "objet": "Cle",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Sur le Joueur, la case Porte de SacADos doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "SacADos",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la clé, elle doit disparaître.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Avec la clé, le Joueur doit pouvoir passer la porte.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 2.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé (on passe à côté), la porte doit rester fermée.",
+      "scenario": {
+       "duree": 5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.42
+        },
+        {
+         "t": "droite",
+         "de": 0.45,
+         "a": 1.6
+        },
+        {
+         "t": "bas",
+         "de": 1.65,
+         "a": 2.05
+        },
+        {
+         "t": "droite",
+         "de": 2.1,
+         "a": 5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "max": 1.2
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "IsPressed()",
+     "WasPressedThisFrame()",
+     "ReadValue<Vector2>()"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "InputSystem.actions.FindAction(\"Move\") puis ReadValue<Vector2>().x",
+     "Input.GetAxis(\"Move\")",
+     "transform.position.x"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e1": {
+  "titre": "Vue de dessus : le couloir",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mh",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mb",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Casiers",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.5,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        // 1. Lis la direction demandée (un Vector2)\n        // 2. Donne au Rigidbody une vitesse : direction * vitesse\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur a besoin d'un Rigidbody 2D avec Gravity Scale = 0.",
+      "objet": "Joueur",
+      "prop": "Rigidbody2D.gravite",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : le Joueur doit avancer vers la droite.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : le Joueur doit monter.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand on lâche tout, le Joueur doit s'arrêter.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -3,
+        "max": -2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les murs doivent arrêter le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 2,
+        "max": 2.6
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit valoir 5.",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "val": 5
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Filter Mode : Point (no filter)",
+     "Order in Layer",
+     "Gravity Scale"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 32,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Donner au joueur un Order in Layer plus grand que celui du sol",
+     "Déplacer le joueur vers le haut",
+     "Supprimer le sol"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e2": {
+  "titre": "Vue de côté : les bancs",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        2,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b0",
+       "nom": "Banc 1",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b1",
+       "nom": "Banc 2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Saut",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Saut": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Saut : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n    [SerializeField] private float forceSaut = 7f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n    private InputAction sauter;\n    private int solsTouches = 0;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n        sauter = InputSystem.actions.FindAction(\"Jump\");\n    }\n\n    void Update()\n    {\n        float x = bouger.ReadValue<Vector2>().x;\n        rb.linearVelocity = new Vector2(x * vitesse, 0f);\n\n        if (solsTouches > 0 && sauter.WasPressedThisFrame())\n        {\n            // Garde la vitesse horizontale et mets forceSaut en vertical\n        }\n    }\n\n    void OnCollisionEnter2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches++;\n    }\n\n    void OnCollisionExit2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches--;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Sol doit porter le tag Sol.",
+      "objet": "Sol",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 1 doit porter le tag Sol.",
+      "objet": "Banc 1",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 2 doit porter le tag Sol.",
+      "objet": "Banc 2",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "joue",
+      "message": "Espace : l'élève doit décoller.",
+      "scenario": {
+       "duree": 1.1,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après le saut, il doit retomber sur le sol.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.4,
+        "max": 0.7
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -5.2,
+        "max": -4.8
+       },
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Espace deux fois de suite : pas de second saut en plein air.",
+      "scenario": {
+       "duree": 1.3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.3,
+         "a": 0.4
+        },
+        {
+         "t": "espace",
+         "de": 0.8,
+         "a": 0.9
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "max": 3.2
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Depuis le sol, il doit pouvoir monter sur Banc 1.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.95
+        },
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.6,
+        "max": 2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour jouer un son",
+     "Pour ne pas sauter en plein vol",
+     "Pour aller plus vite"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e3": {
+  "titre": "La caméra et le surveillant",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -5,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        24,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sv",
+       "nom": "Surveillant",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "gardien",
+         "couleur": "#334155"
+        },
+        {
+         "t": "Script",
+         "nom": "Patrouille2D",
+         "champs": {
+          "points": [],
+          "vitesse": 3
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pa",
+       "nom": "PointA",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      },
+      {
+       "id": "pb",
+       "nom": "PointB",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "CameraSuivi": "using UnityEngine;\n\npublic class CameraSuivi : MonoBehaviour\n{\n    [SerializeField] private Transform cible;\n\n    void LateUpdate()\n    {\n        // La caméra se place sur la cible… mais garde son propre z\n        transform.position = cible.position;\n    }\n}\n",
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Patrouille2D": "using UnityEngine;\n\n// PISTES 2D et ISO : un surveillant va d'un point à l'autre, sans fin.\n// Crée des objets vides (PointA, PointB…) et glisse-les dans la liste Points.\npublic class Patrouille2D : MonoBehaviour\n{\n    [SerializeField] private Transform[] points;\n    [SerializeField] private float vitesse = 2f;\n\n    private int numero = 0;\n\n    void Update()\n    {\n        if (points.Length == 0) return;\n\n        Vector3 but = points[numero].position;\n        transform.position = Vector3.MoveTowards(transform.position, but, vitesse * Time.deltaTime);\n\n        if (Vector3.Distance(transform.position, but) < 0.05f)\n        {\n            numero++;\n            if (numero >= points.Length) numero = 0;\n        }\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Cible de CameraSuivi doit être reliée au Joueur.",
+      "objet": "Main Camera",
+      "script": "CameraSuivi",
+      "champ": "cible",
+      "vers": "Joueur"
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit suivre le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit garder z = −10.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "z",
+        "val": -10
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 0
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le Surveillant doit aller jusqu'à PointB…",
+      "scenario": {
+       "duree": 1.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "min": 3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "… puis revenir vers PointA.",
+      "scenario": {
+       "duree": 2.4,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "max": 1.5
+       },
+       {
+        "objet": "PointB",
+        "prop": "x",
+        "val": 4
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "max": -4.5
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle bouge après le joueur",
+     "Pour aller moins vite",
+     "Parce que Update est réservé au joueur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e1": {
+  "titre": "Une classe à la bonne taille",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        0.2,
+        9
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        3.2,
+        1.6,
+        -4
+       ],
+       "rot": [
+        8,
+        -25,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        4.5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        10,
+        4.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        9,
+        21,
+        0.1
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.6,
+        4.36
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        3.6,
+        1.3,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "bu",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.4,
+        2.8
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.6,
+        0.8,
+        0.7
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#a16207"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 0,9 de large.",
+      "objet": "Porte",
+      "prop": "echx",
+      "val": 0.9
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 2,1 de haut.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2.1
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit toucher le sol : son centre est à la moitié de sa hauteur.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1.05
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un cube nommé Mur gauche.",
+      "nom": "Mur gauche"
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en X = −4.",
+      "objet": "Mur gauche",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en Y = 1,5.",
+      "objet": "Mur gauche",
+      "prop": "y",
+      "val": 1.5
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 3 de haut.",
+      "objet": "Mur gauche",
+      "prop": "echy",
+      "val": 3
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 9 de long (Scale Z).",
+      "objet": "Mur gauche",
+      "prop": "echz",
+      "val": 9
+     },
+     {
+      "type": "composant",
+      "message": "Le Bureau a besoin d'un collider (3D, pas 2D !).",
+      "objet": "Bureau",
+      "comp": "Collider"
+     }
+    ],
+    "points": 9
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 0.9,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le modèle est cassé",
+     "Son Material ne correspond pas au projet",
+     "Il manque un Rigidbody"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e2": {
+  "titre": "À la première personne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "me",
+       "nom": "Mur est",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur nord",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tb",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        4.85,
+        1.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.08,
+        1.3,
+        3.6
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#14532d"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        90,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -3,
+        6,
+        -8
+       ],
+       "rot": [
+        35,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = Vector3.right * touches.x + Vector3.forward * touches.y;\n\n        // Le corps tombe : ajoute la gravité à chute\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Main Camera doit être un enfant du Joueur.",
+      "nom": "Main Camera",
+      "parent": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "La caméra doit être à 0,6 au-dessus du centre du Joueur (Y = 0,6).",
+      "objet": "Main Camera",
+      "prop": "y",
+      "val": 0.6
+     },
+     {
+      "type": "regle",
+      "message": "Rotation X de la caméra : 0.",
+      "objet": "Main Camera",
+      "prop": "rotx",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Sans rien toucher, le Joueur doit tomber et se poser sur le sol.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.9,
+        "max": 1.1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit avancer vers l'est (x augmente), là où il regarde.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1
+       },
+       {
+        "objet": "Joueur",
+        "prop": "z",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le mur est doit l'arrêter.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 4,
+        "max": 4.6
+       }
+      ]
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Aucune",
+     "transform.forward suit la rotation de l'objet, Vector3.forward est toujours le même axe du monde",
+     "Vector3.forward est plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e3": {
+  "titre": "La porte qui tourne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -2.7,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        2.8,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -4
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "Gonds",
+       "tag": "Untagged",
+       "pos": [
+        -0.45,
+        0,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "BoxCollider",
+         "taille": [
+          4,
+          2,
+          4
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0.45,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.9,
+        2.1,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "parent": "g",
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Gonds": "using UnityEngine;\n\npublic class Gonds : MonoBehaviour\n{\n    [SerializeField] private float angleOuvert = 90f;\n    [SerializeField] private float degresParSeconde = 180f;\n\n    private bool ouverte = false;\n    private float angle = 0f;\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Le joueur arrive : ouvre la porte\n    }\n\n    void OnTriggerExit(Collider autre)\n    {\n        // Le joueur s'en va : ferme la porte\n    }\n\n    void Update()\n    {\n        float but = ouverte ? angleOuvert : 0f;\n        angle = Mathf.MoveTowards(angle, but, degresParSeconde * Time.deltaTime);\n        transform.localRotation = Quaternion.Euler(0f, angle, 0f);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Box Collider de Gonds doit être un déclencheur.",
+      "objet": "Gonds",
+      "prop": "BoxCollider.declencheur",
+      "val": true
+     },
+     {
+      "type": "composant",
+      "message": "Le script Gonds doit être posé sur l'objet Gonds.",
+      "objet": "Gonds",
+      "comp": "Script:Gonds"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur approche, la porte doit s'ouvrir (90°).",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 85
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand il s'éloigne, elle doit se refermer (après s'être ouverte).",
+      "scenario": {
+       "duree": 2.3,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        },
+        {
+         "t": "bas",
+         "de": 1.8,
+         "a": 2.3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 1,
+        "max": 80
+       }
+      ]
+     },
+     {
+      "type": "code",
+      "message": "Vérifie le tag Player dans le script.",
+      "script": "Gonds",
+      "contient": "CompareTag\\s*\\(\\s*\"Player\""
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle tourne autour de son bord et pas de son centre",
+     "Pour qu'elle soit plus jolie",
+     "Pour que le joueur la voie"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "OnTriggerEnter2D(Collider2D autre)",
+     "OnTriggerEnter(Collider autre)",
+     "OnTriggerEnter3D(Collider3D autre)"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e1": {
+  "titre": "Poser sur la bonne case",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "nombre",
+    "attendu": 1,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 1.5,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.3,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.2
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son X.",
+      "objet": "Bureau",
+      "prop": "x",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son Y.",
+      "objet": "Bureau",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un bloc nommé Armoire.",
+      "nom": "Armoire"
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son X.",
+      "objet": "Armoire",
+      "prop": "x",
+      "val": -1.5
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son Y.",
+      "objet": "Armoire",
+      "prop": "y",
+      "val": 1.25
+     },
+     {
+      "type": "composant",
+      "message": "L'Armoire doit avoir un Box Collider 2D.",
+      "objet": "Armoire",
+      "comp": "BoxCollider2D"
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "64",
+     "128",
+     "32"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e2": {
+  "titre": "Marcher sur les losanges",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.55,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.4
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_5",
+       "nom": "Tuile 0,5",
+       "tag": "Untagged",
+       "pos": [
+        -2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_5",
+       "nom": "Tuile 1,5",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_5",
+       "nom": "Tuile 2,5",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_5",
+       "nom": "Tuile 3,5",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_5",
+       "nom": "Tuile 4,5",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_5",
+       "nom": "Tuile 5,5",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8",
+         "ordre": -20
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = t;\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur doit avoir le même Order in Layer que les meubles : 0.",
+      "objet": "Joueur",
+      "prop": "SpriteRenderer.ordre",
+      "val": 0
+     },
+     {
+      "type": "composant",
+      "message": "Le script JoueurIso doit être posé sur le Joueur.",
+      "objet": "Joueur",
+      "comp": "Script:JoueurIso"
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : il doit aller vers la droite ET monter deux fois moins vite.",
+      "scenario": {
+       "duree": 0.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -0.05,
+        "max": 0.05,
+        "tol": 0.05
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.95,
+        "max": 1.05
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit aller vers la gauche ET monter.",
+      "scenario": {
+       "duree": 0.25,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.25
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1.55,
+        "max": -1.45
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.7,
+        "max": 0.8
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les Casiers doivent l'arrêter.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 0.3,
+        "max": 1.2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Transparency Sort Axis : 0 ; 1 ; 0",
+     "Gravity Scale",
+     "Pixels Per Unit"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Sur tout le dessin",
+     "Seulement aux pieds",
+     "Sur la tête"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e1": {
+  "titre": "Trois livres à retrouver",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Cartable",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l1",
+       "nom": "Livre 1",
+       "tag": "Livre",
+       "pos": [
+        -2.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l2",
+       "nom": "Livre 2",
+       "tag": "Livre",
+       "pos": [
+        0.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l3",
+       "nom": "Livre 3",
+       "tag": "Livre",
+       "pos": [
+        3.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Livres : 0 / 3",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Bravo, cartable complet !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Cartable": "using UnityEngine;\nusing TMPro;\n\npublic class Cartable : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 3;\n\n    private int livres = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Livres : {livres} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Livre\")) return;\n\n        // 1. Détruis le livre touché\n        // 2. Ajoute 1 à livres\n        // 3. Mets à jour texteScore\n        // 4. Si livres vaut total, montre panneauVictoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Texte Score doit être reliée à TexteScore.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "texteScore",
+      "vers": "TexteScore"
+     },
+     {
+      "type": "champ",
+      "message": "La case Panneau Victoire doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Après un livre, le texte doit afficher « Livres : 1 / 3 ».",
+      "scenario": {
+       "duree": 0.85,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.85
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 1 / 3"
+       },
+       {
+        "compte": "Livre ",
+        "min": 2,
+        "max": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après deux livres, pas encore de victoire.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 2 / 3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après trois livres, le panneau Victoire doit apparaître.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "compte": "Livre ",
+        "max": 0
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Time.timeScale est resté à 0",
+     "Le PC est trop lent",
+     "Le Canvas bloque les touches"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "une erreur de Scale à corriger",
+     "normal : il est mesuré en pixels d'écran",
+     "un bug de l'éditeur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e2": {
+  "titre": "Du couloir à la cour",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte cour",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#16a34a"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sortie": "using UnityEngine;\nusing UnityEngine.SceneManagement;\n\npublic class Sortie : MonoBehaviour\n{\n    [SerializeField] private string sceneSuivante = \"Couloir\";\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Player\"))\n        {\n            // Charge la scène suivante\n        }\n    }\n}\n"
+     },
+     "scenes": [
+      "Couloir"
+     ]
+    },
+    "verifs": [
+     {
+      "type": "scene",
+      "message": "La scène Cour doit être dans la liste des scènes du jeu.",
+      "nom": "Cour"
+     },
+     {
+      "type": "champ",
+      "message": "Scene Suivante doit valoir Cour dans l'Inspector.",
+      "objet": "Porte cour",
+      "script": "Sortie",
+      "champ": "sceneSuivante",
+      "val": "Cour"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la porte, la scène Cour doit se charger.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "scene": "Cour"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans toucher la porte, on reste dans le couloir.",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "scenesProjet": [
+     "Menu",
+     "Couloir",
+     "Cour"
+    ]
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Il reste à 2",
+     "Il est perdu : l'objet et ses variables sont détruits",
+     "Il double"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e3": {
+  "titre": "Avant la sonnerie",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tc",
+       "nom": "TexteChrono",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "GameManager",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Script",
+         "nom": "Sonnerie",
+         "champs": {
+          "texte": "@tc"
+         }
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Sonnerie": "using UnityEngine;\nusing TMPro;\n\npublic class Sonnerie : MonoBehaviour\n{\n    [SerializeField] private float secondes = 60f;\n    [SerializeField] private TMP_Text texte;\n\n    private float reste;\n    private bool fini = false;\n\n    void Start()\n    {\n        reste = secondes;\n    }\n\n    void Update()\n    {\n        if (fini) return;\n\n        reste -= 1f;\n        if (reste <= 0f)\n        {\n            reste = 0f;\n            Debug.Log(\"Ça sonne !\");\n        }\n        texte.text = Mathf.CeilToInt(reste).ToString();\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Secondes doit valoir 5.",
+      "objet": "GameManager",
+      "script": "Sonnerie",
+      "champ": "secondes",
+      "val": 5
+     },
+     {
+      "type": "joue",
+      "message": "Après 2,5 secondes, le texte doit afficher 3.",
+      "scenario": {
+       "duree": 2.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après 7 secondes, « Ça sonne ! » doit être affiché une seule fois.",
+      "scenario": {
+       "duree": 7,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Ça sonne",
+        "n": 1
+       },
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "0"
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "associer",
+    "gauche": [
+     "Afficher un texte",
+     "Changer de lieu",
+     "Jouer un bruitage",
+     "Figer le jeu"
+    ],
+    "droite": [
+     "TMP_Text",
+     "SceneManager.LoadScene",
+     "PlayOneShot",
+     "Time.timeScale = 0f"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-09-e1": {
+  "titre": "Traducteur d'erreurs",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "CS1002: ; expected",
+     "CS1513: } expected",
+     "CS0103: The name 'vitese' does not exist",
+     "UnassignedReferenceException",
+     "InvalidOperationException … UnityEngine.Input"
+    ],
+    "droite": [
+     "Point-virgule oublié",
+     "Accolade pas refermée",
+     "Faute de frappe dans un nom",
+     "Case vide dans l'Inspector",
+     "Ancien système de touches"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 23,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "On efface tout et on recommence"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Réécrire tout le script",
+     "Mettre un Debug.Log dans la fonction pour voir si elle est appelée",
+     "Changer de PC"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-09-e2": {
+  "titre": "Le jeu en panne",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {
+          "vitesse": 0
+         }
+        },
+        {
+         "t": "Script",
+         "nom": "Sac",
+         "champs": {
+          "texteScore": "@ts"
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Cle 1",
+       "tag": "Cle",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Cle 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Toutes les clés !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sac": "using UnityEngine;\nusing TMPro;\n\npublic class Sac : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 2;\n\n    private int Cles = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Clés : {cles} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Cle\")) return;\n\n        Destroy(autre.gameObject);\n        cles++\n        texteScore.text = $\"Clés : {cles} / {total}\";\n        if (cles == total) panneauVictoire.SetActive(true);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Le Joueur a besoin d'une vitesse supérieure à 0 (entre 3 et 6).",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "type": "regle",
+      "message": "Cle 2 n'est pas reconnue : regarde son tag.",
+      "objet": "Cle 2",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Une case de Sac est restée vide.",
+      "objet": "Joueur",
+      "script": "Sac",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "En allant à droite, on doit gagner avec 2 clés sur 2.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Clés : 2 / 2"
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, le panneau Victoire doit être caché.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-09-e3": {
+  "titre": "Avant de rendre",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "À garder",
+     "Inutile"
+    ],
+    "elements": [
+     "Assets",
+     "Library",
+     "ProjectSettings",
+     "Temp",
+     "Packages",
+     "Logs"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur Build",
+     "Vérifier la liste des scènes",
+     "Tester le jeu sur un autre PC",
+     "Ouvrir File > Build Profiles",
+     "Choisir la plateforme"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le jeu démarre",
+     "Le jeu ne démarre pas : il manque les autres fichiers du dossier",
+     "Le jeu démarre sans le son"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "La veille de la remise",
+     "Dès la deuxième semaine, même si le jeu est presque vide",
+     "Jamais, le professeur s'en charge"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "qcm",
+    "choix": [
+     "Rien, l'éditeur mélange tout seul",
+     "Un conflit : le travail de l'un des deux est perdu",
+     "Un jeu deux fois plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-10-e1": {
+  "titre": "Premier niveau en 2D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -5,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e2": {
+  "titre": "Premier niveau en 3D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        6,
+        0.2,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mg",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "md",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison gauche",
+       "tag": "Untagged",
+       "pos": [
+        -1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Cloison droite",
+       "tag": "Untagged",
+       "pos": [
+        1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.05,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.1,
+        0.12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController",
+         "rayon": 0.35
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0.9,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#facc15"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        0.3
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#22c55e"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "gauche",
+         "de": 0,
+         "a": 0.7
+        },
+        {
+         "t": "droite",
+         "de": 0.8,
+         "a": 1.5
+        },
+        {
+         "t": "haut",
+         "de": 1.6,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e3": {
+  "titre": "Premier niveau en 2D isométrique",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0.5,
+        1.6,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.6
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_0",
+       "nom": "Tuile 6,0",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_1",
+       "nom": "Tuile 6,1",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_2",
+       "nom": "Tuile 6,2",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_3",
+       "nom": "Tuile 6,3",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_4",
+       "nom": "Tuile 6,4",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_0",
+       "nom": "Tuile 7,0",
+       "tag": "Untagged",
+       "pos": [
+        3.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_1",
+       "nom": "Tuile 7,1",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_2",
+       "nom": "Tuile 7,2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_3",
+       "nom": "Tuile 7,3",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_4",
+       "nom": "Tuile 7,4",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m0",
+       "nom": "Cloison 0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m3",
+       "nom": "Cloison 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m4",
+       "nom": "Cloison 4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.6,
+        0.6,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "JoueurIso",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = new Vector2(t.x - t.y, (t.x + t.y) * 0.5f);\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
  }
 };

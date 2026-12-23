@@ -1,0 +1,245 @@
+{
+ "titre": "Le mur traversé",
+ "enonce": "<p>Vu de dessus, l'élève glisse vers le bas et traverse les murs. Bizarre, cette école…</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Répare la scène :\n1) l'élève ne doit plus tomber quand on ne touche à rien\n2) il doit être arrêté par le Mur quand on va à droite. N'écris aucun code : tout se règle avec les composants.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 4.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Carrelage",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       7,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#475569",
+        "ordre": -10
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       },
+       {
+        "t": "Script",
+        "nom": "Joueur",
+        "champs": {}
+       },
+       {
+        "t": "Rigidbody2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m",
+      "nom": "Mur",
+      "tag": "Untagged",
+      "pos": [
+       1,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       7,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#94a3b8"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "joue",
+     "message": "Sans toucher au clavier, le Joueur doit rester sur place (regarde Gravity Scale).",
+     "scenario": {
+      "duree": 1.5,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "min": -0.1,
+       "max": 0.1
+      }
+     ]
+    },
+    {
+     "type": "composant",
+     "message": "Le Joueur a besoin d'un collider 2D.",
+     "objet": "Joueur",
+     "comp": "Collider2D"
+    },
+    {
+     "type": "composant",
+     "message": "Le Mur a besoin d'un collider 2D.",
+     "objet": "Mur",
+     "comp": "Collider2D"
+    },
+    {
+     "type": "joue",
+     "message": "Le Mur doit arrêter le Joueur.",
+     "scenario": {
+      "duree": 3,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 3
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "min": -1,
+       "max": 0.7
+      }
+     ]
+    },
+    {
+     "type": "regle",
+     "message": "Le Mur ne doit pas bouger.",
+     "objet": "Mur",
+     "prop": "x",
+     "val": 1,
+     "garde": true
+    }
+   ],
+   "points": 4,
+   "astuce": "Gravity Scale = 0 sur le Rigidbody 2D du Joueur, puis un Box Collider 2D sur le Joueur ET sur le Mur (sans Is Trigger)."
+  },
+  {
+   "id": "b",
+   "type": "classer",
+   "consigne": "Solide (collision) ou zone fantôme (Is Trigger) ?",
+   "categories": [
+    "Solide",
+    "Zone fantôme"
+   ],
+   "elements": [
+    "Un mur",
+    "Une clé à ramasser",
+    "La zone « Appuie sur E » devant un casier",
+    "Un banc",
+    "La ligne d'arrivée",
+    "Une porte fermée"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 2,
+   "astuce": "On traverse une zone fantôme, mais le script est prévenu."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "La clé a un Box Collider, le joueur un Box Collider 2D et un Rigidbody 2D. Que se passe-t-il quand ils se touchent ?",
+   "choix": [
+    "La clé est ramassée",
+    "Rien du tout",
+    "Une erreur rouge s'affiche"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Les moteurs physiques 2D et 3D ne se parlent pas."
+  }
+ ]
+}

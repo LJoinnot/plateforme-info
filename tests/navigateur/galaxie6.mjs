@@ -1,4 +1,4 @@
-// Galaxies des 5e (vide) et des 6e (Réseau, puis POO et Projet à venir) dans le vrai site (mode démonstration) :
+// Galaxies des 5e (planètes : voir galaxie5-*.mjs) et des 6e (Réseau, puis POO et Projet à venir) dans le vrai site (mode démonstration) :
 // galaxies visibles du professeur seulement tant que les planètes sont masquées, leçons animées, simulateur de réseau,
 // console (ping), entraînements et formatifs réussis avec les réseaux de référence (privés), album, débordements.
 // Lancer d'abord : node tools/dev-server.js   puis : node tests/navigateur/galaxie6.mjs
@@ -50,13 +50,13 @@ if (["reseau", "poo", "projet-6e"].every((r) => ETATS[r] === "masque")) {
   ok(!(await el.$('a[href="#/reseau"]')), "élève : aucun lien vers #/reseau");
 }
 
-// Professeur : galaxie des 5e vide, galaxie des 6e avec la planète Réseau
+// Professeur : galaxie des 5e, galaxie des 6e avec la planète Réseau
 const pr = await page();
 await login(pr, "DEMO-PROF-2026");
 await pr.goto(B + "#/accueil"); await wait(1200);
 ok(!!(await pr.$('.galaxie-onglet[data-annee="5e"]')), "prof : onglet « Galaxie des 5e »");
 await pr.click('.galaxie-onglet[data-annee="5e"]'); await wait(1200);
-ok(!!(await pr.$(".galaxie-vide")), "galaxie des 5e : message « en construction »");
+ok(!!(await pr.$('a[href="#/unity"]')), "galaxie des 5e : planète vers #/unity (détails : galaxie5-unity.mjs)");
 ok((await pr.evaluate(verif)).length === 0, "galaxie des 5e sans débordement");
 await capture(pr, "galaxie-5e");
 ok(!!(await pr.$('.galaxie-onglet[data-annee="6e"]')), "prof : onglet « Galaxie des 6e »");

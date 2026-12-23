@@ -1,0 +1,270 @@
+{
+ "titre": "Meubler le couloir",
+ "enonce": "<p>Une scène bien rangée se retrouve en deux secondes. Au travail !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Le couloir est en désordre.\n1) Crée un objet vide nommé Casiers, en position 0, 0.\n2) Fais des trois casiers ses enfants (réglage Parent).\n3) Ajoute une porte nommée Porte en X = 5, Y = 1, avec Scale Y = 2.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "c1",
+      "nom": "Casier 1",
+      "tag": "Untagged",
+      "pos": [
+       -2,
+       1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1.4,
+       2,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "casier",
+        "couleur": "#60a5fa"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "c2",
+      "nom": "Casier 2",
+      "tag": "Untagged",
+      "pos": [
+       -0.5,
+       1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1.4,
+       2,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "casier",
+        "couleur": "#60a5fa"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "c3",
+      "nom": "Casier 3",
+      "tag": "Untagged",
+      "pos": [
+       1,
+       1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1.4,
+       2,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "casier",
+        "couleur": "#60a5fa"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {},
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "objet",
+     "message": "Il faut un objet vide nommé Casiers.",
+     "nom": "Casiers"
+    },
+    {
+     "type": "objet",
+     "message": "Casier 1 doit être un enfant de Casiers.",
+     "nom": "Casier 1",
+     "parent": "Casiers"
+    },
+    {
+     "type": "objet",
+     "message": "Casier 2 doit être un enfant de Casiers.",
+     "nom": "Casier 2",
+     "parent": "Casiers"
+    },
+    {
+     "type": "objet",
+     "message": "Casier 3 doit être un enfant de Casiers.",
+     "nom": "Casier 3",
+     "parent": "Casiers"
+    },
+    {
+     "type": "regle",
+     "message": "Porte doit être en X = 5.",
+     "objet": "Porte",
+     "prop": "x",
+     "val": 5
+    },
+    {
+     "type": "regle",
+     "message": "Porte doit être en Y = 1.",
+     "objet": "Porte",
+     "prop": "y",
+     "val": 1
+    },
+    {
+     "type": "regle",
+     "message": "Porte doit avoir Scale Y = 2.",
+     "objet": "Porte",
+     "prop": "echy",
+     "val": 2
+    },
+    {
+     "type": "regle",
+     "message": "Ne déplace pas le Joueur.",
+     "objet": "Joueur",
+     "prop": "x",
+     "val": -5,
+     "garde": true
+    }
+   ],
+   "points": 7,
+   "astuce": "« Create Empty (vide) » crée l'objet dossier. Le Parent se choisit dans l'Inspector de chaque casier."
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Tu déplaces l'objet Casiers de 3 vers la droite. Que font les trois casiers ?",
+   "choix": [
+    "Ils restent sur place",
+    "Ils se déplacent aussi de 3",
+    "Ils disparaissent"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Un enfant suit toujours son parent."
+  },
+  {
+   "id": "c",
+   "type": "nombre",
+   "consigne": "Un parent est en X = 4. Son enfant affiche X = 2 dans l'Inspector. À quel X se trouve l'enfant dans la scène (parent sans rotation, Scale 1) ?",
+   "attendu": 6,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "La position d'un enfant s'ajoute à celle de son parent."
+  }
+ ]
+}

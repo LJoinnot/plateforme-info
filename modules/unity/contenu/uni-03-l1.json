@@ -1,0 +1,158 @@
+{
+ "titre": "Un script, un objet",
+ "sections": [
+  {
+   "titre": "Le squelette d'un script",
+   "html": "<p>Dans la fenêtre Project, dossier <code>Scripts</code> : clic droit, <strong>Create &gt; Scripting &gt; MonoBehaviour Script</strong>. Donne <strong>tout de suite</strong> le bon nom : la <strong>classe et le fichier portent le même nom</strong>, à la majuscule près.</p><pre class=\"code-lecon\"><code>using UnityEngine;\n\npublic class Bonjour : MonoBehaviour\n{\n    [SerializeField] private string prenom = \"Lina\";\n    private int images = 0;\n\n    void Start()\n    {\n        Debug.Log($\"Bonjour {prenom}, bienvenue à l'école !\");\n    }\n\n    void Update()\n    {\n        images++;\n        if (images == 60) Debug.Log(\"Déjà 60 images affichées.\");\n    }\n}</code></pre><p>Pour que le script agisse, il faut le <strong>poser sur un objet</strong> : glisse-le sur l'objet, ou <strong>Add Component</strong>. Un script qui n'est sur aucun objet ne fait rien.</p>"
+  },
+  {
+   "titre": "Start, Update et les autres",
+   "html": "<figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 220\" role=\"img\" aria-label=\"Ordre des fonctions d'un script\"><rect width=\"800\" height=\"220\" rx=\"10\" fill=\"#0b1628\"/><g id=\"e-awake\"><rect x=\"16\" y=\"40\" width=\"176\" height=\"104\" rx=\"10\" fill=\"#13223e\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"104\" y=\"70\" fill=\"#e2e8f0\" font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Awake</text><text x=\"104\" y=\"96\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">une fois, au réveil</text><text x=\"104\" y=\"124\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">GetComponent</text><text x=\"202\" y=\"98\" fill=\"#7dd3fc\" font-size=\"24\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">›</text></g><g id=\"e-start\"><rect x=\"213\" y=\"40\" width=\"176\" height=\"104\" rx=\"10\" fill=\"#13223e\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"301\" y=\"70\" fill=\"#e2e8f0\" font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Start</text><text x=\"301\" y=\"96\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">une fois, juste avant la 1re image</text><text x=\"301\" y=\"124\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">valeurs de départ</text><text x=\"399\" y=\"98\" fill=\"#7dd3fc\" font-size=\"24\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">›</text></g><g id=\"e-update\"><rect x=\"410\" y=\"40\" width=\"176\" height=\"104\" rx=\"10\" fill=\"#13223e\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"498\" y=\"70\" fill=\"#e2e8f0\" font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Update</text><text x=\"498\" y=\"96\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">à CHAQUE image</text><text x=\"498\" y=\"124\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">touches, minuteurs</text><text x=\"596\" y=\"98\" fill=\"#7dd3fc\" font-size=\"24\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">›</text></g><g id=\"e-late\"><rect x=\"607\" y=\"40\" width=\"176\" height=\"104\" rx=\"10\" fill=\"#13223e\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"695\" y=\"70\" fill=\"#e2e8f0\" font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">LateUpdate</text><text x=\"695\" y=\"96\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">après tous les Update</text><text x=\"695\" y=\"124\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">caméra qui suit</text></g><g id=\"e-boucle\"><path d=\"M695 150v26H498v-26\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"3\"/><path d=\"M491 158l7-12 7 12z\" fill=\"#4ade80\"/><text x=\"596\" y=\"202\" fill=\"#86efac\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">et on recommence, 60 fois par seconde ou plus</text></g></svg>\n</figure><p>C'est le moteur qui appelle ces fonctions, au bon moment. Écris leur nom exactement : <code>update()</code> sans majuscule ne sera <strong>jamais</strong> appelée, et aucune erreur ne te préviendra.</p>"
+  },
+  {
+   "titre": "Debug.Log, ta lampe de poche",
+   "html": "<p><code>Debug.Log(\"…\");</code> écrit dans la <strong>Console</strong>. C'est la meilleure façon de savoir si ton code passe quelque part et ce que vaut une variable :</p><pre class=\"code-lecon\"><code>Debug.Log(\"La porte s'ouvre\");\nDebug.Log($\"Vitesse : {vitesse}\");</code></pre>"
+  },
+  {
+   "titre": "Régler sans toucher au code",
+   "html": "<p><code>[SerializeField] private float vitesse = 4f;</code> fait apparaître une case <strong>Vitesse</strong> dans l'Inspector. Un <code>float</code> s'écrit avec un <strong>f</strong> : <code>2.5f</code>.</p><p><strong>Attention :</strong> une fois le script posé, c'est la valeur de <strong>l'Inspector qui gagne</strong>. Tu changes 4f en 8f dans le code et rien ne bouge ? Regarde l'Inspector.</p><p>La même astuce relie des objets : <code>[SerializeField] private GameObject porte;</code> crée une case où tu glisses la porte. Case oubliée = <code>NullReferenceException</code>.</p>"
+  },
+  {
+   "titre": "GetComponent : parler aux composants du même objet",
+   "html": "<pre class=\"code-lecon\"><code>private Rigidbody2D rb;\n\nvoid Awake()\n{\n    rb = GetComponent&lt;Rigidbody2D&gt;();\n}</code></pre><p>On cherche le composant <strong>une seule fois</strong>, dans Awake, puis on le garde dans une variable.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Un premier script en marche",
+  "vue": "2d",
+  "depart": {
+   "objets": [
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      0,
+      -10
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera",
+       "taille": 3
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "sol",
+     "nom": "Sol",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      14,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol",
+       "couleur": "#64748b",
+       "ordre": -10
+      },
+      {
+       "t": "BoxCollider2D"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "j",
+     "nom": "Joueur",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "eleve",
+       "couleur": "#38bdf8"
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {},
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "On crée le script Bonjour.cs : la classe porte le même nom.",
+    "action": "ecrire",
+    "nom": "Bonjour",
+    "code": "using UnityEngine;\n\npublic class Bonjour : MonoBehaviour\n{\n    [SerializeField] private string prenom = \"Lina\";\n    private int images = 0;\n\n    void Start()\n    {\n        Debug.Log($\"Bonjour {prenom}, bienvenue à l'école !\");\n    }\n\n    void Update()\n    {\n        images++;\n        if (images == 60) Debug.Log(\"Déjà 60 images affichées.\");\n    }\n}\n",
+    "pause": 6000
+   },
+   {
+    "texte": "On le pose sur le Joueur : Add Component.",
+    "action": "composant",
+    "id": "j",
+    "comp": "Script:Bonjour",
+    "pause": 3200
+   },
+   {
+    "texte": "La variable [SerializeField] apparaît dans l'Inspector : on écrit Noé.",
+    "action": "regler",
+    "id": "j",
+    "comp": "Script:Bonjour",
+    "cle": "prenom",
+    "val": "Noé",
+    "pause": 3600
+   },
+   {
+    "texte": "▶ Play : la Console affiche Noé. La valeur de l'Inspector a gagné sur celle du code !",
+    "action": "jouer",
+    "pause": 5000
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1500
+   }
+  ]
+ }
+}

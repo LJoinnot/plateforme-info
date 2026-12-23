@@ -197,10 +197,13 @@ const SOLUTIONS_PROGRAMMES = require("fs").existsSync(fichierSolutions) ? JSON.p
 // Réseaux (galaxie des 6e) : idem, réseaux de référence du générateur PRIVÉ galaxie6 (tests/.solutions-reseaux.json, ignoré par Git).
 const fichierReseaux = require("path").join(__dirname, ".solutions-reseaux.json");
 const SOLUTIONS_RESEAUX = require("fs").existsSync(fichierReseaux) ? JSON.parse(require("fs").readFileSync(fichierReseaux, "utf8")) : null;
+// Scènes de jeu (planète Unity des 5e) : idem, projets de référence du générateur PRIVÉ (tests/.solutions-scenes.json, ignoré par Git).
+const fichierScenes = require("path").join(__dirname, ".solutions-scenes.json");
+const SOLUTIONS_SCENES = require("fs").existsSync(fichierScenes) ? JSON.parse(require("fs").readFileSync(fichierScenes, "utf8")) : null;
 // Forme « nettoyée » (ports choisis), celle que le serveur garde dans les brouillons
 const reseauPropre = (r) => (r ? require("../modules/reseau/js/moteur/astro-reseau.js").nettoyer(r) : null);
 function reponsesParfaites(taches, E, exId) {
   return Object.fromEntries(taches.map((t) => [t.id, t.type === "programme" ? { code: (SOLUTIONS_PROGRAMMES || {})[exId + "/" + t.id] || "" }
-    : t.type === "reseau" ? reseauPropre((SOLUTIONS_RESEAUX || {})[exId + "/" + t.id]) : reponseParfaite(t, E)]));
+    : t.type === "reseau" ? reseauPropre((SOLUTIONS_RESEAUX || {})[exId + "/" + t.id]) : t.type === "scene" ? (SOLUTIONS_SCENES || {})[exId + "/" + t.id] : reponseParfaite(t, E)]));
 }
-module.exports = { reponseParfaite, reponsesParfaites, documentParfait, diaporamaParfait, SOLUTIONS_PROGRAMMES, SOLUTIONS_RESEAUX };
+module.exports = { reponseParfaite, reponsesParfaites, documentParfait, diaporamaParfait, SOLUTIONS_PROGRAMMES, SOLUTIONS_RESEAUX, SOLUTIONS_SCENES };
