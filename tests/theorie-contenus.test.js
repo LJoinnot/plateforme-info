@@ -9,13 +9,14 @@ const vm = require("vm");
 const E = require("../modules/theorie/js/moteur/theorie-engine.js");
 const { reponsesParfaites, SOLUTIONS_PROGRAMMES, SOLUTIONS_RESEAUX } = require("./aide-theorie.js");
 global.AstroPython = require("../modules/programmation/js/moteur/astro-python.js");
+global.AstroCsharp = require("../modules/programmation/js/moteur/astro-csharp.js");
 global.AstroReseau = require("../modules/reseau/js/moteur/astro-reseau.js");
 if (!SOLUTIONS_RESEAUX) console.warn("(tests/.solutions-reseaux.json absent : activités « reseau » non vérifiées — lancer le générateur privé galaxie6)");
 if (!SOLUTIONS_PROGRAMMES) console.warn("(tests/.solutions-programmes.json absent : activités « programme » non vérifiées — lancer le générateur privé galaxie4)");
 let n = 0; function t(name, fn) { try { fn(); n++; } catch (e) { console.error("ÉCHEC:", name, "\n ", e.stack); process.exitCode = 1; } }
 const racine = path.join(__dirname, "..");
 const MODULES = { materiel: "mat", logiciels: "log", clavier: "cla", "traitement-texte": "txt", presentations: "dia",
-  "programmation/contenu/blocs": "blo", "programmation/contenu/python-editeur": "mpy", "programmation/contenu/python": "pyt", securite: "sec", reseau: "res" };
+  "programmation/contenu/blocs": "blo", "programmation/contenu/python-editeur": "mpy", "programmation/contenu/python": "pyt", securite: "sec", "programmation/contenu/csharp": "csh", reseau: "res" };
 const dossier = (d) => d.includes("/") ? path.join(racine, "modules", d) : path.join(racine, "modules", d, "contenu");
 const lire = (d, id) => JSON.parse(fs.readFileSync(path.join(dossier(d), id + ".json"), "utf8"));
 const media = (d, f) => fs.readFileSync(path.join(dossier(d), f), "utf8");
@@ -97,11 +98,11 @@ for (const [d, pre] of Object.entries(MODULES)) {
 
 // ---------------------------------------------------------------------------- Cartes
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(racine, "apps-script/noyau/Cartes.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesTheorie.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesClavierTexte.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesPresentations.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesGalaxie4.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesReseau.gs"), "utf8") + "\nthis.CARTES = CARTES; this.SERIES_CARTES = SERIES_CARTES; this.MODULES_TOUJOURS_OUVERTS = MODULES_TOUJOURS_OUVERTS;", ctx);
+vm.runInContext(fs.readFileSync(path.join(racine, "apps-script/noyau/Cartes.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesTheorie.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesClavierTexte.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesPresentations.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesGalaxie4.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesCsharp.gs"), "utf8") + "\n" + fs.readFileSync(path.join(racine, "apps-script/theorie/CartesReseau.gs"), "utf8") + "\nthis.CARTES = CARTES; this.SERIES_CARTES = SERIES_CARTES; this.MODULES_TOUJOURS_OUVERTS = MODULES_TOUJOURS_OUVERTS;", ctx);
 const APPS = Object.values(MODULES);
 const cartes = ctx.CARTES.filter((c) => APPS.includes(c.app));
 t("cartes : des séries de 6 (au moins 4 par module), une légendaire par série", () => {
-  const RARETES_SERIE = ["commune", "commune", "peu-commune", "rare", "epique", "legendaire"], GALAXIE_4 = ["blo", "mpy", "pyt", "sec"];
+  const RARETES_SERIE = ["commune", "commune", "peu-commune", "rare", "epique", "legendaire"], RARETES_ORDONNEES = ["blo", "mpy", "pyt", "sec", "csh"];
   for (const a of APPS) {
     const n = cartes.filter((c) => c.app === a).length;
     assert.ok(n >= 24 && n % 6 === 0, `${a} : ${n} cartes`);
@@ -113,7 +114,7 @@ t("cartes : des séries de 6 (au moins 4 par module), une légendaire par série
     const raretes = cartes.filter((c) => c.serie === s.id).map((c) => c.rarete);
     assert.strictEqual(raretes.length, 6, s.id + " : 6 cartes par série");
     assert.strictEqual(raretes.filter((r) => r === "legendaire").length, 1, s.id + " : une seule légendaire");
-    if (GALAXIE_4.includes(s.app)) assert.strictEqual(raretes.join(" "), RARETES_SERIE.join(" "), s.id);
+    if (RARETES_ORDONNEES.includes(s.app)) assert.strictEqual(raretes.join(" "), RARETES_SERIE.join(" "), s.id);
     // La série s'ouvre quand l'élève entre dans son chapitre : ce chapitre doit exister dans le catalogue du module.
     const cat = lire(Object.keys(MODULES).find((d) => MODULES[d] === s.app), "catalogue");
     assert.ok(cat.modules.some((m) => m.id === s.module), `${s.id} → ${s.module} absent du catalogue`);
@@ -137,7 +138,7 @@ for (const c of cartes) {
 }
 // Simulateurs : aucun nom réel
 t("simulateurs sans marque", () => {
-  for (const f of ["theorie/js/explorateur.js", "theorie/js/processus.js", "theorie/js/activites.js", "theorie/js/demo.js", "clavier/js/clavier-virtuel.js", "clavier/js/activites-clavier.js", "traitement-texte/js/astrotexte.js", "presentations/js/astrodiapo.js", "programmation/js/blocs.js", "programmation/js/atelier.js", "programmation/js/simulateur.js", "programmation/js/moteur/astro-python.js", "reseau/js/astroreseau.js", "reseau/js/moteur/astro-reseau.js"]) {
+  for (const f of ["theorie/js/explorateur.js", "theorie/js/processus.js", "theorie/js/activites.js", "theorie/js/demo.js", "clavier/js/clavier-virtuel.js", "clavier/js/activites-clavier.js", "traitement-texte/js/astrotexte.js", "presentations/js/astrodiapo.js", "programmation/js/blocs.js", "programmation/js/atelier.js", "programmation/js/simulateur.js", "programmation/js/moteur/astro-python.js", "programmation/js/atelier-csharp.js", "programmation/js/moteur/astro-csharp.js", "reseau/js/astroreseau.js", "reseau/js/moteur/astro-reseau.js"]) {
     const m = MARQUES.exec(fs.readFileSync(path.join(racine, "modules", f), "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""));
     assert.ok(!m, f + " : " + (m && m[0]));
   }
@@ -197,4 +198,4 @@ t("explorateur : corbeille de départ (restaurer, puis vider)", () => {
   assert.strictEqual(E.gradeTask(y, undefined).score, 0);
   assert.ok(E.gradeTask(y, { fichiers: { "Documents/": "" }, corbeille: [jete("a.txt", "Documents/")] }).ok);
 });
-console.log(n + " tests contenus Matériel / Logiciels / Clavier / Texte / Présentations / galaxies des 4e et des 6e réussis");
+console.log(n + " tests contenus Matériel / Logiciels / Clavier / Texte / Présentations / galaxies des 4e, 5e et 6e réussis");

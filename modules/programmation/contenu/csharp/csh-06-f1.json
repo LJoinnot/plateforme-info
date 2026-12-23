@@ -1,0 +1,57 @@
+{
+ "titre": "Formatif : les relevés de la sonde",
+ "enonce": "<p>Créer, remplir et parcourir un tableau.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande 4 relevés (entiers) et range-les dans un tableau. Affiche ensuite le plus grand : « Maximum : … », puis combien sont strictement négatifs : « Négatifs : … ».",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Remplis le tableau carres : la case i contient i × i (0, 1, 4, 9…). Utilise une boucle.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "int[] carres = new int[8];\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que se passe-t-il ?",
+   "choix": [
+    "Affiche 0",
+    "Affiche 30",
+    "Une erreur de compilation",
+    "Une exception : la case 3 n'existe pas"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30 };\nConsole.WriteLine(t[3]);</code></pre>",
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut s ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int[] t = { 4, 1, 5, 2 };\nint s = 0;\nfor (int i = 0; i &lt; t.Length; i += 2) s += t[i];</code></pre>"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle déclaration est correcte ?",
+   "choix": [
+    "int[] t = new int[10];",
+    "int t[] = new int[10];",
+    "int[10] t;",
+    "int[] t = new int(10);"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

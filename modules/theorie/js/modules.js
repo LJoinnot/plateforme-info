@@ -14,6 +14,9 @@ export const MODULES_THEORIE = {
   "python-editeur": { id: "python-editeur", app: "mpy", route: "#/python-editeur", titre: "Python de l'éditeur", contenu: "modules/programmation/contenu/python-editeur/", ambiance: "python-editeur" },
   python: { id: "python", app: "pyt", route: "#/python", titre: "Python", contenu: "modules/programmation/contenu/python/", ambiance: "python" },
   securite: { id: "securite", app: "sec", route: "#/securite", titre: "Sécurité", contenu: "modules/securite/contenu/", ambiance: "securite" },
+  // Galaxie des 5e : C# des bases aux tableaux à deux dimensions et aux méthodes ; activité « programme » (langage « csharp ») :
+  // éditeur, console et pas à pas (modules/programmation/js/atelier-csharp.js), corrigés par le moteur partagé AstroCsharp.
+  csharp: { id: "csharp", app: "csh", route: "#/csharp", titre: "C#", contenu: "modules/programmation/contenu/csharp/", ambiance: "csharp" },
   // Galaxie des 6e : réseau (vocabulaire, topologies, adressage, modèles, câbles, routage, dépannage) ; activité « reseau » : simulateur
   // AstroRéseau (modules/reseau/js/astroreseau.js), corrigé par le moteur partagé AstroReseau.
   reseau: { id: "reseau", app: "res", route: "#/reseau", titre: "Réseau", contenu: "modules/reseau/contenu/", ambiance: "reseau" },

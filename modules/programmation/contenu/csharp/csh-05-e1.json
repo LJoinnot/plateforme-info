@@ -1,0 +1,153 @@
+{
+ "titre": "Tant que…",
+ "enonce": "<p>while et do … while.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Compte à rebours : demande le départ (entier), affiche chaque nombre jusqu'à 1 (un par ligne), puis « Décollage ! ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 3, il faut 3, 2, 1, Décollage !",
+     "attendu": [
+      "3",
+      "2",
+      "1",
+      "Décollage !"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 0, il faut seulement « Décollage ! ».",
+     "attendu": [
+      "Décollage !"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Redemande le code d'accès tant que ce n'est pas 1234, puis affiche « Porte ouverte ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 1111, 2222 puis 1234, la porte doit s'ouvrir.",
+     "attendu": [
+      "Porte ouverte"
+     ],
+     "scenario": {
+      "entrees": [
+       "1111",
+       "2222",
+       "1234"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 1234 du premier coup, la porte doit s'ouvrir.",
+     "attendu": [
+      "Porte ouverte"
+     ],
+     "scenario": {
+      "entrees": [
+       "1234"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "do … while convient bien : on demande au moins une fois."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Demande des masses de caisses (entiers) jusqu'à ce qu'on tape 0. Affiche ensuite « Caisses : … » puis « Total : … kg ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 10, 20, 30, 0 : 3 caisses et 60 kg.",
+     "attendu": [
+      "Caisses : 3",
+      "Total : 60 kg"
+     ],
+     "scenario": {
+      "entrees": [
+       "10",
+       "20",
+       "30",
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 0 tout de suite : 0 caisse et 0 kg.",
+     "attendu": [
+      "Caisses : 0",
+      "Total : 0 kg"
+     ],
+     "scenario": {
+      "entrees": [
+       "0"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Un compteur, un accumulateur et une sentinelle (0)."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que fait ce programme ?",
+   "choix": [
+    "Il ne s'arrête jamais",
+    "Il affiche 0 à 4",
+    "Il affiche 0 à 5",
+    "Il n'affiche rien"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
+  }
+ ]
+}

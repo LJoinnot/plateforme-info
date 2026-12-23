@@ -109,3 +109,34 @@
 .exemple-prog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
 .exemple-prog pre { margin: 0; padding: .6rem .8rem; background: #050a14; border: 1px solid #24406b; border-radius: 6px; color: #d4d4d4; font: 13px/1.45 var(--police-code, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 700px) { .exemple-prog { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- C# (planète des 5e) : éditeur, liste d'erreurs, pas à pas ------------------------------------------- */
+.langage-csharp .ap-corps { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.cs-gauche { min-width: 0; }
+.cs-onglet { display: flex; min-width: 0; } .cs-onglet span { padding: .3rem .8rem; background: #0b1020; border: 1px solid var(--ap-bord); border-bottom: 0; border-top: 2px solid #a78bfa; border-radius: 6px 6px 0 0; color: #e2e8f0; font: 13px var(--police-code, monospace); }
+.langage-csharp .ap-editeur { height: 400px; border-radius: 0 8px 0 0; }
+.langage-csharp .console-python { height: 300px; } .langage-csharp.en-pas .console-python { height: 200px; }
+.cs-ligne-pas { background: #854d0e99 !important; box-shadow: inset 3px 0 0 #facc15; }
+.cs-erreurs { border: 1px solid var(--ap-bord); border-top: 0; border-radius: 0 0 8px 8px; background: #0e1628; min-width: 0; }
+.cs-erreurs-titre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; padding: .3rem .6rem; color: #cbd5e1; font-size: .85rem; border-bottom: 1px solid #1c2f52; }
+.cs-erreurs-titre span:first-child { font-weight: 600; } .cs-resume { white-space: pre-wrap; }
+.cs-erreurs-liste { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow: auto; }
+.cs-erreur { border-left: 3px solid #ef4444; border-bottom: 1px solid #1c2f52; } .cs-erreur.warning { border-left-color: #f59e0b; }
+.cs-erreur-ligne { display: flex; flex-wrap: wrap; gap: .1rem .6rem; width: 100%; padding: .3rem .6rem; background: none; border: 0; color: #e2e8f0; font: inherit; font-size: .86rem; text-align: left; cursor: pointer; min-width: 0; }
+.cs-erreur-ligne:hover, .cs-erreur-ligne:focus-visible { background: #ffffff12; }
+.cs-erreur-code { color: #fca5a5; font-family: var(--police-code, monospace); white-space: nowrap; } .cs-erreur.warning .cs-erreur-code { color: #fcd34d; }
+.cs-erreur-txt { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; } .cs-erreur-num { color: #94a3b8; white-space: nowrap; }
+.cs-conseil { margin: 0; padding: 0 .6rem .35rem; color: #bae6fd; font-size: .84rem; overflow-wrap: anywhere; }
+.cs-rien { margin: 0; padding: .35rem .6rem; color: #94a3b8; font-size: .85rem; list-style: none; }
+.cs-panneau-pas { border: 1px solid #a16207; border-radius: 8px; background: #161203; padding: .5rem; min-width: 0; } .cs-panneau-pas[hidden] { display: none; }
+.cs-pas-barre { display: flex; flex-wrap: wrap; gap: .35rem; } .cs-pas-pos { display: block; margin: .35rem 0; color: #fde68a; font-size: .88rem; overflow-wrap: anywhere; }
+.cs-variables { display: grid; gap: .3rem; max-height: 280px; overflow: auto; min-width: 0; }
+.cs-var { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; padding: .25rem .5rem; background: #0b1426; border: 1px solid #24406b; border-radius: 6px; color: #e2e8f0; min-width: 0; font-family: var(--police-code, monospace); font-size: .86rem; }
+.cs-var b { color: #c8e1f5; overflow-wrap: anywhere; } .cs-var small { color: #4ec9b0; } .cs-var code { margin-left: auto; color: #fde68a; background: none; overflow-wrap: anywhere; min-width: 0; padding: 0; white-space: pre-wrap; }
+.cs-var.change { border-color: #facc15; } .cs-var.change:not(.cs-var-tab) code { font-weight: 700; text-shadow: 0 0 8px #facc1566; }
+.cs-defile { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
+.cs-cases { border-collapse: collapse; width: auto; margin: .15rem 0; display: table; background: none; }
+.cs-cases th { padding: 0 .4rem; color: #7c8aa8; font-weight: 400; font-size: .72rem; text-align: center; border: 0; background: none; }
+.cs-cases td { min-width: 1.9rem; padding: .15rem .4rem; border: 1px solid #3b5b91; text-align: center; background: #111f3a; color: #e2e8f0; white-space: nowrap; }
+.cs-cases td.change { background: #854d0e; color: #fef9c3; border-color: #facc15; }
+@media (max-width: 860px) { .langage-csharp .ap-corps { grid-template-columns: minmax(0, 1fr); } .langage-csharp .ap-editeur { height: 340px; } .langage-csharp .console-python { height: 240px; } }

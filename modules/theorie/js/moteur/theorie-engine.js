@@ -22,8 +22,8 @@
  *   touche        acceptes[] (codes de touches : « AltRight »…)       réponse : code de la touche cliquée
  *   document      depart (HTML du document de départ), verifs[]       réponse : modèle du document (voir « Document » plus bas)
  *   diaporama     depart (plan de la présentation de départ), verifs[]  réponse : modèle de la présentation (voir « Diaporama » plus bas)
- *   programme     langage ("blocs" | "makecode" | "python"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
- *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs)
+ *   programme     langage ("blocs" | "makecode" | "python" | "csharp"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
+ *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs) ou, en C#, par AstroCsharp (astro-csharp.js, AstroCsharp.gs)
  *                 sur les scénarios des vérifications (entrées, boutons, arène du rover, espace du drone).
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
@@ -629,7 +629,7 @@
       }
       case "programme": {
         // Vérifs « garde » (ex. « n'utilise pas … ») : les enfreindre coûte la moitié des points gagnés.
-        var AP = root.AstroPython;
+        var AP = t.langage === "csharp" ? root.AstroCsharp : root.AstroPython;
         if (!AP) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
         var vp = AP.verifier(t, reponse, { detail: detail });
         if (vp.vide) { r.message = "Le programme est vide."; break; }

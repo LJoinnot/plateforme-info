@@ -1,0 +1,145 @@
+{
+ "titre": "Parcourir un tableau",
+ "enonce": "<p>Somme, moyenne, maximum : les trois parcours à connaître par cœur.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Avec une boucle, calcule la somme du tableau dans total, puis affiche « Total : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "total n'a pas la bonne valeur.",
+     "nom": "total",
+     "valeur": 100
+    },
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Total : 100 ».",
+     "attendu": [
+      "Total : 100"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Parcours le tableau avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "int[] caisses = { 12, 30, 7, 51 };\nint total = 0;\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande 5 notes (entiers), range-les dans un tableau, puis affiche la moyenne avec 1 décimale : « Moyenne : 13,6 ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 12, 15, 9, 18, 14, la moyenne est 13,6.",
+     "attendu": [
+      "Moyenne : 13,6"
+     ],
+     "scenario": {
+      "entrees": [
+       "12",
+       "15",
+       "9",
+       "18",
+       "14"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec cinq fois 10, la moyenne est 10,0.",
+     "attendu": [
+      "Moyenne : 10,0"
+     ],
+     "scenario": {
+      "entrees": [
+       "10",
+       "10",
+       "10",
+       "10",
+       "10"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Range les notes dans un tableau.",
+     "contient": "tableau",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle pour lire les notes.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Première boucle : remplir. Deuxième boucle : additionner. Attention à la division entière !"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Trouve la température la plus basse et affiche « Minimum : -12 ». Pense au point de départ !",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Minimum : -12 ».",
+     "attendu": [
+      "Minimum : -12"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Parcours le tableau avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Compare les cases avec un if.",
+     "contient": "if",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[] temperatures = { -3, -12, -7, -1 };\n"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets dans l'ordre la recherche du maximum.",
+   "elements": [
+    "        max = t[i];",
+    "int max = t[0];",
+    "Console.WriteLine(max);",
+    "    if (t[i] > max)",
+    "for (int i = 1; i < t.Length; i++)"
+   ],
+   "ordre": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

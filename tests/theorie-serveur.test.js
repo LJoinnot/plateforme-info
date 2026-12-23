@@ -7,6 +7,7 @@ const path = require("path");
 const H = require("../tools/gas-harness.js");
 const E = require("../modules/theorie/js/moteur/theorie-engine.js");
 global.AstroPython = global.AstroPython || require("../modules/programmation/js/moteur/astro-python.js");
+global.AstroCsharp = require("../modules/programmation/js/moteur/astro-csharp.js");
 global.AstroReseau = require("../modules/reseau/js/moteur/astro-reseau.js");
 const { reponsesParfaites } = require("./aide-theorie.js");
 let n = 0; function t(name, fn) { try { fn(); n++; } catch (e) { console.error("ÉCHEC:", name, "\n ", e.stack); process.exitCode = 1; } }
@@ -24,15 +25,15 @@ const eleve = importer("Dupont", "Camille");
 const J = (x) => JSON.parse(JSON.stringify(x)); // objets du harnais (autre contexte) → objets ordinaires
 const FORMATIFS = J(C.THEORIE_FORMATIFS_PRIVES), SOMMATIFS = J(C.THEORIE_SOMMATIFS_PRIVES);
 const DOSSIER = { mat: "materiel/contenu", log: "logiciels/contenu", cla: "clavier/contenu", txt: "traitement-texte/contenu", dia: "presentations/contenu",
-  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", res: "reseau/contenu" };
+  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", csh: "programmation/contenu/csharp", res: "reseau/contenu" };
 const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", DOSSIER[id.slice(0, 3)], id + ".json"), "utf8"));
 
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
-  for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "Réseau"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
+  for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "C#", "Réseau"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
 });
-t("56 formatifs et 10 sommatifs privés", () => {
-  assert.strictEqual(Object.keys(FORMATIFS).length, 56);
-  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "sec-eval-s1", "txt-eval-s1"]);
+t("66 formatifs et 11 sommatifs privés", () => {
+  assert.strictEqual(Object.keys(FORMATIFS).length, 66);
+  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "csh-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "sec-eval-s1", "txt-eval-s1"]);
 });
 for (const [id, ex] of Object.entries(FORMATIFS)) {
   t(`${id} : énoncé public identique au corrigé, sans solution`, () => {
@@ -155,7 +156,7 @@ t("prof : essais supplémentaires accordés sur un formatif du Clavier (et list�
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 for (const [idS, S] of Object.entries(SOMMATIFS)) {
-  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" }[idS.slice(0, 3)];
+  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau" }[idS.slice(0, 3)];
   const a = importer("Leroy" + idS.slice(0, 3), "Sam"), b = importer("Noel" + idS.slice(0, 3), "Ana");
   t(`${idS} : pas dans le dépôt, proposé au professeur, 20 points`, () => {
     assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", DOSSIER[idS.slice(0, 3)], idS + ".json")));

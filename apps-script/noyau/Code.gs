@@ -13,7 +13,7 @@
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-19.2";
+var VERSION_API = "2026-12-23.1";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -99,6 +99,13 @@ var ONGLETS = {
   SEC_SOMMATIF: "Sécurité - Sommatif",
   SEC_BROUILLONS: "Sécurité - Brouillons",
   SEC_CONNEXIONS: "Sécurité - Connexions sommatif",
+  // Galaxie des 5e : « C# » (csh-…). Programmes compilés et exécutés par AstroCsharp.gs. Même serveur (Theorie.gs), mêmes colonnes.
+  CSH_FORMATIF: "C# - Formatif",
+  CSH_PROGRESSION: "C# - Progression",
+  CSH_CORRIGES: "C# - Corrigés",
+  CSH_SOMMATIF: "C# - Sommatif",
+  CSH_BROUILLONS: "C# - Brouillons",
+  CSH_CONNEXIONS: "C# - Connexions sommatif",
   // Galaxie des 6e : « Réseau » (res-…). Simulateur AstroRéseau ; réseaux corrigés par AstroReseau.gs. Même serveur (Theorie.gs), mêmes colonnes.
   RES_FORMATIF: "Réseau - Formatif",
   RES_PROGRESSION: "Réseau - Progression",
@@ -127,7 +134,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "RES"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -147,6 +154,7 @@ var ONGLETS_MODULES = {
   mpy: { formatif: ONGLETS.MPY_FORMATIF, progression: ONGLETS.MPY_PROGRESSION, corriges: ONGLETS.MPY_CORRIGES, sommatif: ONGLETS.MPY_SOMMATIF, brouillons: ONGLETS.MPY_BROUILLONS, connexions: ONGLETS.MPY_CONNEXIONS },
   pyt: { formatif: ONGLETS.PYT_FORMATIF, progression: ONGLETS.PYT_PROGRESSION, corriges: ONGLETS.PYT_CORRIGES, sommatif: ONGLETS.PYT_SOMMATIF, brouillons: ONGLETS.PYT_BROUILLONS, connexions: ONGLETS.PYT_CONNEXIONS },
   sec: { formatif: ONGLETS.SEC_FORMATIF, progression: ONGLETS.SEC_PROGRESSION, corriges: ONGLETS.SEC_CORRIGES, sommatif: ONGLETS.SEC_SOMMATIF, brouillons: ONGLETS.SEC_BROUILLONS, connexions: ONGLETS.SEC_CONNEXIONS },
+  csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
@@ -1620,7 +1628,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {

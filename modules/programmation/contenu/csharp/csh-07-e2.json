@@ -1,0 +1,123 @@
+{
+ "titre": "Lignes, colonnes, recherches",
+ "enonce": "<p>Le même parcours, avec un calcul dedans.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Chaque ligne est une équipe, chaque colonne une épreuve. Affiche le total de chaque équipe : « Équipe 1 : 24 », puis « Équipe 2 : 15 »…",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Les totaux sont 24, 15 et 30.",
+     "attendu": [
+      "Équipe 1 : 24",
+      "Équipe 2 : 15",
+      "Équipe 3 : 30"
+     ],
+     "exact": true
+    },
+    {
+     "type": "structure",
+     "message": "Utilise deux boucles, l'une dans l'autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[,] points = { { 8, 6, 10 }, { 5, 5, 5 }, { 9, 12, 9 } };\n",
+   "astuce": "total repart de 0 au début de CHAQUE ligne."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Combien de places libres (0) reste-t-il dans la navette ? Affiche « Places libres : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il y a 5 places libres.",
+     "attendu": [
+      "Places libres : 5"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise deux boucles, l'une dans l'autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[,] places = { { 1, 0, 1, 1 }, { 0, 0, 1, 1 }, { 1, 1, 0, 0 } };\n"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Un trésor « T » est caché sur la carte. Trouve-le et affiche « Trésor : ligne 1, colonne 3 » (avec les indices).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Trésor : ligne 1, colonne 3 ».",
+     "attendu": [
+      "Trésor : ligne 1, colonne 3"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise deux boucles, l'une dans l'autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Teste chaque case avec un if.",
+     "contient": "if",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "char[,] carte = { { '.', '.', '~', '.' },\n                  { '.', '~', '.', 'T' },\n                  { '~', '.', '.', '.' } };\n",
+   "astuce": "Un char se compare avec des apostrophes : == 'T'"
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Calcule la somme de la diagonale (cases [0,0], [1,1], [2,2]) avec UNE seule boucle : « Diagonale : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "La diagonale donne 2 + 5 + 8 = 15.",
+     "attendu": [
+      "Diagonale : 15"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Une seule boucle suffit.",
+     "contient": "boucle-imbriquee",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[,] carre = { { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } };\n"
+  }
+ ]
+}

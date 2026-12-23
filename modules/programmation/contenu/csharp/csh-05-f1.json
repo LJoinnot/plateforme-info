@@ -1,0 +1,51 @@
+{
+ "titre": "Formatif : le générateur de motifs",
+ "enonce": "<p>while, for et boucles imbriquées.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande des distances en km (entiers) jusqu'à ce qu'on tape -1. Affiche ensuite la plus grande : « Record : … km ». (On tape toujours au moins une distance.)",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande n et affiche combien de multiples de 7 il y a de 1 à n : « Multiples : … ».",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Demande n et dessine un escalier à l'envers : n signes +, puis n - 1… jusqu'à 1.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut s à la fin ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int s = 0;\nfor (int i = 1; i &lt;= 6; i++)\n{\n    if (i % 2 == 0) s += i;\n}</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle boucle exécute toujours son bloc au moins une fois ?",
+   "choix": [
+    "while",
+    "for",
+    "do … while",
+    "foreach"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "titre": "if et else",
+ "enonce": "<p>Fais décider ton programme. Teste toi-même les cas limites !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande un entier et affiche « pair » ou « impair ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "8 est pair.",
+     "attendu": [
+      "pair"
+     ],
+     "scenario": {
+      "entrees": [
+       "8"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "7 est impair.",
+     "attendu": [
+      "impair"
+     ],
+     "scenario": {
+      "entrees": [
+       "7"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "0 est pair.",
+     "attendu": [
+      "pair"
+     ],
+     "scenario": {
+      "entrees": [
+       "0"
+      ]
+     }
+    }
+   ],
+   "points": 3,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Le reste de la division par 2 : n % 2."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande la température du réacteur (entier). À partir de 90 : « Danger » ; de 60 à 89 : « Chaud » ; sinon : « Normal ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "À 90, il faut « Danger ».",
+     "attendu": [
+      "Danger"
+     ],
+     "scenario": {
+      "entrees": [
+       "90"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 89, il faut « Chaud ».",
+     "attendu": [
+      "Chaud"
+     ],
+     "scenario": {
+      "entrees": [
+       "89"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 60, il faut « Chaud ».",
+     "attendu": [
+      "Chaud"
+     ],
+     "scenario": {
+      "entrees": [
+       "60"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 59, il faut « Normal ».",
+     "attendu": [
+      "Normal"
+     ],
+     "scenario": {
+      "entrees": [
+       "59"
+      ]
+     }
+    }
+   ],
+   "points": 4,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Commence par le cas le plus grand."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "On embarque si on a entre 12 et 65 ans compris. Demande l'âge et affiche « Embarquement » ou « Refusé ». Le programme donné a deux erreurs.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "À 12 ans, on embarque.",
+     "attendu": [
+      "Embarquement"
+     ],
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 65 ans, on embarque.",
+     "attendu": [
+      "Embarquement"
+     ],
+     "scenario": {
+      "entrees": [
+       "65"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 11 ans, c'est refusé.",
+     "attendu": [
+      "Refusé"
+     ],
+     "scenario": {
+      "entrees": [
+       "11"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 70 ans, c'est refusé.",
+     "attendu": [
+      "Refusé"
+     ],
+     "scenario": {
+      "entrees": [
+       "70"
+      ]
+     }
+    }
+   ],
+   "points": 4,
+   "depart": "int age = int.Parse(Console.ReadLine());\nif (12 <= age <= 65);\n{\n    Console.WriteLine(\"Embarquement\");\n}\nelse\n{\n    Console.WriteLine(\"Refusé\");\n}\n",
+   "astuce": "Deux comparaisons reliées par &&, et un point-virgule de trop."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Avec x = 5 et y = 8, vrai ou faux ?",
+   "categories": [
+    "Vrai",
+    "Faux"
+   ],
+   "elements": [
+    "x < y && y < 10",
+    "x > y || y == 8",
+    "!(x == 5)",
+    "x != 5 || y < 0",
+    "x >= 5 && x <= 5"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "points": 2
+  }
+ ]
+}

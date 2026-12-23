@@ -1,0 +1,51 @@
+{
+ "titre": "Choisir parmi des cas : switch",
+ "sections": [
+  {
+   "titre": "Beaucoup de cas, une seule variable",
+   "html": "<p>Quand on compare <strong>la même variable</strong> à une liste de valeurs précises, <code>switch</code> est plus lisible qu'une longue suite de <code>else if</code> :</p><pre class=\"code-lecon\"><code>Console.Write(\"Commande ? \");\nstring commande = Console.ReadLine();\nswitch (commande)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances.\");\n        break;\n    case \"sud\":\n        Console.WriteLine(\"Tu recules.\");\n        break;\n    default:\n        Console.WriteLine(\"Commande inconnue.\");\n        break;\n}</code></pre>"
+  },
+  {
+   "titre": "break et default",
+   "html": "<ul><li>Chaque <code>case</code> se termine par <code>break;</code>. L'oublier donne l'erreur <strong>CS0163</strong>.</li><li><code>default</code> s'occupe de tout le reste, comme un <code>else</code>.</li><li>Deux cas peuvent partager le même code : on les écrit l'un sous l'autre.</li></ul><pre class=\"code-lecon\"><code>case \"sam\":\ncase \"dim\":\n    Console.WriteLine(\"Repos\");\n    break;</code></pre>"
+  },
+  {
+   "titre": "if ou switch ?",
+   "html": "<table><tr><th>Situation</th><th>Choix</th></tr><tr><td>comparer à des valeurs précises (menu, jour, direction)</td><td><code>switch</code></td></tr><tr><td>un intervalle (note ≥ 10, âge entre 12 et 18)</td><td><code>if</code></td></tr><tr><td>plusieurs variables dans la condition</td><td><code>if</code></td></tr></table>"
+  },
+  {
+   "titre": "Le raccourci ? :",
+   "html": "<pre class=\"code-lecon\"><code>string etat = vies &gt; 0 ? \"en jeu\" : \"éliminé\";</code></pre><p>Se lit : « si vies > 0, alors en jeu, sinon éliminé ». Pratique pour choisir entre <strong>deux valeurs</strong>. Pour le reste, garde un <code>if</code>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Un menu avec switch",
+  "langage": "csharp",
+  "depart": "Console.WriteLine(\"1. Jouer  2. Scores  3. Quitter\");\nConsole.Write(\"Choix ? \");\nint choix = int.Parse(Console.ReadLine());\nswitch (choix)\n{\n    case 1:\n        Console.WriteLine(\"La partie commence !\");\n        break;\n    case 2:\n        Console.WriteLine(\"Meilleur score : 4200\");\n        break;\n    default:\n        Console.WriteLine(\"À bientôt !\");\n        break;\n}\n",
+  "etapes": [
+   {
+    "texte": "▶ Exécuter : le menu s'affiche.",
+    "action": "executer",
+    "pause": 2000
+   },
+   {
+    "texte": "On choisit 2 : seul le « case 2 » s'exécute.",
+    "action": "saisie",
+    "valeur": "2",
+    "pause": 3600
+   },
+   {
+    "texte": "On relance…",
+    "action": "executer",
+    "pause": 1200
+   },
+   {
+    "texte": "… et on tape 9 : aucun cas ne correspond, c'est default.",
+    "action": "saisie",
+    "valeur": "9",
+    "pause": 3600
+   }
+  ]
+ }
+}

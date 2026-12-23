@@ -1,0 +1,60 @@
+{
+ "titre": "Formatif : le panneau d'accueil",
+ "enonce": "<p>Montre que tu sais afficher, réparer et parler du compilateur.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Affiche ces trois lignes : « === STATION AURORA === », « Équipage : 6 personnes », « Bienvenue ! »",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Répare ce programme : il doit afficher « Porte A : ouverte » (sur une seule ligne), puis « Porte B : fermée ».",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "Console.WriteLine(\"Porte A : \");\nConsole.WriteLine(\"ouverte\")\nConsole.WriteLine(Porte B : fermée);\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que fait le compilateur ?",
+   "choix": [
+    "Il affiche le résultat à l'écran",
+    "Il corrige le code à ta place",
+    "Il traduit le code et signale les erreurs"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle ligne est correcte ?",
+   "choix": [
+    "console.writeline(\"Salut\");",
+    "Console.WriteLine(\"Salut\");",
+    "Console.WriteLine(Salut);",
+    "Console.WriteLine(\"Salut\")"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la vie d'un programme dans l'ordre.",
+   "elements": [
+    "Corriger les erreurs signalées",
+    "Écrire le code source",
+    "Exécuter",
+    "Compiler"
+   ],
+   "points": 2
+  }
+ ]
+}

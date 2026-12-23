@@ -1,0 +1,42 @@
+{
+ "titre": "Construire un programme complet",
+ "sections": [
+  {
+   "titre": "Avant de coder : découper",
+   "html": "<p>On ne commence jamais un projet par le code. On répond à quatre questions :</p><ol><li>Que doit <strong>voir</strong> et <strong>taper</strong> le joueur ?</li><li>Quelles <strong>données</strong> faut-il retenir ? (variables, tableau, grille)</li><li>Quelles <strong>méthodes</strong> ? Une par tâche, avec un nom clair.</li><li>Comment <strong>tester</strong> chaque méthode séparément ?</li></ol>"
+  },
+  {
+   "titre": "Exemple : le morpion",
+   "html": "<table><tr><th>Méthode</th><th>Rôle</th></tr><tr><td><code>void Afficher(char[,] g)</code></td><td>dessine la grille</td></tr><tr><td><code>bool Jouer(char[,] g, int l, int c, char joueur)</code></td><td>pose le signe si la case est libre</td></tr><tr><td><code>bool AGagne(char[,] g, char joueur)</code></td><td>cherche trois signes alignés</td></tr><tr><td><code>bool EstPleine(char[,] g)</code></td><td>match nul ?</td></tr></table><p>Le programme principal devient alors très court : une boucle qui affiche, demande, joue et vérifie.</p>"
+  },
+  {
+   "titre": "La boucle de jeu",
+   "html": "<pre class=\"code-lecon\"><code>bool fini = false;\nchar joueur = 'X';\nwhile (!fini)\n{\n    Afficher(grille);\n    // demander la ligne et la colonne, puis jouer\n    if (AGagne(grille, joueur)) fini = true;\n    else joueur = joueur == 'X' ? 'O' : 'X';   // on change de joueur\n}</code></pre><p>Presque tous les jeux ont cette forme : <strong>afficher, lire, calculer, recommencer</strong>.</p>"
+  },
+  {
+   "titre": "Ne jamais faire confiance à la saisie",
+   "html": "<p>Un joueur tapera « abc », 12 ou -3. Trois protections :</p><ul><li><code>int.TryParse</code> : est-ce un nombre ?</li><li><code>l &gt;= 0 &amp;&amp; l &lt; g.GetLength(0)</code> : la case existe-t-elle ?</li><li><code>g[l, c] == ' '</code> : est-elle libre ?</li></ul><p>L'ordre compte : avec <code>&amp;&amp;</code>, C# ne regarde la suite que si le début est vrai. On vérifie donc les limites <strong>avant</strong> de lire la case.</p>"
+  },
+  {
+   "titre": "Avancer par petits pas",
+   "html": "<ol><li>Écris une méthode, teste-la tout de suite avec un appel et des valeurs que tu connais.</li><li>Compile souvent : 3 nouvelles lignes, 3 suspects ; 80 nouvelles lignes, 80 suspects.</li><li>Un résultat bizarre ? Le <strong>pas à pas</strong> montre la valeur de chaque variable, ligne par ligne.</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Un duel de dés à deux joueurs",
+  "langage": "csharp",
+  "depart": "static int Lancer(Random hasard)\n{\n    return hasard.Next(1, 7) + hasard.Next(1, 7);\n}\n\nRandom hasard = new Random();\nint[] scores = new int[2];\nfor (int tour = 1; tour <= 3; tour++)\n{\n    for (int j = 0; j < scores.Length; j++)\n    {\n        int points = Lancer(hasard);\n        scores[j] += points;\n        Console.ForegroundColor = j == 0 ? ConsoleColor.Cyan : ConsoleColor.Yellow;\n        Console.WriteLine($\"Tour {tour}, joueur {j + 1} : +{points} (total {scores[j]})\");\n        Thread.Sleep(600);\n    }\n}\nConsole.ResetColor();\nif (scores[0] == scores[1]) Console.WriteLine(\"Égalité !\");\nelse Console.WriteLine(scores[0] > scores[1] ? \"Le joueur 1 gagne !\" : \"Le joueur 2 gagne !\");\n",
+  "etapes": [
+   {
+    "texte": "Une méthode, un tableau de scores, deux boucles : le découpage fait tout.",
+    "pause": 3200
+   },
+   {
+    "texte": "▶ C'est parti ! Thread.Sleep(600) fait une pause de 0,6 seconde.",
+    "action": "executer",
+    "pause": 6500
+   }
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "titre": "Lire et répondre",
+ "enonce": "<p>Le programme est testé avec plusieurs réponses : n'écris donc jamais la réponse dans le code.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande le prénom, puis affiche « Bienvenue à bord, <prénom> ! »",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec « Lina », il faut « Bienvenue à bord, Lina ! ».",
+     "attendu": [
+      "Bienvenue à bord, Lina !"
+     ],
+     "scenario": {
+      "entrees": [
+       "Lina"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec « Noah », il faut « Bienvenue à bord, Noah ! ».",
+     "attendu": [
+      "Bienvenue à bord, Noah !"
+     ],
+     "scenario": {
+      "entrees": [
+       "Noah"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande un nombre de minutes (entier), puis affiche les secondes : « 180 secondes ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 3, il faut « 180 secondes ».",
+     "attendu": [
+      "180 secondes"
+     ],
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 10, il faut « 600 secondes ».",
+     "attendu": [
+      "600 secondes"
+     ],
+     "scenario": {
+      "entrees": [
+       "10"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "int.Parse(Console.ReadLine())"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ce programme ne compile pas : corrige-le. Avec 14, il doit afficher « Dans 5 ans : 19 ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 14, il faut « Dans 5 ans : 19 ».",
+     "attendu": [
+      "Dans 5 ans : 19"
+     ],
+     "scenario": {
+      "entrees": [
+       "14"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 16, il faut « Dans 5 ans : 21 ».",
+     "attendu": [
+      "Dans 5 ans : 21"
+     ],
+     "scenario": {
+      "entrees": [
+       "16"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "Console.Write(\"Âge ? \");\nint age = Console.ReadLine();\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "L'utilisateur tape 4 puis 5. Que voit-on ?",
+   "choix": [
+    "45",
+    "9",
+    "4 + 5",
+    "Une exception"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "a et b sont des textes…",
+   "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
+  }
+ ]
+}

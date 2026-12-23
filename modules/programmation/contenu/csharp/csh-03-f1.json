@@ -1,0 +1,54 @@
+{
+ "titre": "Formatif : la fiche d'embarquement",
+ "enonce": "<p>Lire, convertir, calculer, afficher.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande, dans l'ordre, le nom du passager, puis la masse de son bagage en kg (nombre à virgule). Le transport coûte 4 € par kg. Affiche « <nom> : <prix> € » avec 2 décimales.",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande l'année de naissance (entier) et affiche « Tu as 18 ans en … » avec la bonne année.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le type de ce que donne Console.ReadLine() ?",
+   "choix": [
+    "int",
+    "string",
+    "double",
+    "Ça dépend de ce qu'on tape"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Sur un PC en français, que doit taper l'utilisateur pour double.Parse ?",
+   "choix": [
+    "2,5",
+    "2.5",
+    "\"2.5\""
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Quelle méthode essaie de convertir en int et répond true ou false, sans arrêter le programme ? (écris int.…)",
+   "points": 1
+  }
+ ]
+}

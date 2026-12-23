@@ -1,0 +1,243 @@
+{
+ "titre": "Fonctions sur un tableau",
+ "enonce": "<p>Le correcteur appelle ta fonction avec plusieurs tableaux, de tailles différentes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Somme(int[] t) qui renvoie la somme des cases.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Somme doit marcher pour toutes les tailles, même un tableau vide.",
+     "nom": "Somme",
+     "params": [
+      "int[]"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         1,
+         2,
+         3
+        ]
+       ],
+       "retour": 6
+      },
+      {
+       "args": [
+        [
+         10
+        ]
+       ],
+       "retour": 10
+      },
+      {
+       "args": [
+        []
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        [
+         -5,
+         5,
+         7
+        ]
+       ],
+       "retour": 7
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "static int Somme(int[] t)\n{\n    int s = 0;\n    // parcours le tableau\n    return s;\n}\n\nint[] essai = { 1, 2, 3 };\nConsole.WriteLine(Somme(essai));\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Maximum(int[] t) qui renvoie la plus grande valeur.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Maximum doit aussi marcher avec des nombres tous négatifs.",
+     "nom": "Maximum",
+     "params": [
+      "int[]"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         4,
+         9,
+         2
+        ]
+       ],
+       "retour": 9
+      },
+      {
+       "args": [
+        [
+         -8,
+         -3,
+         -5
+        ]
+       ],
+       "retour": -3
+      },
+      {
+       "args": [
+        [
+         7
+        ]
+       ],
+       "retour": 7
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Sans trier le tableau.",
+     "contient": "appel:Array.Sort",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Pars de t[0]."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Chercher(string[] noms, string nom) qui renvoie l'indice du nom, ou -1 s'il est absent.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Chercher doit renvoyer le bon indice, ou -1.",
+     "nom": "Chercher",
+     "params": [
+      "string[]",
+      "string"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         "Lina",
+         "Noah",
+         "Sam"
+        ],
+        "Sam"
+       ],
+       "retour": 2
+      },
+      {
+       "args": [
+        [
+         "Lina",
+         "Noah",
+         "Sam"
+        ],
+        "Lina"
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        [
+         "Lina",
+         "Noah"
+        ],
+        "Zoé"
+       ],
+       "retour": -1
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "static int Chercher(string[] noms, string nom)\n{\n    for (int i = 0; i < noms.Length; i++)\n    {\n        if (noms[i] == nom) return i;\n        else return -1;\n    }\n    return -1;\n}\n",
+   "astuce": "Cette version abandonne dès la première case. Où faut-il renvoyer -1 ?"
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Écris la procédure Doubler(int[] t) qui double chaque case du tableau reçu.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Après Doubler(t), chaque case doit être doublée.",
+     "nom": "Doubler",
+     "params": [
+      "int[]"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        [
+         1,
+         2,
+         3
+        ]
+       ],
+       "apres": {
+        "0": [
+         2,
+         4,
+         6
+        ]
+       }
+      },
+      {
+       "args": [
+        [
+         0,
+         -4
+        ]
+       ],
+       "apres": {
+        "0": [
+         0,
+         -8
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que s'affiche-t-il ?",
+   "choix": [
+    "1",
+    "0",
+    "99",
+    "Une erreur"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "a et b désignent le même tableau.",
+   "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
+  }
+ ]
+}

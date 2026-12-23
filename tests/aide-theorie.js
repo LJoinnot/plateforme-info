@@ -193,7 +193,10 @@ function reponseParfaite(t, E) {
 // Programmes (galaxie des 4e) : la réponse ne se déduit pas des critères. Les programmes de référence viennent du générateur
 // PRIVÉ (tests/.solutions-programmes.json, ignoré par Git) ; sans ce fichier, les activités « programme » ne sont pas vérifiées.
 const fichierSolutions = require("path").join(__dirname, ".solutions-programmes.json");
-const SOLUTIONS_PROGRAMMES = require("fs").existsSync(fichierSolutions) ? JSON.parse(require("fs").readFileSync(fichierSolutions, "utf8")) : null;
+let SOLUTIONS_PROGRAMMES = require("fs").existsSync(fichierSolutions) ? JSON.parse(require("fs").readFileSync(fichierSolutions, "utf8")) : null;
+// Programmes C# (galaxie des 5e) : idem, générateur PRIVÉ galaxie5 (tests/.solutions-csharp.json, ignoré par Git).
+const fichierCsharp = require("path").join(__dirname, ".solutions-csharp.json");
+if (require("fs").existsSync(fichierCsharp)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierCsharp, "utf8")));
 // Réseaux (galaxie des 6e) : idem, réseaux de référence du générateur PRIVÉ galaxie6 (tests/.solutions-reseaux.json, ignoré par Git).
 const fichierReseaux = require("path").join(__dirname, ".solutions-reseaux.json");
 const SOLUTIONS_RESEAUX = require("fs").existsSync(fichierReseaux) ? JSON.parse(require("fs").readFileSync(fichierReseaux, "utf8")) : null;

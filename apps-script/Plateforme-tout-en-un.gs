@@ -1,5 +1,5 @@
 // Plateforme-tout-en-un.gs — À COLLER TEL QUEL dans Apps Script (fichier Code.gs). Généré par tools/sync-engine.js.
-// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, Réseau) (jamais ici) :
+// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, C#, Réseau) (jamais ici) :
 // ce fichier peut donc être recollé à chaque mise à jour sans rien perdre. Les exercices ci-dessous sont des exemples publics,
 // utilisés seulement tant que l'onglet Corrigés est vide (le panneau enseignant le signale).
 
@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-19.2";
+var VERSION_API = "2026-12-23.1";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4156,6 +4156,13 @@ var ONGLETS = {
   SEC_SOMMATIF: "Sécurité - Sommatif",
   SEC_BROUILLONS: "Sécurité - Brouillons",
   SEC_CONNEXIONS: "Sécurité - Connexions sommatif",
+  // Galaxie des 5e : « C# » (csh-…). Programmes compilés et exécutés par AstroCsharp.gs. Même serveur (Theorie.gs), mêmes colonnes.
+  CSH_FORMATIF: "C# - Formatif",
+  CSH_PROGRESSION: "C# - Progression",
+  CSH_CORRIGES: "C# - Corrigés",
+  CSH_SOMMATIF: "C# - Sommatif",
+  CSH_BROUILLONS: "C# - Brouillons",
+  CSH_CONNEXIONS: "C# - Connexions sommatif",
   // Galaxie des 6e : « Réseau » (res-…). Simulateur AstroRéseau ; réseaux corrigés par AstroReseau.gs. Même serveur (Theorie.gs), mêmes colonnes.
   RES_FORMATIF: "Réseau - Formatif",
   RES_PROGRESSION: "Réseau - Progression",
@@ -4184,7 +4191,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "RES"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -4204,6 +4211,7 @@ var ONGLETS_MODULES = {
   mpy: { formatif: ONGLETS.MPY_FORMATIF, progression: ONGLETS.MPY_PROGRESSION, corriges: ONGLETS.MPY_CORRIGES, sommatif: ONGLETS.MPY_SOMMATIF, brouillons: ONGLETS.MPY_BROUILLONS, connexions: ONGLETS.MPY_CONNEXIONS },
   pyt: { formatif: ONGLETS.PYT_FORMATIF, progression: ONGLETS.PYT_PROGRESSION, corriges: ONGLETS.PYT_CORRIGES, sommatif: ONGLETS.PYT_SOMMATIF, brouillons: ONGLETS.PYT_BROUILLONS, connexions: ONGLETS.PYT_CONNEXIONS },
   sec: { formatif: ONGLETS.SEC_FORMATIF, progression: ONGLETS.SEC_PROGRESSION, corriges: ONGLETS.SEC_CORRIGES, sommatif: ONGLETS.SEC_SOMMATIF, brouillons: ONGLETS.SEC_BROUILLONS, connexions: ONGLETS.SEC_CONNEXIONS },
+  csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
@@ -5677,7 +5685,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {
@@ -6314,7 +6322,7 @@ function boostersDe(code) { return lignesEleve(ONGLETS.BOOSTERS, code); } // COL
 // Album (module) d'un booster, d'après sa source : exercice web-…, bonus « bonus3j:web:… », série « serie:<id> », sinon tableur.
 function appDuBooster(source) {
   source = String(source || "");
-  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|res)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|res):/.exec(source);
+  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res):/.exec(source);
   if (a) return a[1]; // HTML et CSS (web), Le matériel (mat), Logiciels et systèmes (log)
   var m = /^serie:(.+)$/.exec(source);
   if (m) { var s = SERIES_CARTES.filter(function (x) { return x.id === m[1]; })[0]; if (s) return s.app; }
@@ -7431,11 +7439,11 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "res"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
-// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, res à celle des 6e : ils ne comptent jamais pour le parchemin des 3e.
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res à celle des 6e : ils ne comptent jamais pour le parchemin des 3e.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {
@@ -9209,8 +9217,8 @@ function projetPourCellule(projet) {
  *   touche        acceptes[] (codes de touches : « AltRight »…)       réponse : code de la touche cliquée
  *   document      depart (HTML du document de départ), verifs[]       réponse : modèle du document (voir « Document » plus bas)
  *   diaporama     depart (plan de la présentation de départ), verifs[]  réponse : modèle de la présentation (voir « Diaporama » plus bas)
- *   programme     langage ("blocs" | "makecode" | "python"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
- *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs)
+ *   programme     langage ("blocs" | "makecode" | "python" | "csharp"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
+ *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs) ou, en C#, par AstroCsharp (astro-csharp.js, AstroCsharp.gs)
  *                 sur les scénarios des vérifications (entrées, boutons, arène du rover, espace du drone).
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
@@ -9816,7 +9824,7 @@ function projetPourCellule(projet) {
       }
       case "programme": {
         // Vérifs « garde » (ex. « n'utilise pas … ») : les enfreindre coûte la moitié des points gagnés.
-        var AP = root.AstroPython;
+        var AP = t.langage === "csharp" ? root.AstroCsharp : root.AstroPython;
         if (!AP) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
         var vp = AP.verifier(t, reponse, { detail: detail });
         if (vp.vide) { r.message = "Le programme est vide."; break; }
@@ -11854,6 +11862,2060 @@ function projetPourCellule(projet) {
   };
   root.AstroPython = AstroPython;
   if (typeof module !== "undefined" && module.exports) module.exports = AstroPython;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+// ===== AstroCsharp.gs =====
+// AstroCsharp.gs — COPIE AUTOMATIQUE de modules/programmation/js/moteur/astro-csharp.js (ne pas modifier ici : lancer node tools/sync-engine.js)
+/*
+ * astro-csharp.js — Moteur C# de la planète C# (galaxie des 5e) : compilateur et exécution d'un sous-ensemble de C#.
+ * Écrit pour la plateforme, sans dépendance ; le même fichier tourne dans le navigateur (atelier) et dans Apps Script
+ * (AstroCsharp.gs, copie automatique : node tools/sync-engine.js).
+ *
+ *   code → découpage → analyse → vérification des TYPES (erreurs CSxxxx en français, comme un vrai compilateur) → exécution
+ *
+ * Langage : instructions de premier niveau ou class Program { static void Main() }, espaces de noms, using ;
+ * int, long, double, float, decimal, bool, char, string, var, const ; opérateurs, conversions, chaînes interpolées ;
+ * if, switch, ?:, while, do, for, foreach, break, continue, try/catch ; tableaux T[], T[,], T[][] ;
+ * méthodes (void ou avec retour, surcharge, valeurs par défaut, ref, out), fonctions locales, champs statiques ;
+ * Console, Math, Convert, Random, Array, string, char, Thread.Sleep.
+ * Pas de classes d'objets, de listes ni de LINQ (hors programme des 5e) : un message le dit clairement.
+ *
+ * Culture : français de Belgique, comme sur les PC des élèves. Dans le CODE : 3.5 ; à l'ÉCRAN et au CLAVIER : 3,5.
+ *
+ * Saisie : l'exécution est directe (sans générateurs). Quand ReadLine n'a plus de réponse, elle s'arrête ; donnerSaisie()
+ * ajoute la réponse et rejoue le programme depuis le début (même tirage de Random) : l'atelier n'affiche que la suite.
+ *
+ * Machine(code, { scenario: { entrees: [] }, interactif, trace, graine, maxPas })
+ *   .erreurs [{ code, message, ligne, col, colFin, conseil }], .avertissements, .erreur (première erreur, .texte()),
+ *   .evenements [{ t, txt, coul, fond, saisie } | { t, efface }], .attenteSaisie, .etapes (pas à pas), .lignesSortie()
+ * verifier(tache, reponse, opts) : même résultat que AstroPython.verifier ; types de vérification :
+ *   { type: "sortie", scenario?: { entrees }, attendu: [lignes], contient?, exact?, ignorerCasse? }
+ *   { type: "variable", nom, typ?, valeur?, scenario? }            variable du programme principal à la fin
+ *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
+ *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
+ *   { type: "sansErreur", scenario? }
+ */
+(function (root) {
+  "use strict";
+
+  // =====================================================================================================
+  // Erreurs
+  // =====================================================================================================
+  function ErreurCs(code, message, ligne, col, colFin, conseil) {
+    this.code = code; this.message = message; this.ligne = ligne || 0; this.col = col || 0; this.colFin = colFin || 0; this.conseil = conseil || "";
+  }
+  ErreurCs.prototype.texte = function () {
+    return (this.ligne ? "Ligne " + this.ligne + " : " : "") + (this.code && this.code !== "ATELIER" ? this.code + " — " : "") + this.message + (this.conseil ? " 💡 " + this.conseil : "");
+  };
+  // Exception du programme de l'élève (à l'exécution)
+  function ExceptionCs(nom, message, conseil) { this.nom = nom; this.message = message; this.conseil = conseil || ""; }
+  var SUSPENS = { suspens: true };
+  var FIN_DOUCE = { finDouce: true };
+
+  function possede(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function distance(a, b) {
+    var p = []; for (var j = 0; j <= b.length; j++) p[j] = j;
+    for (var i = 1; i <= a.length; i++) { var q = [i]; for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+    return p[b.length];
+  }
+  function proche(nom, liste) {
+    var meilleur = "", score = 3;
+    liste.forEach(function (x) { var d = x.toLowerCase() === nom.toLowerCase() ? 0.5 : distance(nom, x); if (d < score && x !== nom && d < Math.max(1, nom.length * 0.5)) { score = d; meilleur = x; } });
+    return meilleur;
+  }
+  function vide() { return Object.create(null); }
+
+  // =====================================================================================================
+  // Découpage en jetons
+  // =====================================================================================================
+  var MOTS = vide();
+  ("abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof static string struct switch this throw true try typeof uint ulong unsafe ushort using virtual void volatile while").split(" ").forEach(function (m) { MOTS[m] = true; });
+  var OPS = ["<<=", ">>=", "??=", "=>", "==", "!=", "<=", ">=", "&&", "||", "??", "++", "--", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<", "::", "..",
+    "+", "-", "*", "/", "%", "=", "<", ">", "!", "~", "?", ":", ";", ",", ".", "(", ")", "[", "]", "{", "}", "&", "|", "^"];
+  var ECHAPPE = { n: "\n", t: "\t", r: "\r", "0": "\0", "\\": "\\", "'": "'", '"': '"', a: "\x07", b: "\b", f: "\f", v: "\v", e: "\x1b" };
+  var reId = /[A-Za-z_\u00c0-\u024f]/, reIdSuite = /[A-Za-z0-9_\u00c0-\u024f]/;
+
+  function decouper(src, ligne0, col0) {
+    var i = 0, l = ligne0 || 1, debutLigne = -(col0 || 0), jetons = [], n = src.length;
+    function err(code, msg, conseil, d) { return new ErreurCs(code, msg, l, (d === undefined ? i : d) - debutLigne + 1, i - debutLigne + 2, conseil); }
+    function echappement() { // i est sur la barre oblique inverse
+      var c = src[i + 1];
+      if (c === "u") { var h = src.substr(i + 2, 4); if (!/^[0-9a-fA-F]{4}$/.test(h)) throw err("CS1009", "Séquence d'échappement non reconnue"); i += 6; return String.fromCharCode(parseInt(h, 16)); }
+      if (c === undefined || ECHAPPE[c] === undefined) throw err("CS1009", "Séquence d'échappement non reconnue", "Pour écrire une barre oblique inverse dans un texte, double-la : \\\\.");
+      i += 2; return ECHAPPE[c];
+    }
+    function pousser(k, v, d, extra) {
+      var j = { k: k, v: v, l: l, c: d - debutLigne + 1, f: i - debutLigne + 1 };
+      if (extra) for (var x in extra) j[x] = extra[x];
+      jetons.push(j);
+    }
+    while (i < n) {
+      var c = src[i], d = i;
+      if (c === "\n") { i++; l++; debutLigne = i; continue; }
+      if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === "/" && src[i + 1] === "*") {
+        var lc = l, cc = i - debutLigne + 1; i += 2;
+        while (i < n && !(src[i] === "*" && src[i + 1] === "/")) { if (src[i] === "\n") { l++; debutLigne = i + 1; } i++; }
+        if (i >= n) throw new ErreurCs("CS1035", "Fin de fichier trouvée, '*/' attendu", lc, cc, cc + 2, "Un commentaire /* … doit se terminer par */.");
+        i += 2; continue;
+      }
+      if (c === "#" && /^\s*$/.test(src.slice(Math.max(0, debutLigne), i))) { while (i < n && src[i] !== "\n") i++; continue; } // #region…
+      if (/[“”„«»‘’]/.test(c)) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "Utilise les guillemets droits du clavier : \" pour un texte, ' pour un seul caractère.", d); }
+      // chaînes : "…", @"…", $"…", $@"…"
+      var m = /^(\$@|@\$|\$|@)?"/.exec(src.substr(i, 3));
+      if (m) {
+        var pre = m[1] || "", verb = pre.indexOf("@") >= 0, interp = pre.indexOf("$") >= 0;
+        if (src.substr(i + pre.length, 3) === '"""') throw err("ATELIER", "Les textes entre triples guillemets ne sont pas disponibles ici", "Utilise des guillemets normaux : \"…\".");
+        i += pre.length + 1;
+        var parties = [], tampon = "", ferme = false, l0 = l, deb0 = debutLigne;
+        while (i < n) {
+          var x = src[i];
+          if (x === '"') { if (verb && src[i + 1] === '"') { tampon += '"'; i += 2; continue; } ferme = true; i++; break; }
+          if (x === "\n") { if (!verb) break; tampon += "\n"; i++; l++; debutLigne = i; continue; }
+          if (x === "\\" && !verb) { tampon += echappement(); continue; }
+          if (interp && x === "{") {
+            if (src[i + 1] === "{") { tampon += "{"; i += 2; continue; }
+            if (tampon) { parties.push({ txt: tampon }); tampon = ""; }
+            var a = i + 1, prof = 0, virg = -1, deux = -1, q = a, dansCh = "";
+            for (; q < n; q++) {
+              var y = src[q];
+              if (y === "\n" && !verb) break;
+              if (dansCh) { if (y === "\\") q++; else if (y === dansCh) dansCh = ""; continue; }
+              if (y === '"' || y === "'") { if (deux >= 0) break; dansCh = y; continue; }
+              if (y === "(" || y === "[" || y === "{") prof++;
+              else if (y === ")" || y === "]") prof--;
+              else if (y === "}") { if (!prof) break; prof--; }
+              else if (y === "," && !prof && virg < 0 && deux < 0) virg = q;
+              else if (y === ":" && !prof && deux < 0) deux = q;
+            }
+            if (src[q] !== "}") throw err("CS8076", "Accolade fermante '}' manquante dans le texte interpolé", "Chaque { d'un texte $\"…\" doit avoir sa }.");
+            var finE = virg >= 0 ? virg : deux >= 0 ? deux : q, exprSrc = src.slice(a, finE);
+            if (!exprSrc.trim()) { i = q; throw err("CS1733", "Expression attendue", "Écris une variable ou un calcul entre { et }."); }
+            parties.push({ jetons: decouper(exprSrc, l, a - debutLigne), align: virg >= 0 ? src.slice(virg + 1, deux >= 0 ? deux : q).trim() : "", format: deux >= 0 ? src.slice(deux + 1, q) : "" });
+            i = q + 1; continue;
+          }
+          if (interp && x === "}") { if (src[i + 1] === "}") { tampon += "}"; i += 2; continue; } throw err("CS8086", "Une accolade '}' doit être doublée dans un texte interpolé", "Pour afficher une accolade, écris }}."); }
+          tampon += x; i++;
+        }
+        if (!ferme) throw new ErreurCs("CS1010", "Saut de ligne dans une constante : le guillemet fermant manque", l0, d - deb0 + 1, i - debutLigne + 1, "Termine ton texte par un guillemet \" sur la même ligne.");
+        if (tampon || !parties.length) parties.push({ txt: tampon });
+        if (interp) pousser("interp", null, d, { parties: parties }); else pousser("str", parties[0].txt, d);
+        continue;
+      }
+      if (c === "$" || c === "@") { i++; if (c === "@" && reId.test(src[i] || "")) continue; throw err("CS1056", "Caractère '" + c + "' inattendu", c === "$" ? "Le $ se place juste devant le guillemet : $\"…\"." : "", d); }
+      if (c === "'") {
+        i++;
+        var val = "";
+        if (src[i] === "'") { i++; throw err("CS1011", "Littéral caractère vide", "Il faut exactement un caractère entre les apostrophes ; un texte vide s'écrit \"\".", d); }
+        while (i < n && src[i] !== "'" && src[i] !== "\n") { if (src[i] === "\\") val += echappement(); else val += src[i++]; }
+        if (src[i] !== "'") throw err("CS1010", "Saut de ligne dans une constante : l'apostrophe fermante manque", "Un caractère s'écrit entre deux apostrophes : 'A'.", d);
+        i++;
+        if (val.length !== 1) throw err("CS1012", "Trop de caractères dans le littéral caractère", "Les apostrophes servent à UN caractère ('A'). Pour un texte, utilise les guillemets : \"" + val + "\".", d);
+        pousser("char", val.charCodeAt(0), d); continue;
+      }
+      if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {
+        var mm = /^0[xX]([0-9a-fA-F_]+)([lL]?)|^0[bB]([01_]+)/.exec(src.slice(i, i + 80));
+        if (mm) { i += mm[0].length; var vv = parseInt((mm[1] || mm[3]).replace(/_/g, ""), mm[1] ? 16 : 2); pousser(mm[2] ? "long" : "int", mm[2] ? BigInt(vv) : vv | 0, d); continue; }
+        mm = /^(\d[\d_]*)?(\.\d[\d_]*)?([eE][+-]?\d+)?([lLdDfFmM]?)/.exec(src.slice(i, i + 80));
+        var brut = ((mm[1] || "") + (mm[2] || "") + (mm[3] || "")).replace(/_/g, ""), suf = mm[4].toLowerCase();
+        i += mm[0].length;
+        if (reId.test(src[i] || "")) { while (reIdSuite.test(src[i] || "")) i++; throw err("CS1001", "Identificateur attendu", "Un nom ne peut pas commencer par un chiffre.", d); }
+        if (suf === "m") pousser("decimal", decDe(brut), d);
+        else if (suf === "f") pousser("float", Math.fround(Number(brut)), d);
+        else if (suf === "d" || mm[2] || mm[3]) pousser("double", Number(brut), d);
+        else {
+          var b = BigInt(brut);
+          if (suf === "l" || b > BigInt(2147483648)) { if (b > MAX_LONG) throw err("CS1021", "La constante intégrale est trop grande", "", d); pousser("long", b, d); }
+          else pousser("int", Number(b), d);
+        }
+        continue;
+      }
+      if (reId.test(c)) {
+        while (i < n && reIdSuite.test(src[i])) i++;
+        var mot = src.slice(d, i);
+        pousser(MOTS[mot] ? "mot" : "id", mot, d); continue;
+      }
+      var op = null;
+      for (var o = 0; o < OPS.length; o++) if (src.substr(i, OPS[o].length) === OPS[o]) { op = OPS[o]; break; }
+      if (!op) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "", d); }
+      i += op.length; pousser("op", op, d);
+    }
+    jetons.push({ k: "fin", v: "", l: l, c: i - debutLigne + 1, f: i - debutLigne + 1 });
+    return jetons;
+  }
+
+  // =====================================================================================================
+  // Analyse (arbre)
+  // =====================================================================================================
+  function ensemble(txt) { var o = vide(); txt.split(" ").forEach(function (x) { o[x] = 1; }); return o; }
+  var TYPES_BASE = ensemble("int long float double decimal bool char string");
+  var TYPES_ABSENTS = ensemble("byte sbyte short ushort uint ulong object");
+  var ALIAS = vide(); ALIAS.String = "string"; ALIAS.Int32 = "int"; ALIAS.Int64 = "long"; ALIAS.Double = "double"; ALIAS.Single = "float"; ALIAS.Decimal = "decimal"; ALIAS.Boolean = "bool"; ALIAS.Char = "char";
+  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException");
+  var HORS_PROGRAMME = vide(); HORS_PROGRAMME.List = HORS_PROGRAMME.ArrayList = "une liste"; HORS_PROGRAMME.Dictionary = "un dictionnaire"; HORS_PROGRAMME.Stack = "une pile"; HORS_PROGRAMME.Queue = "une file"; HORS_PROGRAMME.HashSet = "un ensemble"; HORS_PROGRAMME.Tuple = "un tuple";
+  var MODIFS = ensemble("public private internal protected static readonly sealed abstract virtual override unsafe extern");
+
+  function Analyseur(jetons) { this.t = jetons; this.p = 0; }
+  Analyseur.prototype = {
+    j: function (k) { return this.t[Math.min(this.p + (k || 0), this.t.length - 1)]; },
+    est: function (v, k) { var x = this.j(k); return (x.k === "op" || x.k === "mot") && x.v === v; },
+    estId: function (v, k) { var x = this.j(k); return x.k === "id" && (v === undefined || x.v === v); },
+    err: function (code, msg, conseil, j) { j = j || this.j(); return new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil); },
+    prendre: function (v) { if (this.est(v)) { return this.t[this.p++]; } return null; },
+    attendre: function (v) {
+      if (this.est(v)) return this.t[this.p++];
+      var prec = this.t[Math.max(0, this.p - 1)], ici = this.j();
+      var code = { ";": "CS1002", ")": "CS1026", "}": "CS1513", "{": "CS1514" }[v] || "CS1003";
+      var conseil = { ";": "Chaque instruction se termine par un point-virgule.", ")": "Une parenthèse ouverte doit être refermée.", "}": "Chaque { doit avoir sa } : compte tes accolades.", "{": "Un bloc de code commence par une accolade {." }[v] || "";
+      if (v === ";" && ici.k === "op" && ici.v === ":") conseil = "Les deux-points ne servent qu'après case, dans ? : et dans les textes interpolés.";
+      if (v === ")" && ici.v === ";") conseil = "Il manque une parenthèse fermante avant le point-virgule.";
+      if (v === ";" && ici.v === ")") conseil = "Il y a une parenthèse fermante en trop.";
+      // Comme le vrai compilateur : l'erreur est montrée juste après le dernier mot écrit
+      throw new ErreurCs(code, "'" + v + "' attendu" + (v === ";" ? "" : "e"), prec.l, Math.max(1, prec.f - 1), prec.f + 1, conseil);
+    },
+    nom: function () {
+      var x = this.j();
+      if (x.k !== "id") throw this.err("CS1001", "Identificateur attendu", x.k === "mot" ? "« " + x.v + " » est un mot réservé de C# : choisis un autre nom." : x.k === "int" || x.k === "double" ? "Un nom ne peut pas commencer par un chiffre." : "Il manque un nom ici.");
+      this.p++; return x;
+    },
+    // --- types -------------------------------------------------------------
+    crochetsType: function (k) { // à la position k : [] ou [,] … → { txt, k }
+      var txt = "";
+      while (this.est("[", k)) { var q = k + 1, v = 0; while (this.est(",", q)) { v++; q++; } if (!this.est("]", q)) break; txt += "[" + ",".repeat(v) + "]"; k = q + 1; }
+      return { txt: txt, k: k };
+    },
+    /** Lit un type à la position courante + k sans avancer : { t, k (après) } ou null. */
+    voirType: function (k) {
+      var x = this.j(k), b = null;
+      if (x.k === "mot" && (TYPES_BASE[x.v] || TYPES_ABSENTS[x.v] || x.v === "void")) b = x.v;
+      else if (x.k === "id") {
+        if (x.v === "System" && this.est(".", k + 1)) { k += 2; x = this.j(k); if (x.k !== "id") return null; }
+        b = ALIAS[x.v] || x.v;
+        if (HORS_PROGRAMME[x.v] && this.est("<", k + 1)) return { t: b, k: k + 1, hors: x };
+      } else return null;
+      k++;
+      if (this.est("?", k)) { // string? : accepté ; int? : hors programme
+        if (b === "string" && !this.est("[", k + 1)) k++;
+        else if (x.k === "mot" && this.estId(undefined, k + 1) && (this.est("=", k + 2) || this.est(";", k + 2))) return { t: b, k: k + 1, nullable: x };
+      }
+      var cr = this.crochetsType(k);
+      k = cr.k; if (this.est("?", k) && cr.txt) k++;
+      return { t: b + cr.txt, k: k };
+    },
+    type: function () {
+      var j = this.j(), r = this.voirType(0);
+      if (!r) throw this.err("CS1031", "Type attendu", "Il faut un type ici : int, double, string, bool…");
+      this.controlerType(r, j);
+      this.p += r.k; return r.t;
+    },
+    controlerType: function (r, j) {
+      if (r.hors) throw this.err("ATELIER", "« " + r.hors.v + " » (" + HORS_PROGRAMME[r.hors.v] + ") n'est pas au programme de cette planète", "Utilise un tableau : int[] nombres = new int[10];", r.hors);
+      if (r.nullable) throw this.err("ATELIER", "Les types « " + r.t + "? » ne sont pas disponibles dans cet atelier", "Enlève le point d'interrogation.", r.nullable);
+      var b = r.t.replace(/\[.*$/, "");
+      if (TYPES_ABSENTS[b]) throw this.err("ATELIER", "Le type « " + b + " » n'est pas disponible dans cet atelier", "Utilise int (entiers), long (très grands entiers) ou double (nombres à virgule).", j);
+      if (!TYPES_BASE[b] && !TYPES_AUTRES[b] && b !== "var" && b !== "void") {
+        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var"));
+        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
+      }
+    },
+    // --- programme ---------------------------------------------------------
+    programme: function () {
+      var prog = { instr: [], classes: [] };
+      while (this.est("using") && !this.est("(", 1)) {
+        this.p++; this.prendre("static");
+        this.nom(); while (this.prendre(".")) this.nom();
+        this.attendre(";");
+      }
+      this.corpsProgramme(prog, false);
+      return prog;
+    },
+    corpsProgramme: function (prog, dansEspace) {
+      while (this.j().k !== "fin" && !(dansEspace && this.est("}"))) {
+        if (this.est("namespace")) {
+          this.p++; this.nom(); while (this.prendre(".")) this.nom();
+          if (this.prendre(";")) { this.corpsProgramme(prog, false); return; }
+          this.attendre("{"); this.corpsProgramme(prog, true); this.attendre("}"); continue;
+        }
+        var k = 0; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) k++;
+        if (this.est("class", k) || this.est("struct", k) || this.est("enum", k) || this.est("interface", k)) {
+          if (!this.est("class", k)) throw this.err("ATELIER", "« " + this.j(k).v + " » n'est pas au programme de cette planète", "", this.j(k));
+          this.p += k; prog.classes.push(this.classe()); continue;
+        }
+        if (this.est("using")) throw this.err("CS1529", "Une clause using doit précéder tous les autres éléments", "Place les lignes using tout en haut du programme.");
+        if (this.est("}")) throw this.err("CS1022", "Définition de type ou d'espace de noms, ou fin de fichier attendue", "Il y a une accolade } de trop.");
+        if (prog.classes.length) throw this.err("CS8803", "Les instructions de premier niveau doivent précéder les déclarations de types", "Place ce code avant la classe, ou dans une méthode de la classe.");
+        prog.instr.push(this.instruction());
+      }
+    },
+    classe: function () {
+      this.attendre("class"); var n = this.nom(), c = { nom: n.v, l: n.l, j: n, methodes: [], champs: [] };
+      if (this.est(":") || this.est("<")) throw this.err("ATELIER", "L'héritage et les types génériques ne sont pas au programme de cette planète", "");
+      this.attendre("{");
+      while (!this.est("}")) {
+        if (this.j().k === "fin") this.attendre("}");
+        var mods = {}; while (this.j().k === "mot" && (MODIFS[this.j().v] || this.j().v === "const")) mods[this.t[this.p++].v] = 1;
+        if (this.estId(c.nom) && this.est("(", 1)) throw this.err("ATELIER", "Les constructeurs et les objets sont au programme des 6e", "Ici, écris des méthodes static.");
+        if (this.est("class")) throw this.err("ATELIER", "Une classe dans une classe n'est pas au programme de cette planète", "Place-la en dehors, ou n'utilise qu'une seule classe.");
+        var x = this.j();
+        if ((x.k === "mot" && /^(for|foreach|while|if|do|switch|return|try|break)$/.test(x.v)) || (x.k === "id" && (this.est(".", 1) || this.est("=", 1) || this.est("(", 1)))) throw this.err("CS1519", "Jeton '" + x.v + "' non valide dans une déclaration de membre de classe", "Une instruction doit être dans une méthode, par exemple Main. Vérifie aussi que tu n'as pas fermé une accolade trop tôt.");
+        var t = this.type(), nm = this.nom();
+        if (this.est("(")) c.methodes.push(this.finMethode(t, nm, mods));
+        else {
+          if (this.est("{") || this.est("=>")) throw this.err("ATELIER", "Les propriétés sont au programme des 6e", "");
+          for (;;) { c.champs.push({ t: t, nom: nm.v, j: nm, ini: this.prendre("=") ? this.valeurInitiale() : null, stat: !!mods["static"] || !!mods["const"], cst: !!mods["const"] }); if (!this.prendre(",")) break; nm = this.nom(); }
+          this.attendre(";");
+        }
+      }
+      this.attendre("}"); this.prendre(";");
+      return c;
+    },
+    finMethode: function (t, nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: [], corps: null };
+      this.attendre("(");
+      if (!this.est(")")) do {
+        var mode = "";
+        if (this.est("ref") || this.est("out")) mode = this.t[this.p++].v;
+        if (this.est("params") || this.est("in") || this.est("this")) throw this.err("ATELIER", "« " + this.j().v + " » n'est pas disponible dans cet atelier", "");
+        if (this.estId() && (this.est(",", 1) || this.est(")", 1))) throw this.err("CS1001", "Identificateur attendu", "Chaque paramètre a un type ET un nom : int " + this.j().v + ".", this.j(1));
+        var pt = this.type(), pn = this.nom(), def = null;
+        if (this.prendre("=")) def = this.expr();
+        m.params.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
+      } while (this.prendre(","));
+      this.attendre(")");
+      if (this.prendre("=>")) { var e = this.expr(); m.corps = { k: "bloc", l: nm.l, corps: [t === "void" ? { k: "expr", e: e, l: e.l } : { k: "return", e: e, l: e.l, j: e.j }], fin: nm.l }; this.attendre(";"); return m; }
+      if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Pas de point-virgule après la ligne de titre d'une méthode : le code vient juste après, entre { et }.");
+      m.corps = this.bloc();
+      return m;
+    },
+    // --- instructions --------------------------------------------------------
+    bloc: function () {
+      var o = this.attendre("{"), b = { k: "bloc", l: o.l, corps: [] };
+      while (!this.est("}")) { if (this.j().k === "fin") this.attendre("}"); b.corps.push(this.instruction()); }
+      b.fin = this.attendre("}").l;
+      return b;
+    },
+    /** Après if, while… : une déclaration seule est refusée (CS1023), un point-virgule seul est signalé. */
+    corpsDe: function (quoi) {
+      if (this.est(";")) { var v = this.t[this.p++]; return { k: "vide", l: v.l, j: v, suspect: quoi }; }
+      var s = this.instruction();
+      if (s.k === "decl" || s.k === "fonction") throw new ErreurCs("CS1023", "L'instruction incorporée ne peut pas être une déclaration", s.l, s.j.c, s.j.f, "Entoure le code avec des accolades { }.");
+      return s;
+    },
+    estDeclaration: function () {
+      var x = this.j();
+      if (x.k === "mot" && (TYPES_BASE[x.v] || TYPES_ABSENTS[x.v] || x.v === "void")) return !this.est(".", 1);
+      if (x.k !== "id") return false;
+      var r = this.voirType(0);
+      return !!r && (!!r.hors || this.j(r.k).k === "id" || (this.j(r.k).k === "mot" && r.t === "var"));
+    },
+    instruction: function () {
+      var x = this.j(), l = x.l, s, c;
+      if (this.est("{")) return this.bloc();
+      if (this.prendre(";")) return { k: "vide", l: l, j: x };
+      if (x.k === "mot") switch (x.v) {
+        case "if":
+          this.p++; this.attendre("("); c = this.expr(); this.attendre(")");
+          s = { k: "if", l: l, j: x, c: c, alors: this.corpsDe("if"), sinon: null };
+          if (this.prendre("else")) {
+            if (this.est("(")) throw this.err("CS1002", "';' attendu", "else n'a pas de condition. Pour un nouveau test, écris else if (…).");
+            s.sinon = this.corpsDe("else");
+          }
+          return s;
+        case "else": throw this.err("CS8641", "'else' ne peut pas démarrer une instruction", "Ce else n'a pas de if. Vérifie les accolades, et qu'il n'y a pas de point-virgule après if (…).");
+        case "while": this.p++; this.attendre("("); c = this.expr(); this.attendre(")"); return { k: "while", l: l, j: x, c: c, corps: this.corpsDe("while") };
+        case "do":
+          this.p++; s = { k: "do", l: l, j: x, corps: this.corpsDe("do") };
+          if (!this.est("while")) throw this.err("CS1003", "Erreur de syntaxe, 'while' attendu", "Une boucle do se termine par while (condition);");
+          s.lc = this.j().l; this.p++; this.attendre("("); s.c = this.expr(); this.attendre(")"); this.attendre(";"); return s;
+        case "for": {
+          this.p++; this.attendre("("); s = { k: "for", l: l, j: x, ini: [], c: null, inc: [] };
+          if (!this.est(";")) { if (this.estDeclaration()) s.ini.push(this.declaration()); else do { s.ini.push(this.instrExpr()); } while (this.prendre(",")); }
+          if (this.est(",")) throw this.err("CS1002", "';' attendu", "Les trois parties du for sont séparées par des points-virgules : for (int i = 0; i < 10; i++).");
+          this.attendre(";"); if (!this.est(";")) s.c = this.expr(); this.attendre(";");
+          if (!this.est(")")) do { s.inc.push(this.instrExpr()); } while (this.prendre(","));
+          this.attendre(")"); s.corps = this.corpsDe("for"); return s;
+        }
+        case "foreach": {
+          this.p++; this.attendre("("); var t = this.type(), nm = this.nom();
+          if (!this.est("in")) throw this.err("CS1515", "'in' attendu", "foreach (int n in nombres)");
+          this.p++; var it = this.expr(); this.attendre(")");
+          return { k: "foreach", l: l, t: t, nom: nm.v, j: nm, it: it, corps: this.corpsDe("foreach") };
+        }
+        case "switch": return this.switchInstr();
+        case "break": case "continue": this.p++; this.attendre(";"); return { k: x.v, l: l, j: x };
+        case "return": this.p++; s = { k: "return", l: l, j: x, e: this.est(";") ? null : this.expr() }; this.attendre(";"); return s;
+        case "const": this.p++; s = this.declaration(true); this.attendre(";"); return s;
+        case "try": return this.essai();
+        case "throw": this.p++; s = { k: "throw", l: l, j: x, e: this.est(";") ? null : this.expr() }; this.attendre(";"); return s;
+        case "static": case "public": case "private": case "internal": case "protected": {
+          var k = 0, faux = null; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) { if (this.j(k).v !== "static") faux = faux || this.j(k); k++; }
+          if (faux) throw this.err("CS0106", "Le modificateur '" + faux.v + "' n'est pas valide pour cet élément", "Hors d'une classe, écris juste : static " + (this.j(k).v || "void") + " …", faux);
+          this.p += k; var st = this.declaration(); if (st.k !== "fonction") throw this.err("CS0106", "Le modificateur 'static' n'est pas valide pour cet élément", "static se met devant une méthode, pas devant une variable d'un programme sans classe.", x);
+          st.f.stat = true; return st;
+        }
+        case "case": case "default": throw this.err("CS1003", "Erreur de syntaxe, 'switch' attendu", "« " + x.v + " » s'écrit seulement à l'intérieur d'un switch.");
+        case "goto": throw this.err("ATELIER", "goto n'est pas disponible (et c'est mieux ainsi !)", "Utilise une boucle ou une méthode.");
+        case "class": case "struct": case "enum": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
+      }
+      if (this.estDeclaration()) { s = this.declaration(); if (s.k !== "fonction") this.attendre(";"); return s; }
+      s = this.instrExpr(); this.attendre(";"); return s;
+    },
+    valeurInitiale: function () { return this.est("{") ? this.accolades() : this.expr(); },
+    accolades: function () {
+      var o = this.attendre("{"), e = { k: "init", l: o.l, j: o, els: [] };
+      while (!this.est("}")) { e.els.push(this.valeurInitiale()); if (!this.prendre(",")) break; }
+      this.attendre("}"); return e;
+    },
+    declaration: function (cst) {
+      var j = this.j(), r = this.voirType(0);
+      if (r && !r.hors && this.j(r.k).k === "id" && this.est("(", r.k + 1)) { // méthode (fonction locale)
+        this.controlerType(r, j); this.p += r.k; var nf = this.nom();
+        return { k: "fonction", l: nf.l, j: nf, f: this.finMethode(r.t, nf, {}) };
+      }
+      var t = this.type(), d = { k: "decl", l: j.l, j: j, t: t, cst: !!cst, vars: [] };
+      if (t === "void") throw this.err("CS1547", "Le mot clé 'void' ne peut pas être utilisé dans ce contexte", "Une variable a un vrai type : int, string… void sert aux méthodes qui ne renvoient rien.", j);
+      do {
+        var n = this.nom();
+        if (this.est("[")) throw this.err("CS0650", "Déclarateur de tableau incorrect", "En C#, les crochets vont avec le type : " + t + "[] " + n.v + " = new " + t + "[5];");
+        d.vars.push({ nom: n.v, j: n, ini: this.prendre("=") ? this.valeurInitiale() : null });
+      } while (this.prendre(","));
+      return d;
+    },
+    instrExpr: function () {
+      var j = this.j(), e = this.expr();
+      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k)) {
+        var conseil = e.k === "bin" && e.op === "==" ? "== compare deux valeurs. Pour ranger une valeur dans une variable, utilise un seul =." : e.k === "membre" ? "Il manque peut-être les parenthèses : " + (e.o.nom ? e.o.nom + "." : "") + e.nom + "();" : "Cette ligne calcule quelque chose mais n'en fait rien : range le résultat dans une variable ou affiche-le.";
+        throw this.err("CS0201", "Seules les expressions d'assignation, d'appel, d'incrémentation et de décrémentation peuvent être utilisées comme instruction", conseil, j);
+      }
+      return { k: "expr", l: j.l, j: j, e: e };
+    },
+    switchInstr: function () {
+      var j = this.attendre("switch"); this.attendre("("); var e = this.expr(); this.attendre(")"); this.attendre("{");
+      var s = { k: "switch", l: j.l, j: j, e: e, sections: [] };
+      while (!this.est("}")) {
+        var sec = { l: this.j().l, j: this.j(), motifs: [], defaut: false, corps: [] };
+        while (this.est("case") || this.est("default")) {
+          if (this.prendre("default")) sec.defaut = true;
+          else { this.p++; sec.motifs.push({ m: this.motif(), garde: this.estId("when") ? (this.p++, this.expr()) : null }); }
+          if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "case et default se terminent par deux-points : case 1:");
+        }
+        if (!sec.motifs.length && !sec.defaut) { if (this.j().k === "fin") this.attendre("}"); throw this.err("CS1003", "Erreur de syntaxe, 'case' attendu", "Dans un switch, tout le code est rangé derrière un case … : ou default:"); }
+        while (!this.est("case") && !this.est("default") && !this.est("}")) { if (this.j().k === "fin") this.attendre("}"); sec.corps.push(this.instruction()); }
+        s.sections.push(sec);
+      }
+      this.attendre("}"); return s;
+    },
+    motif: function () { var a = this.motifEt(); while (this.estId("or")) { this.p++; a = { k: "ou", a: a, b: this.motifEt() }; } return a; },
+    motifEt: function () { var a = this.motifSimple(); while (this.estId("and")) { this.p++; a = { k: "et", a: a, b: this.motifSimple() }; } return a; },
+    motifSimple: function () {
+      var j = this.j();
+      if (this.estId("not")) { this.p++; return { k: "non", a: this.motifSimple() }; }
+      if (this.estId("_")) { this.p++; return { k: "tout" }; }
+      if (this.est("<") || this.est(">") || this.est("<=") || this.est(">=")) { this.p++; return { k: "rel", op: j.v, e: this.binaire(8), j: j }; }
+      return { k: "val", e: this.binaire(8), j: j };
+    },
+    essai: function () {
+      var j = this.attendre("try"), s = { k: "try", l: j.l, j: j, corps: this.bloc(), attrapes: [], fin: null };
+      while (this.est("catch")) {
+        var c = { l: this.j().l, j: this.j(), t: "Exception", nom: null }; this.p++;
+        if (this.prendre("(")) { c.j = this.j(); c.t = this.nom().v; if (c.t === "System" && this.prendre(".")) c.t = this.nom().v; if (this.estId()) { c.jn = this.nom(); c.nom = c.jn.v; } this.attendre(")"); }
+        c.corps = this.bloc(); s.attrapes.push(c);
+      }
+      if (this.prendre("finally")) s.fin = this.bloc();
+      if (!s.attrapes.length && !s.fin) throw this.err("CS1524", "catch ou finally attendu", "Un try est toujours suivi d'un bloc catch.");
+      return s;
+    },
+    // --- expressions -----------------------------------------------------------
+    expr: function () {
+      var g = this.ternaire(), x = this.j();
+      if (x.k === "op" && /^(=|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|<<=|>>=|\?\?=)$/.test(x.v)) {
+        this.p++;
+        if (x.v === "=" && (this.est("<") || this.est(">"))) throw this.err("CS1525", "Terme '" + this.j().v + "' non valide dans l'expression", "« Plus petit ou égal » s'écrit <= et « plus grand ou égal » s'écrit >=.");
+        if (this.est("{")) throw this.err("CS1525", "Terme '{' non valide dans l'expression", "La liste { … } seule ne marche qu'à la déclaration. Ici, écris : new int[] { … }.");
+        return { k: "affect", op: x.v, g: g, d: this.expr(), l: g.l, j: x };
+      }
+      if (this.est("=>")) throw this.err("ATELIER", "Les expressions lambda ( => ) ne sont pas au programme de cette planète", "« Plus grand ou égal » s'écrit >=. Pour le reste, écris une boucle ou une méthode.");
+      return g;
+    },
+    ternaire: function () {
+      var c = this.binaire(0);
+      if (this.est("?")) { var j = this.t[this.p++], a = this.expr(); if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "L'opérateur conditionnel s'écrit : condition ? siVrai : siFaux."); return { k: "cond", c: c, a: a, b: this.expr(), l: c.l, j: j }; }
+      return c;
+    },
+    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
+    binaire: function (n) {
+      if (n >= this.NIVEAUX.length) return this.unaire();
+      var g = this.binaire(n + 1), ops = this.NIVEAUX[n];
+      for (;;) {
+        var x = this.j(), op = null;
+        if (n === 8 && x.k === "op" && x.v === ">" && this.est(">", 1) && this.j(1).c === x.f) { op = ">>"; this.p++; }
+        else if ((x.k === "op" || x.k === "mot") && ops.indexOf(x.v) >= 0) op = x.v;
+        if (!op) return g;
+        this.p++;
+        if (op === "is") { g = { k: "is", e: g, m: this.motif(), l: g.l, j: x }; continue; }
+        g = { k: "bin", op: op, g: g, d: this.binaire(n + 1), l: x.l, j: x };
+      }
+    },
+    unaire: function () {
+      var x = this.j();
+      if (x.k === "op" && /^(\+|-|!|~)$/.test(x.v)) {
+        this.p++;
+        if (x.v === "!" && this.est("=")) throw this.err("CS1525", "Terme '=' non valide dans l'expression", "« Différent » s'écrit !=, sans espace.");
+        return { k: "un", op: x.v, e: this.unaire(), l: x.l, j: x };
+      }
+      if (x.k === "op" && (x.v === "++" || x.v === "--")) { this.p++; return { k: "incdec", op: x.v, avant: true, e: this.unaire(), l: x.l, j: x }; }
+      if (this.est("^")) { this.p++; return { k: "depuisFin", e: this.unaire(), l: x.l, j: x }; }
+      if (this.est("(") && this.j(1).k === "mot" && (TYPES_BASE[this.j(1).v] || TYPES_ABSENTS[this.j(1).v])) {
+        var p0 = this.p; this.p++; var r = this.voirType(0);
+        if (r && this.est(")", r.k)) { var t = this.type(); this.attendre(")"); return { k: "cast", t: t, e: this.unaire(), l: x.l, j: x }; }
+        this.p = p0;
+      }
+      return this.suffixe(this.primaire());
+    },
+    args: function (fin) {
+      var a = [];
+      if (!this.est(fin)) do {
+        var j = this.j(), mode = "", nom = "";
+        if (this.est(")") || this.est("]")) throw this.err("CS1525", "Terme '" + j.v + "' non valide dans l'expression", "Il y a une virgule de trop, ou une valeur manque.");
+        if (j.k === "id" && this.est(":", 1)) { nom = this.nom().v; this.p++; }
+        if (this.est("ref") || this.est("out")) mode = this.t[this.p++].v;
+        if (mode === "out" && this.estDeclaration()) { var t = this.type(), n = this.nom(); a.push({ mode: mode, decl: { t: t, nom: n.v, j: n }, j: j, nom: nom }); }
+        else {
+          if (!mode && fin === ")" && this.estDeclaration()) throw this.err("CS1525", "Terme '" + j.v + "' non valide dans l'expression", "À l'appel, on donne seulement les valeurs, sans leur type : " + this.j(1).v + ".");
+          a.push({ mode: mode, e: this.expr(), j: j, nom: nom });
+        }
+      } while (this.prendre(","));
+      this.attendre(fin); return a;
+    },
+    suffixe: function (e) {
+      for (;;) {
+        var x = this.j();
+        if (this.est(".")) { this.p++; var n = this.nom(); e = { k: "membre", o: e, nom: n.v, l: n.l, j: n }; }
+        else if (this.est("(")) { this.p++; e = { k: "appel", f: e, args: this.args(")"), l: x.l, j: e.j || x }; }
+        else if (this.est("[")) { this.p++; if (this.est("]")) throw this.err("CS0443", "Erreur de syntaxe ; valeur attendue", "Entre les crochets, donne l'indice de la case : t[0]."); e = { k: "index", o: e, i: this.args("]"), l: x.l, j: x }; }
+        else if (this.est("++") || this.est("--")) { this.p++; e = { k: "incdec", op: x.v, avant: false, e: e, l: x.l, j: x }; }
+        else if (this.est("!") && /^[);.,]$/.test(this.j(1).v)) this.p++; // ReadLine()!
+        else if (this.est("switch") && this.est("{", 1)) e = this.switchExpr(e);
+        else return e;
+      }
+    },
+    switchExpr: function (e) {
+      var j = this.attendre("switch"); this.attendre("{"); var s = { k: "switchExpr", e: e, bras: [], l: j.l, j: j };
+      while (!this.est("}")) { var m = this.motif(), g = this.estId("when") ? (this.p++, this.expr()) : null; this.attendre("=>"); s.bras.push({ m: m, garde: g, e: this.expr() }); if (!this.prendre(",")) break; }
+      this.attendre("}"); return s;
+    },
+    primaire: function () {
+      var x = this.j();
+      switch (x.k) {
+        case "int": case "long": case "double": case "float": case "decimal": case "char": this.p++; return { k: "lit", t: x.k, v: x.v, l: x.l, j: x };
+        case "str": this.p++; return { k: "lit", t: "string", v: x.v, l: x.l, j: x };
+        case "interp":
+          this.p++;
+          return { k: "interp", l: x.l, j: x, parties: x.parties.map(function (p) {
+            if (p.jetons === undefined) return p;
+            var a = new Analyseur(p.jetons), e = a.expr();
+            if (a.j().k !== "fin") throw a.err("CS8361", "Un caractère est en trop dans les accolades du texte interpolé", "Entre { et }, écris une seule variable ou un seul calcul (un ? : se met entre parenthèses).");
+            return { e: e, align: p.align, format: p.format };
+          }) };
+        case "id":
+          this.p++;
+          if (HORS_PROGRAMME[x.v] && this.est("<")) this.controlerType({ hors: x });
+          return { k: "nom", nom: x.v, l: x.l, j: x };
+        case "mot":
+          if (x.v === "true" || x.v === "false") { this.p++; return { k: "lit", t: "bool", v: x.v === "true", l: x.l, j: x }; }
+          if (x.v === "null") { this.p++; return { k: "lit", t: "null", v: null, l: x.l, j: x }; }
+          if (TYPES_BASE[x.v] && this.est(".", 1)) { this.p++; return { k: "nom", nom: x.v, l: x.l, j: x }; }
+          if (x.v === "new") return this.nouveau();
+          if (x.v === "this" || x.v === "base") throw this.err("ATELIER", "« " + x.v + " » sert aux objets : c'est au programme des 6e", "");
+          if (TYPES_BASE[x.v]) throw this.err("CS1525", "Terme '" + x.v + "' non valide dans l'expression", "Un type ne s'écrit que quand on crée la variable. Ensuite, on utilise juste son nom.");
+          break;
+        case "op":
+          if (x.v === "(") { this.p++; var e = this.expr(); if (this.est(",")) throw this.err("ATELIER", "Les tuples (a, b) ne sont pas au programme de cette planète", ""); this.attendre(")"); return { k: "paren", e: e, l: x.l, j: x }; }
+          if (x.v === "[") { this.p++; var c = { k: "init", l: x.l, j: x, els: [] }; while (!this.est("]")) { c.els.push(this.expr()); if (!this.prendre(",")) break; } this.attendre("]"); return c; }
+          if (x.v === "=") throw this.err("CS1525", "Terme '=' non valide dans l'expression", "Vérifie l'opérateur : ==, <=, >=, != s'écrivent sans espace et dans cet ordre.");
+      }
+      throw this.err("CS1525", x.k === "fin" ? "Expression attendue" : "Terme '" + (x.v || "") + "' non valide dans l'expression", x.v === ")" || x.v === ";" ? "Il manque une valeur juste avant." : "");
+    },
+    nouveau: function () {
+      var j = this.attendre("new"), e = { k: "nouveau", l: j.l, j: j, t: null, dims: null, init: null, args: null };
+      if (this.prendre("(")) { e.args = this.args(")"); return e; }
+      if (this.est("[")) { // new[] { … }
+        var cr = this.crochetsType(0); if (!cr.txt) throw this.err("CS1031", "Type attendu", "new int[5]"); this.p += cr.k; e.deduit = cr.txt; e.init = this.accolades(); return e;
+      }
+      var jt = this.j(), r = this.voirType(0);
+      if (!r) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "");
+      if (r.hors) this.controlerType(r, jt);
+      var base = r.t.replace(/\[.*$/, "");
+      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base]) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
+      this.controlerType({ t: base }, jt);
+      this.p += r.k;
+      if (r.t !== base) { e.t = r.t; if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "Donne la taille : new int[5], ou les valeurs : new int[] { 1, 2, 3 }."); e.init = this.accolades(); return e; }
+      if (this.prendre("[")) {
+        e.dims = []; do { e.dims.push(this.expr()); } while (this.prendre(",")); this.attendre("]");
+        var c2 = this.crochetsType(0); this.p += c2.k;
+        e.t = base + "[" + ",".repeat(e.dims.length - 1) + "]" + c2.txt;
+        if (this.est("{")) e.init = this.accolades();
+        return e;
+      }
+      if (this.prendre("(")) { e.t = base; e.args = this.args(")"); return e; }
+      throw this.err("CS1526", "Une expression new exige () ou [] après le type", base === "Random" ? "new Random()" : "new " + base + "[5]");
+    },
+  };
+  function analyser(source) { return new Analyseur(decouper(source)).programme(); }
+
+  // =====================================================================================================
+  // Valeurs : nombres, decimal, textes (culture fr-BE)
+  // =====================================================================================================
+  var MAX_LONG = BigInt("9223372036854775807"), B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B10 = BigInt(10);
+  var GROUPE = "\u202f";
+  function p10(n) { return B10 ** BigInt(n); }
+  function Dec(m, s) { this.m = m; this.s = s; } // m × 10^-s
+  function absB(b) { return b < B0 ? -b : b; }
+  function decDe(txt) {
+    var x = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(String(txt)), e = x[4] ? Number(x[4]) : 0, f = x[3] || "";
+    var m = BigInt((x[2] || "0") + f), s = f.length - e;
+    if (s < 0) { m = m * p10(-s); s = 0; }
+    return decBorner(new Dec(x[1] === "-" ? -m : m, s));
+  }
+  function decBorner(d) { while (d.s > 28 || (d.s > 0 && absB(d.m) >= p10(29))) d = decArrondi(d, d.s - 1, false); if (absB(d.m) >= p10(29)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un Decimal."); return d; }
+  function decArrondi(d, n, loin) { // n décimales ; loin de zéro ou vers le pair
+    if (d.s <= n) return d;
+    var f = p10(d.s - n), a = absB(d.m), q = a / f, r = (a % f) * B2;
+    if (r > f || (r === f && (loin || q % B2 === B1))) q += B1;
+    return new Dec(d.m < B0 ? -q : q, n);
+  }
+  function decAligner(a, b) { var s = Math.max(a.s, b.s); return [a.m * p10(s - a.s), b.m * p10(s - b.s), s]; }
+  function decOp(op, a, b) {
+    if (op === "*") return decBorner(new Dec(a.m * b.m, a.s + b.s));
+    if (op === "/" || op === "%") {
+      if (b.m === B0) throw divZero();
+      if (op === "%") { var y = decAligner(a, b); return new Dec(y[0] % y[1], y[2]); }
+      var r = decBorner(new Dec(a.m * p10(30 + b.s) / b.m, a.s + 30)), mini = Math.max(0, a.s - b.s);
+      while (r.s > mini && r.m % B10 === B0) r = new Dec(r.m / B10, r.s - 1);
+      return r;
+    }
+    var x = decAligner(a, b); return decBorner(new Dec(op === "+" ? x[0] + x[1] : x[0] - x[1], x[2]));
+  }
+  function decCmp(a, b) { var x = decAligner(a, b); return x[0] < x[1] ? -1 : x[0] > x[1] ? 1 : 0; }
+  function decTexte(d) { // point décimal
+    var a = absB(d.m).toString(); if (d.s) { while (a.length <= d.s) a = "0" + a; a = a.slice(0, -d.s) + "." + a.slice(-d.s); }
+    return (d.m < B0 ? "-" : "") + a;
+  }
+  function decNombre(d) { return Number(decTexte(d)); }
+  function divZero() { return new ExceptionCs("DivideByZeroException", "Tentative de division par zéro.", "Un entier ne se divise pas par 0 : teste le diviseur avec un if avant de calculer."); }
+
+  function virgule(s) { return s.replace(".", ","); }
+  function texteDouble(v, float) {
+    if (v !== v) return "NaN"; if (v === Infinity) return "∞"; if (v === -Infinity) return "-∞";
+    if (Object.is(v, -0)) return "-0";
+    var s = String(v), a = Math.abs(v);
+    if (float) { for (var p = 1; p <= 9; p++) { s = v.toPrecision(p); if (Math.fround(Number(s)) === v) break; } s = String(Number(s)); }
+    if (a >= (float ? 1e8 : 1e15) || (a < 1e-4 && a > 0)) { // notation E+16 de .NET
+      var x = Number(s).toExponential().split("e"), e = Number(x[1]);
+      return virgule(x[0]) + "E" + (e < 0 ? "-" : "+") + (Math.abs(e) < 10 ? "0" : "") + Math.abs(e);
+    }
+    return virgule(s);
+  }
+  var NOMS_NET = { "int": "Int32", "long": "Int64", "double": "Double", "float": "Single", "decimal": "Decimal", "bool": "Boolean", "char": "Char", "string": "String" };
+  function texteDe(t) { // t : type → fonction valeur → texte
+    switch (t) {
+      case "int": return String;
+      case "long": return function (v) { return v.toString(); };
+      case "double": return function (v) { return texteDouble(v, false); };
+      case "float": return function (v) { return texteDouble(v, true); };
+      case "decimal": return function (v) { return virgule(decTexte(v)); };
+      case "bool": return function (v) { return v ? "True" : "False"; };
+      case "char": return function (v) { return String.fromCharCode(v); };
+      case "string": case "null": case "ConsoleColor": case "erreur": case "?": return function (v) { return v === null || v === undefined ? "" : String(v); };
+      case "Exception": return function (v) { return "System." + v.nom + ": " + v.message; };
+    }
+    var crochet = t.indexOf("["), aff = "System." + (crochet > 0 ? (NOMS_NET[t.slice(0, crochet)] || t.slice(0, crochet)) + t.slice(crochet) : t);
+    return function (v) { return v === null ? "" : aff; };
+  }
+  function grouper(ent) { return ent.replace(/\B(?=(\d{3})+(?!\d))/g, GROUPE); }
+  function fixe(v, t, n) { // valeur absolue arrondie à n décimales, point décimal, sans signe
+    if (t === "decimal") { var d = decArrondi(v, n, true), s = decTexte(new Dec(absB(d.m), d.s)); if (d.s < n) s = (d.s ? s : s + ".") + "0".repeat(n - d.s); return s; }
+    if (t === "int" || t === "long") return absB(BigInt(v)).toString() + (n ? "." + "0".repeat(n) : "");
+    var a = Math.abs(v); return a < 1e21 ? a.toFixed(Math.min(n, 100)) : BigInt(a).toString() + (n ? "." + "0".repeat(n) : "");
+  }
+  function formater(v, t, f) {
+    if (!f || !numerique(t) || t === "char") return texteDe(t)(v);
+    if ((t === "double" || t === "float") && !isFinite(v)) return texteDe(t)(v);
+    var m = /^([A-Za-z])(\d{0,2})$/.exec(f), neg = t === "decimal" ? v.m < B0 : v < 0, s, n, entier = t === "int" || t === "long";
+    function signe(txt) { return (neg && /[1-9]/.test(txt) ? "-" : "") + txt; }
+    function milliers(x) { x = x.split("."); return grouper(x[0]) + (x[1] ? "," + x[1] : ""); }
+    if (m) {
+      var k = m[1].toUpperCase(); n = m[2] === "" ? -1 : Number(m[2]);
+      if (k === "F") return signe(virgule(fixe(v, t, n < 0 ? 2 : n)));
+      if (k === "N") return signe(milliers(fixe(v, t, n < 0 ? 2 : n)));
+      if (k === "C") return signe(milliers(fixe(v, t, n < 0 ? 2 : n))) + "\u00a0€";
+      if (k === "P") return signe(milliers(t === "decimal" ? fixe(decOp("*", v, decDe("100")), t, n < 0 ? 2 : n) : fixe(Number(v) * 100, "double", n < 0 ? 2 : n))) + "\u00a0%";
+      if (k === "D" && entier) { s = absB(BigInt(v)).toString(); while (s.length < n) s = "0" + s; return (neg ? "-" : "") + s; }
+      if (k === "X" && entier) { s = (t === "int" ? BigInt(v >>> 0) : BigInt.asUintN(64, v)).toString(16); while (s.length < n) s = "0" + s; return m[1] === "X" ? s.toUpperCase() : s; }
+      if (k === "G") return texteDe(t)(v);
+      if (k === "E") { var x = Number(t === "decimal" ? decNombre(v) : v).toExponential(n < 0 ? 6 : n).split("e"), e = Number(x[1]), ae = String(Math.abs(e)); while (ae.length < 3) ae = "0" + ae; return virgule(x[0]) + m[1] + (e < 0 ? "-" : "+") + ae; }
+      throw new ExceptionCs("FormatException", "Spécificateur de format non valide.", "Formats utiles : F2 (2 décimales), N2 (avec séparateur de milliers), D3 (3 chiffres), C (euros), P0 (pourcentage).");
+    }
+    // Format personnalisé : 0.00, #,##0.0, 000…
+    var pm = /^([^0#.,]*)([0#,]*)(?:\.([0#]*))?([^0#]*)$/.exec(f);
+    if (!pm) return f;
+    var ent = pm[2], dec = pm[3] || "", p100 = /%/.test(pm[1] + pm[4]);
+    s = (p100 ? (t === "decimal" ? fixe(decOp("*", v, decDe("100")), t, dec.length) : fixe(Number(v) * 100, "double", dec.length)) : fixe(v, t, dec.length)).split(".");
+    var frac = s[1] || "", gard = dec.lastIndexOf("0") + 1; while (frac.length > gard && frac[frac.length - 1] === "0") frac = frac.slice(0, -1);
+    var minE = ent.replace(/[^0]/g, "").length, e0 = s[0] === "0" && minE === 0 ? "" : s[0]; while (e0.length < minE) e0 = "0" + e0;
+    if (ent.indexOf(",") > 0) e0 = grouper(e0);
+    var corps = e0 + (frac ? "," + frac : "");
+    return (neg && /[1-9]/.test(corps) ? "-" : "") + pm[1] + corps + pm[4];
+  }
+  function lireEntier(s, t) {
+    var x = /^\s*([+-]?\d+)\s*$/.exec(s);
+    if (!x) return null;
+    var b = BigInt(x[1].replace("+", "")), max = t === "int" ? BigInt(2147483647) : MAX_LONG;
+    if (b > max || b < -max - B1) return "trop";
+    return t === "int" ? Number(b) : b;
+  }
+  function lireReel(s, t) {
+    var x = String(s).trim().replace(/[\u202f\u00a0 ](?=\d)/g, "");
+    if (!/^[+-]?(\d+(,\d*)?|,\d+)([eE][+-]?\d+)?$/.test(x) || (t === "decimal" && /e/i.test(x))) return null;
+    x = x.replace(",", ".").replace(/^\+/, "");
+    return t === "decimal" ? decDe(x) : t === "float" ? Math.fround(Number(x)) : Number(x);
+  }
+  function formatFaux(s, conseil) { return new ExceptionCs("FormatException", "Le format de la chaîne d'entrée '" + s + "' est incorrect.", conseil); }
+  function lireValeur(s, t) { // Parse : lève l'exception du vrai .NET
+    var v;
+    if (s === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null.");
+    if (t === "int" || t === "long") {
+      v = lireEntier(s, t);
+      if (v === "trop") throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un " + NOMS_NET[t] + ".");
+      if (v === null) throw formatFaux(s, /^\s*[+-]?\d+[.,]\d+\s*$/.test(s) ? "« " + s + " » est un nombre à virgule : lis-le avec double.Parse." : t + ".Parse ne comprend que des nombres entiers. Pour vérifier la saisie sans planter : " + t + ".TryParse.");
+      return v;
+    }
+    if (t === "bool") { if (/^\s*true\s*$/i.test(s)) return true; if (/^\s*false\s*$/i.test(s)) return false; throw formatFaux(s, "Un bool se tape True ou False."); }
+    if (t === "char") { if (s.length === 1) return s.charCodeAt(0); throw new ExceptionCs("FormatException", "La chaîne doit contenir exactement un caractère."); }
+    v = lireReel(s, t);
+    if (v === null) throw formatFaux(s, /^\s*[+-]?\d+\.\d+\s*$/.test(s) ? "Au clavier, sur un PC en français, on tape une VIRGULE : " + s.trim().replace(".", ",") + ". Le point ne sert que dans le code." : "Ce texte n'est pas un nombre.");
+    return v;
+  }
+
+  function Tableau(el, dims, a) { this.el = el; this.d = dims; this.a = a; }
+  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : null; }
+  function estTab(t) { return t.charAt(t.length - 1) === "]"; }
+  function elem(t) { var a = t.indexOf("["), b = t.indexOf("]"); return t.slice(0, a) + t.slice(b + 1); }
+  function rang(t) { return t.indexOf("]") - t.indexOf("["); }
+  function tabDe(t) { var a = t.indexOf("["); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
+  function horsLimites(i, t, d) {
+    var n = t.d[d];
+    return new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "Indice " + i + " demandé" + (t.d.length > 1 ? (d === 0 ? " pour la ligne" : d === 1 ? " pour la colonne" : "") : "") + ", mais " + (n ? "les indices vont de 0 à " + (n - 1) : "le tableau est vide") + ".");
+  }
+  function nulRef() { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
+
+  // =====================================================================================================
+  // Types : conversions
+  // =====================================================================================================
+  var RANG_NUM = { "char": 0, "int": 1, "long": 2, "float": 3, "double": 4, "decimal": 5 };
+  function numerique(t) { return RANG_NUM[t] !== undefined; }
+  /** Coût de la conversion implicite de → vers (0 = même type), -1 = impossible. */
+  function implicite(de, vers) {
+    if (de === vers || de === "erreur" || vers === "erreur") return 0;
+    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" ? 1 : -1;
+    if (numerique(de) && numerique(vers)) {
+      if (vers === "char") return -1;
+      if (vers === "decimal") return de === "char" || de === "int" || de === "long" ? 6 : -1;
+      if (de === "decimal") return -1;
+      return RANG_NUM[vers] > RANG_NUM[de] ? RANG_NUM[vers] - RANG_NUM[de] : -1;
+    }
+    return -1;
+  }
+  function convertisseur(de, vers) { // conversion de valeur (implicite ou cast) ; null = rien à faire
+    if (de === vers || !numerique(de) || !numerique(vers)) return null;
+    if (vers === "decimal") {
+      if (de === "long") return function (v) { return new Dec(v, 0); };
+      if (de === "double" || de === "float") return function (v) { if (!isFinite(v)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un Decimal."); return decDe(String(Number(v.toPrecision(de === "float" ? 7 : 15)))); };
+      return function (v) { return new Dec(BigInt(v), 0); };
+    }
+    if (de === "decimal") {
+      var entiere = function (v) { return v.m / p10(v.s); };
+      if (vers === "long") return entiere;
+      if (vers === "int") return function (v) { return Number(BigInt.asIntN(32, entiere(v))); };
+      if (vers === "char") return function (v) { return Number(BigInt.asUintN(16, entiere(v))); };
+      return vers === "float" ? function (v) { return Math.fround(decNombre(v)); } : decNombre;
+    }
+    if (vers === "long") return de === "int" || de === "char" ? function (v) { return BigInt(v); } : function (v) { return isFinite(v) ? BigInt.asIntN(64, BigInt(Math.trunc(v))) : -MAX_LONG - B1; };
+    if (de === "long") {
+      if (vers === "int") return function (v) { return Number(BigInt.asIntN(32, v)); };
+      if (vers === "char") return function (v) { return Number(BigInt.asUintN(16, v)); };
+      return vers === "float" ? function (v) { return Math.fround(Number(v)); } : Number;
+    }
+    if (vers === "int") return de === "char" ? null : function (v) { return v !== v ? 0 : v >= 2147483647 ? 2147483647 : v <= -2147483648 ? -2147483648 : Math.trunc(v) | 0; };
+    if (vers === "char") return function (v) { return Math.trunc(v) & 65535; };
+    if (vers === "float") return Math.fround;
+    return null; // int, char, float → double
+  }
+
+  // =====================================================================================================
+  // Compilation : vérification des types et production de fonctions JavaScript (fermetures)
+  // =====================================================================================================
+  var NORMAL = 0, COUPE = 1, SUITE = 2, RETOUR = 3;
+  var COULEURS = ["Black", "DarkBlue", "DarkGreen", "DarkCyan", "DarkRed", "DarkMagenta", "DarkYellow", "Gray", "DarkGray", "Blue", "Green", "Cyan", "Red", "Magenta", "Yellow", "White"];
+  var CLASSES_CONNUES = ["Console", "Math", "Convert", "Array", "Random", "ConsoleColor", "Thread", "Environment", "MidpointRounding", "string", "char", "int", "long", "double", "float", "decimal", "bool", "String"];
+  var RIEN = function () { return null; };
+
+  // Variables assignées à cet endroit du programme (pour CS0165) ; « mort » = endroit jamais atteint
+  function Etat(s, mort) { this.s = s; this.mort = !!mort; }
+  function mortE() { return new Etat(new Set(), true); }
+  function copieE(e) { return new Etat(new Set(e.s), e.mort); }
+  function joindre(a, b) { if (a.mort) return copieE(b); if (b.mort) return copieE(a); var s = new Set(); a.s.forEach(function (x) { if (b.s.has(x)) s.add(x); }); return new Etat(s, false); }
+
+  function Contexte(parent, nom, retour) { this.parent = parent; this.nom = nom; this.retour = retour; this.portees = []; this.nb = 0; this.sorties = []; this.toutes = []; this.meth = null; }
+  function Portee() { this.v = vide(); this.enfants = vide(); this.m = vide(); this.futur = vide(); }
+
+  function Compilateur(m) {
+    this.m = m; this.erreurs = []; this.avert = []; this.ids = 0; this.classes = vide(); this.classe = null; this.ctx = null; this.fl = new Etat(new Set(), false);
+    this.compte = {}; this.boucles = 0; this.toutesMethodes = [];
+  }
+  Compilateur.prototype = {
+    n: function (k) { this.compte[k] = (this.compte[k] || 0) + 1; },
+    err: function (code, msg, j, conseil) {
+      j = j || { l: 0, c: 0, f: 0 };
+      if (!this.erreurs.some(function (e) { return e.ligne === j.l && e.code === code && e.message === msg; })) this.erreurs.push(new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil));
+      return { t: "erreur", f: RIEN };
+    },
+    warn: function (code, msg, j, conseil) { this.avert.push(new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil)); },
+
+    // ---------------------------------------------------------------- programme
+    programme: function (prog) {
+      var self = this, m = this.m, principale = null;
+      prog.classes.forEach(function (c) {
+        if (self.classes[c.nom]) self.err("CS0101", "L'espace de noms contient déjà une définition pour '" + c.nom + "'", c.j);
+        var k = self.classes[c.nom] = { nom: c.nom, methodes: vide(), champs: vide() };
+        c.champs.forEach(function (ch) {
+          if (k.champs[ch.nom]) self.err("CS0102", "Le type '" + c.nom + "' contient déjà une définition pour '" + ch.nom + "'", ch.j);
+          k.champs[ch.nom] = { nom: ch.nom, t: ch.t, stat: ch.stat, cst: undefined, estCst: ch.cst, case: m.nbChamps++, ast: ch, lu: true };
+        });
+      });
+      this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { self.declarerMethode(self.classes[c.nom].methodes, a, self.classes[c.nom]); }); });
+      Object.keys(this.classes).forEach(function (cn) {
+        self.classe = self.classes[cn];
+        Object.keys(self.classe.champs).forEach(function (n) {
+          var ch = self.classe.champs[n], d = valeurDefaut(ch.t), ini = ch.ast.ini;
+          self.ctx = new Contexte(null, cn, "void"); self.ctx.portees.push(new Portee()); self.fl = new Etat(new Set(), false);
+          var e = ini ? self.vers(self.ex(ini, ch.t), ch.t, ini) : null;
+          if (ch.estCst) { if (!e || (e.cst === undefined && e.t !== "erreur")) self.err("CS0133", "L'expression assignée à '" + n + "' doit être une constante", ch.ast.j); else ch.cst = e.cst; }
+          m.initChamps.push(function () { m.champs[ch.case] = e ? e.f({ v: [], p: null }) : d; });
+        });
+      });
+      this.classe = null; this.ctx = null;
+      if (prog.instr.length) {
+        principale = { nom: "<Main>", nomAff: "<Main>", params: [], t: "void", corps: { k: "bloc", l: 1, corps: prog.instr, fin: 0 }, stat: true };
+        this.compilerCorps(principale, null);
+      } else {
+        var mains = [], mal = null;
+        Object.keys(this.classes).forEach(function (cn) { mains = mains.concat(self.classes[cn].methodes.Main || []); });
+        if (!mains.length) {
+          prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { if (a.nom.toLowerCase() === "main") mal = a; }); });
+          this.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", mal ? mal.j : { l: 1, c: 1, f: 2 }, mal ? "Main prend une majuscule." : "Écris des instructions, ou une méthode static void Main().");
+        } else { principale = mains[0]; if (!principale.stat) this.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", principale.j, "Ajoute static devant void Main()."); }
+      }
+      m.principale = principale;
+      Object.keys(this.classes).forEach(function (cn) {
+        self.classe = self.classes[cn];
+        Object.keys(self.classe.methodes).forEach(function (n) { self.classe.methodes[n].forEach(function (x) { self.compilerCorps(x, null); }); });
+      });
+      m.methodes = this.toutesMethodes;
+    },
+    declarerMethode: function (table, a, cl) {
+      var self = this, x = { nom: a.nom, nomAff: a.nom, j: a.j, t: a.t, params: a.params, corps: a.corps, stat: a.stat, cl: cl, f: null };
+      if (a.t === "var") this.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", a.j, "Une méthode annonce son vrai type de retour : int, string, bool… ou void.");
+      var l = table[a.nom] = table[a.nom] || [], vuDef = false;
+      if (l.some(function (y) { return y.params.length === x.params.length && y.params.every(function (p, i) { return p.t === x.params[i].t; }); })) this.err("CS0111", "Une méthode appelée '" + a.nom + "' avec les mêmes types de paramètres est déjà définie", a.j, "Donne un autre nom à l'une des deux.");
+      x.params.forEach(function (p) {
+        if (p.def) { vuDef = true; var e = self.ex(p.def, p.t), v = self.vers(e, p.t, p.def); if (v.t !== "erreur" && v.cst === undefined && e.t !== "null") self.err("CS1736", "La valeur par défaut du paramètre '" + p.nom + "' doit être une constante", p.j); p.valDef = v.f; }
+        else if (vuDef) self.err("CS1737", "Les paramètres facultatifs doivent apparaître après tous les paramètres obligatoires", p.j);
+        if (p.t === "var" || p.t === "void") self.err("CS0825", "Un paramètre doit avoir un vrai type", p.j, "Par exemple int " + p.nom + ".");
+      });
+      l.push(x); this.toutesMethodes.push(x);
+      if (a.nom !== "Main") { this.n("methode"); this.n("methode:" + a.nom); this.n(a.t === "void" ? "procedure" : "fonction"); if (a.params.length) this.n("methode-params"); }
+      return x;
+    },
+    signature: function (x) { return x.nom + "(" + x.params.map(function (p) { return (p.mode ? p.mode + " " : "") + p.t; }).join(", ") + ")"; },
+    compilerCorps: function (meth, ctxParent) {
+      var self = this, ancCtx = this.ctx, ancFl = this.fl, ancB = this.boucles, ctx = this.ctx = new Contexte(ctxParent, meth.nomAff, meth.t);
+      this.fl = new Etat(new Set(), false); this.boucles = 0;
+      ctx.portees.push(new Portee()); ctx.meth = meth;
+      meth.params.forEach(function (p) {
+        var v = self.declarer(p.nom, p.t, p.j); v.ref = p.mode; v.lu = true; p.v = v;
+        if (p.mode !== "out") self.fl.s.add(v.id);
+      });
+      meth.f = this.enchainer(this.suite(meth.corps.corps));
+      if (!this.fl.mort) {
+        if (meth.t !== "void") this.err("CS0161", "'" + this.signature(meth) + "' : les chemins du code ne retournent pas tous une valeur", meth.j, "Cette méthode annonce " + meth.t + " : elle doit renvoyer une valeur avec return dans TOUS les cas (pense au else).");
+        meth.params.forEach(function (p) { if (p.mode === "out" && !self.fl.s.has(p.v.id)) self.err("CS0177", "Le paramètre de sortie '" + p.nom + "' doit être assigné avant que le contrôle quitte la méthode", meth.j); });
+      }
+      ctx.toutes.forEach(function (v) { if (!v.lu) self.warn(v.assigne ? "CS0219" : "CS0168", "La variable '" + v.nom + "' est " + (v.assigne ? "assignée, mais sa valeur n'est jamais utilisée" : "déclarée, mais jamais utilisée"), v.j); });
+      meth.ctx = ctx; meth.vars = ctx.toutes;
+      this.ctx = ancCtx; this.fl = ancFl; this.boucles = ancB;
+    },
+
+    // ---------------------------------------------------------------- variables
+    declarer: function (nom, t, j) {
+      var ctx = this.ctx, p = ctx.portees, der = p[p.length - 1], i;
+      if (der.v[nom]) this.err("CS0128", "Une variable locale nommée '" + nom + "' est déjà définie dans cette étendue", j, "Pour changer sa valeur, n'écris pas son type : " + nom + " = …;");
+      else {
+        for (i = 0; i < p.length - 1; i++) if (p[i].v[nom]) { this.err("CS0136", "Une variable locale nommée '" + nom + "' ne peut pas être déclarée ici : ce nom est déjà utilisé dans une étendue englobante", j, "Choisis un autre nom, ou enlève le type pour réutiliser la variable existante."); break; }
+        if (der.enfants[nom]) this.err("CS0136", "Une variable locale nommée '" + nom + "' ne peut pas être déclarée ici : ce nom est aussi déclaré dans le bloc qui l'entoure", der.enfants[nom], "Donne des noms différents, ou déclare la variable une seule fois avant le bloc.");
+      }
+      var v = { nom: nom, t: t, etage: p.length, case: ctx.nb++, id: ++this.ids, j: j, lu: false, assigne: false };
+      der.v[nom] = v; ctx.toutes.push(v);
+      for (i = 0; i < p.length - 1; i++) if (!p[i].enfants[nom]) p[i].enfants[nom] = j;
+      return v;
+    },
+    chercher: function (nom) {
+      for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].v[nom]) return { v: c.portees[i].v[nom], prof: prof };
+      if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
+      return null;
+    },
+    methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
+      for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
+      if (this.classe && this.classe.methodes[nom]) return { l: this.classe.methodes[nom], prof: -1 };
+      return null;
+    },
+    noms: function (quoi) { // noms visibles : "v" (variables) ou "m" (méthodes)
+      var r = []; for (var c = this.ctx; c; c = c.parent) c.portees.forEach(function (p) { r = r.concat(Object.keys(p[quoi])); });
+      return this.classe ? r.concat(Object.keys(quoi === "v" ? this.classe.champs : this.classe.methodes)) : r;
+    },
+    /** Regarde un nom dans une autre classe : change le contexte le temps de f. */
+    dansClasse: function (cl, f) {
+      var a = this.classe, c = this.ctx, e = this.fl; this.classe = cl; this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      try { return f.call(this); } finally { this.classe = a; this.ctx = c; this.fl = e; }
+    },
+
+    // ---------------------------------------------------------------- instructions
+    pas: function (l, f) {
+      var m = this.m, ctx = this.ctx, vis = null;
+      if (this.enTete) return f; // départ d'un for : même étape que son premier test
+      if (m.trace) {
+        vis = []; ctx.portees.forEach(function (p) { Object.keys(p.v).forEach(function (n) { vis.push(p.v[n]); }); });
+        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.noter(l, fr, vis, ctx); return f(fr); };
+      }
+      return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; return f(fr); };
+    },
+    entrer: function () { this.ctx.portees.push(new Portee()); },
+    sortir: function () { this.ctx.portees.pop(); },
+    suite: function (instrs) { // suite d'instructions (fonctions locales déclarées d'abord, compilées à la fin)
+      var self = this, port = this.ctx.portees[this.ctx.portees.length - 1], locales = [], averti = false, corps = [];
+      instrs.forEach(function (s) { if (s.k === "decl") s.vars.forEach(function (v) { port.futur[v.nom] = v.j; }); });
+      instrs.forEach(function (s) {
+        if (s.k !== "fonction") return;
+        if (port.m[s.f.nom]) self.err("CS0128", "Une fonction locale nommée '" + s.f.nom + "' est déjà définie dans cette étendue", s.j, "Deux méthodes ne peuvent pas porter le même nom ici. (Dans une classe, la surcharge est permise.)");
+        else locales.push(self.declarerMethode(port.m, s.f, null));
+      });
+      instrs.forEach(function (s) {
+        if (s.k === "fonction") return;
+        if (self.fl.mort && !averti && s.k !== "vide") { averti = true; self.warn("CS0162", "Code inaccessible détecté", s.j || { l: s.l, c: 1, f: 2 }, "Cette ligne ne sera jamais exécutée."); }
+        corps.push(self.instr(s));
+      });
+      locales.forEach(function (x) { self.compilerCorps(x, self.ctx); });
+      return corps;
+    },
+    enchainer: function (l) {
+      if (l.length === 1) return l[0];
+      if (l.length === 2) { var a = l[0], b = l[1]; return function (fr) { return a(fr) || b(fr); }; }
+      return function (fr) { for (var i = 0; i < l.length; i++) { var r = l[i](fr); if (r) return r; } return NORMAL; };
+    },
+    bloc: function (b) { this.entrer(); var r = this.enchainer(this.suite(b.corps)); this.sortir(); return r; },
+    corpsSeul: function (s) { // corps de if, while… (sa propre étendue)
+      if (s.k === "vide" && /^(if|while|for|foreach)$/.test(s.suspect || "")) this.warn("CS0642", "Instruction vide peut-être erronée", s.j, "Ce point-virgule termine le " + s.suspect + " tout de suite : le bloc qui suit n'en dépend plus. Enlève-le.");
+      this.entrer(); var f = this.instr(s); this.sortir(); return f;
+    },
+    condition: function (e, quoi) { // expression booléenne : { f, vrai, faux (états), cst }
+      while (e.k === "paren") e = e.e;
+      if (e.k === "un" && e.op === "!") { this.n("!"); var c = this.condition(e.e, "op!"), g = c.f; return { f: function (fr) { return !g(fr); }, vrai: c.faux, faux: c.vrai, cst: c.cst === undefined ? undefined : !c.cst }; }
+      if (e.k === "bin" && (e.op === "&&" || e.op === "||")) {
+        this.n(e.op);
+        var et = e.op === "&&", a = this.condition(e.g, "op" + e.op); this.fl = copieE(et ? a.vrai : a.faux);
+        var b = this.condition(e.d, "op" + e.op), fa = a.f, fb = b.f, cst;
+        if (a.cst === !et) cst = !et; else if (a.cst === et && b.cst !== undefined) cst = b.cst;
+        return et ? { f: function (fr) { return fa(fr) && fb(fr); }, vrai: b.vrai, faux: joindre(a.faux, b.faux), cst: cst }
+          : { f: function (fr) { return fa(fr) || fb(fr); }, vrai: joindre(a.vrai, b.vrai), faux: b.faux, cst: cst };
+      }
+      var x = this.ex(e);
+      if (x.t !== "bool" && x.t !== "erreur") {
+        var op = quoi && quoi.slice(0, 2) === "op" ? quoi.slice(2) : "";
+        if (op === "!") this.err("CS0023", "Impossible d'appliquer l'opérateur '!' à un opérande de type '" + x.t + "'", e.j, "! inverse une condition vraie ou fausse. Pense aux parenthèses : !(x > 3).");
+        else if (op) this.err("CS0019", "Impossible d'appliquer l'opérateur '" + op + "' à un opérande de type '" + x.t + "'", e.j, "De chaque côté de " + op + ", il faut une comparaison complète : x > 0 " + op + " x < 10.");
+        else this.err("CS0029", "Impossible de convertir implicitement le type '" + x.t + "' en 'bool'", e.j, e.k === "affect" ? "Pour comparer, utilise == (deux signes égal)." : "Une condition doit être vraie ou fausse : compare la valeur, par exemple avec == ou >.");
+      }
+      return { f: x.f, vrai: x.cst === false ? mortE() : copieE(this.fl), faux: x.cst === true ? mortE() : copieE(this.fl), cst: x.cst };
+    },
+    boucle: function (corps) { // compile un corps de boucle ; rend { f, coupes, suites }
+      var ctx = this.ctx, s = { coupes: [], suites: [], boucle: true };
+      ctx.sorties.push(s); this.boucles++;
+      if (this.boucles > 1) this.n("boucle-imbriquee");
+      s.f = this.corpsSeul(corps);
+      this.boucles--; ctx.sorties.pop();
+      return s;
+    },
+    joindreTous: function (etat, liste) { liste.forEach(function (c) { etat = joindre(etat, c); }); this.fl = etat; },
+    instr: function (s) {
+      var self = this, m = this.m;
+      switch (s.k) {
+        case "bloc": return this.bloc(s);
+        case "vide": return function () { return NORMAL; };
+        case "decl": return this.declaration(s);
+        case "expr": { var xf = this.ex(s.e).f; return this.pas(s.l, function (fr) { xf(fr); return NORMAL; }); }
+        case "if": {
+          this.n("if");
+          var c = this.condition(s.c), cf = c.f, tete = this.pas(s.l, function (fr) { return cf(fr); });
+          this.fl = copieE(c.vrai);
+          var a = this.corpsSeul(s.alors), fa = this.fl, b = null; this.fl = copieE(c.faux);
+          if (s.sinon) { this.n(s.sinon.k === "if" ? "else if" : "else"); b = this.corpsSeul(s.sinon); }
+          this.fl = joindre(fa, this.fl);
+          return function (fr) { return tete(fr) ? a(fr) : b ? b(fr) : NORMAL; };
+        }
+        case "while": {
+          this.n("while"); this.n("boucle");
+          var cw = this.condition(s.c), test = this.pas(s.l, cw.f); this.fl = copieE(cw.vrai);
+          var bw = this.boucle(s.corps), cb = bw.f; this.joindreTous(cw.faux, bw.coupes);
+          return function (fr) { while (test(fr)) { var r = cb(fr); if (r === COUPE) break; if (r === RETOUR) return r; } return NORMAL; };
+        }
+        case "do": {
+          this.n("do"); this.n("boucle");
+          var bd = this.boucle(s.corps), db = bd.f; this.joindreTous(this.fl, bd.suites);
+          var cd = this.condition(s.c), td = this.pas(s.lc, cd.f); this.joindreTous(cd.faux, bd.coupes);
+          return function (fr) { do { var r = db(fr); if (r === COUPE) break; if (r === RETOUR) return r; } while (td(fr)); return NORMAL; };
+        }
+        case "for": {
+          this.n("for"); this.n("boucle"); this.entrer();
+          this.enTete = true; var inis = s.ini.map(function (x) { return self.instr(x); }); this.enTete = false;
+          var co = s.c ? this.condition(s.c) : { f: function () { return true; }, vrai: copieE(this.fl), faux: mortE() }, tf = this.pas(s.l, co.f);
+          this.fl = copieE(co.vrai);
+          var bf = this.boucle(s.corps), corpsF = bf.f; this.joindreTous(this.fl, bf.suites);
+          var incs = s.inc.map(function (x) { return self.ex(x.e).f; });
+          this.joindreTous(co.faux, bf.coupes); this.sortir();
+          return function (fr) {
+            m.l = s.l; for (var k = 0; k < inis.length; k++) inis[k](fr);
+            while (tf(fr)) { var r = corpsF(fr); if (r === COUPE) break; if (r === RETOUR) return r; m.l = s.l; for (var i = 0; i < incs.length; i++) incs[i](fr); }
+            return NORMAL;
+          };
+        }
+        case "foreach": {
+          this.n("foreach"); this.n("boucle");
+          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : "erreur", conv = null;
+          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau ou un texte. Pour compter, utilise for.");
+          this.entrer(); var avant = copieE(this.fl), v = this.declarer(s.nom, s.t === "var" ? te : s.t, s.j);
+          if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
+          v.ro = true; v.lu = true; this.fl.s.add(v.id);
+          var pose = this.pas(s.l, function () { return NORMAL; }), be = this.boucle(s.corps), ce = be.f, itf = it.f, ca = v.case;
+          this.sortir(); this.joindreTous(avant, be.coupes);
+          return function (fr) {
+            m.l = s.l; var o = itf(fr); if (o === null || o === undefined) throw nulRef();
+            var txt = typeof o === "string", n = txt ? o.length : o.a.length;
+            for (var i = 0; i < n; i++) { var x = txt ? o.charCodeAt(i) : o.a[i]; fr.v[ca] = conv ? conv(x) : x; pose(fr); var r = ce(fr); if (r === COUPE) break; if (r === RETOUR) return r; }
+            return NORMAL;
+          };
+        }
+        case "switch": return this.switchInstr(s);
+        case "break": case "continue": {
+          var so = this.ctx.sorties, cible = null;
+          for (var i = so.length - 1; i >= 0; i--) if (s.k === "break" || so[i].boucle) { cible = so[i]; break; }
+          if (!cible) { this.err("CS0139", "Aucune boucle englobante de laquelle sortir ou continuer", s.j, s.k + " s'utilise dans une boucle" + (s.k === "break" ? " ou un switch." : ".")); return function () { return NORMAL; }; }
+          if (cible.boucle) this.n(s.k);
+          (s.k === "break" ? cible.coupes : cible.suites).push(copieE(this.fl)); this.fl = mortE();
+          var sig = s.k === "break" ? COUPE : SUITE; return this.pas(s.l, function () { return sig; });
+        }
+        case "return": {
+          var tr = this.ctx.retour, e = null; this.n("return");
+          if (s.e) {
+            var ev = this.ex(s.e, tr === "void" ? null : tr);
+            if (tr !== "void") { this.n("return-valeur"); e = this.vers(ev, tr, s.e).f; }
+            else if (this.ctx.meth.nom === "<Main>") this.err("CS8089", "Le programme principal ne renvoie pas de valeur", s.j, "return valeur; s'écrit dans une méthode.");
+            else this.err("CS0127", "Comme '" + this.signature(this.ctx.meth) + "' retourne void, un mot clé return ne doit pas être suivi d'une expression", s.j, "Remplace void par le type de la valeur renvoyée" + (ev.t !== "erreur" ? " : " + ev.t : "") + ".");
+          } else if (tr !== "void") this.err("CS0126", "Un objet d'un type convertible en '" + tr + "' est requis", s.j, "La méthode " + this.ctx.nom + " doit renvoyer une valeur de type " + tr + ".");
+          this.fl = mortE();
+          return this.pas(s.l, function (fr) { m.ret = e ? e(fr) : undefined; return RETOUR; });
+        }
+        case "try": return this.essai(s);
+        case "throw": {
+          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur") this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
+          this.fl = mortE(); return this.pas(s.l, function (fr) { throw et ? et.f(fr) : m.excCourante || new ExceptionCs("Exception", ""); });
+        }
+      }
+      this.err("CS1023", "L'instruction incorporée ne peut pas être une déclaration", s.j); return function () { return NORMAL; };
+    },
+    essai: function (s) {
+      var self = this, m = this.m, avant = copieE(this.fl), corps = this.bloc(s.corps), fin = this.fl, ff = null; this.n("try");
+      var att = s.attrapes.map(function (c) {
+        self.fl = copieE(avant); self.entrer(); var v = null;
+        if (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t)) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
+        if (c.nom) { v = self.declarer(c.nom, "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
+        var f = self.bloc(c.corps); self.sortir(); fin = joindre(fin, self.fl);
+        return { t: c.t, v: v, f: f };
+      });
+      this.fl = fin; if (s.fin) ff = this.bloc(s.fin);
+      return function (fr) {
+        var r = NORMAL, prof = m.prof;
+        try { r = corps(fr); } catch (e) {
+          if (!(e instanceof ExceptionCs) || e.nom === "StackOverflowException") throw e;
+          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)); })[0];
+          if (!a) { if (ff) ff(fr); throw e; }
+          m.prof = prof; m.excCourante = e; if (a.v) fr.v[a.v.case] = e; r = a.f(fr);
+        }
+        if (ff) { var ret = m.ret, rr = ff(fr); if (rr) r = rr; else m.ret = ret; }
+        return r;
+      };
+    },
+    declaration: function (s) {
+      var self = this;
+      return this.enchainer(s.vars.map(function (d) {
+        var t = s.t, e = null;
+        if (t === "var") {
+          t = "erreur";
+          if (!d.ini) self.err("CS0818", "Les variables implicitement typées doivent être initialisées", d.j, "Avec var, C# devine le type grâce à la valeur : donne-la tout de suite.");
+          else if (d.ini.k === "init") self.err("CS0820", "Impossible d'initialiser une variable implicitement typée avec un initialiseur de tableau", d.j, "Écris le type : int[] " + d.nom + " = { … };");
+          else { e = self.ex(d.ini); if (e.t === "null" || e.t === "void") self.err("CS0815", "Impossible d'assigner " + e.t + " à une variable implicitement typée", d.j, e.t === "void" ? "Cette méthode ne renvoie rien : on ne peut pas ranger son résultat." : ""); else t = e.t; }
+        } else if (d.ini) e = self.vers(self.ex(d.ini, t), t, d.ini);
+        if (estTab(t)) self.n(rang(t) > 1 ? "tableau2d" : "tableau");
+        // « int x = x + 1 » : la variable n'est visible qu'après son initialisation
+        var v = self.declarer(d.nom, t, d.j); self.n("decl:" + t);
+        if (s.cst) {
+          self.n("const"); v.estCst = true;
+          if (!e) self.err("CS0145", "Un champ const requiert qu'une valeur soit fournie", d.j);
+          else if (e.cst === undefined && e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + d.nom + "' doit être une constante", d.ini.j, "La valeur d'une constante doit être connue avant l'exécution.");
+          else v.cst = e.cst;
+        }
+        if (e) { v.assigne = true; self.fl.s.add(v.id); } else self.fl.s.delete(v.id);
+        var c = v.case, ef = e && e.f;
+        return self.pas(s.l, function (fr) { fr.v[c] = ef ? ef(fr) : undefined; return NORMAL; });
+      }));
+    },
+    motif: function (p, t, deja) { // motif d'un case → fonction (valeur) → bool ; constantes déjà vues dans « deja »
+      var a, b;
+      switch (p.k) {
+        case "tout": return function () { return true; };
+        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v) { return a(v) || b(v); };
+        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v) { return a(v) && b(v); };
+        case "non": a = this.motif(p.a, t); return function (v) { return !a(v); };
+      }
+      var e = this.ex(p.e, t), cst;
+      if (e.t === "erreur" || t === "erreur") return RIEN;
+      if (e.cst === undefined && e.t !== "null" && e.t !== "ConsoleColor") { this.err("CS0150", "Une valeur constante est attendue", p.j, "Après case, écris une valeur fixe : case 3: ou case \"oui\":"); return RIEN; }
+      if (implicite(e.t, t) < 0) { this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", p.j, "Le case doit avoir le même type que la valeur testée (" + t + ")."); return RIEN; }
+      var ev = this.vers(e, t, p.e); cst = ev.cst !== undefined ? ev.cst : ev.f({ v: [] });
+      if (p.k === "rel") { if (!numerique(t)) { this.err("CS8781", "Les motifs relationnels ne peuvent pas être utilisés pour une valeur de type '" + t + "'", p.j); return RIEN; } var cmp = comparateur(p.op, t); return function (v) { return cmp(v, cst); }; }
+      if (deja) { var cle = cst === null ? "null" : texteDe(t)(cst); if (deja[cle]) this.err("CS0152", "L'instruction switch contient plusieurs étiquettes case avec la valeur '" + cle + "'", p.j); deja[cle] = 1; }
+      if (t === "decimal") return function (v) { return decCmp(v, cst) === 0; };
+      return function (v) { return v === cst; };
+    },
+    switchInstr: function (s) {
+      var self = this, e = this.ex(s.e), ef = e.f, vus = vide(), base = copieE(this.fl), sortie = { coupes: [], suites: [] }, aDefaut = false; this.n("switch");
+      var tete = this.pas(s.l, function (fr) { return ef(fr); });
+      this.ctx.sorties.push(sortie); this.entrer();
+      var secs = s.sections.map(function (sec) {
+        self.fl = copieE(base);
+        if (sec.defaut) { aDefaut = true; self.n("default"); }
+        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v) && (!g || g(fr)); }; });
+        var corps = self.enchainer(self.suite(sec.corps));
+        if (!self.fl.mort) self.err("CS0163", "Le contrôle ne peut pas passer d'une étiquette case à une autre", sec.j, "Termine chaque case par break;");
+        return { ms: ms, corps: corps, defaut: sec.defaut };
+      });
+      this.sortir(); this.ctx.sorties.pop();
+      this.joindreTous(aDefaut ? mortE() : base, sortie.coupes);
+      var defaut = secs.filter(function (x) { return x.defaut; })[0];
+      return function (fr) {
+        var v = tete(fr), choisi = null;
+        for (var i = 0; i < secs.length && !choisi; i++) for (var k = 0; k < secs[i].ms.length; k++) if (secs[i].ms[k](v, fr)) { choisi = secs[i]; break; }
+        choisi = choisi || defaut; if (!choisi) return NORMAL;
+        var r = choisi.corps(fr); return r === COUPE ? NORMAL : r;
+      };
+    },
+
+    // ---------------------------------------------------------------- conversions d'expressions
+    /** Convertit implicitement e vers le type t, ou signale l'erreur. */
+    vers: function (e, t, node) {
+      if (e.t === t || e.t === "erreur" || t === "erreur") return e;
+      var j = node && node.j, conseil = "";
+      if (e.t === "void") return this.err("CS0029", "Impossible de convertir implicitement le type 'void' en '" + t + "'", j, "Cette méthode ne renvoie rien (void) : elle n'a pas de résultat à utiliser.");
+      if (implicite(e.t, t) >= 0) {
+        var c = convertisseur(e.t, t), f = e.f; if (!c) return { t: t, f: f, cst: e.cst };
+        if (e.cst !== undefined) { var k = c(e.cst); return { t: t, f: function () { return k; }, cst: k }; }
+        return { t: t, f: function (fr) { return c(f(fr)); } };
+      }
+      if (numerique(e.t) && numerique(t)) {
+        if (node && node.k === "lit" && e.t === "double" && (t === "decimal" || t === "float")) return this.err("CS0664", "Un littéral de type double ne peut pas être converti implicitement en type '" + t + "'", j, "Ajoute le suffixe " + (t === "decimal" ? "m : " + node.v + "m" : "f : " + node.v + "f") + ".");
+        return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, t === "int" && (e.t === "double" || e.t === "decimal" || e.t === "float") ? "Un int n'a pas de décimales : déclare la variable en " + e.t + ", ou coupe les décimales avec (int)." : "Écris la conversion : (" + t + ").");
+      }
+      if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
+      else if (e.t === "string" && numerique(t)) conseil = "Console.ReadLine() et les textes ne sont pas des nombres : convertis avec " + t + ".Parse(…).";
+      else if (e.t === "string" && t === "bool") conseil = "Un bool vaut true ou false, sans guillemets.";
+      else if (t === "string" && e.t === "char") conseil = "Mets des guillemets \"…\" pour un texte, ou ajoute .ToString().";
+      else if (estTab(t) && !estTab(e.t)) conseil = "Il faut un tableau entier ici, pas une seule valeur.";
+      else if (estTab(e.t) && !estTab(t)) conseil = "C'est tout un tableau : précise la case voulue avec [ ].";
+      else if (t === "string") conseil = "Ajoute .ToString(), ou utilise un texte interpolé $\"{…}\".";
+      else if (t === "bool") conseil = "Un bool vaut true ou false.";
+      return this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", j, conseil);
+    },
+
+    // ---------------------------------------------------------------- expressions : { t, f, cst? }
+    ex: function (e, cible) {
+      var self = this;
+      switch (e.k) {
+        case "paren": return this.ex(e.e, cible);
+        case "lit": {
+          var v = e.v; if (e.t === "int" && v === 2147483648) { var g = BigInt(v); return { t: "long", f: function () { return g; }, cst: g }; }
+          return { t: e.t, f: function () { return v; }, cst: v === null ? undefined : v };
+        }
+        case "interp": {
+          this.n("interp");
+          var ps = e.parties.map(function (p) {
+            if (p.e === undefined) return function () { return p.txt; };
+            var x = self.ex(p.e); if (x.t === "void") self.err("CS0029", "Impossible de convertir implicitement le type 'void' en 'string'", p.e.j, "Cette méthode ne renvoie rien (void).");
+            if (p.align && !/^-?\d+$/.test(p.align)) self.err("CS0150", "Une valeur constante est attendue après la virgule", p.e.j, "Après la virgule, donne une largeur : {prix,8}.");
+            if (p.format) self.n("format");
+            var fx = x.f, t = x.t, al = Number(p.align || 0), fmt = p.format, tx = texteDe(t);
+            return function (fr) { return aligner(fmt ? formater(fx(fr), t, fmt) : tx(fx(fr)), al); };
+          });
+          return { t: "string", f: function (fr) { var s = ""; for (var i = 0; i < ps.length; i++) s += ps[i](fr); return s; } };
+        }
+        case "nom": return this.exNom(e);
+        case "un": return this.exUnaire(e);
+        case "bin": return this.exBinaire(e);
+        case "cond": {
+          this.n("ternaire");
+          var c = this.condition(e.c), cf = c.f; this.fl = copieE(c.vrai); var a = this.ex(e.a, cible), ea = this.fl; this.fl = copieE(c.faux); var b = this.ex(e.b, cible); this.fl = joindre(ea, this.fl);
+          var t = a.t === "erreur" || b.t === "erreur" ? "erreur" : implicite(b.t, a.t) >= 0 ? a.t : implicite(a.t, b.t) >= 0 ? b.t : cible && implicite(a.t, cible) >= 0 && implicite(b.t, cible) >= 0 ? cible : null;
+          if (!t) return this.err("CS0173", "Impossible de déterminer le type de l'expression conditionnelle : il n'existe pas de conversion entre '" + a.t + "' et '" + b.t + "'", e.j, "Les deux valeurs (avant et après les deux-points) doivent avoir le même type.");
+          var fa = this.vers(a, t).f, fb = this.vers(b, t).f; return { t: t, f: function (fr) { return cf(fr) ? fa(fr) : fb(fr); } };
+        }
+        case "affect": return this.exAffect(e);
+        case "incdec": {
+          var lv = this.cibleDe(e.e, true); if (lv.t === "erreur") return lv; this.n(e.op);
+          if (!numerique(lv.t)) return this.err("CS0023", "Impossible d'appliquer l'opérateur '" + e.op + "' à un opérande de type '" + lv.t + "'", e.j);
+          var d = e.op === "++" ? 1 : -1, tt = lv.t, D = tt === "long" ? BigInt(d) : tt === "decimal" ? new Dec(BigInt(d), 0) : d, av = e.avant, mod = lv.modifier;
+          var plus = tt === "int" ? function (v) { return (v + d) | 0; } : tt === "char" ? function (v) { return (v + d) & 65535; } : arith("+", tt);
+          return { t: tt, f: function (fr) { return mod(fr, function (v) { return plus(v, D); }, av); } };
+        }
+        case "cast": {
+          var x = this.ex(e.e); if (x.t === "erreur") return x; this.n("cast"); this.n("cast:" + e.t);
+          if (!(numerique(x.t) && numerique(e.t)) && implicite(x.t, e.t) < 0) return this.err("CS0030", "Impossible de convertir le type '" + x.t + "' en '" + e.t + "'", e.j, x.t === "string" && numerique(e.t) ? "Un cast ne transforme pas un texte en nombre : utilise " + e.t + ".Parse(…)." : e.t === "string" ? "Utilise .ToString()." : "");
+          var cv = convertisseur(x.t, e.t), xf = x.f; if (!cv) return { t: e.t, f: xf, cst: x.cst };
+          return { t: e.t, f: function (fr) { return cv(xf(fr)); }, cst: x.cst === undefined ? undefined : cv(x.cst) };
+        }
+        case "nouveau": return this.exNouveau(e, cible);
+        case "init":
+          if (cible && estTab(cible)) return this.initTableau(e, cible, null);
+          return this.err(cible ? "CS0622" : "CS9176", cible ? "Une liste de valeurs ne peut servir qu'à un type tableau ('" + cible + "' n'en est pas un)" : "Il n'existe pas de type cible pour cette liste de valeurs", e.j, cible && cible !== "erreur" ? "Ajoute des crochets au type : " + cible + "[]." : "");
+        case "index": { var li = this.exIndex(e); return { t: li.t, f: li.f }; }
+        case "membre": return this.exMembre(e);
+        case "appel": return this.exAppel(e);
+        case "depuisFin": return this.err("CS1525", "'^' n'est pas valide ici", e.j, "^1 (le dernier) ne s'utilise qu'entre crochets : t[^1]. Pour une puissance : Math.Pow(x, 2).");
+        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr)); } }; }
+        case "switchExpr": {
+          var se = this.ex(e.e), sf = se.f, base = copieE(this.fl), tr = null, ts = texteDe(se.t); this.n("switch");
+          var bras = e.bras.map(function (br) { self.fl = copieE(base); var mm = self.motif(br.m, se.t), g = br.garde ? self.condition(br.garde).f : null, y = self.ex(br.e, cible); if (!tr || implicite(tr, y.t) > 0) tr = y.t; return { m: mm, g: g, e: y, n: br.e }; });
+          this.fl = base; if (cible && bras.every(function (b) { return implicite(b.e.t, cible) >= 0; })) tr = cible;
+          bras.forEach(function (b) { b.f = self.vers(b.e, tr || "erreur", b.n).f; });
+          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
+        }
+      }
+      throw new Error("expression inconnue " + e.k);
+    },
+    exNom: function (e) {
+      var r = this.chercher(e.nom), m = this.m;
+      if (!r) return this.nomInconnu(e);
+      var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
+      if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
+      if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
+      if (prof === 0) {
+        if (!this.fl.mort && !this.fl.s.has(v.id)) {
+          this.fl.s.add(v.id);
+          if (v.t !== "erreur") return this.err("CS0165", "Utilisation d'une variable locale non assignée '" + nom + "'", e.j, "Donne-lui une valeur avant de l'utiliser" + (v.assigne ? ", dans tous les cas possibles" : "") + " : par exemple " + v.t + " " + nom + " = " + (v.t === "string" ? "\"\"" : v.t === "bool" ? "false" : estTab(v.t) ? "new " + v.t.replace("[]", "[10]").replace("[,]", "[3, 3]") : "0") + ";");
+        }
+        return v.ref ? { t: v.t, f: function (fr) { return fr.v[c].lire(); } } : { t: v.t, f: function (fr) { return fr.v[c]; } };
+      }
+      return { t: v.t, f: function (fr) { for (var i = 0; i < prof; i++) fr = fr.p; var x = fr.v[c]; if (x === undefined) throw new ExceptionCs("InvalidOperationException", "La variable '" + nom + "' n'a pas encore de valeur.", "Appelle la méthode après avoir donné une valeur à " + nom + ", ou donne-la en paramètre."); return v.ref ? x.lire() : x; } };
+    },
+    nomInconnu: function (e) {
+      for (var i = this.ctx.portees.length - 1; i >= 0; i--) if (this.ctx.portees[i].futur[e.nom]) return this.err("CS0841", "Impossible d'utiliser la variable locale '" + e.nom + "' avant sa déclaration", e.j, "Déclare-la plus haut dans le programme.");
+      if (this.methodesDe(e.nom)) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + e.nom + "' en valeur", e.j, "Pour appeler la méthode, ajoute des parenthèses : " + e.nom + "().");
+      var p = proche(e.nom, this.noms("v").concat(CLASSES_CONNUES, ["true", "false"])), conseil;
+      if (this.ctx.portees.some(function (q) { return q.enfants[e.nom]; })) conseil = "Elle a été déclarée dans un bloc { } et n'existe plus ici : déclare-la avant le bloc.";
+      else if (p) conseil = "Voulais-tu écrire « " + p + " » ?" + (p.toLowerCase() === e.nom.toLowerCase() ? " C# distingue les majuscules des minuscules." : "");
+      else conseil = "Déclare la variable avant de l'utiliser, ou mets des guillemets si c'est un texte.";
+      return this.err("CS0103", "Le nom '" + e.nom + "' n'existe pas dans le contexte actuel", e.j, conseil);
+    },
+    exUnaire: function (e) {
+      if (e.op === "!") { var c = this.condition(e); this.fl = joindre(c.vrai, c.faux); return { t: "bool", f: c.f, cst: c.cst }; }
+      if (e.op === "-" && e.e.k === "lit" && e.e.t === "int" && e.e.v === 2147483648) return { t: "int", f: function () { return -2147483648; }, cst: -2147483648 };
+      var x = this.ex(e.e), t = x.t, f = x.f, g; if (t === "erreur") return x;
+      if (!numerique(t) || (e.op === "~" && t !== "int" && t !== "long" && t !== "char")) return this.err("CS0023", "Impossible d'appliquer l'opérateur '" + e.op + "' à un opérande de type '" + t + "'", e.j);
+      if (t === "char") t = "int";
+      if (e.op === "+") g = function (v) { return v; };
+      else if (e.op === "~") g = function (v) { return ~v; };
+      else g = t === "int" ? function (v) { return (-v) | 0; } : t === "decimal" ? function (v) { return new Dec(-v.m, v.s); } : function (v) { return -v; };
+      return { t: t, f: function (fr) { return g(f(fr)); }, cst: x.cst === undefined ? undefined : g(x.cst) };
+    },
+    exBinaire: function (e) {
+      var op = e.op, a, b;
+      if (op === "&&" || op === "||") { var c = this.condition(e); this.fl = joindre(c.vrai, c.faux); return { t: "bool", f: c.f, cst: c.cst }; }
+      a = this.ex(e.g);
+      if (op === "??") {
+        var av = copieE(this.fl); b = this.ex(e.d, a.t); this.fl = av;
+        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t)) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
+        var a0 = a.f, b0 = this.vers(b, a.t, e.d).f; return { t: a.t, f: function (fr) { var v = a0(fr); return v === null ? b0(fr) : v; } };
+      }
+      b = this.ex(e.d); this.n("op:" + op);
+      return this.binaire(op, a, b, e.j);
+    },
+    binaire: function (op, a, b, j) {
+      var ta = a.t, tb = b.t, fa = a.f, fb = b.f, r, self = this, cmp = /^(==|!=|<|>|<=|>=)$/.test(op), csts = a.cst !== undefined && b.cst !== undefined;
+      if (ta === "erreur" || tb === "erreur") return { t: cmp ? "bool" : "erreur", f: RIEN };
+      function refus(conseil) { return self.err("CS0019", "Impossible d'appliquer l'opérateur '" + op + "' aux opérandes de type '" + ta + "' et '" + tb + "'", j, conseil); }
+      if (ta === "void" || tb === "void") return refus("Une méthode void ne renvoie rien : on ne peut pas l'utiliser dans un calcul ou un texte.");
+      if (op === "+" && (ta === "string" || tb === "string")) {
+        var sa = texteDe(ta), sb = texteDe(tb); this.n("concat");
+        return { t: "string", f: function (fr) { return sa(fa(fr)) + sb(fb(fr)); }, cst: csts ? sa(a.cst) + sb(b.cst) : undefined };
+      }
+      if (cmp) this.n("comparaison");
+      if (numerique(ta) && numerique(tb)) {
+        var t = ta === "decimal" || tb === "decimal" ? "decimal" : ta === "double" || tb === "double" ? "double" : ta === "float" || tb === "float" ? "float" : ta === "long" || tb === "long" ? "long" : "int";
+        if (t === "decimal" && /^(double|float)$/.test(ta === "decimal" ? tb : ta)) return refus("decimal et double ne se mélangent pas : ajoute m aux nombres (2.5m) ou convertis avec (decimal).");
+        if (op === "<<" || op === ">>") {
+          if (tb !== "int" || (ta !== "int" && ta !== "long")) return refus("");
+          if (ta === "int") return { t: ta, f: op === "<<" ? function (fr) { return fa(fr) << fb(fr); } : function (fr) { return fa(fr) >> fb(fr); } };
+          return { t: ta, f: function (fr) { var v = fa(fr), n = BigInt(fb(fr) & 63); return op === "<<" ? BigInt.asIntN(64, v << n) : v >> n; } };
+        }
+        if (/^[&|^]$/.test(op) && t !== "int" && t !== "long") return refus(op === "^" ? "En C#, ^ n'est pas la puissance : utilise Math.Pow(x, 2)." : "");
+        var ca = convertisseur(ta, t), cb = convertisseur(tb, t), ga = ca ? function (fr) { return ca(fa(fr)); } : fa, gb = cb ? function (fr) { return cb(fb(fr)); } : fb, g = cmp ? comparateur(op, t) : arith(op, t);
+        r = { t: cmp ? "bool" : t, f: function (fr) { return g(ga(fr), gb(fr)); } };
+        if (t === "int") { // chemins rapides
+          if (op === "+") r.f = function (fr) { return (ga(fr) + gb(fr)) | 0; }; else if (op === "-") r.f = function (fr) { return (ga(fr) - gb(fr)) | 0; };
+          else if (op === "<") r.f = function (fr) { return ga(fr) < gb(fr); }; else if (op === "==") r.f = function (fr) { return ga(fr) === gb(fr); };
+        }
+        if ((op === "/" || op === "%") && t !== "double" && t !== "float" && b.cst !== undefined && texteDe(tb)(b.cst).replace(/[0,]/g, "") === "" && tb !== "char") return this.err("CS0020", "Division par la constante zéro", j, "");
+        if (csts) { try { r.cst = g(ca ? ca(a.cst) : a.cst, cb ? cb(b.cst) : b.cst); } catch (x) { /* débordement de decimal : signalé à l'exécution */ } }
+        return r;
+      }
+      if (op === "==" || op === "!=") {
+        if (implicite(ta, tb) >= 0 || implicite(tb, ta) >= 0) {
+          var eg = op === "=="; return { t: "bool", f: eg ? function (fr) { return fa(fr) === fb(fr); } : function (fr) { return fa(fr) !== fb(fr); }, cst: csts ? (a.cst === b.cst) === eg : undefined };
+        }
+        var s = ta === "string" || tb === "string", ch = ta === "char" || tb === "char";
+        return refus(s && ch ? "Compare un char avec un char ('A') et un string avec un string (\"A\")." : s ? "Un texte ne se compare pas à un nombre : convertis-le d'abord avec int.Parse(…)." : ta === "bool" || tb === "bool" ? "Une comparaison à trois (a == b == c) s'écrit en deux : a == b && b == c." : "");
+      }
+      if (ta === "bool" && tb === "bool" && /^[&|^]$/.test(op)) return { t: "bool", f: function (fr) { var x = fa(fr), y = fb(fr); return op === "&" ? x && y : op === "|" ? x || y : x !== y; } };
+      if ((ta === "bool" || tb === "bool") && cmp) return refus("Une double comparaison comme 0 < x < 10 s'écrit en deux morceaux : 0 < x && x < 10.");
+      if (ta === "string" || tb === "string") return refus(cmp ? "< et > ne marchent pas sur les textes : utilise string.Compare(a, b), ou convertis en nombre avec int.Parse(…)." : "Un texte n'est pas un nombre : convertis-le avec int.Parse(…) ou double.Parse(…).");
+      return refus("");
+    },
+    // --- cibles d'assignation : { t, ecrire(fr, v), modifier(fr, g, avant) } ; « lit » : la valeur actuelle est lue aussi (+=, ++, ref)
+    cibleDe: function (e, lit) {
+      while (e.k === "paren") e = e.e;
+      var m = this.m;
+      if (e.k === "nom") {
+        var r = this.chercher(e.nom); if (!r) return this.nomInconnu(e);
+        var v = r.v, c = v.case, prof = r.prof;
+        if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
+        if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
+        if (lit || (prof === -1 && !v.stat)) { var lu = this.exNom(e); if (lu.t === "erreur") return lu; }
+        v.assigne = true; if (prof === 0) this.fl.s.add(v.id);
+        if (prof === -1) return { t: v.t, ecrire: function (fr, x) { m.champs[c] = x; }, modifier: function (fr, g, avant) { var a = m.champs[c], n = g(a); m.champs[c] = n; return avant ? n : a; } };
+        var cadre = function (fr) { for (var i = 0; i < prof; i++) fr = fr.p; return fr.v; };
+        if (v.ref) return { t: v.t, ecrire: function (fr, x) { cadre(fr)[c].ecrire(x); }, modifier: function (fr, g, avant) { var o = cadre(fr)[c], a = o.lire(), n = g(a); o.ecrire(n); return avant ? n : a; } };
+        return { t: v.t, ecrire: prof === 0 ? function (fr, x) { fr.v[c] = x; } : function (fr, x) { cadre(fr)[c] = x; }, modifier: function (fr, g, avant) { var k = cadre(fr), a = k[c], n = g(a); k[c] = n; return avant ? n : a; } };
+      }
+      if (e.k === "index") { var x = this.exIndex(e); if (x.t !== "erreur" && !x.ecrire) return this.err("CS0200", "Impossible d'assigner à 'string.this[int]' : cet indexeur est en lecture seule", e.j, "On ne peut pas changer une lettre d'un texte : construis un nouveau texte."); return x; }
+      if (e.k === "membre") {
+        if (e.o.k === "nom" && e.o.nom === "Console") {
+          if (e.nom === "ForegroundColor" || e.nom === "BackgroundColor") { var avant = e.nom === "ForegroundColor"; this.n("couleur"); return { t: "ConsoleColor", ecrire: function (fr, z) { if (avant) m.coul = z; else m.fond = z; }, modifier: RIEN }; }
+          if (e.nom === "Title") return { t: "string", ecrire: RIEN, modifier: RIEN };
+          if (e.nom === "CursorVisible") return { t: "bool", ecrire: RIEN, modifier: RIEN };
+        }
+        if (e.o.k === "nom" && !this.chercher(e.o.nom) && this.classes[e.o.nom] && this.classes[e.o.nom].champs[e.nom]) return this.dansClasse(this.classes[e.o.nom], function () { return this.cibleDe({ k: "nom", nom: e.nom, j: e.j }, lit); });
+        var o = this.exMembre(e); if (o.t === "erreur") return o;
+        return this.err("CS0200", "Impossible d'assigner à la propriété '" + e.nom + "' : elle est en lecture seule", e.j, e.nom === "Length" ? "La taille d'un tableau ne change pas : crée un nouveau tableau plus grand." : "");
+      }
+      this.ex(e);
+      return this.err("CS0131", "La partie gauche d'une assignation doit être une variable, une propriété ou un indexeur", e.j, "À gauche du =, il faut le nom de la variable qui reçoit la valeur ; le calcul se place à droite.");
+    },
+    typeCible: function (e) { // type attendu à droite d'une assignation (pour new() et les listes de valeurs)
+      while (e.k === "paren") e = e.e;
+      if (e.k === "nom") { var r = this.chercher(e.nom); return r ? r.v.t : null; }
+      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : null; }
+      return null;
+    },
+    exAffect: function (e) {
+      if (e.op === "=") {
+        if (e.g.k === "nom" && e.g.nom === "_" && !this.chercher("_")) return this.ex(e.d);
+        var d = this.ex(e.d, this.typeCible(e.g)), c = this.cibleDe(e.g, false);
+        if (c.t === "erreur") return c;
+        var df = this.vers(d, c.t, e.d).f, ec = c.ecrire, prep = c.preparer;
+        if (prep) return { t: c.t, f: function (fr) { var p = prep(fr), v = df(fr); p(v); return v; } };
+        return { t: c.t, f: function (fr) { var v = df(fr); ec(fr, v); return v; } };
+      }
+      var op = e.op.slice(0, -1), g = this.cibleDe(e.g, true), dr = this.ex(e.d); if (g.t === "erreur") return g;
+      this.n(e.op);
+      if (op === "??") { var nd = this.vers(dr, g.t, e.d).f; return { t: g.t, f: function (fr) { return g.modifier(fr, function (a) { return a === null ? nd(fr) : a; }, true); } }; }
+      var pile = [], res = this.binaire(op, { t: g.t, f: function () { return pile[pile.length - 1]; } }, dr, e.j), conv = null, rf = res.f;
+      if (res.t === "erreur") return res;
+      if (res.t !== g.t) {
+        if (implicite(res.t, g.t) < 0 && !(numerique(res.t) && numerique(g.t) && implicite(dr.t, g.t) >= 0)) return this.vers(res, g.t, { j: e.j });
+        conv = convertisseur(res.t, g.t);
+      }
+      return { t: g.t, f: function (fr) { return g.modifier(fr, function (a) { pile.push(a); var x = rf(fr); pile.pop(); return conv ? conv(x) : x; }, true); } };
+    },
+    exIndex: function (e) {
+      var self = this, o = this.ex(e.o), of = o.f, n = e.i.length, m = this.m;
+      var idx = e.i.map(function (a) {
+        if (!a.e) return { f: RIEN };
+        var fin = a.e.k === "depuisFin", x = self.ex(fin ? a.e.e : a.e), f = x.f;
+        if (x.t === "long") return { f: function (fr) { return Number(f(fr)); }, fin: fin };
+        return { f: self.vers(x, "int", a.e).f, fin: fin };
+      });
+      if (o.t === "erreur") return o;
+      if (o.t === "string") {
+        if (n !== 1) return this.err("CS1501", "Un texte n'a qu'un seul indice", e.j);
+        var i0 = idx[0]; this.n("index-texte");
+        return { t: "char", f: function (fr) { var s = of(fr), i = i0.f(fr); if (s === null) throw nulRef(); if (i0.fin) i = s.length - i; if (i < 0 || i >= s.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du texte.", "Indice " + i + " demandé, mais " + (s.length ? "les indices vont de 0 à " + (s.length - 1) : "le texte est vide") + "."); return s.charCodeAt(i); } };
+      }
+      if (!estTab(o.t)) return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Seuls les tableaux et les textes ont des cases numérotées.");
+      var r = rang(o.t);
+      if (r !== n) return this.err("CS0022", "Nombre d'index incorrects dans [], " + r + " attendu(s)", e.j, r === 2 ? "Ce tableau a deux dimensions : t[ligne, colonne]." : r === 1 ? "Ce tableau n'a qu'une dimension : t[i]." : "");
+      this.n("index" + r);
+      function tab(fr) { var t = of(fr); if (t === null || t === undefined) throw nulRef(); return t; }
+      function place(t, vals) { for (var q = 0, p = 0; q < r; q++) { var i = idx[q].fin ? t.d[q] - vals[q] : vals[q]; if (i < 0 || i >= t.d[q]) throw horsLimites(i, t, q); p = p * t.d[q] + i; } return p; }
+      function indices(fr) { return idx.map(function (x) { return x.f(fr); }); }
+      var a0 = idx[0].f, b0 = idx[1] && idx[1].f, loc = function (t, fr) { return place(t, indices(fr)); };
+      if (r === 1 && !idx[0].fin) loc = function (t, fr) { var i = a0(fr); if (i < 0 || i >= t.a.length) throw horsLimites(i, t, 0); return i; };
+      if (r === 2) loc = function (t, fr) { var i = a0(fr), k = b0(fr); if (i < 0 || i >= t.d[0]) throw horsLimites(i, t, 0); if (k < 0 || k >= t.d[1]) throw horsLimites(k, t, 1); return i * t.d[1] + k; };
+      return { t: elem(o.t),
+        f: function (fr) { var t = tab(fr); return t.a[loc(t, fr)]; },
+        ecrire: function (fr, v) { var t = tab(fr); t.a[loc(t, fr)] = v; },
+        preparer: function (fr) { var t = tab(fr), vals = indices(fr), l = m.l; return function (v) { m.l = l; t.a[place(t, vals)] = v; }; },
+        modifier: function (fr, g, avant) { var t = tab(fr), p = loc(t, fr), x = t.a[p], n2 = g(x); t.a[p] = n2; return avant ? n2 : x; } };
+    },
+    exNouveau: function (e, cible) {
+      var self = this, m = this.m, t = e.t;
+      if (e.deduit) {
+        var te = null; e.init.els.forEach(function (x) { var y = self.ex(x); if (y.t === "erreur") te = "erreur"; else if (!te || implicite(te, y.t) > 0) te = y.t; });
+        return this.initTableau(e.init, tabDe(te || "erreur"), null);
+      }
+      if (!t) { t = cible; if (t !== "Random") return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (estTab(t)) {
+        this.n(rang(t) > 1 ? "new-tableau2d" : "new-tableau");
+        var dims = e.dims ? e.dims.map(function (x) { return self.vers(self.ex(x), "int", x); }) : null;
+        if (e.init) return this.initTableau(e.init, t, dims);
+        var el = elem(t), def = valeurDefaut(el);
+        return { t: t, f: function (fr) {
+          var n = 1, d = dims.map(function (x) { var k = x.f(fr); if (k < 0) throw new ExceptionCs("OverflowException", "L'opération arithmétique a provoqué un dépassement de capacité.", "La taille d'un tableau ne peut pas être négative (" + k + ")."); n *= k; return k; });
+          if (n > 5000000) throw new ExceptionCs("OutOfMemoryException", "Mémoire insuffisante.", "Ce tableau est bien trop grand.");
+          m.pas += n / 50; return new Tableau(el, d, new Array(n).fill(def));
+        } };
+      }
+      var args = e.args.map(function (a) { return a.e ? self.ex(a.e) : { t: "erreur", f: RIEN }; }), n0 = e.args[0] && e.args[0].e;
+      if (t === "Random") { this.n("Random"); var gr = args[0] ? this.vers(args[0], "int", n0).f : null; return { t: "Random", f: function (fr) { return m.nouveauRandom(gr ? gr(fr) : null); } }; }
+      if (/Exception$/.test(t)) { var msg = args[0] ? this.vers(args[0], "string", n0).f : function () { return "Une exception de type '" + t + "' a été levée."; }; return { t: "Exception", f: function (fr) { return new ExceptionCs(t, msg(fr)); } }; }
+      return this.err("CS1729", "'" + t + "' ne contient pas de constructeur utilisable ici", e.j, "Pour une variable simple, écris juste la valeur : " + t + " x = …;");
+    },
+    initTableau: function (e, t, dims) {
+      var self = this, r = rang(t), el = elem(t), plats = [], forme = [];
+      (function visiter(n, niv) {
+        if (forme[niv] === undefined) forme[niv] = n.els.length;
+        else if (forme[niv] !== n.els.length) self.err("CS0847", "Un initialiseur de tableau d'une longueur de '" + forme[niv] + "' est attendu", n.j, "Toutes les lignes d'un tableau à deux dimensions ont le même nombre de colonnes.");
+        n.els.forEach(function (x) {
+          if (niv < r - 1) { if (x.k !== "init") self.err("CS0846", "Un initialiseur de tableau imbriqué est attendu", x.j, "Chaque ligne d'un tableau à deux dimensions s'écrit entre accolades : { { 1, 2 }, { 3, 4 } }."); else visiter(x, niv + 1); }
+          else if (x.k === "init" && !estTab(el)) self.err("CS0623", "Les initialiseurs de tableau imbriqués ne conviennent pas à un tableau de type '" + t + "'", x.j, "Pour un tableau à deux dimensions, le type est " + el + "[,].");
+          else plats.push(self.vers(self.ex(x, el), el, x).f);
+        });
+      })(e, 0);
+      while (forme.length < r) forme.push(0);
+      if (dims) dims.forEach(function (d, i) {
+        if (d.t === "erreur") return;
+        if (d.cst === undefined) self.err("CS0150", "Une valeur constante est attendue", e.j, "Avec une liste de valeurs, laisse les crochets vides.");
+        else if (d.cst !== forme[i]) self.err("CS0847", "Un initialiseur de tableau d'une longueur de '" + d.cst + "' est attendu", e.j, "Tu annonces " + d.cst + " case(s) mais tu donnes " + forme[i] + " valeur(s).");
+      });
+      return { t: t, f: function (fr) { return new Tableau(el, forme.slice(), plats.map(function (f) { return f(fr); })); } };
+    },
+
+    // ---------------------------------------------------------------- membres et appels
+    /** Objet à gauche du point : enlève « System. » ; rend le nom d'une classe connue ou null. */
+    classeDe: function (o) {
+      while (o.k === "membre" && o.o.k === "nom" && o.o.nom === "System") o = { k: "nom", nom: o.nom, j: o.j };
+      return o.k === "nom" && !this.chercher(o.nom) ? ALIAS[o.nom] || o.nom : null;
+    },
+    exMembre: function (e) {
+      var nom = e.nom, m = this.m, cl = this.classeDe(e.o);
+      if (cl && this.classes[cl]) {
+        if (this.classes[cl].champs[nom]) return this.dansClasse(this.classes[cl], function () { return this.exNom({ k: "nom", nom: nom, j: e.j }); });
+        return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j);
+      }
+      if (cl && STATIQUES[cl]) {
+        var s = STATIQUES[cl], props = s.props || {}, pr;
+        if (cl === "ConsoleColor") {
+          if (COULEURS.indexOf(nom) >= 0) return { t: "ConsoleColor", f: function () { return nom; } };
+          pr = proche(nom, COULEURS); return this.err("CS0117", "'ConsoleColor' ne contient pas de définition pour '" + nom + "'", e.j, pr ? "Voulais-tu écrire « " + pr + " » ?" : "Couleurs : " + COULEURS.join(", ") + ".");
+        }
+        if (possede(props, nom)) { this.n("lit:" + cl + "." + nom); var pf = props[nom][1]; return { t: props[nom][0], f: function () { return pf(m); }, cst: props[nom][2] ? pf(m) : undefined }; }
+        if (possede(s.m, nom)) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + cl + "." + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : " + cl + "." + nom + "(…).");
+        pr = proche(nom, Object.keys(s.m).concat(Object.keys(props)));
+        return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j, pr ? "Voulais-tu écrire « " + pr + " » ?" + (pr.toLowerCase() === nom.toLowerCase() ? " Les majuscules comptent." : "") : "");
+      }
+      var x = this.ex(e.o), f = x.f, t = x.t; if (t === "erreur") return x;
+      if (nom === "Length" && (t === "string" || estTab(t))) { this.n("Length"); return { t: "int", f: function (fr) { var v = f(fr); if (v === null || v === undefined) throw nulRef(); return t === "string" ? v.length : v.a.length; } }; }
+      if (nom === "Rank" && estTab(t)) return { t: "int", f: function () { return rang(t); } };
+      if (nom === "Message" && t === "Exception") return { t: "string", f: function (fr) { return f(fr).message; } };
+      if (nom === "KeyChar" && t === "ConsoleKeyInfo") return { t: "char", f: function (fr) { return f(fr).charCodeAt(0); } };
+      var meths = estTab(t) ? { GetLength: 1 } : INSTANCE[t] || {};
+      if (possede(meths, nom) || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses : ." + nom + "().");
+      return this.membreInconnu(t, nom, e.j);
+    },
+    membreInconnu: function (t, nom, j) {
+      var tab = estTab(t), dispo = tab ? ["Length", "GetLength", "Rank", "Clone"] : (t === "string" ? ["Length"] : []).concat(Object.keys(INSTANCE[t] || {}), "ToString"), p = proche(nom, dispo), conseil;
+      if (/^(count|length|lenght|size|taille)$/i.test(nom) && (tab || t === "string")) conseil = "La taille s'écrit .Length.";
+      else if (tab && /^(Sum|Average|Max|Min|ToList|ToArray|Where|Select|OrderBy|Reverse|First|Last|Any|All|Distinct|Contains)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
+      else conseil = p ? "Voulais-tu écrire « " + p + " » ?" : "";
+      return this.err("CS1061", "'" + t + "' ne contient pas de définition pour '" + nom + "'", j, conseil);
+    },
+    /** Évalue les arguments : [{ t, f, cst, mode, cible, node, j, nom }] ; t = "?" : type décidé par la méthode appelée. */
+    lireArgs: function (args) {
+      var self = this;
+      return args.map(function (a) {
+        var r = { t: "?", f: RIEN, mode: a.mode, node: a.e, j: a.j, nom: a.nom };
+        if (a.decl) { // out int x, out _
+          if (a.decl.t !== "var") r.t = a.decl.t;
+          if (a.decl.nom === "_") { r.cible = { ecrire: RIEN }; return r; }
+          var v = self.declarer(a.decl.nom, r.t, a.decl.j), c = v.case; v.assigne = v.lu = true; self.fl.s.add(v.id);
+          r.aFixer = v; r.cible = { ecrire: function (fr, x) { fr.v[c] = x; }, lire: function (fr) { return fr.v[c]; } }; return r;
+        }
+        if (a.mode) {
+          if (a.e.k === "nom" && a.e.nom === "_" && !self.chercher("_")) { r.cible = { ecrire: RIEN }; return r; }
+          var ci = self.cibleDe(a.e, a.mode === "ref"); r.t = ci.t; if (ci.t === "erreur") return r;
+          var lec = a.e.k === "index" ? ci.f : self.ex(a.e).f; r.cible = { ecrire: ci.ecrire, lire: lec }; return r;
+        }
+        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { r.differe = true; return r; }
+        var x = self.ex(a.e); r.t = x.t; r.f = x.f; r.cst = x.cst; return r;
+      });
+    },
+    exAppel: function (e) {
+      var f = e.f, nom, args;
+      while (f.k === "paren") f = f.e;
+      if (f.k === "nom") {
+        nom = f.nom; var loc = this.methodesDe(nom); args = this.lireArgs(e.args);
+        if (loc) return this.appelUtilisateur(loc.l, args, e, loc.prof);
+        if (this.chercher(nom)) return this.err("CS0149", "Nom de méthode attendu : '" + nom + "' est une variable", f.j, "Pour lire une case, utilise des crochets : " + nom + "[0].");
+        var p = proche(nom, this.noms("m"));
+        return this.err("CS0103", "Le nom '" + nom + "' n'existe pas dans le contexte actuel", f.j, possede(DEBUT_OUBLIE, nom) ? "Il manque le début : " + DEBUT_OUBLIE[nom] + "." : p ? "Voulais-tu écrire « " + p + " » ?" : "Aucune méthode ne porte ce nom : écris-la, ou vérifie l'orthographe.");
+      }
+      if (f.k !== "membre") { this.ex(f); return this.err("CS0149", "Nom de méthode attendu", e.j, "Pour multiplier, écris le signe * : 2 * (a + b)."); }
+      nom = f.nom; var o = f.o, cl = this.classeDe(o);
+      if (o.k === "membre" && o.nom === "Shared" && this.classeDe(o.o) === "Random") { o = { k: "nouveau", t: "Random", args: [], j: o.j }; cl = null; }
+      args = this.lireArgs(e.args);
+      if (cl && this.classes[cl]) { var mu = this.classes[cl].methodes[nom]; return mu ? this.appelUtilisateur(mu, args, e, -1) : this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", f.j); }
+      if (cl && STATIQUES[cl]) {
+        if (!possede(STATIQUES[cl].m, nom)) return this.exMembre(f);
+        this.n("appel:" + cl + "." + nom);
+        var spec = STATIQUES[cl].m[nom];
+        return typeof spec === "function" ? spec.call(this, args, f) : this.appelNatif(cl + "." + nom, spec, args, e, null);
+      }
+      if (cl && (HORS_PROGRAMME[cl] || /^(File|DateTime|Regex|Enumerable|Stopwatch|Task)$/.test(cl))) return this.err("ATELIER", "« " + cl + " » n'est pas disponible dans cet atelier", o.j);
+      var x = this.ex(o), xf = x.f, t = x.t; if (t === "erreur") return x;
+      if (t === "void") return this.err("CS0023", "Impossible d'appliquer l'opérateur '.' à un opérande de type 'void'", f.j, "Cette méthode ne renvoie rien (void).");
+      if (nom === "ToString") { this.n("appel:ToString"); var ft = args[0] ? this.vers(args[0], "string", args[0].node).f : null, tx = texteDe(t); return { t: "string", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(); return ft ? formater(y, t, ft(fr)) : tx(y); } }; }
+      if (nom === "Equals" && args.length === 1) return this.binaire("==", x, args[0], f.j);
+      if (estTab(t)) {
+        if (nom === "GetLength") {
+          this.n("GetLength"); if (args.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode 'GetLength' n'accepte " + args.length + " argument(s)", f.j, "GetLength(0) : nombre de lignes ; GetLength(1) : nombre de colonnes.");
+          var g = this.vers(args[0], "int", args[0].node).f;
+          return { t: "int", f: function (fr) { var y = xf(fr), d = g(fr); if (!y) throw nulRef(); if (d < 0 || d >= y.d.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "GetLength(0) : lignes ; GetLength(1) : colonnes. Un tableau à une dimension n'a que GetLength(0)."); return y.d[d]; } };
+        }
+        if (nom === "Clone") return { t: t, f: function (fr) { var y = xf(fr); if (!y) throw nulRef(); return new Tableau(y.el, y.d, y.a.slice()); } };
+        return this.membreInconnu(t, nom, f.j);
+      }
+      if (!INSTANCE[t] || !possede(INSTANCE[t], nom)) return this.membreInconnu(t, nom, f.j);
+      this.n("appel:" + t + "." + nom);
+      return this.appelNatif(t + "." + nom, INSTANCE[t][nom], args, e, xf);
+    },
+    /** Choisit la surcharge parmi [{ p: [types], modes?, min?, noms? }], ou signale l'erreur et rend null. */
+    choisir: function (nomAff, cands, args, j) {
+      var meilleur = null, mc = 1e9, court = nomAff.replace(/\(.*$/, "").split(".").pop();
+      function bonNombre(c) { return args.length <= c.p.length && args.length >= (c.min === undefined ? c.p.length : c.min); }
+      cands.filter(bonNombre).forEach(function (c) {
+        for (var i = 0, cout = 0; i < args.length; i++) {
+          var a = args[i], mode = c.modes ? c.modes[i] || "" : ""; if ((a.mode || "") !== mode) return;
+          if (a.t === "?") { cout += 0.5; continue; }
+          var k = mode ? (a.t === c.p[i] || a.t === "erreur" ? 0 : -1) : implicite(a.t, c.p[i]); if (k < 0) return; cout += k;
+        }
+        if (cout < mc) { mc = cout; meilleur = c; }
+      });
+      if (meilleur || args.some(function (a) { return a.t === "erreur"; })) return meilleur;
+      var c0 = cands[0], bon = cands.filter(bonNombre)[0];
+      if (!bon) {
+        if (cands.length === 1 && args.length < c0.p.length && c0.noms) this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + c0.noms[args.length] + "' de '" + nomAff + "'", j, "Cette méthode attend " + c0.p.length + " valeur(s) : " + c0.p.map(function (t, i) { return t + " " + c0.noms[i]; }).join(", ") + ".");
+        else this.err("CS1501", "Aucune surcharge pour la méthode '" + court + "' n'accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, cands.length > 1 ? "" : c0.p.length ? "Elle attend " + c0.p.length + " valeur(s)." : "Cette méthode ne reçoit rien : laisse les parenthèses vides.");
+        return null;
+      }
+      for (var i = 0; i < args.length; i++) {
+        var mo = bon.modes ? bon.modes[i] || "" : "", a = args[i], v = bon.p[i];
+        if ((a.mode || "") !== mo) { this.err(mo ? "CS1620" : "CS1615", mo ? "L'argument " + (i + 1) + " doit être passé avec le mot clé '" + mo + "'" : "L'argument " + (i + 1) + " ne peut pas être passé avec le mot clé '" + a.mode + "'", a.j); return null; }
+        if (a.t !== "?" && (mo ? a.t !== v : implicite(a.t, v) < 0)) {
+          this.err("CS1503", "Argument " + (i + 1) + " : conversion impossible de '" + a.t + "' en '" + v + "'", a.j, a.t === "string" && numerique(v) ? "Convertis le texte avec " + v + ".Parse(…)." : a.t === "void" ? "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne." : estTab(v) && !estTab(a.t) ? "Il faut donner le tableau entier, sans crochets." : estTab(a.t) && !estTab(v) ? "Donne une seule case : " + ((a.node && a.node.nom) || "t") + "[i]." : ""); return null;
+        }
+      }
+      this.err("CS1503", "Les arguments ne conviennent à aucune version de '" + court + "'", j); return null;
+    },
+    finirArg: function (a, t) { // argument → fonction de valeur convertie au type t
+      if (a.aFixer && a.aFixer.t === "?") a.aFixer.t = t;
+      if (a.mode) return RIEN;
+      return this.vers(a.differe ? this.ex(a.node, t) : a, t, a.node).f;
+    },
+    appelNatif: function (nomAff, cands, args, e, of) {
+      var self = this, m = this.m, c = this.choisir(nomAff, cands, args, e.f.j || e.j);
+      if (!c) { args.forEach(function (a, i) { if (a.aFixer && a.aFixer.t === "?") a.aFixer.t = cands[0].p[i] || "erreur"; }); return { t: cands.every(function (x) { return x.r === cands[0].r; }) ? cands[0].r : "erreur", f: RIEN }; }
+      var fs = args.map(function (a, i) { return self.finirArg(a, c.p[i]); }), fn = c.f, der = args[args.length - 1], sortie = der && der.mode ? der.cible : null;
+      return { t: c.r, f: function (fr) {
+        var v = [], o; if (of) { o = of(fr); if (o === null || o === undefined) throw nulRef(); v.push(o); }
+        for (var i = 0; i < fs.length; i++) v.push(fs[i](fr));
+        if (sortie) v[v.length - 1] = function (x) { sortie.ecrire(fr, x); };
+        return fn.apply(m, v);
+      } };
+    },
+    appelUtilisateur: function (liste, args, e, prof) {
+      var self = this, m = this.m, j = e.f.j || e.j, ps = liste[0].params;
+      this.n("appel:" + liste[0].nom); this.n("appel-methode");
+      if (this.ctx.meth && liste.indexOf(this.ctx.meth) >= 0) this.n("recursion");
+      if (args.some(function (a) { return a.nom; })) { // arguments nommés : remis dans l'ordre des paramètres
+        var range = [], faux = false;
+        args.forEach(function (a, i) { if (!a.nom) { range[i] = a; return; } var k = ps.findIndex(function (p) { return p.nom === a.nom; }); if (k < 0) { faux = true; self.err("CS1739", "La méthode '" + liste[0].nom + "' n'a pas de paramètre nommé '" + a.nom + "'", a.j); } else range[k] = a; });
+        for (var q = 0; q < range.length && !faux; q++) if (!range[q]) { if (ps[q].valDef) range[q] = { t: ps[q].t, f: ps[q].valDef, mode: "" }; else { faux = true; this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + ps[q].nom + "'", j); } }
+        if (faux) return { t: "erreur", f: RIEN };
+        args = range;
+      }
+      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j);
+      if (!c) return { t: liste.length === 1 && liste[0].t !== "void" ? liste[0].t : "erreur", f: RIEN };
+      var x = c.x; if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
+      var fs = x.params.map(function (p, i) { return args[i] ? self.finirArg(args[i], p.t) : p.valDef; }), nb = fs.length, refs = x.params.map(function (p, i) { return p.mode && args[i] ? args[i].cible : null; });
+      return { t: x.t, f: function (fr) {
+        var v = new Array(nb), p = null, k; for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
+        if (prof >= 0) for (p = fr, k = 0; k < prof; k++) p = p.p;
+        return m.appeler(x, v, p);
+      } };
+    },
+  };
+  function refDe(cible, fr) { return { lire: function () { return cible.lire ? cible.lire(fr) : undefined; }, ecrire: function (v) { cible.ecrire(fr, v); } }; }
+  function aligner(s, n) { return n > 0 ? s.padStart(n) : n < 0 ? s.padEnd(-n) : s; }
+  var DEBUT_OUBLIE = { WriteLine: "Console.WriteLine(…)", Write: "Console.Write(…)", ReadLine: "Console.ReadLine()", print: "Console.WriteLine(…)", printf: "Console.WriteLine(…)", input: "Console.ReadLine()", Sqrt: "Math.Sqrt(…)", Pow: "Math.Pow(…)", Parse: "int.Parse(…)", Sort: "Array.Sort(…)" };
+
+  function comparateur(op, t) {
+    if (t === "decimal") { var g = comparateur(op, "int"); return function (a, b) { return g(decCmp(a, b), 0); }; }
+    return { "==": function (a, b) { return a === b; }, "!=": function (a, b) { return a !== b; }, "<": function (a, b) { return a < b; }, ">": function (a, b) { return a > b; }, "<=": function (a, b) { return a <= b; }, ">=": function (a, b) { return a >= b; } }[op];
+  }
+  function arith(op, t) {
+    if (t === "decimal") return function (a, b) { return decOp(op, a, b); };
+    if (t === "int") return { "+": function (a, b) { return (a + b) | 0; }, "-": function (a, b) { return (a - b) | 0; }, "*": Math.imul, "/": function (a, b) { if (b === 0) throw divZero(); return (a / b) | 0; }, "%": function (a, b) { if (b === 0) throw divZero(); return (a % b) | 0; }, "&": function (a, b) { return a & b; }, "|": function (a, b) { return a | b; }, "^": function (a, b) { return a ^ b; } }[op];
+    if (t === "long") return function (a, b) { if ((op === "/" || op === "%") && b === B0) throw divZero(); return BigInt.asIntN(64, op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : op === "/" ? a / b : op === "%" ? a % b : op === "&" ? a & b : op === "|" ? a | b : a ^ b); };
+    var g = { "+": function (a, b) { return a + b; }, "-": function (a, b) { return a - b; }, "*": function (a, b) { return a * b; }, "/": function (a, b) { return a / b; }, "%": function (a, b) { return a % b; } }[op];
+    return t === "float" ? function (a, b) { return Math.fround(g(a, b)); } : g;
+  }
+
+  // =====================================================================================================
+  // Bibliothèque (Console, Math, Convert, Array, string, char, Random…)
+  // S(paramètres, retour, fonction) : dans la fonction, « this » est la machine.
+  // Une entrée peut aussi être une fonction (args, f) appelée à la compilation, avec « this » = le compilateur.
+  // =====================================================================================================
+  function S(p, r, f) { return { p: p, r: r, f: f }; }
+  function pairProche(v) { var f = Math.floor(v), d = v - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 === 0 ? f : f + 1; }
+  function arrondi(v, n, loin) { if (!isFinite(v)) return v; var p = Math.pow(10, n), x = v * p, r = loin ? (x < 0 ? -Math.floor(-x + 0.5) : Math.floor(x + 0.5)) : pairProche(x); return r / p; }
+  function decEntier(d, sens) { var u = p10(d.s), q = d.m / u; if (sens && d.m % u !== B0 && (sens > 0) === (d.m > B0)) q += BigInt(sens); return new Dec(q, 0); }
+  function comparerTextes(a, b) { return a === b ? 0 : a === null ? -1 : b === null ? 1 : Math.sign(a.localeCompare(b, "fr")); }
+  function compEl(t) { return t === "string" ? comparerTextes : t === "decimal" ? decCmp : function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }; }
+  var TYPES_CALC = ["int", "long", "float", "double", "decimal"];
+  function choixNum(sens) { return TYPES_CALC.map(function (t) { var c = compEl(t); return S([t, t], t, function (a, b) { return c(a, b) * sens >= 0 ? a : b; }); }); }
+  function d1(f) { return [S(["double"], "double", f)]; }
+  function lireS(t) { return [S(["string"], t, function (s) { return lireValeur(s, t); })]; }
+  function essayer(t) {
+    var o = S(["string", t], "bool", function (s, sortie) {
+      var v = null;
+      if (s !== null) v = t === "int" || t === "long" ? lireEntier(s, t) : t === "bool" ? (/^\s*true\s*$/i.test(s) ? true : /^\s*false\s*$/i.test(s) ? false : null) : t === "char" ? (s.length === 1 ? s.charCodeAt(0) : null) : lireReel(s, t);
+      var ok = v !== null && v !== "trop"; sortie(ok ? v : valeurDefaut(t)); return ok;
+    });
+    o.modes = ["", "out"]; return [o];
+  }
+  function ecrireConsole(fin) {
+    return function (args, f) {
+      var mac = this.m, a0 = args[0];
+      if (!args.length) return fin ? { t: "void", f: function () { mac.ecrire("\n"); } } : this.err("CS1501", "Aucune surcharge pour la méthode 'Write' n'accepte 0 argument", f.j);
+      if (args.some(function (a) { return a.t === "erreur"; })) return { t: "void", f: RIEN };
+      if (a0.t === "void" || a0.differe) return this.err("CS1503", "Argument 1 : conversion impossible de '" + (a0.differe ? "liste de valeurs" : "void") + "' en 'string'", a0.j, a0.differe ? "" : "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne, sans Console.WriteLine.");
+      if (args.length === 1) {
+        var t = a0.t, af = a0.f, tx = t === "char[]" ? function (v) { return v === null ? "" : String.fromCharCode.apply(null, v.a); } : texteDe(t);
+        if (estTab(t) && t !== "char[]") this.warn("ATELIER", "Afficher un tableau entier ne montre que son type (System…)", a0.j, "Parcours le tableau avec une boucle, ou utilise string.Join(\", \", tableau).");
+        return { t: "void", f: function (fr) { mac.ecrire(tx(af(fr)) + fin); } };
+      }
+      if (a0.t !== "string") return this.err("CS1503", "Argument 1 : conversion impossible de '" + a0.t + "' en 'string'", a0.j, "En C#, on n'enchaîne pas les valeurs avec des virgules : utilise $\"…{variable}…\" ou le signe +.");
+      if (typeof a0.cst === "string" && !/\{\d/.test(a0.cst)) this.warn("ATELIER", "Les valeurs après la virgule ne seront pas affichées", args[1].j, "En C#, utilise un texte interpolé $\"…{variable}…\" ou le signe + pour assembler.");
+      var g = formatComposite(args); return { t: "void", f: function (fr) { mac.ecrire(g(fr) + fin); } };
+    };
+  }
+  function formatComposite(args) {
+    var a0 = args[0].f, reste = args.slice(1);
+    return function (fr) {
+      var vals = reste.map(function (a) { return a.f(fr); });
+      return a0(fr).replace(/\{\{|\}\}|\{(\d+)(?:,(-?\d+))?(?::([^}]*))?\}/g, function (tout, n, al, fmt) {
+        if (tout === "{{") return "{"; if (tout === "}}") return "}";
+        if (n >= vals.length) throw new ExceptionCs("FormatException", "L'index (base zéro) doit être supérieur ou égal à zéro et inférieur à la taille de la liste des arguments.", "{" + n + "} demande une valeur de plus. {0} désigne la première.");
+        return aligner(formater(vals[n], reste[n].t, fmt || ""), Number(al || 0));
+      });
+    };
+  }
+  function convertir(t) {
+    return function (args, f) {
+      if (args.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode '" + f.nom + "' n'accepte " + args.length + " argument(s)", f.j);
+      var a = args[0], de = a.t, af = a.f; if (de === "erreur" || de === t) return { t: t, f: af };
+      if (t === "string") { var tx = texteDe(de); return { t: t, f: function (fr) { return tx(af(fr)); } }; }
+      if (de === "string") return { t: t, f: function (fr) { var s = af(fr); return s === null && t !== "char" ? valeurDefaut(t) : lireValeur(s, t); } };
+      if (de === "bool" && numerique(t) && t !== "char") { var cb = convertisseur("int", t); return { t: t, f: function (fr) { var v = af(fr) ? 1 : 0; return cb ? cb(v) : v; } }; }
+      if (t === "bool" && numerique(de)) return { t: t, f: function (fr) { return Number(de === "decimal" ? decNombre(af(fr)) : af(fr)) !== 0; } };
+      if (!numerique(de) || !numerique(t)) return this.err("CS1503", "Argument 1 : conversion impossible de '" + de + "' en '" + t + "'", a.j);
+      var c = convertisseur(de, t), arrondir = (t === "int" || t === "long") && (de === "double" || de === "float" || de === "decimal"), max = t === "int" ? 2147483648 : 9223372036854775808;
+      return { t: t, f: function (fr) { // Convert.ToInt32 ARRONDIT (au pair), contrairement au cast
+        var v = af(fr);
+        if (arrondir) { v = de === "decimal" ? decArrondi(v, 0, false) : pairProche(v); var n = de === "decimal" ? decNombre(v) : v; if (!(n < max && n >= -max)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un " + NOMS_NET[t] + "."); }
+        return c ? c(v) : v;
+      } };
+    };
+  }
+  /** Array.X(tableau, …) : faire(t, …autres valeurs, comparateur) ; autres : types des arguments suivants ("el" = type des cases). */
+  function surTableau(nom, retour, autres, faire) {
+    return function (args, f) {
+      var self = this, a = args[0], g = a && a.f;
+      if (args.length !== autres.length + 1) return this.err("CS1501", "Aucune surcharge pour la méthode '" + nom + "' n'accepte " + args.length + " argument(s)", f.j);
+      if (a.t === "erreur") return a;
+      if (!estTab(a.t) || (rang(a.t) !== 1 && nom !== "Clear")) return this.err("CS1503", "Argument 1 : conversion impossible de '" + a.t + "' en 'Array'", a.j, "Donne un tableau à une dimension.");
+      var el = elem(a.t), c = compEl(el), fs = autres.map(function (t, i) { return self.vers(args[i + 1], t === "el" ? el : t === "tab" ? a.t : t, args[i + 1].node).f; });
+      return { t: retour, f: function (fr) { var t = g(fr); if (!t) throw nulRef(); return faire.apply(null, [t].concat(fs.map(function (h) { return h(fr); }), [c, el])); } };
+    };
+  }
+  function assembler(separe) { // string.Join (séparateur d'abord) et string.Concat
+    return function (args, f) {
+      if (separe && args.length < 2) return this.err("CS1501", "Aucune surcharge pour la méthode 'Join' n'accepte " + args.length + " argument(s)", f.j, "string.Join(\", \", tableau)");
+      if (args.some(function (a) { return a.t === "erreur"; })) return { t: "string", f: RIEN };
+      var tx = args.map(function (a) { return texteDe(a.t); }), sep = separe ? function (fr) { return tx[0](args[0].f(fr)); } : function () { return ""; }, reste = args.slice(separe ? 1 : 0), dec = separe ? 1 : 0;
+      if (reste.length === 1 && estTab(reste[0].t)) {
+        if (rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
+        var te = texteDe(elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
+      }
+      return { t: "string", f: function (fr) { return reste.map(function (a, i) { return tx[i + dec](a.f(fr)); }).join(sep(fr)); } };
+    };
+  }
+  function refuser(msg, conseil) { return function (args, f) { return this.err("ATELIER", msg, f.j, conseil); }; }
+  function cst(t, v) { return [t, function () { return v; }, true]; }
+  function testCar(f) { return [S(["char"], "bool", function (c) { return f(String.fromCharCode(c)); })]; }
+  function estLettre(c) { return c.toLowerCase() !== c.toUpperCase(); }
+  function estChiffre(c) { return /[0-9]/.test(c); }
+  function dansConsole(nom) { return S([], "void", function () { this[nom](); }); }
+  var STATIQUES = {
+    Console: {
+      m: { WriteLine: ecrireConsole("\n"), Write: ecrireConsole(""),
+        ReadLine: [S([], "string", function () { return this.lireLigne(); })],
+        ReadKey: [S([], "ConsoleKeyInfo", function () { return this.lireTouche(); }), S(["bool"], "ConsoleKeyInfo", function () { return this.lireTouche(); })],
+        Clear: [dansConsole("effacer")], ResetColor: [S([], "void", function () { this.coul = ""; this.fond = ""; })],
+        Beep: [S([], "void", function () { this.bip(800, 200); }), S(["int", "int"], "void", function (f, d) { this.bip(f, d); })],
+        SetCursorPosition: refuser("SetCursorPosition n'est pas disponible dans cet atelier", "Efface tout avec Console.Clear() puis redessine."),
+        Read: refuser("Console.Read n'est pas disponible dans cet atelier", "Utilise Console.ReadLine().") },
+      props: { ForegroundColor: ["ConsoleColor", function (m) { return m.coul || "Gray"; }], BackgroundColor: ["ConsoleColor", function (m) { return m.fond || "Black"; }], WindowWidth: ["int", function () { return 80; }], WindowHeight: ["int", function () { return 25; }] },
+    },
+    ConsoleColor: { m: {} },
+    Random: { m: {} },
+    MidpointRounding: { m: {}, props: { AwayFromZero: ["MidpointRounding", function () { return true; }], ToEven: ["MidpointRounding", function () { return false; }] } },
+    Environment: { m: { Exit: [S(["int"], "void", function () { throw FIN_DOUCE; })] }, props: { NewLine: ["string", function () { return "\n"; }] } },
+    Thread: { m: { Sleep: [S(["int"], "void", function (ms) { this.dormir(ms); })] } },
+    Math: {
+      m: { Sqrt: d1(Math.sqrt), Cbrt: d1(Math.cbrt), Sin: d1(Math.sin), Cos: d1(Math.cos), Tan: d1(Math.tan), Atan: d1(Math.atan), Exp: d1(Math.exp), Log10: d1(Math.log10), Log: d1(Math.log),
+        Pow: [S(["double", "double"], "double", Math.pow)], Min: choixNum(-1), Max: choixNum(1), Sign: [S(["double"], "int", Math.sign)],
+        Abs: TYPES_CALC.map(function (t) { return S([t], t, t === "decimal" ? function (v) { return new Dec(absB(v.m), v.s); } : function (v) { return v < 0 ? -v : v; }); }),
+        Floor: [S(["double"], "double", Math.floor), S(["decimal"], "decimal", function (d) { return decEntier(d, -1); })],
+        Ceiling: [S(["double"], "double", Math.ceil), S(["decimal"], "decimal", function (d) { return decEntier(d, 1); })],
+        Truncate: [S(["double"], "double", Math.trunc), S(["decimal"], "decimal", function (d) { return decEntier(d, 0); })],
+        Round: [S(["double"], "double", function (v) { return arrondi(v, 0, false); }), S(["double", "int"], "double", function (v, n) { return arrondi(v, n, false); }), S(["double", "MidpointRounding"], "double", function (v, l) { return arrondi(v, 0, l); }), S(["double", "int", "MidpointRounding"], "double", arrondi),
+          S(["decimal"], "decimal", function (d) { return decArrondi(d, 0, false); }), S(["decimal", "int"], "decimal", function (d, n) { return decArrondi(d, n, false); }), S(["decimal", "int", "MidpointRounding"], "decimal", decArrondi)] },
+      props: { PI: cst("double", Math.PI), E: cst("double", Math.E) },
+    },
+    Convert: { m: { ToInt32: convertir("int"), ToInt64: convertir("long"), ToDouble: convertir("double"), ToSingle: convertir("float"), ToDecimal: convertir("decimal"), ToString: convertir("string"), ToChar: convertir("char"), ToBoolean: convertir("bool") } },
+    int: { m: { Parse: lireS("int"), TryParse: essayer("int") }, props: { MaxValue: cst("int", 2147483647), MinValue: cst("int", -2147483648) } },
+    long: { m: { Parse: lireS("long"), TryParse: essayer("long") }, props: { MaxValue: cst("long", MAX_LONG), MinValue: cst("long", -MAX_LONG - B1) } },
+    double: { m: { Parse: lireS("double"), TryParse: essayer("double"), IsNaN: [S(["double"], "bool", function (v) { return v !== v; })] }, props: { MaxValue: cst("double", Number.MAX_VALUE), MinValue: cst("double", -Number.MAX_VALUE), NaN: cst("double", NaN), PositiveInfinity: cst("double", Infinity), NegativeInfinity: cst("double", -Infinity) } },
+    float: { m: { Parse: lireS("float"), TryParse: essayer("float") }, props: { MaxValue: cst("float", 3.4028234663852886e38) } },
+    decimal: { m: { Parse: lireS("decimal"), TryParse: essayer("decimal") } },
+    bool: { m: { Parse: lireS("bool"), TryParse: essayer("bool") } },
+    char: {
+      m: { Parse: lireS("char"), TryParse: essayer("char"), IsDigit: testCar(estChiffre), IsNumber: testCar(estChiffre), IsLetter: testCar(estLettre), IsLetterOrDigit: testCar(function (c) { return estChiffre(c) || estLettre(c); }),
+        IsUpper: testCar(function (c) { return c !== c.toLowerCase(); }), IsLower: testCar(function (c) { return c !== c.toUpperCase(); }), IsWhiteSpace: testCar(function (c) { return /\s/.test(c); }), IsPunctuation: testCar(function (c) { return /[!-#%-*,-/:;?@[-\]_{}«»…’]/.test(c); }),
+        ToUpper: [S(["char"], "char", function (c) { var u = String.fromCharCode(c).toUpperCase(); return u.length === 1 ? u.charCodeAt(0) : c; })], ToLower: [S(["char"], "char", function (c) { return String.fromCharCode(c).toLowerCase().charCodeAt(0); })] },
+    },
+    string: {
+      m: { IsNullOrEmpty: [S(["string"], "bool", function (s) { return !s; })], IsNullOrWhiteSpace: [S(["string"], "bool", function (s) { return !s || !s.trim(); })],
+        Compare: [S(["string", "string"], "int", comparerTextes), S(["string", "string", "bool"], "int", function (a, b, c) { return c ? comparerTextes(a && a.toLowerCase(), b && b.toLowerCase()) : comparerTextes(a, b); })],
+        Join: assembler(true), Concat: assembler(false),
+        Format: function (args, f) { if (!args.length || args[0].t !== "string") return this.err("CS1503", "Le premier argument de string.Format doit être un texte", f.j); return { t: "string", f: formatComposite(args) }; } },
+      props: { Empty: cst("string", "") },
+    },
+    Array: {
+      m: { Sort: surTableau("Sort", "void", [], function (t, c) { t.a.sort(c); }), Reverse: surTableau("Reverse", "void", [], function (t) { t.a.reverse(); }),
+        IndexOf: surTableau("IndexOf", "int", ["el"], function (t, x, c, el) { return t.a.findIndex(function (y) { return el === "decimal" ? decCmp(x, y) === 0 : y === x; }); }),
+        Fill: surTableau("Fill", "void", ["el"], function (t, x) { t.a.fill(x); }), Clear: surTableau("Clear", "void", [], function (t, c, el) { t.a.fill(valeurDefaut(el)); }),
+        Copy: surTableau("Copy", "void", ["tab", "int"], function (s, d, n) { if (!d) throw nulRef(); if (n > s.a.length || n > d.a.length) throw new ExceptionCs("ArgumentException", "Le tableau source ou de destination n'est pas assez long."); for (var i = 0; i < n; i++) d.a[i] = s.a[i]; }),
+        Resize: refuser("Array.Resize n'est pas disponible dans cet atelier", "Crée un tableau plus grand et recopie les cases avec une boucle.") },
+    },
+  };
+  function borne(s, d, n) { if (d < 0 || n < 0 || d + n > s.length) throw new ExceptionCs("ArgumentOutOfRangeException", "L'index et la longueur doivent faire référence à un emplacement situé dans la chaîne.", "Le texte a " + s.length + " caractère(s)" + (s.length ? " (indices 0 à " + (s.length - 1) + ")" : "") + "."); }
+  function texteOuCar(r, f) { return [S(["string"], r, f), S(["char"], r, function (s, c) { return f(s, String.fromCharCode(c)); })]; }
+  function tabTextes(a) { return new Tableau("string", [a.length], a); }
+  function complete(f) { return [S(["int"], "string", function (s, n) { return s[f](n); }), S(["int", "char"], "string", function (s, n, c) { return s[f](n, String.fromCharCode(c)); })]; }
+  function txt(f) { return [S([], "string", f)]; }
+  var INSTANCE = {
+    string: {
+      ToUpper: txt(function (s) { return s.toUpperCase(); }), ToLower: txt(function (s) { return s.toLowerCase(); }), Trim: txt(function (s) { return s.trim(); }), TrimStart: txt(function (s) { return s.replace(/^\s+/, ""); }), TrimEnd: txt(function (s) { return s.replace(/\s+$/, ""); }),
+      Substring: [S(["int"], "string", function (s, d) { borne(s, d, 0); return s.slice(d); }), S(["int", "int"], "string", function (s, d, n) { borne(s, d, n); return s.substr(d, n); })],
+      Remove: [S(["int"], "string", function (s, d) { borne(s, d, 0); return s.slice(0, d); }), S(["int", "int"], "string", function (s, d, n) { borne(s, d, n); return s.slice(0, d) + s.slice(d + n); })],
+      Insert: [S(["int", "string"], "string", function (s, d, x) { borne(s, d, 0); return s.slice(0, d) + x + s.slice(d); })],
+      IndexOf: texteOuCar("int", function (s, x) { return s.indexOf(x); }), LastIndexOf: texteOuCar("int", function (s, x) { return s.lastIndexOf(x); }),
+      Contains: texteOuCar("bool", function (s, x) { return s.indexOf(x) >= 0; }), StartsWith: texteOuCar("bool", function (s, x) { return s.slice(0, x.length) === x; }), EndsWith: texteOuCar("bool", function (s, x) { return x === "" || s.slice(-x.length) === x; }),
+      Replace: [S(["string", "string"], "string", function (s, a, b) { return s.split(a).join(b || ""); }), S(["char", "char"], "string", function (s, a, b) { return s.split(String.fromCharCode(a)).join(String.fromCharCode(b)); })],
+      PadLeft: complete("padStart"), PadRight: complete("padEnd"),
+      Split: [S([], "string[]", function (s) { return tabTextes(s.split(/\s/)); })].concat(texteOuCar("string[]", function (s, x) { return tabTextes(s.split(x)); })),
+      ToCharArray: [S([], "char[]", function (s) { return new Tableau("char", [s.length], s.split("").map(function (c) { return c.charCodeAt(0); })); })],
+    },
+    Random: {
+      Next: [S([], "int", function (r) { return Math.floor(r.tirer() * 2147483647); }), S(["int"], "int", function (r, n) { if (n < 0) throw new ExceptionCs("ArgumentOutOfRangeException", "'maxValue' doit être supérieur à zéro."); return Math.floor(r.tirer() * n); }),
+        S(["int", "int"], "int", function (r, a, b) { if (a > b) throw new ExceptionCs("ArgumentOutOfRangeException", "'minValue' ne peut pas être supérieur à maxValue.", "Next(min, max) : le plus petit d'abord."); return a + Math.floor(r.tirer() * (b - a)); })],
+      NextDouble: [S([], "double", function (r) { return r.tirer(); })],
+    },
+  };
+  TYPES_CALC.concat("char", "string").forEach(function (t) { INSTANCE[t] = INSTANCE[t] || {}; INSTANCE[t].CompareTo = [S([t], "int", compEl(t))]; });
+
+  // =====================================================================================================
+  // Machine
+  // =====================================================================================================
+  var MAX_SORTIE = 60000, MAX_TEMPS = 180000, MAX_PROF = 2500, MAX_ETAPES = 3000;
+  function Machine(code, options) {
+    options = options || {};
+    this.scenario = options.scenario || {}; this.entrees = (this.scenario.entrees || []).map(String);
+    this.interactif = !!options.interactif; this.trace = !!options.trace; this.maxPas = options.maxPas || 5000000;
+    this.graine0 = options.graine || this.scenario.graine || 20261; this.nbChamps = 0;
+    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = [];
+    this.remettre();
+    try {
+      var c = new Compilateur(this), arbre = analyser(String(code));
+      if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
+      c.programme(arbre); this.compte = c.compte;
+      this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
+    } catch (e) { if (!(e instanceof ErreurCs)) throw e; this.erreurs = [e]; }
+    if (this.erreurs.length) this.erreur = this.erreurs[0];
+  }
+  Machine.prototype = {
+    remettre: function () {
+      this.pas = 0; this.l = 0; this.prof = 0; this.t = 0; this.champs = []; this.evenements = []; this.lue = 0; this.coul = ""; this.fond = ""; this.nbRandom = 0;
+      this.termine = false; this.attenteSaisie = null; this.etapes = []; this.traceCoupee = false; this.ret = undefined; this.cadre = null; this.invites = {}; this.lignesSaisies = {}; this.sortie = "";
+    },
+    /** Exécute le programme depuis le début, jusqu'à la fin, une erreur ou une saisie manquante. */
+    executer: function () {
+      if (this.erreurs.length || this.vide) return this;
+      this.remettre(); this.erreur = null;
+      var self = this;
+      this.garder(function () {
+        self.initChamps.forEach(function (f) { f(); });
+        self.appeler(self.principale, self.principale.params.map(function () { return tabTextes([]); }), null);
+      });
+      if (this.trace && this.termine && this.cadre) this.noter(0, this.cadre, this.principale.vars.filter(function (v) { return v.etage === 1; }), this.principale.ctx, true);
+      return this;
+    },
+    garder: function (f) {
+      try { f(); this.termine = true; } catch (e) {
+        if (e === SUSPENS) return;
+        if (e === FIN_DOUCE) { this.termine = true; return; }
+        if (e instanceof RangeError) e = pileePleine();
+        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. System." + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
+        if (e instanceof ErreurCs) { this.erreur = e; return; }
+        throw e;
+      }
+    },
+    appeler: function (x, args, parent) {
+      if (++this.prof > MAX_PROF) throw pileePleine();
+      var fr = { v: args, p: parent }, l = this.l; if (x === this.principale) this.cadre = fr;
+      this.ret = undefined; x.f(fr); this.prof--; this.l = l; return this.ret;
+    },
+    infini: function () { throw new ErreurCs("", "Le programme tourne sans fin : il a été arrêté.", this.l, 1, 0, "Une boucle ne se termine jamais. Vérifie que la condition finit par devenir fausse (oublié i++ ?)."); },
+    noter: function (l, fr, vis, ctx, fin) {
+      if (this.etapes.length >= MAX_ETAPES) { this.traceCoupee = true; return; }
+      var vars = [];
+      for (var i = 0; i < vis.length; i++) { var v = vis[i], x = fr.v[v.case]; if (v.ref && x) x = x.lire(); if (x !== undefined && v.t !== "erreur") vars.push({ nom: v.nom, t: v.t, v: apercu(x, v.t) }); }
+      this.etapes.push({ l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
+    },
+    // --- console
+    ecrire: function (s) {
+      s = String(s).replace(/\0/g, " ").replace(/\r\n?/g, "\n"); if (!s) return;
+      if (this.t > MAX_TEMPS) throw FIN_DOUCE;
+      if (this.sortie.length > MAX_SORTIE) this.infini();
+      this.sortie += s;
+      var d = this.evenements[this.evenements.length - 1];
+      if (!this.trace && d && d.txt !== undefined && !d.saisie && d.t === this.t && d.coul === this.coul && d.fond === this.fond && d.txt.length < 2000) d.txt += s;
+      else this.evenements.push({ t: this.t, txt: s, coul: this.coul, fond: this.fond });
+    },
+    effacer: function () { this.evenements.push({ t: this.t, efface: true }); },
+    bip: function (f, d) { this.evenements.push({ t: this.t, son: f, duree: d }); this.dormir(d); },
+    dormir: function (ms) { this.t += Math.max(0, ms); this.pas += 20; if (this.t > MAX_TEMPS) throw FIN_DOUCE; },
+    lireLigne: function () {
+      if (this.lue >= this.entrees.length) { this.attenteSaisie = { type: "ligne" }; throw SUSPENS; }
+      var s = this.entrees[this.lue++], ls = this.sortie.split("\n"), n = ls.length - 1;
+      this.lignesSaisies[n] = true; if (ls[n] === "" && n > 0 && !this.lignesSaisies[n - 1]) this.invites[n - 1] = true; // la question posée avec WriteLine
+      this.evenements.push({ t: this.t, txt: s + "\n", saisie: true }); this.sortie += s + "\n"; return s;
+    },
+    lireTouche: function () {
+      if (!this.interactif) return "\r";
+      if (this.lue >= this.entrees.length) { this.attenteSaisie = { type: "touche" }; throw SUSPENS; }
+      return this.entrees[this.lue++] || "\r";
+    },
+    donnerSaisie: function (s) { this.entrees.push(String(s)); return this.executer(); },
+    lignesSortie: function () { var l = this.sortie.split("\n"); if (l[l.length - 1] === "") l.pop(); return l; },
+    nouveauRandom: function (graine) {
+      var h = (graine === null ? this.graine0 + 7919 * ++this.nbRandom : Math.imul(graine, 26544357) + 101) >>> 0;
+      return { tirer: function () { h = (h + 0x6d2b79f5) >>> 0; var z = Math.imul(h ^ (h >>> 15), h | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; } };
+    },
+  };
+  function pileePleine() { return new ExceptionCs("StackOverflowException", "Dépassement de la pile.", "Une méthode s'appelle elle-même sans jamais s'arrêter."); }
+  /** Valeur montrée par le pas à pas : texte, ou { d: dimensions, c: cases } pour un tableau. */
+  function apercu(v, t) {
+    if (v === null) return "null";
+    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return typeof x === "string" ? x : "{ " + x.c.join(", ") + " }"; }) }; }
+    if (t === "string") return "\"" + v + "\"";
+    if (t === "char") return v === 0 ? "'\\0'" : "'" + String.fromCharCode(v) + "'";
+    if (t === "bool") return v ? "true" : "false";
+    return texteDe(t)(v);
+  }
+
+  // =====================================================================================================
+  // Vérification d'une réponse
+  // =====================================================================================================
+  function executer(code, options) { return new Machine(code, options).executer(); }
+  function depuisJson(v, t) {
+    if (v === null || v === undefined) return null;
+    if (estTab(t)) {
+      var el = elem(t), r = rang(t), d = [], a = [];
+      if (!Array.isArray(v)) return null;
+      (function parcourir(x, n) { d[n] = x.length; x.forEach(function (y) { if (n < r - 1) parcourir(y, n + 1); else a.push(depuisJson(y, el)); }); })(v, 0);
+      while (d.length < r) d.push(0); return new Tableau(el, d, a);
+    }
+    if (t === "char") return typeof v === "string" ? v.charCodeAt(0) : v;
+    if (t === "long") return BigInt(v); if (t === "decimal") return decDe(String(v)); if (t === "float") return Math.fround(v);
+    return v;
+  }
+  function memes(a, b, t) {
+    if (a === null || b === null || a === undefined) return a === b;
+    if (estTab(t)) { var el = elem(t); return a.d.join() === b.d.join() && a.a.every(function (x, i) { return memes(x, b.a[i], el); }); }
+    if (t === "decimal") return decCmp(a, b) === 0;
+    if (t === "double" || t === "float") return Math.abs(a - b) <= (t === "float" ? 1e-5 : 1e-9) * Math.max(1, Math.abs(b)) || (a !== a && b !== b);
+    return a === b;
+  }
+  /** Le type convient-il à la valeur JSON attendue ? (nombre, texte, booléen, tableau) */
+  function typeConvient(t, v) {
+    if (v === null) return true;
+    if (Array.isArray(v)) return estTab(t) && (!v.length || typeConvient(rang(t) === 2 ? t.replace("[,]", "[]") : elem(t), v[0]));
+    if (typeof v === "boolean") return t === "bool";
+    if (typeof v === "string") return t === "string" || (t === "char" && v.length === 1);
+    return numerique(t) && t !== "char" && (/^(double|float|decimal)$/.test(t) || v === Math.floor(v));
+  }
+  function egalJson(val, t, att) { return val !== undefined && typeConvient(t, att) && memes(val, depuisJson(att, t), t); }
+  function litteral(v, t) {
+    if (v === undefined) return "rien";
+    var x = apercu(v, t); if (typeof x === "string") return x;
+    if (x.d.length !== 2) return "{ " + x.c.join(", ") + " }";
+    for (var l = [], i = 0; i < x.d[0]; i++) l.push("{ " + x.c.slice(i * x.d[1], (i + 1) * x.d[1]).join(", ") + " }");
+    return "{ " + l.join(", ") + " }";
+  }
+  function normLigne(s, casse) { var t = String(s).replace(/\s+/g, " ").trim(); return casse ? t.toLowerCase() : t; }
+  /** Les lignes attendues sont les dernières affichées ; les lignes de saisie, les questions posées juste avant une saisie et les lignes vides sont ignorées. */
+  function sortieCorrespond(m, v) {
+    var lignes = m.lignesSortie().map(function (l) { return normLigne(l, v.ignorerCasse); }), att = (v.attendu || []).map(function (l) { return normLigne(l, v.ignorerCasse); }).filter(function (l) { return l; });
+    if (v.contient) return att.every(function (a) { return lignes.some(function (l) { return l.indexOf(a) >= 0; }); });
+    function ignorable(i) { return m.lignesSaisies[i] || m.invites[i] || lignes[i] === ""; }
+    var j = att.length - 1, i = lignes.length - 1;
+    for (; i >= 0 && j >= 0; i--) { if (!m.lignesSaisies[i] && lignes[i] === att[j]) j--; else if (!ignorable(i)) return false; }
+    if (j >= 0) return false;
+    if (v.exact || !att.length) for (; i >= 0; i--) if (!ignorable(i)) return false;
+    return true;
+  }
+  function verifier(tache, reponse, opts) {
+    opts = opts || {};
+    var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
+    var maxPas = opts.maxPas || 2000000, prem = new Machine(code, { maxPas: maxPas });
+    if (prem.vide) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
+    if (prem.erreurs.length) { var n = prem.erreurs.length; return { ok: false, resultats: [], erreur: prem.erreur.texte(), message: "Le programme ne compile pas (" + n + " erreur" + (n > 1 ? "s" : "") + "). " + prem.erreur.texte() }; }
+    var cache = {}, struct = prem.compte;
+    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas }); return cache[k]; }
+    var resultats = (tache.verifs || []).map(function (v) {
+      var ok = false, detail = "", m;
+      if (v.type === "structure") { var nb = struct[v.contient] || 0; ok = nb >= (v.min === undefined ? (v.max === undefined ? 1 : 0) : v.min) && (v.max === undefined || nb <= v.max); }
+      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else {
+        m = lancer(v.scenario);
+        if (m.erreur) detail = m.erreur.texte();
+        else if (m.attenteSaisie) detail = "le programme attend encore une réponse au clavier : il pose trop de questions, ou une boucle ne s'arrête pas";
+        else if (v.type === "sansErreur") ok = true;
+        else if (v.type === "sortie") {
+          ok = sortieCorrespond(m, v);
+          if (!ok && opts.detail) detail = "le programme affiche : " + (m.lignesSortie().filter(function (l, i) { return !m.lignesSaisies[i] && l.trim(); }).slice(-6).join(" / ") || "(rien)");
+        } else if (v.type === "variable") {
+          var va = m.principale.vars.filter(function (x) { return x.nom === v.nom; }).pop(), val = va && m.cadre ? (va.estCst ? va.cst : m.cadre.v[va.case]) : undefined;
+          if (!va) { var pr = proche(v.nom, m.principale.vars.map(function (x) { return x.nom; })); detail = "il n'y a pas de variable « " + v.nom + " »" + (pr ? " (tu as écrit « " + pr + " »)" : ""); }
+          else if (v.typ && va.t !== v.typ) detail = "« " + v.nom + " » est de type " + va.t;
+          else if (v.valeur === undefined) ok = val !== undefined;
+          else { ok = egalJson(val, va.t, v.valeur); if (!ok && opts.detail) detail = val === undefined ? "« " + v.nom + " » n'a pas de valeur" : "« " + v.nom + " » vaut " + litteral(val, va.t); }
+        }
+      }
+      return { ok: ok, message: v.message || "Une vérification n'est pas réussie.", detail: detail, garde: !!v.garde };
+    });
+    var rates = resultats.filter(function (r) { return !r.ok; });
+    var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
+    return { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+  }
+  function verifierFonction(v, lancer, prem, opts) {
+    var memeNom = prem.methodes.filter(function (x) { return x.nom === v.nom; }), detail = "";
+    if (!memeNom.length) { var p = proche(v.nom, prem.methodes.map(function (x) { return x.nom; })); return { ok: false, detail: "la méthode « " + v.nom + " » n'existe pas" + (p ? " (tu as écrit « " + p + " » : chaque lettre compte)" : "") }; }
+    var idx = prem.methodes.findIndex(function (x) { return x.nom === v.nom && (!v.params || x.params.map(function (p) { return p.t; }).join() === v.params.join()); });
+    if (idx < 0) return { ok: false, detail: "les paramètres de « " + v.nom + " » ne conviennent pas" + (opts.detail ? " : il faut (" + v.params.join(", ") + ")" : "") };
+    if (v.retour && prem.methodes[idx].t !== v.retour) return { ok: false, detail: "« " + v.nom + " » est de type " + prem.methodes[idx].t + (opts.detail ? ", il faut " + v.retour : "") };
+    function lignes(l) { return l.map(function (x) { return normLigne(x); }).filter(function (x) { return x; }).join("\n"); }
+    var m = lancer(); // le programme principal tourne d'abord (champs, variables utilisées par la méthode)
+    var x = m.methodes[idx], ps = x.params, cadre = m.cadre || { v: [], p: null };
+    var ok = (v.appels || []).every(function (a) {
+      var args = a.args || [], bon = true;
+      if (args.length !== ps.length) { detail = "« " + v.nom + " » a " + ps.length + " paramètre(s)" + (opts.detail ? ", il en faut " + args.length : ""); return false; }
+      if (!args.every(function (y, i) { return typeConvient(ps[i].t, y) || (typeof y === "number" && numerique(ps[i].t)); })) { detail = "les paramètres de « " + v.nom + " » n'ont pas le bon type"; return false; }
+      var vals = args.map(function (y, i) { return depuisJson(y, ps[i].t); }), res, appel = v.nom + "(" + vals.map(function (y, i) { return ps[i].mode === "out" ? "out …" : litteral(y, ps[i].t); }).join(", ") + ")";
+      m.pas = 0; m.prof = 0; m.erreur = null; m.sortie = ""; m.t = 0; m.lignesSaisies = {}; m.invites = {}; m.attenteSaisie = null; m.entrees = (a.entrees || []).map(String); m.lue = 0;
+      m.garder(function () { res = m.appeler(x, vals.map(function (y, i) { return ps[i].mode ? { lire: function () { return vals[i]; }, ecrire: function (z) { vals[i] = z; } } : y; }), x.cl ? null : cadre); });
+      if (m.erreur) { detail = "l'appel " + appel + " s'arrête : " + m.erreur.message; return false; }
+      if (m.attenteSaisie) { detail = "l'appel " + appel + " attend une réponse au clavier : la méthode doit utiliser ses paramètres, pas ReadLine"; return false; }
+      if (a.retour !== undefined) {
+        bon = x.t !== "void" && egalJson(res, x.t, a.retour);
+        if (!bon) detail = x.t === "void" ? "« " + v.nom + " » est void : elle ne renvoie rien" : appel + " renvoie " + litteral(res, x.t) + (opts.detail && typeConvient(x.t, a.retour) ? " au lieu de " + litteral(depuisJson(a.retour, x.t), x.t) : "");
+      }
+      if (bon && a.sortie) { bon = lignes(m.lignesSortie()) === lignes(a.sortie); if (!bon) detail = appel + " affiche : " + (m.lignesSortie().slice(0, 6).join(" / ") || "(rien)"); }
+      if (bon && a.apres) bon = Object.keys(a.apres).every(function (i) { var o = egalJson(vals[i], ps[i].t, a.apres[i]); if (!o) detail = "après l'appel " + appel + ", « " + ps[i].nom + " » contient " + litteral(vals[i], ps[i].t); return o; });
+      return bon;
+    });
+    return { ok: ok, detail: detail };
+  }
+
+  var AstroCsharp = {
+    Machine: Machine, executer: executer, verifier: verifier,
+    structure: function (code) { return new Machine(code).compte; },
+    COULEURS: COULEURS,
+  };
+  root.AstroCsharp = AstroCsharp;
+  if (typeof module !== "undefined" && module.exports) module.exports = AstroCsharp;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 
@@ -23997,6 +26059,4106 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-01-e1": {
+  "titre": "Afficher dans la console",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La console doit afficher exactement ces deux lignes.",
+      "attendu": [
+       "Bonjour, équipage !",
+       "Décollage dans 3 minutes."
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 3... 2... 1... » sur une ligne, puis « Zéro ! ».",
+      "attendu": [
+       "3... 2... 1...",
+       "Zéro !"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise trois fois Console.Write.",
+      "contient": "appel:Console.Write",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut deux lignes : « Alerte », puis « Tout va bien ».",
+      "attendu": [
+       "Alerte",
+       "Tout va bien"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Change la couleur deux fois : rouge, puis vert.",
+      "contient": "couleur",
+      "min": 2
+     },
+     {
+      "type": "structure",
+      "message": "Termine par Console.ResetColor();",
+      "contient": "appel:Console.ResetColor",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "2",
+     "3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");\nConsole.WriteLine(\"D\");</code></pre>"
+   }
+  ]
+ },
+ "csh-01-e2": {
+  "titre": "Chasse aux erreurs",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Sas fermé » puis « Pression normale ».",
+      "attendu": [
+       "Sas fermé",
+       "Pression normale"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Sas fermé\")\nconsole.WriteLine(\"Pression normale\");\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les trois lignes demandées.",
+      "attendu": [
+       "Cap sur Mars",
+       "Vitesse : 28000 km/h",
+       "Fin"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Cap sur Mars);\nConsole.Writeline(\"Vitesse : 28000 km/h\");\nConsole.WriteLine(\"Fin\";\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Main a démarré ».",
+      "attendu": [
+       "Main a démarré"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Affiche ici : Main a démarré\n    }\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS1002",
+     "CS0103",
+     "CS1010",
+     "CS1513"
+    ],
+    "droite": [
+     "Point-virgule manquant",
+     "Nom inconnu",
+     "Guillemet non fermé",
+     "Accolade } manquante"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "Celle qui a le message le plus long"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-02-e1": {
+  "titre": "Déclarer et afficher",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Il faut un int nommé vies qui vaut 3.",
+      "nom": "vies",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un string nommé pilote qui vaut « Lina ».",
+      "nom": "pilote",
+      "valeur": "Lina",
+      "typ": "string"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un double nommé vitesse qui vaut 7.8.",
+      "nom": "vitesse",
+      "valeur": 7.8,
+      "typ": "double"
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La phrase affichée n'est pas la bonne.",
+      "attendu": [
+       "Mars est à 225 millions de km."
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un texte interpolé : $\"…{planete}…\".",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string planete = \"Mars\";\nint distance = 225;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, score doit valoir 300 : (100 + 50) × 2.",
+      "nom": "score",
+      "valeur": 300
+     },
+     {
+      "type": "variable",
+      "message": "À la fin, vies doit valoir 2.",
+      "nom": "vies",
+      "valeur": 2
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Score : 300, vies : 2 ».",
+      "attendu": [
+       "Score : 300, vies : 2"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Affiche les variables, pas des nombres recopiés.",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int score = 100;\nint vies = 3;\n// + 50 points, une vie en moins, puis score doublé\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "int",
+     "double",
+     "string",
+     "bool",
+     "char"
+    ],
+    "elements": [
+     "42",
+     "\"42\"",
+     "4.2",
+     "false",
+     "'4'",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     3,
+     4,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e2": {
+  "titre": "Calculer sans se tromper",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 3,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int a = 17 / 5;</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int b = 17 % 5;</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "heures doit valoir 3.",
+      "nom": "heures",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "reste doit valoir 20.",
+      "nom": "reste",
+      "valeur": 20,
+      "typ": "int"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 3 h 20 min ».",
+      "attendu": [
+       "3 h 20 min"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise % pour trouver les minutes restantes.",
+      "contient": "op:%",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int duree = 200;\nint heures = 0;\nint reste = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Moyenne : 14,5 ».",
+      "attendu": [
+       "Moyenne : 14,5"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "int a = 14;\nint b = 15;\ndouble moyenne = (a + b) / 2;\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 145,20 € ».",
+      "attendu": [
+       "Total : 145,20 €"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Déclare le taux de TVA avec const.",
+      "contient": "const",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Choisis 2 décimales avec :F2.",
+      "contient": "format",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "double prix = 120;\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "10",
+     "9,99",
+     "9",
+     "Une erreur"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-03-e1": {
+  "titre": "Lire et répondre",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « Lina », il faut « Bienvenue à bord, Lina ! ».",
+      "attendu": [
+       "Bienvenue à bord, Lina !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec « Noah », il faut « Bienvenue à bord, Noah ! ».",
+      "attendu": [
+       "Bienvenue à bord, Noah !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noah"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut « 180 secondes ».",
+      "attendu": [
+       "180 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 10, il faut « 600 secondes ».",
+      "attendu": [
+       "600 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "10"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 14, il faut « Dans 5 ans : 19 ».",
+      "attendu": [
+       "Dans 5 ans : 19"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 16, il faut « Dans 5 ans : 21 ».",
+      "attendu": [
+       "Dans 5 ans : 21"
+      ],
+      "scenario": {
+       "entrees": [
+        "16"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "Console.Write(\"Âge ? \");\nint age = Console.ReadLine();\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "45",
+     "9",
+     "4 + 5",
+     "Une exception"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
+   }
+  ]
+ },
+ "csh-03-e2": {
+  "titre": "Petits calculateurs",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3,5 et 2,5, il faut « Surface : 8,75 m² ».",
+      "attendu": [
+       "Surface : 8,75 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "3,5",
+        "2,5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3, il faut « Surface : 12,00 m² ».",
+      "attendu": [
+       "Surface : 12,00 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « 20 °C = 68 °F ».",
+      "attendu": [
+       "20 °C = 68 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec -5, il faut « -5 °C = 23 °F ».",
+      "attendu": [
+       "-5 °C = 23 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "-5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 36,5, il faut « 36,5 °C = 97,7 °F ».",
+      "attendu": [
+       "36,5 °C = 97,7 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "36,5"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 7530, il faut « 2 h 5 min 30 s ».",
+      "attendu": [
+       "2 h 5 min 30 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "7530"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 61, il faut « 0 h 1 min 1 s ».",
+      "attendu": [
+       "0 h 1 min 1 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "61"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À la compilation",
+     "Pendant l'exécution"
+    ],
+    "elements": [
+     "Point-virgule oublié",
+     "On tape « abc » pour int.Parse",
+     "int x = \"5\";",
+     "Nom de variable mal écrit",
+     "Division par une variable qui vaut 0"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e1": {
+  "titre": "if et else",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "8 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "8"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 est impair.",
+      "attendu": [
+       "impair"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "0 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 90, il faut « Danger ».",
+      "attendu": [
+       "Danger"
+      ],
+      "scenario": {
+       "entrees": [
+        "90"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 89, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "89"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 60, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "60"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 59, il faut « Normal ».",
+      "attendu": [
+       "Normal"
+      ],
+      "scenario": {
+       "entrees": [
+        "59"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 12 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 65 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "65"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 70 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "70"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "int age = int.Parse(Console.ReadLine());\nif (12 <= age <= 65);\n{\n    Console.WriteLine(\"Embarquement\");\n}\nelse\n{\n    Console.WriteLine(\"Refusé\");\n}\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Vrai",
+     "Faux"
+    ],
+    "elements": [
+     "x < y && y < 10",
+     "x > y || y == 8",
+     "!(x == 5)",
+     "x != 5 || y < 0",
+     "x >= 5 && x <= 5"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e2": {
+  "titre": "Plusieurs cas et switch",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "« nord » : Tu avances.",
+      "attendu": [
+       "Tu avances"
+      ],
+      "scenario": {
+       "entrees": [
+        "nord"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« sud » : Tu recules.",
+      "attendu": [
+       "Tu recules"
+      ],
+      "scenario": {
+       "entrees": [
+        "sud"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« est » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "est"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« ouest » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "ouest"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Autre chose : Hein ?",
+      "attendu": [
+       "Hein ?"
+      ],
+      "scenario": {
+       "entrees": [
+        "haut"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un switch.",
+      "contient": "switch",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 5,
+    "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 5 ans : 0 €.",
+      "attendu": [
+       "Prix : 0 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 6 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "6"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 17 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 18 ans : 9 €.",
+      "attendu": [
+       "Prix : 9 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "18"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 + 5 = 12",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "+",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 - 5 = 2",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "-",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 * 5 = 35",
+      "attendu": [
+       "35"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "*",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 2 = 3,5",
+      "attendu": [
+       "3,5"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 0 : Impossible",
+      "attendu": [
+       "Impossible"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 5,
+    "depart": "double a = double.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\ndouble b = double.Parse(Console.ReadLine());\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "string e = vies > 0 : \"en jeu\" ? \"éliminé\";",
+     "string e = vies > 0 ? \"en jeu\" : \"éliminé\";",
+     "string e = if vies > 0 \"en jeu\" else \"éliminé\";"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e1": {
+  "titre": "Tant que…",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 3, 2, 1, Décollage !",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0, il faut seulement « Décollage ! ».",
+      "attendu": [
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 1111, 2222 puis 1234, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1111",
+        "2222",
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1234 du premier coup, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10, 20, 30, 0 : 3 caisses et 60 kg.",
+      "attendu": [
+       "Caisses : 3",
+       "Total : 60 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "20",
+        "30",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : 0 caisse et 0 kg.",
+      "attendu": [
+       "Caisses : 0",
+       "Total : 0 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne s'arrête jamais",
+     "Il affiche 0 à 4",
+     "Il affiche 0 à 5",
+     "Il n'affiche rien"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e2": {
+  "titre": "Compter avec for",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La table de 7 n'est pas correcte.",
+      "attendu": [
+       "7 x 1 = 7",
+       "7 x 2 = 14",
+       "7 x 3 = 21",
+       "7 x 4 = 28",
+       "7 x 5 = 35",
+       "7 x 6 = 42",
+       "7 x 7 = 49",
+       "7 x 8 = 56",
+       "7 x 9 = 63",
+       "7 x 10 = 70"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "La table de 12 n'est pas correcte.",
+      "attendu": [
+       "12 x 1 = 12",
+       "12 x 2 = 24",
+       "12 x 3 = 36",
+       "12 x 4 = 48",
+       "12 x 5 = 60",
+       "12 x 6 = 72",
+       "12 x 7 = 84",
+       "12 x 8 = 96",
+       "12 x 9 = 108",
+       "12 x 10 = 120"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 100, la somme est 5050.",
+      "attendu": [
+       "Somme : 5050"
+      ],
+      "scenario": {
+       "entrees": [
+        "100"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 3, la somme est 6.",
+      "attendu": [
+       "Somme : 6"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut 0, 5, 10, 15, 20.",
+      "attendu": [
+       "0",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for (int i = 0, i < 20, i += 5)\n{\n    Console.WriteLine(i);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 8,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 2; i &lt; 10; i++)</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 10; i &gt;= 0; i -= 2)</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e3": {
+  "titre": "Boucles imbriquées et motifs",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3 : trois lignes de quatre #.",
+      "attendu": [
+       "####",
+       "####",
+       "####"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 et 1 : une ligne de deux #.",
+      "attendu": [
+       "##"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2",
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Place une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 : 1, 2, 3 puis 4 étoiles.",
+      "attendu": [
+       "*",
+       "**",
+       "***",
+       "****"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 : 1 puis 2 étoiles.",
+      "attendu": [
+       "*",
+       "**"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "2 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "9 n'est pas premier.",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "91 n'est pas premier (7 × 13).",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "91"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 24,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 4; i++)\n    for (int j = 0; j &lt; 6; j++)\n        Console.Write(\"*\");</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "hasard.Next(1, 6)",
+     "hasard.Next(1, 7)",
+     "hasard.Next(6)",
+     "hasard.Next(0, 6)"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e1": {
+  "titre": "Créer, lire, écrire",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "bouees doit être un int[] avec 4, 8, 15, 16, 23.",
+      "nom": "bouees",
+      "valeur": [
+       4,
+       8,
+       15,
+       16,
+       23
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 4 puis 23.",
+      "attendu": [
+       "4",
+       "23"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Lis les cases avec des crochets.",
+      "contient": "index1",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, equipage doit contenir Lina, Sam, Inès.",
+      "nom": "equipage",
+      "valeur": [
+       "Lina",
+       "Sam",
+       "Inès"
+      ],
+      "typ": "string[]"
+     },
+     {
+      "type": "structure",
+      "message": "Crée le tableau avec new string[3].",
+      "contient": "new-tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les quatre planètes, une par ligne.",
+      "attendu": [
+       "Mercure",
+       "Vénus",
+       "Terre",
+       "Mars"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde .Length dans la condition.",
+      "contient": "Length",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string[] planetes = { \"Mercure\", \"Vénus\", \"Terre\", \"Mars\" };\nfor (int i = 1; i <= planetes.Length; i++)\n{\n    Console.WriteLine(planetes[i]);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30, 40 };</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 11,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e2": {
+  "titre": "Parcourir un tableau",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "total n'a pas la bonne valeur.",
+      "nom": "total",
+      "valeur": 100
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 100 ».",
+      "attendu": [
+       "Total : 100"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] caisses = { 12, 30, 7, 51 };\nint total = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, 15, 9, 18, 14, la moyenne est 13,6.",
+      "attendu": [
+       "Moyenne : 13,6"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "15",
+        "9",
+        "18",
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq fois 10, la moyenne est 10,0.",
+      "attendu": [
+       "Moyenne : 10,0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Range les notes dans un tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle pour lire les notes.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Minimum : -12 ».",
+      "attendu": [
+       "Minimum : -12"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Compare les cases avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] temperatures = { -3, -12, -7, -1 };\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "        max = t[i];",
+     "int max = t[0];",
+     "Console.WriteLine(max);",
+     "    if (t[i] > max)",
+     "for (int i = 1; i < t.Length; i++)"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-06-e3": {
+  "titre": "Chercher, compter, transformer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « À recharger : 3 ».",
+      "attendu": [
+       "À recharger : 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] batteries = { 80, 15, 42, 9, 100, 20, 3 };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Inès est à l'indice 2.",
+      "attendu": [
+       "Cabine 2"
+      ],
+      "scenario": {
+       "entrees": [
+        "Inès"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Lina est à l'indice 0.",
+      "attendu": [
+       "Cabine 0"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Zoé n'est pas dans le tableau.",
+      "attendu": [
+       "Inconnu"
+      ],
+      "scenario": {
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Cherche avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "string[] noms = { \"Lina\", \"Noah\", \"Inès\", \"Sam\" };\nint position = -1;   // -1 : pas encore trouvé\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, prix doit contenir 15, 22, 40.",
+      "nom": "prix",
+      "valeur": [
+       15,
+       22,
+       40
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 15 - 22 - 40 ».",
+      "attendu": [
+       "15 - 22 - 40"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Modifie les cases avec une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] prix = { 5, 12, 30 };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "inverse doit contenir 9, 5, 1, 7.",
+      "nom": "inverse",
+      "valeur": [
+       9,
+       5,
+       1,
+       7
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Reverse, cette fois !",
+      "contient": "appel:Array.Reverse",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] codes = { 7, 1, 5, 9 };\nint[] inverse = new int[codes.Length];\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "foreach",
+     "Les deux conviennent",
+     "for"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-07-e1": {
+  "titre": "Créer et afficher une grille",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "La grille doit faire 3 × 4, avec 7 en haut à gauche et 9 en bas à droite.",
+      "nom": "grille",
+      "valeur": [
+       [
+        7,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        9
+       ]
+      ],
+      "typ": "int[,]"
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut trois lignes : #..#, #..# et ####.",
+      "attendu": [
+       "#..#",
+       "#..#",
+       "####"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] plan = { { '#', '.', '.', '#' },\n                 { '#', '.', '.', '#' },\n                 { '#', '#', '#', '#' } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Au moins une case n'a pas la bonne valeur.",
+      "nom": "table",
+      "valeur": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+       ],
+       [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+       ],
+       [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+       ]
+      ],
+      "typ": "int[,]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] table = new int[4, 6];\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "t.GetLength(0)",
+     "t.GetLength(1)",
+     "t.Length",
+     "dernière case"
+    ],
+    "droite": [
+     "3",
+     "5",
+     "15",
+     "t[2, 4]"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int[,] t = new int[3, 5];</code></pre>"
+   }
+  ]
+ },
+ "csh-07-e2": {
+  "titre": "Lignes, colonnes, recherches",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Les totaux sont 24, 15 et 30.",
+      "attendu": [
+       "Équipe 1 : 24",
+       "Équipe 2 : 15",
+       "Équipe 3 : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] points = { { 8, 6, 10 }, { 5, 5, 5 }, { 9, 12, 9 } };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il y a 5 places libres.",
+      "attendu": [
+       "Places libres : 5"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] places = { { 1, 0, 1, 1 }, { 0, 0, 1, 1 }, { 1, 1, 0, 0 } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Trésor : ligne 1, colonne 3 ».",
+      "attendu": [
+       "Trésor : ligne 1, colonne 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Teste chaque case avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] carte = { { '.', '.', '~', '.' },\n                  { '.', '~', '.', 'T' },\n                  { '~', '.', '.', '.' } };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La diagonale donne 2 + 5 + 8 = 15.",
+      "attendu": [
+       "Diagonale : 15"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] carre = { { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } };\n"
+   }
+  ]
+ },
+ "csh-08-e1": {
+  "titre": "Écrire des procédures",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Decollage() doit afficher 3, 2, 1, Partez !",
+      "nom": "Decollage",
+      "params": [],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [],
+        "sortie": [
+         "3",
+         "2",
+         "1",
+         "Partez !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Appelle Decollage deux fois.",
+      "contient": "appel:Decollage",
+      "min": 2
+     }
+    ],
+    "points": 2,
+    "depart": "static void Decollage()\n{\n    // affiche 3, 2, 1, Partez !\n}\n\n// appelle la procédure deux fois\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Saluer(\"Inès\") doit afficher « Bonjour, Inès ! ».",
+      "nom": "Saluer",
+      "params": [
+       "string"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "Inès"
+        ],
+        "sortie": [
+         "Bonjour, Inès !"
+        ]
+       },
+       {
+        "args": [
+         "Sam"
+        ],
+        "sortie": [
+         "Bonjour, Sam !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit saluer Lina, puis Noah.",
+      "attendu": [
+       "Bonjour, Lina !",
+       "Bonjour, Noah !"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ligne('=', 5) doit afficher =====",
+      "nom": "Ligne",
+      "params": [
+       "char",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "=",
+         5
+        ],
+        "sortie": [
+         "====="
+        ]
+       },
+       {
+        "args": [
+         "-",
+         3
+        ],
+        "sortie": [
+         "---"
+        ]
+       },
+       {
+        "args": [
+         "*",
+         1
+        ],
+        "sortie": [
+         "*"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "void",
+     "Saluer",
+     "string",
+     "nom"
+    ],
+    "droite": [
+     "Ne renvoie rien",
+     "Le nom de la méthode",
+     "Le type du paramètre",
+     "Le nom du paramètre"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "6",
+     "0",
+     "Une erreur",
+     "5"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
+   }
+  ]
+ },
+ "csh-08-e2": {
+  "titre": "Écrire des fonctions",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Double(4) doit renvoyer 8.",
+      "nom": "Double",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         4
+        ],
+        "retour": 8
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         -3
+        ],
+        "retour": -6
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "La fonction renvoie avec return, sans rien afficher.",
+      "contient": "appel:Console.WriteLine",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Double(int n)\n{\n    // renvoie le double de n\n    return 0;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Moyenne(12, 15) doit renvoyer 13,5.",
+      "nom": "Moyenne",
+      "params": [
+       "double",
+       "double"
+      ],
+      "retour": "double",
+      "appels": [
+       {
+        "args": [
+         12,
+         15
+        ],
+        "retour": 13.5
+       },
+       {
+        "args": [
+         -2,
+         2
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         10,
+         10
+        ],
+        "retour": 10
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstMajeur doit renvoyer true à partir de 18 ans.",
+      "nom": "EstMajeur",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         18
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         17
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         42
+        ],
+        "retour": true
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Max3 doit renvoyer le plus grand des trois, même avec des nombres négatifs.",
+      "nom": "Max3",
+      "params": [
+       "int",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         1,
+         5,
+         2
+        ],
+        "retour": 5
+       },
+       {
+        "args": [
+         9,
+         5,
+         2
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         1,
+         5,
+         7
+        ],
+        "retour": 7
+       },
+       {
+        "args": [
+         -4,
+         -9,
+         -2
+        ],
+        "retour": -2
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p5",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Etat doit renvoyer Critique, Moyen ou Bon selon le niveau.",
+      "nom": "Etat",
+      "params": [
+       "int"
+      ],
+      "retour": "string",
+      "appels": [
+       {
+        "args": [
+         19
+        ],
+        "retour": "Critique"
+       },
+       {
+        "args": [
+         20
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         59
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         60
+        ],
+        "retour": "Bon"
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static string Etat(int niveau)\n{\n    if (niveau < 20) return \"Critique\";\n    if (niveau < 60) return \"Moyen\";\n}\n"
+   }
+  ]
+ },
+ "csh-08-e3": {
+  "titre": "Assembler ses méthodes",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Factorielle(5) doit renvoyer 120, Factorielle(0) doit renvoyer 1.",
+      "nom": "Factorielle",
+      "params": [
+       "int"
+      ],
+      "retour": "long",
+      "appels": [
+       {
+        "args": [
+         5
+        ],
+        "retour": 120
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         15
+        ],
+        "retour": 1307674368000
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstPremier se trompe sur un des nombres 1, 2, 9 ou 97.",
+      "nom": "EstPremier",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         2
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         9
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         97
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "De 1 à 10, il y a 4 nombres premiers ; de 1 à 100, il y en a 25.",
+      "nom": "CompterPremiers",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         10
+        ],
+        "retour": 4
+       },
+       {
+        "args": [
+         100
+        ],
+        "retour": 25
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "CompterPremiers doit utiliser EstPremier.",
+      "contient": "appel:EstPremier",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « abc », « 1,5 » puis 15, il faut « Âge : 15 ».",
+      "attendu": [
+       "Âge : 15"
+      ],
+      "scenario": {
+       "entrees": [
+        "abc",
+        "1,5",
+        "15"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 40, il faut « Âge : 40 ».",
+      "attendu": [
+       "Âge : 40"
+      ],
+      "scenario": {
+       "entrees": [
+        "40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La fonction doit s'appeler DemanderEntier.",
+      "contient": "methode:DemanderEntier",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Echanger(ref x, ref y), les deux valeurs doivent être échangées.",
+      "nom": "Echanger",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         1,
+         2
+        ],
+        "apres": {
+         "0": 2,
+         "1": 1
+        }
+       },
+       {
+        "args": [
+         7,
+         -7
+        ],
+        "apres": {
+         "0": -7,
+         "1": 7
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static void Echanger(ref int a, ref int b)\n{\n    a = b;\n    b = a;\n}\n\nint x = 1, y = 2;\nEchanger(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Procédure (void)",
+     "Fonction"
+    ],
+    "elements": [
+     "AfficherMenu",
+     "CalculerTVA",
+     "EstVide",
+     "DessinerCadre",
+     "Maximum"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-09-e1": {
+  "titre": "Fonctions sur un tableau",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Somme doit marcher pour toutes les tailles, même un tableau vide.",
+      "nom": "Somme",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          10
+         ]
+        ],
+        "retour": 10
+       },
+       {
+        "args": [
+         []
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          -5,
+          5,
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Somme(int[] t)\n{\n    int s = 0;\n    // parcours le tableau\n    return s;\n}\n\nint[] essai = { 1, 2, 3 };\nConsole.WriteLine(Somme(essai));\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Maximum doit aussi marcher avec des nombres tous négatifs.",
+      "nom": "Maximum",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          9,
+          2
+         ]
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         [
+          -8,
+          -3,
+          -5
+         ]
+        ],
+        "retour": -3
+       },
+       {
+        "args": [
+         [
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans trier le tableau.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Chercher doit renvoyer le bon indice, ou -1.",
+      "nom": "Chercher",
+      "params": [
+       "string[]",
+       "string"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Sam"
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Lina"
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah"
+         ],
+         "Zoé"
+        ],
+        "retour": -1
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Chercher(string[] noms, string nom)\n{\n    for (int i = 0; i < noms.Length; i++)\n    {\n        if (noms[i] == nom) return i;\n        else return -1;\n    }\n    return -1;\n}\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Doubler(t), chaque case doit être doublée.",
+      "nom": "Doubler",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "apres": {
+         "0": [
+          2,
+          4,
+          6
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          0,
+          -4
+         ]
+        ],
+        "apres": {
+         "0": [
+          0,
+          -8
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "0",
+     "99",
+     "Une erreur"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
+   }
+  ]
+ },
+ "csh-09-e2": {
+  "titre": "Trier et explorer des grilles",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstTrie se trompe sur un des tableaux testés.",
+      "nom": "EstTrie",
+      "params": [
+       "int[]"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          2,
+          9
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          1,
+          3,
+          2
+         ]
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          5
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          9,
+          1
+         ]
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Trier(t), le tableau doit être dans l'ordre croissant.",
+      "nom": "Trier",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          8,
+          3,
+          5,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          3,
+          5,
+          8
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          2,
+          2,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          2,
+          2
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          -1,
+          7,
+          -9,
+          0,
+          4
+         ]
+        ],
+        "apres": {
+         "0": [
+          -9,
+          -1,
+          0,
+          4,
+          7
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : écris l'échange toi-même.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static void Trier(int[] t)\n{\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < t.Length; j++)\n        {\n            if (t[j] < t[min]) min = j;\n        }\n        // échange t[i] et t[min] ici\n    }\n}\n\nint[] essai = { 8, 3, 5, 1 };\nTrier(essai);\nConsole.WriteLine(string.Join(\" \", essai));\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Compter ne trouve pas le bon nombre.",
+      "nom": "Compter",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "#",
+           ".",
+           "#"
+          ],
+          [
+           ".",
+           "#",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "a",
+           "b"
+          ],
+          [
+           "c",
+           "d"
+          ],
+          [
+           "a",
+           "a"
+          ]
+         ],
+         "a"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           ".",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "SommeLigne doit additionner uniquement la ligne demandée.",
+      "nom": "SommeLigne",
+      "params": [
+       "int[,]",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         0
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         1
+        ],
+        "retour": 15
+       },
+       {
+        "args": [
+         [
+          [
+           7
+          ],
+          [
+           8
+          ],
+          [
+           9
+          ]
+         ],
+         2
+        ],
+        "retour": 9
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e1": {
+  "titre": "Mini-projet : le morpion",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Jouer doit poser le signe sur une case libre, et refuser une case déjà prise.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         1,
+         0,
+         "X"
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           " ",
+           " "
+          ],
+          [
+           "X",
+           " "
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         0,
+         "X"
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Jouer doit renvoyer false si la case est hors de la grille.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         2,
+         0,
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         -1,
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les lignes et les colonnes.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ],
+          [
+           "O",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les deux diagonales.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "X",
+           "O"
+          ],
+          [
+           " ",
+           " ",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           " ",
+           "X"
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne ne doit pas annoncer une victoire qui n'existe pas.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "O"
+          ],
+          [
+           "O",
+           "O",
+           "X"
+          ],
+          [
+           "X",
+           "O",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Il faut par exemple X|O|X, sans barre au bout de la ligne.",
+      "nom": "Afficher",
+      "params": [
+       "char[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           "X",
+           "O"
+          ],
+          [
+           "X",
+           "X",
+           "O"
+          ]
+         ]
+        ],
+        "sortie": [
+         "X|O|X",
+         "O|X|O",
+         "X|X|O"
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           "X"
+          ]
+         ]
+        ],
+        "sortie": [
+         "O|X"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e2": {
+  "titre": "Mini-projet : le champ de mines",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Mine doit renvoyer 1 ou 0, sans exception hors de la grille.",
+      "nom": "Mine",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Voisines ne trouve pas le bon nombre de mines autour d'une des cases testées.",
+      "nom": "Voisines",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         2,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction Mine.",
+      "contient": "appel:Mine",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Mine(char[,] g, int l, int c)\n{\n    if (l < 0 || c < 0 || l >= g.GetLength(0) || c >= g.GetLength(1)) return 0;\n    return g[l, c] == '*' ? 1 : 0;\n}\n\n// écris Voisines ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec les tirs (0,0), (2,2) puis (1,2), il faut deux ratés, puis « Touché ! Coups : 3 ».",
+      "attendu": [
+       "Dans l'eau",
+       "Dans l'eau",
+       "Touché ! Coups : 3"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "0",
+        "2",
+        "2",
+        "1",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec le tir (1,2), il faut « Touché ! Coups : 1 ».",
+      "attendu": [
+       "Touché ! Coups : 1"
+      ],
+      "scenario": {
+       "entrees": [
+        "1",
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "char[,] mer = { { '.', '.', '.' },\n                { '.', '.', 'N' },\n                { '.', '.', '.' } };\nint coups = 0;\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire et tester chaque méthode",
+     "Faire tester par quelqu'un d'autre",
+     "Décrire ce que le joueur voit et tape",
+     "Assembler dans la boucle de jeu",
+     "Choisir les données (grille, scores)"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
  "res-01-e1": {
   "titre": "Le vocabulaire du réseau",
   "module": "res-01",
@@ -27679,6 +33841,270 @@ CARTES.push(
 );
 
 
+// ===== CartesCsharp.gs =====
+/**
+ * CartesCsharp.gs — Album de la planète « C# » de la galaxie des 5e (csh).
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la galaxie des 5e.
+ */
+MODULES_TOUJOURS_OUVERTS.push("csh-01");
+
+SERIES_CARTES.push(
+  {"id": "csh-console", "app": "csh", "module": "csh-01", "nom": "Premiers pas", "icone": "🖥️", "legendaire": "csh-diese"},
+  {"id": "csh-types", "app": "csh", "module": "csh-02", "nom": "Variables et types", "icone": "📦", "legendaire": "csh-ariane"},
+  {"id": "csh-clavier", "app": "csh", "module": "csh-03", "nom": "Lire au clavier", "icone": "⌨️", "legendaire": "csh-orbiter"},
+  {"id": "csh-choix", "app": "csh", "module": "csh-04", "nom": "Conditions", "icone": "🔀", "legendaire": "csh-boole"},
+  {"id": "csh-boucles", "app": "csh", "module": "csh-05", "nom": "Boucles", "icone": "🔁", "legendaire": "csh-turing"},
+  {"id": "csh-tableaux", "app": "csh", "module": "csh-06", "nom": "Tableaux", "icone": "🗃️", "legendaire": "csh-zero"},
+  {"id": "csh-grilles", "app": "csh", "module": "csh-07", "nom": "Deux dimensions", "icone": "🔲", "legendaire": "csh-oxo"},
+  {"id": "csh-methodes", "app": "csh", "module": "csh-08", "nom": "Procédures et fonctions", "icone": "🧰", "legendaire": "csh-wheeler"},
+  {"id": "csh-algos", "app": "csh", "module": "csh-09", "nom": "Méthodes et tableaux", "icone": "🧠", "legendaire": "csh-hoare"},
+  {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"}
+);
+CARTES.push(
+  { id: "csh-writeline", app: "csh", serie: "csh-console", rarete: "commune", nom: "WriteLine et Write", icone: "🖨️",
+    theorie: "Console.WriteLine écrit puis passe à la ligne. Console.Write écrit et reste sur place : pratique pour poser une question.",
+    exemple: { etapes: ["WriteLine : à la ligne", "Write : on reste", "WriteLine() : ligne vide"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Write(\"A\"); Write(\"B\"); WriteLine(\"C\"); WriteLine(\"D\"); : combien de lignes ?", 2, "")]) },
+  { id: "csh-point-virgule", app: "csh", serie: "csh-console", rarete: "commune", nom: "Le point-virgule", icone: "✋",
+    theorie: "En C#, chaque instruction se termine par un point-virgule. L'oublier donne l'erreur CS1002, la plus célèbre de toutes. Mais jamais après if (…) ou for (…) !",
+    exemple: { etapes: ["Fin d'instruction : ;", "Oubli : CS1002", "Pas après if (…)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle ligne est complète ?", ["int x = 5", "int x = 5;", "int x = 5:"], [1])]) },
+  { id: "csh-casse", app: "csh", serie: "csh-console", rarete: "peu-commune", nom: "Majuscule ou minuscule", icone: "🔠",
+    theorie: "Pour C#, Console et console sont deux noms différents. Une majuscule oubliée donne souvent CS0103 : « ce nom n'existe pas ».",
+    exemple: { etapes: ["Console ≠ console", "WriteLine ≠ Writeline", "Erreur CS0103"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Laquelle est correcte ?", ["console.WriteLine", "Console.Writeline", "Console.WriteLine"], [2])]) },
+  { id: "csh-compilateur", app: "csh", serie: "csh-console", rarete: "rare", nom: "Le compilateur", icone: "⚙️",
+    theorie: "Il lit tout le code source, vérifie les règles et traduit le programme pour la machine. S'il trouve une erreur, rien ne démarre.",
+    exemple: { etapes: ["Code source", "Vérification", "Traduction", "Exécution"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Écrire le code", "Compiler", "Exécuter"], [2, 0, 1])]) },
+  { id: "csh-main", app: "csh", serie: "csh-console", rarete: "epique", nom: "Main, la porte d'entrée", icone: "🚪",
+    theorie: "Dans un programme rangé dans une classe, l'exécution commence toujours par la méthode Main. Pas de Main, pas de départ : erreur CS5001.",
+    exemple: { etapes: ["class Program", "static void Main()", "Tout commence ici"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle méthode est exécutée en premier ?", ["Start", "Main", "Begin", "Program"], [1])]) },
+  { id: "csh-diese", app: "csh", serie: "csh-console", rarete: "legendaire", nom: "Le do dièse", icone: "🎼",
+    theorie: "C# est un nom de musique : C est la note do en anglais, et le dièse la monte d'un demi-ton. L'idée : le langage C, un cran au-dessus. Le signe rappelle aussi quatre + assemblés.",
+    exemple: { etapes: ["C = do", "# = dièse", "Un cran au-dessus du C"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("En musique, C# désigne…", ["do dièse", "ré bémol majeur", "la mineur"], [0])]) },
+  { id: "csh-int", app: "csh", serie: "csh-types", rarete: "commune", nom: "int, l'entier", icone: "🔢",
+    theorie: "int contient un nombre entier entre environ -2,1 et +2,1 milliards. Il occupe 32 bits en mémoire. Au-delà, on prend un long.",
+    exemple: { etapes: ["32 bits", "± 2,1 milliards", "Plus grand : long"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de bits occupe un int ?", 32, "bits")]) },
+  { id: "csh-double", app: "csh", serie: "csh-types", rarete: "commune", nom: "double, la virgule", icone: "➗",
+    theorie: "double contient un nombre à virgule. Dans le code, on écrit 3.5 avec un point ; à l'écran d'un PC en français, on lit 3,5.",
+    exemple: { etapes: ["Code : 3.5", "Écran : 3,5", "Environ 15 chiffres exacts"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment écrit-on trois et demi dans le code ?", ["3,5", "3.5", "\"3.5\""], [1])]) },
+  { id: "csh-string-char", app: "csh", serie: "csh-types", rarete: "peu-commune", nom: "string ou char ?", icone: "🔤",
+    theorie: "Guillemets doubles pour un texte (string), apostrophes pour UN caractère (char). \"A\" et 'A' n'ont pas le même type.",
+    exemple: { etapes: ["\"Mars\" : string", "'M' : char", "'Mars' : erreur"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quel type ?", ["string", "char"], [["\"A\"", 0], ["'A'", 1], ["\"\"", 0], ["'7'", 1]])]) },
+  { id: "csh-division", app: "csh", serie: "csh-types", rarete: "rare", nom: "La division piégée", icone: "🪤",
+    theorie: "En C#, 7 / 2 donne 3 : un entier divisé par un entier donne un entier. Pour obtenir 3,5, il faut au moins un double : 7 / 2.0.",
+    exemple: { etapes: ["7 / 2 = 3", "7 / 2.0 = 3,5", "7 % 2 = 1"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut 19 / 4 en C# ?", 4, "")]) },
+  { id: "csh-interpolation", app: "csh", serie: "csh-types", rarete: "epique", nom: "Le dollar magique", icone: "💲",
+    theorie: "Un $ devant le guillemet permet de glisser des variables entre accolades : $\"Vies : {vies}\". Et {prix:F2} affiche deux décimales.",
+    exemple: { etapes: ["$\"Vies : {vies}\"", "{prix:F2}", "{a + b}"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Avec vies = 3, qu'affiche $\"Vies : {vies}\" ?", ["Vies : {vies}", "Vies : vies", "Vies : 3"], [2])]) },
+  { id: "csh-ariane", app: "csh", serie: "csh-types", rarete: "legendaire", nom: "La fusée et le type", icone: "🚀",
+    theorie: "Le 4 juin 1996, la première Ariane 5 est détruite moins d'une minute après le décollage : un nombre à virgule trop grand avait été converti en un entier trop petit pour lui.",
+    exemple: { etapes: ["1996", "Conversion ratée", "Choisir le bon type !"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'est-ce qui a perdu la première Ariane 5 ?", ["Une conversion de nombre ratée", "Une panne d'essence", "Un orage"], [0])]) },
+  { id: "csh-readline", app: "csh", serie: "csh-clavier", rarete: "commune", nom: "ReadLine", icone: "📥",
+    theorie: "Console.ReadLine() attend la touche Entrée et renvoie ce qui a été tapé. C'est TOUJOURS un texte, même si on a tapé 42.",
+    exemple: { etapes: ["Le programme attend", "Entrée", "Un string arrive"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("On tape 42. Que renvoie Console.ReadLine() ?", ["le nombre 42", "le texte \"42\"", "une erreur"], [1])]) },
+  { id: "csh-parse", app: "csh", serie: "csh-clavier", rarete: "commune", nom: "Parse", icone: "🔄",
+    theorie: "int.Parse(\"42\") transforme le texte \"42\" en nombre 42. Il existe aussi double.Parse et bool.Parse.",
+    exemple: { etapes: ["\"42\" → 42", "int.Parse", "double.Parse"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut int.Parse(\"4\") + int.Parse(\"5\") ?", 9, "")]) },
+  { id: "csh-virgule", app: "csh", serie: "csh-clavier", rarete: "peu-commune", nom: "Point ou virgule ?", icone: "🔀",
+    theorie: "Dans le code : un point (2.5). Au clavier d'un PC en français : une virgule (2,5). Le même nombre, deux écritures.",
+    exemple: { etapes: ["Code : 2.5", "Clavier : 2,5", "Écran : 2,5"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Point ou virgule ?", ["Point", "Virgule"], [["Dans le code C#", 0], ["Tapé au clavier en français", 1], ["Affiché à l'écran en français", 1]])]) },
+  { id: "csh-tryparse", app: "csh", serie: "csh-clavier", rarete: "rare", nom: "TryParse, le prudent", icone: "🛡️",
+    theorie: "int.TryParse essaie de convertir et répond true ou false, sans jamais arrêter le programme. Le nombre arrive dans la variable marquée out.",
+    exemple: { etapes: ["true : c'est un nombre", "false : raté", "Aucune exception"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que renvoie int.TryParse(\"abc\", out int n) ?", ["0", "\"abc\"", "false", "une exception"], [2])]) },
+  { id: "csh-exception", app: "csh", serie: "csh-clavier", rarete: "epique", nom: "L'exception", icone: "💥",
+    theorie: "Une erreur qui survient PENDANT l'exécution : conversion impossible, division par zéro, case inexistante. Sans try … catch, elle arrête le programme.",
+    exemple: { etapes: ["FormatException", "DivideByZeroException", "try … catch"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Erreur de compilation ou exception ?", ["Compilation", "Exception"], [["Point-virgule oublié", 0], ["int.Parse(\"abc\")", 1], ["int x = \"5\";", 0]])]) },
+  { id: "csh-orbiter", app: "csh", serie: "csh-clavier", rarete: "legendaire", nom: "La sonde et les unités", icone: "🛰️",
+    theorie: "En 1999, la sonde Mars Climate Orbiter est perdue : un logiciel donnait des valeurs en unités anglo-saxonnes, un autre les lisait en unités métriques. Vérifie toujours ce qui entre !",
+    exemple: { etapes: ["1999", "Deux unités mélangées", "Vérifier les entrées"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi la sonde a-t-elle été perdue ?", ["Une météorite l'a touchée", "Sa batterie était vide", "Deux programmes n'utilisaient pas les mêmes unités"], [2])]) },
+  { id: "csh-if", app: "csh", serie: "csh-choix", rarete: "commune", nom: "if … else", icone: "🚦",
+    theorie: "if exécute son bloc si la condition est vraie, else s'occupe de l'autre cas. La condition va entre parenthèses, le code entre accolades.",
+    exemple: { etapes: ["if (condition)", "{ vrai }", "else { faux }"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("x = 5. if (x > 5) affiche A, else affiche B. Que voit-on ?", ["B", "A", "A et B"], [0])]) },
+  { id: "csh-egal", app: "csh", serie: "csh-choix", rarete: "commune", nom: "= ou == ?", icone: "⚖️",
+    theorie: "Un seul = range une valeur dans une variable. Deux == comparent deux valeurs et répondent true ou false.",
+    exemple: { etapes: ["= : ranger", "== : comparer", "!= : différent"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Ranger ou comparer ?", ["Ranger", "Comparer"], [["vies = 3;", 0], ["if (vies == 0)", 1], ["score = score + 1;", 0], ["while (n != 0)", 1]])]) },
+  { id: "csh-et-ou", app: "csh", serie: "csh-choix", rarete: "peu-commune", nom: "&& et ||", icone: "🔗",
+    theorie: "&& (et) : les deux conditions doivent être vraies. || (ou) : une seule suffit. Avec &&, si la première est fausse, C# ne regarde même pas la seconde.",
+    exemple: { etapes: ["&& : les deux", "|| : au moins une", "! : l'inverse"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que vaut (3 > 2) && (1 > 4) ?", ["true", "false"], [1])]) },
+  { id: "csh-switch", app: "csh", serie: "csh-choix", rarete: "rare", nom: "switch, l'aiguilleur", icone: "🛤️",
+    theorie: "switch compare une variable à une liste de valeurs précises. Chaque case se termine par break, et default attrape tout le reste.",
+    exemple: { etapes: ["case 1: … break;", "case 2: … break;", "default: … break;"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que fait default ?", ["Il recommence le switch", "Il s'occupe de toutes les autres valeurs", "Il arrête le programme"], [1])]) },
+  { id: "csh-ternaire", app: "csh", serie: "csh-choix", rarete: "epique", nom: "Le raccourci ? :", icone: "🪄",
+    theorie: "condition ? siVrai : siFaux choisit entre deux valeurs, en une seule ligne : string etat = vies > 0 ? \"en jeu\" : \"éliminé\";",
+    exemple: { etapes: ["condition ?", "valeur si vrai", ": valeur si faux"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut 8 > 3 ? 10 : 20 ?", 10, "")]) },
+  { id: "csh-boole", app: "csh", serie: "csh-choix", rarete: "legendaire", nom: "Monsieur Boole", icone: "🎩",
+    theorie: "En 1854, le mathématicien George Boole montre qu'on peut calculer avec le vrai et le faux comme avec des nombres. Le type bool porte son nom, et tous les processeurs l'utilisent.",
+    exemple: { etapes: ["George Boole", "1854", "bool : true ou false"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("D'où vient le nom du type bool ?", ["Du mot anglais pour « balle »", "D'un robot", "Du mathématicien George Boole"], [2])]) },
+  { id: "csh-while", app: "csh", serie: "csh-boucles", rarete: "commune", nom: "while, tant que", icone: "🔄",
+    theorie: "while teste sa condition AVANT chaque tour. Si elle est fausse dès le départ, le bloc n'est jamais exécuté.",
+    exemple: { etapes: ["Tester", "Exécuter", "Recommencer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("int n = 3; while (n > 0) { n--; } : combien de tours ?", 3, "tours")]) },
+  { id: "csh-for", app: "csh", serie: "csh-boucles", rarete: "commune", nom: "for, le compteur", icone: "🧮",
+    theorie: "Trois parties séparées par des points-virgules : le départ, la condition, le pas. for (int i = 0; i < 10; i++) fait exactement 10 tours.",
+    exemple: { etapes: ["int i = 0", "i < 10", "i++"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de tours : for (int i = 0; i < 25; i++) ?", 25, "tours")]) },
+  { id: "csh-do", app: "csh", serie: "csh-boucles", rarete: "peu-commune", nom: "do … while", icone: "↩️",
+    theorie: "Le test est à la fin : le bloc est exécuté au moins une fois. Idéal pour redemander un mot de passe.",
+    exemple: { etapes: ["Faire", "Tester à la fin", "Au moins une fois"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien de fois, au minimum, un do … while exécute-t-il son bloc ?", ["1 fois", "0 fois", "2 fois"], [0])]) },
+  { id: "csh-imbriquee", app: "csh", serie: "csh-boucles", rarete: "rare", nom: "La boucle dans la boucle", icone: "🪆",
+    theorie: "Pour chaque tour de la grande boucle, la petite fait TOUS ses tours. 4 lignes de 6 colonnes : 24 tours au total.",
+    exemple: { etapes: ["Extérieure : lignes", "Intérieure : colonnes", "4 × 6 = 24"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("5 tours dehors, 7 tours dedans : combien de tours au total pour la boucle intérieure ?", 35, "tours")]) },
+  { id: "csh-random", app: "csh", serie: "csh-boucles", rarete: "epique", nom: "Next et sa borne", icone: "🎲",
+    theorie: "hasard.Next(1, 7) donne un nombre de 1 à 6 : la borne du haut n'est JAMAIS comprise. C'est le piège numéro un des dés.",
+    exemple: { etapes: ["Next(1, 7) : 1 à 6", "Next(10) : 0 à 9", "Borne du haut exclue"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel appel simule un dé à 20 faces ?", ["Next(1, 20)", "Next(1, 21)", "Next(20)"], [1])]) },
+  { id: "csh-turing", app: "csh", serie: "csh-boucles", rarete: "legendaire", nom: "La question de Turing", icone: "♾️",
+    theorie: "En 1936, Alan Turing prouve qu'aucun programme ne pourra jamais dire, pour TOUS les programmes, s'ils vont s'arrêter ou tourner sans fin. Une limite absolue de l'informatique.",
+    exemple: { etapes: ["1936", "Le problème de l'arrêt", "Impossible à résoudre"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'a prouvé Alan Turing en 1936 ?", ["Toutes les boucles finissent par s'arrêter", "Les ordinateurs ne font jamais d'erreur", "Aucun programme ne peut toujours prédire si un autre s'arrêtera"], [2])]) },
+  { id: "csh-tableau", app: "csh", serie: "csh-tableaux", rarete: "commune", nom: "Le tableau", icone: "📚",
+    theorie: "Plusieurs valeurs du même type, dans des cases numérotées, sous un seul nom : int[] notes = new int[5]; Sa taille est fixée à la création.",
+    exemple: { etapes: ["Un seul type", "Un seul nom", "Taille fixe"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que crée new int[5] ?", ["5 cases qui valent 0", "Une case qui vaut 5", "5 cases qui valent 5"], [0])]) },
+  { id: "csh-indice", app: "csh", serie: "csh-tableaux", rarete: "commune", nom: "L'indice", icone: "🔖",
+    theorie: "Le numéro d'une case. La première porte le 0, la dernière Length - 1. Un tableau de 10 cases va donc de 0 à 9.",
+    exemple: { etapes: ["Première : 0", "Dernière : Length - 1"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Quel est l'indice de la dernière case d'un tableau de 30 cases ?", 29, "")]) },
+  { id: "csh-foreach", app: "csh", serie: "csh-tableaux", rarete: "peu-commune", nom: "foreach", icone: "🚶",
+    theorie: "foreach (int n in notes) visite toutes les cases, sans indice. Parfait pour lire ; impossible pour modifier les cases.",
+    exemple: { etapes: ["Visite tout", "Pas d'indice", "Lecture seule"] },
+    defi: defiTheorie_("Classe.", [tClasser_("foreach suffit-il ?", ["Oui", "Non, il faut for"], [["Additionner les cases", 0], ["Doubler chaque case", 1], ["Afficher les cases", 0], ["Donner la position du maximum", 1]])]) },
+  { id: "csh-maximum", app: "csh", serie: "csh-tableaux", rarete: "rare", nom: "Le champion provisoire", icone: "🏆",
+    theorie: "Pour trouver le maximum, on suppose que la première case est la plus grande, puis chaque case plus grande prend sa place.",
+    exemple: { etapes: ["max = t[0]", "Comparer chaque case", "Remplacer si plus grand"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Partir de la première case", "Comparer avec la case suivante", "Remplacer si elle est plus grande", "Afficher le résultat après la boucle"], [2, 0, 3, 1])]) },
+  { id: "csh-hors-limites", app: "csh", serie: "csh-tableaux", rarete: "epique", nom: "Hors limites", icone: "🧱",
+    theorie: "Lire une case qui n'existe pas arrête le programme : IndexOutOfRangeException. Le coupable est presque toujours un <= à la place d'un < dans le for.",
+    exemple: { etapes: ["i < t.Length : juste", "i <= t.Length : trop loin", "IndexOutOfRangeException"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("t a 4 cases. Quelle lecture provoque une exception ?", ["t[0]", "t[4]", "t[3]"], [1])]) },
+  { id: "csh-zero", app: "csh", serie: "csh-tableaux", rarete: "legendaire", nom: "Pourquoi zéro ?", icone: "0️⃣",
+    theorie: "L'indice est une distance depuis le début : la première case est à 0 pas du départ. En 1982, l'informaticien Edsger Dijkstra écrit une note célèbre pour défendre ce choix.",
+    exemple: { etapes: ["Indice = distance", "Première case : 0 pas", "Dijkstra, 1982"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi la première case porte-t-elle le numéro 0 ?", ["Elle est toujours vide", "Par erreur", "Elle est à 0 pas du début"], [2])]) },
+  { id: "csh-grille", app: "csh", serie: "csh-grilles", rarete: "commune", nom: "La grille", icone: "🗺️",
+    theorie: "int[,] t = new int[3, 4]; crée 3 lignes et 4 colonnes. La virgule entre les crochets annonce deux dimensions.",
+    exemple: { etapes: ["int[,]", "3 lignes, 4 colonnes", "12 cases"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de cases dans new int[6, 7] ?", 42, "cases")]) },
+  { id: "csh-ligne-colonne", app: "csh", serie: "csh-grilles", rarete: "commune", nom: "[ligne, colonne]", icone: "📍",
+    theorie: "Toujours la ligne d'abord, puis la colonne. t[0, 2] est donc sur la première ligne, troisième colonne.",
+    exemple: { etapes: ["t[ligne, colonne]", "Les deux partent de 0"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Dans une grille 3 × 3, associe.", [["t[0, 0]", "Coin en haut à gauche"], ["t[0, 2]", "Coin en haut à droite"], ["t[2, 0]", "Coin en bas à gauche"], ["t[1, 1]", "Centre"]])]) },
+  { id: "csh-getlength", app: "csh", serie: "csh-grilles", rarete: "peu-commune", nom: "GetLength", icone: "📐",
+    theorie: "GetLength(0) donne le nombre de lignes, GetLength(1) le nombre de colonnes. Length, lui, compte TOUTES les cases.",
+    exemple: { etapes: ["GetLength(0) : lignes", "GetLength(1) : colonnes", "Length : tout"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("t = new int[4, 9]. Que donne t.GetLength(1) ?", 9, "")]) },
+  { id: "csh-parcours", app: "csh", serie: "csh-grilles", rarete: "rare", nom: "Le parcours complet", icone: "🧭",
+    theorie: "Deux boucles : la première choisit la ligne, la seconde visite toutes ses colonnes. On lit la grille comme un livre, de gauche à droite et de haut en bas.",
+    exemple: { etapes: ["for … ligne", "for … colonne", "Comme un livre"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre une grille 2 × 2 est-elle visitée ?", ["[0, 0]", "[0, 1]", "[1, 0]", "[1, 1]"], [2, 0, 3, 1])]) },
+  { id: "csh-diagonale", app: "csh", serie: "csh-grilles", rarete: "epique", nom: "La diagonale", icone: "📉",
+    theorie: "Dans une grille carrée, les cases [i, i] forment la diagonale : ligne et colonne avancent ensemble. Une seule boucle suffit !",
+    exemple: { etapes: ["[0, 0] [1, 1] [2, 2]", "Une seule boucle"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de cases sur la diagonale d'une grille 8 × 8 ?", 8, "cases")]) },
+  { id: "csh-oxo", app: "csh", serie: "csh-grilles", rarete: "legendaire", nom: "Le morpion de 1952", icone: "⭕",
+    theorie: "En 1952, à l'université de Cambridge, Alexander Douglas programme un morpion affiché en points lumineux sur un écran. C'est l'un des tout premiers jeux vidéo… et c'est une grille !",
+    exemple: { etapes: ["1952", "Un écran de points", "Une grille de 3 × 3"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel jeu Alexander Douglas a-t-il programmé en 1952 ?", ["Un morpion", "Un labyrinthe", "Un jeu de tennis"], [0])]) },
+  { id: "csh-procedure", app: "csh", serie: "csh-methodes", rarete: "commune", nom: "La procédure", icone: "📣",
+    theorie: "Une méthode void fait quelque chose sans rien renvoyer : afficher un menu, dessiner un cadre, vider un tableau.",
+    exemple: { etapes: ["void", "Elle agit", "Rien à récupérer"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que signifie void ?", ["La méthode est vide", "La méthode ne renvoie rien", "La méthode est privée"], [1])]) },
+  { id: "csh-fonction", app: "csh", serie: "csh-methodes", rarete: "commune", nom: "La fonction", icone: "🎁",
+    theorie: "Elle calcule et renvoie une valeur avec return. On annonce le type du résultat devant son nom : static int Carre(int x).",
+    exemple: { etapes: ["int, string, bool…", "return valeur;", "int a = Carre(5);"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Procédure ou fonction ?", ["Procédure", "Fonction"], [["static void Bip()", 0], ["static int Somme(int a, int b)", 1], ["static bool EstPair(int n)", 1]])]) },
+  { id: "csh-parametre", app: "csh", serie: "csh-methodes", rarete: "peu-commune", nom: "Le paramètre", icone: "📨",
+    theorie: "Une information donnée à la méthode à chaque appel. À la déclaration : type et nom. À l'appel : seulement la valeur, dans le bon ordre.",
+    exemple: { etapes: ["Déclaration : int fois", "Appel : Bip(3)", "L'ordre compte"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Avec static void Bip(int fois), quel appel est correct ?", ["Bip(int 3);", "Bip();", "Bip(\"3\");", "Bip(3);"], [3])]) },
+  { id: "csh-portee", app: "csh", serie: "csh-methodes", rarete: "rare", nom: "La portée", icone: "🔭",
+    theorie: "Une variable n'existe que dans les accolades où elle est née. Deux méthodes peuvent avoir chacune leur variable i : elles ne se connaissent pas.",
+    exemple: { etapes: ["Née dans { }", "Disparaît après }", "Variable locale"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Une variable créée dans une méthode est visible…", ["dans tout le programme", "dans toutes les méthodes void", "seulement dans cette méthode"], [2])]) },
+  { id: "csh-ref-out", app: "csh", serie: "csh-methodes", rarete: "epique", nom: "ref et out", icone: "🔁",
+    theorie: "Normalement, une méthode reçoit une copie des nombres. Avec ref, elle travaille sur la vraie variable ; avec out, elle peut donner un résultat en plus.",
+    exemple: { etapes: ["Copie par défaut", "ref : l'originale", "out : résultat en plus"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["sans mot-clé", "Une copie"], ["ref", "La vraie variable"], ["out", "Un résultat en plus"]])]) },
+  { id: "csh-wheeler", app: "csh", serie: "csh-methodes", rarete: "legendaire", nom: "La première bibliothèque", icone: "📖",
+    theorie: "Vers 1950, à Cambridge, David Wheeler et ses collègues rangent des morceaux de programme réutilisables sur des rubans perforés, dans une armoire. Les ancêtres de tes méthodes !",
+    exemple: { etapes: ["Vers 1950", "Rubans perforés", "Écrire une fois, réutiliser"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où étaient rangées les premières « méthodes » réutilisables ?", ["Sur des rubans perforés", "Sur des cartes mémoire", "Dans un nuage"], [0])]) },
+  { id: "csh-tab-param", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Un tableau en paramètre", icone: "📦",
+    theorie: "static int Somme(int[] t) accepte un tableau de n'importe quelle taille. À l'appel, on donne juste son nom, sans crochets : Somme(notes).",
+    exemple: { etapes: ["int[] t", "Toutes les tailles", "Somme(notes)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment appeler Somme avec le tableau notes ?", ["Somme(notes[])", "Somme(notes)", "Somme(int[] notes)"], [1])]) },
+  { id: "csh-reference", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Même tableau, deux noms", icone: "👯",
+    theorie: "int[] b = a; ne copie pas le tableau : a et b désignent les mêmes cases. Changer b[0] change aussi a[0] !",
+    exemple: { etapes: ["b = a", "Mêmes cases", "Pas une copie"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("a = { 1, 2 }; b = a; b[0] = 9; Que vaut a[0] ?", 9, "")]) },
+  { id: "csh-recherche", app: "csh", serie: "csh-algos", rarete: "peu-commune", nom: "La recherche linéaire", icone: "🔍",
+    theorie: "On regarde les cases une par une. Trouvé : on renvoie l'indice. Tout vu sans rien trouver : on renvoie -1.",
+    exemple: { etapes: ["Case par case", "Trouvé : l'indice", "Absent : -1"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où se place le return -1 ?", ["Dans le else, dans la boucle", "Avant la boucle", "Après la boucle"], [2])]) },
+  { id: "csh-tri", app: "csh", serie: "csh-algos", rarete: "rare", nom: "Le tri par sélection", icone: "🃏",
+    theorie: "On cherche le plus petit de ce qui reste, on le met devant, et on recommence : comme quand on range ses cartes en main.",
+    exemple: { etapes: ["Chercher le plus petit", "L'échanger", "Recommencer plus loin"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Trie { 3, 1, 2 } par sélection : remets les étapes dans l'ordre.", ["3 1 2", "1 3 2", "1 2 3"], [1, 2, 0])]) },
+  { id: "csh-dichotomie", app: "csh", serie: "csh-algos", rarete: "epique", nom: "Couper en deux", icone: "✂️",
+    theorie: "Dans un tableau TRIÉ, on regarde au milieu et on élimine la moitié à chaque coup. 1000 cases ? 10 coups suffisent, au lieu de 1000.",
+    exemple: { etapes: ["Tableau trié", "Regarder au milieu", "Moitié éliminée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle condition faut-il pour chercher en coupant en deux ?", ["Le tableau doit être trié", "Le tableau doit être court", "Le tableau doit contenir des textes"], [0])]) },
+  { id: "csh-hoare", app: "csh", serie: "csh-algos", rarete: "legendaire", nom: "Le tri rapide", icone: "⚡",
+    theorie: "En 1959, Tony Hoare étudie à Moscou et doit trier des mots russes pour les traduire. Il invente le tri rapide : 60 ans plus tard, on l'utilise encore partout.",
+    exemple: { etapes: ["1959", "Trier pour traduire", "Toujours utilisé"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi Tony Hoare a-t-il inventé le tri rapide ?", ["Pour gagner un concours d'échecs", "Pour trier des mots à traduire", "Pour classer des photos"], [1])]) },
+  { id: "csh-decouper", app: "csh", serie: "csh-projets", rarete: "commune", nom: "Découper", icone: "🧩",
+    theorie: "Un gros problème devient facile quand on le coupe en petits. Une méthode = une tâche = un nom clair.",
+    exemple: { etapes: ["Un problème", "Des morceaux", "Une méthode chacun"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est le meilleur nom de méthode ?", ["Truc2", "Methode1", "AfficherGrille"], [2])]) },
+  { id: "csh-boucle-jeu", app: "csh", serie: "csh-projets", rarete: "commune", nom: "La boucle de jeu", icone: "🎮",
+    theorie: "Presque tous les jeux tournent ainsi : afficher, lire l'action du joueur, calculer la suite, recommencer. Les jeux en 3D le font 60 fois par seconde.",
+    exemple: { etapes: ["Afficher", "Lire", "Calculer", "Recommencer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("60 images par seconde pendant 5 secondes : combien d'images ?", 300, "images")]) },
+  { id: "csh-valider", app: "csh", serie: "csh-projets", rarete: "peu-commune", nom: "Ne jamais faire confiance", icone: "🕵️",
+    theorie: "Le joueur tapera n'importe quoi. Est-ce un nombre ? La case existe-t-elle ? Est-elle libre ? On vérifie dans cet ordre.",
+    exemple: { etapes: ["Un nombre ?", "Dans la grille ?", "Libre ?"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre vérifier un coup au morpion ?", ["Est-ce un nombre ?", "La case existe-t-elle ?", "La case est-elle libre ?"], [2, 0, 1])]) },
+  { id: "csh-pas-a-pas", app: "csh", serie: "csh-projets", rarete: "rare", nom: "Le pas à pas", icone: "👣",
+    theorie: "Le programme avance ligne par ligne et montre chaque variable. C'est le meilleur outil pour trouver une erreur de logique.",
+    exemple: { etapes: ["Une ligne à la fois", "Les variables visibles", "L'erreur saute aux yeux"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le programme compile mais le score est faux. Quel outil ?", ["Le pas à pas", "La liste d'erreurs", "Le bouton Arrêter"], [0])]) },
+  { id: "csh-voisines", app: "csh", serie: "csh-projets", rarete: "epique", nom: "Les huit voisines", icone: "💣",
+    theorie: "Dans un démineur, chaque case a jusqu'à 8 voisines : deux petites boucles, de -1 à +1, les visitent toutes. Attention aux bords !",
+    exemple: { etapes: ["-1, 0, +1", "3 × 3 - 1 = 8", "Un coin n'en a que 3"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de voisines a une case dans un coin de la grille ?", 3, "")]) },
+  { id: "csh-hamilton", app: "csh", serie: "csh-projets", rarete: "legendaire", nom: "Le code de la Lune", icone: "🌙",
+    theorie: "En 1969, l'ordinateur d'Apollo 11 est surchargé juste avant de se poser sur la Lune. Le logiciel de l'équipe de Margaret Hamilton garde les tâches vitales et abandonne le reste : mission sauvée.",
+    exemple: { etapes: ["1969", "Margaret Hamilton", "Priorité au vital"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui dirigeait l'équipe du logiciel de vol d'Apollo ?", ["Neil Armstrong", "Margaret Hamilton", "Ada Lovelace"], [1])]) }
+);
+
+
 // ===== CartesReseau.gs =====
 /**
  * CartesReseau.gs — Album de la planète « Réseau » de la galaxie des 6e (res).
@@ -27796,8 +34222,8 @@ CARTES.push(
 // ===== Theorie.gs =====
 // Theorie.gs — Modules « Le matériel » (mat-…), « Logiciels et systèmes d'exploitation » (log-…), « Utiliser le clavier » (cla-…)
 // « Traitement de texte » (txt-…), « Présentations » (dia-…) et, pour la galaxie des 4e, « Blocs » (blo-…),
-// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) et, pour la galaxie des 6e, « Réseau » (res-…) : correction côté serveur.
-// Les activités « programme » sont exécutées par AstroPython.gs, les activités « reseau » simulées par AstroReseau.gs.
+// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 6e, « Réseau » (res-…) : correction côté serveur.
+// Les activités « programme » sont exécutées par AstroPython.gs (AstroCsharp.gs en C#), les activités « reseau » simulées par AstroReseau.gs.
 // Activités : QCM, associer, classer, remettre dans l'ordre, légender un schéma, nombre, configurateur, explorateur de
 // fichiers simulé, gestionnaire des tâches simulé. Le moteur (TheorieEngine.gs) est une COPIE AUTOMATIQUE de
 // modules/theorie/js/moteur/theorie-engine.js (tools/sync-engine.js).
@@ -27810,8 +34236,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "res"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|res)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -27856,7 +34282,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-… ou res-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-… ou res-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];

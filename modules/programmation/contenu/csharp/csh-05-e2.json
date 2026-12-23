@@ -1,0 +1,158 @@
+{
+ "titre": "Compter avec for",
+ "enonce": "<p>Départ ; condition ; pas.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande un nombre et affiche sa table de multiplication de 1 à 10, sous la forme « 7 x 1 = 7 ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "La table de 7 n'est pas correcte.",
+     "attendu": [
+      "7 x 1 = 7",
+      "7 x 2 = 14",
+      "7 x 3 = 21",
+      "7 x 4 = 28",
+      "7 x 5 = 35",
+      "7 x 6 = 42",
+      "7 x 7 = 49",
+      "7 x 8 = 56",
+      "7 x 9 = 63",
+      "7 x 10 = 70"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "7"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "La table de 12 n'est pas correcte.",
+     "attendu": [
+      "12 x 1 = 12",
+      "12 x 2 = 24",
+      "12 x 3 = 36",
+      "12 x 4 = 48",
+      "12 x 5 = 60",
+      "12 x 6 = 72",
+      "12 x 7 = 84",
+      "12 x 8 = 96",
+      "12 x 9 = 108",
+      "12 x 10 = 120"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle for.",
+     "contient": "for",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande n et affiche la somme de tous les entiers de 1 à n : « Somme : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 100, la somme est 5050.",
+     "attendu": [
+      "Somme : 5050"
+     ],
+     "scenario": {
+      "entrees": [
+       "100"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 3, la somme est 6.",
+     "attendu": [
+      "Somme : 6"
+     ],
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle for.",
+     "contient": "for",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "int somme = 0; AVANT la boucle."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Cette boucle doit afficher 0, 5, 10, 15, 20 (un par ligne), mais elle a deux erreurs. Corrige-la.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut 0, 5, 10, 15, 20.",
+     "attendu": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "exact": true
+    },
+    {
+     "type": "structure",
+     "message": "Garde la boucle for.",
+     "contient": "for",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "for (int i = 0, i < 20, i += 5)\n{\n    Console.WriteLine(i);\n}\n",
+   "astuce": "Les trois parties sont séparées par des points-virgules, et 20 doit être compris."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien de tours fait cette boucle ?",
+   "attendu": 8,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 2; i &lt; 10; i++)</code></pre>"
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Combien de tours fait celle-ci ?",
+   "attendu": 6,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 10; i &gt;= 0; i -= 2)</code></pre>"
+  }
+ ]
+}

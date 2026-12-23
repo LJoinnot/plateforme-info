@@ -11613,6 +11613,4106 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-01-e1": {
+  "titre": "Afficher dans la console",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La console doit afficher exactement ces deux lignes.",
+      "attendu": [
+       "Bonjour, équipage !",
+       "Décollage dans 3 minutes."
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 3... 2... 1... » sur une ligne, puis « Zéro ! ».",
+      "attendu": [
+       "3... 2... 1...",
+       "Zéro !"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise trois fois Console.Write.",
+      "contient": "appel:Console.Write",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut deux lignes : « Alerte », puis « Tout va bien ».",
+      "attendu": [
+       "Alerte",
+       "Tout va bien"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Change la couleur deux fois : rouge, puis vert.",
+      "contient": "couleur",
+      "min": 2
+     },
+     {
+      "type": "structure",
+      "message": "Termine par Console.ResetColor();",
+      "contient": "appel:Console.ResetColor",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "2",
+     "3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");\nConsole.WriteLine(\"D\");</code></pre>"
+   }
+  ]
+ },
+ "csh-01-e2": {
+  "titre": "Chasse aux erreurs",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Sas fermé » puis « Pression normale ».",
+      "attendu": [
+       "Sas fermé",
+       "Pression normale"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Sas fermé\")\nconsole.WriteLine(\"Pression normale\");\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les trois lignes demandées.",
+      "attendu": [
+       "Cap sur Mars",
+       "Vitesse : 28000 km/h",
+       "Fin"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Cap sur Mars);\nConsole.Writeline(\"Vitesse : 28000 km/h\");\nConsole.WriteLine(\"Fin\";\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Main a démarré ».",
+      "attendu": [
+       "Main a démarré"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Affiche ici : Main a démarré\n    }\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS1002",
+     "CS0103",
+     "CS1010",
+     "CS1513"
+    ],
+    "droite": [
+     "Point-virgule manquant",
+     "Nom inconnu",
+     "Guillemet non fermé",
+     "Accolade } manquante"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "Celle qui a le message le plus long"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-02-e1": {
+  "titre": "Déclarer et afficher",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Il faut un int nommé vies qui vaut 3.",
+      "nom": "vies",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un string nommé pilote qui vaut « Lina ».",
+      "nom": "pilote",
+      "valeur": "Lina",
+      "typ": "string"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un double nommé vitesse qui vaut 7.8.",
+      "nom": "vitesse",
+      "valeur": 7.8,
+      "typ": "double"
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La phrase affichée n'est pas la bonne.",
+      "attendu": [
+       "Mars est à 225 millions de km."
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un texte interpolé : $\"…{planete}…\".",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string planete = \"Mars\";\nint distance = 225;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, score doit valoir 300 : (100 + 50) × 2.",
+      "nom": "score",
+      "valeur": 300
+     },
+     {
+      "type": "variable",
+      "message": "À la fin, vies doit valoir 2.",
+      "nom": "vies",
+      "valeur": 2
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Score : 300, vies : 2 ».",
+      "attendu": [
+       "Score : 300, vies : 2"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Affiche les variables, pas des nombres recopiés.",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int score = 100;\nint vies = 3;\n// + 50 points, une vie en moins, puis score doublé\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "int",
+     "double",
+     "string",
+     "bool",
+     "char"
+    ],
+    "elements": [
+     "42",
+     "\"42\"",
+     "4.2",
+     "false",
+     "'4'",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     3,
+     4,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e2": {
+  "titre": "Calculer sans se tromper",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 3,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int a = 17 / 5;</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int b = 17 % 5;</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "heures doit valoir 3.",
+      "nom": "heures",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "reste doit valoir 20.",
+      "nom": "reste",
+      "valeur": 20,
+      "typ": "int"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 3 h 20 min ».",
+      "attendu": [
+       "3 h 20 min"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise % pour trouver les minutes restantes.",
+      "contient": "op:%",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int duree = 200;\nint heures = 0;\nint reste = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Moyenne : 14,5 ».",
+      "attendu": [
+       "Moyenne : 14,5"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "int a = 14;\nint b = 15;\ndouble moyenne = (a + b) / 2;\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 145,20 € ».",
+      "attendu": [
+       "Total : 145,20 €"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Déclare le taux de TVA avec const.",
+      "contient": "const",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Choisis 2 décimales avec :F2.",
+      "contient": "format",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "double prix = 120;\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "10",
+     "9,99",
+     "9",
+     "Une erreur"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-03-e1": {
+  "titre": "Lire et répondre",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « Lina », il faut « Bienvenue à bord, Lina ! ».",
+      "attendu": [
+       "Bienvenue à bord, Lina !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec « Noah », il faut « Bienvenue à bord, Noah ! ».",
+      "attendu": [
+       "Bienvenue à bord, Noah !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noah"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut « 180 secondes ».",
+      "attendu": [
+       "180 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 10, il faut « 600 secondes ».",
+      "attendu": [
+       "600 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "10"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 14, il faut « Dans 5 ans : 19 ».",
+      "attendu": [
+       "Dans 5 ans : 19"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 16, il faut « Dans 5 ans : 21 ».",
+      "attendu": [
+       "Dans 5 ans : 21"
+      ],
+      "scenario": {
+       "entrees": [
+        "16"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "Console.Write(\"Âge ? \");\nint age = Console.ReadLine();\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "45",
+     "9",
+     "4 + 5",
+     "Une exception"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
+   }
+  ]
+ },
+ "csh-03-e2": {
+  "titre": "Petits calculateurs",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3,5 et 2,5, il faut « Surface : 8,75 m² ».",
+      "attendu": [
+       "Surface : 8,75 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "3,5",
+        "2,5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3, il faut « Surface : 12,00 m² ».",
+      "attendu": [
+       "Surface : 12,00 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « 20 °C = 68 °F ».",
+      "attendu": [
+       "20 °C = 68 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec -5, il faut « -5 °C = 23 °F ».",
+      "attendu": [
+       "-5 °C = 23 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "-5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 36,5, il faut « 36,5 °C = 97,7 °F ».",
+      "attendu": [
+       "36,5 °C = 97,7 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "36,5"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 7530, il faut « 2 h 5 min 30 s ».",
+      "attendu": [
+       "2 h 5 min 30 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "7530"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 61, il faut « 0 h 1 min 1 s ».",
+      "attendu": [
+       "0 h 1 min 1 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "61"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À la compilation",
+     "Pendant l'exécution"
+    ],
+    "elements": [
+     "Point-virgule oublié",
+     "On tape « abc » pour int.Parse",
+     "int x = \"5\";",
+     "Nom de variable mal écrit",
+     "Division par une variable qui vaut 0"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e1": {
+  "titre": "if et else",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "8 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "8"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 est impair.",
+      "attendu": [
+       "impair"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "0 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 90, il faut « Danger ».",
+      "attendu": [
+       "Danger"
+      ],
+      "scenario": {
+       "entrees": [
+        "90"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 89, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "89"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 60, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "60"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 59, il faut « Normal ».",
+      "attendu": [
+       "Normal"
+      ],
+      "scenario": {
+       "entrees": [
+        "59"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 12 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 65 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "65"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 70 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "70"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "int age = int.Parse(Console.ReadLine());\nif (12 <= age <= 65);\n{\n    Console.WriteLine(\"Embarquement\");\n}\nelse\n{\n    Console.WriteLine(\"Refusé\");\n}\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Vrai",
+     "Faux"
+    ],
+    "elements": [
+     "x < y && y < 10",
+     "x > y || y == 8",
+     "!(x == 5)",
+     "x != 5 || y < 0",
+     "x >= 5 && x <= 5"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e2": {
+  "titre": "Plusieurs cas et switch",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "« nord » : Tu avances.",
+      "attendu": [
+       "Tu avances"
+      ],
+      "scenario": {
+       "entrees": [
+        "nord"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« sud » : Tu recules.",
+      "attendu": [
+       "Tu recules"
+      ],
+      "scenario": {
+       "entrees": [
+        "sud"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« est » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "est"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« ouest » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "ouest"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Autre chose : Hein ?",
+      "attendu": [
+       "Hein ?"
+      ],
+      "scenario": {
+       "entrees": [
+        "haut"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un switch.",
+      "contient": "switch",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 5,
+    "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 5 ans : 0 €.",
+      "attendu": [
+       "Prix : 0 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 6 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "6"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 17 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 18 ans : 9 €.",
+      "attendu": [
+       "Prix : 9 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "18"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 + 5 = 12",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "+",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 - 5 = 2",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "-",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 * 5 = 35",
+      "attendu": [
+       "35"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "*",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 2 = 3,5",
+      "attendu": [
+       "3,5"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 0 : Impossible",
+      "attendu": [
+       "Impossible"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 5,
+    "depart": "double a = double.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\ndouble b = double.Parse(Console.ReadLine());\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "string e = vies > 0 : \"en jeu\" ? \"éliminé\";",
+     "string e = vies > 0 ? \"en jeu\" : \"éliminé\";",
+     "string e = if vies > 0 \"en jeu\" else \"éliminé\";"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e1": {
+  "titre": "Tant que…",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 3, 2, 1, Décollage !",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0, il faut seulement « Décollage ! ».",
+      "attendu": [
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 1111, 2222 puis 1234, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1111",
+        "2222",
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1234 du premier coup, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10, 20, 30, 0 : 3 caisses et 60 kg.",
+      "attendu": [
+       "Caisses : 3",
+       "Total : 60 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "20",
+        "30",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : 0 caisse et 0 kg.",
+      "attendu": [
+       "Caisses : 0",
+       "Total : 0 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne s'arrête jamais",
+     "Il affiche 0 à 4",
+     "Il affiche 0 à 5",
+     "Il n'affiche rien"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e2": {
+  "titre": "Compter avec for",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La table de 7 n'est pas correcte.",
+      "attendu": [
+       "7 x 1 = 7",
+       "7 x 2 = 14",
+       "7 x 3 = 21",
+       "7 x 4 = 28",
+       "7 x 5 = 35",
+       "7 x 6 = 42",
+       "7 x 7 = 49",
+       "7 x 8 = 56",
+       "7 x 9 = 63",
+       "7 x 10 = 70"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "La table de 12 n'est pas correcte.",
+      "attendu": [
+       "12 x 1 = 12",
+       "12 x 2 = 24",
+       "12 x 3 = 36",
+       "12 x 4 = 48",
+       "12 x 5 = 60",
+       "12 x 6 = 72",
+       "12 x 7 = 84",
+       "12 x 8 = 96",
+       "12 x 9 = 108",
+       "12 x 10 = 120"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 100, la somme est 5050.",
+      "attendu": [
+       "Somme : 5050"
+      ],
+      "scenario": {
+       "entrees": [
+        "100"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 3, la somme est 6.",
+      "attendu": [
+       "Somme : 6"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut 0, 5, 10, 15, 20.",
+      "attendu": [
+       "0",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for (int i = 0, i < 20, i += 5)\n{\n    Console.WriteLine(i);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 8,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 2; i &lt; 10; i++)</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 10; i &gt;= 0; i -= 2)</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e3": {
+  "titre": "Boucles imbriquées et motifs",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3 : trois lignes de quatre #.",
+      "attendu": [
+       "####",
+       "####",
+       "####"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 et 1 : une ligne de deux #.",
+      "attendu": [
+       "##"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2",
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Place une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 : 1, 2, 3 puis 4 étoiles.",
+      "attendu": [
+       "*",
+       "**",
+       "***",
+       "****"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 : 1 puis 2 étoiles.",
+      "attendu": [
+       "*",
+       "**"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "2 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "9 n'est pas premier.",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "91 n'est pas premier (7 × 13).",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "91"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 24,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 4; i++)\n    for (int j = 0; j &lt; 6; j++)\n        Console.Write(\"*\");</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "hasard.Next(1, 6)",
+     "hasard.Next(1, 7)",
+     "hasard.Next(6)",
+     "hasard.Next(0, 6)"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e1": {
+  "titre": "Créer, lire, écrire",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "bouees doit être un int[] avec 4, 8, 15, 16, 23.",
+      "nom": "bouees",
+      "valeur": [
+       4,
+       8,
+       15,
+       16,
+       23
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 4 puis 23.",
+      "attendu": [
+       "4",
+       "23"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Lis les cases avec des crochets.",
+      "contient": "index1",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, equipage doit contenir Lina, Sam, Inès.",
+      "nom": "equipage",
+      "valeur": [
+       "Lina",
+       "Sam",
+       "Inès"
+      ],
+      "typ": "string[]"
+     },
+     {
+      "type": "structure",
+      "message": "Crée le tableau avec new string[3].",
+      "contient": "new-tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les quatre planètes, une par ligne.",
+      "attendu": [
+       "Mercure",
+       "Vénus",
+       "Terre",
+       "Mars"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde .Length dans la condition.",
+      "contient": "Length",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string[] planetes = { \"Mercure\", \"Vénus\", \"Terre\", \"Mars\" };\nfor (int i = 1; i <= planetes.Length; i++)\n{\n    Console.WriteLine(planetes[i]);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30, 40 };</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 11,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e2": {
+  "titre": "Parcourir un tableau",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "total n'a pas la bonne valeur.",
+      "nom": "total",
+      "valeur": 100
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 100 ».",
+      "attendu": [
+       "Total : 100"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] caisses = { 12, 30, 7, 51 };\nint total = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, 15, 9, 18, 14, la moyenne est 13,6.",
+      "attendu": [
+       "Moyenne : 13,6"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "15",
+        "9",
+        "18",
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq fois 10, la moyenne est 10,0.",
+      "attendu": [
+       "Moyenne : 10,0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Range les notes dans un tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle pour lire les notes.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Minimum : -12 ».",
+      "attendu": [
+       "Minimum : -12"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Compare les cases avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] temperatures = { -3, -12, -7, -1 };\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "        max = t[i];",
+     "int max = t[0];",
+     "Console.WriteLine(max);",
+     "    if (t[i] > max)",
+     "for (int i = 1; i < t.Length; i++)"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-06-e3": {
+  "titre": "Chercher, compter, transformer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « À recharger : 3 ».",
+      "attendu": [
+       "À recharger : 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] batteries = { 80, 15, 42, 9, 100, 20, 3 };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Inès est à l'indice 2.",
+      "attendu": [
+       "Cabine 2"
+      ],
+      "scenario": {
+       "entrees": [
+        "Inès"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Lina est à l'indice 0.",
+      "attendu": [
+       "Cabine 0"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Zoé n'est pas dans le tableau.",
+      "attendu": [
+       "Inconnu"
+      ],
+      "scenario": {
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Cherche avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "string[] noms = { \"Lina\", \"Noah\", \"Inès\", \"Sam\" };\nint position = -1;   // -1 : pas encore trouvé\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, prix doit contenir 15, 22, 40.",
+      "nom": "prix",
+      "valeur": [
+       15,
+       22,
+       40
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 15 - 22 - 40 ».",
+      "attendu": [
+       "15 - 22 - 40"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Modifie les cases avec une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] prix = { 5, 12, 30 };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "inverse doit contenir 9, 5, 1, 7.",
+      "nom": "inverse",
+      "valeur": [
+       9,
+       5,
+       1,
+       7
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Reverse, cette fois !",
+      "contient": "appel:Array.Reverse",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] codes = { 7, 1, 5, 9 };\nint[] inverse = new int[codes.Length];\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "foreach",
+     "Les deux conviennent",
+     "for"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-07-e1": {
+  "titre": "Créer et afficher une grille",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "La grille doit faire 3 × 4, avec 7 en haut à gauche et 9 en bas à droite.",
+      "nom": "grille",
+      "valeur": [
+       [
+        7,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        9
+       ]
+      ],
+      "typ": "int[,]"
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut trois lignes : #..#, #..# et ####.",
+      "attendu": [
+       "#..#",
+       "#..#",
+       "####"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] plan = { { '#', '.', '.', '#' },\n                 { '#', '.', '.', '#' },\n                 { '#', '#', '#', '#' } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Au moins une case n'a pas la bonne valeur.",
+      "nom": "table",
+      "valeur": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+       ],
+       [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+       ],
+       [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+       ]
+      ],
+      "typ": "int[,]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] table = new int[4, 6];\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "t.GetLength(0)",
+     "t.GetLength(1)",
+     "t.Length",
+     "dernière case"
+    ],
+    "droite": [
+     "3",
+     "5",
+     "15",
+     "t[2, 4]"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int[,] t = new int[3, 5];</code></pre>"
+   }
+  ]
+ },
+ "csh-07-e2": {
+  "titre": "Lignes, colonnes, recherches",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Les totaux sont 24, 15 et 30.",
+      "attendu": [
+       "Équipe 1 : 24",
+       "Équipe 2 : 15",
+       "Équipe 3 : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] points = { { 8, 6, 10 }, { 5, 5, 5 }, { 9, 12, 9 } };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il y a 5 places libres.",
+      "attendu": [
+       "Places libres : 5"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] places = { { 1, 0, 1, 1 }, { 0, 0, 1, 1 }, { 1, 1, 0, 0 } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Trésor : ligne 1, colonne 3 ».",
+      "attendu": [
+       "Trésor : ligne 1, colonne 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Teste chaque case avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] carte = { { '.', '.', '~', '.' },\n                  { '.', '~', '.', 'T' },\n                  { '~', '.', '.', '.' } };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La diagonale donne 2 + 5 + 8 = 15.",
+      "attendu": [
+       "Diagonale : 15"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] carre = { { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } };\n"
+   }
+  ]
+ },
+ "csh-08-e1": {
+  "titre": "Écrire des procédures",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Decollage() doit afficher 3, 2, 1, Partez !",
+      "nom": "Decollage",
+      "params": [],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [],
+        "sortie": [
+         "3",
+         "2",
+         "1",
+         "Partez !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Appelle Decollage deux fois.",
+      "contient": "appel:Decollage",
+      "min": 2
+     }
+    ],
+    "points": 2,
+    "depart": "static void Decollage()\n{\n    // affiche 3, 2, 1, Partez !\n}\n\n// appelle la procédure deux fois\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Saluer(\"Inès\") doit afficher « Bonjour, Inès ! ».",
+      "nom": "Saluer",
+      "params": [
+       "string"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "Inès"
+        ],
+        "sortie": [
+         "Bonjour, Inès !"
+        ]
+       },
+       {
+        "args": [
+         "Sam"
+        ],
+        "sortie": [
+         "Bonjour, Sam !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit saluer Lina, puis Noah.",
+      "attendu": [
+       "Bonjour, Lina !",
+       "Bonjour, Noah !"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ligne('=', 5) doit afficher =====",
+      "nom": "Ligne",
+      "params": [
+       "char",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "=",
+         5
+        ],
+        "sortie": [
+         "====="
+        ]
+       },
+       {
+        "args": [
+         "-",
+         3
+        ],
+        "sortie": [
+         "---"
+        ]
+       },
+       {
+        "args": [
+         "*",
+         1
+        ],
+        "sortie": [
+         "*"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "void",
+     "Saluer",
+     "string",
+     "nom"
+    ],
+    "droite": [
+     "Ne renvoie rien",
+     "Le nom de la méthode",
+     "Le type du paramètre",
+     "Le nom du paramètre"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "6",
+     "0",
+     "Une erreur",
+     "5"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
+   }
+  ]
+ },
+ "csh-08-e2": {
+  "titre": "Écrire des fonctions",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Double(4) doit renvoyer 8.",
+      "nom": "Double",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         4
+        ],
+        "retour": 8
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         -3
+        ],
+        "retour": -6
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "La fonction renvoie avec return, sans rien afficher.",
+      "contient": "appel:Console.WriteLine",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Double(int n)\n{\n    // renvoie le double de n\n    return 0;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Moyenne(12, 15) doit renvoyer 13,5.",
+      "nom": "Moyenne",
+      "params": [
+       "double",
+       "double"
+      ],
+      "retour": "double",
+      "appels": [
+       {
+        "args": [
+         12,
+         15
+        ],
+        "retour": 13.5
+       },
+       {
+        "args": [
+         -2,
+         2
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         10,
+         10
+        ],
+        "retour": 10
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstMajeur doit renvoyer true à partir de 18 ans.",
+      "nom": "EstMajeur",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         18
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         17
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         42
+        ],
+        "retour": true
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Max3 doit renvoyer le plus grand des trois, même avec des nombres négatifs.",
+      "nom": "Max3",
+      "params": [
+       "int",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         1,
+         5,
+         2
+        ],
+        "retour": 5
+       },
+       {
+        "args": [
+         9,
+         5,
+         2
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         1,
+         5,
+         7
+        ],
+        "retour": 7
+       },
+       {
+        "args": [
+         -4,
+         -9,
+         -2
+        ],
+        "retour": -2
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p5",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Etat doit renvoyer Critique, Moyen ou Bon selon le niveau.",
+      "nom": "Etat",
+      "params": [
+       "int"
+      ],
+      "retour": "string",
+      "appels": [
+       {
+        "args": [
+         19
+        ],
+        "retour": "Critique"
+       },
+       {
+        "args": [
+         20
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         59
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         60
+        ],
+        "retour": "Bon"
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static string Etat(int niveau)\n{\n    if (niveau < 20) return \"Critique\";\n    if (niveau < 60) return \"Moyen\";\n}\n"
+   }
+  ]
+ },
+ "csh-08-e3": {
+  "titre": "Assembler ses méthodes",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Factorielle(5) doit renvoyer 120, Factorielle(0) doit renvoyer 1.",
+      "nom": "Factorielle",
+      "params": [
+       "int"
+      ],
+      "retour": "long",
+      "appels": [
+       {
+        "args": [
+         5
+        ],
+        "retour": 120
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         15
+        ],
+        "retour": 1307674368000
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstPremier se trompe sur un des nombres 1, 2, 9 ou 97.",
+      "nom": "EstPremier",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         2
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         9
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         97
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "De 1 à 10, il y a 4 nombres premiers ; de 1 à 100, il y en a 25.",
+      "nom": "CompterPremiers",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         10
+        ],
+        "retour": 4
+       },
+       {
+        "args": [
+         100
+        ],
+        "retour": 25
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "CompterPremiers doit utiliser EstPremier.",
+      "contient": "appel:EstPremier",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « abc », « 1,5 » puis 15, il faut « Âge : 15 ».",
+      "attendu": [
+       "Âge : 15"
+      ],
+      "scenario": {
+       "entrees": [
+        "abc",
+        "1,5",
+        "15"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 40, il faut « Âge : 40 ».",
+      "attendu": [
+       "Âge : 40"
+      ],
+      "scenario": {
+       "entrees": [
+        "40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La fonction doit s'appeler DemanderEntier.",
+      "contient": "methode:DemanderEntier",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Echanger(ref x, ref y), les deux valeurs doivent être échangées.",
+      "nom": "Echanger",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         1,
+         2
+        ],
+        "apres": {
+         "0": 2,
+         "1": 1
+        }
+       },
+       {
+        "args": [
+         7,
+         -7
+        ],
+        "apres": {
+         "0": -7,
+         "1": 7
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static void Echanger(ref int a, ref int b)\n{\n    a = b;\n    b = a;\n}\n\nint x = 1, y = 2;\nEchanger(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Procédure (void)",
+     "Fonction"
+    ],
+    "elements": [
+     "AfficherMenu",
+     "CalculerTVA",
+     "EstVide",
+     "DessinerCadre",
+     "Maximum"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-09-e1": {
+  "titre": "Fonctions sur un tableau",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Somme doit marcher pour toutes les tailles, même un tableau vide.",
+      "nom": "Somme",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          10
+         ]
+        ],
+        "retour": 10
+       },
+       {
+        "args": [
+         []
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          -5,
+          5,
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Somme(int[] t)\n{\n    int s = 0;\n    // parcours le tableau\n    return s;\n}\n\nint[] essai = { 1, 2, 3 };\nConsole.WriteLine(Somme(essai));\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Maximum doit aussi marcher avec des nombres tous négatifs.",
+      "nom": "Maximum",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          9,
+          2
+         ]
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         [
+          -8,
+          -3,
+          -5
+         ]
+        ],
+        "retour": -3
+       },
+       {
+        "args": [
+         [
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans trier le tableau.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Chercher doit renvoyer le bon indice, ou -1.",
+      "nom": "Chercher",
+      "params": [
+       "string[]",
+       "string"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Sam"
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Lina"
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah"
+         ],
+         "Zoé"
+        ],
+        "retour": -1
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Chercher(string[] noms, string nom)\n{\n    for (int i = 0; i < noms.Length; i++)\n    {\n        if (noms[i] == nom) return i;\n        else return -1;\n    }\n    return -1;\n}\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Doubler(t), chaque case doit être doublée.",
+      "nom": "Doubler",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "apres": {
+         "0": [
+          2,
+          4,
+          6
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          0,
+          -4
+         ]
+        ],
+        "apres": {
+         "0": [
+          0,
+          -8
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "0",
+     "99",
+     "Une erreur"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
+   }
+  ]
+ },
+ "csh-09-e2": {
+  "titre": "Trier et explorer des grilles",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstTrie se trompe sur un des tableaux testés.",
+      "nom": "EstTrie",
+      "params": [
+       "int[]"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          2,
+          9
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          1,
+          3,
+          2
+         ]
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          5
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          9,
+          1
+         ]
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Trier(t), le tableau doit être dans l'ordre croissant.",
+      "nom": "Trier",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          8,
+          3,
+          5,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          3,
+          5,
+          8
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          2,
+          2,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          2,
+          2
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          -1,
+          7,
+          -9,
+          0,
+          4
+         ]
+        ],
+        "apres": {
+         "0": [
+          -9,
+          -1,
+          0,
+          4,
+          7
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : écris l'échange toi-même.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static void Trier(int[] t)\n{\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < t.Length; j++)\n        {\n            if (t[j] < t[min]) min = j;\n        }\n        // échange t[i] et t[min] ici\n    }\n}\n\nint[] essai = { 8, 3, 5, 1 };\nTrier(essai);\nConsole.WriteLine(string.Join(\" \", essai));\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Compter ne trouve pas le bon nombre.",
+      "nom": "Compter",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "#",
+           ".",
+           "#"
+          ],
+          [
+           ".",
+           "#",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "a",
+           "b"
+          ],
+          [
+           "c",
+           "d"
+          ],
+          [
+           "a",
+           "a"
+          ]
+         ],
+         "a"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           ".",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "SommeLigne doit additionner uniquement la ligne demandée.",
+      "nom": "SommeLigne",
+      "params": [
+       "int[,]",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         0
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         1
+        ],
+        "retour": 15
+       },
+       {
+        "args": [
+         [
+          [
+           7
+          ],
+          [
+           8
+          ],
+          [
+           9
+          ]
+         ],
+         2
+        ],
+        "retour": 9
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e1": {
+  "titre": "Mini-projet : le morpion",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Jouer doit poser le signe sur une case libre, et refuser une case déjà prise.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         1,
+         0,
+         "X"
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           " ",
+           " "
+          ],
+          [
+           "X",
+           " "
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         0,
+         "X"
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Jouer doit renvoyer false si la case est hors de la grille.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         2,
+         0,
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         -1,
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les lignes et les colonnes.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ],
+          [
+           "O",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les deux diagonales.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "X",
+           "O"
+          ],
+          [
+           " ",
+           " ",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           " ",
+           "X"
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne ne doit pas annoncer une victoire qui n'existe pas.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "O"
+          ],
+          [
+           "O",
+           "O",
+           "X"
+          ],
+          [
+           "X",
+           "O",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Il faut par exemple X|O|X, sans barre au bout de la ligne.",
+      "nom": "Afficher",
+      "params": [
+       "char[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           "X",
+           "O"
+          ],
+          [
+           "X",
+           "X",
+           "O"
+          ]
+         ]
+        ],
+        "sortie": [
+         "X|O|X",
+         "O|X|O",
+         "X|X|O"
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           "X"
+          ]
+         ]
+        ],
+        "sortie": [
+         "O|X"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e2": {
+  "titre": "Mini-projet : le champ de mines",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Mine doit renvoyer 1 ou 0, sans exception hors de la grille.",
+      "nom": "Mine",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Voisines ne trouve pas le bon nombre de mines autour d'une des cases testées.",
+      "nom": "Voisines",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         2,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction Mine.",
+      "contient": "appel:Mine",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Mine(char[,] g, int l, int c)\n{\n    if (l < 0 || c < 0 || l >= g.GetLength(0) || c >= g.GetLength(1)) return 0;\n    return g[l, c] == '*' ? 1 : 0;\n}\n\n// écris Voisines ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec les tirs (0,0), (2,2) puis (1,2), il faut deux ratés, puis « Touché ! Coups : 3 ».",
+      "attendu": [
+       "Dans l'eau",
+       "Dans l'eau",
+       "Touché ! Coups : 3"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "0",
+        "2",
+        "2",
+        "1",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec le tir (1,2), il faut « Touché ! Coups : 1 ».",
+      "attendu": [
+       "Touché ! Coups : 1"
+      ],
+      "scenario": {
+       "entrees": [
+        "1",
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "char[,] mer = { { '.', '.', '.' },\n                { '.', '.', 'N' },\n                { '.', '.', '.' } };\nint coups = 0;\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire et tester chaque méthode",
+     "Faire tester par quelqu'un d'autre",
+     "Décrire ce que le joueur voit et tape",
+     "Assembler dans la boucle de jeu",
+     "Choisir les données (grille, scores)"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
  "res-01-e1": {
   "titre": "Le vocabulaire du réseau",
   "module": "res-01",

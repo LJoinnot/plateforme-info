@@ -175,6 +175,19 @@
    "parent": "blocs"
   },
   {
+   "id": "csharp",
+   "titre": "C#",
+   "icone": "🎼",
+   "dossier": "programmation",
+   "onglets": "C#",
+   "etat": "masque",
+   "catalogue": "modules/programmation/contenu/csharp/catalogue.json",
+   "entree": "#/csharp",
+   "apercu": "#/csharp",
+   "description": "Programmer en C# : variables, conditions, boucles, tableaux à une et deux dimensions, méthodes.",
+   "annee": "5e"
+  },
+  {
    "id": "reseau",
    "titre": "Réseau",
    "icone": "🌐",

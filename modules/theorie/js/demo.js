@@ -6,7 +6,7 @@
 //   clavier     : le clavier AZERTY belge allume des touches, montre les doigts et tape un texte à l'écran ;
 //   document    : le traitement de texte AstroTexte joue une suite d'actions (taper, sélectionner, cliquer dans le ruban) ;
 //   diaporama   : le logiciel de présentation AstroDiapo joue une suite d'actions (diapositives, texte, ruban, transitions, animations) ;
-//   programme   : l'atelier de programmation (blocs ou Python) montre un programme, l'écrit, l'exécute, appuie sur les boutons de la carte ;
+//   programme   : l'atelier de programmation (blocs, Python ou C#) montre un programme, l'écrit, l'exécute, appuie sur les boutons de la carte ;
 //   reseau      : l'atelier AstroRéseau pose des appareils, tire des câbles, règle les adresses et tape des commandes (les paquets voyagent).
 // Mouvement réduit (réglage du système) : pauses raccourcies, pas d'animation CSS.
 import { el, chargerCss } from "../../../noyau/js/outils.js";
@@ -64,8 +64,8 @@ export class Demo {
       requestAnimationFrame(() => this.sim.ajuster());
     } else if (d.type === "programme") {
       await chargerCss("modules/programmation/css/programmation.css");
-      const { Atelier } = await import("../../programmation/js/atelier.js");
-      this.sim = new Atelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs }, { lectureSeule: true });
+      const { creerAtelier } = await import("../../programmation/js/atelier.js");
+      this.sim = creerAtelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs }, { lectureSeule: true });
       this.scene.append(this.sim.noeud);
       await this.sim.monter();
     } else if (d.type === "reseau") {
@@ -270,6 +270,11 @@ export class Demo {
     switch (p.action) {
       case "executer": a.lancer(); break;
       case "arreter": a.arreter(); break;
+      case "pas": { // pas à pas (C#) : ouvre le mode, puis avance de « valeur » lignes
+        if (!a.pas) { a.demarrerPas(); if (p.valeur) await attendre(700); }
+        for (let i = 0; i < (p.valeur || 0); i++) { if (signal.annule) return; a.avancerPas(); await attendre(p.vitesse || 850); }
+        break;
+      }
       case "bouton": {
         const b = p.valeur === "B" ? a.carte && a.carte.boutonB : a.carte && a.carte.boutonA;
         if (b) { b.classList.add("presse"); setTimeout(() => b.classList.remove("presse"), 300); }
