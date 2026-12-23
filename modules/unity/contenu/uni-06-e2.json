@@ -1,0 +1,302 @@
+{
+ "titre": "À la première personne",
+ "enonce": "<p>Le joueur flotte, marche en crabe, et la caméra le regarde de loin.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "1) Fais de Main Camera un enfant du Joueur, en position 0 ; 0,6 ; 0 et rotation 0 ; 0 ; 0.\n2) Dans Marcheur, fais avancer le Joueur devant LUI (il regarde vers l'est).\n3) Ajoute la gravité pour qu'il touche le sol.",
+   "vue": "3d",
+   "depart": {
+    "objets": [
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       10,
+       0.2,
+       10
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "me",
+      "nom": "Mur est",
+      "tag": "Untagged",
+      "pos": [
+       5,
+       1.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.2,
+       3,
+       10
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "mn",
+      "nom": "Mur nord",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       1.5,
+       5
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       10,
+       3,
+       0.2
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "tb",
+      "nom": "Tableau",
+      "tag": "Untagged",
+      "pos": [
+       4.85,
+       1.6,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.08,
+       1.3,
+       3.6
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#14532d"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -3,
+       2,
+       0
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "CharacterController"
+       },
+       {
+        "t": "Script",
+        "nom": "Marcheur",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       -3,
+       6,
+       -8
+      ],
+      "rot": [
+       35,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = Vector3.right * touches.x + Vector3.forward * touches.y;\n\n        // Le corps tombe : ajoute la gravité à chute\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "objet",
+     "message": "Main Camera doit être un enfant du Joueur.",
+     "nom": "Main Camera",
+     "parent": "Joueur"
+    },
+    {
+     "type": "regle",
+     "message": "La caméra doit être à 0,6 au-dessus du centre du Joueur (Y = 0,6).",
+     "objet": "Main Camera",
+     "prop": "y",
+     "val": 0.6
+    },
+    {
+     "type": "regle",
+     "message": "Rotation X de la caméra : 0.",
+     "objet": "Main Camera",
+     "prop": "rotx",
+     "val": 0
+    },
+    {
+     "type": "joue",
+     "message": "Sans rien toucher, le Joueur doit tomber et se poser sur le sol.",
+     "scenario": {
+      "duree": 1.5,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "min": 0.9,
+       "max": 1.1
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Flèche haut : il doit avancer vers l'est (x augmente), là où il regarde.",
+     "scenario": {
+      "duree": 1.5,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 1.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "min": -1
+      },
+      {
+       "objet": "Joueur",
+       "prop": "z",
+       "min": -0.3,
+       "max": 0.3
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Le mur est doit l'arrêter.",
+     "scenario": {
+      "duree": 4,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 4
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "min": 4,
+       "max": 4.6
+      }
+     ]
+    }
+   ],
+   "points": 6,
+   "astuce": "transform.right et transform.forward tournent avec le Joueur. Pour la chute : if (corps.isGrounded && chute < 0f) chute = -2f; puis chute += -9.81f * Time.deltaTime;"
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Quelle est la différence entre transform.forward et Vector3.forward ?",
+   "choix": [
+    "Aucune",
+    "transform.forward suit la rotation de l'objet, Vector3.forward est toujours le même axe du monde",
+    "Vector3.forward est plus rapide"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Tourne-toi : ton « devant » change, le nord non."
+  }
+ ]
+}

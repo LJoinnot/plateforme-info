@@ -1,0 +1,21 @@
+{
+ "titre": "Sauvegarder, partager, exporter",
+ "sections": [
+  {
+   "titre": "Un projet, trois dossiers",
+   "html": "<p>Un projet peut peser 2 Go ou plus, mais seuls trois dossiers comptent :</p><ul><li><strong>Assets</strong> : ton travail</li><li><strong>Packages</strong> : la liste des paquets</li><li><strong>ProjectSettings</strong> : les réglages</li></ul><p><strong>Library</strong>, Temp, Logs et Obj sont recréés tout seuls. Pour faire une copie : <strong>ferme l'éditeur</strong>, compresse les trois dossiers, et nomme le fichier avec la date : <code>EvasionEcole_2027-02-14.zip</code>. Fais-le <strong>à la fin de chaque séance</strong>, sur deux supports.</p>"
+  },
+  {
+   "titre": "Travailler à plusieurs",
+   "html": "<ul><li>Partagez-vous les <strong>scènes</strong> : deux personnes qui modifient la même scène, c'est le conflit assuré.</li><li>Travaillez avec des <strong>prefabs</strong> : l'un fait le surveillant, l'autre le couloir.</li><li>Avec <strong>Git</strong>, mets dès le début un fichier <code>.gitignore</code> pour Unity, qui laisse Library de côté.</li><li>Avec un zip : une seule personne assemble, et les autres envoient un <strong>paquet</strong> (clic droit dans Project &gt; Export Package).</li></ul>"
+  },
+  {
+   "titre": "Exporter le jeu",
+   "html": "<ol><li><strong>File &gt; Build Profiles</strong>.</li><li>Vérifie la <strong>Scene List</strong> : toutes les scènes, le menu en <strong>première</strong> position (numéro 0).</li><li>Choisis <strong>Windows</strong>, ou <strong>Web</strong> pour jouer dans un navigateur.</li><li>Dans <strong>Player Settings</strong> : le nom du jeu et de l'équipe.</li><li><strong>Build</strong>, dans un dossier vide nommé <code>Build</code>, <strong>hors</strong> d'Assets.</li></ol><p>Pour Windows, il faut donner <strong>tout le dossier</strong>, pas seulement le fichier .exe. Une version Web ne s'ouvre pas en double-cliquant sur index.html : il faut la déposer sur un site ou utiliser <strong>Build And Run</strong>.</p>"
+  },
+  {
+   "titre": "Tester sur un autre PC",
+   "html": "<p>Fais le premier export <strong>dès la deuxième semaine</strong>, même avec un jeu vide. Découvrir un problème d'export la veille de la remise, c'est le pire moment. Donne ensuite ton jeu à un élève d'une autre équipe et regarde-le jouer <strong>sans rien dire</strong> : tu verras tout de suite ce qui n'est pas clair.</p>"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "titre": "Construire l'école en 3D",
+ "sections": [
+  {
+   "titre": "1 unité = 1 mètre",
+   "html": "<figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 260\" role=\"img\" aria-label=\"Tailles réelles à l'école : 1 unité = 1 mètre\"><rect width=\"760\" height=\"260\" rx=\"10\" fill=\"#0b1628\"/><rect x=\"20\" y=\"214\" width=\"720\" height=\"14\" rx=\"0\" fill=\"#64748b\" stroke=\"none\" stroke-width=\"2\" /><path d=\"M20 214h720\" stroke=\"#ffffff22\" stroke-dasharray=\"4 6\"/><text x=\"735\" y=\"208\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\">0 m</text><path d=\"M20 152h720\" stroke=\"#ffffff22\" stroke-dasharray=\"4 6\"/><text x=\"735\" y=\"146\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\">1 m</text><path d=\"M20 90h720\" stroke=\"#ffffff22\" stroke-dasharray=\"4 6\"/><text x=\"735\" y=\"84\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\">2 m</text><path d=\"M20 28h720\" stroke=\"#ffffff22\" stroke-dasharray=\"4 6\"/><text x=\"735\" y=\"22\" fill=\"#94a3b8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui, sans-serif\">3 m</text><g id=\"m-eleve\"><rect x=\"70\" y=\"108.60000000000001\" width=\"34\" height=\"105.39999999999999\" rx=\"16\" fill=\"#38bdf8\" stroke=\"none\" stroke-width=\"2\" /><text x=\"87\" y=\"246\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">élève 1,7</text></g><g id=\"m-porte\"><rect x=\"180\" y=\"83.79999999999998\" width=\"55.800000000000004\" height=\"130.20000000000002\" rx=\"2\" fill=\"#b45309\" stroke=\"none\" stroke-width=\"2\" /><text x=\"208\" y=\"246\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">porte 0,9 × 2,1</text></g><g id=\"m-banc\"><rect x=\"330\" y=\"167.5\" width=\"80.60000000000001\" height=\"5\" rx=\"1\" fill=\"#facc15\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"334\" y=\"167.5\" width=\"5\" height=\"46.5\" rx=\"0\" fill=\"#a16207\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"401.6\" y=\"167.5\" width=\"5\" height=\"46.5\" rx=\"0\" fill=\"#a16207\" stroke=\"none\" stroke-width=\"2\" /><text x=\"370\" y=\"246\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">banc 1,3 × 0,75</text></g><g id=\"m-casier\"><rect x=\"490\" y=\"102.39999999999999\" width=\"24.8\" height=\"111.60000000000001\" rx=\"2\" fill=\"#60a5fa\" stroke=\"none\" stroke-width=\"2\" /><text x=\"503\" y=\"246\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">casier 0,4 × 1,8</text></g><g id=\"m-mur\"><rect x=\"620\" y=\"28\" width=\"14\" height=\"186\" rx=\"0\" fill=\"#cbd5e1\" stroke=\"none\" stroke-width=\"2\" /><text x=\"640\" y=\"246\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">mur 3</text></g></svg>\n</figure><p>Le moteur considère que <strong>1 unité vaut 1 mètre</strong>. Mesure ta vraie classe avec un mètre ruban et note les tailles : ton école paraîtra juste. Un élève fait 1,7 de haut, pas 17 !</p>"
+  },
+  {
+   "titre": "Bâtir avec des cubes (le blocage)",
+   "html": "<p>Les pros commencent <strong>toujours</strong> par des cubes gris : <strong>GameObject &gt; 3D Object &gt; Cube</strong>, puis règle le Scale.</p><ul><li>Un sol : Scale 8 ; 0,2 ; 9. Un mur : 8 ; 3 ; 0,2.</li><li>La position est le <strong>centre</strong> du cube : un mur de 3 de haut posé au sol est en <strong>y = 1,5</strong>.</li><li>Maintiens <strong>Ctrl</strong> pendant le déplacement pour avancer par crans, et <strong>V</strong> pour coller un coin à un autre.</li><li>Le paquet gratuit <strong>ProBuilder</strong> (Package Manager) permet de percer des portes et des fenêtres.</li></ul>"
+  },
+  {
+   "titre": "Couleurs : les Materials",
+   "html": "<p>Dans Project : <strong>Create &gt; Material</strong>. Choisis sa couleur (<strong>Base Map</strong>), puis glisse-le sur l'objet. Un Material « Mur », un « Sol », un « Bois » : tu changes un Material et tous les murs changent.</p><p>Un objet tout <strong>rose vif</strong> ? Son Material ne correspond pas au projet (souvent un modèle téléchargé). Utilise <strong>Window &gt; Rendering &gt; Render Pipeline Converter</strong>, ou refais un Material.</p>"
+  },
+  {
+   "titre": "Lumière",
+   "html": "<ul><li>La <strong>Directional Light</strong> est le soleil : sa rotation change l'heure.</li><li>Dans une classe, ajoute des <strong>Point Lights</strong> au plafond. Peu : chaque lampe coûte cher au PC.</li><li>Tout est noir ? Il manque une lumière dans la scène.</li></ul>"
+  },
+  {
+   "titre": "Des modèles tout faits",
+   "html": "<p>Le format conseillé est <strong>.fbx</strong>. Prends des modèles <strong>gratuits et autorisés</strong> (Asset Store, sites de modèles libres), « low poly » pour les PC de l'école, et note l'auteur dans <code>Credits.txt</code>. Un modèle géant ou minuscule ? Corrige le <strong>Scale Factor</strong> dans l'Inspector du fichier.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Une classe en cinq cubes",
+  "vue": "3d",
+  "depart": {
+   "objets": [
+    {
+     "id": "sol",
+     "nom": "Sol",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      8,
+      0.2,
+      9
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#94a3b8"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      3,
+      1.6,
+      -4
+     ],
+     "rot": [
+      8,
+      -25,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera"
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {},
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "Le sol : un cube de 8 × 0,2 × 9 mètres.",
+    "pause": 3000
+   },
+   {
+    "texte": "Un mur : cube de 8 × 3 × 0,2, en y = 1,5 (son centre).",
+    "action": "creer",
+    "modele": "cube",
+    "id": "m1",
+    "nom": "Mur",
+    "pos": [
+     0,
+     1.5,
+     4.5
+    ],
+    "ech": [
+     8,
+     3,
+     0.2
+    ],
+    "pause": 3600
+   },
+   {
+    "texte": "Le mur des fenêtres.",
+    "action": "creer",
+    "modele": "cube",
+    "id": "m2",
+    "nom": "Mur gauche",
+    "pos": [
+     -4,
+     1.5,
+     0
+    ],
+    "ech": [
+     0.2,
+     3,
+     9
+    ],
+    "pause": 2600
+   },
+   {
+    "texte": "Le tableau…",
+    "action": "creer",
+    "modele": "cube",
+    "id": "t",
+    "nom": "Tableau",
+    "pos": [
+     0,
+     1.6,
+     4.36
+    ],
+    "ech": [
+     3.6,
+     1.3,
+     0.08
+    ],
+    "pause": 1800
+   },
+   {
+    "texte": "… et son Material vert foncé.",
+    "action": "regler",
+    "id": "t",
+    "comp": "MeshRenderer",
+    "cle": "couleur",
+    "val": "#14532d",
+    "pause": 2600
+   },
+   {
+    "texte": "Un banc : 1,3 × 0,75 × 0,5.",
+    "action": "creer",
+    "modele": "cube",
+    "id": "b",
+    "nom": "Banc",
+    "pos": [
+     0,
+     0.375,
+     1
+    ],
+    "ech": [
+     1.3,
+     0.75,
+     0.5
+    ],
+    "pause": 2600
+   },
+   {
+    "texte": "La vue Game montre la classe à travers la caméra, à hauteur d'yeux.",
+    "action": "vue",
+    "vue": "jeu",
+    "pause": 4200
+   },
+   {
+    "texte": "Retour à la vue Scene.",
+    "action": "vue",
+    "vue": "scene",
+    "pause": 1500
+   }
+  ]
+ }
+}

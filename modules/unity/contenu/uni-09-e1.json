@@ -1,0 +1,74 @@
+{
+ "titre": "Traducteur d'erreurs",
+ "enonce": "<p>Les messages sont en anglais, mais toujours les mêmes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "associer",
+   "consigne": "Associe chaque message à sa cause.",
+   "gauche": [
+    "CS1002: ; expected",
+    "CS1513: } expected",
+    "CS0103: The name 'vitese' does not exist",
+    "UnassignedReferenceException",
+    "InvalidOperationException … UnityEngine.Input"
+   ],
+   "droite": [
+    "Point-virgule oublié",
+    "Accolade pas refermée",
+    "Faute de frappe dans un nom",
+    "Case vide dans l'Inspector",
+    "Ancien système de touches"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 5,
+   "astuce": "« expected » veut dire « attendu »."
+  },
+  {
+   "id": "b",
+   "type": "nombre",
+   "consigne": "Assets/Scripts/Porte.cs(23,9): error CS1002: ; expected. À quelle ligne l'éditeur signale-t-il le problème ?",
+   "attendu": 23,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "(ligne, caractère)."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "La Console affiche 12 erreurs rouges. Par quoi commencer ?",
+   "choix": [
+    "La dernière",
+    "La première",
+    "On efface tout et on recommence"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Les suivantes en découlent souvent."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "Aucune erreur, mais la porte ne s'ouvre pas. Quel est le meilleur premier geste ?",
+   "choix": [
+    "Réécrire tout le script",
+    "Mettre un Debug.Log dans la fonction pour voir si elle est appelée",
+    "Changer de PC"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Il faut d'abord savoir si le code passe par là."
+  }
+ ]
+}

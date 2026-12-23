@@ -1,0 +1,372 @@
+{
+ "titre": "Le personnage en 3D",
+ "sections": [
+  {
+   "titre": "Monter le joueur à la première personne",
+   "html": "<ol><li>Crée un objet vide <strong>Joueur</strong>, tag <strong>Player</strong>, posé au-dessus du sol (y = 1).</li><li>Ajoute un <strong>Character Controller</strong> (hauteur 2, rayon 0,5). Pas de Rigidbody : il fait déjà le travail.</li><li>Fais de la <strong>Main Camera un enfant</strong> du Joueur, en 0 ; 0,6 ; 0 : la hauteur des yeux.</li><li>Pose le script et glisse la caméra dans la case <strong>Yeux</strong>.</li></ol><div class=\"code-kit\" data-fichier=\"JoueurPremierePersonne.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing UnityEngine.InputSystem;\n\n// PISTE 3D : marcher et regarder autour de soi avec la souris.\n// Sur le joueur : Character Controller. La caméra est son ENFANT, à hauteur des yeux (y = 0.6).\n// Glisse la caméra dans la case Yeux.\npublic class JoueurPremierePersonne : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3.5f;\n    [SerializeField] private float sensibilite = 0.1f;\n    [SerializeField] private Transform yeux;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private InputAction regarder;\n    private float vitesseVerticale = 0f;\n    private float hautBas = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent&lt;CharacterController&gt;();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n        regarder = InputSystem.actions.FindAction(\"Look\");\n    }\n\n    void Start()\n    {\n        Cursor.lockState = CursorLockMode.Locked; // Échap libère la souris dans l'éditeur\n    }\n\n    void Update()\n    {\n        // Regarder : le corps tourne à gauche et à droite, les yeux montent et descendent\n        Vector2 souris = regarder.ReadValue&lt;Vector2&gt;() * sensibilite;\n        transform.Rotate(0f, souris.x, 0f);\n        hautBas = Mathf.Clamp(hautBas - souris.y, -80f, 80f);\n        yeux.localRotation = Quaternion.Euler(hautBas, 0f, 0f);\n\n        // Marcher : devant et à droite DU JOUEUR, pas du monde\n        Vector2 touches = bouger.ReadValue&lt;Vector2&gt;();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        // Tomber : le Character Controller n'a pas de gravité à lui\n        if (corps.isGrounded &amp;&amp; vitesseVerticale &lt; 0f) vitesseVerticale = -2f;\n        vitesseVerticale += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * vitesseVerticale) * Time.deltaTime);\n    }\n}</code></pre></div>"
+  },
+  {
+   "titre": "Les trois idées du script",
+   "html": "<ul><li><code>transform.forward</code> est « devant » <strong>pour le joueur</strong>. <code>Vector3.forward</code> est le nord du monde : avec lui, le joueur marcherait toujours vers le même mur.</li><li>Le corps tourne à gauche et à droite, la caméra seule monte et descend, avec <code>Mathf.Clamp</code> pour ne pas se retourner.</li><li>Le Character Controller <strong>ne tombe pas tout seul</strong> : on calcule la chute.</li></ul>"
+  },
+  {
+   "titre": "Une porte sur ses gonds",
+   "html": "<p>Un cube tourne autour de son <strong>centre</strong>. Pour une porte, crée un objet vide <strong>Gonds</strong> au bord, mets la porte en enfant (décalée d'une demi-largeur), et fais tourner les Gonds.</p><div class=\"code-kit\" data-fichier=\"PorteBattante.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\n\n// PISTE 3D : une porte qui tourne sur ses gonds.\n// Pose ce script sur un objet vide « Gonds » placé au bord de la porte ; la porte (Cube) est son enfant.\n// Appelle Basculer() depuis une ZoneInteraction3D.\npublic class PorteBattante : MonoBehaviour\n{\n    [SerializeField] private float angleOuvert = 90f;\n    [SerializeField] private float degresParSeconde = 180f;\n\n    private bool ouverte = false;\n    private float angle = 0f;\n\n    public void Basculer()\n    {\n        ouverte = !ouverte;\n    }\n\n    void Update()\n    {\n        float but = ouverte ? angleOuvert : 0f;\n        angle = Mathf.MoveTowards(angle, but, degresParSeconde * Time.deltaTime);\n        transform.localRotation = Quaternion.Euler(0f, angle, 0f);\n    }\n}</code></pre></div>"
+  },
+  {
+   "titre": "Un surveillant qui te suit : NavMesh",
+   "html": "<ol><li>Package Manager &gt; <strong>AI Navigation</strong>.</li><li>Sur le sol : <strong>NavMesh Surface</strong>, puis <strong>Bake</strong>. La zone bleue est l'endroit où l'on peut marcher.</li><li>Sur le surveillant : <strong>Nav Mesh Agent</strong> et ce script.</li></ol><div class=\"code-kit\" data-fichier=\"SurveillantNavMesh.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing UnityEngine.AI;\n\n// PISTE 3D : un surveillant fait sa ronde, et te suit s'il te voit de près.\n// Installe le paquet AI Navigation, pose un composant NavMesh Surface sur le sol et clique sur Bake.\n// Sur le surveillant : Nav Mesh Agent.\npublic class SurveillantNavMesh : MonoBehaviour\n{\n    [SerializeField] private Transform joueur;\n    [SerializeField] private Transform[] points;\n    [SerializeField] private float distanceVue = 6f;\n\n    private NavMeshAgent agent;\n    private int numero = 0;\n\n    void Awake()\n    {\n        agent = GetComponent&lt;NavMeshAgent&gt;();\n    }\n\n    void Update()\n    {\n        if (Vector3.Distance(transform.position, joueur.position) &lt; distanceVue)\n        {\n            agent.SetDestination(joueur.position);\n            return;\n        }\n\n        if (points.Length == 0) return;\n        if (!agent.pathPending &amp;&amp; agent.remainingDistance &lt; 0.5f)\n        {\n            numero = (numero + 1) % points.Length;\n        }\n        agent.SetDestination(points[numero].position);\n    }\n}</code></pre></div>"
+  },
+  {
+   "titre": "Ça rame ?",
+   "html": "<ul><li>Dans la vue Game, le bouton <strong>Stats</strong> montre les images par seconde.</li><li>Moins de lampes, moins d'ombres, des modèles simples.</li><li>Coche <strong>Static</strong> sur tout ce qui ne bouge jamais (murs, sol).</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Dans le couloir, à la première personne",
+  "vue": "3d",
+  "depart": {
+   "objets": [
+    {
+     "id": "sol",
+     "nom": "Sol",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      4,
+      0.2,
+      16
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#94a3b8"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "mg",
+     "nom": "Mur gauche",
+     "tag": "Untagged",
+     "pos": [
+      -2,
+      1.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.2,
+      3,
+      16
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#e2e8f0"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "md",
+     "nom": "Mur droit",
+     "tag": "Untagged",
+     "pos": [
+      2,
+      1.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.2,
+      3,
+      16
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#e2e8f0"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "mf",
+     "nom": "Mur fond",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      1.5,
+      8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      4,
+      3,
+      0.2
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#cbd5e1"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k0",
+     "nom": "Casier 1",
+     "tag": "Untagged",
+     "pos": [
+      -1.7,
+      0.9,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.4,
+      1.8,
+      0.8
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#60a5fa"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k1",
+     "nom": "Casier 2",
+     "tag": "Untagged",
+     "pos": [
+      -1.7,
+      0.9,
+      1
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.4,
+      1.8,
+      0.8
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#60a5fa"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k2",
+     "nom": "Casier 3",
+     "tag": "Untagged",
+     "pos": [
+      -1.7,
+      0.9,
+      2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.4,
+      1.8,
+      0.8
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#60a5fa"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k3",
+     "nom": "Casier 4",
+     "tag": "Untagged",
+     "pos": [
+      -1.7,
+      0.9,
+      3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.4,
+      1.8,
+      0.8
+     ],
+     "comps": [
+      {
+       "t": "MeshRenderer",
+       "couleur": "#60a5fa"
+      },
+      {
+       "t": "BoxCollider"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "j",
+     "nom": "Joueur",
+     "tag": "Player",
+     "pos": [
+      0,
+      1,
+      -6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "CharacterController"
+      },
+      {
+       "t": "Script",
+       "nom": "Marcheur",
+       "champs": {}
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera"
+      }
+     ],
+     "parent": "j",
+     "fixe": true
+    }
+   ],
+   "scripts": {
+    "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n"
+   },
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "Le Joueur est un objet vide avec un Character Controller. La caméra est son enfant.",
+    "action": "selectionner",
+    "id": "j",
+    "pause": 4500
+   },
+   {
+    "texte": "▶ Play : on voit par ses yeux.",
+    "action": "jouer",
+    "pause": 1500
+   },
+   {
+    "texte": "Il avance avec transform.forward.",
+    "action": "touches",
+    "touches": [
+     "haut"
+    ],
+    "pendant": 2600,
+    "pause": 500
+   },
+   {
+    "texte": "Un pas de côté : les murs l'arrêtent.",
+    "action": "touches",
+    "touches": [
+     "droite"
+    ],
+    "pendant": 900,
+    "pause": 1500
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1200
+   }
+  ]
+ }
+}

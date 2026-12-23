@@ -1,0 +1,247 @@
+{
+ "titre": "Solide ou fantôme ?",
+ "sections": [
+  {
+   "titre": "Collider : la forme solide",
+   "html": "<p>Un <strong>Collider</strong> donne un corps à l'objet : contour vert dans la vue Scene. Il ne se voit pas dans le jeu. Prends des formes simples : <strong>Box</strong> (boîte), <strong>Circle</strong> ou <strong>Sphere</strong>, <strong>Capsule</strong>.</p>"
+  },
+  {
+   "titre": "Rigidbody : celui qui bouge",
+   "html": "<p>Un objet qui bouge et se cogne a besoin d'un <strong>Rigidbody</strong>. Les murs et les meubles fixes n'en ont pas besoin : un collider suffit.</p><ul><li>Vue <strong>de côté</strong> ou 3D : on garde la gravité.</li><li>Vue <strong>de dessus</strong> ou <strong>isométrique</strong> : <strong>Gravity Scale = 0</strong>, sinon ton élève tombe vers le bas de l'écran !</li><li>En 2D, coche <strong>Constraints &gt; Freeze Rotation Z</strong> : sinon il roule comme une bille.</li></ul>"
+  },
+  {
+   "titre": "Collision ou déclencheur ?",
+   "html": "<figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 230\" role=\"img\" aria-label=\"Collision et déclencheur\"><rect width=\"760\" height=\"230\" rx=\"10\" fill=\"#0b1628\"/><g id=\"col\"><rect x=\"16\" y=\"16\" width=\"356\" height=\"198\" rx=\"10\" fill=\"#13223e\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"194\" y=\"44\" fill=\"#e2e8f0\" font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Collision : on se cogne</text><rect x=\"250\" y=\"74\" width=\"34\" height=\"90\" rx=\"6\" fill=\"#94a3b8\" stroke=\"#4ade80\" stroke-width=\"2\" /><rect x=\"206\" y=\"104\" width=\"36\" height=\"60\" rx=\"6\" fill=\"#38bdf8\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"150\" y=\"142\" fill=\"#fb923c\" font-size=\"30\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">➡</text><text x=\"194\" y=\"194\" fill=\"#fde68a\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">OnCollisionEnter2D(Collision2D choc)</text></g><g id=\"dec\"><rect x=\"388\" y=\"16\" width=\"356\" height=\"198\" rx=\"10\" fill=\"#13223e\" stroke=\"#a78bfa\" stroke-width=\"2\" /><text x=\"566\" y=\"44\" fill=\"#e2e8f0\" font-size=\"17\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Déclencheur : on passe à travers</text><rect x=\"580\" y=\"70\" width=\"90\" height=\"94\" rx=\"6\" fill=\"#a78bfa33\" stroke=\"#a78bfa\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><rect x=\"608\" y=\"104\" width=\"36\" height=\"60\" rx=\"6\" fill=\"#38bdf8\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"520\" y=\"142\" fill=\"#fb923c\" font-size=\"30\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">➡</text><text x=\"566\" y=\"194\" fill=\"#fde68a\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">OnTriggerEnter2D(Collider2D autre)</text></g></svg>\n</figure><p>Coche <strong>Is Trigger</strong> sur le collider : l'objet devient une <strong>zone fantôme</strong> qu'on traverse, et le script est prévenu. Parfait pour une clé, une zone « Appuie sur E », la sortie du niveau.</p>"
+  },
+  {
+   "titre": "Pourquoi mon déclencheur ne marche pas ?",
+   "html": "<p>La liste à vérifier, dans l'ordre :</p><ol><li>Les <strong>deux</strong> objets ont un collider.</li><li>Au moins un des deux a un <strong>Rigidbody</strong> (ou un Character Controller en 3D).</li><li>Tout est en <strong>2D</strong>, ou tout est en <strong>3D</strong> : un Box Collider et un Box Collider 2D s'ignorent totalement.</li><li>La fonction est bien écrite : <code>OnTriggerEnter2D(Collider2D autre)</code> en 2D, <code>OnTriggerEnter(Collider autre)</code> en 3D.</li><li>Le <strong>tag</strong> comparé existe et il est bien posé sur l'objet.</li></ol>"
+  },
+  {
+   "titre": "Reconnaître, puis agir",
+   "html": "<pre class=\"code-lecon\"><code>using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Cle\"))\n        {\n            Destroy(autre.gameObject);\n            porte.SetActive(false);\n            Debug.Log(\"Clé trouvée, la porte est ouverte !\");\n        }\n    }\n}</code></pre><p><code>Destroy(autre.gameObject)</code> supprime l'objet touché. <code>porte.SetActive(false)</code> cache la porte et son collider : on passe.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "La clé ouvre la porte",
+  "vue": "2d",
+  "depart": {
+   "objets": [
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      0,
+      -10
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera",
+       "taille": 4
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "sol",
+     "nom": "Carrelage",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      14,
+      7,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol",
+       "couleur": "#475569",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "j",
+     "nom": "Joueur",
+     "tag": "Player",
+     "pos": [
+      -5,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "eleve",
+       "couleur": "#38bdf8"
+      },
+      {
+       "t": "BoxCollider2D"
+      },
+      {
+       "t": "Rigidbody2D",
+       "gravite": 0
+      },
+      {
+       "t": "Script",
+       "nom": "Joueur",
+       "champs": {}
+      },
+      {
+       "t": "Script",
+       "nom": "SacADos",
+       "champs": {
+        "porte": "@p"
+       }
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k",
+     "nom": "Cle",
+     "tag": "Cle",
+     "pos": [
+      -1.5,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "cle",
+       "couleur": "#ffffff"
+      },
+      {
+       "t": "BoxCollider2D",
+       "declencheur": true
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "p",
+     "nom": "Porte",
+     "tag": "Untagged",
+     "pos": [
+      2.5,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      2,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "porte",
+       "couleur": "#b45309"
+      },
+      {
+       "t": "BoxCollider2D"
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {
+    "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+    "SacADos": "using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Cle\"))\n        {\n            Destroy(autre.gameObject);\n            porte.SetActive(false);\n            Debug.Log(\"Clé trouvée, la porte est ouverte !\");\n        }\n    }\n}\n"
+   },
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "La clé a un contour en pointillés : son collider est un déclencheur (Is Trigger).",
+    "action": "selectionner",
+    "id": "k",
+    "pause": 4200
+   },
+   {
+    "texte": "Le Joueur a un collider, un Rigidbody 2D sans gravité et deux scripts. La case Porte est reliée.",
+    "action": "selectionner",
+    "id": "j",
+    "pause": 4800
+   },
+   {
+    "texte": "▶ Play",
+    "action": "jouer",
+    "pause": 800
+   },
+   {
+    "texte": "Il avance, traverse la clé… OnTriggerEnter2D se déclenche !",
+    "action": "touches",
+    "touches": [
+     "droite"
+    ],
+    "pendant": 1300,
+    "pause": 1800
+   },
+   {
+    "texte": "La porte est désactivée : la voie est libre.",
+    "action": "touches",
+    "touches": [
+     "droite"
+    ],
+    "pendant": 1200,
+    "pause": 2200
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1200
+   }
+  ]
+ }
+}

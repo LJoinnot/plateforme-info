@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "uni-01",
+   "titre": "Unity 1 — Prêt au décollage",
+   "description": "Choisir entre 2D, 3D et 2D isométrique, installer, créer le projet, se repérer dans l'éditeur.",
+   "etapes": [
+    {
+     "id": "uni-01-l1",
+     "type": "lecon",
+     "titre": "2D, 3D ou 2D isométrique ?"
+    },
+    {
+     "id": "uni-01-l2",
+     "type": "lecon",
+     "titre": "Installer et créer le projet"
+    },
+    {
+     "id": "uni-01-l3",
+     "type": "lecon",
+     "titre": "Les fenêtres de l'éditeur"
+    },
+    {
+     "id": "uni-01-e1",
+     "type": "entrainement",
+     "titre": "Choisir sa piste"
+    },
+    {
+     "id": "uni-01-e2",
+     "type": "entrainement",
+     "titre": "Premiers pas dans l'éditeur"
+    }
+   ]
+  },
+  {
+   "id": "uni-02",
+   "titre": "Unity 2 — Objets et composants",
+   "description": "GameObjects, Transform, composants, parents et enfants, prefabs.",
+   "etapes": [
+    {
+     "id": "uni-02-l1",
+     "type": "lecon",
+     "titre": "Tout est GameObject"
+    },
+    {
+     "id": "uni-02-e1",
+     "type": "entrainement",
+     "titre": "Meubler le couloir"
+    },
+    {
+     "id": "uni-02-e2",
+     "type": "entrainement",
+     "titre": "Composants et prefabs"
+    }
+   ]
+  },
+  {
+   "id": "uni-03",
+   "titre": "Unity 3 — Programmer un objet en C#",
+   "description": "MonoBehaviour, Start et Update, Console, variables dans l'Inspector, Time.deltaTime.",
+   "etapes": [
+    {
+     "id": "uni-03-l1",
+     "type": "lecon",
+     "titre": "Un script, un objet"
+    },
+    {
+     "id": "uni-03-l2",
+     "type": "lecon",
+     "titre": "Bouger au même rythme partout"
+    },
+    {
+     "id": "uni-03-e1",
+     "type": "entrainement",
+     "titre": "Le script qui ne compile pas"
+    },
+    {
+     "id": "uni-03-e2",
+     "type": "entrainement",
+     "titre": "Le chariot du concierge"
+    }
+   ]
+  },
+  {
+   "id": "uni-04",
+   "titre": "Unity 4 — Se cogner, ramasser, ouvrir",
+   "description": "Colliders, Rigidbody, déclencheurs, tags, touches du clavier.",
+   "etapes": [
+    {
+     "id": "uni-04-l1",
+     "type": "lecon",
+     "titre": "Solide ou fantôme ?"
+    },
+    {
+     "id": "uni-04-l2",
+     "type": "lecon",
+     "titre": "Lire le clavier et agir"
+    },
+    {
+     "id": "uni-04-e1",
+     "type": "entrainement",
+     "titre": "Le mur traversé"
+    },
+    {
+     "id": "uni-04-e2",
+     "type": "entrainement",
+     "titre": "La clé et la porte"
+    }
+   ]
+  },
+  {
+   "id": "uni-05",
+   "titre": "Unity 5 — Kit 2D",
+   "description": "Images nettes, tuiles, vue de dessus ou de côté, saut, caméra qui suit, animations.",
+   "etapes": [
+    {
+     "id": "uni-05-l1",
+     "type": "lecon",
+     "titre": "Le décor en 2D"
+    },
+    {
+     "id": "uni-05-l2",
+     "type": "lecon",
+     "titre": "Le personnage 2D"
+    },
+    {
+     "id": "uni-05-e1",
+     "type": "entrainement",
+     "titre": "Vue de dessus : le couloir"
+    },
+    {
+     "id": "uni-05-e2",
+     "type": "entrainement",
+     "titre": "Vue de côté : les bancs"
+    },
+    {
+     "id": "uni-05-e3",
+     "type": "entrainement",
+     "titre": "La caméra et le surveillant"
+    }
+   ]
+  },
+  {
+   "id": "uni-06",
+   "titre": "Unity 6 — Kit 3D",
+   "description": "Construire l'école en mètres, éclairer, se déplacer à la première personne, portes, surveillant.",
+   "etapes": [
+    {
+     "id": "uni-06-l1",
+     "type": "lecon",
+     "titre": "Construire l'école en 3D"
+    },
+    {
+     "id": "uni-06-l2",
+     "type": "lecon",
+     "titre": "Le personnage en 3D"
+    },
+    {
+     "id": "uni-06-e1",
+     "type": "entrainement",
+     "titre": "Une classe à la bonne taille"
+    },
+    {
+     "id": "uni-06-e2",
+     "type": "entrainement",
+     "titre": "À la première personne"
+    },
+    {
+     "id": "uni-06-e3",
+     "type": "entrainement",
+     "titre": "La porte qui tourne"
+    }
+   ]
+  },
+  {
+   "id": "uni-07",
+   "titre": "Unity 7 — Kit 2D isométrique",
+   "description": "Grille en losanges, conversion des cases, ordre d'affichage, colliders aux pieds, déplacements.",
+   "etapes": [
+    {
+     "id": "uni-07-l1",
+     "type": "lecon",
+     "titre": "La grille en losanges"
+    },
+    {
+     "id": "uni-07-l2",
+     "type": "lecon",
+     "titre": "Se déplacer et passer derrière"
+    },
+    {
+     "id": "uni-07-e1",
+     "type": "entrainement",
+     "titre": "Poser sur la bonne case"
+    },
+    {
+     "id": "uni-07-e2",
+     "type": "entrainement",
+     "titre": "Marcher sur les losanges"
+    }
+   ]
+  },
+  {
+   "id": "uni-08",
+   "titre": "Unity 8 — En faire un vrai jeu",
+   "description": "Texte à l'écran, score, victoire, plusieurs scènes, dialogues, chronomètre, sons.",
+   "etapes": [
+    {
+     "id": "uni-08-l1",
+     "type": "lecon",
+     "titre": "Score, texte et victoire"
+    },
+    {
+     "id": "uni-08-l2",
+     "type": "lecon",
+     "titre": "Scènes, dialogues, chrono, sons"
+    },
+    {
+     "id": "uni-08-e1",
+     "type": "entrainement",
+     "titre": "Trois livres à retrouver"
+    },
+    {
+     "id": "uni-08-e2",
+     "type": "entrainement",
+     "titre": "Du couloir à la cour"
+    },
+    {
+     "id": "uni-08-e3",
+     "type": "entrainement",
+     "titre": "Avant la sonnerie"
+    }
+   ]
+  },
+  {
+   "id": "uni-09",
+   "titre": "Unity 9 — Dépanner et rendre son jeu",
+   "description": "Erreurs de la Console, méthode de recherche, sauvegardes, travail en équipe, export.",
+   "etapes": [
+    {
+     "id": "uni-09-l1",
+     "type": "lecon",
+     "titre": "Lire les erreurs sans paniquer"
+    },
+    {
+     "id": "uni-09-l2",
+     "type": "lecon",
+     "titre": "Sauvegarder, partager, exporter"
+    },
+    {
+     "id": "uni-09-e1",
+     "type": "entrainement",
+     "titre": "Traducteur d'erreurs"
+    },
+    {
+     "id": "uni-09-e2",
+     "type": "entrainement",
+     "titre": "Le jeu en panne"
+    },
+    {
+     "id": "uni-09-e3",
+     "type": "entrainement",
+     "titre": "Avant de rendre"
+    }
+   ]
+  },
+  {
+   "id": "uni-10",
+   "titre": "Unity 10 — Lance ton projet",
+   "description": "De l'idée au jeu : choisir, planifier, respecter les droits, et monter un premier niveau dans ta piste.",
+   "etapes": [
+    {
+     "id": "uni-10-l1",
+     "type": "lecon",
+     "titre": "De l'idée au jeu"
+    },
+    {
+     "id": "uni-10-e1",
+     "type": "entrainement",
+     "titre": "Premier niveau en 2D"
+    },
+    {
+     "id": "uni-10-e2",
+     "type": "entrainement",
+     "titre": "Premier niveau en 3D"
+    },
+    {
+     "id": "uni-10-e3",
+     "type": "entrainement",
+     "titre": "Premier niveau en 2D isométrique"
+    }
+   ]
+  }
+ ]
+}

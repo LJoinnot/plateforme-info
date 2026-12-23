@@ -1,0 +1,381 @@
+{
+ "titre": "La clé et la porte",
+ "enonce": "<p>Le local informatique est fermé. La clé traîne dans le couloir.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "1) La clé doit se ramasser : coche Is Trigger et donne-lui le tag Cle.\n2) Complète le script SacADos.\n3) Pose-le sur le Joueur et relie la case Porte. Sans la clé, la porte reste fermée.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 4.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Carrelage",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       7,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#475569",
+        "ordre": -10
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       },
+       {
+        "t": "BoxCollider2D"
+       },
+       {
+        "t": "Rigidbody2D",
+        "gravite": 0
+       },
+       {
+        "t": "Script",
+        "nom": "Joueur",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "k",
+      "nom": "Cle",
+      "tag": "Untagged",
+      "pos": [
+       -2,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "cle",
+        "couleur": "#ffffff"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       2,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "porte",
+        "couleur": "#b45309"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m1",
+      "nom": "Mur haut",
+      "tag": "Untagged",
+      "pos": [
+       2,
+       2.25,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m2",
+      "nom": "Mur bas",
+      "tag": "Untagged",
+      "pos": [
+       2,
+       -2.25,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+     "SacADos": "using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Si l'autre objet porte le tag \"Cle\" :\n        //   - détruis-le\n        //   - cache la porte\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "regle",
+     "message": "Le collider de la Cle doit être un déclencheur (Is Trigger).",
+     "objet": "Cle",
+     "prop": "BoxCollider2D.declencheur",
+     "val": true
+    },
+    {
+     "type": "regle",
+     "message": "La Cle doit porter le tag Cle.",
+     "objet": "Cle",
+     "prop": "tag",
+     "val": "Cle"
+    },
+    {
+     "type": "champ",
+     "message": "Sur le Joueur, la case Porte de SacADos doit être reliée à la Porte.",
+     "objet": "Joueur",
+     "script": "SacADos",
+     "champ": "porte",
+     "vers": "Porte"
+    },
+    {
+     "type": "joue",
+     "message": "Quand le Joueur touche la clé, elle doit disparaître.",
+     "scenario": {
+      "duree": 1.5,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 1.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Cle",
+       "detruit": true
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Avec la clé, le Joueur doit pouvoir passer la porte.",
+     "scenario": {
+      "duree": 3,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 3
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "min": 2.5
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Sans la clé (on passe à côté), la porte doit rester fermée.",
+     "scenario": {
+      "duree": 5,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 0.42
+       },
+       {
+        "t": "droite",
+        "de": 0.45,
+        "a": 1.6
+       },
+       {
+        "t": "bas",
+        "de": 1.65,
+        "a": 2.05
+       },
+       {
+        "t": "droite",
+        "de": 2.1,
+        "a": 5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Porte",
+       "prop": "actif",
+       "val": true
+      },
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "max": 1.2
+      }
+     ],
+     "garde": true
+    }
+   ],
+   "points": 5,
+   "astuce": "if (autre.CompareTag(\"Cle\")) { Destroy(autre.gameObject); porte.SetActive(false); }"
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Pour sauter, quel test choisir ?",
+   "choix": [
+    "IsPressed()",
+    "WasPressedThisFrame()",
+    "ReadValue<Vector2>()"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Un appui = un seul saut."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "Un tuto écrit Input.GetAxis(\"Horizontal\"). Par quoi le remplacer dans un projet neuf ?",
+   "choix": [
+    "InputSystem.actions.FindAction(\"Move\") puis ReadValue<Vector2>().x",
+    "Input.GetAxis(\"Move\")",
+    "transform.position.x"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "L'ancien système lisait des axes, le nouveau lit des actions."
+  }
+ ]
+}

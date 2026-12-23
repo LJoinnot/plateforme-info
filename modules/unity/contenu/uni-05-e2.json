@@ -1,0 +1,328 @@
+{
+ "titre": "Vue de côté : les bancs",
+ "enonce": "<p>Récréation : qui sautera de banc en banc sans toucher le sol ?</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Trois problèmes à régler :\n1) l'élève flotte en tombant, car le script écrase sa vitesse verticale\n2) le saut n'est pas écrit\n3) le Sol et les deux Bancs n'ont pas le tag Sol, donc l'élève ne sait pas qu'il touche le sol.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       2,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 4.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "b0",
+      "nom": "Banc 1",
+      "tag": "Untagged",
+      "pos": [
+       -1,
+       1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       2,
+       0.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#a16207"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "b1",
+      "nom": "Banc 2",
+      "tag": "Untagged",
+      "pos": [
+       2.5,
+       2.2,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       2,
+       0.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#a16207"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       },
+       {
+        "t": "BoxCollider2D"
+       },
+       {
+        "t": "Rigidbody2D"
+       },
+       {
+        "t": "Script",
+        "nom": "Saut",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Saut": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Saut : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n    [SerializeField] private float forceSaut = 7f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n    private InputAction sauter;\n    private int solsTouches = 0;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n        sauter = InputSystem.actions.FindAction(\"Jump\");\n    }\n\n    void Update()\n    {\n        float x = bouger.ReadValue<Vector2>().x;\n        rb.linearVelocity = new Vector2(x * vitesse, 0f);\n\n        if (solsTouches > 0 && sauter.WasPressedThisFrame())\n        {\n            // Garde la vitesse horizontale et mets forceSaut en vertical\n        }\n    }\n\n    void OnCollisionEnter2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches++;\n    }\n\n    void OnCollisionExit2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches--;\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "regle",
+     "message": "Le Sol doit porter le tag Sol.",
+     "objet": "Sol",
+     "prop": "tag",
+     "val": "Sol"
+    },
+    {
+     "type": "regle",
+     "message": "Banc 1 doit porter le tag Sol.",
+     "objet": "Banc 1",
+     "prop": "tag",
+     "val": "Sol"
+    },
+    {
+     "type": "regle",
+     "message": "Banc 2 doit porter le tag Sol.",
+     "objet": "Banc 2",
+     "prop": "tag",
+     "val": "Sol"
+    },
+    {
+     "type": "joue",
+     "message": "Espace : l'élève doit décoller.",
+     "scenario": {
+      "duree": 1.1,
+      "touches": [
+       {
+        "t": "espace",
+        "de": 0.4,
+        "a": 0.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "min": 1.5
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Après le saut, il doit retomber sur le sol.",
+     "scenario": {
+      "duree": 3,
+      "touches": [
+       {
+        "t": "espace",
+        "de": 0.4,
+        "a": 0.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "min": 0.4,
+       "max": 0.7
+      },
+      {
+       "objet": "Joueur",
+       "prop": "x",
+       "min": -5.2,
+       "max": -4.8
+      },
+      {
+       "scene": ""
+      }
+     ],
+     "garde": true
+    },
+    {
+     "type": "joue",
+     "message": "Espace deux fois de suite : pas de second saut en plein air.",
+     "scenario": {
+      "duree": 1.3,
+      "touches": [
+       {
+        "t": "espace",
+        "de": 0.3,
+        "a": 0.4
+       },
+       {
+        "t": "espace",
+        "de": 0.8,
+        "a": 0.9
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "max": 3.2
+      }
+     ],
+     "garde": true
+    },
+    {
+     "type": "joue",
+     "message": "Depuis le sol, il doit pouvoir monter sur Banc 1.",
+     "scenario": {
+      "duree": 2.6,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 0.95
+       },
+       {
+        "t": "espace",
+        "de": 0.4,
+        "a": 0.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Joueur",
+       "prop": "y",
+       "min": 1.6,
+       "max": 2
+      }
+     ]
+    }
+   ],
+   "points": 5,
+   "astuce": "rb.linearVelocity.y garde la chute en cours. Pour sauter : rb.linearVelocity = new Vector2(rb.linearVelocity.x, forceSaut);"
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Pourquoi compter les sols touchés avant d'autoriser le saut ?",
+   "choix": [
+    "Pour jouer un son",
+    "Pour ne pas sauter en plein vol",
+    "Pour aller plus vite"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Sinon, on vole en martelant Espace."
+  }
+ ]
+}

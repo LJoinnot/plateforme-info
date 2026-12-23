@@ -12,6 +12,7 @@
 /* ----------------------------------------------------------------------------------------------- Bloc d'activité */
 .activite { overflow-wrap: anywhere; }
 .activite-consigne { display: flex; gap: .6rem; align-items: baseline; margin: 0 0 .8rem; font-size: 1.05rem; line-height: 1.4; }
+.activite-scene .activite-consigne > span:nth-child(2) { white-space: pre-line; } /* étapes numérotées : une par ligne */
 .activite-num { flex: none; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--lecon-fond); color: var(--lecon); font-size: .9rem; font-weight: 700; }
 .activite-points { flex: none; margin-left: auto; color: var(--texte-doux); font-weight: 400; font-size: .85rem; }
 .activite-intro { margin: -.3rem 0 .8rem; color: var(--texte-doux); }

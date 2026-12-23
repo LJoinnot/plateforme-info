@@ -1,6 +1,6 @@
 // vues/lecon.js (Le matériel, Logiciels et systèmes) — Théorie en sections + démonstration animée (schéma qui s'allume,
 // explorateur de fichiers ou gestionnaire des tâches qui jouent une suite d'actions).
-import { el, chargerJson, chargerCss } from "../../../../noyau/js/outils.js";
+import { el, chargerJson, chargerCss, copier } from "../../../../noyau/js/outils.js";
 import { progression } from "../../../../noyau/js/progression.js";
 import { Demo } from "../demo.js";
 import { reglageVitesse } from "../../../../noyau/js/vitesse-demo.js";
@@ -9,6 +9,7 @@ export async function vueLecon(id, ctx, mod) {
   const info = ctx && ctx.etape ? await ctx.etape(id) : null;
   if (ctx && ctx.etape && !info) throw new Error("Leçon introuvable.");
   await chargerCss("modules/theorie/css/theorie.css");
+  if (mod.css) await chargerCss(mod.css);
   const lecon = await chargerJson(`${mod.contenu}${id}.json`);
   const noeud = el("div", { className: "lecon lecon-theorie", id: "vueLecon", dataset: { module: mod.id } });
   noeud.append(el("a", { className: "retour", href: mod.route }, "← Parcours"));
@@ -29,6 +30,17 @@ export async function vueLecon(id, ctx, mod) {
   lecon.sections.forEach((s, i) => {
     const corps = el("div", { className: "lecon-texte", html: s.html });
     corps.querySelectorAll("table").forEach((t) => { const d = el("div", { className: "tableau-defile defilement-horizontal" }); t.replaceWith(d); d.append(t); });
+    // Scripts prêts à l'emploi (planète Unity) : nom du fichier, copier, télécharger
+    corps.querySelectorAll(".code-kit[data-fichier]").forEach((k) => {
+      const nom = k.dataset.fichier, etat = el("span", { className: "sr-only", role: "status" });
+      const bouton = el("button", { type: "button", className: "bouton secondaire" }, "📋 Copier");
+      bouton.addEventListener("click", async () => {
+        try { await copier(k.querySelector("code").textContent); bouton.textContent = "✔ Copié"; } catch (e) { bouton.textContent = "Copie impossible"; }
+        etat.textContent = bouton.textContent; setTimeout(() => { bouton.textContent = "📋 Copier"; }, 2000);
+      });
+      k.prepend(el("div", { className: "code-kit-barre" }, el("strong", {}, "📜 " + nom), bouton, el("a", { className: "bouton secondaire", href: mod.contenu + "kit/" + nom, download: nom }, "⬇ Télécharger"), etat));
+    });
+    corps.querySelectorAll(".lien-kit").forEach((k) => k.after(el("p", {}, el("a", { className: "bouton principal", href: mod.contenu + "kit/kit-de-survie.zip", download: "kit-de-survie.zip" }, "⬇ Télécharger tout le kit (.zip)"))));
     const bloc = el("section", { className: "carte section-lecon" }, el("h2", {}, el("span", { className: "lecon-num" }, String(i + 1)), el("span", {}, s.titre)), corps);
     blocs.push(bloc); theorie.append(bloc);
   });

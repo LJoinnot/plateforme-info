@@ -1,0 +1,100 @@
+{
+ "titre": "Avant de rendre",
+ "enonce": "<p>Dernière ligne droite.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "classer",
+   "consigne": "Que faut-il mettre dans la copie de sauvegarde ?",
+   "categories": [
+    "À garder",
+    "Inutile"
+   ],
+   "elements": [
+    "Assets",
+    "Library",
+    "ProjectSettings",
+    "Temp",
+    "Packages",
+    "Logs"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3,
+   "astuce": "Trois dossiers suffisent à tout reconstruire."
+  },
+  {
+   "id": "b",
+   "type": "ordonner",
+   "consigne": "Remets l'export dans l'ordre.",
+   "elements": [
+    "Cliquer sur Build",
+    "Vérifier la liste des scènes",
+    "Tester le jeu sur un autre PC",
+    "Ouvrir File > Build Profiles",
+    "Choisir la plateforme"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "points": 2,
+   "astuce": "On teste toujours le résultat."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "Tu envoies seulement EvasionEcole.exe au professeur. Que se passe-t-il ?",
+   "choix": [
+    "Le jeu démarre",
+    "Le jeu ne démarre pas : il manque les autres fichiers du dossier",
+    "Le jeu démarre sans le son"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "L'export crée tout un dossier."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "Quand faire le tout premier export ?",
+   "choix": [
+    "La veille de la remise",
+    "Dès la deuxième semaine, même si le jeu est presque vide",
+    "Jamais, le professeur s'en charge"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Un problème trouvé tôt se règle calmement."
+  },
+  {
+   "id": "e",
+   "type": "qcm",
+   "consigne": "Deux élèves modifient la même scène en même temps. Que risquent-ils ?",
+   "choix": [
+    "Rien, l'éditeur mélange tout seul",
+    "Un conflit : le travail de l'un des deux est perdu",
+    "Un jeu deux fois plus rapide"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Une personne par scène."
+  }
+ ]
+}

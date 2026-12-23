@@ -20,5 +20,8 @@ export const MODULES_THEORIE = {
   // Galaxie des 6e : réseau (vocabulaire, topologies, adressage, modèles, câbles, routage, dépannage) ; activité « reseau » : simulateur
   // AstroRéseau (modules/reseau/js/astroreseau.js), corrigé par le moteur partagé AstroReseau.
   reseau: { id: "reseau", app: "res", route: "#/reseau", titre: "Réseau", contenu: "modules/reseau/contenu/", ambiance: "reseau" },
+  // Galaxie des 5e : kit de survie pour un projet de jeu en C# (2D, 3D ou 2D isométrique) qui se passe dans l'école. Ni formatif ni sommatif.
+  // Activité « scene » : mini-éditeur AstroStudio (modules/unity/js/astrostudio.js), corrigé par le moteur de jeu simulé AstroMoteur.
+  unity: { id: "unity", app: "uni", route: "#/unity", titre: "Unity : kit de survie", contenu: "modules/unity/contenu/", ambiance: "unity", css: "modules/unity/css/astrostudio.css" },
 };
 export const moduleParApp = (app) => Object.values(MODULES_THEORIE).find((m) => m.app === app) || null;

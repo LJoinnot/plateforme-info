@@ -1,0 +1,211 @@
+{
+ "titre": "Le chariot du concierge",
+ "enonce": "<p>Sur le PC du professeur, le chariot file comme une fusée. Sur le tien, il se traîne.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Corrige le script Chariot pour qu'il avance à la même vitesse sur tous les PC, puis règle Vitesse à 3 unités par seconde.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 4.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "c",
+      "nom": "Chariot",
+      "tag": "Untagged",
+      "pos": [
+       -6,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "table",
+        "couleur": "#ffffff"
+       },
+       {
+        "t": "Script",
+        "nom": "Chariot",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       6,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "porte",
+        "couleur": "#b45309"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Chariot": "using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 0.04f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse);\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "fps",
+     "message": "Le chariot doit avancer pareil à 25 et à 100 images par seconde.",
+     "scenario": {
+      "duree": 2
+     },
+     "objet": "Chariot",
+     "prop": "x"
+    },
+    {
+     "type": "joue",
+     "message": "En 2 secondes, le chariot doit avancer de 6 unités.",
+     "scenario": {
+      "duree": 2,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Chariot",
+       "prop": "x",
+       "min": -0.3,
+       "max": 0.3
+      }
+     ]
+    },
+    {
+     "type": "champ",
+     "message": "Vitesse doit rester réglable dans l'Inspector et valoir 3.",
+     "objet": "Chariot",
+     "script": "Chariot",
+     "champ": "vitesse",
+     "val": 3
+    }
+   ],
+   "points": 3,
+   "astuce": "Multiplie par Time.deltaTime. La vitesse devient alors « par seconde » : 3, et plus 0.04."
+  },
+  {
+   "id": "b",
+   "type": "nombre",
+   "consigne": "Un objet avance de vitesse × Time.deltaTime avec vitesse = 5. De combien avance-t-il en 4 secondes ?",
+   "attendu": 20,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "5 unités par seconde pendant 4 secondes."
+  },
+  {
+   "id": "c",
+   "type": "nombre",
+   "consigne": "Sans deltaTime, un objet avance de 0,1 à chaque image. De combien avance-t-il en 1 seconde sur un PC à 60 images par seconde ?",
+   "attendu": 6,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "60 × 0,1."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "Que donne la ligne « transform.position.y = 2f; » ?",
+   "choix": [
+    "L'objet monte à 2",
+    "Une erreur : on change le vecteur entier avec new Vector3(…)",
+    "L'objet tourne"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "C'est l'erreur CS1612."
+  }
+ ]
+}

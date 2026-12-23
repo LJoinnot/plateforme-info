@@ -24,6 +24,7 @@ const PLANETES = {
   securite: { nom: "Bouclier Quantique", palette: ["#ffe4e6", "#fb7185", "#be123c", "#4c0519"], motif: "grille" },
   // Galaxie des 5e
   csharp: { nom: "Forteresse Do Dièse", palette: ["#f3e8ff", "#c084fc", "#7e22ce", "#3b0764"], motif: "blocs", anneau: "#facc15" },
+  unity: { nom: "Chantier Orbital", palette: ["#ecfccb", "#a3e635", "#4d7c0f", "#1a2e05"], motif: "blocs", anneau: "#fb923c" },
   // Galaxie des 6e
   reseau: { nom: "Nébuleuse Réseau", palette: ["#e0f2fe", "#38bdf8", "#0369a1", "#082f49"], motif: "lignes", anneau: "#a78bfa" },
   poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs" },
@@ -55,7 +56,7 @@ const DISPO_6E = {
   large: { l: 320, h: 230, rayon: 17, pos: { reseau: [22, 50], poo: [66, 28], "projet-6e": [70, 74] } },
   etroite: { l: 180, h: 380, rayon: 15, pos: { reseau: [50, 12], poo: [27, 62], "projet-6e": [73, 70] } },
 };
-// Galaxie vide : un ciel étoilé et un message, sans planète.
+// Galaxie vide (aucune planète) : un ciel étoilé et un message, sans planète.
 const DISPO_VIDE = { large: { l: 320, h: 230, rayon: 16, pos: {} }, etroite: { l: 180, h: 380, rayon: 15, pos: {} } };
 const DISPOS = { "4e": DISPO_4E, "5e": DISPO_5E, "6e": DISPO_6E };
 const position = (dispo, m, i) => dispo.pos[m.id] || [10 + (i % 5) * 20, 88];

@@ -54,6 +54,7 @@ const SCENES = {
   python: { titre: "Planète Serpent", icone: "🐍", scene: "code", messages: ["Réveil de l'interpréteur…", "Chargement de la console…", "Échauffement des boucles…", "Python prêt !"] },
   csharp: { titre: "Forteresse Do Dièse", icone: "🎼", scene: "orbite", messages: ["Ouverture de Program.cs…", "Compilation du vaisseau : 0 erreur…", "Remplissage des tableaux de bord…", "Exécution de Main()… décollage !"] },
   reseau: { titre: "Nébuleuse Réseau", icone: "🌐", scene: "orbite", messages: ["Déploiement des antennes…", "Branchement des câbles en fibre…", "Attribution des adresses IP…", "Ping… réponse reçue ! Réseau prêt !"] },
+  unity: { titre: "Chantier Orbital", icone: "🎮", scene: "orbite", messages: ["Allumage du moteur de jeu…", "Construction du couloir de l'école…", "Le surveillant prend son service…", "Chantier prêt !"] },
   securite: { titre: "Bouclier Quantique", icone: "🛡️", scene: "orbite", messages: ["Activation du bouclier…", "Analyse des mots de passe…", "Chiffrement des communications…", "Station sécurisée !"] },
 };
 
