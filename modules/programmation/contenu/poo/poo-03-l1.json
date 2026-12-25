@@ -1,0 +1,65 @@
+{
+ "titre": "Le constructeur : naître complet",
+ "sections": [
+  {
+   "titre": "Des objets à moitié finis",
+   "html": "<pre class=\"code-lecon\"><code>Vaisseau v = new Vaisseau();\nv.Nom = \"Aurora\";\n// … et la coque ? oubliée !</code></pre><p>Avec <code>new Vaisseau()</code>, puis des affectations, on peut oublier une information. L'objet existe, mais il est incomplet. Le <strong>constructeur</strong> règle ce problème : il exige les informations au moment de la fabrication.</p>"
+  },
+  {
+   "titre": "Écrire un constructeur",
+   "html": "<pre class=\"code-lecon\"><code>class Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    public Vaisseau(string nom, int coque)\n    {\n        Nom = nom;\n        Coque = coque;\n    }\n}\n\nVaisseau v = new Vaisseau(\"Aurora\", 500);</code></pre><ul><li>Il porte <strong>exactement le nom de la classe</strong>.</li><li>Il n'a <strong>aucun type de retour</strong>, même pas <code>void</code>.</li><li>Il est appelé <strong>une seule fois</strong> par objet, par <code>new</code>.</li></ul>"
+  },
+  {
+   "titre": "Le constructeur gratuit disparaît",
+   "html": "<p>Sans constructeur, C# en fournit un, vide. Dès que tu écris le tien, le vide disparaît : <code>new Vaisseau()</code> donne l'erreur <strong>CS7036</strong>, « argument manquant ». C'est une bonne nouvelle : impossible de fabriquer un vaisseau sans nom.</p>"
+  },
+  {
+   "titre": "Plusieurs constructeurs",
+   "html": "<pre class=\"code-lecon\"><code>public Vaisseau(string nom, int coque)\n{\n    Nom = nom;\n    Coque = coque;\n}\n\npublic Vaisseau(string nom) : this(nom, 100)\n{\n}</code></pre><p>C'est la <strong>surcharge</strong> : C# choisit d'après les valeurs données. <code>: this(nom, 100)</code> appelle l'autre constructeur, pour ne rien recopier.</p>"
+  },
+  {
+   "titre": "Les valeurs de départ",
+   "html": "<p>Trois endroits pour donner une valeur :</p><table><tr><th>Où ?</th><th>Quand l'utiliser ?</th></tr><tr><td>Dans l'attribut : <code>int vies = 3;</code></td><td>Toujours la même au départ</td></tr><tr><td>Dans le constructeur : <code>Nom = nom;</code></td><td>Différente pour chaque objet</td></tr><tr><td>Calculée : <code>CoqueMax = coque;</code></td><td>Elle dépend d'une autre</td></tr></table><p>Un attribut oublié reçoit 0, <code>false</code> ou <code>null</code> selon son type.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Une naissance au ralenti",
+  "langage": "csharp",
+  "depart": "Vaisseau a = new Vaisseau(\"Aurora\", 500);\nVaisseau b = new Vaisseau(\"Puce\");\nConsole.WriteLine($\"{a.Nom} {a.Coque}\");\nConsole.WriteLine($\"{b.Nom} {b.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n    public bool EnVol = false;\n\n    public Vaisseau(string nom, int coque)\n    {\n        Nom = nom;\n        Coque = coque;\n    }\n\n    public Vaisseau(string nom) : this(nom, 100)\n    {\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "new appelle le constructeur à deux paramètres.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3200
+   },
+   {
+    "texte": "L'objet est déjà là, encore vide : Nom vaut null, Coque vaut 0.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600
+   },
+   {
+    "texte": "Les paramètres remplissent les attributs, un par un.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3800,
+    "vitesse": 1500
+   },
+   {
+    "texte": "« Puce » passe par l'autre constructeur, qui relaie avec 100.",
+    "action": "pas",
+    "valeur": 5,
+    "pause": 4200,
+    "vitesse": 1100
+   },
+   {
+    "texte": "Deux vaisseaux complets.",
+    "action": "executer",
+    "pause": 3000
+   }
+  ],
+  "objets": true
+ }
+}

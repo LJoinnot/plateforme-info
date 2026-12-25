@@ -1,0 +1,58 @@
+{
+ "titre": "static et enum",
+ "sections": [
+  {
+   "titre": "Ce que la classe partage",
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public static int Nombre = 0;   // un seul, pour toute la classe\n    public string Nom;              // un par robot\n\n    public Robot(string nom)\n    {\n        Nom = nom;\n        Nombre++;\n    }\n}\n\nnew Robot(\"R2\");\nnew Robot(\"Bip\");\nConsole.WriteLine(Robot.Nombre);   // 2</code></pre><p>Un attribut <strong>static</strong> appartient à la <strong>classe</strong>, pas aux objets : il existe en un seul exemplaire. On l'utilise avec le nom de la classe : <code>Robot.Nombre</code>.</p>"
+  },
+  {
+   "titre": "Une méthode static",
+   "html": "<pre class=\"code-lecon\"><code>class Convertisseur\n{\n    public static double EnMiles(double km)\n    {\n        return km / 1.609;\n    }\n}\n\ndouble d = Convertisseur.EnMiles(100);</code></pre><p>Elle ne travaille sur aucun objet : pas de <code>this</code>, pas d'accès aux attributs normaux. Tu en utilises depuis longtemps : <code>Math.Max</code>, <code>Console.WriteLine</code>, <code>int.Parse</code>.</p>"
+  },
+  {
+   "titre": "Une classe de constantes",
+   "html": "<pre class=\"code-lecon\"><code>static class Reglages\n{\n    public const int VieMax = 100;\n    public const double Gravite = 9.81;\n}</code></pre><p><code>const</code> fixe une valeur une fois pour toutes. Changer la règle du jeu ne demande alors qu'<strong>une</strong> modification. Une classe static ne s'instancie pas.</p>"
+  },
+  {
+   "titre": "enum : une liste de choix",
+   "html": "<pre class=\"code-lecon\"><code>enum Etat { Veille, Marche, Panne }\n\nclass Robot\n{\n    public Etat Etat { get; set; } = Etat.Veille;\n}\n\nr.Etat = Etat.Marche;\nif (r.Etat == Etat.Panne) Console.WriteLine(\"Alerte !\");\nConsole.WriteLine(r.Etat);      // Marche</code></pre><p>Avec un texte, <code>\"marhce\"</code> passerait inaperçu. Avec une <strong>énumération</strong>, seules les valeurs prévues existent : une faute de frappe devient une erreur de compilation. En coulisse, elles sont numérotées à partir de 0.</p>"
+  },
+  {
+   "titre": "Un choix avec switch",
+   "html": "<pre class=\"code-lecon\"><code>switch (r.Etat)\n{\n    case Etat.Veille:\n        Console.WriteLine(\"Zzz\");\n        break;\n    case Etat.Marche:\n        Console.WriteLine(\"Bip bip\");\n        break;\n    default:\n        Console.WriteLine(\"Au secours !\");\n        break;\n}</code></pre>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le compteur commun",
+  "langage": "csharp",
+  "depart": "Robot a = new Robot(\"R2\");\nRobot b = new Robot(\"Bip\");\nb.Etat = Etat.Marche;\nConsole.WriteLine(Robot.Nombre);\nConsole.WriteLine($\"{a.Etat} {b.Etat}\");\n\nenum Etat { Veille, Marche, Panne }\n\nclass Robot\n{\n    public static int Nombre = 0;\n    public string Nom;\n    public Etat Etat = Etat.Veille;\n\n    public Robot(string nom)\n    {\n        Nom = nom;\n        Nombre++;\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "Nombre est dans la case de la classe, pas dans un objet.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600
+   },
+   {
+    "texte": "Chaque naissance augmente le même compteur.",
+    "action": "pas",
+    "valeur": 7,
+    "pause": 3800,
+    "vitesse": 900
+   },
+   {
+    "texte": "L'état, lui, est propre à chaque robot.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3200
+   },
+   {
+    "texte": "Résultat : 2 robots, deux états différents.",
+    "action": "executer",
+    "pause": 3200
+   }
+  ],
+  "objets": true
+ }
+}

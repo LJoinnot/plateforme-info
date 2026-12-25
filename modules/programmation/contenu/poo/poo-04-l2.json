@@ -1,0 +1,65 @@
+{
+ "titre": "Les propriétés",
+ "sections": [
+  {
+   "titre": "Un attribut avec un gardien",
+   "html": "<pre class=\"code-lecon\"><code>class Vaisseau\n{\n    private int coque = 100;\n\n    public int Coque\n    {\n        get { return coque; }\n        set\n        {\n            if (value &lt; 0) value = 0;\n            if (value &gt; 100) value = 100;\n            coque = value;\n        }\n    }\n}\n\nv.Coque = 250;                  // passe par set : 100\nConsole.WriteLine(v.Coque);     // passe par get</code></pre><p>Une <strong>propriété</strong> s'utilise comme un attribut, mais <code>get</code> et <code>set</code> sont du code. <code>value</code> est la valeur proposée.</p>"
+  },
+  {
+   "titre": "La version courte",
+   "html": "<pre class=\"code-lecon\"><code>public string Nom { get; set; }              // lire et écrire\npublic int Score { get; private set; }       // tout le monde lit, la classe écrit\npublic string Code { get; }                  // fixé dans le constructeur, puis plus jamais</code></pre><p>S'il n'y a rien à vérifier, C# crée lui-même l'attribut caché. <code>private set</code> est le meilleur ami des jeux : le score se lit partout, mais seule la méthode <code>Marquer</code> le change.</p>"
+  },
+  {
+   "titre": "Une valeur calculée",
+   "html": "<pre class=\"code-lecon\"><code>public bool EstDetruit\n{\n    get { return coque == 0; }\n}\n\npublic double Surface =&gt; Largeur * Hauteur;   // encore plus court</code></pre><p>Pas de <code>set</code>, pas d'attribut : la valeur est recalculée à chaque lecture. Elle ne peut donc jamais être fausse.</p>"
+  },
+  {
+   "titre": "Refuser franchement : throw",
+   "html": "<pre class=\"code-lecon\"><code>public void Retirer(int montant)\n{\n    if (montant &gt; credits)\n        throw new InvalidOperationException(\"Solde insuffisant\");\n    credits -= montant;\n}\n\ntry\n{\n    c.Retirer(9000);\n}\ncatch (InvalidOperationException e)\n{\n    Console.WriteLine(e.Message);\n}</code></pre><p>Corriger en silence peut cacher un bogue. Avec <code>throw</code>, l'objet signale le problème, et celui qui l'utilise décide quoi faire. <code>ArgumentException</code> convient pour un paramètre absurde.</p>"
+  },
+  {
+   "titre": "Que choisir ?",
+   "html": "<table><tr><th>Besoin</th><th>Écriture</th></tr><tr><td>Lire et écrire sans contrôle</td><td><code>{ get; set; }</code></td></tr><tr><td>Lire partout, modifier dans la classe</td><td><code>{ get; private set; }</code></td></tr><tr><td>Ne plus jamais changer</td><td><code>{ get; }</code></td></tr><tr><td>Contrôler ou limiter</td><td>attribut privé + <code>get</code> / <code>set</code> écrits</td></tr><tr><td>Déduire d'autres valeurs</td><td><code>=&gt;</code> ou <code>get</code> seul</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le set qui dit non",
+  "langage": "csharp",
+  "depart": "Vaisseau v = new Vaisseau();\nv.Coque = 250;\nConsole.WriteLine(v.Coque);\nv.Coque -= 180;\nConsole.WriteLine($\"{v.Coque} {v.EstDetruit}\");\n\nclass Vaisseau\n{\n    private int coque = 100;\n\n    public int Coque\n    {\n        get { return coque; }\n        set\n        {\n            if (value < 0) value = 0;\n            if (value > 100) value = 100;\n            coque = value;\n        }\n    }\n\n    public bool EstDetruit\n    {\n        get { return coque == 0; }\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "v.Coque = 250 : cela ressemble à un attribut…",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3000
+   },
+   {
+    "texte": "… mais on entre dans set, avec value = 250.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   },
+   {
+    "texte": "value est ramené à 100 avant d'être rangé.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 3600,
+    "vitesse": 1200
+   },
+   {
+    "texte": "−80 deviendrait absurde : set le ramène à 0.",
+    "action": "pas",
+    "valeur": 7,
+    "pause": 4200,
+    "vitesse": 700
+   },
+   {
+    "texte": "EstDetruit se calcule tout seul.",
+    "action": "executer",
+    "pause": 3000
+   }
+  ],
+  "objets": true
+ }
+}

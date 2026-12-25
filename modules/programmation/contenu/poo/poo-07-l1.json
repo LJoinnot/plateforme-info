@@ -1,0 +1,67 @@
+{
+ "titre": "Une flotte dans une liste",
+ "sections": [
+  {
+   "titre": "Plus souple qu'un tableau",
+   "html": "<pre class=\"code-lecon\"><code>List&lt;string&gt; noms = new List&lt;string&gt;();\nnoms.Add(\"Lina\");\nnoms.Add(\"Noah\");\nnoms.Remove(\"Lina\");\nConsole.WriteLine(noms.Count);   // 1</code></pre><p>Un tableau a une taille fixe. Une <strong>liste</strong> grandit et rétrécit. Entre <code>&lt; &gt;</code>, on écrit le type de ce qu'elle contient. Sa taille se lit avec <code>Count</code>, sans parenthèses. Dans un vrai projet, <code>using System.Collections.Generic;</code> peut être nécessaire en haut du fichier.</p>"
+  },
+  {
+   "titre": "Une liste d'objets",
+   "html": "<pre class=\"code-lecon\"><code>List&lt;Vaisseau&gt; flotte = new List&lt;Vaisseau&gt;();\nflotte.Add(new Vaisseau(\"Aurora\", 500));\nflotte.Add(new Vaisseau(\"Puce\", 80));\n\nConsole.WriteLine(flotte[0].Nom);   // Aurora\nflotte[1].Reparer(20);</code></pre><p>Chaque case contient une <strong>référence</strong> vers un objet. On compte à partir de 0 ; une position qui n'existe pas lance <code>ArgumentOutOfRangeException</code>.</p>"
+  },
+  {
+   "titre": "Parcourir et calculer",
+   "html": "<pre class=\"code-lecon\"><code>int total = 0;\nforeach (Vaisseau v in flotte)\n{\n    total += v.Coque;\n}\n\nVaisseau meilleur = flotte[0];\nforeach (Vaisseau v in flotte)\n{\n    if (v.Coque &gt; meilleur.Coque) meilleur = v;\n}\nConsole.WriteLine(meilleur.Nom);</code></pre><p>Les algorithmes sont ceux des tableaux : somme, maximum, recherche, comptage. Mais on garde <strong>l'objet entier</strong>, avec son nom et tout le reste.</p>"
+  },
+  {
+   "titre": "Une classe qui gère la liste",
+   "html": "<pre class=\"code-lecon\"><code>class Flotte\n{\n    private List&lt;Vaisseau&gt; vaisseaux = new List&lt;Vaisseau&gt;();\n\n    public void Ajouter(Vaisseau v)\n    {\n        vaisseaux.Add(v);\n    }\n\n    public int CoqueTotale()\n    {\n        int total = 0;\n        foreach (Vaisseau v in vaisseaux) total += v.Coque;\n        return total;\n    }\n}</code></pre><p>La liste est privée : on ne la modifie que par les méthodes de la flotte. N'oublie pas <code>new List&lt;Vaisseau&gt;()</code>, sinon la liste vaut <code>null</code>.</p>"
+  },
+  {
+   "titre": "Le piège de la suppression",
+   "html": "<pre class=\"code-lecon\"><code>for (int i = flotte.Count - 1; i &gt;= 0; i--)\n{\n    if (flotte[i].Coque == 0) flotte.RemoveAt(i);\n}</code></pre><p>Modifier une liste pendant un <code>foreach</code> provoque une erreur. Avec un <code>for</code>, on supprime <strong>de la fin vers le début</strong> : ainsi, aucun élément n'est sauté.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "La liste et ses flèches",
+  "langage": "csharp",
+  "depart": "List<Vaisseau> flotte = new List<Vaisseau>();\nflotte.Add(new Vaisseau(\"Aurora\", 500));\nflotte.Add(new Vaisseau(\"Puce\", 80));\nflotte[1].Coque += 20;\nint total = 0;\nforeach (Vaisseau v in flotte)\n{\n    total += v.Coque;\n}\nConsole.WriteLine(total);\nflotte.RemoveAt(0);\nConsole.WriteLine(flotte.Count);\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n    public Vaisseau(string nom, int coque) { Nom = nom; Coque = coque; }\n}\n",
+  "etapes": [
+   {
+    "texte": "La liste est elle-même un objet : #1, vide.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   },
+   {
+    "texte": "Un vaisseau naît, puis la liste retient sa référence.",
+    "action": "pas",
+    "valeur": 6,
+    "pause": 3800,
+    "vitesse": 600
+   },
+   {
+    "texte": "flotte[1] : on suit la deuxième flèche.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3200
+   },
+   {
+    "texte": "La boucle passe d'un vaisseau à l'autre.",
+    "action": "pas",
+    "valeur": 7,
+    "pause": 3600,
+    "vitesse": 700
+   },
+   {
+    "texte": "RemoveAt(0) : la liste oublie Aurora, qui disparaît.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 4000,
+    "vitesse": 1000
+   }
+  ],
+  "objets": true
+ }
+}

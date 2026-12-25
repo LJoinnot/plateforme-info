@@ -1,0 +1,61 @@
+{
+ "titre": "Du cahier des charges à l'application",
+ "sections": [
+  {
+   "titre": "La commande",
+   "html": "<blockquote>« Je veux un jeu : un <strong>héros</strong> affronte des <strong>monstres</strong> l'un après l'autre. Chacun a un nom, des points de vie et une force. Le héros peut <u>attaquer</u> et <u>boire une potion</u> (il en a trois). Quand un monstre tombe, le héros gagne de l'or. »</blockquote><p>On ne commence <strong>pas</strong> par coder. On surligne : noms, verbes, limites.</p>"
+  },
+  {
+   "titre": "Le plan",
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Combattant</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int</li><li class='public'><i>+</i>Force : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Attaquer(cible : Combattant)</li><li class='public'><i>+</i>Subir(degats : int)</li></ul></div><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='private'><i>−</i>potions : int</li><li class='public'><i>+</i>Or : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>BoirePotion() : bool</li><li class='public'><i>+</i>Gagner(or : int)</li></ul></div><div class='uml'><div class='uml-nom'><b>Jeu</b></div><ul class='uml-etage'><li class='private'><i>−</i>monstres</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Jouer()</li></ul><ul class='uml-liens'><li>◇ un Heros</li><li>◇ plusieurs monstres</li></ul></div></div><p>Qui fait quoi ? Le <strong>jeu</strong> organise les tours. Les <strong>combattants</strong> gèrent leur vie. Personne ne fouille dans les attributs des autres.</p>"
+  },
+  {
+   "titre": "Une brique à la fois",
+   "html": "<ol><li>Écris <strong>une</strong> petite classe.</li><li>Teste-la tout de suite dans le programme principal.</li><li>Passe à la suivante.</li><li>À la fin, assemble avec une classe qui organise.</li></ol><p>Avec 20 lignes non testées, un bogue se trouve en une minute. Avec 300, en une soirée.</p>"
+  },
+  {
+   "titre": "Séparer l'écran du reste",
+   "html": "<p>Les classes du jeu <strong>calculent</strong> et renvoient ; seul le programme principal (ou une classe d'affichage) écrit dans la console. Le jour où tu veux des fenêtres à la place de la console, les règles du jeu ne changent pas.</p>"
+  },
+  {
+   "titre": "Prêt à livrer ?",
+   "html": "<ul><li>Chaque phrase du cahier des charges correspond à du code.</li><li>Les cas limites sont testés : plus de potion, plus de monstre, vie à zéro.</li><li>Les attributs sont protégés.</li><li>Les classes et méthodes importantes sont commentées.</li><li>Quelqu'un d'autre a essayé de casser le programme.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le combat final",
+  "langage": "csharp",
+  "depart": "Combattant h = new Combattant(\"Nova\", 100, 40, 1);\nList<Combattant> monstres = new List<Combattant>();\nmonstres.Add(new Combattant(\"Blob\", 60, 10, 4));\nmonstres.Add(new Combattant(\"Krak\", 100, 20, 6));\n\nforeach (Combattant m in monstres)\n{\n    while (h.Vie > 0 && m.Vie > 0)\n    {\n        m.Subir(h.Force);\n        if (m.Vie > 0) h.Subir(m.Force);\n    }\n    Console.WriteLine($\"{m.Nom} est vaincu, Nova a {h.Vie} PV\");\n    h.X = m.X;\n}\n\nclass Combattant\n{\n    public string Nom;\n    public int Vie;\n    public int Force;\n    public int X;\n    public int Y = 1;\n    public Combattant(string nom, int vie, int force, int x) { Nom = nom; Vie = vie; Force = force; X = x; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n",
+  "etapes": [
+   {
+    "texte": "Une classe, trois objets, une boucle : un jeu.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 3400
+   },
+   {
+    "texte": "L'arène joue le combat tour par tour.",
+    "action": "executer",
+    "pause": 7500
+   },
+   {
+    "texte": "Toute la logique tient dans des méthodes courtes et testables.",
+    "pause": 3000
+   }
+  ],
+  "objets": true,
+  "arene": {
+   "largeur": 8,
+   "hauteur": 3,
+   "roles": {
+    "Combattant": {
+     "icone": "🛡️",
+     "nom": "Nom",
+     "vie": "Vie"
+    }
+   },
+   "decor": []
+  }
+ }
+}

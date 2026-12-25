@@ -1,0 +1,128 @@
+{
+ "titre": "L'équipage",
+ "enonce": "<p>Chaque objet connaît son métier et demande aux autres.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Un vaisseau a un réservoir. Complète Vaisseau : le constructeur reçoit un Reservoir et le garde dans un attribut privé ; Voyager(int km) demande au réservoir km / 10 litres et renvoie ce que Consommer répond.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Avec 50 litres : un voyage de 300 km est possible (il reste 20), le deuxième non.",
+     "code": "Reservoir r = new Reservoir(50); Vaisseau v = new Vaisseau(r); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres);",
+     "attendu": [
+      "True",
+      "20",
+      "False",
+      "20"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Le réservoir du vaisseau doit être privé.",
+     "contient": "attribut-private",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Vaisseau v = new Vaisseau(new Reservoir(50));\nConsole.WriteLine(v.Voyager(300));\n\nclass Reservoir\n{\n    public int Litres { get; private set; }\n    public Reservoir(int litres) { Litres = litres; }\n    public bool Consommer(int n)\n    {\n        if (n > Litres) return false;\n        Litres -= n;\n        return true;\n    }\n}\n\nclass Vaisseau\n{\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Attaquer(Robot cible) : la cible subit la Force de l'attaquant. Un robot à 0 de vie ne peut plus attaquer.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Un robot détruit ne doit plus attaquer ; chacun utilise sa propre Force.",
+     "code": "Robot a = new Robot(\"A\", 60); Robot b = new Robot(\"B\", 25); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\"); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\");",
+     "attendu": [
+      "75 40",
+      "75 0"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Robot a = new Robot(\"Zed\", 60);\nRobot b = new Robot(\"Bip\", 25);\na.Attaquer(b);\nb.Attaquer(a);\na.Attaquer(b);\nConsole.WriteLine($\"{a.Nom} {a.Vie}, {b.Nom} {b.Vie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Force { get; }\n    public int Vie { get; private set; } = 100;\n    public int X { get; }\n    public int Y { get; } = 1;\n    public Robot(string nom, int force) { Nom = nom; Force = force; X = force / 10; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n\n    // Attaquer ici\n}\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 3,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Vie"
+     }
+    },
+    "decor": []
+   }
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ce programme s'arrête avec NullReferenceException quand le pilote est inconnu. Répare Saluer : si le vaisseau n'a pas de pilote, il faut afficher « Vaisseau sans pilote ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Sans pilote, puis avec Zoé, les deux messages doivent être corrects.",
+     "code": "Vaisseau v = new Vaisseau(); v.Saluer(); v.Pilote = new Pilote(\"Zoé\"); v.Saluer();",
+     "attendu": [
+      "Vaisseau sans pilote",
+      "Commandant de bord : Zoé"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Vaisseau v = new Vaisseau();\nv.Saluer();\n\nclass Pilote\n{\n    public string Nom { get; }\n    public Pilote(string nom) { Nom = nom; }\n}\n\nclass Vaisseau\n{\n    public Pilote Pilote { get; set; }\n\n    public void Saluer()\n    {\n        Console.WriteLine($\"Commandant de bord : {Pilote.Nom}\");\n    }\n}\n",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "« A un » : cette relation est-elle une composition ?",
+   "categories": [
+    "Oui, « a un » ou « a des »",
+    "Non"
+   ],
+   "elements": [
+    "Vaisseau et Moteur",
+    "Classe d'école et Élève",
+    "Chat et Animal",
+    "Commande et Article",
+    "Pizza et Nourriture"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3,
+   "astuce": "Dis la phrase à voix haute : « un chat A UN animal » ou « un chat EST UN animal » ?"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que veut dire null ?",
+   "choix": [
+    "Le nombre 0",
+    "Aucun objet au bout de la référence",
+    "Un texte vide",
+    "Une erreur de compilation"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

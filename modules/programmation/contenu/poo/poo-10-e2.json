@@ -1,0 +1,226 @@
+{
+ "titre": "Projet : le donjon stellaire",
+ "enonce": "<p>L'arène, un héros, des monstres et ton imagination. Le correcteur vérifie les règles ; pour le reste, fais-toi plaisir.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe Heros du plan. Vie commence à 100 et reste entre 0 et 100. BoirePotion rend 30 points et renvoie true, tant qu'il reste une des 3 potions.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "La classe ne correspond pas au plan.",
+     "nom": "Heros",
+     "membres": [
+      {
+       "g": "attribut",
+       "nom": "Nom",
+       "t": "string",
+       "acces": "public"
+      },
+      {
+       "g": "attribut",
+       "nom": "Vie",
+       "t": "int",
+       "acces": "public",
+       "ecriture": "private"
+      },
+      {
+       "g": "champ",
+       "nom": "potions",
+       "t": "int",
+       "acces": "private"
+      },
+      {
+       "g": "constructeur",
+       "nom": "",
+       "params": [
+        "string"
+       ],
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "Subir",
+       "params": [
+        "int"
+       ],
+       "t": "void",
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "BoirePotion",
+       "params": [],
+       "t": "bool",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "La vie doit rester entre 0 et 100, et une potion rend 30.",
+     "code": "Heros h = new Heros(\"Nova\"); h.Subir(50); Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie); h.BoirePotion(); Console.WriteLine(h.Vie); h.Subir(500); Console.WriteLine(h.Vie);",
+     "attendu": [
+      "True",
+      "80",
+      "100",
+      "0"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Il n'y a que trois potions.",
+     "code": "Heros h = new Heros(\"Nova\"); h.Subir(99); for (int i = 0; i < 4; i++) Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie);",
+     "attendu": [
+      "True",
+      "True",
+      "True",
+      "False",
+      "91"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "class Heros\n{\n\n}\n",
+   "objets": true,
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int { get; private set; }</li><li class='private'><i>−</i>potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Subir(degats : int) : void</li><li class='public'><i>+</i>BoirePotion() : bool</li></ul></div></div>"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le héros traverse le donjon. Écris Viser(int x, int y), qui l'amène sur la case demandée : d'abord en colonne (X), puis en ligne (Y), UNE case à la fois avec des boucles. Ramasse ensuite les trésors et sors par la porte, sans toucher les flammes.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "Viser doit marcher dans les quatre directions.",
+     "code": "Heros h = new Heros(); h.Viser(4, 2); Console.WriteLine($\"{h.X} {h.Y}\"); h.Viser(1, 0); Console.WriteLine($\"{h.X} {h.Y}\");",
+     "attendu": [
+      "4 2",
+      "1 0"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise des boucles while dans Viser.",
+     "contient": "while",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "Heros h = new Heros();\nh.Viser(2, 0);\n// la suite du trajet\n\n\nclass Heros\n{\n    public string Nom = \"Nova\";\n    public int X { get; private set; }\n    public int Y { get; private set; }\n\n    public void Viser(int x, int y)\n    {\n        while (X < x) X++;\n        // il manque trois directions\n    }\n}\n",
+   "astuce": "Écris le trajet sur papier : une suite de cases à viser.",
+   "objets": true,
+   "arene": {
+    "largeur": 9,
+    "hauteur": 5,
+    "roles": {
+     "Heros": {
+      "icone": "🧑‍🚀",
+      "nom": "Nom"
+     }
+    },
+    "decor": [
+     {
+      "x": 3,
+      "y": 0,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 3,
+      "y": 2,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 1,
+      "y": 3,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 6,
+      "y": 4,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 6,
+      "y": 3,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 7,
+      "y": 3,
+      "i": "🔥",
+      "r": "mur"
+     },
+     {
+      "x": 2,
+      "y": 3,
+      "i": "🪙",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 2,
+      "i": "🪙",
+      "r": "cristal"
+     },
+     {
+      "x": 8,
+      "y": 1,
+      "i": "🪙",
+      "r": "cristal"
+     },
+     {
+      "x": 8,
+      "y": 4,
+      "i": "🚪",
+      "r": "but"
+     }
+    ],
+    "rythme": 130
+   }
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "La vague : complète Tour(). Chaque monstre VIVANT de la liste attaque le héros (il subit sa Force), puis le héros touche le premier monstre vivant (il subit 40). Affiche le bilan demandé par le programme.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "L'ordre d'un tour, ou le choix des monstres vivants, n'est pas correct.",
+     "code": "Jeu j = new Jeu(); j.Monstres.Add(new Monstre(40, 5)); j.Monstres.Add(new Monstre(60, 10)); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[0].Vie} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine(j.VieHeros);",
+     "attendu": [
+      "85 0 60",
+      "75 20",
+      "65 0",
+      "65"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Jeu j = new Jeu();\nj.Monstres.Add(new Monstre(40, 5));\nj.Monstres.Add(new Monstre(60, 10));\nfor (int t = 1; t <= 3; t++)\n{\n    j.Tour();\n    Console.WriteLine($\"Tour {t} : {j.VieHeros} PV\");\n}\n\nclass Monstre\n{\n    public int Vie { get; private set; }\n    public int Force { get; }\n    public Monstre(int vie, int force) { Vie = vie; Force = force; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nclass Jeu\n{\n    public int VieHeros { get; private set; } = 100;\n    public List<Monstre> Monstres { get; } = new List<Monstre>();\n\n    public void Tour()\n    {\n        // les monstres attaquent, puis le héros\n    }\n}\n",
+   "astuce": "break; arrête la boucle dès qu'un monstre vivant a été touché.",
+   "objets": true
+  }
+ ]
+}

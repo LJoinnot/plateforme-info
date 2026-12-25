@@ -1,0 +1,63 @@
+{
+ "titre": "Bonus : un ordre, mille réponses",
+ "sections": [
+  {
+   "titre": "virtual et override",
+   "html": "<pre class=\"code-lecon\"><code>class Animal\n{\n    public virtual string Cri() { return \"…\"; }\n}\nclass Chat : Animal\n{\n    public override string Cri() { return \"Miaou\"; }\n}\nclass Robochien : Animal\n{\n    public override string Cri() { return \"Bip-wouf\"; }\n}</code></pre><p><code>virtual</code> autorise les classes dérivées à remplacer la méthode ; <code>override</code> la remplace.</p>"
+  },
+  {
+   "titre": "Le polymorphisme",
+   "html": "<pre class=\"code-lecon\"><code>List&lt;Animal&gt; zoo = new List&lt;Animal&gt; { new Chat(), new Robochien() };\nforeach (Animal a in zoo)\n{\n    Console.WriteLine(a.Cri());   // Miaou, puis Bip-wouf\n}</code></pre><p>La boucle ne connaît que des animaux. Pourtant, chacun répond <strong>à sa façon</strong>. Ajouter une espèce demain ne demandera aucun changement dans la boucle.</p>"
+  },
+  {
+   "titre": "abstract : un plan incomplet",
+   "html": "<pre class=\"code-lecon\"><code>abstract class Figure\n{\n    public abstract double Aire();          // pas de corps : obligatoire dans les dérivées\n}\nclass Carre : Figure\n{\n    public double Cote { get; set; }\n    public override double Aire() { return Cote * Cote; }\n}</code></pre><p>« Une figure » tout court n'a pas d'aire. La classe <strong>abstraite</strong> ne s'instancie pas, mais elle oblige chaque figure concrète à répondre.</p>"
+  },
+  {
+   "titre": "Une interface : un contrat",
+   "html": "<pre class=\"code-lecon\"><code>interface IReparable\n{\n    void Reparer();\n}\n\nclass Pont : IReparable\n{\n    public void Reparer() { Console.WriteLine(\"On soude\"); }\n}</code></pre><p>Une <strong>interface</strong> liste ce qu'une classe promet de savoir faire. Son nom commence par I. Une classe peut en respecter plusieurs, alors qu'elle n'a qu'une classe de base.</p>"
+  },
+  {
+   "titre": "Reconnaître un type",
+   "html": "<pre class=\"code-lecon\"><code>if (a is Chat c)\n{\n    c.Ronronner();\n}</code></pre><p><code>is</code> teste le vrai type d'un objet et, si c'est bon, donne une variable de ce type. À utiliser rarement : une méthode <code>virtual</code> est souvent plus élégante.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Chacun son mouvement",
+  "langage": "csharp",
+  "depart": "List<Alien> l = new List<Alien> { new Alien(0), new Sauteur(1), new Timide(2) };\nfor (int t = 0; t < 4; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nclass Alien\n{\n    public int X { get; protected set; } = 3;\n    public int Y { get; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int y) { Y = y; }\n    public virtual void Bouger() { X++; }\n}\nclass Sauteur : Alien\n{\n    public Sauteur(int y) : base(y) { Icone = \"🐸\"; X = 0; }\n    public override void Bouger() { X += 2; }\n}\nclass Timide : Alien\n{\n    public Timide(int y) : base(y) { Icone = \"👻\"; X = 7; }\n    public override void Bouger() { X--; }\n}\n",
+  "etapes": [
+   {
+    "texte": "Trois classes d'une même famille.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 3600
+   },
+   {
+    "texte": "Un seul ordre : a.Bouger(). Regarde l'arène !",
+    "action": "executer",
+    "pause": 5000
+   },
+   {
+    "texte": "On suit l'ordre pour le sauteur : c'est SA version qui s'exécute.",
+    "action": "pas",
+    "valeur": 12,
+    "pause": 4200,
+    "vitesse": 450
+   }
+  ],
+  "objets": true,
+  "arene": {
+   "largeur": 9,
+   "hauteur": 3,
+   "roles": {
+    "Alien": {
+     "icone": "👾",
+     "symbole": "Icone"
+    }
+   },
+   "decor": []
+  }
+ }
+}

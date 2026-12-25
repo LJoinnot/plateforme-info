@@ -1,0 +1,60 @@
+{
+ "titre": "Protéger les données : l'encapsulation",
+ "sections": [
+  {
+   "titre": "Le coffre ouvert",
+   "html": "<pre class=\"code-lecon\"><code>class Coffre\n{\n    public int Credits = 500;\n}\n\nCoffre c = new Coffre();\nc.Credits = -9000;      // aucun contrôle !</code></pre><p>Un attribut <code>public</code> peut être modifié par n'importe qui, n'importe comment. L'objet ne peut pas garantir que ses données ont un sens.</p>"
+  },
+  {
+   "titre": "private : l'intérieur de la machine",
+   "html": "<pre class=\"code-lecon\"><code>class Coffre\n{\n    private int credits = 500;\n\n    public void Deposer(int montant)\n    {\n        if (montant &gt; 0) credits += montant;\n    }\n}</code></pre><p><code>private</code> réserve l'attribut aux méthodes <strong>de la classe</strong>. De l'extérieur, <code>c.credits</code> donne l'erreur <strong>CS0122</strong>. On passe par le guichet : les méthodes publiques, qui vérifient.</p><p>Par habitude, un attribut privé commence par une <strong>minuscule</strong>. Sans mot de visibilité, un attribut ou une méthode est <strong>privé</strong>.</p>"
+  },
+  {
+   "titre": "Trois niveaux de visibilité",
+   "html": "<table><tr><th>Mot</th><th>Dans la classe</th><th>Dans une classe dérivée</th><th>Ailleurs</th></tr><tr><td><code>public</code></td><td>oui</td><td>oui</td><td>oui</td></tr><tr><td><code>protected</code></td><td>oui</td><td>oui</td><td>non</td></tr><tr><td><code>private</code></td><td>oui</td><td>non</td><td>non</td></tr></table><p><strong>Encapsuler</strong>, c'est réunir données et méthodes dans l'objet, cacher le mécanisme et ne montrer que l'utile. Comme un distributeur : tu vois les boutons, pas les engrenages. La « classe dérivée » arrive au chapitre 11.</p>"
+  },
+  {
+   "titre": "Laisser lire sans laisser écrire",
+   "html": "<pre class=\"code-lecon\"><code>public int GetCredits()\n{\n    return credits;\n}</code></pre><p>Cette méthode s'appelle un <strong>accesseur</strong> (ou <em>getter</em>). Pour écrire avec un contrôle, on ajoute un <strong>mutateur</strong> (ou <em>setter</em>). Elles existent dans presque tous les langages objets. C# propose une écriture plus courte : la leçon suivante.</p>"
+  },
+  {
+   "titre": "La bonne question",
+   "html": "<p>Pour chaque attribut, demande-toi : « Si quelqu'un met n'importe quoi ici, l'objet devient-il absurde ? » Si oui, il est privé. En pratique : <strong>attributs privés, méthodes utiles publiques, méthodes d'aide privées</strong>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le gardien du coffre",
+  "langage": "csharp",
+  "depart": "Coffre c = new Coffre();\nc.Deposer(200);\nc.Deposer(-9000);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    private int credits = 500;\n\n    public void Deposer(int montant)\n    {\n        if (montant > 0)\n        {\n            credits += montant;\n        }\n    }\n\n    public int GetCredits()\n    {\n        return credits;\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "Sur le plan, le signe − marque ce qui est privé, + ce qui est public.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 4200
+   },
+   {
+    "texte": "On dépose 200 : le gardien accepte.",
+    "action": "pas",
+    "valeur": 4,
+    "pause": 3200,
+    "vitesse": 900
+   },
+   {
+    "texte": "On tente −9000 : la condition est fausse, rien ne change.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 3600,
+    "vitesse": 1200
+   },
+   {
+    "texte": "Et si on contourne le guichet ? Le compilateur refuse : CS0122.",
+    "action": "code",
+    "valeur": "Coffre c = new Coffre();\nc.credits = -9000;\n\nclass Coffre\n{\n    private int credits = 500;\n}\n",
+    "pause": 4600
+   }
+  ],
+  "objets": true
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "titre": "Brigade anti-bogues",
+ "enonce": "<p>Cinq créatures ont grignoté le code. Lance, observe, avance pas à pas, puis répare.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "🐛 Le bogue fantôme : après deux bonus, le score devrait être 20, mais il vaut 10. Répare la classe.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Deux bonus doivent donner 20 points.",
+     "code": "Score s = new Score(); s.Bonus(); s.Bonus(); Console.WriteLine(s.Points);",
+     "attendu": [
+      "20"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Score s = new Score();\ns.Bonus();\ns.Bonus();\nConsole.WriteLine(s.Points);\n\nclass Score\n{\n    public int Points { get; private set; }\n\n    public void Bonus()\n    {\n        int Points = 0;\n        Points += 10;\n        this.Points = Points;\n    }\n}\n",
+   "astuce": "Il y a deux Points : l'attribut et une variable locale.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "🕷️ Les jumeaux maudits : baisser le volume du salon baisse aussi celui de la cuisine. Répare le programme principal pour avoir deux enceintes indépendantes, puis vérifie : « Salon 10, cuisine 50 ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut « Salon 10, cuisine 50 ».",
+     "attendu": [
+      "Salon 10, cuisine 50"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Il faut deux objets.",
+     "contient": "new:Enceinte",
+     "min": 2,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Enceinte salon = new Enceinte();\nEnceinte cuisine = salon;\nsalon.Volume = 10;\nConsole.WriteLine($\"Salon {salon.Volume}, cuisine {cuisine.Volume}\");\n\nclass Enceinte\n{\n    public int Volume { get; set; } = 50;\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "🦂 Le mangeur de listes : l'équipage plante dès le premier ajout, et Moyenne() plante quand il n'y a personne. Répare les deux : sans membre, la moyenne vaut 0.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Avec 20 et 31 ans, la moyenne est 25,5.",
+     "code": "Equipage e = new Equipage(); e.Ajouter(20); e.Ajouter(31); Console.WriteLine(e.Moyenne());",
+     "attendu": [
+      "25,5"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Sans membre, la moyenne doit être 0.",
+     "code": "Equipage e = new Equipage(); Console.WriteLine(e.Moyenne());",
+     "attendu": [
+      "0"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Equipage e = new Equipage();\ne.Ajouter(20);\ne.Ajouter(31);\nConsole.WriteLine(e.Moyenne());\n\nclass Equipage\n{\n    private List<int> ages;\n\n    public void Ajouter(int age)\n    {\n        ages.Add(age);\n    }\n\n    public double Moyenne()\n    {\n        int total = 0;\n        foreach (int a in ages) total += a;\n        return total / ages.Count;\n    }\n}\n",
+   "astuce": "Trois défauts : une liste jamais créée, une division entière, une division par zéro.",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle famille d'erreur ?",
+   "categories": [
+    "Compilation",
+    "Exécution",
+    "Logique"
+   ],
+   "elements": [
+    "Il manque un point-virgule",
+    "NullReferenceException",
+    "La moyenne affichée est fausse",
+    "c.code est privé (CS0122)",
+    "Le dernier élève est toujours oublié"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    2
+   ],
+   "points": 3
+  }
+ ]
+}

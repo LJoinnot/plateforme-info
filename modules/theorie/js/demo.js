@@ -66,7 +66,7 @@ export class Demo {
     } else if (d.type === "programme") {
       await chargerCss("modules/programmation/css/programmation.css");
       const { creerAtelier } = await import("../../programmation/js/atelier.js");
-      this.sim = creerAtelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs }, { lectureSeule: true });
+      this.sim = creerAtelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs, objets: d.objets, arene: d.arene }, { lectureSeule: true });
       this.scene.append(this.sim.noeud);
       await this.sim.monter();
     } else if (d.type === "reseau") {
@@ -297,6 +297,7 @@ export class Demo {
     switch (p.action) {
       case "executer": a.lancer(); break;
       case "arreter": a.arreter(); break;
+      case "diagramme": a.basculerPlan(p.valeur !== false); break; // C# objet : plan des classes
       case "pas": { // pas à pas (C#) : ouvre le mode, puis avance de « valeur » lignes
         if (!a.pas) { a.demarrerPas(); if (p.valeur) await attendre(700); }
         for (let i = 0; i < (p.valeur || 0); i++) { if (signal.annule) return; a.avancerPas(); await attendre(p.vitesse || 850); }

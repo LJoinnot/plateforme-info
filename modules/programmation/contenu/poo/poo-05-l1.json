@@ -1,0 +1,63 @@
+{
+ "titre": "Modéliser : du texte à la classe",
+ "sections": [
+  {
+   "titre": "Avant le code, le papier",
+   "html": "<p>Un <strong>cahier des charges</strong> décrit ce que l'application doit faire. <strong>Modéliser</strong>, c'est y trouver les classes, leurs attributs et leurs méthodes, avant d'ouvrir l'éditeur.</p><blockquote>« Un <em>drone</em> possède un <strong>numéro</strong> et une <strong>batterie</strong>. Il peut <u>décoller</u>, <u>atterrir</u> et <u>livrer un colis</u>. »</blockquote>"
+  },
+  {
+   "titre": "La chasse aux mots",
+   "html": "<table><tr><th>Dans le texte</th><th>Dans la classe</th></tr><tr><td>Un nom important, dont on parle beaucoup</td><td>une <strong>classe</strong></td></tr><tr><td>Un nom qui décrit (« possède », « a un »)</td><td>un <strong>attribut</strong></td></tr><tr><td>Un verbe (« peut », « permet de »)</td><td>une <strong>méthode</strong></td></tr><tr><td>Une limite (« jamais », « au maximum »)</td><td>un <strong>contrôle</strong>, donc du privé</td></tr><tr><td>« Dès sa création… »</td><td>le <strong>constructeur</strong></td></tr></table><p>Tous les mots ne servent pas. La couleur du drone est-elle utile à l'application ? Sinon, on l'oublie : c'est l'<strong>abstraction</strong>.</p>"
+  },
+  {
+   "titre": "Le diagramme de classe",
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Drone</b></div><ul class='uml-etage'><li class='private'><i>−</i>numero : int</li><li class='private'><i>−</i>batterie : int</li><li class='private'><i>−</i>enVol : bool</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Drone(numero : int)</li><li class='public'><i>+</i>Decoller() : void</li><li class='public'><i>+</i>Atterrir() : void</li><li class='public'><i>+</i>Livrer(km : int) : bool</li></ul></div></div><p>Trois étages : le nom, les attributs, les méthodes. <code>+</code> veut dire public, <code>−</code> privé. Le type s'écrit <strong>après</strong> les deux points. Ce dessin se lit de la même façon en C#, en Java ou en Python. Le bouton 📐 te montre celui de ton code.</p>"
+  },
+  {
+   "titre": "Des noms qui parlent",
+   "html": "<table><tr><th>Élément</th><th>Écriture</th><th>Exemple</th></tr><tr><td>Classe</td><td>Majuscule, au singulier</td><td><code>Drone</code></td></tr><tr><td>Méthode</td><td>Majuscule, un verbe</td><td><code>Decoller</code></td></tr><tr><td>Propriété</td><td>Majuscule</td><td><code>Batterie</code></td></tr><tr><td>Attribut privé, paramètre</td><td>minuscule</td><td><code>batterie</code>, <code>numero</code></td></tr></table><p>Ces habitudes ne sont pas obligatoires pour le compilateur, mais tous les développeurs C# les attendent.</p>"
+  },
+  {
+   "titre": "Commenter une classe",
+   "html": "<pre class=\"code-lecon\"><code>/// &lt;summary&gt;\n/// Livre un colis. Coûte 2 % de batterie par kilomètre.\n/// &lt;/summary&gt;\n/// &lt;param name=\"km\"&gt;Distance de l'aller-retour.&lt;/param&gt;\n/// &lt;returns&gt;false si la batterie ne suffit pas.&lt;/returns&gt;\npublic bool Livrer(int km)</code></pre><p>Trois barres obliques : un commentaire de <strong>documentation</strong>. Un vrai éditeur l'affiche quand on tape le nom de la méthode. Explique <strong>pourquoi</strong> et <strong>les limites</strong>, pas ce que le code dit déjà.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Du plan au code",
+  "langage": "csharp",
+  "depart": "class Drone\n{\n}\n",
+  "etapes": [
+   {
+    "texte": "On part du plan vide. Le diagramme suit le code en direct.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 3200
+   },
+   {
+    "texte": "D'abord les attributs, privés.",
+    "action": "code",
+    "valeur": "class Drone\n{\n    private int numero;\n    private int batterie = 100;\n    private bool enVol = false;\n}\n",
+    "pause": 3800
+   },
+   {
+    "texte": "Puis le constructeur : un drone a un numéro dès sa création.",
+    "action": "code",
+    "valeur": "class Drone\n{\n    private int numero;\n    private int batterie = 100;\n    private bool enVol = false;\n\n    public Drone(int numero)\n    {\n        this.numero = numero;\n    }\n}\n",
+    "pause": 3800
+   },
+   {
+    "texte": "Enfin les actions du texte : décoller, atterrir, livrer.",
+    "action": "code",
+    "valeur": "Drone d = new Drone(7);\nd.Decoller();\nConsole.WriteLine(d.Livrer(20));\n\nclass Drone\n{\n    private int numero;\n    private int batterie = 100;\n    private bool enVol = false;\n\n    public Drone(int numero)\n    {\n        this.numero = numero;\n    }\n\n    public void Decoller() { enVol = true; }\n    public void Atterrir() { enVol = false; }\n\n    public bool Livrer(int km)\n    {\n        if (!enVol || km * 2 > batterie) return false;\n        batterie -= km * 2;\n        return true;\n    }\n}\n",
+    "pause": 5200
+   },
+   {
+    "texte": "On teste tout de suite.",
+    "action": "executer",
+    "pause": 3000
+   }
+  ],
+  "objets": true
+ }
+}

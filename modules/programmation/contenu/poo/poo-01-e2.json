@@ -1,0 +1,207 @@
+{
+ "titre": "L'arène : premiers pilotages",
+ "enonce": "<p>Tes objets prennent vie ! Dans l'arène, X est la colonne et Y la ligne ; (0 ; 0) est en haut à gauche. Clique sur ▶ Exécuter pour les voir bouger.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Place le robot sur le drapeau 🏁 en changeant ses attributs X et Y.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "structure",
+     "message": "Garde un seul robot : celui de la mission.",
+     "contient": "new:Robot",
+     "min": 1,
+     "max": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Robot r = new Robot();\nr.Nom = \"R2\";\n// change X et Y\n\n\nclass Robot\n{\n    public string Nom = \"?\";\n    public int X;\n    public int Y;\n}\n",
+   "astuce": "Compte les colonnes à partir de 0.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 4,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 5,
+      "y": 2,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ramasse les trois cristaux 💎 sans toucher les astéroïdes ☄️, puis termine sur le drapeau. Le robot glisse en ligne droite à chaque changement de X ou de Y.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "structure",
+     "message": "Garde un seul robot : celui de la mission.",
+     "contient": "new:Robot",
+     "min": 1,
+     "max": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Robot r = new Robot();\nr.X = 3;      // il glisse jusqu'à la colonne 3\n// à toi : descends, puis va à droite…\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n}\n",
+   "astuce": "Un ordre par ligne : r.Y = 3; puis r.X = … ; regarde où sont les astéroïdes.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 5,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 2,
+      "y": 0,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 2,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 3,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 4,
+      "y": 0,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 5,
+      "y": 1,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 1,
+      "y": 2,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 6,
+      "y": 0,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Il faut quelqu'un sur chacun des trois drapeaux. Fabrique les robots a, b et c et place-les.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "structure",
+     "message": "Il faut trois objets, donc trois new.",
+     "contient": "new:Robot",
+     "min": 3,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Robot a = new Robot();\na.X = 1;\na.Y = 1;\n// il manque deux robots\n\n\nclass Robot\n{\n    public string Nom = \"robot\";\n    public int X;\n    public int Y;\n}\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 4,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 1,
+      "y": 1,
+      "i": "🏁",
+      "r": "but"
+     },
+     {
+      "x": 4,
+      "y": 3,
+      "i": "🏁",
+      "r": "but"
+     },
+     {
+      "x": 6,
+      "y": 0,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le programme veut deux robots, mais un seul bouge dans l'arène. Pourquoi ?",
+   "choix": [
+    "Un programme ne peut avoir qu'un robot",
+    "b = a ne fabrique rien : a et b visent le même robot",
+    "Il faut écrire X avant Y",
+    "b n'a pas de nom"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;\na.X = 2;\nb.X = 5;</code></pre>"
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Complète le mot : on dit qu'un objet est une … de sa classe.",
+   "acceptes": [
+    "instance"
+   ],
+   "points": 1
+  }
+ ]
+}

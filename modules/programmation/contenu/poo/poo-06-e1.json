@@ -1,0 +1,140 @@
+{
+ "titre": "Le recensement des robots",
+ "enonce": "<p>À qui appartient l'information : à un robot, ou à toute l'espèce ?</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Une par objet, ou une seule pour toute la classe ?",
+   "categories": [
+    "Une par objet",
+    "static : une pour la classe"
+   ],
+   "elements": [
+    "Le nom du robot",
+    "Le nombre total de robots fabriqués",
+    "La vie maximale autorisée pour tous",
+    "L'énergie restante",
+    "Le record du jeu",
+    "La position"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 3
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Chaque robot reçoit un numéro automatique : 1, 2, 3… Complète la classe avec un attribut static Nombre et la propriété Numero, en lecture seule.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Nombre doit être static et public ; Numero ne doit pas être static.",
+     "nom": "Robot",
+     "membres": [
+      {
+       "g": "attribut",
+       "nom": "Nombre",
+       "t": "int",
+       "stat": true,
+       "acces": "public"
+      },
+      {
+       "g": "attribut",
+       "nom": "Numero",
+       "t": "int",
+       "stat": false,
+       "acces": "public",
+       "ecriture": "aucune"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Trois robots doivent avoir les numéros 1, 2 et 3.",
+     "code": "Robot a = new Robot(); Robot b = new Robot(); Robot c = new Robot(); Console.WriteLine($\"{a.Numero} {b.Numero} {c.Numero} {Robot.Nombre}\");",
+     "attendu": [
+      "1 2 3 3"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Robot a = new Robot();\nRobot b = new Robot();\nConsole.WriteLine($\"{a.Numero} {b.Numero} {Robot.Nombre}\");\n\nclass Robot\n{\n    \n    public Robot()\n    {\n        \n    }\n}\n",
+   "astuce": "Augmente d'abord le compteur commun, puis donne sa valeur au robot.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris la classe static Outils avec Borner(int valeur, int min, int max), qui ramène la valeur entre min et max.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Borner doit être une méthode static publique.",
+     "nom": "Outils",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Borner",
+       "params": [
+        "int",
+        "int",
+        "int"
+       ],
+       "t": "int",
+       "acces": "public",
+       "stat": true
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Borner(150, 0, 100) doit donner 100, Borner(-8, 0, 100) doit donner 0.",
+     "code": "Console.WriteLine(Outils.Borner(150, 0, 100)); Console.WriteLine(Outils.Borner(-8, 0, 100)); Console.WriteLine(Outils.Borner(42, 0, 100));",
+     "attendu": [
+      "100",
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Console.WriteLine(Outils.Borner(150, 0, 100));\n\nstatic class Outils\n{\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi ce programme ne compile-t-il pas ?",
+   "choix": [
+    "Il manque un point-virgule",
+    "Une méthode static n'a pas d'objet : quelle énergie ?",
+    "static est interdit dans une classe",
+    "Energie doit être un double"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "attendu": 30,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Jeu a = new Jeu();\nJeu b = new Jeu();\na.Marquer(10);\nb.Marquer(20);\nConsole.WriteLine(Jeu.Total);\n\nclass Jeu\n{\n    public static int Total = 0;\n    public void Marquer(int n) { Total += n; }\n}</code></pre>"
+  }
+ ]
+}
