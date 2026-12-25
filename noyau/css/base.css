@@ -405,6 +405,16 @@ body { overflow-wrap: break-word; }
 .comptes-bulletin { margin-top: 1rem; }
 .cases-formatifs { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin: .5rem 0; }
 .case-formatif { display: inline-flex; gap: .35rem; align-items: flex-start; max-width: 100%; overflow-wrap: anywhere; }
+/* Panneau enseignant : planètes disponibles, une colonne par année */
+.planetes-annees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: .8rem; }
+.planetes-annee { border: 1px solid var(--bordure); border-radius: 6px; padding: .4rem .8rem; margin: 0; min-width: 0; }
+.planetes-annee legend { font-weight: 700; padding: 0 .3rem; }
+.case-planete { display: flex; gap: .5rem; align-items: flex-start; padding: .25rem 0; overflow-wrap: anywhere; cursor: pointer; }
+.case-planete input { margin-top: .25rem; flex: none; }
+.case-planete span { min-width: 0; }
+.case-planete small { display: block; color: var(--texte-doux); }
+.case-planete small.manque { color: var(--avertissement); }
+.case-planete.a-venir { opacity: .65; cursor: default; }
 .resume-comptes { margin: .3rem 0 .6rem; padding-left: 1.2rem; }
 .tableau td .bouton-accepter { margin: 0 .3rem .3rem 0; }
 

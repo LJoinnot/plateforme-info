@@ -1,7 +1,6 @@
 // carte-stellaire.js — Menu de départ en pixel art : une planète par module du registre (modules/modules.json).
-// Module « actif » : planète en couleurs, cliquable. Autres : planète grisée et verrouillée (« Bientôt »),
-// sauf pour le professeur quand un aperçu existe : la planète garde ses couleurs (« En préparation »).
-// Le professeur peut ouvrir l'aperçu d'un module en préparation (champ « apercu »).
+// Module « actif » : planète en couleurs, cliquable. Les autres n'apparaissent pas chez les élèves ; le professeur les voit
+// toujours : en couleurs et ouvrables quand elles ont un contenu (« Masquée aux élèves »), grisées sinon (« Bientôt »).
 // Le dessin est fait en basse résolution sur un canvas agrandi sans lissage (vrais gros pixels) ; les noms et les
 // liens sont du HTML posé par-dessus (lisibles, accessibles au clavier, jamais coupés).
 import { el } from "./outils.js";
@@ -96,7 +95,10 @@ function dessinerAnneau(cx, x0, y0, r, couleur, devant) {
 }
 
 export function carteStellaire(registre, { prof = false, annee = "3e" } = {}) {
-  const modules = registre.modules.filter((m) => (m.annee || "3e") === annee).slice(0, 12);
+  const modules = registre.modules.filter((m) => (m.annee || "3e") === annee && (prof || m.etat === "actif")).slice(0, 12);
+  const parId = Object.fromEntries(registre.modules.map((m) => [m.id, m]));
+  // Planète affichée la plus proche en remontant la branche (les planètes masquées entre les deux sont sautées)
+  const precedente = (m) => { let p = parId[m.parent]; while (p && !modules.includes(p)) p = parId[p.parent]; return p ? modules.indexOf(p) : -1; };
   const dispos = modules.length ? DISPOS[annee] || DISPO : DISPO_VIDE;
   const conteneur = el("div", { className: "carte-stellaire", id: "carteStellaire" });
   const canvas = el("canvas", { className: "carte-stellaire-fond", "aria-hidden": "true" });
@@ -104,7 +106,7 @@ export function carteStellaire(registre, { prof = false, annee = "3e" } = {}) {
   conteneur.append(canvas, calque);
   if (!modules.length) conteneur.append(el("p", { className: "galaxie-vide" }, "🛠️ Galaxie en construction : ses planètes arrivent bientôt."));
   let dispo = null, minuteur = null, etoiles = [], image = null;
-  const enCouleurs = (m) => m.etat === "actif" || (prof && !!m.apercu);
+  const enCouleurs = (m) => m.etat === "actif" || (prof && !!(m.apercu || m.entree));
 
   function construire() {
     const nouvelle = conteneur.clientWidth && conteneur.clientWidth < 620 ? dispos.etroite : dispos.large;
@@ -131,7 +133,7 @@ export function carteStellaire(registre, { prof = false, annee = "3e" } = {}) {
     // Chemins pointillés : de chaque planète vers celle qui la précède dans sa branche (champ parent ; sinon ordre du registre)
     const centres = modules.map((m, i) => { const p = position(dispo, m, i); return [Math.round(p[0] / 100 * dispo.l), Math.round(p[1] / 100 * dispo.h)]; });
     modules.forEach((m, i) => {
-      const j = m.parent ? modules.findIndex((x) => x.id === m.parent) : (registre.modules.some((x) => x.parent) ? -1 : i - 1);
+      const j = m.parent ? precedente(m) : (registre.modules.some((x) => x.parent) ? -1 : i - 1);
       if (j < 0) return;
       const [ax, ay] = centres[j], [bx, by] = centres[i];
       const n = Math.max(Math.abs(bx - ax), Math.abs(by - ay)) || 1;
@@ -157,10 +159,10 @@ export function carteStellaire(registre, { prof = false, annee = "3e" } = {}) {
     modules.forEach((m, i) => {
       const p = PLANETES[m.id] || { nom: m.titre };
       const actif = m.etat === "actif";
-      const href = actif ? m.entree : (prof && m.apercu ? m.apercu : null);
+      const href = actif ? m.entree : (prof ? m.apercu || m.entree || null : null);
       const etiquette = [
         el("span", { className: "planete-nom" }, m.titre),
-        el("span", { className: "planete-sous" }, actif ? p.nom : (href ? "En préparation (aperçu prof)" : "🔒 Bientôt")),
+        el("span", { className: "planete-sous" }, actif ? p.nom : (href ? "🙈 Masquée aux élèves" : "🔒 Bientôt")),
       ];
       const props = {
         className: "planete" + (actif ? " planete-active" : " planete-verrouillee" + (href ? " planete-apercu" : "")),

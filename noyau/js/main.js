@@ -29,6 +29,7 @@ import { vueEquipage } from "./vues/equipage.js";
 import { vueParchemin } from "./vues/parchemin.js";
 import { vueProjection } from "./vues/projection.js";
 import { boutonCentre } from "./navigation.js";
+import { chargerRegistre, noterChoix } from "./planetes.js";
 
 const racine = document.getElementById("app");
 let vueCourante = null;
@@ -49,6 +50,7 @@ export const contexte = {
     u.activites = r.activites || {};
     u.essaisMax = r.essaisMax || 0;
     u.remediation = r.remediation || [];
+    if (r.planetes !== undefined) u.planetes = r.planetes;
     session.set(u);
   },
   naviguer(hash) { location.hash = hash; },
@@ -88,10 +90,10 @@ async function vueTheorie(mod, param, id) {
   return vueAccueil(ctx, { titre: mod.titre, sansRaccourcis: true, album: mod.app, lien: (e) => e.type === "sommatif" ? "#/sommatif" : `${mod.route}/${e.type === "lecon" ? "lecon" : "exercice"}/${e.id}` });
 }
 
-// Un module « masque » (modules/modules.json) n'est ouvert qu'au professeur, pour la préparation.
+// Une planète masquée (choix du professeur, voir planetes.js) n'est ouverte qu'au professeur, pour la préparation.
 async function moduleOuvert(id, u) {
   if (u.role === "prof") return true;
-  const reg = await chargerJson("modules/modules.json").catch(() => null);
+  const reg = await chargerRegistre().catch(() => null);
   const m = reg && reg.modules.find((x) => x.id === id);
   return !!m && m.etat === "actif";
 }
@@ -206,7 +208,10 @@ setInterval(() => {
 function verifierSession() {
   const u = session.get();
   if (!u || garde.epreuve) return;
-  appeler("session", {}, { essais: 1 }).catch(() => {});
+  appeler("session", {}, { essais: 1 }).then((r) => {
+    // Le professeur vient d'ouvrir ou de masquer une planète : la carte stellaire se met à jour (sans couper une activité en cours).
+    if (noterChoix(r.planetes) && ["", "accueil"].includes((location.hash || "").split("/")[1] || "")) route();
+  }).catch(() => {});
 }
 setInterval(verifierSession, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierSession(); });
@@ -250,7 +255,7 @@ function vueConnexion() {
       fileEnvoi.rattacher(r.idLocal, r.jeton);
       champ.value = "";
       sessionStorage.setItem(CLE_ACTIVITE, String(Date.now()));
-      session.set({ jeton: r.jeton, idLocal: r.idLocal, role: r.role, prenom: r.prenom, nom: r.nom, classe: r.classe, progression: r.progression || {}, activites: r.activites || {}, essaisMax: r.essaisMax || 0, remediation: r.remediation || [] });
+      session.set({ jeton: r.jeton, idLocal: r.idLocal, role: r.role, prenom: r.prenom, nom: r.nom, classe: r.classe, progression: r.progression || {}, activites: r.activites || {}, essaisMax: r.essaisMax || 0, remediation: r.remediation || [], planetes: r.planetes });
       fileEnvoi.relancer(); // envois restés en attente sur ce PC lors d'une session précédente
       const cible = r.role === "prof" ? "#/prof" : "#/accueil";
       if (location.hash === cible) route(); else location.hash = cible;
@@ -298,6 +303,8 @@ async function choisirAmbiance(u, chemin, param, param2) {
 }
 
 const ROUTES_TABLEUR = new Set(["tableur", "lecon", "exercice", "sommatif", "resultats", "album", "defi"]);
+// Pages fermées quand la planète Tableur est masquée (l'épreuve et les résultats servent à toutes les planètes : toujours ouverts).
+const ROUTES_PLANETE_TABLEUR = new Set(["tableur", "lecon", "exercice", "album", "defi"]);
 let cheminPrecedent = null;
 let jeton = 0;
 async function route() {
@@ -314,7 +321,7 @@ async function route() {
   // L'album (lien de l'en-tête) appartient au module Tableur : pas sur le menu de départ.
   document.body.dataset.vue = chemin || "accueil";
   // Écran de lancement quand on ENTRE dans le parcours tableur (depuis le menu ou au chargement), pas en y naviguant.
-  if (u && chemin === "tableur" && !ROUTES_TABLEUR.has(cheminPrecedent)) afficherLancement("tableur");
+  if (u && chemin === "tableur" && await moduleOuvert("tableur", u) && !ROUTES_TABLEUR.has(cheminPrecedent)) afficherLancement("tableur");
   if (u && chemin === "web" && !param && cheminPrecedent !== "web" && await moduleOuvert("html-css", u)) afficherLancement("html-css");
   if (u && MODULES_THEORIE[chemin] && !param && cheminPrecedent !== chemin && await moduleOuvert(chemin, u)) afficherLancement(chemin);
   cheminPrecedent = chemin;
@@ -322,6 +329,7 @@ async function route() {
   try {
     if (chemin === "donnees") vueCourante = vueDonnees();
     else if (!u) vueCourante = vueConnexion();
+    else if (ROUTES_PLANETE_TABLEUR.has(chemin) && !(await moduleOuvert("tableur", u))) vueCourante = await vuePortail(contexte);
     else if (chemin === "lecon") vueCourante = await vueLecon(param, contexte);
     else if (chemin === "exercice") vueCourante = await vueExercice(param, contexte);
     else if (chemin === "sommatif") vueCourante = await vueSommatif(contexte);

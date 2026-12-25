@@ -3,6 +3,7 @@
 import { appeler } from "./api.js";
 import { session } from "./session.js";
 import { el, notifier } from "./outils.js";
+import { choixPlanetes } from "./planetes.js";
 
 let etat = null;
 const abonnes = new Set();
@@ -100,7 +101,9 @@ export function lienAlbum() {
     badge.hidden = !n;
     badge.textContent = String(n);
     lien.title = n ? `${n} booster(s) à ouvrir` : "Mon album de cartes";
-    lien.hidden = !!(etat && (!etat.actif || etat.pause));
+    // Hors d'une planète, le lien mène à l'album du tableur : rien à montrer si le professeur a masqué cette planète.
+    const choix = choixPlanetes();
+    lien.hidden = !!(etat && (!etat.actif || etat.pause)) || (app === "calc" && !!choix && !choix.includes("tableur"));
   };
   const desabonnerAlbum = album.abonner(maj);
   window.addEventListener("hashchange", maj);

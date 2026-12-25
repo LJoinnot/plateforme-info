@@ -38,9 +38,9 @@ function cartesCmd(code, partie) {
 
 /** Progression de chaque album : [{ id, nom, shiny, total }]. */
 function albumsParchemin(code, partieCmd) {
-  var col = collectionDe(code).cartes, parApp = {};
+  var col = collectionDe(code).cartes, parApp = {}, ouvertes = planetesOuvertes(lireConfig());
   CARTES.forEach(function (c) {
-    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0) return;
+    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0 || albumMasque(c.app, ouvertes)) return; // planète masquée par le professeur : ses cartes ne sont pas exigées
     var a = parApp[c.app] || (parApp[c.app] = { id: c.app, nom: NOMS_ALBUMS[c.app] || c.app, shiny: 0, total: 0 });
     a.total++;
     if (col[c.id] && col[c.id].shiny) a.shiny++;
@@ -48,7 +48,7 @@ function albumsParchemin(code, partieCmd) {
   var cmd = cartesCmd(code, partieCmd), nCmd = 0;
   CMD_CARTES.forEach(function (id) { if (cmd[id] && cmd[id].shiny === true) nCmd++; });
   var albums = Object.keys(parApp).map(function (k) { return parApp[k]; });
-  albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
+  if (!albumMasque("cmd", ouvertes)) albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
   return albums;
 }
 
@@ -60,9 +60,9 @@ function verifierParchemin(u, partieCmd) {
   if (!u || u.role !== "eleve" || parcheminDebloque(u)) return false;
   try {
     var cmd = cartesCmd(u.code, partieCmd);
-    for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
+    if (!albumMasque("cmd", planetesOuvertes(lireConfig()))) for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
     var albums = albumsParchemin(u.code, partieCmd);
-    if (!albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
+    if (!albums.length || !albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
     PropertiesService.getScriptProperties().setProperty(cleParchemin(u.code), new Date().toISOString());
     journaliser("parchemin", u.code, "Parchemin débloqué : toutes les cartes shiny");
     return true;

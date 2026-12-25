@@ -13,7 +13,7 @@
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.8";
+var VERSION_API = "2026-12-26.1";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -198,6 +198,7 @@ var CONFIG_DEFAUT = [
   ["CodeEpreuve", "OUI", "OUI = pour commencer l'épreuve, l'élève tape le code de 4 caractères affiché dans le panneau enseignant ; il change toutes les 3 minutes"],
   ["PublierResultats", "NON", "Ancien réglage (OUI = tout est publié). Remplacé par ResultatsPublies"],
   ["ResultatsPublies", "", "Résultats publiés, épreuve par épreuve et classe par classe (ex. S1:3TTi, S2:*). Réglé depuis le panneau enseignant"],
+  ["PlanetesOuvertes", "", "Planètes visibles des élèves (identifiants séparés par des virgules ; vide = réglage du site, aucune = tout est masqué). Réglé depuis le panneau enseignant"],
   ["PenaliteIndice", "0.5", "Points retirés quand un élève débloque un indice au formatif"],
   ["EssaisMaxFormatif", "5", "Nombre d'essais permis par formatif (0 = illimité). Le panneau enseignant peut en accorder d'autres à un élève"],
   ["BoostersActifs", "OUI", "OUI = les entraînements et formatifs réussis rapportent des boosters de cartes à collectionner"],
@@ -262,7 +263,7 @@ var ACTIONS = {
   "connexion": actionConnexion,
   "deconnexion": actionDeconnexion,
   // Vérification légère (toutes les minutes) : une session coupée ailleurs se voit tout de suite, sans lire le classeur.
-  "session": function (r) { exigerEleve(r); return { ok: true }; },
+  "session": function (r) { exigerEleve(r); return { ok: true, planetes: planetesOuvertes(lireConfig()) }; },
   "formatif.soumettre": actionFormatifSoumettre,
   "formatif.indice": actionFormatifIndice,
   "progression.enregistrer": actionProgressionEnregistrer,
@@ -637,6 +638,23 @@ function actionAdminPublication(req) {
   });
 }
 
+// Planètes (modules) que le professeur met à disposition des élèves : identifiants de modules/modules.json.
+// null = aucun choix enregistré : le site applique l'état de son registre.
+function planetesOuvertes(cfg) {
+  var v = String(cfg.PlanetesOuvertes === undefined ? "" : cfg.PlanetesOuvertes).trim();
+  if (!v) return null;
+  if (/^aucune$/i.test(v)) return [];
+  return v.toLowerCase().split(/[,;\s]+/).filter(function (x) { return /^[a-z0-9-]+$/.test(x); });
+}
+// Album de cartes de chaque planète (préfixe des exercices).
+var ALBUM_PLANETE = { clavier: "cla", materiel: "mat", logiciels: "log", cmd: "cmd", "traitement-texte": "txt", tableur: "calc", presentations: "dia", "html-css": "web",
+  blocs: "blo", "python-editeur": "mpy", python: "pyt", securite: "sec", csharp: "csh", unity: "uni", reseau: "res", poo: "poo" };
+/** L'album appartient-il à une planète que le professeur a masquée ? (false tant qu'aucun choix n'est enregistré) */
+function albumMasque(app, ouvertes) {
+  if (!ouvertes) return false;
+  return Object.keys(ALBUM_PLANETE).some(function (id) { return ALBUM_PLANETE[id] === app && ouvertes.indexOf(id) < 0; });
+}
+
 function finSommatif(cfg) {
   if (!cfg.FinSommatif) return null;
   var fin = cfg.FinSommatif instanceof Date ? cfg.FinSommatif : new Date(cfg.FinSommatif);
@@ -836,7 +854,7 @@ function formaterCode(c) { return c.length === 8 ? c.slice(0, 4) + "-" + c.slice
 // ============================================================================
 function actionConnexion(req) {
   var u = req.jeton && !req.code ? exigerEleve({ jeton: req.jeton, poste: req.poste, action: "rafraichir" }) : exigerEleve(req);
-  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe };
+  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe, planetes: planetesOuvertes(lireConfig()) };
   // Nouvelle connexion avec le code : nouveau jeton. Rafraîchissement avec le jeton : on garde le même.
   if (!u.jeton) { reponse.jeton = ouvrirSession(u, req); reponse.idLocal = idLocalPour(u.code); }
   if (u.role === "eleve") { reponse.progression = progressionFormatif(u.code); reponse.activites = progressionActivites(u.code); reponse.essaisMax = parseInt(lireConfig().EssaisMaxFormatif, 10) || 0; reponse.remediation = remediationEleve(u.code); }
@@ -1564,6 +1582,7 @@ function actionAdminEtat(req) {
       PublierResultats: String(cfg.PublierResultats || "NON"),
       ResultatsPublies: publications(cfg),
       UrlSite: String(cfg.UrlSite || ""),
+      PlanetesOuvertes: planetesOuvertes(cfg),
       EssaisMaxFormatif: String(cfg.EssaisMaxFormatif === undefined ? "5" : cfg.EssaisMaxFormatif),
     },
     formatifs: Object.keys(FORMATIFS).map(function (k) { return { id: k, titre: FORMATIFS[k].titre }; }),
@@ -1827,7 +1846,7 @@ function purgerDonnees() {
 
 function actionAdminConfig(req) {
   exigerProf(req);
-  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1 };
+  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1, PlanetesOuvertes: 1 };
   var changements = req.changements || {};
   var cfg = lireConfig();
   var ouvrir = changements.EtatSommatif !== undefined && String(changements.EtatSommatif).toUpperCase() === "OUVERT";
@@ -1847,6 +1866,10 @@ function actionAdminConfig(req) {
       if (k === "PublierResultats" || k === "CodeEpreuve") v = String(v).toUpperCase() === "OUI" ? "OUI" : "NON";
       if (k === "SommatifActif" && !SOMMATIFS[v]) throw new ErreurUtilisateur("Épreuve inconnue : " + v);
       if (k === "FinSommatif") v = v ? new Date(v) : "";
+      if (k === "PlanetesOuvertes") {
+        if (!Array.isArray(v)) throw new ErreurUtilisateur("Liste de planètes illisible.");
+        v = v.map(String).filter(function (x, i, l) { return /^[a-z0-9-]{2,40}$/.test(x) && l.indexOf(x) === i; }).join(", ") || "aucune";
+      }
       if (k === "EssaisMaxFormatif") v = String(Math.max(0, Math.min(50, parseInt(v, 10) || 0)));
       ecrireConfig(k, v);
     });
