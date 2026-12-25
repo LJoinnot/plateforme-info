@@ -1,0 +1,57 @@
+{
+ "titre": "La grille en losanges",
+ "sections": [
+  {
+   "titre": "Une fausse 3D très efficace",
+   "html": "<p>En isométrique, on dessine tout <strong>de trois quarts</strong>, toujours sous le même angle. Une case devient un <strong>losange deux fois plus large que haut</strong>. Tout reste de la 2D : images, Rigidbody 2D, Collider 2D.</p>"
+  },
+  {
+   "titre": "Préparer les images",
+   "html": "<ul><li>Un sol : un losange de <strong>64 × 32 pixels</strong> (toujours 2 pour 1).</li><li>Un bloc (mur, casier) : un losange avec des côtés, par exemple 64 × 64.</li><li><strong>Pixels Per Unit</strong> = la <strong>largeur</strong> du losange : 64.</li><li><strong>Pivot</strong> : au centre du losange du bas, là où l'objet touche le sol. Il se règle dans le Sprite Editor.</li></ul>"
+  },
+  {
+   "titre": "La Tilemap isométrique",
+   "html": "<ol><li><strong>GameObject &gt; 2D Object &gt; Tilemap &gt; Isometric</strong>.</li><li>Vérifie le composant <strong>Grid</strong> : Cell Size <strong>x = 1, y = 0,5</strong>.</li><li>Dans la Tile Palette, crée une palette de type <strong>Isometric</strong>, avec le même Cell Size.</li><li>Peins une Tilemap Sol, puis une Tilemap Murs. Sur Murs, règle le <strong>Tilemap Renderer &gt; Mode : Individual</strong> : chaque mur peut alors passer devant ou derrière le joueur.</li></ol>"
+  },
+  {
+   "titre": "De la case à la position",
+   "html": "<figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 350\" role=\"img\" aria-label=\"Grille isométrique : colonnes et lignes\"><rect width=\"760\" height=\"350\" rx=\"10\" fill=\"#0b1628\"/><g id=\"cases\"><polygon points=\"380,298 436,270 380,242 324,270\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"380\" y=\"275\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">0,0</text><polygon points=\"324,270 380,242 324,214 268,242\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"324\" y=\"247\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">0,1</text><polygon points=\"268,242 324,214 268,186 212,214\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"268\" y=\"219\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">0,2</text><polygon points=\"212,214 268,186 212,158 156,186\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"212\" y=\"191\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">0,3</text><polygon points=\"436,270 492,242 436,214 380,242\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"436\" y=\"247\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">1,0</text><polygon points=\"380,242 436,214 380,186 324,214\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"380\" y=\"219\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">1,1</text><polygon points=\"324,214 380,186 324,158 268,186\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"324\" y=\"191\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">1,2</text><polygon points=\"268,186 324,158 268,130 212,158\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"268\" y=\"163\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">1,3</text><polygon points=\"492,242 548,214 492,186 436,214\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"492\" y=\"219\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">2,0</text><polygon points=\"436,214 492,186 436,158 380,186\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"436\" y=\"191\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">2,1</text><polygon points=\"380,186 436,158 380,130 324,158\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"380\" y=\"163\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">2,2</text><polygon points=\"324,158 380,130 324,102 268,130\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"324\" y=\"135\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">2,3</text><polygon points=\"548,214 604,186 548,158 492,186\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"548\" y=\"191\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">3,0</text><polygon points=\"492,186 548,158 492,130 436,158\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"492\" y=\"163\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">3,1</text><polygon points=\"436,158 492,130 436,102 380,130\" fill=\"#1e3a5f\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"436\" y=\"135\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">3,2</text><polygon points=\"380,130 436,102 380,74 324,102\" fill=\"#264b78\" stroke=\"#0b1628\" stroke-width=\"1.5\"/><text x=\"380\" y=\"107\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">3,3</text></g><g id=\"ax-col\"><path d=\"M440 300L620 210\" stroke=\"#fb923c\" stroke-width=\"4\"/><path d=\"M632 204l-17 1 8 14z\" fill=\"#fb923c\"/><text x=\"612\" y=\"262\" fill=\"#fdba74\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">colonne +1 :</text><text x=\"612\" y=\"282\" fill=\"#fdba74\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">x + 0,5 &#160; y + 0,25</text></g><g id=\"ax-lig\"><path d=\"M320 300L140 210\" stroke=\"#4ade80\" stroke-width=\"4\"/><path d=\"M128 204l17 1-8 14z\" fill=\"#4ade80\"/><text x=\"146\" y=\"262\" fill=\"#86efac\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">ligne +1 :</text><text x=\"146\" y=\"282\" fill=\"#86efac\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">x − 0,5 &#160; y + 0,25</text></g><g id=\"origine\"><circle cx=\"380\" cy=\"270\" r=\"26\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3\"/><text x=\"380\" y=\"336\" fill=\"#fde047\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">case 0,0 = position (0 ; 0)</text></g></svg>\n</figure><p>Pour poser un objet sur la case (colonne, ligne) :</p><pre class=\"code-lecon\"><code>float x = (colonne - ligne) * 0.5f;\nfloat y = (colonne + ligne) * 0.25f;</code></pre><p>Exemple : la case (3, 1) est en x = (3 − 1) × 0,5 = <strong>1</strong> et y = (3 + 1) × 0,25 = <strong>1</strong>. Le script du kit fait le calcul dans les deux sens :</p><div class=\"code-kit\" data-fichier=\"GrilleIso.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\n\n// PISTE 2D ISO : passer d'une case (colonne, ligne) à une position dans la scène, et l'inverse.\n// Cases de 1 de large sur 0,5 de haut. Rien à poser sur un objet : appelle GrilleIso.VersMonde(3, 2).\npublic static class GrilleIso\n{\n    public static Vector2 VersMonde(int colonne, int ligne)\n    {\n        float x = (colonne - ligne) * 0.5f;\n        float y = (colonne + ligne) * 0.25f;\n        return new Vector2(x, y);\n    }\n\n    public static Vector2Int VersCase(Vector2 position)\n    {\n        int colonne = Mathf.RoundToInt(position.x + position.y * 2f);\n        int ligne = Mathf.RoundToInt(position.y * 2f - position.x);\n        return new Vector2Int(colonne, ligne);\n    }\n}</code></pre></div>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Compter les cases",
+  "fichier": "medias/grille-iso.svg",
+  "etapes": [
+   {
+    "texte": "La case (0, 0) est au point de départ : position (0 ; 0).",
+    "allumer": [
+     "#origine"
+    ],
+    "pause": 3800
+   },
+   {
+    "texte": "Une colonne de plus : on part vers la droite ET un peu vers le haut.",
+    "allumer": [
+     "#ax-col"
+    ],
+    "pause": 4500
+   },
+   {
+    "texte": "Une ligne de plus : on part vers la gauche ET un peu vers le haut.",
+    "allumer": [
+     "#ax-lig"
+    ],
+    "pause": 4500
+   },
+   {
+    "texte": "Case (3, 1) : trois fois la flèche orange, une fois la verte. Donc x = 1 et y = 1.",
+    "allumer": [
+     "#ax-col",
+     "#ax-lig"
+    ],
+    "pause": 5000
+   }
+  ]
+ }
+}

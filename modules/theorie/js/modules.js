@@ -14,8 +14,17 @@ export const MODULES_THEORIE = {
   "python-editeur": { id: "python-editeur", app: "mpy", route: "#/python-editeur", titre: "Python de l'éditeur", contenu: "modules/programmation/contenu/python-editeur/", ambiance: "python-editeur" },
   python: { id: "python", app: "pyt", route: "#/python", titre: "Python", contenu: "modules/programmation/contenu/python/", ambiance: "python" },
   securite: { id: "securite", app: "sec", route: "#/securite", titre: "Sécurité", contenu: "modules/securite/contenu/", ambiance: "securite" },
+  // Galaxie des 5e : C# des bases aux tableaux à deux dimensions et aux méthodes ; activité « programme » (langage « csharp ») :
+  // éditeur, console et pas à pas (modules/programmation/js/atelier-csharp.js), corrigés par le moteur partagé AstroCsharp.
+  csharp: { id: "csharp", app: "csh", route: "#/csharp", titre: "C#", contenu: "modules/programmation/contenu/csharp/", ambiance: "csharp" },
   // Galaxie des 6e : réseau (vocabulaire, topologies, adressage, modèles, câbles, routage, dépannage) ; activité « reseau » : simulateur
   // AstroRéseau (modules/reseau/js/astroreseau.js), corrigé par le moteur partagé AstroReseau.
   reseau: { id: "reseau", app: "res", route: "#/reseau", titre: "Réseau", contenu: "modules/reseau/contenu/", ambiance: "reseau" },
+  // Galaxie des 6e : programmation orientée objet en C# (UAA 14) ; même atelier que « csharp » avec l'option « objets » : mémoire,
+  // diagramme de classes et arène (modules/programmation/js/objets.js).
+  poo: { id: "poo", app: "poo", route: "#/poo", titre: "Programmation orientée objet", contenu: "modules/programmation/contenu/poo/", ambiance: "poo" },
+  // Galaxie des 5e : kit de survie pour un projet de jeu en C# (2D, 3D ou 2D isométrique) qui se passe dans l'école. Ni formatif ni sommatif.
+  // Activité « scene » : mini-éditeur AstroStudio (modules/unity/js/astrostudio.js), corrigé par le moteur de jeu simulé AstroMoteur.
+  unity: { id: "unity", app: "uni", route: "#/unity", titre: "Unity : kit de survie", contenu: "modules/unity/contenu/", ambiance: "unity", css: "modules/unity/css/astrostudio.css" },
 };
 export const moduleParApp = (app) => Object.values(MODULES_THEORIE).find((m) => m.app === app) || null;

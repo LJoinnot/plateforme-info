@@ -4,7 +4,7 @@
   {
    "id": "res-01",
    "titre": "Réseau 1 — Qu'est-ce qu'un réseau ?",
-   "description": "À quoi sert un réseau, LAN, WAN, Internet, client-serveur, les équipements et les supports.",
+   "description": "À quoi sert un réseau, LAN, VLAN, MAN, WAN, Internet, client-serveur ou pair-à-pair, les équipements, la carte réseau et les supports.",
    "etapes": [
     {
      "id": "res-01-l1",
@@ -20,6 +20,11 @@
      "id": "res-01-e2",
      "type": "entrainement",
      "titre": "Mon premier réseau local"
+    },
+    {
+     "id": "res-01-e3",
+     "type": "entrainement",
+     "titre": "💰 Mission budget : la salle de classe"
     },
     {
      "id": "res-01-f1",
@@ -54,6 +59,11 @@
      "titre": "L'étoile étendue"
     },
     {
+     "id": "res-02-e4",
+     "type": "entrainement",
+     "titre": "☄️ La pluie de météores"
+    },
+    {
      "id": "res-02-f1",
      "type": "formatif",
      "titre": "Formatif : le réseau qui ne tombe jamais"
@@ -63,7 +73,7 @@
   {
    "id": "res-03",
    "titre": "Réseau 3 — Binaire et adresses IP",
-   "description": "Bits et octets, conversions, adresse IPv4, masque, adresse de réseau et de diffusion, adresses privées, MAC.",
+   "description": "Bits et octets, conversions, ET logique (algèbre de Boole), adresse IPv4, masque, étendue des adresses, adresses privées.",
    "etapes": [
     {
      "id": "res-03-l1",
@@ -74,6 +84,11 @@
      "id": "res-03-l2",
      "type": "lecon",
      "titre": "L'adresse IP et le masque"
+    },
+    {
+     "id": "res-03-l3",
+     "type": "lecon",
+     "titre": "L'algèbre de Boole : le ET logique"
     },
     {
      "id": "res-03-e1",
@@ -89,6 +104,16 @@
      "id": "res-03-e3",
      "type": "entrainement",
      "titre": "Adresser un réseau"
+    },
+    {
+     "id": "res-03-e4",
+     "type": "entrainement",
+     "titre": "🔒 Le cadenas binaire"
+    },
+    {
+     "id": "res-03-e5",
+     "type": "entrainement",
+     "titre": "Le ET logique et l'étendue des adresses"
     },
     {
      "id": "res-03-f1",
@@ -118,6 +143,11 @@
      "titre": "Protocoles et ports"
     },
     {
+     "id": "res-04-e3",
+     "type": "entrainement",
+     "titre": "Le passeport des protocoles"
+    },
+    {
      "id": "res-04-f1",
      "type": "formatif",
      "titre": "Formatif : le voyage d'un message"
@@ -127,7 +157,7 @@
   {
    "id": "res-05",
    "titre": "Réseau 5 — Câbles, Wi-Fi et commutation",
-   "description": "Paire torsadée, RJ45, câble droit ou croisé, fibre, Wi-Fi, hub et switch, adresses MAC.",
+   "description": "Paire torsadée, RJ45, câble droit ou croisé, fibre, Wi-Fi, hub et switch, adresses MAC, table de commutation.",
    "etapes": [
     {
      "id": "res-05-l1",
@@ -148,6 +178,16 @@
      "id": "res-05-e3",
      "type": "entrainement",
      "titre": "Ajouter du Wi-Fi"
+    },
+    {
+     "id": "res-05-e4",
+     "type": "entrainement",
+     "titre": "🔧 L'atelier de sertissage"
+    },
+    {
+     "id": "res-05-e5",
+     "type": "entrainement",
+     "titre": "📒 Le switch apprend"
     },
     {
      "id": "res-05-f1",
@@ -187,6 +227,16 @@
      "titre": "La station en panne"
     },
     {
+     "id": "res-06-e4",
+     "type": "entrainement",
+     "titre": "🏁 La course du paquet"
+    },
+    {
+     "id": "res-06-e5",
+     "type": "entrainement",
+     "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)"
+    },
+    {
      "id": "res-06-f1",
      "type": "formatif",
      "titre": "Formatif : l'équipe de dépannage"
@@ -194,14 +244,66 @@
    ]
   },
   {
+   "id": "res-07",
+   "titre": "Réseau 7 — VLAN et commutateur administrable",
+   "description": "Découper un réseau local en VLAN, ports d'accès et trunk, administrer et sécuriser un switch, relier les VLAN par un routeur.",
+   "etapes": [
+    {
+     "id": "res-07-l1",
+     "type": "lecon",
+     "titre": "Plusieurs réseaux dans un seul switch"
+    },
+    {
+     "id": "res-07-e1",
+     "type": "entrainement",
+     "titre": "Le vocabulaire des VLAN"
+    },
+    {
+     "id": "res-07-e2",
+     "type": "entrainement",
+     "titre": "Élèves d'un côté, professeurs de l'autre"
+    },
+    {
+     "id": "res-07-e3",
+     "type": "entrainement",
+     "titre": "Deux étages, un trunk"
+    },
+    {
+     "id": "res-07-e4",
+     "type": "entrainement",
+     "titre": "🛡️ Verrouiller le switch"
+    },
+    {
+     "id": "res-07-e5",
+     "type": "entrainement",
+     "titre": "Le plan des VLAN"
+    },
+    {
+     "id": "res-07-e6",
+     "type": "entrainement",
+     "titre": "⭐ Défi : relier les VLAN"
+    },
+    {
+     "id": "res-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : le réseau du lycée orbital"
+    }
+   ]
+  },
+  {
    "id": "res-eval",
    "titre": "Évaluation — Réseau",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Les sommatifs, ouverts par ton professeur : le premier sur les bases, le second sur la mise en place complète d'un réseau local (VLAN compris).",
    "etapes": [
     {
      "id": "res-eval-s1",
      "type": "sommatif",
-     "titre": "Évaluation sommative : le réseau de la base lunaire"
+     "titre": "Évaluation sommative 1 : le réseau de la base lunaire"
+    },
+    {
+     "id": "res-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : mettre en place le réseau du campus orbital"
     }
    ]
   }

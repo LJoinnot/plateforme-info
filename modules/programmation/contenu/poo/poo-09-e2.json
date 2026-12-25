@@ -1,0 +1,127 @@
+{
+ "titre": "Le banc d'essai",
+ "enonce": "<p>Un bon testeur cherche à casser le code. Un bon développeur le range ensuite.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Le prix d'entrée : gratuit avant 6 ans, 5 € de 6 à 17 ans, 9 € à partir de 18 ans. Associe chaque âge testé au résultat attendu.",
+   "gauche": [
+    "5",
+    "6",
+    "18",
+    "-3"
+   ],
+   "droite": [
+    "0 €",
+    "5 €",
+    "9 €",
+    "refusé"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pour cette règle, quels sont les tests les plus utiles ?",
+   "choix": [
+    "7, 8, 9 et 10",
+    "5, 6, 17 et 18",
+    "30, 40, 50 et 60",
+    "Un seul : 12"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris au moins quatre tests de la classe Compte avec Verifier (un normal, un à la limite, un trop grand, un négatif). Ils doivent révéler le bogue caché de Retirer… puis répare-le : aucun ❌ à la fin.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "structure",
+     "message": "Écris au moins quatre appels à Verifier.",
+     "contient": "appel:Verifier",
+     "min": 4
+    },
+    {
+     "type": "test",
+     "message": "Un retrait négatif augmente encore le solde, ou le retrait complet est refusé.",
+     "code": "Compte c = new Compte(50); Console.WriteLine(c.Retirer(-10)); Console.WriteLine(c.Solde); Console.WriteLine(c.Retirer(50)); Console.WriteLine(c.Solde);",
+     "attendu": [
+      "False",
+      "50",
+      "True",
+      "0"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) && c.Solde == 30);\n// tes tests ici\n\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n\n    public bool Retirer(int montant)\n    {\n        if (montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n}\n",
+   "astuce": "Quel montant ferait GAGNER de l'argent à celui qui retire ?",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Range ce code sans changer son comportement : la règle « entre 0 et 100 » est recopiée partout. Garde l'écriture de Math.Min UNE seule fois dans tout le programme.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Le comportement a changé : compare avec la version de départ.",
+     "code": "Jauge j = new Jauge(); j.Soigner(30); Console.WriteLine(j.Niveau); j.Soigner(500); Console.WriteLine(j.Niveau); j.Blesser(40); Console.WriteLine(j.Niveau); j.Blesser(999); Console.WriteLine(j.Niveau); j.Fixer(-4); Console.WriteLine(j.Niveau); j.Fixer(70); Console.WriteLine(j.Niveau);",
+     "attendu": [
+      "80",
+      "100",
+      "60",
+      "0",
+      "0",
+      "70"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Math.Min ne doit être écrit qu'une seule fois.",
+     "contient": "appel:Math.Min",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "points": 2,
+   "depart": "class Jauge\n{\n    private int niveau = 50;\n    public int Niveau { get { return niveau; } }\n\n    public void Soigner(int n)\n    {\n        niveau += n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Blesser(int n)\n    {\n        niveau -= n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Fixer(int n)\n    {\n        niveau = n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n}\n",
+   "astuce": "Un set privé, ou une méthode privée Borner().",
+   "objets": true
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "La méthode du débogueur : remets dans l'ordre.",
+   "elements": [
+    "Avancer pas à pas et comparer avec l'attendu",
+    "Relancer TOUS les tests",
+    "Reproduire le problème avec le plus petit cas",
+    "Corriger",
+    "Trouver la première valeur fausse"
+   ],
+   "ordre": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "titre": "Les fenêtres de l'éditeur",
+ "sections": [
+  {
+   "titre": "Six fenêtres à connaître",
+   "html": "<figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 400\" role=\"img\" aria-label=\"Les fenêtres de l'éditeur\"><rect width=\"800\" height=\"400\" rx=\"10\" fill=\"#0b1628\"/><g id=\"barre\"><rect x=\"10\" y=\"10\" width=\"780\" height=\"30\" rx=\"4\" fill=\"#23272f\" stroke=\"#14171c\" stroke-width=\"2\" /><polygon points=\"385,18 385,33 398,25\" fill=\"#4ade80\" stroke=\"none\" stroke-width=\"1.5\"/><rect x=\"408\" y=\"18\" width=\"4\" height=\"14\" rx=\"1\" fill=\"#e2e8f0\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"415\" y=\"18\" width=\"4\" height=\"14\" rx=\"1\" fill=\"#e2e8f0\" stroke=\"none\" stroke-width=\"2\" /></g><g id=\"hier\"><rect x=\"10\" y=\"46\" width=\"150\" height=\"214\" rx=\"4\" fill=\"#2d323c\" stroke=\"#14171c\" stroke-width=\"2\" /><rect x=\"10\" y=\"46\" width=\"150\" height=\"24\" rx=\"4\" fill=\"#3b4250\" stroke=\"none\" stroke-width=\"2\" /><text x=\"20\" y=\"63\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Hierarchy</text><text x=\"24\" y=\"92\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">▾ Couloir</text><text x=\"24\" y=\"116\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Main Camera</text><text x=\"24\" y=\"140\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">▾ Casiers</text><text x=\"38\" y=\"164\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Casier 1</text><text x=\"38\" y=\"188\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Casier 2</text><text x=\"24\" y=\"212\" fill=\"#cbd5e1\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Joueur</text></g><g id=\"scene\"><rect x=\"166\" y=\"46\" width=\"420\" height=\"214\" rx=\"4\" fill=\"#2d323c\" stroke=\"#14171c\" stroke-width=\"2\" /><rect x=\"166\" y=\"46\" width=\"420\" height=\"24\" rx=\"4\" fill=\"#3b4250\" stroke=\"none\" stroke-width=\"2\" /><text x=\"176\" y=\"63\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Scene &#160; Game</text><rect x=\"172\" y=\"74\" width=\"408\" height=\"180\" rx=\"2\" fill=\"#1e293b\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"172\" y=\"214\" width=\"408\" height=\"40\" rx=\"0\" fill=\"#64748b\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"210\" y=\"144\" width=\"34\" height=\"70\" rx=\"6\" fill=\"#60a5fa\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"248\" y=\"144\" width=\"34\" height=\"70\" rx=\"6\" fill=\"#60a5fa\" stroke=\"none\" stroke-width=\"2\" /><rect x=\"480\" y=\"124\" width=\"46\" height=\"90\" rx=\"6\" fill=\"#b45309\" stroke=\"none\" stroke-width=\"2\" /><circle cx=\"380\" cy=\"156\" r=\"12\" fill=\"#fcd9b6\"/><rect x=\"369\" y=\"168\" width=\"22\" height=\"46\" rx=\"6\" fill=\"#38bdf8\" stroke=\"none\" stroke-width=\"2\" /><path d=\"M380 190h40M380 190v-40\" stroke=\"#fb923c\" stroke-width=\"3\"/></g><g id=\"insp\"><rect x=\"592\" y=\"46\" width=\"198\" height=\"344\" rx=\"4\" fill=\"#2d323c\" stroke=\"#14171c\" stroke-width=\"2\" /><rect x=\"592\" y=\"46\" width=\"198\" height=\"24\" rx=\"4\" fill=\"#3b4250\" stroke=\"none\" stroke-width=\"2\" /><text x=\"602\" y=\"63\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Inspector</text><text x=\"604\" y=\"92\" fill=\"#f1f5f9\" font-size=\"14\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">☑ Joueur</text><rect x=\"600\" y=\"104\" width=\"182\" height=\"60\" rx=\"4\" fill=\"#23272f\" stroke=\"#414958\" stroke-width=\"2\" /><text x=\"610\" y=\"124\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Transform</text><text x=\"610\" y=\"146\" fill=\"#a5b4c8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Position X 3 &#160; Y 1</text><rect x=\"600\" y=\"172\" width=\"182\" height=\"60\" rx=\"4\" fill=\"#23272f\" stroke=\"#414958\" stroke-width=\"2\" /><text x=\"610\" y=\"192\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Sprite Renderer</text><text x=\"610\" y=\"214\" fill=\"#a5b4c8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Sprite : eleve</text><rect x=\"600\" y=\"240\" width=\"182\" height=\"60\" rx=\"4\" fill=\"#23272f\" stroke=\"#414958\" stroke-width=\"2\" /><text x=\"610\" y=\"260\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Rigidbody 2D</text><text x=\"610\" y=\"282\" fill=\"#a5b4c8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Gravity Scale : 0</text><rect x=\"600\" y=\"308\" width=\"182\" height=\"60\" rx=\"4\" fill=\"#23272f\" stroke=\"#414958\" stroke-width=\"2\" /><text x=\"610\" y=\"328\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Joueur (Script)</text><text x=\"610\" y=\"350\" fill=\"#a5b4c8\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Vitesse : 4</text></g><g id=\"projet\"><rect x=\"10\" y=\"266\" width=\"330\" height=\"124\" rx=\"4\" fill=\"#2d323c\" stroke=\"#14171c\" stroke-width=\"2\" /><rect x=\"10\" y=\"266\" width=\"330\" height=\"24\" rx=\"4\" fill=\"#3b4250\" stroke=\"none\" stroke-width=\"2\" /><text x=\"20\" y=\"283\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Project</text><rect x=\"24\" y=\"302\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#ca8a04\" stroke=\"none\" stroke-width=\"2\" /><text x=\"47\" y=\"362\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Images</text><rect x=\"86\" y=\"302\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#ca8a04\" stroke=\"none\" stroke-width=\"2\" /><text x=\"109\" y=\"362\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Scenes</text><rect x=\"148\" y=\"302\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#ca8a04\" stroke=\"none\" stroke-width=\"2\" /><text x=\"171\" y=\"362\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Scripts</text><rect x=\"210\" y=\"302\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#ca8a04\" stroke=\"none\" stroke-width=\"2\" /><text x=\"233\" y=\"362\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Prefabs</text><rect x=\"272\" y=\"302\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#ca8a04\" stroke=\"none\" stroke-width=\"2\" /><text x=\"295\" y=\"362\" fill=\"#cbd5e1\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">Sons</text></g><g id=\"console\"><rect x=\"346\" y=\"266\" width=\"240\" height=\"124\" rx=\"4\" fill=\"#2d323c\" stroke=\"#14171c\" stroke-width=\"2\" /><rect x=\"346\" y=\"266\" width=\"240\" height=\"24\" rx=\"4\" fill=\"#3b4250\" stroke=\"none\" stroke-width=\"2\" /><text x=\"356\" y=\"283\" fill=\"#f1f5f9\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Console</text><text x=\"358\" y=\"312\" fill=\"#e2e8f0\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">💬 Bonjour l'école !</text><text x=\"358\" y=\"338\" fill=\"#fca5a5\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">⛔ NullReferenceException</text></g></svg>\n</figure><table><tr><th>Fenêtre</th><th>Elle montre</th></tr><tr><td><strong>Hierarchy</strong></td><td>la liste des objets de la scène ouverte</td></tr><tr><td><strong>Scene</strong></td><td>l'atelier, où tu places les objets</td></tr><tr><td><strong>Game</strong></td><td>ce que verra le joueur, à travers la caméra</td></tr><tr><td><strong>Inspector</strong></td><td>les réglages de l'objet choisi</td></tr><tr><td><strong>Project</strong></td><td>les fichiers du projet</td></tr><tr><td><strong>Console</strong></td><td>les messages et les erreurs : garde-la toujours visible</td></tr></table><p>Une fenêtre a disparu ? <strong>Window &gt; Layouts &gt; Default</strong> remet tout en place.</p>"
+  },
+  {
+   "titre": "Se déplacer dans la vue Scene",
+   "html": "<ul><li><strong>Molette</strong> : zoomer. <strong>Clic molette</strong> : glisser la vue.</li><li><strong>F</strong> : cadrer l'objet choisi (le raccourci qui sauve quand on est perdu).</li><li>En 3D : <strong>clic droit maintenu</strong> + touches de déplacement pour voler dans la scène.</li><li>Les outils : <strong>W</strong> déplacer, <strong>E</strong> tourner, <strong>R</strong> redimensionner. Ce sont les lettres du clavier QWERTY : sur certains postes AZERTY, regarde les infobulles.</li></ul>"
+  },
+  {
+   "titre": "▶ Play : le piège numéro un",
+   "html": "<p>Le bouton <strong>▶ Play</strong> lance le jeu. <strong>Tout ce que tu changes pendant Play est perdu quand tu l'arrêtes !</strong></p><p>Astuce : <strong>Edit &gt; Preferences &gt; Colors &gt; Playmode tint</strong>. Choisis une couleur vive : tout l'éditeur se colore pendant Play, et tu ne te feras plus avoir.</p>"
+  },
+  {
+   "titre": "Enregistrer",
+   "html": "<p><strong>Ctrl + S</strong> enregistre la scène. Une étoile <code>*</code> à côté du nom de la scène veut dire « pas encore enregistré ». Prends l'habitude : Ctrl + S avant chaque Play.</p>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Le tour des fenêtres",
+  "fichier": "medias/editeur.svg",
+  "etapes": [
+   {
+    "texte": "La Hierarchy : tous les objets de la scène. « Joueur » est choisi.",
+    "allumer": [
+     "#hier"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "La vue Scene : ton atelier. Les flèches orange déplacent l'objet.",
+    "allumer": [
+     "#scene"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "L'Inspector : les composants du Joueur et leurs réglages.",
+    "allumer": [
+     "#insp"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "Project : les fichiers, rangés dans des dossiers.",
+    "allumer": [
+     "#projet"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "La Console : une ligne rouge = une erreur. On la lit toujours en premier.",
+    "allumer": [
+     "#console"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "▶ Play lance le jeu. Rappel : les réglages faits pendant Play sont perdus !",
+    "allumer": [
+     "#barre"
+    ],
+    "pause": 4200
+   }
+  ]
+ }
+}

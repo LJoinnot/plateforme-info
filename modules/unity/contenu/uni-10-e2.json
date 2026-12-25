@@ -1,0 +1,451 @@
+{
+ "titre": "Premier niveau en 3D",
+ "enonce": "<p>Piste 3D. La clé est le cube jaune, à gauche. La sortie est verte, derrière la porte.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Il manque :\n1) le tag Cle et Is Trigger sur la Cle\n2) le tag Finish et Is Trigger sur la Sortie\n3) un collider sur la Porte\n4) les deux cas du script Mission\n5) les deux cases de Mission sur le Joueur. Attention : en 3D, tous les colliders sont sans « 2D ».",
+   "vue": "3d",
+   "depart": {
+    "objets": [
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       6,
+       0.2,
+       16
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "mg",
+      "nom": "Mur gauche",
+      "tag": "Untagged",
+      "pos": [
+       -3,
+       1.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.2,
+       3,
+       16
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "md",
+      "nom": "Mur droit",
+      "tag": "Untagged",
+      "pos": [
+       3,
+       1.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.2,
+       3,
+       16
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m1",
+      "nom": "Cloison gauche",
+      "tag": "Untagged",
+      "pos": [
+       -1.75,
+       1.5,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       2.5,
+       3,
+       0.2
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#cbd5e1"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m2",
+      "nom": "Cloison droite",
+      "tag": "Untagged",
+      "pos": [
+       1.75,
+       1.5,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       2.5,
+       3,
+       0.2
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#cbd5e1"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       1.05,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2.1,
+       0.12
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#b45309"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       0,
+       1,
+       -6
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "CharacterController",
+        "rayon": 0.35
+       },
+       {
+        "t": "Script",
+        "nom": "Marcheur",
+        "champs": {}
+       },
+       {
+        "t": "Script",
+        "nom": "Mission",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0.6,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera"
+       }
+      ],
+      "parent": "j",
+      "fixe": true
+     },
+     {
+      "id": "k",
+      "nom": "Cle",
+      "tag": "Untagged",
+      "pos": [
+       -2,
+       0.9,
+       -6
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.35,
+       0.35,
+       0.35
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#facc15"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "s",
+      "nom": "Sortie",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       1,
+       6
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2,
+       0.3
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#22c55e"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "v",
+      "nom": "Victoire",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "TextMeshProUGUI",
+        "texte": "À l'heure en classe !",
+        "couleur": "#facc15"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+     "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "champ",
+     "message": "La case Porte de Mission doit être reliée à la Porte.",
+     "objet": "Joueur",
+     "script": "Mission",
+     "champ": "porte",
+     "vers": "Porte"
+    },
+    {
+     "type": "champ",
+     "message": "La case Victoire de Mission doit être reliée à Victoire.",
+     "objet": "Joueur",
+     "script": "Mission",
+     "champ": "victoire",
+     "vers": "Victoire"
+    },
+    {
+     "type": "joue",
+     "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+     "scenario": {
+      "duree": 0.3,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": false
+      },
+      {
+       "objet": "Porte",
+       "prop": "actif",
+       "val": true
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+     "scenario": {
+      "duree": 6.5,
+      "touches": [
+       {
+        "t": "gauche",
+        "de": 0,
+        "a": 0.7
+       },
+       {
+        "t": "droite",
+        "de": 0.8,
+        "a": 1.5
+       },
+       {
+        "t": "haut",
+        "de": 1.6,
+        "a": 6.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Cle",
+       "detruit": true
+      },
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": true
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Sans la clé, la porte doit rester fermée et solide.",
+     "scenario": {
+      "duree": 6.5,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 6.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": false
+      },
+      {
+       "objet": "Cle",
+       "detruit": false
+      }
+     ]
+    }
+   ],
+   "points": 5,
+   "astuce": "if (autre.CompareTag(\"Cle\")) { … } else if (autre.CompareTag(\"Finish\")) { victoire.SetActive(true); }"
+  }
+ ]
+}

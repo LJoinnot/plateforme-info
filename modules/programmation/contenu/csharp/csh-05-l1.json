@@ -1,0 +1,56 @@
+{
+ "titre": "Répéter tant que : while et do",
+ "sections": [
+  {
+   "titre": "while",
+   "html": "<pre class=\"code-lecon\"><code>int carburant = 3;\nwhile (carburant &gt; 0)\n{\n    Console.WriteLine($\"Réserve : {carburant}\");\n    carburant--;\n}\nConsole.WriteLine(\"Panne sèche !\");</code></pre><p>La condition est testée <strong>avant</strong> chaque tour. Si elle est fausse dès le départ, le bloc n'est jamais exécuté. Quelque chose doit <strong>changer</strong> dans la boucle, sinon elle tourne sans fin.</p>"
+  },
+  {
+   "titre": "do … while",
+   "html": "<pre class=\"code-lecon\"><code>string reponse;\ndo\n{\n    Console.Write(\"Mot de passe ? \");\n    reponse = Console.ReadLine();\n} while (reponse != \"aurora\");</code></pre><p>Ici, le test est à la <strong>fin</strong> : le bloc est exécuté <strong>au moins une fois</strong>. Parfait pour redemander une saisie. Attention au point-virgule après <code>while (…)</code>, obligatoire dans ce cas.</p>"
+  },
+  {
+   "titre": "Vérifier une saisie",
+   "html": "<pre class=\"code-lecon\"><code>int age;\nConsole.Write(\"Âge ? \");\nwhile (!int.TryParse(Console.ReadLine(), out age) || age &lt; 0)\n{\n    Console.Write(\"Un nombre positif, s'il te plaît : \");\n}</code></pre><p><code>TryParse</code> répond false si ce n'est pas un nombre : on redemande jusqu'à ce que la réponse soit valable. Le programme ne plante plus jamais.</p>"
+  },
+  {
+   "titre": "Compteur, accumulateur, sentinelle",
+   "html": "<ul><li><strong>Compteur</strong> : part de 0, <code>n++</code> à chaque trouvaille.</li><li><strong>Accumulateur</strong> : part de 0, <code>total += valeur</code>.</li><li><strong>Sentinelle</strong> : une valeur spéciale qui dit « stop » (0, « fin »…).</li></ul><pre class=\"code-lecon\"><code>int total = 0;\nint n = int.Parse(Console.ReadLine());\nwhile (n != 0)\n{\n    total += n;\n    n = int.Parse(Console.ReadLine());\n}</code></pre>"
+  },
+  {
+   "titre": "Le hasard",
+   "html": "<pre class=\"code-lecon\"><code>Random hasard = new Random();\nint de = hasard.Next(1, 7);   // de 1 à 6 : 7 n'est pas compris !</code></pre><p><code>break;</code> sort tout de suite de la boucle ; <code>continue;</code> passe directement au tour suivant.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le nombre mystère",
+  "langage": "csharp",
+  "depart": "int mystere = 42;\nint essai = 0;\nint coups = 0;\nwhile (essai != mystere)\n{\n    Console.Write(\"Ton essai ? \");\n    essai = int.Parse(Console.ReadLine());\n    coups++;\n    if (essai < mystere) Console.WriteLine(\"Plus grand !\");\n    else if (essai > mystere) Console.WriteLine(\"Plus petit !\");\n}\nConsole.WriteLine($\"Trouvé en {coups} coups !\");\n",
+  "etapes": [
+   {
+    "texte": "▶ La boucle continue tant qu'on n'a pas trouvé.",
+    "action": "executer",
+    "pause": 1800
+   },
+   {
+    "texte": "50 ? Trop grand.",
+    "action": "saisie",
+    "valeur": "50",
+    "pause": 1800
+   },
+   {
+    "texte": "25 ? Trop petit.",
+    "action": "saisie",
+    "valeur": "25",
+    "pause": 1800
+   },
+   {
+    "texte": "42 ! La condition devient fausse : on sort de la boucle.",
+    "action": "saisie",
+    "valeur": "42",
+    "pause": 3600
+   }
+  ]
+ }
+}

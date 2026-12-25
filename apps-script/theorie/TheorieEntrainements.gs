@@ -13032,6 +13032,5189 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-01-e1": {
+  "titre": "Afficher dans la console",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La console doit afficher exactement ces deux lignes.",
+      "attendu": [
+       "Bonjour, équipage !",
+       "Décollage dans 3 minutes."
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 3... 2... 1... » sur une ligne, puis « Zéro ! ».",
+      "attendu": [
+       "3... 2... 1...",
+       "Zéro !"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise trois fois Console.Write.",
+      "contient": "appel:Console.Write",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut deux lignes : « Alerte », puis « Tout va bien ».",
+      "attendu": [
+       "Alerte",
+       "Tout va bien"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Change la couleur deux fois : rouge, puis vert.",
+      "contient": "couleur",
+      "min": 2
+     },
+     {
+      "type": "structure",
+      "message": "Termine par Console.ResetColor();",
+      "contient": "appel:Console.ResetColor",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "2",
+     "3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");\nConsole.WriteLine(\"D\");</code></pre>"
+   }
+  ]
+ },
+ "csh-01-e2": {
+  "titre": "Chasse aux erreurs",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Sas fermé » puis « Pression normale ».",
+      "attendu": [
+       "Sas fermé",
+       "Pression normale"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Sas fermé\")\nconsole.WriteLine(\"Pression normale\");\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les trois lignes demandées.",
+      "attendu": [
+       "Cap sur Mars",
+       "Vitesse : 28000 km/h",
+       "Fin"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Cap sur Mars);\nConsole.Writeline(\"Vitesse : 28000 km/h\");\nConsole.WriteLine(\"Fin\";\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Main a démarré ».",
+      "attendu": [
+       "Main a démarré"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Affiche ici : Main a démarré\n    }\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS1002",
+     "CS0103",
+     "CS1010",
+     "CS1513"
+    ],
+    "droite": [
+     "Point-virgule manquant",
+     "Nom inconnu",
+     "Guillemet non fermé",
+     "Accolade } manquante"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "Celle qui a le message le plus long"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-01-e3": {
+  "titre": "Compilé ou interprété ?",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilateur",
+     "Interpréteur"
+    ],
+    "elements": [
+     "Traduit tout le programme avant de le lancer",
+     "Exécute les instructions au fur et à mesure",
+     "Refuse de démarrer s'il reste une erreur de type",
+     "Peut afficher le début avant de tomber sur une faute"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Le moteur d'exécution le traduit pour le processeur",
+     "Le code source est écrit",
+     "Le programme s'exécute",
+     "Le compilateur vérifie tout",
+     "Le code intermédiaire est produit"
+    ],
+    "ordre": [
+     1,
+     3,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Une, puis une erreur",
+     "Aucune : il ne compile pas",
+     "Deux",
+     "Trois"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(troi);</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut Un, Deux, Trois, un par ligne.",
+      "attendu": [
+       "Un",
+       "Deux",
+       "Trois"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(Trois);\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "source code",
+     "compiler",
+     "debugging",
+     "runtime",
+     "IDE"
+    ],
+    "droite": [
+     "code source",
+     "compilateur",
+     "recherche des erreurs",
+     "moteur d'exécution",
+     "environnement de développement"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e1": {
+  "titre": "Déclarer et afficher",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Il faut un int nommé vies qui vaut 3.",
+      "nom": "vies",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un string nommé pilote qui vaut « Lina ».",
+      "nom": "pilote",
+      "valeur": "Lina",
+      "typ": "string"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un double nommé vitesse qui vaut 7.8.",
+      "nom": "vitesse",
+      "valeur": 7.8,
+      "typ": "double"
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La phrase affichée n'est pas la bonne.",
+      "attendu": [
+       "Mars est à 225 millions de km."
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un texte interpolé : $\"…{planete}…\".",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string planete = \"Mars\";\nint distance = 225;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, score doit valoir 300 : (100 + 50) × 2.",
+      "nom": "score",
+      "valeur": 300
+     },
+     {
+      "type": "variable",
+      "message": "À la fin, vies doit valoir 2.",
+      "nom": "vies",
+      "valeur": 2
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Score : 300, vies : 2 ».",
+      "attendu": [
+       "Score : 300, vies : 2"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Affiche les variables, pas des nombres recopiés.",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int score = 100;\nint vies = 3;\n// + 50 points, une vie en moins, puis score doublé\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "int",
+     "double",
+     "string",
+     "bool",
+     "char"
+    ],
+    "elements": [
+     "42",
+     "\"42\"",
+     "4.2",
+     "false",
+     "'4'",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     3,
+     4,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e2": {
+  "titre": "Calculer sans se tromper",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 3,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int a = 17 / 5;</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int b = 17 % 5;</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "heures doit valoir 3.",
+      "nom": "heures",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "reste doit valoir 20.",
+      "nom": "reste",
+      "valeur": 20,
+      "typ": "int"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 3 h 20 min ».",
+      "attendu": [
+       "3 h 20 min"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise % pour trouver les minutes restantes.",
+      "contient": "op:%",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int duree = 200;\nint heures = 0;\nint reste = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Moyenne : 14,5 ».",
+      "attendu": [
+       "Moyenne : 14,5"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "int a = 14;\nint b = 15;\ndouble moyenne = (a + b) / 2;\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 145,20 € ».",
+      "attendu": [
+       "Total : 145,20 €"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Déclare le taux de TVA avec const.",
+      "contient": "const",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Choisis 2 décimales avec :F2.",
+      "contient": "format",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "double prix = 120;\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "10",
+     "9,99",
+     "Une erreur",
+     "9"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-03-e1": {
+  "titre": "Lire et répondre",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « Lina », il faut « Bienvenue à bord, Lina ! ».",
+      "attendu": [
+       "Bienvenue à bord, Lina !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec « Noah », il faut « Bienvenue à bord, Noah ! ».",
+      "attendu": [
+       "Bienvenue à bord, Noah !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noah"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut « 180 secondes ».",
+      "attendu": [
+       "180 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 10, il faut « 600 secondes ».",
+      "attendu": [
+       "600 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "10"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 14, il faut « Dans 5 ans : 19 ».",
+      "attendu": [
+       "Dans 5 ans : 19"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 16, il faut « Dans 5 ans : 21 ».",
+      "attendu": [
+       "Dans 5 ans : 21"
+      ],
+      "scenario": {
+       "entrees": [
+        "16"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "Console.Write(\"Âge ? \");\nint age = Console.ReadLine();\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "9",
+     "45",
+     "4 + 5",
+     "Une exception"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
+   }
+  ]
+ },
+ "csh-03-e2": {
+  "titre": "Petits calculateurs",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3,5 et 2,5, il faut « Surface : 8,75 m² ».",
+      "attendu": [
+       "Surface : 8,75 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "3,5",
+        "2,5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3, il faut « Surface : 12,00 m² ».",
+      "attendu": [
+       "Surface : 12,00 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « 20 °C = 68 °F ».",
+      "attendu": [
+       "20 °C = 68 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec -5, il faut « -5 °C = 23 °F ».",
+      "attendu": [
+       "-5 °C = 23 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "-5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 36,5, il faut « 36,5 °C = 97,7 °F ».",
+      "attendu": [
+       "36,5 °C = 97,7 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "36,5"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 7530, il faut « 2 h 5 min 30 s ».",
+      "attendu": [
+       "2 h 5 min 30 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "7530"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 61, il faut « 0 h 1 min 1 s ».",
+      "attendu": [
+       "0 h 1 min 1 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "61"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À la compilation",
+     "Pendant l'exécution"
+    ],
+    "elements": [
+     "Point-virgule oublié",
+     "On tape « abc » pour int.Parse",
+     "int x = \"5\";",
+     "Nom de variable mal écrit",
+     "Division par une variable qui vaut 0"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e1": {
+  "titre": "if et else",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "8 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "8"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 est impair.",
+      "attendu": [
+       "impair"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "0 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 90, il faut « Danger ».",
+      "attendu": [
+       "Danger"
+      ],
+      "scenario": {
+       "entrees": [
+        "90"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 89, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "89"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 60, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "60"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 59, il faut « Normal ».",
+      "attendu": [
+       "Normal"
+      ],
+      "scenario": {
+       "entrees": [
+        "59"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 12 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 65 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "65"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 70 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "70"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "int age = int.Parse(Console.ReadLine());\nif (12 <= age <= 65);\n{\n    Console.WriteLine(\"Embarquement\");\n}\nelse\n{\n    Console.WriteLine(\"Refusé\");\n}\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Vrai",
+     "Faux"
+    ],
+    "elements": [
+     "x < y && y < 10",
+     "x > y || y == 8",
+     "!(x == 5)",
+     "x != 5 || y < 0",
+     "x >= 5 && x <= 5"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e2": {
+  "titre": "Plusieurs cas et switch",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "« nord » : Tu avances.",
+      "attendu": [
+       "Tu avances"
+      ],
+      "scenario": {
+       "entrees": [
+        "nord"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« sud » : Tu recules.",
+      "attendu": [
+       "Tu recules"
+      ],
+      "scenario": {
+       "entrees": [
+        "sud"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« est » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "est"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« ouest » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "ouest"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Autre chose : Hein ?",
+      "attendu": [
+       "Hein ?"
+      ],
+      "scenario": {
+       "entrees": [
+        "haut"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un switch.",
+      "contient": "switch",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 5,
+    "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 5 ans : 0 €.",
+      "attendu": [
+       "Prix : 0 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 6 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "6"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 17 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 18 ans : 9 €.",
+      "attendu": [
+       "Prix : 9 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "18"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 + 5 = 12",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "+",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 - 5 = 2",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "-",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 * 5 = 35",
+      "attendu": [
+       "35"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "*",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 2 = 3,5",
+      "attendu": [
+       "3,5"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 0 : Impossible",
+      "attendu": [
+       "Impossible"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 5,
+    "depart": "double a = double.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\ndouble b = double.Parse(Console.ReadLine());\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "string e = vies > 0 : \"en jeu\" ? \"éliminé\";",
+     "string e = vies > 0 ? \"en jeu\" : \"éliminé\";",
+     "string e = if vies > 0 \"en jeu\" else \"éliminé\";"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e1": {
+  "titre": "Tant que…",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 3, 2, 1, Décollage !",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0, il faut seulement « Décollage ! ».",
+      "attendu": [
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 1111, 2222 puis 1234, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1111",
+        "2222",
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1234 du premier coup, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10, 20, 30, 0 : 3 caisses et 60 kg.",
+      "attendu": [
+       "Caisses : 3",
+       "Total : 60 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "20",
+        "30",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : 0 caisse et 0 kg.",
+      "attendu": [
+       "Caisses : 0",
+       "Total : 0 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il affiche 0 à 4",
+     "Il ne s'arrête jamais",
+     "Il affiche 0 à 5",
+     "Il n'affiche rien"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e2": {
+  "titre": "Compter avec for",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La table de 7 n'est pas correcte.",
+      "attendu": [
+       "7 x 1 = 7",
+       "7 x 2 = 14",
+       "7 x 3 = 21",
+       "7 x 4 = 28",
+       "7 x 5 = 35",
+       "7 x 6 = 42",
+       "7 x 7 = 49",
+       "7 x 8 = 56",
+       "7 x 9 = 63",
+       "7 x 10 = 70"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "La table de 12 n'est pas correcte.",
+      "attendu": [
+       "12 x 1 = 12",
+       "12 x 2 = 24",
+       "12 x 3 = 36",
+       "12 x 4 = 48",
+       "12 x 5 = 60",
+       "12 x 6 = 72",
+       "12 x 7 = 84",
+       "12 x 8 = 96",
+       "12 x 9 = 108",
+       "12 x 10 = 120"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 100, la somme est 5050.",
+      "attendu": [
+       "Somme : 5050"
+      ],
+      "scenario": {
+       "entrees": [
+        "100"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 3, la somme est 6.",
+      "attendu": [
+       "Somme : 6"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut 0, 5, 10, 15, 20.",
+      "attendu": [
+       "0",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for (int i = 0, i < 20, i += 5)\n{\n    Console.WriteLine(i);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 8,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 2; i &lt; 10; i++)</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 10; i &gt;= 0; i -= 2)</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e3": {
+  "titre": "Boucles imbriquées et motifs",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3 : trois lignes de quatre #.",
+      "attendu": [
+       "####",
+       "####",
+       "####"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 et 1 : une ligne de deux #.",
+      "attendu": [
+       "##"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2",
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Place une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 : 1, 2, 3 puis 4 étoiles.",
+      "attendu": [
+       "*",
+       "**",
+       "***",
+       "****"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 : 1 puis 2 étoiles.",
+      "attendu": [
+       "*",
+       "**"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "2 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "9 n'est pas premier.",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "91 n'est pas premier (7 × 13).",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "91"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 24,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 4; i++)\n    for (int j = 0; j &lt; 6; j++)\n        Console.Write(\"*\");</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "hasard.Next(1, 6)",
+     "hasard.Next(6)",
+     "hasard.Next(1, 7)",
+     "hasard.Next(0, 6)"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e4": {
+  "titre": "De l'algorithme au code",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 30, 50, 80 puis 0 : Trop bas, Correct, Correct, Fin du contrôle.",
+      "attendu": [
+       "Trop bas",
+       "Correct",
+       "Correct",
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "30",
+        "50",
+        "80",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : seulement « Fin du contrôle ».",
+      "attendu": [
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "TANT QUE se traduit par une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>DÉBUT\n    LIRE n\n    TANT QUE n ≠ 0\n        SI n &lt; 50 ALORS\n            AFFICHER \"Trop bas\"\n        SINON\n            AFFICHER \"Correct\"\n        FIN SI\n        LIRE n\n    FIN TANT QUE\n    AFFICHER \"Fin du contrôle\"\nFIN</code></pre>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 1, puis 1 2, puis 1 2 3.",
+      "attendu": [
+       "1 ",
+       "1 2 ",
+       "1 2 3 "
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1, il faut seulement 1.",
+      "attendu": [
+       "1 "
+      ],
+      "scenario": {
+       "entrees": [
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Un POUR dans un POUR : une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>LIRE n\nPOUR i DE 1 À n\n    POUR j DE 1 À i\n        AFFICHER j suivi d'un espace, sans aller à la ligne\n    FIN POUR\n    ALLER À LA LIGNE\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "LIRE la note suivante",
+     "nb ← 0 puis LIRE note",
+     "AFFICHER nb",
+     "SI note ≥ 10 ALORS nb ← nb + 1",
+     "FIN TANT QUE",
+     "TANT QUE note ≠ -1"
+    ],
+    "ordre": [
+     1,
+     5,
+     3,
+     0,
+     4,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>s ← 0\nPOUR i DE 1 À 6\n    SI i &gt; 3 ET i ≠ 5 ALORS\n        s ← s + i\n    FIN SI\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "do { … } while (n == 7);",
+     "while (n == 7) { … }",
+     "do { … } while (n != 7);",
+     "for (n = 7) { … }"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>RÉPÉTER\n    …\nJUSQU'À n = 7</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, -1, 0, -8, 5 : deux fois « Gel », puis « Jours de gel : 2 ».",
+      "attendu": [
+       "Gel",
+       "Gel",
+       "Jours de gel : 2"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3",
+        "-1",
+        "0",
+        "-8",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq températures positives : « Jours de gel : 0 ».",
+      "attendu": [
+       "Jours de gel : 0"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Lis les 5 températures avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Mon algorithme :\n// \n// \n\n// Ma traduction :\n"
+   }
+  ]
+ },
+ "csh-06-e1": {
+  "titre": "Créer, lire, écrire",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "bouees doit être un int[] avec 4, 8, 15, 16, 23.",
+      "nom": "bouees",
+      "valeur": [
+       4,
+       8,
+       15,
+       16,
+       23
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 4 puis 23.",
+      "attendu": [
+       "4",
+       "23"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Lis les cases avec des crochets.",
+      "contient": "index1",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, equipage doit contenir Lina, Sam, Inès.",
+      "nom": "equipage",
+      "valeur": [
+       "Lina",
+       "Sam",
+       "Inès"
+      ],
+      "typ": "string[]"
+     },
+     {
+      "type": "structure",
+      "message": "Crée le tableau avec new string[3].",
+      "contient": "new-tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les quatre planètes, une par ligne.",
+      "attendu": [
+       "Mercure",
+       "Vénus",
+       "Terre",
+       "Mars"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde .Length dans la condition.",
+      "contient": "Length",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string[] planetes = { \"Mercure\", \"Vénus\", \"Terre\", \"Mars\" };\nfor (int i = 1; i <= planetes.Length; i++)\n{\n    Console.WriteLine(planetes[i]);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30, 40 };</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 11,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e2": {
+  "titre": "Parcourir un tableau",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "total n'a pas la bonne valeur.",
+      "nom": "total",
+      "valeur": 100
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 100 ».",
+      "attendu": [
+       "Total : 100"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] caisses = { 12, 30, 7, 51 };\nint total = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, 15, 9, 18, 14, la moyenne est 13,6.",
+      "attendu": [
+       "Moyenne : 13,6"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "15",
+        "9",
+        "18",
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq fois 10, la moyenne est 10,0.",
+      "attendu": [
+       "Moyenne : 10,0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Range les notes dans un tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle pour lire les notes.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Minimum : -12 ».",
+      "attendu": [
+       "Minimum : -12"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Compare les cases avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] temperatures = { -3, -12, -7, -1 };\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "        max = t[i];",
+     "int max = t[0];",
+     "Console.WriteLine(max);",
+     "    if (t[i] > max)",
+     "for (int i = 1; i < t.Length; i++)"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-06-e3": {
+  "titre": "Chercher, compter, transformer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « À recharger : 3 ».",
+      "attendu": [
+       "À recharger : 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] batteries = { 80, 15, 42, 9, 100, 20, 3 };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Inès est à l'indice 2.",
+      "attendu": [
+       "Cabine 2"
+      ],
+      "scenario": {
+       "entrees": [
+        "Inès"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Lina est à l'indice 0.",
+      "attendu": [
+       "Cabine 0"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Zoé n'est pas dans le tableau.",
+      "attendu": [
+       "Inconnu"
+      ],
+      "scenario": {
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Cherche avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "string[] noms = { \"Lina\", \"Noah\", \"Inès\", \"Sam\" };\nint position = -1;   // -1 : pas encore trouvé\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, prix doit contenir 15, 22, 40.",
+      "nom": "prix",
+      "valeur": [
+       15,
+       22,
+       40
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 15 - 22 - 40 ».",
+      "attendu": [
+       "15 - 22 - 40"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Modifie les cases avec une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] prix = { 5, 12, 30 };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "inverse doit contenir 9, 5, 1, 7.",
+      "nom": "inverse",
+      "valeur": [
+       9,
+       5,
+       1,
+       7
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Reverse, cette fois !",
+      "contient": "appel:Array.Reverse",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] codes = { 7, 1, 5, 9 };\nint[] inverse = new int[codes.Length];\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "foreach",
+     "Les deux conviennent",
+     "for"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e4": {
+  "titre": "Insérer et supprimer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 7, 8, 9, 12, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       7,
+       8,
+       9,
+       12,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 5.",
+      "nom": "nb",
+      "valeur": 5
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0, 0 };\nint nb = 4;\nint pos = 2;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 9, 12, 0, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       9,
+       12,
+       0,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 3.",
+      "nom": "nb",
+      "valeur": 3
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0 };\nint nb = 4;\nint pos = 1;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, t doit contenir 1, 4, 7, 9.",
+      "nom": "t",
+      "valeur": [
+       1,
+       4,
+       7,
+       9
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Garde une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] t = { 4, 7, 9, 0 };\nfor (int i = 1; i < 4; i++)\n{\n    t[i] = t[i - 1];\n}\nt[0] = 1;\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 25, il faut 10 20 25 30.",
+      "attendu": [
+       "10 20 25 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "25"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 5, il faut 5 10 20 30.",
+      "attendu": [
+       "5 10 20 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 99, il faut 10 20 30 99.",
+      "attendu": [
+       "10 20 30 99"
+      ],
+      "scenario": {
+       "entrees": [
+        "99"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : trouve la place, puis décale.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int[] scores = { 10, 20, 30, 0, 0 };\nint nb = 3;\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 50,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "De la fin vers le début",
+     "Du début vers la fin"
+    ],
+    "elements": [
+     "Insérer une valeur au milieu",
+     "Supprimer une valeur au milieu",
+     "Insérer au tout début",
+     "Supprimer la première case"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-07-e1": {
+  "titre": "Créer et afficher une grille",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "La grille doit faire 3 × 4, avec 7 en haut à gauche et 9 en bas à droite.",
+      "nom": "grille",
+      "valeur": [
+       [
+        7,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        9
+       ]
+      ],
+      "typ": "int[,]"
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut trois lignes : #..#, #..# et ####.",
+      "attendu": [
+       "#..#",
+       "#..#",
+       "####"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] plan = { { '#', '.', '.', '#' },\n                 { '#', '.', '.', '#' },\n                 { '#', '#', '#', '#' } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Au moins une case n'a pas la bonne valeur.",
+      "nom": "table",
+      "valeur": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+       ],
+       [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+       ],
+       [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+       ]
+      ],
+      "typ": "int[,]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] table = new int[4, 6];\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "t.GetLength(0)",
+     "t.GetLength(1)",
+     "t.Length",
+     "dernière case"
+    ],
+    "droite": [
+     "3",
+     "5",
+     "15",
+     "t[2, 4]"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int[,] t = new int[3, 5];</code></pre>"
+   }
+  ]
+ },
+ "csh-07-e2": {
+  "titre": "Lignes, colonnes, recherches",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Les totaux sont 24, 15 et 30.",
+      "attendu": [
+       "Équipe 1 : 24",
+       "Équipe 2 : 15",
+       "Équipe 3 : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] points = { { 8, 6, 10 }, { 5, 5, 5 }, { 9, 12, 9 } };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il y a 5 places libres.",
+      "attendu": [
+       "Places libres : 5"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] places = { { 1, 0, 1, 1 }, { 0, 0, 1, 1 }, { 1, 1, 0, 0 } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Trésor : ligne 1, colonne 3 ».",
+      "attendu": [
+       "Trésor : ligne 1, colonne 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Teste chaque case avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] carte = { { '.', '.', '~', '.' },\n                  { '.', '~', '.', 'T' },\n                  { '~', '.', '.', '.' } };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La diagonale donne 2 + 5 + 8 = 15.",
+      "attendu": [
+       "Diagonale : 15"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] carre = { { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } };\n"
+   }
+  ]
+ },
+ "csh-08-e1": {
+  "titre": "Écrire des procédures",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Decollage() doit afficher 3, 2, 1, Partez !",
+      "nom": "Decollage",
+      "params": [],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [],
+        "sortie": [
+         "3",
+         "2",
+         "1",
+         "Partez !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Appelle Decollage deux fois.",
+      "contient": "appel:Decollage",
+      "min": 2
+     }
+    ],
+    "points": 2,
+    "depart": "static void Decollage()\n{\n    // affiche 3, 2, 1, Partez !\n}\n\n// appelle la procédure deux fois\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Saluer(\"Inès\") doit afficher « Bonjour, Inès ! ».",
+      "nom": "Saluer",
+      "params": [
+       "string"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "Inès"
+        ],
+        "sortie": [
+         "Bonjour, Inès !"
+        ]
+       },
+       {
+        "args": [
+         "Sam"
+        ],
+        "sortie": [
+         "Bonjour, Sam !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit saluer Lina, puis Noah.",
+      "attendu": [
+       "Bonjour, Lina !",
+       "Bonjour, Noah !"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ligne('=', 5) doit afficher =====",
+      "nom": "Ligne",
+      "params": [
+       "char",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "=",
+         5
+        ],
+        "sortie": [
+         "====="
+        ]
+       },
+       {
+        "args": [
+         "-",
+         3
+        ],
+        "sortie": [
+         "---"
+        ]
+       },
+       {
+        "args": [
+         "*",
+         1
+        ],
+        "sortie": [
+         "*"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "void",
+     "Saluer",
+     "string",
+     "nom"
+    ],
+    "droite": [
+     "Ne renvoie rien",
+     "Le nom de la méthode",
+     "Le type du paramètre",
+     "Le nom du paramètre"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "5",
+     "6",
+     "0",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
+   }
+  ]
+ },
+ "csh-08-e2": {
+  "titre": "Écrire des fonctions",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Double(4) doit renvoyer 8.",
+      "nom": "Double",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         4
+        ],
+        "retour": 8
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         -3
+        ],
+        "retour": -6
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "La fonction renvoie avec return, sans rien afficher.",
+      "contient": "appel:Console.WriteLine",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Double(int n)\n{\n    // renvoie le double de n\n    return 0;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Moyenne(12, 15) doit renvoyer 13,5.",
+      "nom": "Moyenne",
+      "params": [
+       "double",
+       "double"
+      ],
+      "retour": "double",
+      "appels": [
+       {
+        "args": [
+         12,
+         15
+        ],
+        "retour": 13.5
+       },
+       {
+        "args": [
+         -2,
+         2
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         10,
+         10
+        ],
+        "retour": 10
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstMajeur doit renvoyer true à partir de 18 ans.",
+      "nom": "EstMajeur",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         18
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         17
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         42
+        ],
+        "retour": true
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Max3 doit renvoyer le plus grand des trois, même avec des nombres négatifs.",
+      "nom": "Max3",
+      "params": [
+       "int",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         1,
+         5,
+         2
+        ],
+        "retour": 5
+       },
+       {
+        "args": [
+         9,
+         5,
+         2
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         1,
+         5,
+         7
+        ],
+        "retour": 7
+       },
+       {
+        "args": [
+         -4,
+         -9,
+         -2
+        ],
+        "retour": -2
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p5",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Etat doit renvoyer Critique, Moyen ou Bon selon le niveau.",
+      "nom": "Etat",
+      "params": [
+       "int"
+      ],
+      "retour": "string",
+      "appels": [
+       {
+        "args": [
+         19
+        ],
+        "retour": "Critique"
+       },
+       {
+        "args": [
+         20
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         59
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         60
+        ],
+        "retour": "Bon"
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static string Etat(int niveau)\n{\n    if (niveau < 20) return \"Critique\";\n    if (niveau < 60) return \"Moyen\";\n}\n"
+   }
+  ]
+ },
+ "csh-08-e3": {
+  "titre": "Assembler ses méthodes",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Factorielle(5) doit renvoyer 120, Factorielle(0) doit renvoyer 1.",
+      "nom": "Factorielle",
+      "params": [
+       "int"
+      ],
+      "retour": "long",
+      "appels": [
+       {
+        "args": [
+         5
+        ],
+        "retour": 120
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         15
+        ],
+        "retour": 1307674368000
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstPremier se trompe sur un des nombres 1, 2, 9 ou 97.",
+      "nom": "EstPremier",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         2
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         9
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         97
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "De 1 à 10, il y a 4 nombres premiers ; de 1 à 100, il y en a 25.",
+      "nom": "CompterPremiers",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         10
+        ],
+        "retour": 4
+       },
+       {
+        "args": [
+         100
+        ],
+        "retour": 25
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "CompterPremiers doit utiliser EstPremier.",
+      "contient": "appel:EstPremier",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « abc », « 1,5 » puis 15, il faut « Âge : 15 ».",
+      "attendu": [
+       "Âge : 15"
+      ],
+      "scenario": {
+       "entrees": [
+        "abc",
+        "1,5",
+        "15"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 40, il faut « Âge : 40 ».",
+      "attendu": [
+       "Âge : 40"
+      ],
+      "scenario": {
+       "entrees": [
+        "40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La fonction doit s'appeler DemanderEntier.",
+      "contient": "methode:DemanderEntier",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Echanger(ref x, ref y), les deux valeurs doivent être échangées.",
+      "nom": "Echanger",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         1,
+         2
+        ],
+        "apres": {
+         "0": 2,
+         "1": 1
+        }
+       },
+       {
+        "args": [
+         7,
+         -7
+        ],
+        "apres": {
+         "0": -7,
+         "1": 7
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static void Echanger(ref int a, ref int b)\n{\n    a = b;\n    b = a;\n}\n\nint x = 1, y = 2;\nEchanger(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Procédure (void)",
+     "Fonction"
+    ],
+    "elements": [
+     "AfficherMenu",
+     "CalculerTVA",
+     "EstVide",
+     "DessinerCadre",
+     "Maximum"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-09-e1": {
+  "titre": "Fonctions sur un tableau",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Somme doit marcher pour toutes les tailles, même un tableau vide.",
+      "nom": "Somme",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          10
+         ]
+        ],
+        "retour": 10
+       },
+       {
+        "args": [
+         []
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          -5,
+          5,
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Somme(int[] t)\n{\n    int s = 0;\n    // parcours le tableau\n    return s;\n}\n\nint[] essai = { 1, 2, 3 };\nConsole.WriteLine(Somme(essai));\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Maximum doit aussi marcher avec des nombres tous négatifs.",
+      "nom": "Maximum",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          9,
+          2
+         ]
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         [
+          -8,
+          -3,
+          -5
+         ]
+        ],
+        "retour": -3
+       },
+       {
+        "args": [
+         [
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans trier le tableau.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Chercher doit renvoyer le bon indice, ou -1.",
+      "nom": "Chercher",
+      "params": [
+       "string[]",
+       "string"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Sam"
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Lina"
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah"
+         ],
+         "Zoé"
+        ],
+        "retour": -1
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Chercher(string[] noms, string nom)\n{\n    for (int i = 0; i < noms.Length; i++)\n    {\n        if (noms[i] == nom) return i;\n        else return -1;\n    }\n    return -1;\n}\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Doubler(t), chaque case doit être doublée.",
+      "nom": "Doubler",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "apres": {
+         "0": [
+          2,
+          4,
+          6
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          0,
+          -4
+         ]
+        ],
+        "apres": {
+         "0": [
+          0,
+          -8
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "0",
+     "Une erreur",
+     "99"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
+   }
+  ]
+ },
+ "csh-09-e2": {
+  "titre": "Trier et explorer des grilles",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstTrie se trompe sur un des tableaux testés.",
+      "nom": "EstTrie",
+      "params": [
+       "int[]"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          2,
+          9
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          1,
+          3,
+          2
+         ]
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          5
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          9,
+          1
+         ]
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Trier(t), le tableau doit être dans l'ordre croissant.",
+      "nom": "Trier",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          8,
+          3,
+          5,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          3,
+          5,
+          8
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          2,
+          2,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          2,
+          2
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          -1,
+          7,
+          -9,
+          0,
+          4
+         ]
+        ],
+        "apres": {
+         "0": [
+          -9,
+          -1,
+          0,
+          4,
+          7
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : écris l'échange toi-même.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static void Trier(int[] t)\n{\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < t.Length; j++)\n        {\n            if (t[j] < t[min]) min = j;\n        }\n        // échange t[i] et t[min] ici\n    }\n}\n\nint[] essai = { 8, 3, 5, 1 };\nTrier(essai);\nConsole.WriteLine(string.Join(\" \", essai));\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Compter ne trouve pas le bon nombre.",
+      "nom": "Compter",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "#",
+           ".",
+           "#"
+          ],
+          [
+           ".",
+           "#",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "a",
+           "b"
+          ],
+          [
+           "c",
+           "d"
+          ],
+          [
+           "a",
+           "a"
+          ]
+         ],
+         "a"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           ".",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "SommeLigne doit additionner uniquement la ligne demandée.",
+      "nom": "SommeLigne",
+      "params": [
+       "int[,]",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         0
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         1
+        ],
+        "retour": 15
+       },
+       {
+        "args": [
+         [
+          [
+           7
+          ],
+          [
+           8
+          ],
+          [
+           9
+          ]
+         ],
+         2
+        ],
+        "retour": 9
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-09-e3": {
+  "titre": "Une boîte à outils pour tableaux",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ajouter([1, 2], 9) doit renvoyer 1, 2, 9. Pense au tableau vide.",
+      "nom": "Ajouter",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2
+         ],
+         9
+        ],
+        "retour": [
+         1,
+         2,
+         9
+        ]
+       },
+       {
+        "args": [
+         [],
+         5
+        ],
+        "retour": [
+         5
+        ]
+       },
+       {
+        "args": [
+         [
+          7
+         ],
+         7
+        ],
+        "retour": [
+         7,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int[] Ajouter(int[] t, int valeur)\n{\n    int[] r = new int[t.Length + 1];\n    // recopie t, puis place la valeur\n    return r;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Inserer doit marcher au milieu, au début et à la fin.",
+      "nom": "Inserer",
+      "params": [
+       "int[]",
+       "int",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1,
+         5
+        ],
+        "retour": [
+         4,
+         5,
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         0,
+         1
+        ],
+        "retour": [
+         1,
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2,
+         8
+        ],
+        "retour": [
+         4,
+         7,
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Supprimer doit marcher au milieu, au début et à la fin.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1
+        ],
+        "retour": [
+         4,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         0
+        ],
+        "retour": [
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Si pos n'existe pas, le tableau est renvoyé sans changement.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         -1
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "4",
+     "0",
+     "Une erreur",
+     "3"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static int[] Ajouter(int[] t, int v)\n{\n    int[] r = new int[t.Length + 1];\n    for (int i = 0; i &lt; t.Length; i++) r[i] = t[i];\n    r[t.Length] = v;\n    return r;\n}\n\nint[] t = { 1, 2, 3 };\nAjouter(t, 4);</code></pre>"
+   }
+  ]
+ },
+ "csh-10-e1": {
+  "titre": "Mini-projet : le morpion",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Jouer doit poser le signe sur une case libre, et refuser une case déjà prise.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         1,
+         0,
+         "X"
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           " ",
+           " "
+          ],
+          [
+           "X",
+           " "
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         0,
+         "X"
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Jouer doit renvoyer false si la case est hors de la grille.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         2,
+         0,
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         -1,
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les lignes et les colonnes.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ],
+          [
+           "O",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les deux diagonales.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "X",
+           "O"
+          ],
+          [
+           " ",
+           " ",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           " ",
+           "X"
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne ne doit pas annoncer une victoire qui n'existe pas.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "O"
+          ],
+          [
+           "O",
+           "O",
+           "X"
+          ],
+          [
+           "X",
+           "O",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Il faut par exemple X|O|X, sans barre au bout de la ligne.",
+      "nom": "Afficher",
+      "params": [
+       "char[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           "X",
+           "O"
+          ],
+          [
+           "X",
+           "X",
+           "O"
+          ]
+         ]
+        ],
+        "sortie": [
+         "X|O|X",
+         "O|X|O",
+         "X|X|O"
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           "X"
+          ]
+         ]
+        ],
+        "sortie": [
+         "O|X"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e2": {
+  "titre": "Mini-projet : le champ de mines",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Mine doit renvoyer 1 ou 0, sans exception hors de la grille.",
+      "nom": "Mine",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Voisines ne trouve pas le bon nombre de mines autour d'une des cases testées.",
+      "nom": "Voisines",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         2,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction Mine.",
+      "contient": "appel:Mine",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Mine(char[,] g, int l, int c)\n{\n    if (l < 0 || c < 0 || l >= g.GetLength(0) || c >= g.GetLength(1)) return 0;\n    return g[l, c] == '*' ? 1 : 0;\n}\n\n// écris Voisines ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec les tirs (0,0), (2,2) puis (1,2), il faut deux ratés, puis « Touché ! Coups : 3 ».",
+      "attendu": [
+       "Dans l'eau",
+       "Dans l'eau",
+       "Touché ! Coups : 3"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "0",
+        "2",
+        "2",
+        "1",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec le tir (1,2), il faut « Touché ! Coups : 1 ».",
+      "attendu": [
+       "Touché ! Coups : 1"
+      ],
+      "scenario": {
+       "entrees": [
+        "1",
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "char[,] mer = { { '.', '.', '.' },\n                { '.', '.', 'N' },\n                { '.', '.', '.' } };\nint coups = 0;\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire et tester chaque méthode",
+     "Faire tester par quelqu'un d'autre",
+     "Décrire ce que le joueur voit et tape",
+     "Assembler dans la boucle de jeu",
+     "Choisir les données (grille, scores)"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-10-e3": {
+  "titre": "Projet : le réfectoire de la station",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Donnée",
+     "Action (méthode)",
+     "Règle à vérifier",
+     "Hors du code"
+    ],
+    "elements": [
+     "3 tables de 4 places",
+     "Afficher le plan",
+     "Refuser une place déjà prise",
+     "Livraison vendredi",
+     "Compter les places libres",
+     "Refuser une place inexistante"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     1,
+     2
+    ],
+    "points": 2,
+    "html": "<div class='note-lecon'><p><strong>Cahier des charges : le réfectoire de la station</strong></p><p>La station compte 3 tables de 4 places. Le responsable veut un programme qui affiche le plan des places, qui installe une personne à une place choisie et qui indique combien de places restent libres. Une place déjà prise doit être refusée, une place inexistante aussi. Le plan utilise « . » pour une place libre et « X » pour une place occupée. Livraison : vendredi.</p></div>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "bool[,] places = new bool[3, 4];",
+     "int places = 12;",
+     "string places = \"3 x 4\";",
+     "bool places = false;"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Libres ne renvoie pas le bon nombre.",
+      "nom": "Libres",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           true,
+           true,
+           true
+          ]
+         ]
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Le plan affiché n'est pas correct.",
+      "nom": "Afficher",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true,
+           false
+          ],
+          [
+           true,
+           true,
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         ".X.",
+         "XX."
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         "."
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Installer doit accepter une place libre et refuser une place prise.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           true,
+           false
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Installer doit renvoyer false pour une place inexistante, sans exception.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Cas normal",
+     "Cas limite",
+     "Cas d'erreur"
+    ],
+    "elements": [
+     "Installer à la table 1, place 2, libre",
+     "Installer à la dernière place de la dernière table",
+     "Installer à la table 12",
+     "Compter les places quand tout est occupé"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "L'affichage doit rester Midi : 75 %, Soir : 50 %, Nuit : 25 %.",
+      "attendu": [
+       "Midi : 75 %",
+       "Soir : 50 %",
+       "Nuit : 25 %"
+      ],
+      "exact": true
+     },
+     {
+      "type": "fonction",
+      "message": "Pourcentage(9, 12) doit renvoyer 75.",
+      "nom": "Pourcentage",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         9,
+         12
+        ],
+        "retour": 75
+       },
+       {
+        "args": [
+         1,
+         3
+        ],
+        "retour": 33
+       },
+       {
+        "args": [
+         0,
+         12
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise ta fonction pour les trois lignes.",
+      "contient": "appel:Pourcentage",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
+   }
+  ]
+ },
  "res-01-e1": {
   "titre": "Le vocabulaire du réseau",
   "module": "res-01",
@@ -13311,6 +18494,132 @@ var THEORIE_ENTRAINEMENTS = {
      }
     ],
     "points": 3
+   }
+  ]
+ },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
    }
   ]
  },
@@ -13654,6 +18963,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -14099,6 +19656,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -14305,6 +20073,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -14680,6 +20675,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -15425,6 +21657,14450 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e1": {
+  "titre": "L'usine à robots",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Robot doit avoir Nom (string) et Energie (int), publics.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Energie",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un robot neuf doit avoir 100 d'énergie.",
+      "code": "Robot r = new Robot(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Robot\n{\n    // les attributs ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « R2 : 80 % » puis « Bip : 35 % ».",
+      "attendu": [
+       "R2 : 80 %",
+       "Bip : 35 %"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Fabrique deux robots avec new.",
+      "contient": "new:Robot",
+      "min": 2,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Ton programme doit garder la classe Robot et ses attributs.",
+      "contient": "attribut",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// fabrique a et b ici\n\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Classe",
+     "Objet (instance)",
+     "Instancier",
+     "Attribut"
+    ],
+    "droite": [
+     "Le moule : le plan de fabrication",
+     "Une gaufre sortie du moule",
+     "Fabriquer avec new",
+     "Une information que chaque gaufre possède"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\nRobot c = a;\nRobot d = b;\nRobot e = null;</code></pre>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Impératif",
+     "Orienté objet"
+    ],
+    "elements": [
+     "string nom1, nom2, nom3;",
+     "robot.Avancer();",
+     "« Quelles étapes, dans quel ordre ? »",
+     "« Quels objets participent ? »",
+     "new Vaisseau()",
+     "Une suite de fonctions et de variables séparées"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e2": {
+  "titre": "L'arène : premiers pilotages",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.Nom = \"R2\";\n// change X et Y\n\n\nclass Robot\n{\n    public string Nom = \"?\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.X = 3;      // il glisse jusqu'à la colonne 3\n// à toi : descends, puis va à droite…\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois objets, donc trois new.",
+      "contient": "new:Robot",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot();\na.X = 1;\na.Y = 1;\n// il manque deux robots\n\n\nclass Robot\n{\n    public string Nom = \"robot\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un programme ne peut avoir qu'un robot",
+     "b = a ne fabrique rien : a et b visent le même robot",
+     "Il faut écrire X avant Y",
+     "b n'a pas de nom"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;\na.X = 2;\nb.X = 5;</code></pre>"
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "instance"
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-02-e1": {
+  "titre": "Le tamagotchi de la station",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il manque la méthode publique Manger(), sans paramètre.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Manger",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après deux repas, l'énergie doit passer de 50 à 70.",
+      "code": "Alien a = new Alien(); a.Manger(); a.Manger(); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "70"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Alien z = new Alien();\nz.Nom = \"Zog\";\nz.Manger();\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public string Nom;\n    public int Energie = 50;\n\n    // la méthode Manger ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 d'énergie, 20 minutes de jeu doivent laisser 10.",
+      "code": "Alien a = new Alien(); a.Jouer(20); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "10"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "30 minutes coûtent 60 : l'alien doit refuser et garder 50.",
+      "code": "Alien a = new Alien(); a.Jouer(30); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "Trop fatigué !",
+       "50"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "25 minutes coûtent exactement 50 : c'est encore possible.",
+      "code": "Alien a = new Alien(); a.Jouer(25); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Alien z = new Alien();\nz.Jouer(10);\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Jouer ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Humeur() doit renvoyer un string.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Humeur",
+        "params": [],
+        "t": "string",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 60 d'énergie, il faut « heureux ».",
+      "code": "Alien a = new Alien(); a.Energie = 60; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "heureux"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 59 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 59; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 20 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 20; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 5 d'énergie, il faut « endormi ».",
+      "code": "Alien a = new Alien(); a.Energie = 5; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "endormi"
+      ]
+     }
+    ],
+    "points": 5,
+    "depart": "Alien z = new Alien();\nConsole.WriteLine(z.Humeur());\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Humeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Après Renommer(\"Zog\"), le nom doit être Zog.",
+      "code": "Alien a = new Alien(); a.Renommer(\"Zog\"); Console.WriteLine(a.Nom);",
+      "attendu": [
+       "Zog"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde le paramètre Nom et utilise this.",
+      "contient": "this",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Alien z = new Alien();\nz.Renommer(\"Zog\");\nConsole.WriteLine(z.Nom);\n\nclass Alien\n{\n    public string Nom = \"sans nom\";\n\n    public void Renommer(string Nom)\n    {\n        Nom = Nom;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "z.Energie",
+     "z.Manger();",
+     "string h = z.Humeur();",
+     "this.Energie"
+    ],
+    "droite": [
+     "Lit un attribut",
+     "Demande une action",
+     "Pose une question et garde la réponse",
+     "L'énergie de l'objet lui-même"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-02-e2": {
+  "titre": "L'arène : la course aux cristaux",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Un des quatre mouvements va dans le mauvais sens.",
+      "code": "Robot r = new Robot(); r.X = 5; r.Y = 5; r.Droite(2); r.Haut(3); r.Gauche(1); r.Bas(1); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "6 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(3);\n// la suite du trajet ici\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n\n    public void Droite(int n) { X += n; }\n    public void Gauche(int n) { }\n    public void Bas(int n) { }\n    public void Haut(int n) { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Patrouille(3) doit écrire trois fois « bip » et avancer de 3.",
+      "code": "Robot r = new Robot(); r.Patrouille(3); Console.WriteLine(r.X);",
+      "attendu": [
+       "bip",
+       "bip",
+       "bip",
+       "3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle dans Patrouille.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Patrouille(6);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y = 1;\n\n    public void Patrouille(int n)\n    {\n        // une case à la fois\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "L'énergie n'est pas gérée comme demandé.",
+      "code": "Robot r = new Robot(); r.Droite(4); r.Bas(3); Console.WriteLine($\"{r.X} {r.Y} {r.Energie}\"); r.Bas(4); Console.WriteLine($\"{r.Y} {r.Energie}\"); r.Recharger(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "4 3 30",
+       "3 30",
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(7);\nr.Bas(4);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public int Energie = 100;\n\n    public void Droite(int n)\n    {\n        X += n;\n    }\n\n    public void Bas(int n)\n    {\n        Y += n;\n    }\n\n    public void Recharger() { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2 puis 5",
+     "5 puis 5",
+     "7 puis 7",
+     "2 puis 7"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Droite(2);\nb.Droite(5);\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e1": {
+  "titre": "Le chantier naval",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Vaisseau(string, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Vaisseau(\"Titan\", 900) doit donner le nom Titan et la coque 900.",
+      "code": "Vaisseau v = new Vaisseau(\"Titan\", 900); Console.WriteLine($\"{v.Nom} {v.Coque}\");",
+      "attendu": [
+       "Titan 900"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau v = new Vaisseau(\"Aurora\", 500);\nConsole.WriteLine($\"{v.Nom} : coque {v.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    // le constructeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Bouclier(int).",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Bouclier(40) doit donner une force de 40.",
+      "code": "Bouclier b = new Bouclier(40); Console.WriteLine(b.Force);",
+      "attendu": [
+       "40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Bouclier b = new Bouclier(40);\nConsole.WriteLine(b.Force);\n\nclass Bouclier\n{\n    public int Force;\n\n    public void bouclier(int force)\n    {\n        force = Force;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Les deux constructeurs doivent marcher.",
+      "code": "Drone a = new Drone(\"Zip\"); Drone b = new Drone(\"Zap\", 30); Console.WriteLine($\"{a.Nom} {a.Batterie} {b.Nom} {b.Batterie}\");",
+      "attendu": [
+       "Zip 100 Zap 30"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le second constructeur doit appeler le premier avec : this(…).",
+      "contient": "constructeur-this",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Drone\n{\n    public string Nom;\n    public int Batterie;\n\n    public Drone(string nom, int batterie)\n    {\n        Nom = nom;\n        Batterie = batterie;\n    }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Valable",
+     "Refusé ou inutile"
+    ],
+    "elements": [
+     "public Robot() { }",
+     "public void Robot() { }",
+     "public Robot(string nom) { Nom = nom; }",
+     "public robot(int x) { X = x; }",
+     "public Robot(int x, int y) { X = x; Y = y; }"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "new Capsule(3)",
+     "new Capsule(0)",
+     "Aucune",
+     "new Capsule()"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Capsule\n{\n    public int Places;\n    public Capsule(int places)\n    {\n        Places = places;\n    }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e2": {
+  "titre": "L'arène : la formation",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur Vaisseau(string, int, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois vaisseaux.",
+      "contient": "new:Vaisseau",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau a = new Vaisseau(\"Alpha\", 1, 2);\n// Bravo et Charlie\n\n\nclass Vaisseau\n{\n    public string Nom;\n    public int X;\n    public int Y;\n\n    // le constructeur ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 7,
+     "hauteur": 4,
+     "roles": {
+      "Vaisseau": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Mine une seule fois, dans une boucle.",
+      "contient": "new:Mine",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// ta boucle ici\n\n\nclass Mine\n{\n    public int X;\n    public int Y;\n    public Mine(int x, int y)\n    {\n        X = x;\n        Y = y;\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 6,
+     "roles": {
+      "Mine": {
+       "icone": "💣"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "i": "⭕",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "Il faut une sonde en x = 0, une en x = 4 et une en x = 6."
+     },
+     {
+      "type": "test",
+      "message": "new Sonde(8) doit donner X = 8, Y = 4 et Code = S-8.",
+      "code": "Sonde s = new Sonde(8); Console.WriteLine($\"{s.X} {s.Y} {s.Code}\");",
+      "attendu": [
+       "8 4 S-8"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Sonde a = new Sonde(0);\nSonde b = new Sonde(4);\nSonde c = new Sonde(6);\n\nclass Sonde\n{\n    public int X;\n    public int Y;\n    public string Code;\n\n    public Sonde(int x)\n    {\n        // calcule les trois attributs\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Sonde": {
+       "icone": "🛰️",
+       "nom": "Code"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Les attributs sont remplis",
+     "Un objet vide est créé en mémoire",
+     "La variable reçoit la référence",
+     "Le constructeur reçoit les valeurs"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e1": {
+  "titre": "Braquage au coffre-fort",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Cambriolage réussi : credits est encore accessible de l'extérieur !",
+      "code": "Coffre c = new Coffre(); c.credits = 999999;",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Il faut credits (privé), Deposer(int) et GetCredits().",
+      "nom": "Coffre",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "credits",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "methode",
+        "nom": "Deposer",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "GetCredits",
+        "params": [],
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après Deposer(50) et Deposer(-900), il doit rester 550.",
+      "code": "Coffre c = new Coffre(); c.Deposer(50); c.Deposer(-900); Console.WriteLine(c.GetCredits());",
+      "attendu": [
+       "550"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre();\nc.Deposer(50);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    public int credits = 500;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Le code secret ne doit pas être lisible de l'extérieur : l'attribut code doit exister et être privé.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.code);",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un mauvais essai puis le bon code : il faut False, puis True.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.Ouvrir(\"0000\")); Console.WriteLine(c.Ouvrir(\"1234\"));",
+      "attendu": [
+       "False",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après 3 essais ratés, le coffre doit rester bloqué.",
+      "code": "Coffre c = new Coffre(\"77\"); c.Ouvrir(\"1\"); c.Ouvrir(\"2\"); c.Ouvrir(\"3\"); Console.WriteLine(c.Ouvrir(\"77\"));",
+      "attendu": [
+       "False"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre(\"1234\");\nConsole.WriteLine(c.Ouvrir(\"0000\"));\nConsole.WriteLine(c.Ouvrir(\"1234\"));\n\nclass Coffre\n{\n    private string code;\n    private int rates = 0;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "public",
+     "private"
+    ],
+    "elements": [
+     "ChoisirBoisson()",
+     "l'argent dans la caisse",
+     "InsererPiece()",
+     "OuvrirLaTrappe() : méthode d'aide",
+     "le nombre de canettes restantes",
+     "AnnulerAchat()"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "public",
+     "private",
+     "protected",
+     "(rien d'écrit)"
+    ],
+    "droite": [
+     "Tout le monde",
+     "Seulement la classe elle-même",
+     "La classe et celles qui en dérivent",
+     "Privé, par défaut, pour un membre de classe"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "c.Monter();",
+     "new Cabine();",
+     "c.niveau = 3;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Cabine\n{\n    int niveau = 0;\n    public void Monter() { niveau++; }\n}\n\nCabine c = new Cabine();</code></pre>"
+   }
+  ]
+ },
+ "poo-04-e2": {
+  "titre": "Boucliers et propriétés",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Les trois propriétés n'ont pas la bonne forme.",
+      "nom": "Joueur",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Pseudo",
+        "t": "string",
+        "ecriture": "public"
+       },
+       {
+        "g": "propriete",
+        "nom": "Score",
+        "t": "int",
+        "ecriture": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Id",
+        "t": "int",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Un tricheur a pu écrire dans Score !",
+      "code": "Joueur j = new Joueur(1); j.Score = 9999;",
+      "erreurs": [
+       "CS0272",
+       "CS0200",
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le joueur n'a pas les bonnes valeurs après deux Marquer.",
+      "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
+      "attendu": [
+       "7 Nova 42"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Joueur j = new Joueur(7);\nj.Pseudo = \"Nova\";\nj.Marquer(30);\nConsole.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");\n\nclass Joueur\n{\n    public int Id;\n    public string Pseudo;\n    public int Score;\n\n    public Joueur(int id)\n    {\n        Id = id;\n    }\n\n    public void Marquer(int points)\n    {\n        Score += points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'attribut privé energie et la propriété Energie.",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "energie",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 60 doit donner 60.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 60; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "60"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 250 doit donner 100.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 250; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "100"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = -5 doit donner 0.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = -5; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "Bouclier b = new Bouclier();\nb.Energie = 250;\nConsole.WriteLine(b.Energie);\n\nclass Bouclier\n{\n    private int energie = 50;\n\n    // la propriété Energie ici (tape propfull)\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Surface et EstCarre doivent être des propriétés sans set.",
+      "nom": "Rectangle",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Surface",
+        "t": "double",
+        "ecriture": "aucune"
+       },
+       {
+        "g": "propriete",
+        "nom": "EstCarre",
+        "t": "bool",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Surface et EstCarre doivent suivre les changements de taille.",
+      "code": "Rectangle r = new Rectangle(); r.Largeur = 3; r.Hauteur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\"); r.Largeur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\");",
+      "attendu": [
+       "7,5 False",
+       "6,25 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Rectangle\n{\n    public double Largeur { get; set; }\n    public double Hauteur { get; set; }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le tir de trop doit lancer InvalidOperationException, sans changer le nombre de torpilles.",
+      "code": "Canon c = new Canon(1); c.Tirer(); try { c.Tirer(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); } Console.WriteLine(c.Torpilles);",
+      "attendu": [
+       "Plus de torpilles",
+       "0"
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme principal doit afficher le message de l'exception.",
+      "attendu": [
+       "Plus de torpilles"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise try et catch.",
+      "contient": "try",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Canon c = new Canon(2);\nfor (int i = 0; i < 3; i++) c.Tirer();\n\nclass Canon\n{\n    public int Torpilles { get; private set; }\n\n    public Canon(int torpilles)\n    {\n        Torpilles = torpilles;\n    }\n\n    public void Tirer()\n    {\n        Torpilles--;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "{ get; set; }",
+     "{ get; private set; }",
+     "{ get; }",
+     "=> Largeur * Hauteur"
+    ],
+    "droite": [
+     "Libre : lire et écrire",
+     "Le score : lu partout, changé par la classe",
+     "Le numéro de série, fixé à la naissance",
+     "Une valeur calculée"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e3": {
+  "titre": "L'arène : le champ de force",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "X doit rester entre 0 et 7, Y entre 0 et 4.",
+      "code": "Robot r = new Robot(); r.X = 50; r.Y = 50; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = -3; r.Y = -3; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = 5; r.Y = 2; Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "7 4",
+       "0 0",
+       "5 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.X += 20;\nr.Y += 20;\nr.X -= 50;\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    private int x;\n    private int y;\n\n    public int X\n    {\n        get { return x; }\n        set { x = value; }\n    }\n\n    public int Y\n    {\n        get { return y; }\n        set { y = value; }\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 0,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot commence à 75 : Subir(30) puis Subir(90) doit donner 45, puis 0.",
+      "code": "Robot r = new Robot(\"A\", 0); r.Subir(30); Console.WriteLine(r.Energie); r.Subir(90); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "45",
+       "0"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Energie doit être une propriété avec private set.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "private"
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le duel n'a pas la bonne fin.",
+      "attendu": [
+       "Bip gagne avec 25 %"
+      ],
+      "contient": true
+     }
+    ],
+    "points": 3,
+    "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": []
+    }
+   }
+  ]
+ },
+ "poo-05-e1": {
+  "titre": "L'agence des architectes",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Attribut",
+     "Méthode",
+     "Contrôle"
+    ],
+    "elements": [
+     "stock",
+     "insérer une pièce",
+     "jamais sous zéro",
+     "recette",
+     "choisir une boisson"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Titre, Auteur, Nom",
+     "Bibliotheque, Livre, Membre",
+     "Emprunter, Prêter, Rendre",
+     "Livre1, Livre2, Livre3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au diagramme.",
+      "nom": "Ascenseur",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "etageMax",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "attribut",
+        "nom": "Etage",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Monter",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Descendre",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "L'ascenseur doit rester entre 0 et l'étage maximum.",
+      "code": "Ascenseur a = new Ascenseur(2); a.Descendre(); Console.WriteLine(a.Etage); a.Monter(); a.Monter(); a.Monter(); Console.WriteLine(a.Etage); a.Descendre(); Console.WriteLine(a.Etage);",
+      "attendu": [
+       "0",
+       "2",
+       "1"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Ascenseur\n{\n    \n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i> etageMax : int</li><li class='public'><i>+</i> Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Ascenseur(etageMax : int)</li><li class='public'><i>+</i> Monter() : void</li><li class='public'><i>+</i> Descendre() : void</li></ul></div></div>"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "−pv : int",
+     "+Soigner(n : int) : void",
+     "+EstKo() : bool",
+     "+Heros(nom : string)"
+    ],
+    "droite": [
+     "Un attribut privé",
+     "Une méthode publique qui ne renvoie rien",
+     "Une méthode qui répond par vrai ou faux",
+     "Le constructeur"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i> pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Soigner(n : int) : void</li><li class='public'><i>+</i> EstKo() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Conseillé",
+     "À éviter"
+    ],
+    "elements": [
+     "class Voiture",
+     "class lesVoitures",
+     "public void Demarrer()",
+     "public void truc2()",
+     "private int vitesse;",
+     "private int x1b;"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-05-e2": {
+  "titre": "Cahier des charges : le portique",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Portique ne suit pas le cahier des charges.",
+      "nom": "Portique",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Passer",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Reinitialiser",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Passages",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Passages ne doit pas être modifiable de l'extérieur.",
+      "code": "Portique p = new Portique(\"A\", 2); p.Passages = 50;",
+      "erreurs": [
+       "CS0200",
+       "CS0272"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec une limite de 2, le comptage n'est pas correct.",
+      "code": "Portique p = new Portique(\"Hall\", 2); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passages); p.Reinitialiser(); Console.WriteLine(p.Passages); Console.WriteLine(p.Passer());",
+      "attendu": [
+       "True",
+       "True",
+       "False",
+       "2",
+       "0",
+       "True"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// D'abord, imagine le diagramme. Puis écris la classe.\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans abonnement : 4 h coûtent 20 €, 10 h coûtent 40 €.",
+      "code": "Parking p = new Parking(); Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(10));",
+      "attendu": [
+       "20",
+       "40"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un abonnement : 4 h coûtent 17 €, 0 h coûte 0 €.",
+      "code": "Parking p = new Parking(); p.EstAbonne = true; Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(0));",
+      "attendu": [
+       "17",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Parking\n{\n    public bool EstAbonne { get; set; }\n\n    public double Facture(int heures)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire la classe",
+     "Lire le cahier des charges",
+     "Tester chaque méthode",
+     "Dessiner le diagramme",
+     "Repérer les classes, attributs et méthodes"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "// on ajoute 1 à i",
+     "// ceci est une méthode",
+     "// Coûte 2 % par km : limite donnée par le constructeur du drone",
+     "// variable"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-06-e1": {
+  "titre": "Le recensement des robots",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Une par objet",
+     "static : une pour la classe"
+    ],
+    "elements": [
+     "Le nom du robot",
+     "Le nombre total de robots fabriqués",
+     "La vie maximale autorisée pour tous",
+     "L'énergie restante",
+     "Le record du jeu",
+     "La position"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Nombre doit être static et public ; Numero ne doit pas être static.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nombre",
+        "t": "int",
+        "stat": true,
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Numero",
+        "t": "int",
+        "stat": false,
+        "acces": "public",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Trois robots doivent avoir les numéros 1, 2 et 3.",
+      "code": "Robot a = new Robot(); Robot b = new Robot(); Robot c = new Robot(); Console.WriteLine($\"{a.Numero} {b.Numero} {c.Numero} {Robot.Nombre}\");",
+      "attendu": [
+       "1 2 3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot a = new Robot();\nRobot b = new Robot();\nConsole.WriteLine($\"{a.Numero} {b.Numero} {Robot.Nombre}\");\n\nclass Robot\n{\n    \n    public Robot()\n    {\n        \n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Borner doit être une méthode static publique.",
+      "nom": "Outils",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Borner",
+        "params": [
+         "int",
+         "int",
+         "int"
+        ],
+        "t": "int",
+        "acces": "public",
+        "stat": true
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Borner(150, 0, 100) doit donner 100, Borner(-8, 0, 100) doit donner 0.",
+      "code": "Console.WriteLine(Outils.Borner(150, 0, 100)); Console.WriteLine(Outils.Borner(-8, 0, 100)); Console.WriteLine(Outils.Borner(42, 0, 100));",
+      "attendu": [
+       "100",
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Console.WriteLine(Outils.Borner(150, 0, 100));\n\nstatic class Outils\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il manque un point-virgule",
+     "static est interdit dans une classe",
+     "Une méthode static n'a pas d'objet : quelle énergie ?",
+     "Energie doit être un double"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Jeu a = new Jeu();\nJeu b = new Jeu();\na.Marquer(10);\nb.Marquer(20);\nConsole.WriteLine(Jeu.Total);\n\nclass Jeu\n{\n    public static int Total = 0;\n    public void Marquer(int n) { Total += n; }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-06-e2": {
+  "titre": "Le feu du spatioport",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut une enum Couleur avec Vert, Orange et Rouge.",
+      "nom": "Couleur",
+      "genre": "enum",
+      "valeurs": [
+       "Vert",
+       "Orange",
+       "Rouge"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le feu doit passer par Rouge, Vert, Orange, puis recommencer.",
+      "code": "Feu f = new Feu(); for (int i = 0; i < 5; i++) { Console.Write(f.Couleur + \" \"); f.Suivant(); }",
+      "attendu": [
+       "Rouge Vert Orange Rouge Vert"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Feu f = new Feu();\nfor (int i = 0; i < 4; i++)\n{\n    Console.WriteLine(f.Couleur);\n    f.Suivant();\n}\n\n// l'énumération et la classe ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Une des quatre directions n'est pas bonne.",
+      "code": "Robot r = new Robot(); r.X = 3; r.Y = 3; r.Cap = Direction.Nord; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Ouest; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Sud; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Est; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "3 2",
+       "2 2",
+       "2 3",
+       "3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Avancer();\n// la suite du pilotage\n\n\nenum Direction { Nord, Est, Sud, Ouest }\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public Direction Cap = Direction.Est;\n\n    public void Avancer()\n    {\n        // un switch sur Cap\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2",
+     "Niveau.Haut",
+     "\"Haut\"",
+     "Haut"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Une faute de frappe est repérée par le compilateur",
+     "Elle s'affiche en couleur",
+     "Un texte ne peut pas être comparé",
+     "Elle accepte n'importe quelle valeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-07-e1": {
+  "titre": "Le hangar sans fin",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 2 objets : corde, carte ».",
+      "attendu": [
+       "2 objets : corde, carte"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise Add.",
+      "contient": "appel:List.Add",
+      "min": 3,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre d'objets doit venir de Count.",
+      "contient": "Count",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Une soute vide pèse 0 ; avec 12 et 30, il faut 42.",
+      "code": "List<Caisse> s = new List<Caisse>(); Console.WriteLine(Soute.Masse(s)); s.Add(new Caisse(12)); s.Add(new Caisse(30)); Console.WriteLine(Soute.Masse(s));",
+      "attendu": [
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "List<Caisse> soute = new List<Caisse> { new Caisse(12), new Caisse(30) };\nConsole.WriteLine(Soute.Masse(soute));\n\nclass Caisse\n{\n    public int Kilos { get; }\n    public Caisse(int kilos) { Kilos = kilos; }\n}\n\nstatic class Soute\n{\n    public static int Masse(List<Caisse> soute)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec A (10), B (90) et C (40) : le plus rapide est B, C va à 40, Z n'existe pas.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"A\", 10)); f.Ajouter(new Vaisseau(\"B\", 90)); f.Ajouter(new Vaisseau(\"C\", 40)); Console.WriteLine(f.PlusRapide().Nom); Console.WriteLine(f.Trouver(\"C\").Vitesse); Console.WriteLine(f.Trouver(\"Z\") == null);",
+      "attendu": [
+       "B",
+       "40",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un seul vaisseau à l'arrêt, c'est lui le plus rapide.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"Seul\", 0)); Console.WriteLine(f.PlusRapide().Nom);",
+      "attendu": [
+       "Seul"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Flotte f = new Flotte();\nf.Ajouter(new Vaisseau(\"Aurora\", 40));\nf.Ajouter(new Vaisseau(\"Puce\", 90));\nConsole.WriteLine(f.PlusRapide().Nom);\n\nclass Vaisseau\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Vaisseau(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n}\n\nclass Flotte\n{\n    private List<Vaisseau> vaisseaux = new List<Vaisseau>();\n\n    // Ajouter, Trouver et PlusRapide ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "l.Add(x)",
+     "l.RemoveAt(0)",
+     "l.Count",
+     "l[l.Count - 1]",
+     "l.Clear()"
+    ],
+    "droite": [
+     "Ajoute à la fin",
+     "Retire le premier",
+     "Le nombre d'éléments",
+     "Le dernier élément",
+     "Vide la liste"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>List&lt;Jeton&gt; l = new List&lt;Jeton&gt;();\nJeton j = new Jeton();\nl.Add(j);\nl.Add(j);\nl[0].Valeur = 5;\nConsole.WriteLine(l[1].Valeur);\n\nclass Jeton { public int Valeur; }</code></pre>"
+   }
+  ]
+ },
+ "poo-07-e2": {
+  "titre": "L'arène : l'invasion",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Utilise foreach pour les faire descendre.",
+      "contient": "foreach",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Alien une seule fois, dans une boucle.",
+      "contient": "new:Alien",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> armada = new List<Alien>();\n\n\nclass Alien\n{\n    public int X { get; private set; }\n    public int Y { get; private set; }\n    public Alien(int x, int y) { X = x; Y = y; }\n    public void Descendre(int n) { Y += n; }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Alien": {
+       "icone": "👾"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 8,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Après le tir, il doit rester 2 aliens.",
+      "attendu": [
+       "Restants : 2"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Deux épaves côte à côte : l'une des deux a échappé au nettoyage.",
+      "code": "List<Alien> l = new List<Alien> { new Alien(0, 0), new Alien(1, 0), new Alien(2, 9), new Alien(3, 0) }; Regles.NettoyerEpaves(l); Console.WriteLine($\"{l.Count} {l[0].X}\");",
+      "attendu": [
+       "1 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "List<Alien> l = new List<Alien> { new Alien(1, 100), new Alien(3, 40), new Alien(4, 20), new Alien(6, 70) };\nforeach (Alien a in l) a.Toucher(40);\nRegles.NettoyerEpaves(l);\n// affiche le nombre de survivants\n\n\nclass Alien\n{\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Vie { get; private set; }\n    public Alien(int x, int vie) { X = x; Vie = vie; }\n    public void Toucher(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nstatic class Regles\n{\n    public static void NettoyerEpaves(List<Alien> l)\n    {\n        // de la fin vers le début\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Remove n'existe pas",
+     "Il faut écrire l.Count()",
+     "Rien : ce code est correct",
+     "On modifie la liste pendant qu'un foreach la parcourt"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-08-e1": {
+  "titre": "L'équipage",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 litres : un voyage de 300 km est possible (il reste 20), le deuxième non.",
+      "code": "Reservoir r = new Reservoir(50); Vaisseau v = new Vaisseau(r); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres);",
+      "attendu": [
+       "True",
+       "20",
+       "False",
+       "20"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le réservoir du vaisseau doit être privé.",
+      "contient": "attribut-private",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau(new Reservoir(50));\nConsole.WriteLine(v.Voyager(300));\n\nclass Reservoir\n{\n    public int Litres { get; private set; }\n    public Reservoir(int litres) { Litres = litres; }\n    public bool Consommer(int n)\n    {\n        if (n > Litres) return false;\n        Litres -= n;\n        return true;\n    }\n}\n\nclass Vaisseau\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot détruit ne doit plus attaquer ; chacun utilise sa propre Force.",
+      "code": "Robot a = new Robot(\"A\", 60); Robot b = new Robot(\"B\", 25); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\"); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\");",
+      "attendu": [
+       "75 40",
+       "75 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot(\"Zed\", 60);\nRobot b = new Robot(\"Bip\", 25);\na.Attaquer(b);\nb.Attaquer(a);\na.Attaquer(b);\nConsole.WriteLine($\"{a.Nom} {a.Vie}, {b.Nom} {b.Vie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Force { get; }\n    public int Vie { get; private set; } = 100;\n    public int X { get; }\n    public int Y { get; } = 1;\n    public Robot(string nom, int force) { Nom = nom; Force = force; X = force / 10; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n\n    // Attaquer ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans pilote, puis avec Zoé, les deux messages doivent être corrects.",
+      "code": "Vaisseau v = new Vaisseau(); v.Saluer(); v.Pilote = new Pilote(\"Zoé\"); v.Saluer();",
+      "attendu": [
+       "Vaisseau sans pilote",
+       "Commandant de bord : Zoé"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau();\nv.Saluer();\n\nclass Pilote\n{\n    public string Nom { get; }\n    public Pilote(string nom) { Nom = nom; }\n}\n\nclass Vaisseau\n{\n    public Pilote Pilote { get; set; }\n\n    public void Saluer()\n    {\n        Console.WriteLine($\"Commandant de bord : {Pilote.Nom}\");\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, « a un » ou « a des »",
+     "Non"
+    ],
+    "elements": [
+     "Vaisseau et Moteur",
+     "Classe d'école et Élève",
+     "Chat et Animal",
+     "Commande et Article",
+     "Pizza et Nourriture"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le nombre 0",
+     "Un texte vide",
+     "Aucun objet au bout de la référence",
+     "Une erreur de compilation"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-08-e2": {
+  "titre": "Le marché galactique",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Il faut 12 fer, 1 or et 0 bois.",
+      "code": "Inventaire i = new Inventaire(); i.Ajouter(\"fer\", 5); i.Ajouter(\"or\", 1); i.Ajouter(\"fer\", 7); Console.WriteLine($\"{i.Quantite(\"fer\")} {i.Quantite(\"or\")} {i.Quantite(\"bois\")}\");",
+      "attendu": [
+       "12 1 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Inventaire i = new Inventaire();\ni.Ajouter(\"fer\", 5);\ni.Ajouter(\"fer\", 7);\nConsole.WriteLine(i.Quantite(\"fer\"));\n\nclass Inventaire\n{\n    private Dictionary<string, int> stock = new Dictionary<string, int>();\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 100 crédits : casque (70) oui, cape (50) non, gourde (30) oui.",
+      "code": "Marche m = new Marche(); Joueur j = new Joueur(100); Console.WriteLine(m.Vendre(j, new Article(\"casque\", 70))); Console.WriteLine(m.Vendre(j, new Article(\"cape\", 50))); Console.WriteLine(m.Vendre(j, new Article(\"gourde\", 30))); Console.WriteLine($\"{j.Credits} {j.Sac.Count} {j.Sac[1].Nom}\");",
+      "attendu": [
+       "True",
+       "False",
+       "True",
+       "0 2 gourde"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Marche m = new Marche();\nJoueur j = new Joueur(100);\nConsole.WriteLine(m.Vendre(j, new Article(\"casque\", 70)));\n\nclass Article\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public Article(string nom, int prix) { Nom = nom; Prix = prix; }\n}\n\nclass Joueur\n{\n    public int Credits { get; private set; }\n    public List<Article> Sac { get; } = new List<Article>();\n    public Joueur(int credits) { Credits = credits; }\n    public bool Payer(int prix)\n    {\n        if (prix > Credits) return false;\n        Credits -= prix;\n        return true;\n    }\n}\n\nclass Marche\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "List",
+     "Dictionary"
+    ],
+    "elements": [
+     "Les étapes d'un voyage, dans l'ordre",
+     "Retrouver un élève par son matricule",
+     "La file d'attente du manège",
+     "Le prix de chaque boisson, par son nom"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "a appelle Subir sur b",
+     "On revient dans Attaquer, puis dans le programme principal",
+     "Le programme principal appelle Attaquer sur a",
+     "La vie de b baisse"
+    ],
+    "ordre": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-09-e1": {
+  "titre": "Brigade anti-bogues",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Deux bonus doivent donner 20 points.",
+      "code": "Score s = new Score(); s.Bonus(); s.Bonus(); Console.WriteLine(s.Points);",
+      "attendu": [
+       "20"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Score s = new Score();\ns.Bonus();\ns.Bonus();\nConsole.WriteLine(s.Points);\n\nclass Score\n{\n    public int Points { get; private set; }\n\n    public void Bonus()\n    {\n        int Points = 0;\n        Points += 10;\n        this.Points = Points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Salon 10, cuisine 50 ».",
+      "attendu": [
+       "Salon 10, cuisine 50"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux objets.",
+      "contient": "new:Enceinte",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Enceinte salon = new Enceinte();\nEnceinte cuisine = salon;\nsalon.Volume = 10;\nConsole.WriteLine($\"Salon {salon.Volume}, cuisine {cuisine.Volume}\");\n\nclass Enceinte\n{\n    public int Volume { get; set; } = 50;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 20 et 31 ans, la moyenne est 25,5.",
+      "code": "Equipage e = new Equipage(); e.Ajouter(20); e.Ajouter(31); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "25,5"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Sans membre, la moyenne doit être 0.",
+      "code": "Equipage e = new Equipage(); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Equipage e = new Equipage();\ne.Ajouter(20);\ne.Ajouter(31);\nConsole.WriteLine(e.Moyenne());\n\nclass Equipage\n{\n    private List<int> ages;\n\n    public void Ajouter(int age)\n    {\n        ages.Add(age);\n    }\n\n    public double Moyenne()\n    {\n        int total = 0;\n        foreach (int a in ages) total += a;\n        return total / ages.Count;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilation",
+     "Exécution",
+     "Logique"
+    ],
+    "elements": [
+     "Il manque un point-virgule",
+     "NullReferenceException",
+     "La moyenne affichée est fausse",
+     "c.code est privé (CS0122)",
+     "Le dernier élève est toujours oublié"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-09-e2": {
+  "titre": "Le banc d'essai",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "5",
+     "6",
+     "18",
+     "-3"
+    ],
+    "droite": [
+     "0 €",
+     "5 €",
+     "9 €",
+     "refusé"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "7, 8, 9 et 10",
+     "5, 6, 17 et 18",
+     "30, 40, 50 et 60",
+     "Un seul : 12"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Écris au moins quatre appels à Verifier.",
+      "contient": "appel:Verifier",
+      "min": 4
+     },
+     {
+      "type": "test",
+      "message": "Un retrait négatif augmente encore le solde, ou le retrait complet est refusé.",
+      "code": "Compte c = new Compte(50); Console.WriteLine(c.Retirer(-10)); Console.WriteLine(c.Solde); Console.WriteLine(c.Retirer(50)); Console.WriteLine(c.Solde);",
+      "attendu": [
+       "False",
+       "50",
+       "True",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) && c.Solde == 30);\n// tes tests ici\n\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n\n    public bool Retirer(int montant)\n    {\n        if (montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le comportement a changé : compare avec la version de départ.",
+      "code": "Jauge j = new Jauge(); j.Soigner(30); Console.WriteLine(j.Niveau); j.Soigner(500); Console.WriteLine(j.Niveau); j.Blesser(40); Console.WriteLine(j.Niveau); j.Blesser(999); Console.WriteLine(j.Niveau); j.Fixer(-4); Console.WriteLine(j.Niveau); j.Fixer(70); Console.WriteLine(j.Niveau);",
+      "attendu": [
+       "80",
+       "100",
+       "60",
+       "0",
+       "0",
+       "70"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Math.Min ne doit être écrit qu'une seule fois.",
+      "contient": "appel:Math.Min",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Jauge\n{\n    private int niveau = 50;\n    public int Niveau { get { return niveau; } }\n\n    public void Soigner(int n)\n    {\n        niveau += n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Blesser(int n)\n    {\n        niveau -= n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Fixer(int n)\n    {\n        niveau = n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Avancer pas à pas et comparer avec l'attendu",
+     "Relancer TOUS les tests",
+     "Reproduire le problème avec le plus petit cas",
+     "Corriger",
+     "Trouver la première valeur fausse"
+    ],
+    "ordre": [
+     2,
+     0,
+     4,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-10-e1": {
+  "titre": "L'arcade : pierre, feuille, laser",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Égalité, ou victoire du premier joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Feuille)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Pierre));",
+      "attendu": [
+       "0",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Victoire du second joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Feuille));",
+      "attendu": [
+       "2",
+       "2",
+       "2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "enum Coup { Pierre, Feuille, Laser }\n\nstatic class Arbitre\n{\n    public static int Gagnant(Coup a, Coup b)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "En 3 manches, la partie s'arrête à 2 points gagnants.",
+      "code": "Partie p = new Partie(3); p.Marquer(1); Console.WriteLine(p.EstFinie()); p.Marquer(2); p.Marquer(1); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\"); p.Marquer(2); Console.WriteLine(p.Score());",
+      "attendu": [
+       "False",
+       "2 - 1 True",
+       "2 - 1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "En 5 manches, il faut 3 points.",
+      "code": "Partie p = new Partie(5); p.Marquer(2); p.Marquer(2); Console.WriteLine(p.EstFinie()); p.Marquer(2); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\");",
+      "attendu": [
+       "False",
+       "0 - 3 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Partie\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 0-2, 1-1 puis 1-0, le joueur 1 doit gagner 2 - 0 (une égalité au milieu).",
+      "attendu": [
+       "1 - 0",
+       "1 - 0",
+       "2 - 0",
+       "Joueur 1 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2-0, 2-1 puis 0-1, le joueur 2 doit gagner 2 à 1.",
+      "attendu": [
+       "0 - 1",
+       "1 - 1",
+       "1 - 2",
+       "Joueur 2 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "2",
+        "0",
+        "2",
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Lis un coup : Coup x = (Coup)int.Parse(Console.ReadLine());\n\n\nenum Coup { Pierre, Feuille, Laser }\n\n// reprends tes classes Arbitre et Partie ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour pouvoir servir aussi dans un jeu à fenêtres",
+     "Parce qu'une méthode static ne peut pas afficher",
+     "Pour aller plus vite",
+     "Parce que Console est privé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-10-e2": {
+  "titre": "Projet : le donjon stellaire",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au plan.",
+      "nom": "Heros",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Vie",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "champ",
+        "nom": "potions",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Subir",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "BoirePotion",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "La vie doit rester entre 0 et 100, et une potion rend 30.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(50); Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie); h.BoirePotion(); Console.WriteLine(h.Vie); h.Subir(500); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "80",
+       "100",
+       "0"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Il n'y a que trois potions.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(99); for (int i = 0; i < 4; i++) Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "True",
+       "True",
+       "False",
+       "91"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Heros\n{\n\n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li><li class='public'><i>+</i> Vie : int { get; private set; }</li><li class='private'><i>−</i> potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Subir(degats : int) : void</li><li class='public'><i>+</i> BoirePotion() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Viser doit marcher dans les quatre directions.",
+      "code": "Heros h = new Heros(); h.Viser(4, 2); Console.WriteLine($\"{h.X} {h.Y}\"); h.Viser(1, 0); Console.WriteLine($\"{h.X} {h.Y}\");",
+      "attendu": [
+       "4 2",
+       "1 0"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while dans Viser.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Heros h = new Heros();\nh.Viser(2, 0);\n// la suite du trajet\n\n\nclass Heros\n{\n    public string Nom = \"Nova\";\n    public int X { get; private set; }\n    public int Y { get; private set; }\n\n    public void Viser(int x, int y)\n    {\n        while (X < x) X++;\n        // il manque trois directions\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Heros": {
+       "icone": "🧑‍🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 4,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 1,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 4,
+       "i": "🚪",
+       "r": "but"
+      }
+     ],
+     "rythme": 130
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "L'ordre d'un tour, ou le choix des monstres vivants, n'est pas correct.",
+      "code": "Jeu j = new Jeu(); j.Monstres.Add(new Monstre(40, 5)); j.Monstres.Add(new Monstre(60, 10)); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[0].Vie} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine(j.VieHeros);",
+      "attendu": [
+       "85 0 60",
+       "75 20",
+       "65 0",
+       "65"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Jeu j = new Jeu();\nj.Monstres.Add(new Monstre(40, 5));\nj.Monstres.Add(new Monstre(60, 10));\nfor (int t = 1; t <= 3; t++)\n{\n    j.Tour();\n    Console.WriteLine($\"Tour {t} : {j.VieHeros} PV\");\n}\n\nclass Monstre\n{\n    public int Vie { get; private set; }\n    public int Force { get; }\n    public Monstre(int vie, int force) { Vie = vie; Force = force; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nclass Jeu\n{\n    public int VieHeros { get; private set; } = 100;\n    public List<Monstre> Monstres { get; } = new List<Monstre>();\n\n    public void Tour()\n    {\n        // les monstres attaquent, puis le héros\n    }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e1": {
+  "titre": "La famille des robots",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Foreur doit hériter de Robot et avoir Forer().",
+      "nom": "Foreur",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Forer",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "test",
+      "message": "Après deux forages, il doit rester 40 d'énergie.",
+      "code": "Foreur f = new Foreur(\"Dig\"); f.Forer(); f.Forer(); Console.WriteLine($\"{f.Nom} {f.Energie}\");",
+      "attendu": [
+       "Dig 40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Foreur f = new Foreur(\"Dig\");\nf.Forer();\nConsole.WriteLine($\"{f.Nom} {f.Energie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Energie { get; protected set; } = 100;\n    public Robot(string nom) { Nom = nom; }\n}\n\n// class Foreur ici\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Héritage (est un)",
+     "Composition (a un)"
+    ],
+    "elements": [
+     "Voiture et Véhicule",
+     "Voiture et Volant",
+     "Dragon et Monstre",
+     "École et Local",
+     "Triangle et Figure",
+     "Joueur et Inventaire"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Moto doit hériter de Vehicule.",
+      "nom": "Moto",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "classe",
+      "message": "Bus doit hériter de Vehicule.",
+      "nom": "Bus",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "test",
+      "message": "Les deux véhicules doivent garder le même comportement.",
+      "code": "Moto m = new Moto(\"Zip\", 90); Bus b = new Bus(\"Léo\", 50, 80); Console.WriteLine(m.Decrire()); Console.WriteLine(b.Decrire()); Console.WriteLine($\"{m.Cabrer()} {b.Places}\");",
+      "attendu": [
+       "Zip : 90 km/h",
+       "Léo : 50 km/h",
+       "Wheeling ! 80"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Moto\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Moto(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n    public string Cabrer() { return \"Wheeling !\"; }\n}\n\nclass Bus\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public int Places { get; }\n    public Bus(string nom, int vitesse, int places) { Nom = nom; Vitesse = vitesse; Places = places; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e2": {
+  "titre": "L'arène : l'évolution",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Fusee doit hériter de Robot et avoir Bondir().",
+      "nom": "Fusee",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Bondir",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "structure",
+      "message": "Une seule fusée.",
+      "contient": "new:Fusee",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Fusee f = new Fusee();\nf.Bondir();\n\n\nclass Robot\n{\n    public string Nom = \"F1\";\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public void Droite() { X++; }\n    public void Bas() { Y++; }\n}\n\n// class Fusee ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "f.Forer();",
+     "f.Parler();",
+     "f.energie = 5;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;\n    public void Parler() { Console.WriteLine(\"Bip\"); }\n}\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}\n\nForeur f = new Foreur();</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Terminé",
+     "Animal",
+     "Alien"
+    ],
+    "ordre": [
+     1,
+     2,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>new Alien();\nConsole.WriteLine(\"Terminé\");\n\nclass Animal { public Animal() { Console.WriteLine(\"Animal\"); } }\nclass Alien : Animal { public Alien() { Console.WriteLine(\"Alien\"); } }</code></pre>"
+   }
+  ]
+ },
+ "poo-12-e1": {
+  "titre": "Le bestiaire",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Baleine doit hériter d'Animal.",
+      "nom": "Baleine",
+      "parent": "Animal"
+     },
+     {
+      "type": "classe",
+      "message": "Perroquet doit hériter d'Animal.",
+      "nom": "Perroquet",
+      "parent": "Animal"
+     },
+     {
+      "type": "test",
+      "message": "Chaque animal doit pousser son propre cri, même rangé dans une List<Animal>.",
+      "code": "List<Animal> l = new List<Animal> { new Perroquet(), new Animal(), new Baleine() }; foreach (Animal a in l) Console.WriteLine(a.Cri());",
+      "attendu": [
+       "Coco",
+       "...",
+       "Ouuuh"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise override.",
+      "contient": "override",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "List<Animal> zoo = new List<Animal> { new Baleine(), new Perroquet() };\nforeach (Animal a in zoo) Console.WriteLine(a.Cri());\n\nclass Animal\n{\n    public virtual string Cri() { return \"...\"; }\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Figure doit être abstraite.",
+      "nom": "Figure",
+      "abstraite": true
+     },
+     {
+      "type": "test",
+      "message": "Un rectangle 3 × 2 a une aire de 6, un disque de rayon 1 une aire de 3,14.",
+      "code": "List<Figure> l = new List<Figure> { new Rectangle(3, 2), new Disque(1) }; foreach (Figure f in l) Console.WriteLine($\"{f.Aire():F2}\");",
+      "attendu": [
+       "6,00",
+       "3,14"
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "On ne doit pas pouvoir créer une figure tout court.",
+      "code": "Figure f = new Figure();",
+      "erreurs": [
+       "CS0144"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "virtual",
+     "override",
+     "abstract",
+     "interface",
+     "is"
+    ],
+    "droite": [
+     "« Tu peux me remplacer »",
+     "« Je remplace »",
+     "« Tu dois m'écrire »",
+     "Un contrat à respecter",
+     "Teste le vrai type"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-12-e2": {
+  "titre": "L'arène : la ménagerie",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Chaque classe remplace Bouger avec override.",
+      "contient": "override",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> l = new List<Alien> { new Marcheur(0, 0), new Plongeur(5, 0), new Fonceur(0, 2) };\nfor (int t = 0; t < 3; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nabstract class Alien\n{\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int x, int y) { X = x; Y = y; }\n    public abstract void Bouger();\n}\n\n// Marcheur, Plongeur et Fonceur ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "symbole": "Icone"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 2,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'interface ICibler.",
+      "nom": "ICibler",
+      "genre": "interface"
+     },
+     {
+      "type": "classe",
+      "message": "Drone doit respecter ICibler.",
+      "nom": "Drone",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Tourelle doit respecter ICibler.",
+      "nom": "Tourelle",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Toucher ne répond pas correctement.",
+      "code": "List<ICibler> l = new List<ICibler> { new Drone(2, 3), new Tourelle(4) }; foreach (ICibler c in l) Console.WriteLine($\"{c.Toucher(2, 3)} {c.Toucher(4, 0)} {c.Toucher(2, 0)}\");",
+      "attendu": [
+       "True False False",
+       "False True False"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "interface ICibler\n{\n\n}\n\n// Drone(int x, int y) et Tourelle(int x) ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Bip",
+     "...",
+     "Rien",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Animal a = new Robochat();\nConsole.WriteLine(a.Cri());\n\nclass Animal { public virtual string Cri() { return \"...\"; } }\nclass Robochat : Animal { public override string Cri() { return \"Bip\"; } }</code></pre>"
+   }
+  ]
+ },
+ "uni-01-e1": {
+  "titre": "Choisir sa piste",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "2D (à plat)",
+     "2D isométrique",
+     "3D"
+    ],
+    "elements": [
+     "Sauter de banc en banc, vu de côté",
+     "Visiter la bibliothèque à la première personne",
+     "Organiser la cantine, vue de trois quarts en images",
+     "Entrer dans une salle et regarder sous les tables",
+     "Un couloir vu exactement d'en haut",
+     "Poser des meubles sur des cases en losange"
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Chacun garde la sienne, ça ne change rien",
+     "Tout le monde installe exactement la même version",
+     "On envoie le projet en photo"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Universal 3D",
+     "Un modèle spécial « isométrique »",
+     "Universal 2D"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Dans un dossier du disque de l'ordinateur",
+     "Dans un dossier synchronisé avec le cloud",
+     "Directement sur une vieille clé USB"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur New project",
+     "Créer les dossiers Scenes, Scripts, Images…",
+     "Installer Unity Hub",
+     "Choisir le modèle 2D ou 3D",
+     "Ajouter une version LTS de l'éditeur"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-01-e2": {
+  "titre": "Premiers pas dans l'éditeur",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "etiqueter",
+    "schema": "medias/editeur-muet.svg",
+    "zones": [
+     {
+      "id": "h",
+      "x": 10,
+      "y": 40
+     },
+     {
+      "id": "s",
+      "x": 47,
+      "y": 32
+     },
+     {
+      "id": "i",
+      "x": 86,
+      "y": 14.5
+     },
+     {
+      "id": "p",
+      "x": 21,
+      "y": 91
+     },
+     {
+      "id": "c",
+      "x": 62,
+      "y": 90
+     }
+    ],
+    "etiquettes": [
+     "Hierarchy",
+     "Scene",
+     "Inspector",
+     "Project",
+     "Console"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Les réglages sont enregistrés",
+     "Les réglages sont perdus",
+     "L'éditeur demande quoi faire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "GameObject",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "L'objet doit s'appeler Joueur.",
+      "nom": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit porter le tag Player.",
+      "objet": "Joueur",
+      "prop": "tag",
+      "val": "Player"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit être en X = −4.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit rester posé sur le sol (Y = 0,5).",
+      "objet": "Joueur",
+      "prop": "y",
+      "val": 0.5
+     }
+    ],
+    "points": 4
+   }
+  ]
+ },
+ "uni-02-e1": {
+  "titre": "Meubler le couloir",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Il faut un objet vide nommé Casiers.",
+      "nom": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 1 doit être un enfant de Casiers.",
+      "nom": "Casier 1",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 2 doit être un enfant de Casiers.",
+      "nom": "Casier 2",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 3 doit être un enfant de Casiers.",
+      "nom": "Casier 3",
+      "parent": "Casiers"
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en X = 5.",
+      "objet": "Porte",
+      "prop": "x",
+      "val": 5
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en Y = 1.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit avoir Scale Y = 2.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2
+     },
+     {
+      "type": "regle",
+      "message": "Ne déplace pas le Joueur.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -5,
+      "garde": true
+     }
+    ],
+    "points": 7
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Ils restent sur place",
+     "Ils se déplacent aussi de 3",
+     "Ils disparaissent"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "uni-02-e2": {
+  "titre": "Composants et prefabs",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "Transform",
+     "Sprite Renderer",
+     "Collider",
+     "Rigidbody",
+     "Audio Source"
+    ],
+    "droite": [
+     "Position, rotation, taille",
+     "Dessine une image 2D",
+     "Forme solide de l'objet",
+     "Vitesse et gravité",
+     "Joue un son"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Table",
+       "tag": "Untagged",
+       "pos": [
+        -4,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "La Table doit exister en prefab (Project › Prefabs).",
+      "nom": "Table",
+      "prefab": true
+     },
+     {
+      "type": "composant",
+      "message": "Le prefab doit garder son Box Collider 2D.",
+      "objet": "Table",
+      "prefab": true,
+      "comp": "BoxCollider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Il faut au moins 3 tables dans la scène.",
+      "scenario": {
+       "duree": 0.1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "compte": "Table",
+        "min": 3
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Seulement la première",
+     "Toutes les tables nées de ce prefab",
+     "Aucune : il faut les refaire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Remettre la caméra en Z = −10",
+     "Agrandir les images",
+     "Réinstaller l'éditeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e1": {
+  "titre": "Le script qui ne compile pas",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "ordonner",
+    "elements": [
+     "Update",
+     "Awake",
+     "LateUpdate",
+     "Start"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "h",
+       "nom": "HautParleur",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bulle",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Accueil": "using UnityEngine;\n\npublic class Accueil : MonoBehaviour\n{\n    [SerializeField] private float volume = 0.5;\n\n    void start()\n    {\n        Debug.log(\"Bienvenue à l'école !\");\n        Debug.Log($\"Volume : {volume}\")\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "composant",
+      "message": "Pose le script Accueil sur HautParleur (Add Component).",
+      "objet": "HautParleur",
+      "comp": "Script:Accueil"
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Bienvenue à l'école ! ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Bienvenue à l'école !",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Volume : … ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Volume : "
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le script est cassé",
+     "L'Inspector affiche toujours 4, et c'est lui qui gagne",
+     "Il faut redémarrer l'ordinateur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Rien, c'est pareil",
+     "Donner exactement le même nom aux deux",
+     "Effacer la classe"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e2": {
+  "titre": "Le chariot du concierge",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Chariot",
+       "tag": "Untagged",
+       "pos": [
+        -6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "Script",
+         "nom": "Chariot",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Chariot": "using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 0.04f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "fps",
+      "message": "Le chariot doit avancer pareil à 25 et à 100 images par seconde.",
+      "scenario": {
+       "duree": 2
+      },
+      "objet": "Chariot",
+      "prop": "x"
+     },
+     {
+      "type": "joue",
+      "message": "En 2 secondes, le chariot doit avancer de 6 unités.",
+      "scenario": {
+       "duree": 2,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Chariot",
+        "prop": "x",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit rester réglable dans l'Inspector et valoir 3.",
+      "objet": "Chariot",
+      "script": "Chariot",
+      "champ": "vitesse",
+      "val": 3
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 20,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "L'objet monte à 2",
+     "Une erreur : on change le vecteur entier avec new Vector3(…)",
+     "L'objet tourne"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e1": {
+  "titre": "Le mur traversé",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Rigidbody2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m",
+       "nom": "Mur",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "joue",
+      "message": "Sans toucher au clavier, le Joueur doit rester sur place (regarde Gravity Scale).",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": -0.1,
+        "max": 0.1
+       }
+      ]
+     },
+     {
+      "type": "composant",
+      "message": "Le Joueur a besoin d'un collider 2D.",
+      "objet": "Joueur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "composant",
+      "message": "Le Mur a besoin d'un collider 2D.",
+      "objet": "Mur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Le Mur doit arrêter le Joueur.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 0.7
+       }
+      ]
+     },
+     {
+      "type": "regle",
+      "message": "Le Mur ne doit pas bouger.",
+      "objet": "Mur",
+      "prop": "x",
+      "val": 1,
+      "garde": true
+     }
+    ],
+    "points": 4
+   },
+   {
+    "id": "b",
+    "type": "classer",
+    "categories": [
+     "Solide",
+     "Zone fantôme"
+    ],
+    "elements": [
+     "Un mur",
+     "Une clé à ramasser",
+     "La zone « Appuie sur E » devant un casier",
+     "Un banc",
+     "La ligne d'arrivée",
+     "Une porte fermée"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La clé est ramassée",
+     "Rien du tout",
+     "Une erreur rouge s'affiche"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e2": {
+  "titre": "La clé et la porte",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "SacADos": "using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Si l'autre objet porte le tag \"Cle\" :\n        //   - détruis-le\n        //   - cache la porte\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le collider de la Cle doit être un déclencheur (Is Trigger).",
+      "objet": "Cle",
+      "prop": "BoxCollider2D.declencheur",
+      "val": true
+     },
+     {
+      "type": "regle",
+      "message": "La Cle doit porter le tag Cle.",
+      "objet": "Cle",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Sur le Joueur, la case Porte de SacADos doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "SacADos",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la clé, elle doit disparaître.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Avec la clé, le Joueur doit pouvoir passer la porte.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 2.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé (on passe à côté), la porte doit rester fermée.",
+      "scenario": {
+       "duree": 5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.42
+        },
+        {
+         "t": "droite",
+         "de": 0.45,
+         "a": 1.6
+        },
+        {
+         "t": "bas",
+         "de": 1.65,
+         "a": 2.05
+        },
+        {
+         "t": "droite",
+         "de": 2.1,
+         "a": 5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "max": 1.2
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "IsPressed()",
+     "WasPressedThisFrame()",
+     "ReadValue<Vector2>()"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "InputSystem.actions.FindAction(\"Move\") puis ReadValue<Vector2>().x",
+     "Input.GetAxis(\"Move\")",
+     "transform.position.x"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e1": {
+  "titre": "Vue de dessus : le couloir",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mh",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mb",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Casiers",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.5,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        // 1. Lis la direction demandée (un Vector2)\n        // 2. Donne au Rigidbody une vitesse : direction * vitesse\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur a besoin d'un Rigidbody 2D avec Gravity Scale = 0.",
+      "objet": "Joueur",
+      "prop": "Rigidbody2D.gravite",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : le Joueur doit avancer vers la droite.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : le Joueur doit monter.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand on lâche tout, le Joueur doit s'arrêter.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -3,
+        "max": -2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les murs doivent arrêter le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 2,
+        "max": 2.6
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit valoir 5.",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "val": 5
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Filter Mode : Point (no filter)",
+     "Order in Layer",
+     "Gravity Scale"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 32,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Donner au joueur un Order in Layer plus grand que celui du sol",
+     "Déplacer le joueur vers le haut",
+     "Supprimer le sol"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e2": {
+  "titre": "Vue de côté : les bancs",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        2,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b0",
+       "nom": "Banc 1",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b1",
+       "nom": "Banc 2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Saut",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Saut": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Saut : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n    [SerializeField] private float forceSaut = 7f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n    private InputAction sauter;\n    private int solsTouches = 0;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n        sauter = InputSystem.actions.FindAction(\"Jump\");\n    }\n\n    void Update()\n    {\n        float x = bouger.ReadValue<Vector2>().x;\n        rb.linearVelocity = new Vector2(x * vitesse, 0f);\n\n        if (solsTouches > 0 && sauter.WasPressedThisFrame())\n        {\n            // Garde la vitesse horizontale et mets forceSaut en vertical\n        }\n    }\n\n    void OnCollisionEnter2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches++;\n    }\n\n    void OnCollisionExit2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches--;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Sol doit porter le tag Sol.",
+      "objet": "Sol",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 1 doit porter le tag Sol.",
+      "objet": "Banc 1",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 2 doit porter le tag Sol.",
+      "objet": "Banc 2",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "joue",
+      "message": "Espace : l'élève doit décoller.",
+      "scenario": {
+       "duree": 1.1,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après le saut, il doit retomber sur le sol.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.4,
+        "max": 0.7
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -5.2,
+        "max": -4.8
+       },
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Espace deux fois de suite : pas de second saut en plein air.",
+      "scenario": {
+       "duree": 1.3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.3,
+         "a": 0.4
+        },
+        {
+         "t": "espace",
+         "de": 0.8,
+         "a": 0.9
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "max": 3.2
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Depuis le sol, il doit pouvoir monter sur Banc 1.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.95
+        },
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.6,
+        "max": 2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour jouer un son",
+     "Pour ne pas sauter en plein vol",
+     "Pour aller plus vite"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e3": {
+  "titre": "La caméra et le surveillant",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -5,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        24,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sv",
+       "nom": "Surveillant",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "gardien",
+         "couleur": "#334155"
+        },
+        {
+         "t": "Script",
+         "nom": "Patrouille2D",
+         "champs": {
+          "points": [],
+          "vitesse": 3
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pa",
+       "nom": "PointA",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      },
+      {
+       "id": "pb",
+       "nom": "PointB",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "CameraSuivi": "using UnityEngine;\n\npublic class CameraSuivi : MonoBehaviour\n{\n    [SerializeField] private Transform cible;\n\n    void LateUpdate()\n    {\n        // La caméra se place sur la cible… mais garde son propre z\n        transform.position = cible.position;\n    }\n}\n",
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Patrouille2D": "using UnityEngine;\n\n// PISTES 2D et ISO : un surveillant va d'un point à l'autre, sans fin.\n// Crée des objets vides (PointA, PointB…) et glisse-les dans la liste Points.\npublic class Patrouille2D : MonoBehaviour\n{\n    [SerializeField] private Transform[] points;\n    [SerializeField] private float vitesse = 2f;\n\n    private int numero = 0;\n\n    void Update()\n    {\n        if (points.Length == 0) return;\n\n        Vector3 but = points[numero].position;\n        transform.position = Vector3.MoveTowards(transform.position, but, vitesse * Time.deltaTime);\n\n        if (Vector3.Distance(transform.position, but) < 0.05f)\n        {\n            numero++;\n            if (numero >= points.Length) numero = 0;\n        }\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Cible de CameraSuivi doit être reliée au Joueur.",
+      "objet": "Main Camera",
+      "script": "CameraSuivi",
+      "champ": "cible",
+      "vers": "Joueur"
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit suivre le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit garder z = −10.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "z",
+        "val": -10
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 0
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le Surveillant doit aller jusqu'à PointB…",
+      "scenario": {
+       "duree": 1.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "min": 3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "… puis revenir vers PointA.",
+      "scenario": {
+       "duree": 2.4,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "max": 1.5
+       },
+       {
+        "objet": "PointB",
+        "prop": "x",
+        "val": 4
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "max": -4.5
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle bouge après le joueur",
+     "Pour aller moins vite",
+     "Parce que Update est réservé au joueur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e1": {
+  "titre": "Une classe à la bonne taille",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        0.2,
+        9
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        3.2,
+        1.6,
+        -4
+       ],
+       "rot": [
+        8,
+        -25,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        4.5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        10,
+        4.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        9,
+        21,
+        0.1
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.6,
+        4.36
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        3.6,
+        1.3,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "bu",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.4,
+        2.8
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.6,
+        0.8,
+        0.7
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#a16207"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 0,9 de large.",
+      "objet": "Porte",
+      "prop": "echx",
+      "val": 0.9
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 2,1 de haut.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2.1
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit toucher le sol : son centre est à la moitié de sa hauteur.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1.05
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un cube nommé Mur gauche.",
+      "nom": "Mur gauche"
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en X = −4.",
+      "objet": "Mur gauche",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en Y = 1,5.",
+      "objet": "Mur gauche",
+      "prop": "y",
+      "val": 1.5
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 3 de haut.",
+      "objet": "Mur gauche",
+      "prop": "echy",
+      "val": 3
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 9 de long (Scale Z).",
+      "objet": "Mur gauche",
+      "prop": "echz",
+      "val": 9
+     },
+     {
+      "type": "composant",
+      "message": "Le Bureau a besoin d'un collider (3D, pas 2D !).",
+      "objet": "Bureau",
+      "comp": "Collider"
+     }
+    ],
+    "points": 9
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 0.9,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le modèle est cassé",
+     "Son Material ne correspond pas au projet",
+     "Il manque un Rigidbody"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e2": {
+  "titre": "À la première personne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "me",
+       "nom": "Mur est",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur nord",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tb",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        4.85,
+        1.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.08,
+        1.3,
+        3.6
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#14532d"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        90,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -3,
+        6,
+        -8
+       ],
+       "rot": [
+        35,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = Vector3.right * touches.x + Vector3.forward * touches.y;\n\n        // Le corps tombe : ajoute la gravité à chute\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Main Camera doit être un enfant du Joueur.",
+      "nom": "Main Camera",
+      "parent": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "La caméra doit être à 0,6 au-dessus du centre du Joueur (Y = 0,6).",
+      "objet": "Main Camera",
+      "prop": "y",
+      "val": 0.6
+     },
+     {
+      "type": "regle",
+      "message": "Rotation X de la caméra : 0.",
+      "objet": "Main Camera",
+      "prop": "rotx",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Sans rien toucher, le Joueur doit tomber et se poser sur le sol.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.9,
+        "max": 1.1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit avancer vers l'est (x augmente), là où il regarde.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1
+       },
+       {
+        "objet": "Joueur",
+        "prop": "z",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le mur est doit l'arrêter.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 4,
+        "max": 4.6
+       }
+      ]
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Aucune",
+     "transform.forward suit la rotation de l'objet, Vector3.forward est toujours le même axe du monde",
+     "Vector3.forward est plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e3": {
+  "titre": "La porte qui tourne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -2.7,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        2.8,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -4
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "Gonds",
+       "tag": "Untagged",
+       "pos": [
+        -0.45,
+        0,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "BoxCollider",
+         "taille": [
+          4,
+          2,
+          4
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0.45,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.9,
+        2.1,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "parent": "g",
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Gonds": "using UnityEngine;\n\npublic class Gonds : MonoBehaviour\n{\n    [SerializeField] private float angleOuvert = 90f;\n    [SerializeField] private float degresParSeconde = 180f;\n\n    private bool ouverte = false;\n    private float angle = 0f;\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Le joueur arrive : ouvre la porte\n    }\n\n    void OnTriggerExit(Collider autre)\n    {\n        // Le joueur s'en va : ferme la porte\n    }\n\n    void Update()\n    {\n        float but = ouverte ? angleOuvert : 0f;\n        angle = Mathf.MoveTowards(angle, but, degresParSeconde * Time.deltaTime);\n        transform.localRotation = Quaternion.Euler(0f, angle, 0f);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Box Collider de Gonds doit être un déclencheur.",
+      "objet": "Gonds",
+      "prop": "BoxCollider.declencheur",
+      "val": true
+     },
+     {
+      "type": "composant",
+      "message": "Le script Gonds doit être posé sur l'objet Gonds.",
+      "objet": "Gonds",
+      "comp": "Script:Gonds"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur approche, la porte doit s'ouvrir (90°).",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 85
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand il s'éloigne, elle doit se refermer (après s'être ouverte).",
+      "scenario": {
+       "duree": 2.3,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        },
+        {
+         "t": "bas",
+         "de": 1.8,
+         "a": 2.3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 1,
+        "max": 80
+       }
+      ]
+     },
+     {
+      "type": "code",
+      "message": "Vérifie le tag Player dans le script.",
+      "script": "Gonds",
+      "contient": "CompareTag\\s*\\(\\s*\"Player\""
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle tourne autour de son bord et pas de son centre",
+     "Pour qu'elle soit plus jolie",
+     "Pour que le joueur la voie"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "OnTriggerEnter2D(Collider2D autre)",
+     "OnTriggerEnter(Collider autre)",
+     "OnTriggerEnter3D(Collider3D autre)"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e1": {
+  "titre": "Poser sur la bonne case",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "nombre",
+    "attendu": 1,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 1.5,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.3,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.2
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son X.",
+      "objet": "Bureau",
+      "prop": "x",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son Y.",
+      "objet": "Bureau",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un bloc nommé Armoire.",
+      "nom": "Armoire"
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son X.",
+      "objet": "Armoire",
+      "prop": "x",
+      "val": -1.5
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son Y.",
+      "objet": "Armoire",
+      "prop": "y",
+      "val": 1.25
+     },
+     {
+      "type": "composant",
+      "message": "L'Armoire doit avoir un Box Collider 2D.",
+      "objet": "Armoire",
+      "comp": "BoxCollider2D"
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "64",
+     "128",
+     "32"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e2": {
+  "titre": "Marcher sur les losanges",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.55,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.4
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_5",
+       "nom": "Tuile 0,5",
+       "tag": "Untagged",
+       "pos": [
+        -2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_5",
+       "nom": "Tuile 1,5",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_5",
+       "nom": "Tuile 2,5",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_5",
+       "nom": "Tuile 3,5",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_5",
+       "nom": "Tuile 4,5",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_5",
+       "nom": "Tuile 5,5",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8",
+         "ordre": -20
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = t;\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur doit avoir le même Order in Layer que les meubles : 0.",
+      "objet": "Joueur",
+      "prop": "SpriteRenderer.ordre",
+      "val": 0
+     },
+     {
+      "type": "composant",
+      "message": "Le script JoueurIso doit être posé sur le Joueur.",
+      "objet": "Joueur",
+      "comp": "Script:JoueurIso"
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : il doit aller vers la droite ET monter deux fois moins vite.",
+      "scenario": {
+       "duree": 0.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -0.05,
+        "max": 0.05,
+        "tol": 0.05
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.95,
+        "max": 1.05
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit aller vers la gauche ET monter.",
+      "scenario": {
+       "duree": 0.25,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.25
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1.55,
+        "max": -1.45
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.7,
+        "max": 0.8
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les Casiers doivent l'arrêter.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 0.3,
+        "max": 1.2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Transparency Sort Axis : 0 ; 1 ; 0",
+     "Gravity Scale",
+     "Pixels Per Unit"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Sur tout le dessin",
+     "Seulement aux pieds",
+     "Sur la tête"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e1": {
+  "titre": "Trois livres à retrouver",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Cartable",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l1",
+       "nom": "Livre 1",
+       "tag": "Livre",
+       "pos": [
+        -2.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l2",
+       "nom": "Livre 2",
+       "tag": "Livre",
+       "pos": [
+        0.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l3",
+       "nom": "Livre 3",
+       "tag": "Livre",
+       "pos": [
+        3.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Livres : 0 / 3",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Bravo, cartable complet !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Cartable": "using UnityEngine;\nusing TMPro;\n\npublic class Cartable : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 3;\n\n    private int livres = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Livres : {livres} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Livre\")) return;\n\n        // 1. Détruis le livre touché\n        // 2. Ajoute 1 à livres\n        // 3. Mets à jour texteScore\n        // 4. Si livres vaut total, montre panneauVictoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Texte Score doit être reliée à TexteScore.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "texteScore",
+      "vers": "TexteScore"
+     },
+     {
+      "type": "champ",
+      "message": "La case Panneau Victoire doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Après un livre, le texte doit afficher « Livres : 1 / 3 ».",
+      "scenario": {
+       "duree": 0.85,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.85
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 1 / 3"
+       },
+       {
+        "compte": "Livre ",
+        "min": 2,
+        "max": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après deux livres, pas encore de victoire.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 2 / 3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après trois livres, le panneau Victoire doit apparaître.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "compte": "Livre ",
+        "max": 0
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Time.timeScale est resté à 0",
+     "Le PC est trop lent",
+     "Le Canvas bloque les touches"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "une erreur de Scale à corriger",
+     "normal : il est mesuré en pixels d'écran",
+     "un bug de l'éditeur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e2": {
+  "titre": "Du couloir à la cour",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte cour",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#16a34a"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sortie": "using UnityEngine;\nusing UnityEngine.SceneManagement;\n\npublic class Sortie : MonoBehaviour\n{\n    [SerializeField] private string sceneSuivante = \"Couloir\";\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Player\"))\n        {\n            // Charge la scène suivante\n        }\n    }\n}\n"
+     },
+     "scenes": [
+      "Couloir"
+     ]
+    },
+    "verifs": [
+     {
+      "type": "scene",
+      "message": "La scène Cour doit être dans la liste des scènes du jeu.",
+      "nom": "Cour"
+     },
+     {
+      "type": "champ",
+      "message": "Scene Suivante doit valoir Cour dans l'Inspector.",
+      "objet": "Porte cour",
+      "script": "Sortie",
+      "champ": "sceneSuivante",
+      "val": "Cour"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la porte, la scène Cour doit se charger.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "scene": "Cour"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans toucher la porte, on reste dans le couloir.",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "scenesProjet": [
+     "Menu",
+     "Couloir",
+     "Cour"
+    ]
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Il reste à 2",
+     "Il est perdu : l'objet et ses variables sont détruits",
+     "Il double"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e3": {
+  "titre": "Avant la sonnerie",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tc",
+       "nom": "TexteChrono",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "GameManager",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Script",
+         "nom": "Sonnerie",
+         "champs": {
+          "texte": "@tc"
+         }
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Sonnerie": "using UnityEngine;\nusing TMPro;\n\npublic class Sonnerie : MonoBehaviour\n{\n    [SerializeField] private float secondes = 60f;\n    [SerializeField] private TMP_Text texte;\n\n    private float reste;\n    private bool fini = false;\n\n    void Start()\n    {\n        reste = secondes;\n    }\n\n    void Update()\n    {\n        if (fini) return;\n\n        reste -= 1f;\n        if (reste <= 0f)\n        {\n            reste = 0f;\n            Debug.Log(\"Ça sonne !\");\n        }\n        texte.text = Mathf.CeilToInt(reste).ToString();\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Secondes doit valoir 5.",
+      "objet": "GameManager",
+      "script": "Sonnerie",
+      "champ": "secondes",
+      "val": 5
+     },
+     {
+      "type": "joue",
+      "message": "Après 2,5 secondes, le texte doit afficher 3.",
+      "scenario": {
+       "duree": 2.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après 7 secondes, « Ça sonne ! » doit être affiché une seule fois.",
+      "scenario": {
+       "duree": 7,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Ça sonne",
+        "n": 1
+       },
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "0"
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "associer",
+    "gauche": [
+     "Afficher un texte",
+     "Changer de lieu",
+     "Jouer un bruitage",
+     "Figer le jeu"
+    ],
+    "droite": [
+     "TMP_Text",
+     "SceneManager.LoadScene",
+     "PlayOneShot",
+     "Time.timeScale = 0f"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-09-e1": {
+  "titre": "Traducteur d'erreurs",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "CS1002: ; expected",
+     "CS1513: } expected",
+     "CS0103: The name 'vitese' does not exist",
+     "UnassignedReferenceException",
+     "InvalidOperationException … UnityEngine.Input"
+    ],
+    "droite": [
+     "Point-virgule oublié",
+     "Accolade pas refermée",
+     "Faute de frappe dans un nom",
+     "Case vide dans l'Inspector",
+     "Ancien système de touches"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 23,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "On efface tout et on recommence"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Réécrire tout le script",
+     "Mettre un Debug.Log dans la fonction pour voir si elle est appelée",
+     "Changer de PC"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-09-e2": {
+  "titre": "Le jeu en panne",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {
+          "vitesse": 0
+         }
+        },
+        {
+         "t": "Script",
+         "nom": "Sac",
+         "champs": {
+          "texteScore": "@ts"
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Cle 1",
+       "tag": "Cle",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Cle 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Toutes les clés !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sac": "using UnityEngine;\nusing TMPro;\n\npublic class Sac : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 2;\n\n    private int Cles = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Clés : {cles} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Cle\")) return;\n\n        Destroy(autre.gameObject);\n        cles++\n        texteScore.text = $\"Clés : {cles} / {total}\";\n        if (cles == total) panneauVictoire.SetActive(true);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Le Joueur a besoin d'une vitesse supérieure à 0 (entre 3 et 6).",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "type": "regle",
+      "message": "Cle 2 n'est pas reconnue : regarde son tag.",
+      "objet": "Cle 2",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Une case de Sac est restée vide.",
+      "objet": "Joueur",
+      "script": "Sac",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "En allant à droite, on doit gagner avec 2 clés sur 2.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Clés : 2 / 2"
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, le panneau Victoire doit être caché.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-09-e3": {
+  "titre": "Avant de rendre",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "À garder",
+     "Inutile"
+    ],
+    "elements": [
+     "Assets",
+     "Library",
+     "ProjectSettings",
+     "Temp",
+     "Packages",
+     "Logs"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur Build",
+     "Vérifier la liste des scènes",
+     "Tester le jeu sur un autre PC",
+     "Ouvrir File > Build Profiles",
+     "Choisir la plateforme"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le jeu démarre",
+     "Le jeu ne démarre pas : il manque les autres fichiers du dossier",
+     "Le jeu démarre sans le son"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "La veille de la remise",
+     "Dès la deuxième semaine, même si le jeu est presque vide",
+     "Jamais, le professeur s'en charge"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "qcm",
+    "choix": [
+     "Rien, l'éditeur mélange tout seul",
+     "Un conflit : le travail de l'un des deux est perdu",
+     "Un jeu deux fois plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-10-e1": {
+  "titre": "Premier niveau en 2D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -5,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e2": {
+  "titre": "Premier niveau en 3D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        6,
+        0.2,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mg",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "md",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison gauche",
+       "tag": "Untagged",
+       "pos": [
+        -1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Cloison droite",
+       "tag": "Untagged",
+       "pos": [
+        1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.05,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.1,
+        0.12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController",
+         "rayon": 0.35
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0.9,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#facc15"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        0.3
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#22c55e"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "gauche",
+         "de": 0,
+         "a": 0.7
+        },
+        {
+         "t": "droite",
+         "de": 0.8,
+         "a": 1.5
+        },
+        {
+         "t": "haut",
+         "de": 1.6,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e3": {
+  "titre": "Premier niveau en 2D isométrique",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0.5,
+        1.6,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.6
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_0",
+       "nom": "Tuile 6,0",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_1",
+       "nom": "Tuile 6,1",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_2",
+       "nom": "Tuile 6,2",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_3",
+       "nom": "Tuile 6,3",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_4",
+       "nom": "Tuile 6,4",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_0",
+       "nom": "Tuile 7,0",
+       "tag": "Untagged",
+       "pos": [
+        3.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_1",
+       "nom": "Tuile 7,1",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_2",
+       "nom": "Tuile 7,2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_3",
+       "nom": "Tuile 7,3",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_4",
+       "nom": "Tuile 7,4",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m0",
+       "nom": "Cloison 0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m3",
+       "nom": "Cloison 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m4",
+       "nom": "Cloison 4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.6,
+        0.6,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "JoueurIso",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = new Vector2(t.x - t.y, (t.x + t.y) * 0.5f);\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
    }
   ]
  }

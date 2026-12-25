@@ -2,11 +2,12 @@
 // simulateur (carte AstroBit + arène du rover ou du drone, ou console Python). Le bouton ▶ exécute le programme en temps réel ;
 // la correction, elle, rejoue le programme sur les scénarios des vérifications (AstroPython.verifier), dans le navigateur
 // pour les entraînements et côté serveur pour les formatifs.
-//   t.langage : "blocs" | "makecode" | "python"
+//   t.langage : "blocs" | "makecode" | "python" (et "csharp" : voir atelier-csharp.js)
 //   t.depart  : programme de départ (texte Python, ou blocs enregistrés pour « blocs »)
 //   t.categories : catégories de blocs proposées (blocs) ; t.monde : monde visible { arene | espace | capteurs } ; t.voirPython
 import { el, chargerScript, chargerCss } from "../../../noyau/js/outils.js";
 import { chargerBlockly, boiteAOutils, versPython, CATEGORIES_PAR_DEFAUT } from "./blocs.js";
+import { AtelierCsharp } from "./atelier-csharp.js";
 import { CarteAstroBit, Arene, ConsolePython, PanneauRadio, Execution, capteursDuCode } from "./simulateur.js";
 
 const chargerMoteur = () => chargerScript("modules/programmation/js/moteur/astro-python.js");
@@ -246,10 +247,13 @@ export class Atelier {
   detruire() { this.arreter(); if (this.redim) this.redim.disconnect(); if (this.ws) this.ws.dispose(); if (this.vue) this.vue.destroy(); }
 }
 
+/** L'atelier qui convient au langage : C# (planète des 5e) ou blocs et Python (galaxie des 4e). */
+export const creerAtelier = (t, opts) => (t.langage === "csharp" ? new AtelierCsharp(t, opts) : new Atelier(t, opts));
+
 /** Fabrique pour activites.js (type « programme »). */
 export function activiteProgramme(t, opts) {
   chargerCss("modules/programmation/css/programmation.css");
-  const a = new Atelier(t, { onChange: opts.onChange });
+  const a = creerAtelier(t, { onChange: opts.onChange });
   return {
     noeud: a.noeud,
     valeur: () => a.valeur(),

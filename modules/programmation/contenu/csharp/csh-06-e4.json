@@ -1,0 +1,197 @@
+{
+ "titre": "Insérer et supprimer",
+ "enonce": "<p>Décaler dans le bon sens, sans perdre personne. nb est le nombre de cases utilisées.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Insère la valeur 8 à l'indice 2 (décale d'abord les cases avec une boucle) et mets nb à jour.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, file doit contenir 4, 7, 8, 9, 12, 0.",
+     "nom": "file",
+     "valeur": [
+      4,
+      7,
+      8,
+      9,
+      12,
+      0
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "variable",
+     "message": "nb doit valoir 5.",
+     "nom": "nb",
+     "valeur": 5
+    },
+    {
+     "type": "structure",
+     "message": "Décale les cases avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "int[] file = { 4, 7, 9, 12, 0, 0 };\nint nb = 4;\nint pos = 2;\n",
+   "astuce": "for (int i = nb; i > pos; i--) : on part de la fin."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Supprime la case d'indice 1 (le 7) en ramenant les suivantes vers la gauche. Remets 0 dans la case libérée et mets nb à jour.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, file doit contenir 4, 9, 12, 0, 0.",
+     "nom": "file",
+     "valeur": [
+      4,
+      9,
+      12,
+      0,
+      0
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "variable",
+     "message": "nb doit valoir 3.",
+     "nom": "nb",
+     "valeur": 3
+    },
+    {
+     "type": "structure",
+     "message": "Décale les cases avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "int[] file = { 4, 7, 9, 12, 0 };\nint nb = 4;\nint pos = 1;\n",
+   "astuce": "file[i] = file[i + 1]; de pos jusqu'à nb - 2."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Cette insertion au début donne 1, 4, 4, 4 : les valeurs 7 et 9 ont disparu ! Utilise le pas à pas pour voir pourquoi, puis corrige la boucle.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, t doit contenir 1, 4, 7, 9.",
+     "nom": "t",
+     "valeur": [
+      1,
+      4,
+      7,
+      9
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "structure",
+     "message": "Garde une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[] t = { 4, 7, 9, 0 };\nfor (int i = 1; i < 4; i++)\n{\n    t[i] = t[i - 1];\n}\nt[0] = 1;\n",
+   "astuce": "La boucle va dans le mauvais sens : elle recopie toujours le même 4."
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Le classement est trié. Demande un score, insère-le à la bonne place pour qu'il reste trié, puis affiche les nb scores sur une ligne, séparés par un espace.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 25, il faut 10 20 25 30.",
+     "attendu": [
+      "10 20 25 30"
+     ],
+     "scenario": {
+      "entrees": [
+       "25"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 5, il faut 5 10 20 30.",
+     "attendu": [
+      "5 10 20 30"
+     ],
+     "scenario": {
+      "entrees": [
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 99, il faut 10 20 30 99.",
+     "attendu": [
+      "10 20 30 99"
+     ],
+     "scenario": {
+      "entrees": [
+       "99"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Sans Array.Sort : trouve la place, puis décale.",
+     "contient": "appel:Array.Sort",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "int[] scores = { 10, 20, 30, 0, 0 };\nint nb = 3;\n",
+   "astuce": "Avance pos tant que pos < nb ET que scores[pos] est plus petit que le nouveau score."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "nb = 50. On insère une valeur à l'indice 0. Combien de cases faut-il décaler ?",
+   "attendu": 50,
+   "tolerance": 0,
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans quel sens parcourir pour décaler ?",
+   "categories": [
+    "De la fin vers le début",
+    "Du début vers la fin"
+   ],
+   "elements": [
+    "Insérer une valeur au milieu",
+    "Supprimer une valeur au milieu",
+    "Insérer au tout début",
+    "Supprimer la première case"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

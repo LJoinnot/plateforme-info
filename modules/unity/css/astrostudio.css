@@ -1,0 +1,75 @@
+/* astrostudio.css — Galaxie des 5e, planète « Unity » : mini-éditeur de jeu AstroStudio (Hierarchy, Scene / Game, Inspector,
+   scripts, Console). Couleurs grises d'un éditeur de jeu ; aucun texte ne doit déborder (min-width: 0, mots longs coupés). */
+.astro-studio { --as-fond: #23272f; --as-panneau: #2d323c; --as-bord: #14171c; --as-texte: #dbe2ea; --as-bleu: #2c5d87; display: flex; flex-direction: column; gap: .4rem; min-width: 0; padding: .5rem; border-radius: 10px; background: var(--as-fond); color: var(--as-texte); border: 1px solid #3b4250; }
+.astro-studio * { box-sizing: border-box; min-width: 0; }
+.as-barre { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.as-bouton { padding: .3rem .6rem; border: 1px solid var(--as-bord); border-radius: 5px; background: #434a58; color: #f1f5f9; font: 600 .88rem var(--police, system-ui); cursor: pointer; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.as-bouton:hover:not(:disabled) { background: #556074; }
+.as-bouton:disabled { opacity: .5; cursor: default; }
+.as-bouton:focus-visible, .as-champ:focus-visible, .as-canvas:focus-visible, .as-objet:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 1px; }
+.as-bouton.actif { background: var(--as-bleu); }
+.as-play { background: #166534; min-width: 5.5rem; }
+.as-play.actif { background: #b91c1c; }
+.as-danger { background: #7f1d1d; }
+.as-mode { margin-left: auto; color: #a5b4c8; font-size: .85rem; }
+.as-aide { margin: 0; min-height: 1.3em; color: #bfdbfe; font-size: .9rem; overflow-wrap: anywhere; }
+.as-corps { display: grid; grid-template-columns: minmax(8.5rem, 1fr) minmax(0, 3.4fr) minmax(13.5rem, 1.6fr); gap: .4rem; }
+.as-panneau { background: var(--as-panneau); border: 1px solid var(--as-bord); border-radius: 6px; padding: .4rem; overflow: hidden; }
+.as-hierarchie, .as-inspecteur { max-height: 25rem; overflow-y: auto; }
+.as-titre { margin: 0 0 .35rem; font: 700 .85rem var(--police, system-ui); color: #cbd5e1; }
+.as-sous-titre { margin: .6rem 0 .2rem; font-size: .8rem; color: #a5b4c8; }
+.as-vide { margin: .2rem 0; font-size: .85rem; color: #a5b4c8; overflow-wrap: anywhere; }
+.as-liste { display: flex; flex-direction: column; gap: 1px; }
+.as-objet { padding: .25rem .35rem .25rem calc(.35rem + var(--n, 0) * .9rem); border: 0; border-radius: 4px; background: none; color: inherit; font: .9rem var(--police, system-ui); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.as-objet:hover { background: #3a4150; }
+.as-objet.choisi { background: var(--as-bleu); color: #fff; }
+.as-objet.inactif { opacity: .55; }
+.as-vues { display: flex; flex-direction: column; gap: .3rem; }
+.as-onglets { display: flex; flex-wrap: wrap; gap: .3rem; }
+.as-onglet { border-radius: 5px 5px 0 0; }
+.as-canvas { display: block; width: 100%; height: 21rem; border-radius: 4px; touch-action: none; background: #2b303b; cursor: default; }
+.en-jeu .as-canvas { box-shadow: 0 0 0 2px #38bdf8; }
+.as-manette { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
+.as-manette[hidden] { display: none; }
+.as-touche { min-width: 2.8rem; min-height: 2.4rem; touch-action: none; user-select: none; }
+.as-champ { width: 100%; padding: .2rem .35rem; border: 1px solid var(--as-bord); border-radius: 4px; background: #1b1f26; color: #f1f5f9; font: .88rem var(--police, system-ui); }
+.as-creer { width: auto; max-width: 100%; }
+.as-ligne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .35rem; align-items: center; margin: .2rem 0; font-size: .85rem; }
+.as-ligne span { overflow-wrap: anywhere; }
+.as-ligne input[type="checkbox"], .as-scene input { width: 1.05rem; height: 1.05rem; }
+.as-couleur { width: 100%; height: 1.7rem; padding: 0; border: 1px solid var(--as-bord); background: none; }
+.as-comp { position: relative; margin: .4rem 0; padding: .3rem .4rem .4rem; border: 1px solid #414958; border-radius: 5px; }
+.as-comp legend { padding: 0 1.6rem 0 .25rem; font: 700 .85rem var(--police, system-ui); overflow-wrap: anywhere; max-width: 100%; }
+.as-retirer { position: absolute; top: -1.05rem; right: .3rem; border: 0; background: var(--as-panneau); color: #fca5a5; cursor: pointer; font-size: .85rem; padding: .1rem .3rem; }
+.as-trio { display: flex; gap: .25rem; align-items: center; margin: .2rem 0; font-size: .8rem; }
+.as-trio > span { flex: 0 0 3.7rem; }
+.as-trio label { flex: 1 1 0; display: flex; align-items: center; gap: .15rem; }
+.as-trio input { padding: .2rem .15rem; appearance: textfield; -moz-appearance: textfield; }
+.as-trio input::-webkit-inner-spin-button { display: none; }
+.as-actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+.as-scenes { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.as-scene { display: inline-flex; gap: .3rem; align-items: center; font-size: .9rem; }
+.as-bas { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: .4rem; }
+.as-titre-scripts { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+.as-onglets-scripts { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.as-onglets-scripts .ko { box-shadow: inset 0 -3px 0 #ef4444; }
+.as-nouveau { width: 8.5rem; }
+.as-code { height: 19rem; overflow: hidden; border-radius: 4px; }
+.as-code-vide { opacity: .6; }
+.as-code .cm-editor { height: 100%; }
+.as-console { height: 19rem; overflow-y: auto; padding: .3rem; border-radius: 4px; background: #1b1f26; font: .85rem/1.4 var(--police-code, monospace); }
+.as-l { margin: 0; padding: .2rem .1rem; border-bottom: 1px solid #2d323c; overflow-wrap: anywhere; white-space: pre-wrap; }
+.as-erreur { color: #fca5a5; }
+.as-alerte { color: #fde68a; }
+.as-scene.as-l, .as-son { color: #bae6fd; }
+.as-l b { color: #94a3b8; }
+@media (max-width: 1000px) { .as-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .as-vues { grid-column: 1 / -1; order: -1; } }
+@media (max-width: 700px) { .as-corps, .as-bas { grid-template-columns: minmax(0, 1fr); } .as-canvas { height: 15rem; } .as-hierarchie { max-height: 11rem; } .as-code { height: 17rem; } .as-console { height: 10rem; } .as-mode { margin-left: 0; } }
+
+/* Leçons : boutons « Copier » et « Télécharger » des scripts, bande des pistes 2D / 3D / iso */
+.code-kit { margin: .8rem 0; border: 1px solid #24406b; border-radius: 8px; overflow: hidden; }
+.code-kit-barre { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .4rem .6rem; background: #13223e; }
+.code-kit-barre strong { margin-right: auto; overflow-wrap: anywhere; min-width: 0; }
+.lecon-corps .code-kit pre.code-lecon { margin: 0; border: 0; border-radius: 0; max-height: 26rem; overflow: auto; }
+.schema-lecon { margin: .8rem 0; }
+.schema-lecon svg { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; }

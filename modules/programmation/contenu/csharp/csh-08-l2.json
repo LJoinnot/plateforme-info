@@ -1,0 +1,64 @@
+{
+ "titre": "Renvoyer un résultat",
+ "sections": [
+  {
+   "titre": "Une fonction",
+   "html": "<pre class=\"code-lecon\"><code>static int Carre(int x)\n{\n    return x * x;\n}\n\nint a = Carre(5);                   // a vaut 25\nConsole.WriteLine(Carre(3) + 1);    // 10</code></pre><p>À la place de <code>void</code>, on écrit le <strong>type du résultat</strong>. <code>return</code> renvoie la valeur et termine la méthode tout de suite. À l'appel, <code>Carre(5)</code> se comporte comme une valeur.</p>"
+  },
+  {
+   "titre": "Afficher ou renvoyer ?",
+   "html": "<p><strong>Afficher</strong> montre la valeur à l'humain ; <strong>renvoyer</strong> la donne au programme, qui peut s'en resservir. Une bonne fonction de calcul n'affiche rien et ne pose pas de question : elle utilise ses paramètres.</p><table><tr><th></th><th>Procédure</th><th>Fonction</th></tr><tr><td>Type</td><td><code>void</code></td><td><code>int</code>, <code>string</code>, <code>bool</code>…</td></tr><tr><td><code>return</code></td><td>pas obligatoire, sans valeur</td><td>obligatoire, avec une valeur</td></tr><tr><td>Appel</td><td><code>Afficher(x);</code></td><td><code>int y = Calculer(x);</code></td></tr></table>"
+  },
+  {
+   "titre": "Tous les chemins doivent renvoyer",
+   "html": "<pre class=\"code-lecon\"><code>static string Mention(int note)\n{\n    if (note &gt;= 16) return \"Excellent\";\n    if (note &gt;= 10) return \"Réussi\";\n    return \"À retravailler\";\n}</code></pre><p>Sans la dernière ligne, une note de 5 ne renverrait rien : <strong>erreur CS0161</strong>. Une fonction <code>bool</code> répond à une question, et peut souvent s'écrire en une ligne :</p><pre class=\"code-lecon\"><code>static bool EstPair(int n)\n{\n    return n % 2 == 0;\n}</code></pre>"
+  },
+  {
+   "titre": "Plusieurs versions du même nom",
+   "html": "<pre class=\"code-lecon\"><code>static int Aire(int cote) { return cote * cote; }\nstatic int Aire(int longueur, int largeur) { return longueur * largeur; }</code></pre><p>C'est la <strong>surcharge</strong> : C# choisit la bonne version d'après le nombre et le type des paramètres. Elle est possible dans une <strong>classe</strong>. Partout, on peut aussi donner une valeur par défaut : <code>static void Bip(int fois = 1)</code>.</p>"
+  },
+  {
+   "titre": "Pour aller plus loin : ref et out",
+   "html": "<pre class=\"code-lecon\"><code>static void Echanger(ref int a, ref int b)\n{\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nEchanger(ref x, ref y);</code></pre><p>Avec <code>ref</code>, la méthode travaille sur la <strong>vraie</strong> variable, pas sur une copie. <code>out</code> sert à donner un résultat en plus : tu l'as déjà vu dans <code>int.TryParse(texte, out int n)</code>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le trajet d'une valeur",
+  "langage": "csharp",
+  "depart": "static int Max(int a, int b)\n{\n    if (a > b)\n    {\n        return a;\n    }\n    return b;\n}\n\nint record = Max(12, 45);\nrecord = Max(record, 30);\nConsole.WriteLine($\"Record : {record}\");\n",
+  "etapes": [
+   {
+    "texte": "On va calculer Max(12, 45).",
+    "action": "pas",
+    "valeur": 0,
+    "pause": 2400
+   },
+   {
+    "texte": "Dans Max : a vaut 12, b vaut 45.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 2600
+   },
+   {
+    "texte": "12 > 45 est faux : on arrive à return b.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 2400
+   },
+   {
+    "texte": "La valeur 45 revient et entre dans record.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 2800
+   },
+   {
+    "texte": "Même méthode, avec 45 et 30 : cette fois, return a.",
+    "action": "pas",
+    "valeur": 4,
+    "pause": 3200,
+    "vitesse": 1000
+   }
+  ]
+ }
+}

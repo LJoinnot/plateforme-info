@@ -1,0 +1,42 @@
+{
+ "titre": "🔧 L'atelier de sertissage",
+ "enonce": "<p>Tu dois préparer les câbles de la station. Pince à sertir en main : chaque fil à sa place !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "rj45",
+   "consigne": "Câble droit : sertis la prise selon la norme T568B (la même aux deux bouts).",
+   "extremites": [
+    "T568B"
+   ],
+   "points": 2,
+   "astuce": "T568B : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron."
+  },
+  {
+   "id": "r2",
+   "type": "rj45",
+   "consigne": "Câble croisé : un bout en T568B, l'autre en T568A.",
+   "extremites": [
+    "T568B",
+    "T568A"
+   ],
+   "points": 3,
+   "astuce": "T568A échange les paires orange et verte : blanc-vert, vert, blanc-orange, bleu, blanc-bleu, orange, blanc-marron, marron."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Les deux bouts sont en T568B. Quel câble as-tu fabriqué ?",
+   "choix": [
+    "Un câble droit",
+    "Un câble croisé",
+    "Une fibre"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

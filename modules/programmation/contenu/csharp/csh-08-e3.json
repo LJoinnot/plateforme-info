@@ -1,0 +1,244 @@
+{
+ "titre": "Assembler ses méthodes",
+ "enonce": "<p>Une méthode peut en appeler une autre.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Factorielle(int n) qui renvoie 1 × 2 × … × n (type long). Factorielle(0) vaut 1.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Factorielle(5) doit renvoyer 120, Factorielle(0) doit renvoyer 1.",
+     "nom": "Factorielle",
+     "params": [
+      "int"
+     ],
+     "retour": "long",
+     "appels": [
+      {
+       "args": [
+        5
+       ],
+       "retour": 120
+      },
+      {
+       "args": [
+        0
+       ],
+       "retour": 1
+      },
+      {
+       "args": [
+        1
+       ],
+       "retour": 1
+      },
+      {
+       "args": [
+        15
+       ],
+       "retour": 1307674368000
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Un accumulateur de produit commence à 1."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris EstPremier(int n), qui renvoie true si n est premier. Écris ensuite CompterPremiers(int max), qui UTILISE EstPremier et renvoie combien de nombres premiers il y a de 1 à max.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "EstPremier se trompe sur un des nombres 1, 2, 9 ou 97.",
+     "nom": "EstPremier",
+     "params": [
+      "int"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        2
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        1
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        9
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        97
+       ],
+       "retour": true
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "De 1 à 10, il y a 4 nombres premiers ; de 1 à 100, il y en a 25.",
+     "nom": "CompterPremiers",
+     "params": [
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        10
+       ],
+       "retour": 4
+      },
+      {
+       "args": [
+        100
+       ],
+       "retour": 25
+      },
+      {
+       "args": [
+        1
+       ],
+       "retour": 0
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "CompterPremiers doit utiliser EstPremier.",
+     "contient": "appel:EstPremier",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris DemanderEntier(string question) : elle affiche la question, lit une réponse et recommence tant que ce n'est pas un entier. Elle renvoie l'entier. Utilise-la pour demander un âge, puis affiche « Âge : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec « abc », « 1,5 » puis 15, il faut « Âge : 15 ».",
+     "attendu": [
+      "Âge : 15"
+     ],
+     "scenario": {
+      "entrees": [
+       "abc",
+       "1,5",
+       "15"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 40, il faut « Âge : 40 ».",
+     "attendu": [
+      "Âge : 40"
+     ],
+     "scenario": {
+      "entrees": [
+       "40"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "La fonction doit s'appeler DemanderEntier.",
+     "contient": "methode:DemanderEntier",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "while (!int.TryParse(Console.ReadLine(), out n)) redemande."
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Écris Echanger(ref int a, ref int b) qui échange deux variables.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Après Echanger(ref x, ref y), les deux valeurs doivent être échangées.",
+     "nom": "Echanger",
+     "params": [
+      "int",
+      "int"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        1,
+        2
+       ],
+       "apres": {
+        "0": 2,
+        "1": 1
+       }
+      },
+      {
+       "args": [
+        7,
+        -7
+       ],
+       "apres": {
+        "0": -7,
+        "1": 7
+       }
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "static void Echanger(ref int a, ref int b)\n{\n    a = b;\n    b = a;\n}\n\nint x = 1, y = 2;\nEchanger(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");\n",
+   "astuce": "Il faut une troisième variable, sinon la première valeur est perdue."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Procédure ou fonction ?",
+   "categories": [
+    "Procédure (void)",
+    "Fonction"
+   ],
+   "elements": [
+    "AfficherMenu",
+    "CalculerTVA",
+    "EstVide",
+    "DessinerCadre",
+    "Maximum"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -22,8 +22,8 @@
  *   touche        acceptes[] (codes de touches : « AltRight »…)       réponse : code de la touche cliquée
  *   document      depart (HTML du document de départ), verifs[]       réponse : modèle du document (voir « Document » plus bas)
  *   diaporama     depart (plan de la présentation de départ), verifs[]  réponse : modèle de la présentation (voir « Diaporama » plus bas)
- *   programme     langage ("blocs" | "makecode" | "python"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
- *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs)
+ *   programme     langage ("blocs" | "makecode" | "python" | "csharp"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
+ *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs) ou, en C#, par AstroCsharp (astro-csharp.js, AstroCsharp.gs)
  *                 sur les scénarios des vérifications (entrées, boutons, arène du rover, espace du drone).
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
@@ -33,6 +33,9 @@
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
  *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
+ *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
+ *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
+ *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -42,7 +45,7 @@
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, couleur: 1, recherche: 1, reglages: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -754,7 +757,7 @@
       }
       case "programme": {
         // Vérifs « garde » (ex. « n'utilise pas … ») : les enfreindre coûte la moitié des points gagnés.
-        var AP = root.AstroPython;
+        var AP = t.langage === "csharp" ? root.AstroCsharp : root.AstroPython;
         if (!AP) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
         var vp = AP.verifier(t, reponse, { detail: detail });
         if (vp.vide) { r.message = "Le programme est vide."; break; }
@@ -789,7 +792,36 @@
         });
         r.ok = total > 0 && bons === total && !enfreintR;
         if (enfreintR) bons = bons / 2;
+        // Mission budget : coût du matériel ajouté et des câbles → médaille (bronze, argent, or)
+        if (r.ok && t.medailles) { var mb = AR.medailleBudget(t, reponse); r.cout = mb.cout; r.medaille = mb.medaille; }
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vr.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "scene": {
+        // Même règle que le réseau : ce que la scène de départ remplit déjà ne rapporte rien ; le casser coûte la moitié des points gagnés.
+        var AM = root.AstroMoteur;
+        if (!AM) { r.message = "Le simulateur de jeu n'est pas chargé."; break; }
+        var vs = AM.verifier(t, reponse);
+        if (vs.vide) { r.message = "La scène est vide."; break; }
+        var s0 = AM.verifier(t, t.depart || {}), enfreintS = 0;
+        vs.resultats.forEach(function (x, k) {
+          if (x.garde || (s0.resultats[k] && s0.resultats[k].ok)) { if (!x.ok) { enfreintS++; rates.push(x.message); } return; }
+          total++;
+          if (x.ok) bons++; else rates.push(x.message);
+        });
+        r.ok = total > 0 && bons === total && !enfreintS;
+        if (enfreintS) bons = bons / 2;
+        if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vs.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "bits": case "rj45": case "chemin": case "tableau": {
+        // Mini-jeux du réseau (cadenas binaire, sertissage, course du paquet, tableaux) : corrigés par AstroRéseau
+        if (!root.AstroReseau) { r.message = "Le moteur du réseau n'est pas chargé."; break; }
+        var j = root.AstroReseau.noterJeu(t, reponse, detail);
+        total = j.total; bons = j.bons; rates = j.rates;
+        r.ok = total > 0 && bons === total;
+        if (t.type === "chemin" && j.cout !== undefined) r.cout = j.cout;
+        if (!r.ok) r.message = j.message || (detail ? "À revoir : " + liste(rates.slice(0, 4)) + (rates.length > 4 ? "…" : "") + "." : (total - bons) + " élément(s) sur " + total + " à revoir.");
         break;
       }
       default:
@@ -839,12 +871,14 @@
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
       else if (t.type === "recherche") propres[t.id] = nettoyerRecherche(v);
       else if (t.type === "reglages") propres[t.id] = nettoyerReglages(t, v);
+      else if (t.type === "scene") propres[t.id] = root.AstroMoteur ? root.AstroMoteur.nettoyer(v) : { objets: [], scripts: {}, scenes: [] };
+      else if (t.type === "bits" || t.type === "rj45" || t.type === "chemin" || t.type === "tableau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyerJeu(t, v) : [];
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 

@@ -1,0 +1,25 @@
+{
+ "titre": "Le décor en 2D",
+ "sections": [
+  {
+   "titre": "Des images nettes",
+   "html": "<p>Glisse tes images PNG dans le dossier <code>Images</code>, choisis-les, puis règle l'Inspector :</p><table><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr><tr><td>Texture Type</td><td>Sprite (2D and UI)</td><td>c'est une image de jeu</td></tr><tr><td>Pixels Per Unit</td><td>la taille d'une tuile (16, 32…)</td><td>1 tuile = 1 unité dans la scène</td></tr><tr><td>Filter Mode</td><td>Point (no filter)</td><td>sinon le pixel art devient flou</td></tr><tr><td>Compression</td><td>None</td><td>sinon des taches apparaissent</td></tr></table><p>Clique sur <strong>Apply</strong>. <strong>Toutes</strong> tes images doivent avoir le même Pixels Per Unit.</p>"
+  },
+  {
+   "titre": "Une planche d'images",
+   "html": "<p>Une seule image avec vingt dessins ? Mets <strong>Sprite Mode : Multiple</strong>, ouvre le <strong>Sprite Editor</strong>, puis <strong>Slice</strong> (par taille de case), et <strong>Apply</strong>.</p>"
+  },
+  {
+   "titre": "Peindre l'école avec une Tilemap",
+   "html": "<ol><li><strong>GameObject &gt; 2D Object &gt; Tilemap &gt; Rectangular</strong> : crée une grille.</li><li><strong>Window &gt; 2D &gt; Tile Palette</strong>, puis <strong>Create New Tile Palette</strong> ; glisse tes tuiles dedans.</li><li>Choisis le pinceau et peins le couloir.</li><li>Fais <strong>deux</strong> Tilemaps : <strong>Sol</strong> (sans collider) et <strong>Murs</strong>.</li><li>Sur Murs, ajoute <strong>Tilemap Collider 2D</strong> : tous les murs deviennent solides d'un coup.</li></ol><p>Le joueur s'accroche entre deux tuiles de mur ? Ajoute un <strong>Composite Collider 2D</strong> sur Murs, règle le Rigidbody 2D créé avec lui sur <strong>Static</strong>, puis sur le Tilemap Collider choisis <strong>Composite Operation : Merge</strong>.</p>"
+  },
+  {
+   "titre": "Qui passe devant ?",
+   "html": "<p>Le <strong>Order in Layer</strong> du Sprite Renderer décide : le plus <strong>grand</strong> nombre est dessiné <strong>devant</strong>. Par exemple : sol −10, murs 0, joueur 5, bulle 10. Pour un gros projet, crée des <strong>Sorting Layers</strong> : Fond, Decor, Personnages, Devant.</p>"
+  },
+  {
+   "titre": "Où trouver des images ?",
+   "html": "<p>Dessine-les toi-même (16 × 16 ou 32 × 32 pixels), ou prends des images <strong>libres de droits</strong> et note l'auteur et la licence dans un fichier <code>Credits.txt</code>. Un plan de l'école dessiné par toi vaut mieux que dix décors copiés.</p>"
+  }
+ ]
+}

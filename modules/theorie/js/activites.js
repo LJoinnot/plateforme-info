@@ -11,6 +11,8 @@ import { activiteDocument } from "../../traitement-texte/js/astrotexte.js";
 import { activiteDiaporama } from "../../presentations/js/astrodiapo.js";
 import { activiteProgramme } from "../../programmation/js/atelier.js";
 import { activiteReseau } from "../../reseau/js/astroreseau.js";
+import { activiteScene } from "../../unity/js/astrostudio.js";
+import { bits, rj45, chemin, tableauJeu } from "../../reseau/js/jeux.js";
 import { Gestionnaire } from "./processus.js";
 import { octet, couleur, recherche, reglages } from "./activites-numerique.js";
 
@@ -265,9 +267,9 @@ function processus(t, opts) {
   return { noeud: hote, valeur: () => g.etat(), restaurer: (v) => g.restaurer(v), verrouiller: (oui) => g.verrouiller(oui), gestionnaire: g };
 }
 
-const TYPES = { qcm, associer, classer, ordonner, etiqueter, nombre: saisie, texte: saisie, configurateur, explorateur, processus, frappe, raccourci, touche, document: activiteDocument, diaporama: activiteDiaporama, programme: activiteProgramme, reseau: activiteReseau, octet, couleur, recherche, reglages };
+const TYPES = { qcm, associer, classer, ordonner, etiqueter, nombre: saisie, texte: saisie, configurateur, explorateur, processus, frappe, raccourci, touche, document: activiteDocument, diaporama: activiteDiaporama, programme: activiteProgramme, reseau: activiteReseau, scene: activiteScene, bits, rj45, chemin, tableau: tableauJeu, octet, couleur, recherche, reglages };
 // Feuilles de style propres aux activités du clavier et du traitement de texte (chargées seulement si besoin)
-const CSS_TYPES = { frappe: "modules/clavier/css/clavier.css", raccourci: "modules/clavier/css/clavier.css", touche: "modules/clavier/css/clavier.css", document: "modules/traitement-texte/css/astrotexte.css", diaporama: "modules/presentations/css/astrodiapo.css", programme: "modules/programmation/css/programmation.css", reseau: "modules/reseau/css/reseau.css", ...Object.fromEntries(["octet", "couleur", "recherche", "reglages"].map((x) => [x, "modules/theorie/css/numerique.css"])) };
+const CSS_TYPES = { frappe: "modules/clavier/css/clavier.css", raccourci: "modules/clavier/css/clavier.css", touche: "modules/clavier/css/clavier.css", document: "modules/traitement-texte/css/astrotexte.css", diaporama: "modules/presentations/css/astrodiapo.css", programme: "modules/programmation/css/programmation.css", reseau: "modules/reseau/css/reseau.css", scene: "modules/unity/css/astrostudio.css", bits: "modules/reseau/css/reseau.css", rj45: "modules/reseau/css/reseau.css", chemin: "modules/reseau/css/reseau.css", tableau: "modules/reseau/css/reseau.css", ...Object.fromEntries(["octet", "couleur", "recherche", "reglages"].map((x) => [x, "modules/theorie/css/numerique.css"])) };
 
 /** opts : { onChange, base (dossier des schémas : « modules/materiel/contenu/ ») } */
 export function creerActivite(t, opts = {}) {

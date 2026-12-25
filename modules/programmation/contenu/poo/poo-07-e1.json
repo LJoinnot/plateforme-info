@@ -1,0 +1,127 @@
+{
+ "titre": "Le hangar sans fin",
+ "enonce": "<p>Ajouter, parcourir, chercher : les réflexes des listes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Crée une liste sac de string, ajoute « corde », « lampe » et « carte », retire « lampe », puis affiche « 2 objets : corde, carte ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut « 2 objets : corde, carte ».",
+     "attendu": [
+      "2 objets : corde, carte"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise Add.",
+     "contient": "appel:List.Add",
+     "min": 3,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Le nombre d'objets doit venir de Count.",
+     "contient": "Count",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "string.Join(\", \", sac) colle les éléments avec une virgule.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Masse(List<Caisse> soute), qui renvoie la masse totale des caisses.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Une soute vide pèse 0 ; avec 12 et 30, il faut 42.",
+     "code": "List<Caisse> s = new List<Caisse>(); Console.WriteLine(Soute.Masse(s)); s.Add(new Caisse(12)); s.Add(new Caisse(30)); Console.WriteLine(Soute.Masse(s));",
+     "attendu": [
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "List<Caisse> soute = new List<Caisse> { new Caisse(12), new Caisse(30) };\nConsole.WriteLine(Soute.Masse(soute));\n\nclass Caisse\n{\n    public int Kilos { get; }\n    public Caisse(int kilos) { Kilos = kilos; }\n}\n\nstatic class Soute\n{\n    public static int Masse(List<Caisse> soute)\n    {\n        return 0;\n    }\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Complète la classe Flotte : Ajouter(Vaisseau v), Trouver(string nom), qui renvoie le vaisseau ou null, et PlusRapide(), qui renvoie le vaisseau le plus rapide (la flotte n'est jamais vide).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Avec A (10), B (90) et C (40) : le plus rapide est B, C va à 40, Z n'existe pas.",
+     "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"A\", 10)); f.Ajouter(new Vaisseau(\"B\", 90)); f.Ajouter(new Vaisseau(\"C\", 40)); Console.WriteLine(f.PlusRapide().Nom); Console.WriteLine(f.Trouver(\"C\").Vitesse); Console.WriteLine(f.Trouver(\"Z\") == null);",
+     "attendu": [
+      "B",
+      "40",
+      "True"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec un seul vaisseau à l'arrêt, c'est lui le plus rapide.",
+     "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"Seul\", 0)); Console.WriteLine(f.PlusRapide().Nom);",
+     "attendu": [
+      "Seul"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Flotte f = new Flotte();\nf.Ajouter(new Vaisseau(\"Aurora\", 40));\nf.Ajouter(new Vaisseau(\"Puce\", 90));\nConsole.WriteLine(f.PlusRapide().Nom);\n\nclass Vaisseau\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Vaisseau(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n}\n\nclass Flotte\n{\n    private List<Vaisseau> vaisseaux = new List<Vaisseau>();\n\n    // Ajouter, Trouver et PlusRapide ici\n}\n",
+   "astuce": "Dans Trouver, return null; se place APRÈS la boucle.",
+   "objets": true
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque écriture à son effet.",
+   "gauche": [
+    "l.Add(x)",
+    "l.RemoveAt(0)",
+    "l.Count",
+    "l[l.Count - 1]",
+    "l.Clear()"
+   ],
+   "droite": [
+    "Ajoute à la fin",
+    "Retire le premier",
+    "Le nombre d'éléments",
+    "Le dernier élément",
+    "Vide la liste"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "attendu": 5,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "La liste contient deux références… vers qui ?",
+   "html": "<pre class=\"code-lecon\"><code>List&lt;Jeton&gt; l = new List&lt;Jeton&gt;();\nJeton j = new Jeton();\nl.Add(j);\nl.Add(j);\nl[0].Valeur = 5;\nConsole.WriteLine(l[1].Valeur);\n\nclass Jeton { public int Valeur; }</code></pre>"
+  }
+ ]
+}

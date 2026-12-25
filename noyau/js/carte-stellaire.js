@@ -22,9 +22,12 @@ const PLANETES = {
   "python-editeur": { nom: "Lune Traduction", palette: ["#ccfbf1", "#5eead4", "#0f766e", "#042f2e"], motif: "lignes", anneau: "#fde68a" },
   python: { nom: "Planète Serpent", palette: ["#dbeafe", "#60a5fa", "#1d4ed8", "#172554"], motif: "bandes", anneau: "#facc15" },
   securite: { nom: "Bouclier Quantique", palette: ["#ffe4e6", "#fb7185", "#be123c", "#4c0519"], motif: "grille" },
+  // Galaxie des 5e
+  csharp: { nom: "Forteresse Do Dièse", palette: ["#f3e8ff", "#c084fc", "#7e22ce", "#3b0764"], motif: "blocs", anneau: "#facc15" },
+  unity: { nom: "Chantier Orbital", palette: ["#ecfccb", "#a3e635", "#4d7c0f", "#1a2e05"], motif: "blocs", anneau: "#fb923c" },
   // Galaxie des 6e
   reseau: { nom: "Nébuleuse Réseau", palette: ["#e0f2fe", "#38bdf8", "#0369a1", "#082f49"], motif: "lignes", anneau: "#a78bfa" },
-  poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs" },
+  poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs", anneau: "#f59e0b" },
   "projet-6e": { nom: "Station Projet", palette: ["#dcfce7", "#4ade80", "#15803d", "#052e16"], motif: "continents" },
 };
 const GRIS = ["#cbd5e1", "#64748b", "#334155", "#111827"];
@@ -43,14 +46,19 @@ const DISPO_4E = {
   large: { l: 320, h: 230, rayon: 16, pos: { blocs: [14, 50], "python-editeur": [46, 28], python: [82, 24], securite: [58, 74] } },
   etroite: { l: 180, h: 380, rayon: 15, pos: { blocs: [50, 9], "python-editeur": [27, 42], python: [27, 80], securite: [73, 58] } },
 };
+// Galaxie des 5e : le C# au départ, puis la création d'un jeu.
+const DISPO_5E = {
+  large: { l: 320, h: 230, rayon: 19, pos: { csharp: [26, 50], unity: [70, 45] } },
+  etroite: { l: 180, h: 380, rayon: 17, pos: { csharp: [50, 20], unity: [50, 64] } },
+};
 // Galaxie des 6e : le Réseau au départ, puis la programmation orientée objet et le projet.
 const DISPO_6E = {
   large: { l: 320, h: 230, rayon: 17, pos: { reseau: [22, 50], poo: [66, 28], "projet-6e": [70, 74] } },
   etroite: { l: 180, h: 380, rayon: 15, pos: { reseau: [50, 12], poo: [27, 62], "projet-6e": [73, 70] } },
 };
-// Galaxie vide (5e pour l'instant) : un ciel étoilé et un message, sans planète.
+// Galaxie vide (aucune planète) : un ciel étoilé et un message, sans planète.
 const DISPO_VIDE = { large: { l: 320, h: 230, rayon: 16, pos: {} }, etroite: { l: 180, h: 380, rayon: 15, pos: {} } };
-const DISPOS = { "4e": DISPO_4E, "6e": DISPO_6E };
+const DISPOS = { "4e": DISPO_4E, "5e": DISPO_5E, "6e": DISPO_6E };
 const position = (dispo, m, i) => dispo.pos[m.id] || [10 + (i % 5) * 20, 88];
 
 function hasard(graine) { let s = graine >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }

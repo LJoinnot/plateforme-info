@@ -1,0 +1,174 @@
+{
+ "titre": "Chercher, compter, transformer",
+ "enonce": "<p>On combine boucle et condition.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Compte combien de sondes ont moins de 20 % de batterie et affiche « À recharger : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « À recharger : 3 ».",
+     "attendu": [
+      "À recharger : 3"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Parcours le tableau avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[] batteries = { 80, 15, 42, 9, 100, 20, 3 };\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande un nom et cherche-le dans le tableau. Affiche « Cabine … » avec son indice, ou « Inconnu ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Inès est à l'indice 2.",
+     "attendu": [
+      "Cabine 2"
+     ],
+     "scenario": {
+      "entrees": [
+       "Inès"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Lina est à l'indice 0.",
+     "attendu": [
+      "Cabine 0"
+     ],
+     "scenario": {
+      "entrees": [
+       "Lina"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Zoé n'est pas dans le tableau.",
+     "attendu": [
+      "Inconnu"
+     ],
+     "scenario": {
+      "entrees": [
+       "Zoé"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Cherche avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "string[] noms = { \"Lina\", \"Noah\", \"Inès\", \"Sam\" };\nint position = -1;   // -1 : pas encore trouvé\n",
+   "astuce": "Affiche le résultat APRÈS la boucle, pas pendant."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Augmente chaque prix de 10 (modifie les cases du tableau), puis affiche-les sur une ligne : « 15 - 22 - 40 ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, prix doit contenir 15, 22, 40.",
+     "nom": "prix",
+     "valeur": [
+      15,
+      22,
+      40
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « 15 - 22 - 40 ».",
+     "attendu": [
+      "15 - 22 - 40"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Modifie les cases avec une boucle for.",
+     "contient": "for",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "int[] prix = { 5, 12, 30 };\n",
+   "astuce": "string.Join(\" - \", prix) fabrique la ligne."
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Remplis le tableau inverse avec les valeurs de codes dans l'ordre inverse, sans Array.Reverse.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "inverse doit contenir 9, 5, 1, 7.",
+     "nom": "inverse",
+     "valeur": [
+      9,
+      5,
+      1,
+      7
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Sans Array.Reverse, cette fois !",
+     "contient": "appel:Array.Reverse",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[] codes = { 7, 1, 5, 9 };\nint[] inverse = new int[codes.Length];\n",
+   "astuce": "Quand i vaut 0, il faut lire la case Length - 1."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "On veut ajouter 1 à chaque case. Quelle boucle ?",
+   "choix": [
+    "foreach",
+    "Les deux conviennent",
+    "for"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "Dans foreach, la variable est une copie en lecture seule."
+  }
+ ]
+}

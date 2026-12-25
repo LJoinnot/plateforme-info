@@ -1,0 +1,49 @@
+{
+ "titre": "Formatif : la tour de contrôle",
+ "enonce": "<p>Faire coopérer plusieurs classes.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "La classe Navette est donnée. Écris Tour, avec une liste privée de navettes : Enregistrer(Navette n) ; Autoriser(string code), qui fait décoller la navette et renvoie « Décollage », ou renvoie « Refusé » si elle est déjà en vol, ou « Inconnue » si le code n'existe pas ; EnVol(), le nombre de navettes en vol.",
+   "langage": "csharp",
+   "points": 7,
+   "depart": "class Navette\n{\n    public string Code { get; }\n    public bool Vole { get; private set; }\n    public Navette(string code) { Code = code; }\n    public void Decoller() { Vole = true; }\n}\n\n// Écris la classe Tour ici\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Un vaisseau a un moteur. Comment le représente-t-on ?",
+   "choix": [
+    "Une classe Vaisseau dans un string",
+    "Deux programmes séparés",
+    "Un attribut static Vaisseau dans Moteur",
+    "Un attribut de type Moteur dans Vaisseau"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Voisin = b;\na.Voisin.Vie -= 30;\nConsole.WriteLine(b.Vie);\n\nclass Robot\n{\n    public int Vie = 100;\n    public Robot Voisin;\n}</code></pre>"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quel test évite une NullReferenceException sur v ?",
+   "choix": [
+    "if (v != null)",
+    "if (v == 0)",
+    "if (v.Nom != \"\")",
+    "if (v = null)"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

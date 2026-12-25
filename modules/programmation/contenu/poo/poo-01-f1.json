@@ -1,0 +1,74 @@
+{
+ "titre": "Formatif : le hangar",
+ "enonce": "<p>Déclarer une classe, fabriquer des objets et suivre les références.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe Navette avec trois attributs publics : Nom (string), Places (int, 6 au départ) et EnVol (bool, false au départ).",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "// Écris ta classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Fabrique deux navettes, « Luna » (6 places) et « Titan » (12 places), puis affiche « Total : 18 places » en additionnant leurs attributs.",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "// fabrique les deux navettes ici\n\n\nclass Navette\n{\n    public string Nom;\n    public int Places;\n}\n",
+   "objets": true
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Navette a = new Navette();\na.Places = 4;\nNavette b = a;\nb.Places = 7;\nConsole.WriteLine(a.Places);</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle phrase est juste ?",
+   "choix": [
+    "Un objet contient plusieurs classes",
+    "Une classe est une variable",
+    "Une classe est un plan, un objet est fabriqué d'après ce plan",
+    "Il faut un new par attribut"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Lire v.Nom alors que v vaut null…",
+   "choix": [
+    "affiche une ligne vide",
+    "fabrique un objet",
+    "donne 0",
+    "arrête le programme avec NullReferenceException"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range ces caractéristiques.",
+   "categories": [
+    "Programmation impérative",
+    "Programmation orientée objet"
+   ],
+   "elements": [
+    "Données et actions réunies dans un même bloc",
+    "Données d'un côté, fonctions de l'autre",
+    "On modélise des objets qui coopèrent",
+    "Le programme est une suite d'ordres"
+   ],
+   "points": 2
+  }
+ ]
+}

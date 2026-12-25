@@ -1,0 +1,154 @@
+{
+ "titre": "Créer et afficher une grille",
+ "enonce": "<p>[ligne, colonne], et deux boucles pour tout parcourir.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Crée un tableau d'entiers grille de 3 lignes et 4 colonnes. Mets 7 dans le coin en haut à gauche et 9 dans le coin en bas à droite.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "La grille doit faire 3 × 4, avec 7 en haut à gauche et 9 en bas à droite.",
+     "nom": "grille",
+     "valeur": [
+      [
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       9
+      ]
+     ],
+     "typ": "int[,]"
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "int[,] grille = new int[3, 4]; La dernière ligne porte le numéro 2."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Affiche le plan ligne par ligne, sans espace entre les caractères.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut trois lignes : #..#, #..# et ####.",
+     "attendu": [
+      "#..#",
+      "#..#",
+      "####"
+     ],
+     "exact": true
+    },
+    {
+     "type": "structure",
+     "message": "Utilise deux boucles, l'une dans l'autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "char[,] plan = { { '#', '.', '.', '#' },\n                 { '#', '.', '.', '#' },\n                 { '#', '#', '#', '#' } };\n",
+   "astuce": "Console.Write dans la boucle intérieure, Console.WriteLine() juste après elle."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Remplis la table de multiplication : la case [l, c] contient (l + 1) × (c + 1).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "Au moins une case n'a pas la bonne valeur.",
+     "nom": "table",
+     "valeur": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ],
+      [
+       3,
+       6,
+       9,
+       12,
+       15,
+       18
+      ],
+      [
+       4,
+       8,
+       12,
+       16,
+       20,
+       24
+      ]
+     ],
+     "typ": "int[,]"
+    },
+    {
+     "type": "structure",
+     "message": "Utilise deux boucles, l'une dans l'autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "int[,] table = new int[4, 6];\n"
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe.",
+   "gauche": [
+    "t.GetLength(0)",
+    "t.GetLength(1)",
+    "t.Length",
+    "dernière case"
+   ],
+   "droite": [
+    "3",
+    "5",
+    "15",
+    "t[2, 4]"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2,
+   "html": "<pre class=\"code-lecon\"><code>int[,] t = new int[3, 5];</code></pre>"
+  }
+ ]
+}

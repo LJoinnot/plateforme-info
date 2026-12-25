@@ -1,0 +1,65 @@
+{
+ "titre": "Formatif : les cartes d'embarquement",
+ "enonce": "<p>Partager une information entre objets et nommer les choix.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Déclare l'enum Classe avec Eco, Confort et Luxe. Écris la classe Billet : constructeur Billet(Classe classe) ; propriété Numero, automatique (100 pour le premier billet, puis 101, 102…) ; méthode Prix(), qui renvoie 50, 90 ou 200 selon la classe ; attribut static public Vendus, le nombre de billets créés.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "// Écris l'énumération et la classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Comment lit-on l'attribut static Vendus de Billet ?",
+   "choix": [
+    "new Billet().Vendus()",
+    "Billet.Vendus",
+    "billet->Vendus",
+    "static.Vendus"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Dans une méthode static, on ne peut pas utiliser…",
+   "choix": [
+    "return",
+    "des paramètres",
+    "this",
+    "une boucle"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Badge a = new Badge();\nBadge b = new Badge();\nBadge c = b;\nConsole.WriteLine(Badge.Total);\n\nclass Badge\n{\n    public static int Total = 0;\n    public Badge() { Total++; }\n}</code></pre>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "static ou non ?",
+   "categories": [
+    "static",
+    "Propre à chaque objet"
+   ],
+   "elements": [
+    "Le nombre de comptes ouverts dans la banque",
+    "Le solde du compte",
+    "Le taux d'intérêt identique pour tous",
+    "Le nom du titulaire"
+   ],
+   "points": 2
+  }
+ ]
+}

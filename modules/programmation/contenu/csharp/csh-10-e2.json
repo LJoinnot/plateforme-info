@@ -1,0 +1,287 @@
+{
+ "titre": "Mini-projet : le champ de mines",
+ "enonce": "<p>Le cœur d'un démineur : une grille, des voisins et des limites à surveiller.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Mine(char[,] g, int l, int c) qui renvoie 1 s'il y a une mine '*' dans la case, sinon 0. Si la case est hors de la grille, renvoie 0 aussi.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Mine doit renvoyer 1 ou 0, sans exception hors de la grille.",
+     "nom": "Mine",
+     "params": [
+      "char[,]",
+      "int",
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "*",
+          "."
+         ],
+         [
+          ".",
+          "."
+         ]
+        ],
+        0,
+        0
+       ],
+       "retour": 1
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          "."
+         ],
+         [
+          ".",
+          "."
+         ]
+        ],
+        1,
+        1
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          "."
+         ],
+         [
+          ".",
+          "."
+         ]
+        ],
+        -1,
+        0
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          "."
+         ],
+         [
+          ".",
+          "."
+         ]
+        ],
+        0,
+        2
+       ],
+       "retour": 0
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Avec la fonction Mine donnée, écris Voisines(char[,] g, int l, int c) qui renvoie le nombre de mines dans les 8 cases autour (sans compter la case elle-même).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Voisines ne trouve pas le bon nombre de mines autour d'une des cases testées.",
+     "nom": "Voisines",
+     "params": [
+      "char[,]",
+      "int",
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "*",
+          ".",
+          "*"
+         ],
+         [
+          ".",
+          ".",
+          "."
+         ],
+         [
+          "*",
+          ".",
+          "."
+         ]
+        ],
+        1,
+        1
+       ],
+       "retour": 3
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          ".",
+          "*"
+         ],
+         [
+          ".",
+          ".",
+          "."
+         ],
+         [
+          "*",
+          ".",
+          "."
+         ]
+        ],
+        0,
+        1
+       ],
+       "retour": 2
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          ".",
+          "*"
+         ],
+         [
+          ".",
+          ".",
+          "."
+         ],
+         [
+          "*",
+          ".",
+          "."
+         ]
+        ],
+        0,
+        0
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        [
+         [
+          "*",
+          ".",
+          "*"
+         ],
+         [
+          ".",
+          ".",
+          "."
+         ],
+         [
+          "*",
+          ".",
+          "."
+         ]
+        ],
+        2,
+        2
+       ],
+       "retour": 0
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise la fonction Mine.",
+     "contient": "appel:Mine",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "static int Mine(char[,] g, int l, int c)\n{\n    if (l < 0 || c < 0 || l >= g.GetLength(0) || c >= g.GetLength(1)) return 0;\n    return g[l, c] == '*' ? 1 : 0;\n}\n\n// écris Voisines ici\n",
+   "astuce": "Deux boucles de l - 1 à l + 1 et de c - 1 à c + 1."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Bataille navale : demande la ligne puis la colonne d'un tir jusqu'à toucher le navire 'N'. Affiche « Dans l'eau » à chaque tir raté, puis « Touché ! Coups : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec les tirs (0,0), (2,2) puis (1,2), il faut deux ratés, puis « Touché ! Coups : 3 ».",
+     "attendu": [
+      "Dans l'eau",
+      "Dans l'eau",
+      "Touché ! Coups : 3"
+     ],
+     "scenario": {
+      "entrees": [
+       "0",
+       "0",
+       "2",
+       "2",
+       "1",
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec le tir (1,2), il faut « Touché ! Coups : 1 ».",
+     "attendu": [
+      "Touché ! Coups : 1"
+     ],
+     "scenario": {
+      "entrees": [
+       "1",
+       "2"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "char[,] mer = { { '.', '.', '.' },\n                { '.', '.', 'N' },\n                { '.', '.', '.' } };\nint coups = 0;\n"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Dans quel ordre construire un jeu ?",
+   "elements": [
+    "Écrire et tester chaque méthode",
+    "Faire tester par quelqu'un d'autre",
+    "Décrire ce que le joueur voit et tape",
+    "Assembler dans la boucle de jeu",
+    "Choisir les données (grille, scores)"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "titre": "La porte qui tourne",
+ "enonce": "<p>Une porte automatique : elle s'ouvre quand on approche, elle se referme derrière nous.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "L'objet Gonds porte un grand collider autour de la porte : c'est la zone de détection.\n1) Coche Is Trigger sur ce collider.\n2) Complète les deux fonctions du script Gonds, seulement pour le tag Player.\n3) Pose le script sur Gonds.",
+   "vue": "3d",
+   "depart": {
+    "objets": [
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       10,
+       0.2,
+       12
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m1",
+      "nom": "Mur gauche",
+      "tag": "Untagged",
+      "pos": [
+       -2.7,
+       1.5,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       4.5,
+       3,
+       0.2
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m2",
+      "nom": "Mur droit",
+      "tag": "Untagged",
+      "pos": [
+       2.8,
+       1.5,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       4.5,
+       3,
+       0.2
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#e2e8f0"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       0,
+       1,
+       -4
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "CharacterController"
+       },
+       {
+        "t": "Script",
+        "nom": "Marcheur",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0.6,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera"
+       }
+      ],
+      "parent": "j",
+      "fixe": true
+     },
+     {
+      "id": "g",
+      "nom": "Gonds",
+      "tag": "Untagged",
+      "pos": [
+       -0.45,
+       0,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "BoxCollider",
+        "taille": [
+         4,
+         2,
+         4
+        ]
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       0.45,
+       1.05,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       0.9,
+       2.1,
+       0.08
+      ],
+      "comps": [
+       {
+        "t": "MeshRenderer",
+        "couleur": "#b45309"
+       },
+       {
+        "t": "BoxCollider"
+       }
+      ],
+      "parent": "g",
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+     "Gonds": "using UnityEngine;\n\npublic class Gonds : MonoBehaviour\n{\n    [SerializeField] private float angleOuvert = 90f;\n    [SerializeField] private float degresParSeconde = 180f;\n\n    private bool ouverte = false;\n    private float angle = 0f;\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Le joueur arrive : ouvre la porte\n    }\n\n    void OnTriggerExit(Collider autre)\n    {\n        // Le joueur s'en va : ferme la porte\n    }\n\n    void Update()\n    {\n        float but = ouverte ? angleOuvert : 0f;\n        angle = Mathf.MoveTowards(angle, but, degresParSeconde * Time.deltaTime);\n        transform.localRotation = Quaternion.Euler(0f, angle, 0f);\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "regle",
+     "message": "Le Box Collider de Gonds doit être un déclencheur.",
+     "objet": "Gonds",
+     "prop": "BoxCollider.declencheur",
+     "val": true
+    },
+    {
+     "type": "composant",
+     "message": "Le script Gonds doit être posé sur l'objet Gonds.",
+     "objet": "Gonds",
+     "comp": "Script:Gonds"
+    },
+    {
+     "type": "joue",
+     "message": "Quand le Joueur approche, la porte doit s'ouvrir (90°).",
+     "scenario": {
+      "duree": 2,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 1.1
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Gonds",
+       "prop": "roty",
+       "min": 85
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Quand il s'éloigne, elle doit se refermer (après s'être ouverte).",
+     "scenario": {
+      "duree": 2.3,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 1.1
+       },
+       {
+        "t": "bas",
+        "de": 1.8,
+        "a": 2.3
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Gonds",
+       "prop": "roty",
+       "min": 1,
+       "max": 80
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "message": "Vérifie le tag Player dans le script.",
+     "script": "Gonds",
+     "contient": "CompareTag\\s*\\(\\s*\"Player\""
+    }
+   ],
+   "points": 5,
+   "astuce": "if (autre.CompareTag(\"Player\")) ouverte = true; et l'inverse dans OnTriggerExit."
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Pourquoi mettre la porte en enfant d'un objet vide placé sur les gonds ?",
+   "choix": [
+    "Pour qu'elle tourne autour de son bord et pas de son centre",
+    "Pour qu'elle soit plus jolie",
+    "Pour que le joueur la voie"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "Un objet tourne autour de son point de pivot."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "En 3D, quelle fonction est correcte ?",
+   "choix": [
+    "OnTriggerEnter2D(Collider2D autre)",
+    "OnTriggerEnter(Collider autre)",
+    "OnTriggerEnter3D(Collider3D autre)"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Le « 2D » ne s'écrit qu'en 2D, et « 3D » n'existe pas."
+  }
+ ]
+}

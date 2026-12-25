@@ -1,0 +1,118 @@
+{
+ "titre": "L'arène : la ménagerie",
+ "enonce": "<p>Dernière mission : une armada où chacun a son caractère.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris trois classes dérivées de Alien : Marcheur (avance de 1 à droite), Plongeur (descend de 1) et Fonceur (avance de 2 à droite). Après 3 tours, chacun doit être sur sa cible.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "structure",
+     "message": "Chaque classe remplace Bouger avec override.",
+     "contient": "override",
+     "min": 3,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "List<Alien> l = new List<Alien> { new Marcheur(0, 0), new Plongeur(5, 0), new Fonceur(0, 2) };\nfor (int t = 0; t < 3; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nabstract class Alien\n{\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int x, int y) { X = x; Y = y; }\n    public abstract void Bouger();\n}\n\n// Marcheur, Plongeur et Fonceur ici\n",
+   "astuce": "Tu peux changer Icone dans le constructeur : un emoji par classe.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 4,
+    "roles": {
+     "Alien": {
+      "icone": "👾",
+      "symbole": "Icone"
+     }
+    },
+    "decor": [
+     {
+      "x": 3,
+      "y": 0,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 5,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 6,
+      "y": 2,
+      "i": "🎯",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le contrat : écris l'interface ICibler avec bool Toucher(int x, int y). Drone et Tourelle la respectent. Un drone est touché seulement sur sa case ; une tourelle, sur toute sa colonne.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il faut l'interface ICibler.",
+     "nom": "ICibler",
+     "genre": "interface"
+    },
+    {
+     "type": "classe",
+     "message": "Drone doit respecter ICibler.",
+     "nom": "Drone",
+     "interfaces": [
+      "ICibler"
+     ]
+    },
+    {
+     "type": "classe",
+     "message": "Tourelle doit respecter ICibler.",
+     "nom": "Tourelle",
+     "interfaces": [
+      "ICibler"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Toucher ne répond pas correctement.",
+     "code": "List<ICibler> l = new List<ICibler> { new Drone(2, 3), new Tourelle(4) }; foreach (ICibler c in l) Console.WriteLine($\"{c.Toucher(2, 3)} {c.Toucher(4, 0)} {c.Toucher(2, 0)}\");",
+     "attendu": [
+      "True False False",
+      "False True False"
+     ]
+    }
+   ],
+   "points": 4,
+   "depart": "interface ICibler\n{\n\n}\n\n// Drone(int x, int y) et Tourelle(int x) ici\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que s'affiche-t-il ?",
+   "choix": [
+    "Bip",
+    "...",
+    "Rien",
+    "Une erreur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Animal a = new Robochat();\nConsole.WriteLine(a.Cri());\n\nclass Animal { public virtual string Cri() { return \"...\"; } }\nclass Robochat : Animal { public override string Cri() { return \"Bip\"; } }</code></pre>"
+  }
+ ]
+}

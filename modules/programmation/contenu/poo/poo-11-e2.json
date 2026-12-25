@@ -1,0 +1,126 @@
+{
+ "titre": "L'arène : l'évolution",
+ "enonce": "<p>Le robot de base marche. Ses descendants font mieux.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Fusee hérite de Robot et ajoute Bondir() : 3 cases à droite d'un coup. Utilise Droite, Bas (hérités) et Bondir pour finir la mission en au plus 5 appels.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "classe",
+     "message": "Fusee doit hériter de Robot et avoir Bondir().",
+     "nom": "Fusee",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Bondir",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      }
+     ],
+     "parent": "Robot"
+    },
+    {
+     "type": "structure",
+     "message": "Une seule fusée.",
+     "contient": "new:Fusee",
+     "min": 1,
+     "max": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "Fusee f = new Fusee();\nf.Bondir();\n\n\nclass Robot\n{\n    public string Nom = \"F1\";\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public void Droite() { X++; }\n    public void Bas() { Y++; }\n}\n\n// class Fusee ici\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 4,
+    "roles": {
+     "Robot": {
+      "icone": "🚀",
+      "nom": "Nom"
+     }
+    },
+    "decor": [
+     {
+      "x": 2,
+      "y": 0,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 4,
+      "y": 0,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 3,
+      "y": 2,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 7,
+      "y": 2,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne provoque une erreur de compilation ?",
+   "choix": [
+    "f.Forer();",
+    "f.Parler();",
+    "f.energie = 5;",
+    "Aucune"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;\n    public void Parler() { Console.WriteLine(\"Bip\"); }\n}\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}\n\nForeur f = new Foreur();</code></pre>"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "new Alien() : dans quel ordre les textes s'affichent-ils ?",
+   "elements": [
+    "Terminé",
+    "Animal",
+    "Alien"
+   ],
+   "ordre": [
+    1,
+    2,
+    0
+   ],
+   "points": 2,
+   "html": "<pre class=\"code-lecon\"><code>new Alien();\nConsole.WriteLine(\"Terminé\");\n\nclass Animal { public Animal() { Console.WriteLine(\"Animal\"); } }\nclass Alien : Animal { public Alien() { Console.WriteLine(\"Alien\"); } }</code></pre>"
+  }
+ ]
+}

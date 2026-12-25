@@ -1,0 +1,132 @@
+{
+ "titre": "L'arène : l'invasion",
+ "enonce": "<p>Une boucle, et toute l'armada obéit.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Remplis la liste armada avec 5 aliens sur la ligne 0, aux colonnes 0, 2, 4, 6 et 8. Fais-les ensuite descendre TOUS de 3 lignes avec une boucle foreach.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "structure",
+     "message": "Utilise foreach pour les faire descendre.",
+     "contient": "foreach",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Écris new Alien une seule fois, dans une boucle.",
+     "contient": "new:Alien",
+     "min": 1,
+     "max": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "List<Alien> armada = new List<Alien>();\n\n\nclass Alien\n{\n    public int X { get; private set; }\n    public int Y { get; private set; }\n    public Alien(int x, int y) { X = x; Y = y; }\n    public void Descendre(int n) { Y += n; }\n}\n",
+   "astuce": "Dans la boucle for, la colonne vaut i * 2.",
+   "objets": true,
+   "arene": {
+    "largeur": 9,
+    "hauteur": 5,
+    "roles": {
+     "Alien": {
+      "icone": "👾"
+     }
+    },
+    "decor": [
+     {
+      "x": 0,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 2,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 4,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 6,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     },
+     {
+      "x": 8,
+      "y": 3,
+      "i": "🎯",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le tir de barrage touche chaque alien de 40. Écris NettoyerEpaves(List<Alien> l), qui retire de la liste ceux dont la vie est à 0. Affiche ensuite « Restants : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Après le tir, il doit rester 2 aliens.",
+     "attendu": [
+      "Restants : 2"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Deux épaves côte à côte : l'une des deux a échappé au nettoyage.",
+     "code": "List<Alien> l = new List<Alien> { new Alien(0, 0), new Alien(1, 0), new Alien(2, 9), new Alien(3, 0) }; Regles.NettoyerEpaves(l); Console.WriteLine($\"{l.Count} {l[0].X}\");",
+     "attendu": [
+      "1 2"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "List<Alien> l = new List<Alien> { new Alien(1, 100), new Alien(3, 40), new Alien(4, 20), new Alien(6, 70) };\nforeach (Alien a in l) a.Toucher(40);\nRegles.NettoyerEpaves(l);\n// affiche le nombre de survivants\n\n\nclass Alien\n{\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Vie { get; private set; }\n    public Alien(int x, int vie) { X = x; Vie = vie; }\n    public void Toucher(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nstatic class Regles\n{\n    public static void NettoyerEpaves(List<Alien> l)\n    {\n        // de la fin vers le début\n    }\n}\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 3,
+    "roles": {
+     "Alien": {
+      "icone": "👾",
+      "vie": "Vie"
+     }
+    },
+    "decor": []
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Qu'est-ce qui ne va pas ?",
+   "choix": [
+    "Remove n'existe pas",
+    "Il faut écrire l.Count()",
+    "Rien : ce code est correct",
+    "On modifie la liste pendant qu'un foreach la parcourt"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"
+  }
+ ]
+}

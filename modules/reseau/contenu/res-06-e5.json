@@ -1,0 +1,204 @@
+{
+ "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+ "enonce": "<p>Le réseau de la station a trois soucis : un conflit d'adresses, un PC qui ne se connecte plus, et un nouveau PC à intégrer.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "1) L'imprimante IMP a l'adresse fixe 192.168.1.100, qui est aussi dans l'étendue du DHCP : ajoute-la aux exclusions du serveur SRV. 2) PC3 est muet : vérifie sa carte réseau. 3) Intègre le nouveau PC NOUV : câble-le sur SW1 et donne-lui une adresse fixe du réseau 192.168.1.0/24, libre et hors de l'étendue du DHCP (passerelle 192.168.1.1, DNS 192.168.1.2).",
+   "depart": {
+    "appareils": [
+     {
+      "id": "PC1",
+      "type": "pc",
+      "nom": "PC1",
+      "x": 10,
+      "y": 18,
+      "cfg": {
+       "mode": "dhcp",
+       "ip": "",
+       "masque": "",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC2",
+      "type": "pc",
+      "nom": "PC2",
+      "x": 10,
+      "y": 50,
+      "cfg": {
+       "mode": "dhcp",
+       "ip": "",
+       "masque": "",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC3",
+      "type": "pc",
+      "nom": "PC3",
+      "x": 10,
+      "y": 84,
+      "cfg": {
+       "mode": "dhcp",
+       "ip": "",
+       "masque": "",
+       "passerelle": "",
+       "dns": "",
+       "carte": "off"
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 42,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "SRV",
+      "type": "serveur",
+      "nom": "SRV",
+      "x": 76,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.2",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": "192.168.1.2",
+       "dhcp": {
+        "debut": "192.168.1.100",
+        "fin": "192.168.1.150",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2"
+       }
+      },
+      "fixe": true
+     },
+     {
+      "id": "IMP",
+      "type": "serveur",
+      "nom": "IMP",
+      "x": 76,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.100",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "NOUV",
+      "type": "pc",
+      "nom": "NOUV",
+      "x": 76,
+      "y": 84,
+      "cfg": {
+       "mode": "statique",
+       "ip": "",
+       "masque": "",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "PC1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "PC2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "PC3",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "SRV",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "IMP",
+      "b": "SW1",
+      "type": "droit"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "exclue",
+     "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+     "appareil": "SRV",
+     "ip": "192.168.1.100"
+    },
+    {
+     "type": "ipUniques",
+     "message": "Il reste un conflit d'adresses."
+    },
+    {
+     "type": "ping",
+     "message": "PC3 ne joint toujours pas le serveur.",
+     "de": "PC3",
+     "vers": "192.168.1.2"
+    },
+    {
+     "type": "ipDans",
+     "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+     "appareil": "NOUV",
+     "reseau": "192.168.1.0/24"
+    },
+    {
+     "type": "ping",
+     "message": "NOUV ne joint pas l'imprimante.",
+     "de": "NOUV",
+     "vers": "192.168.1.100"
+    },
+    {
+     "type": "config",
+     "message": "Ne change pas l'adresse de l'imprimante.",
+     "appareil": "IMP",
+     "champ": "ip",
+     "valeur": "192.168.1.100",
+     "garde": true
+    }
+   ],
+   "points": 5,
+   "astuce": "Clique sur SRV, « DHCP », champ « Exclusions ». Pour PC3 : « Carte réseau activée ». Pour NOUV : une adresse entre .3 et .99 par exemple."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi exclure l'adresse de l'imprimante de l'étendue DHCP ?",
+   "choix": [
+    "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+    "Pour que l'imprimante aille plus vite",
+    "Pour cacher l'imprimante"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

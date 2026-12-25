@@ -1,0 +1,255 @@
+{
+ "titre": "Une boîte à outils pour tableaux",
+ "enonce": "<p>Chaque fonction renvoie un NOUVEAU tableau, de la bonne taille. L'ancien ne change pas.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Ajouter(int[] t, int valeur) qui renvoie un tableau d'une case de plus, avec la valeur à la fin.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Ajouter([1, 2], 9) doit renvoyer 1, 2, 9. Pense au tableau vide.",
+     "nom": "Ajouter",
+     "params": [
+      "int[]",
+      "int"
+     ],
+     "retour": "int[]",
+     "appels": [
+      {
+       "args": [
+        [
+         1,
+         2
+        ],
+        9
+       ],
+       "retour": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "args": [
+        [],
+        5
+       ],
+       "retour": [
+        5
+       ]
+      },
+      {
+       "args": [
+        [
+         7
+        ],
+        7
+       ],
+       "retour": [
+        7,
+        7
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "static int[] Ajouter(int[] t, int valeur)\n{\n    int[] r = new int[t.Length + 1];\n    // recopie t, puis place la valeur\n    return r;\n}\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Inserer(int[] t, int pos, int valeur) qui renvoie un tableau où la valeur est à l'indice pos.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Inserer doit marcher au milieu, au début et à la fin.",
+     "nom": "Inserer",
+     "params": [
+      "int[]",
+      "int",
+      "int"
+     ],
+     "retour": "int[]",
+     "appels": [
+      {
+       "args": [
+        [
+         4,
+         7,
+         9
+        ],
+        1,
+        5
+       ],
+       "retour": [
+        4,
+        5,
+        7,
+        9
+       ]
+      },
+      {
+       "args": [
+        [
+         4,
+         7
+        ],
+        0,
+        1
+       ],
+       "retour": [
+        1,
+        4,
+        7
+       ]
+      },
+      {
+       "args": [
+        [
+         4,
+         7
+        ],
+        2,
+        8
+       ],
+       "retour": [
+        4,
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Avant pos : même indice. À partir de pos : une case plus loin."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Supprimer(int[] t, int pos) qui renvoie le tableau sans la case pos. Si pos n'existe pas, renvoie t tel quel.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Supprimer doit marcher au milieu, au début et à la fin.",
+     "nom": "Supprimer",
+     "params": [
+      "int[]",
+      "int"
+     ],
+     "retour": "int[]",
+     "appels": [
+      {
+       "args": [
+        [
+         4,
+         7,
+         9
+        ],
+        1
+       ],
+       "retour": [
+        4,
+        9
+       ]
+      },
+      {
+       "args": [
+        [
+         4,
+         7,
+         9
+        ],
+        0
+       ],
+       "retour": [
+        7,
+        9
+       ]
+      },
+      {
+       "args": [
+        [
+         4,
+         7,
+         9
+        ],
+        2
+       ],
+       "retour": [
+        4,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "Si pos n'existe pas, le tableau est renvoyé sans changement.",
+     "nom": "Supprimer",
+     "params": [
+      "int[]",
+      "int"
+     ],
+     "retour": "int[]",
+     "appels": [
+      {
+       "args": [
+        [
+         4,
+         7
+        ],
+        2
+       ],
+       "retour": [
+        4,
+        7
+       ]
+      },
+      {
+       "args": [
+        [
+         4,
+         7
+        ],
+        -1
+       ],
+       "retour": [
+        4,
+        7
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Vérifie pos en premier, avec un return."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que vaut t.Length à la fin ?",
+   "choix": [
+    "4",
+    "0",
+    "Une erreur",
+    "3"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "astuce": "La fonction renvoie un nouveau tableau. Qu'en fait-on ici ?",
+   "html": "<pre class=\"code-lecon\"><code>static int[] Ajouter(int[] t, int v)\n{\n    int[] r = new int[t.Length + 1];\n    for (int i = 0; i &lt; t.Length; i++) r[i] = t[i];\n    r[t.Length] = v;\n    return r;\n}\n\nint[] t = { 1, 2, 3 };\nAjouter(t, 4);</code></pre>"
+  }
+ ]
+}

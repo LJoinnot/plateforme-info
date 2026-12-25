@@ -1,0 +1,137 @@
+{
+ "titre": "L'arcade : pierre, feuille, laser",
+ "enonce": "<p>Un petit jeu complet, classe par classe.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris l'arbitre. L'enum Coup contient Pierre, Feuille et Laser. Arbitre.Gagnant(Coup a, Coup b), static, renvoie 0 en cas d'égalité, 1 si a gagne, 2 si b gagne. La pierre bloque le laser, le laser brûle la feuille, la feuille enveloppe la pierre.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Égalité, ou victoire du premier joueur : un cas est faux.",
+     "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Feuille)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Pierre));",
+     "attendu": [
+      "0",
+      "1",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Victoire du second joueur : un cas est faux.",
+     "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Feuille));",
+     "attendu": [
+      "2",
+      "2",
+      "2"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "enum Coup { Pierre, Feuille, Laser }\n\nstatic class Arbitre\n{\n    public static int Gagnant(Coup a, Coup b)\n    {\n        return 0;\n    }\n}\n",
+   "astuce": "Traite l'égalité, puis les trois victoires de a. Il ne reste que celles de b.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris la classe Partie(int manches) : Marquer(int joueur) donne un point au joueur 1 ou 2 ; EstFinie() vaut true dès qu'un joueur a gagné plus de la moitié des manches ; Score() renvoie par exemple « 2 - 1 ». Une partie finie n'accepte plus de point.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "En 3 manches, la partie s'arrête à 2 points gagnants.",
+     "code": "Partie p = new Partie(3); p.Marquer(1); Console.WriteLine(p.EstFinie()); p.Marquer(2); p.Marquer(1); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\"); p.Marquer(2); Console.WriteLine(p.Score());",
+     "attendu": [
+      "False",
+      "2 - 1 True",
+      "2 - 1"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "En 5 manches, il faut 3 points.",
+     "code": "Partie p = new Partie(5); p.Marquer(2); p.Marquer(2); Console.WriteLine(p.EstFinie()); p.Marquer(2); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\");",
+     "attendu": [
+      "False",
+      "0 - 3 True"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "class Partie\n{\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Assemble le tout. Le programme lit les coups des deux joueurs, tour après tour, sous forme de nombres (0 = Pierre, 1 = Feuille, 2 = Laser), jusqu'à la fin d'une partie en 3 manches. Il affiche le score après chaque tour, puis « Joueur 1 gagne ! » ou « Joueur 2 gagne ! ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 0-2, 1-1 puis 1-0, le joueur 1 doit gagner 2 - 0 (une égalité au milieu).",
+     "attendu": [
+      "1 - 0",
+      "1 - 0",
+      "2 - 0",
+      "Joueur 1 gagne !"
+     ],
+     "scenario": {
+      "entrees": [
+       "0",
+       "2",
+       "1",
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 2-0, 2-1 puis 0-1, le joueur 2 doit gagner 2 à 1.",
+     "attendu": [
+      "0 - 1",
+      "1 - 1",
+      "1 - 2",
+      "Joueur 2 gagne !"
+     ],
+     "scenario": {
+      "entrees": [
+       "2",
+       "0",
+       "2",
+       "1",
+       "0",
+       "1"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "// Lis un coup : Coup x = (Coup)int.Parse(Console.ReadLine());\n\n\nenum Coup { Pierre, Feuille, Laser }\n\n// reprends tes classes Arbitre et Partie ici\n",
+   "astuce": "(Coup)int.Parse(…) transforme un nombre en valeur de l'énumération.",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi l'arbitre renvoie-t-il un nombre au lieu d'afficher « Joueur 1 gagne » ?",
+   "choix": [
+    "Pour pouvoir servir aussi dans un jeu à fenêtres",
+    "Parce qu'une méthode static ne peut pas afficher",
+    "Pour aller plus vite",
+    "Parce que Console est privé"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

@@ -25,7 +25,10 @@
  *
  * Activité « reseau » : { depart: réseau de départ, palette: [types ajoutables], verifs: [vérification] }   réponse : réseau
  *   vérification : { type, message, garde? } ; types : ping, joignables, appareils, relie, etoile, cablesCorrects, ipDans,
- *   config, ipUniques, dhcp, nomResolu, maille, liensActifs.
+ *   config, ipUniques, dhcp, nomResolu, maille, liensActifs, portsCoupes, mdpAdmin, vlanPort, exclue.
+ *   Mission budget : medailles { or, argent } = coûts maximum (crédits) du matériel ajouté et des câbles (au mètre).
+ *
+ * Mini-jeux corrigés ici aussi (bits, rj45, chemin, tableau) : voir noterJeu.
  */
 (function (root) {
   "use strict";
@@ -84,6 +87,7 @@
     c = c && typeof c === "object" ? c : {};
     if (HOTES[type]) {
       var h = { mode: c.mode === "dhcp" ? "dhcp" : "statique", ip: texte(c.ip, 20), masque: texte(c.masque, 20), passerelle: texte(c.passerelle, 20), dns: texte(c.dns, 20) };
+      if (c.carte === "off") h.carte = "off"; // carte réseau désactivée (panne classique)
       if (type === "serveur") {
         if (c.dhcp && typeof c.dhcp === "object") h.dhcp = nettoyerDhcp(c.dhcp);
         h.annuaire = tableau(c.annuaire).slice(0, 20).map(function (e) { return { nom: texte(e && e.nom, 60).toLowerCase().trim(), ip: texte(e && e.ip, 20) }; }).filter(function (e) { return e.nom; });
@@ -100,9 +104,44 @@
       if (c.dhcp && typeof c.dhcp === "object") r.dhcp = nettoyerDhcp(c.dhcp);
       return r;
     }
+    if (type === "switch") {
+      // Commutateur administrable : VLAN de chaque port (1 par défaut) ou « trunk » (transporte tous les VLAN),
+      // ports désactivés, mot de passe d'administration, noms des VLAN.
+      var sw = {};
+      if (c.vlan && typeof c.vlan === "object") {
+        var v = {};
+        PORTS["switch"].forEach(function (p) {
+          var x = c.vlan[p];
+          if (x === "trunk") v[p] = "trunk";
+          else if (x !== undefined && x !== null && x !== "") { var n = Math.floor(Number(x)); if (n >= 1 && n <= 4094 && n !== 1) v[p] = n; }
+        });
+        if (Object.keys(v).length) sw.vlan = v;
+      }
+      var coupes = tableau(c.coupes).filter(function (p, k, a) { return PORTS["switch"].indexOf(p) >= 0 && a.indexOf(p) === k; });
+      if (coupes.length) sw.coupes = coupes;
+      if (c.mdp) sw.mdp = texte(c.mdp, 40);
+      if (c.nomsVlan && typeof c.nomsVlan === "object") {
+        var nv = {};
+        Object.keys(c.nomsVlan).slice(0, 10).forEach(function (k) { var n = Math.floor(Number(k)); if (n >= 1 && n <= 4094) nv[n] = texte(c.nomsVlan[k], 20); });
+        if (Object.keys(nv).length) sw.nomsVlan = nv;
+      }
+      return sw;
+    }
     return {};
   }
-  function nettoyerDhcp(d) { return { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) }; }
+  function nettoyerDhcp(d) {
+    var x = { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) };
+    // Exclusions : adresses de l'étendue que le serveur ne distribue jamais (serveurs, imprimantes à adresse fixe) : « 192.168.1.10 » ou « 192.168.1.10-192.168.1.20 »
+    var ex = tableau(d.exclusions).slice(0, 6).map(function (e) { return texte(e, 40).replace(/\s+/g, ""); }).filter(Boolean);
+    if (ex.length) x.exclusions = ex;
+    return x;
+  }
+  function exclu(d, n) {
+    return tableau(d.exclusions).some(function (e) {
+      var morceaux = String(e).split("-"), a = ipVersNombre(morceaux[0]), b = morceaux[1] ? ipVersNombre(morceaux[1]) : a;
+      return a !== null && b !== null && n >= a && n <= b;
+    });
+  }
 
   /** Réseau propre (taille bornée, ports choisis, câbles impossibles retirés). */
   function nettoyer(etat) {
@@ -148,6 +187,8 @@
   function cableCorrect(r, c) {
     var A = trouverAppareil(r, c.a), B = trouverAppareil(r, c.b);
     if (!A || !B) return { ok: false, raison: "appareil manquant" };
+    var coupe = portCoupe(A, c.pa) ? [A, c.pa] : portCoupe(B, c.pb) ? [B, c.pb] : null;
+    if (coupe) return { ok: false, raison: "le port " + coupe[1] + " de " + coupe[0].nom + " est désactivé" };
     if (c.type === "wifi") return { ok: true };
     if (c.type === "fibre") {
       var eq = function (t) { return t === "switch" || t === "routeur"; };
@@ -165,18 +206,92 @@
     return null;
   }
 
-  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » reliée → numéro de segment. */
+  function portCoupe(a, p) { return !!a && a.type === "switch" && tableau(a.cfg && a.cfg.coupes).indexOf(p) >= 0; }
+  /** VLAN d'un port de switch : un nombre (1 par défaut) ou « trunk ». */
+  function vlanDe(a, p) { var v = a && a.type === "switch" && a.cfg && a.cfg.vlan ? a.cfg.vlan[p] : undefined; return v === "trunk" ? "trunk" : v ? Number(v) : 1; }
+  function vlansDu(r) {
+    var vs = { 1: 1 };
+    r.appareils.forEach(function (a) { if (a.type === "switch" && a.cfg.vlan) Object.keys(a.cfg.vlan).forEach(function (p) { if (a.cfg.vlan[p] !== "trunk") vs[a.cfg.vlan[p]] = 1; }); });
+    return Object.keys(vs).map(Number);
+  }
+  /**
+   * Graphe de niveau 2 : nœuds « id:port » (et, pour un switch, « id:v10 » = le VLAN 10 dans ce switch, « id:p8#10 » = le
+   * VLAN 10 sur un port trunk). Arêtes : câbles en état de marche + liaisons internes des switchs, hubs et points d'accès.
+   */
+  function grapheNiveau2(r, sauf) {
+    var aretes = [], vlans = null, parId = {};
+    r.appareils.forEach(function (a) { parId[a.id] = a; });
+    function lier(x, y) { aretes.push([x, y]); }
+    function trunk(id, p) { var a = parId[id]; return a && a.type === "switch" && vlanDe(a, p) === "trunk"; }
+    r.appareils.forEach(function (a) {
+      if (!NIVEAU2[a.type] || a.id === sauf) return;
+      var ps = PORTS[a.type];
+      if (a.type === "switch") {
+        vlans = vlans || vlansDu(r);
+        ps.forEach(function (p) {
+          if (portCoupe(a, p)) return;
+          var v = vlanDe(a, p);
+          if (v === "trunk") vlans.forEach(function (x) { lier(a.id + ":" + p + "#" + x, a.id + ":v" + x); });
+          else lier(a.id + ":" + p, a.id + ":v" + v);
+        });
+      } else for (var i = 1; i < ps.length; i++) lier(a.id + ":" + ps[i], a.id + ":" + ps[0]);
+    });
+    r.cables.forEach(function (c) {
+      if (!cableCorrect(r, c).ok) return;
+      var ta = trunk(c.a, c.pa), tb = trunk(c.b, c.pb);
+      if (ta && tb) { vlans = vlans || vlansDu(r); vlans.forEach(function (x) { lier(c.a + ":" + c.pa + "#" + x, c.b + ":" + c.pb + "#" + x); }); }
+      else if (ta) lier(c.a + ":" + c.pa + "#1", c.b + ":" + c.pb);
+      else if (tb) lier(c.a + ":" + c.pa, c.b + ":" + c.pb + "#1");
+      else lier(c.a + ":" + c.pa, c.b + ":" + c.pb);
+    });
+    return aretes;
+  }
+  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » → numéro de segment (les VLAN séparent). */
   function segments(r) {
     var parent = {};
-    function cle(id, p) { return id + ":" + p; }
-    function racine(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function racine(x) { if (!(x in parent)) parent[x] = x; while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
     function unir(x, y) { parent[racine(x)] = racine(y); }
-    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { parent[cle(a.id, p)] = cle(a.id, p); }); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 1; i < ps.length; i++) unir(cle(a.id, ps[i]), cle(a.id, ps[0])); } });
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) unir(cle(c.a, c.pa), cle(c.b, c.pb)); });
+    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { racine(a.id + ":" + p); }); });
+    grapheNiveau2(r).forEach(function (e) { unir(e[0], e[1]); });
     var seg = {};
     Object.keys(parent).forEach(function (k) { seg[k] = racine(k); });
     return seg;
+  }
+  /** Table de commutation d'un switch (une fois que chaque appareil a parlé) : [{ appareil, mac, port, vlan }]. */
+  function tableCommutation(r, swId) {
+    var S = trouverAppareil(r, swId);
+    if (!S || S.type !== "switch") return [];
+    var voisins = {};
+    grapheNiveau2(r, S.id).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
+    var lignes = [], connus = {};
+    var hotes = {};
+    interfaces(r).forEach(function (i) { hotes[i.appareil + ":" + i.port] = i; });
+    var relies = portsRelies(r);
+    PORTS["switch"].forEach(function (p) {
+      var c = relies[S.id + ":" + p];
+      if (!c || portCoupe(S, p)) return;
+      var v = vlanDe(S, p);
+      var autre = c.a === S.id && c.pa === p ? c.b + ":" + c.pb : c.a + ":" + c.pa;
+      var departs = v === "trunk" ? vlansDu(r).map(function (x) { return { cle: grapheTrunkCote(r, c, S.id, x), vlan: x }; }) : [{ cle: autre, vlan: v }];
+      departs.forEach(function (d) {
+        var vu = {}, file = [d.cle];
+        vu[d.cle] = 1;
+        while (file.length) {
+          var x = file.shift();
+          if (hotes[x] && !connus[x]) {
+            connus[x] = 1;
+            lignes.push({ appareil: x.split(":")[0], mac: adresseMac(x.split(":")[0]), port: p, vlan: d.vlan });
+          }
+          (voisins[x] || []).forEach(function (y) { if (!vu[y] && y.split(":")[0] !== S.id) { vu[y] = 1; file.push(y); } });
+        }
+      });
+    });
+    return lignes.sort(function (a, b) { return PORTS["switch"].indexOf(a.port) - PORTS["switch"].indexOf(b.port) || (a.appareil < b.appareil ? -1 : 1); });
+  }
+  function grapheTrunkCote(r, c, swId, v) {
+    var autreId = c.a === swId ? c.b : c.a, autrePort = c.a === swId ? c.pb : c.pa;
+    var A = trouverAppareil(r, autreId);
+    return A && A.type === "switch" && vlanDe(A, autrePort) === "trunk" ? autreId + ":" + autrePort + "#" + v : v === 1 ? autreId + ":" + autrePort : "-";
   }
   function portsRelies(r) {
     var p = {};
@@ -193,7 +308,7 @@
       if (HOTES[a.type]) {
         var port = a.type === "portable" ? (relies[a.id + ":wifi0"] ? "wifi0" : "eth0") : "eth0";
         var c = a.cfg;
-        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port], seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
+        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port] && c.carte !== "off", carteOff: c.carte === "off", seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
         if (c.mode === "dhcp") hotesDhcp.push(i);
         else { i.ip = ipVersNombre(c.ip); i.bits = bitsMasque(c.masque); i.passerelle = ipVersNombre(c.passerelle); i.dns = ipVersNombre(c.dns); if (i.ip === null || i.bits === null) i.ip = null; }
         res.push(i);
@@ -215,13 +330,13 @@
       var debut = ipVersNombre(d.debut), fin = ipVersNombre(d.fin), b = bitsMasque(d.masque);
       if (debut === null || fin === null || b === null || fin < debut) return;
       var segs = res.filter(function (i) { return i.appareil === a.id && i.ip !== null && i.relie && (a.type !== "routeur" || memeReseau(i.ip, debut, i.bits)); }).map(function (i) { return i.seg; });
-      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id });
+      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id, d: d });
     });
     hotesDhcp.sort(function (x, y) { return x.appareil < y.appareil ? -1 : 1; });
     hotesDhcp.forEach(function (i) {
       var f = i.relie ? fournisseurs.filter(function (x) { return x.seg === i.seg; })[0] : null;
       if (f) {
-        while (f.suivant <= f.fin && res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; })) f.suivant++;
+        while (f.suivant <= f.fin && (exclu(f.d, f.suivant) || res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; }))) f.suivant++;
         if (f.suivant <= f.fin) { i.ip = f.suivant++; i.bits = f.bits; i.passerelle = f.passerelle; i.dns = f.dns; i.dhcp = f.par; return; }
       }
       // Pas de serveur DHCP joignable : adresse automatique privée (169.254.x.y), comme un vrai ordinateur
@@ -239,9 +354,7 @@
   function cheminNiveau2(r, deId, dePort, versId, versPort) {
     var depart = deId + ":" + dePort, but = versId + ":" + versPort;
     var voisins = {};
-    function lier(x, y) { (voisins[x] = voisins[x] || []).push(y); (voisins[y] = voisins[y] || []).push(x); }
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) lier(c.a + ":" + c.pa, c.b + ":" + c.pb); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) lier(a.id + ":" + ps[i], a.id + ":" + ps[j]); } });
+    grapheNiveau2(r).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
     var prec = {}, file = [depart];
     prec[depart] = null;
     while (file.length) {
@@ -389,7 +502,7 @@
     var r = propre(etat), a = trouverAppareil(r, id), i = a && interfaceHote(r, a.id);
     if (!a || !HOTES[a.type]) return { lignes: ["Commande disponible sur un PC, un portable ou un serveur."] };
     var l = ["Configuration IP", "", "Carte " + (i.port === "wifi0" ? "réseau sans fil Wi-Fi" : "Ethernet") + " :"];
-    if (!i.relie) { l.push("  Statut du média. . . . : Média déconnecté"); return { lignes: l }; }
+    if (!i.relie) { l.push("  Statut du média. . . . : " + (i.carteOff ? "Carte réseau désactivée" : "Média déconnecté")); return { lignes: l }; }
     if (tout) l.push("  DHCP activé. . . . . . : " + (a.cfg.mode === "dhcp" ? "Oui" : "Non"));
     if (i.ip === null) { l.push("  (aucune adresse IP valide)"); return { lignes: l }; }
     l.push("  Adresse IPv4 . . . . . : " + nombreVersIp(i.ip) + (i.apipa ? " (adresse automatique, aucun serveur DHCP trouvé)" : ""));
@@ -488,9 +601,152 @@
         return its.filter(function (z) { return z.ip !== null; }).every(function (z) { var k = z.ip; if (vues[k]) return false; vues[k] = 1; return true; });
       }
       case "dhcp": A = trouverAppareil(r, v.appareil); i = A && interfaceHote(r, A.id); return !!i && !!i.dhcp;
+      case "portsCoupes": { // ports libres du switch désactivés (sécurité : personne ne s'y branche en douce)
+        A = trouverAppareil(r, v.appareil);
+        if (!A || A.type !== "switch") return false;
+        var utilises = {};
+        r.cables.forEach(function (c) { if (c.a === A.id) utilises[c.pa] = 1; if (c.b === A.id) utilises[c.pb] = 1; });
+        return PORTS["switch"].every(function (p) { return utilises[p] || portCoupe(A, p); });
+      }
+      case "mdpAdmin": { A = trouverAppareil(r, v.appareil); var m = A && A.cfg && A.cfg.mdp || ""; return m.length >= (v.min || 8) && /[0-9]/.test(m) && /[a-zA-Z]/.test(m) && !/^(admin|password|motdepasse|123)/i.test(m); }
+      case "vlanPort": { A = trouverAppareil(r, v.appareil); return !!A && A.type === "switch" && String(vlanDe(A, v.port)) === String(v.vlan); }
+      case "exclue": { // l'adresse ne sera jamais distribuée par le serveur DHCP
+        A = trouverAppareil(r, v.appareil); var dd = A && A.cfg && A.cfg.dhcp, nn = ipVersNombre(v.ip);
+        if (!dd || nn === null) return false;
+        var de = ipVersNombre(dd.debut), fi = ipVersNombre(dd.fin);
+        return de === null || fi === null || nn < de || nn > fi || exclu(dd, nn);
+      }
       case "nomResolu": A = trouverAppareil(r, v.de); i = A && interfaceHote(r, A.id); return !!i && i.ip !== null && resoudre(r, i, v.nom).ok;
     }
     return false;
+  }
+
+
+  // ================================================================================== budget et médailles
+  // Mission budget : le matériel ajouté coûte des crédits, les câbles se paient au mètre (le plan fait 50 m de large).
+  // Placer un switch au bon endroit fait donc baisser la facture : médaille d'or, d'argent ou de bronze.
+  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150 };
+  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0 };
+  function longueur(r, c) {
+    var a = trouverAppareil(r, c.a), b = trouverAppareil(r, c.b);
+    if (!a || !b) return 0;
+    var dx = (a.x - b.x) * 0.5, dy = (a.y - b.y) * 0.28;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function factureDe(etat) {
+    var r = propre(etat), cout = 0;
+    r.appareils.forEach(function (a) { cout += PRIX[a.type] || 0; });
+    r.cables.forEach(function (c) { cout += Math.ceil(longueur(r, c)) * (PRIX_METRE[c.type] || 0); });
+    return cout;
+  }
+  /** Coût de ce que l'élève a ajouté ou tiré (en crédits) par rapport au réseau de départ. */
+  function cout(t, etat) { return Math.max(0, factureDe(etat) - factureDe(t.depart || {})); }
+  /** Médaille d'une mission budget réussie : t.medailles = { or: coût maxi, argent: coût maxi } ; sinon bronze. */
+  function medailleBudget(t, etat) {
+    var c = cout(t, etat), m = t.medailles || {};
+    return { cout: c, medaille: c <= m.or ? "or" : c <= m.argent ? "argent" : "bronze" };
+  }
+
+  // ================================================================================== mini-jeux du réseau
+  // bits    : { cibles: [172, "/26", …], n: 8, et: [[a, b]] }   réponse : ["10101100", …] (une serrure par cible ; « et » : a ET b)
+  // rj45    : { extremites: ["T568B", "T568A"] }          réponse : [[8 couleurs], [8 couleurs]]
+  // chemin  : { noeuds: [{ id, nom, x, y }], liens: [[a, b, coût]], de, vers, pannes: [[a, b]] }   réponse : [ids]
+  // tableau : { colonnes, lignes: [[cellule]], solution: [[réponses]] } ; cellule : texte fixe, null (à écrire)
+  //           ou { choix: [...] } (liste) ; réponse : [[textes]]
+  var COULEURS = { bo: "blanc-orange", o: "orange", bv: "blanc-vert", b: "bleu", bb: "blanc-bleu", v: "vert", bm: "blanc-marron", m: "marron" };
+  var NORMES = { T568B: ["bo", "o", "bv", "b", "bb", "v", "bm", "m"], T568A: ["bv", "v", "bo", "b", "bb", "o", "bm", "m"] };
+  function valeurCible(c, n) {
+    if (typeof c === "string" && c.charAt(0) === "/") { var k = Number(c.slice(1)), s = ""; for (var i = 0; i < n; i++) s += i < k ? "1" : "0"; return s; }
+    return binaire(Number(c), n);
+  }
+  function plusCourt(t, chemin) {
+    // Dijkstra sur le graphe (liens en panne retirés) : coût du meilleur chemin de t.de à t.vers
+    var enPanne = function (a, b) { return tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); };
+    var dist = {}, fait = {}, prec = {};
+    tableau(t.noeuds).forEach(function (n) { dist[n.id] = Infinity; });
+    dist[t.de] = 0;
+    for (;;) {
+      var u = null;
+      Object.keys(dist).forEach(function (k) { if (!fait[k] && dist[k] < Infinity && (u === null || dist[k] < dist[u])) u = k; });
+      if (u === null) break;
+      fait[u] = true;
+      tableau(t.liens).forEach(function (l) {
+        if (enPanne(l[0], l[1])) return;
+        var w = l[0] === u ? l[1] : l[1] === u ? l[0] : null;
+        if (w !== null && dist[u] + (Number(l[2]) || 1) < dist[w]) { dist[w] = dist[u] + (Number(l[2]) || 1); prec[w] = u; }
+      });
+    }
+    if (chemin) { var c = [], k = t.vers; if (dist[k] === Infinity) return []; while (k !== undefined) { c.unshift(k); k = prec[k]; } return c; }
+    return dist[t.vers];
+  }
+  function lienEntre(t, a, b) {
+    var enPanne = tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); });
+    if (enPanne) return null;
+    return tableau(t.liens).filter(function (l) { return (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a); })[0] || null;
+  }
+  /** Coût d'un chemin (ou un message s'il n'est pas valable). */
+  function evaluerChemin(t, chemin) {
+    var c = tableau(chemin);
+    if (!c.length) return { erreur: "Tu n'as encore choisi aucun chemin." };
+    if (c[0] !== t.de) return { erreur: "Le chemin doit partir de " + nomNoeud(t, t.de) + "." };
+    var total = 0;
+    for (var k = 1; k < c.length; k++) {
+      if (c.indexOf(c[k]) !== k) return { erreur: "Le paquet repasse par " + nomNoeud(t, c[k]) + " : il tourne en rond." };
+      var l = lienEntre(t, c[k - 1], c[k]);
+      if (!l) return { erreur: "Pas de liaison en état de marche entre " + nomNoeud(t, c[k - 1]) + " et " + nomNoeud(t, c[k]) + "." };
+      total += Number(l[2]) || 1;
+    }
+    if (c[c.length - 1] !== t.vers) return { erreur: "Le chemin n'arrive pas encore à " + nomNoeud(t, t.vers) + "." };
+    return { cout: total };
+  }
+  function nomNoeud(t, id) { var n = tableau(t.noeuds).filter(function (x) { return x.id === id; })[0]; return n ? n.nom || n.id : String(id); }
+  function normaliserCase(v) { return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, "").replace(/[’']/g, "'").replace(/,/g, "."); }
+
+  /** Correction d'un mini-jeu : { total, bons, rates: [textes], message? }. */
+  function noterJeu(t, rep, detail) {
+    var out = { total: 0, bons: 0, rates: [] };
+    if (t.type === "bits") {
+      var n = Number(t.n) || 8;
+      tableau(t.cibles).forEach(function (c, k) {
+        out.total++;
+        var donne = String(tableau(rep)[k] == null ? "" : tableau(rep)[k]);
+        var attendu = t.et && t.et[k] ? binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : valeurCible(c, n);
+        if (donne === attendu) out.bons++; else out.rates.push("serrure " + (k + 1) + (detail ? " (" + c + ")" : ""));
+      });
+    } else if (t.type === "rj45") {
+      tableau(t.extremites).forEach(function (norme, k) {
+        var attendu = NORMES[norme] || [], donne = tableau(tableau(rep)[k]), faux = 0;
+        attendu.forEach(function (x, b) { out.total++; if (donne[b] === x) out.bons++; else faux++; });
+        if (faux) out.rates.push((tableau(t.extremites).length > 1 ? "prise " + (k + 1) + " : " : "") + faux + " fil" + (faux > 1 ? "s" : "") + " mal placé" + (faux > 1 ? "s" : ""));
+      });
+    } else if (t.type === "chemin") {
+      var e = evaluerChemin(t, rep), best = plusCourt(t);
+      out.total = 2;
+      if (e.erreur) { out.message = e.erreur; out.rates.push(e.erreur); }
+      else if (e.cout > best) { out.bons = 1; out.message = "Ton chemin arrive bien, mais il coûte " + e.cout + " : il existe un chemin plus court" + (detail ? " (coût " + best + ")" : "") + "."; out.rates.push(out.message); }
+      else out.bons = 2;
+      out.cout = e.cout;
+    } else if (t.type === "tableau") {
+      var sol = tableau(t.solution);
+      tableau(t.lignes).forEach(function (ligne, i) {
+        tableau(ligne).forEach(function (cel, j) {
+          var s = tableau(sol[i])[j];
+          if (s === null || s === undefined || (typeof cel === "string")) return;
+          out.total++;
+          var donne = normaliserCase(tableau(tableau(rep)[i])[j]);
+          var ok = !!donne && (tableau(s).length ? tableau(s) : [s]).some(function (x) { return normaliserCase(x) === donne; });
+          if (ok) out.bons++; else out.rates.push((t.lignes[i][0] && typeof t.lignes[i][0] === "string" ? "« " + t.lignes[i][0] + " »" : "ligne " + (i + 1)) + ", " + (tableau(t.colonnes)[j] || "colonne " + (j + 1)));
+        });
+      });
+    }
+    return out;
+  }
+  function nettoyerJeu(t, v) {
+    if (t.type === "chemin") return tableau(v).slice(0, 40).map(function (x) { return texte(x, 20); });
+    if (t.type === "rj45") return tableau(v).slice(0, 2).map(function (x) { return tableau(x).slice(0, 8).map(function (c) { return COULEURS[c] ? c : null; }); });
+    if (t.type === "bits") return tableau(v).slice(0, 12).map(function (x) { return String(x == null ? "" : x).replace(/[^01]/g, "").slice(0, 32); });
+    if (t.type === "tableau") return tableau(v).slice(0, 30).map(function (l) { return tableau(l).slice(0, 10).map(function (x) { return texte(x, 60); }); });
+    return null;
   }
 
   /** Correction d'une activité « reseau » : { vide, resultats: [{ ok, garde, message }] } */
@@ -513,6 +769,9 @@
     resoudreNom: function (etat, id, nom) { var r = propre(etat), i = interfaceHote(r, id); return i ? resoudre(r, i, nom) : { ok: false }; },
     ipVersNombre: ipVersNombre, nombreVersIp: nombreVersIp, bitsMasque: bitsMasque, masqueTexte: masqueTexte, reseauDe: reseauDe, diffusionDe: diffusionDe,
     nbHotes: nbHotes, lireCidr: lireCidr, classePrivee: classePrivee, binaire: binaire, ipBinaire: ipBinaire,
+    tableCommutation: function (etat, id) { return tableCommutation(propre(etat), id); }, vlanDe: vlanDe,
+    cout: cout, facture: factureDe, medailleBudget: medailleBudget, PRIX: PRIX, PRIX_METRE: PRIX_METRE, longueur: function (etat, c) { return longueur(propre(etat), c); },
+    noterJeu: noterJeu, nettoyerJeu: nettoyerJeu, plusCourt: plusCourt, meilleurChemin: function (t) { return plusCourt(t, true); }, evaluerChemin: evaluerChemin, valeurCible: valeurCible, COULEURS: COULEURS, NORMES: NORMES,
     PORTS: PORTS, NOMS_TYPES: NOMS_TYPES, NOMS_CABLES: NOMS_CABLES, HOTES: HOTES, liste: liste,
   };
   root.AstroReseau = AstroReseau;

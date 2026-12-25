@@ -1,0 +1,67 @@
+{
+ "titre": "Formatif : la serrure blindée",
+ "enonce": "<p>Cacher les données et contrôler les accès.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe Reservoir. Attribut privé litres (int, 0 au départ). Propriété Litres en lecture seule de l'extérieur. Remplir(int n) ajoute n, sans dépasser 200 et en ignorant les valeurs négatives. Consommer(int n) renvoie true et retire n si c'est possible, sinon renvoie false sans rien changer.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "// Écris ta classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris la classe Capteur : la propriété Temperature (double) se lit et s'écrit, mais une valeur inférieure à -273,15 lance une ArgumentException et ne change rien.",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "// Écris ta classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Où peut-on utiliser chaque membre ?",
+   "categories": [
+    "Partout",
+    "Seulement dans la classe"
+   ],
+   "elements": [
+    "public void Ouvrir()",
+    "private string code;",
+    "string cle;",
+    "public int Niveau { get; }"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le but de l'encapsulation ?",
+   "choix": [
+    "Rendre le programme plus rapide",
+    "Écrire moins de classes",
+    "Rendre tout public",
+    "Protéger les données et n'exposer que ce qui est utile"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "public int Vies { get; private set; } : que peut faire le programme principal ?",
+   "choix": [
+    "Lire Vies, sans la modifier",
+    "Lire et modifier Vies",
+    "Modifier Vies sans la lire",
+    "Rien"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "titre": "Bouger au même rythme partout",
+ "sections": [
+  {
+   "titre": "Déplacer un objet",
+   "html": "<p><code>transform.position</code> est un <strong>Vector3</strong> : trois nombres x, y, z. On ne peut pas modifier x tout seul :</p><pre class=\"code-lecon\"><code>transform.position.x = 3;                          // erreur CS1612\ntransform.position = new Vector3(3f, 0f, 0f);      // correct\ntransform.position += new Vector3(1f, 0f, 0f);     // avance de 1</code></pre><p><code>transform.Translate(…)</code> fait avancer l'objet, et <code>transform.Rotate(0f, 90f, 0f)</code> le fait tourner.</p>"
+  },
+  {
+   "titre": "Le problème : Update dépend du PC",
+   "html": "<p><code>Update</code> est appelée à chaque image. Un bon PC affiche 144 images par seconde, un vieux portable 30. Si tu avances de 0,1 à chaque image, le même jeu va <strong>presque 5 fois plus vite</strong> sur le bon PC !</p>"
+  },
+  {
+   "titre": "La solution : Time.deltaTime",
+   "html": "<p><code>Time.deltaTime</code> est le temps écoulé depuis l'image d'avant, en secondes. On multiplie :</p><pre class=\"code-lecon\"><code>using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse * Time.deltaTime);\n    }\n}</code></pre><p>La vitesse se lit alors en <strong>unités par seconde</strong>, la même sur tous les PC. Règle simple : dans Update, <strong>tout ce qui avance, tourne ou se vide</strong> est multiplié par <code>Time.deltaTime</code>. (La vitesse <code>linearVelocity</code> d'un Rigidbody, elle, est déjà par seconde : on ne multiplie pas.)</p>"
+  },
+  {
+   "titre": "Un minuteur en trois lignes",
+   "html": "<pre class=\"code-lecon\"><code>private float reste = 10f;\n\nvoid Update()\n{\n    reste -= Time.deltaTime;\n    if (reste &lt;= 0f) Debug.Log(\"Ça sonne !\");\n}</code></pre><p>Ce minuteur affichera « Ça sonne ! » à chaque image une fois à zéro. À toi d'ajouter un <code>bool sonne</code> pour ne le dire qu'une fois.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Le chariot du concierge",
+  "vue": "2d",
+  "depart": {
+   "objets": [
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      0,
+      -10
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera",
+       "taille": 3.5
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "sol",
+     "nom": "Sol",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      14,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol",
+       "couleur": "#64748b",
+       "ordre": -10
+      },
+      {
+       "t": "BoxCollider2D"
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "c",
+     "nom": "Chariot",
+     "tag": "Untagged",
+     "pos": [
+      -5,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "table",
+       "couleur": "#ffffff"
+      },
+      {
+       "t": "Script",
+       "nom": "Chariot",
+       "champs": {
+        "vitesse": 2
+       }
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "p",
+     "nom": "Porte",
+     "tag": "Untagged",
+     "pos": [
+      5,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "porte",
+       "couleur": "#b45309"
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {
+    "Chariot": "using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse * Time.deltaTime);\n    }\n}\n"
+   },
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "Le script avance de vitesse × Time.deltaTime à chaque image.",
+    "action": "selectionner",
+    "id": "c",
+    "pause": 4500
+   },
+   {
+    "texte": "▶ Play : 2 unités par seconde, sur n'importe quel PC.",
+    "action": "jouer",
+    "pause": 3200
+   },
+   {
+    "texte": "■ Stop : il revient à sa place de départ.",
+    "action": "arreter",
+    "pause": 2200
+   },
+   {
+    "texte": "On règle Vitesse = 4 dans l'Inspector, sans toucher au code.",
+    "action": "regler",
+    "id": "c",
+    "comp": "Script:Chariot",
+    "cle": "vitesse",
+    "val": 4,
+    "pause": 3000
+   },
+   {
+    "texte": "Deux fois plus rapide.",
+    "action": "jouer",
+    "pause": 2300
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1200
+   }
+  ]
+ }
+}
