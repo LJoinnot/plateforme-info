@@ -37,7 +37,7 @@
    {
     "texte": "Chaque naissance augmente le même compteur.",
     "action": "pas",
-    "valeur": 7,
+    "valeur": 5,
     "pause": 3800,
     "vitesse": 900
    },

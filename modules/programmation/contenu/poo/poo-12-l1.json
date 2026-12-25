@@ -42,7 +42,7 @@
    {
     "texte": "On suit l'ordre pour le sauteur : c'est SA version qui s'exécute.",
     "action": "pas",
-    "valeur": 12,
+    "valeur": 14,
     "pause": 4200,
     "vitesse": 450
    }

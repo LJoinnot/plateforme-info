@@ -37,20 +37,21 @@
    {
     "texte": "Un vaisseau naît, puis la liste retient sa référence.",
     "action": "pas",
-    "valeur": 6,
+    "valeur": 3,
     "pause": 3800,
     "vitesse": 600
    },
    {
-    "texte": "flotte[1] : on suit la deuxième flèche.",
+    "texte": "Puce arrive à son tour. Puis flotte[1] suit la deuxième flèche : sa coque passe à 100.",
     "action": "pas",
-    "valeur": 1,
-    "pause": 3200
+    "valeur": 4,
+    "pause": 3800,
+    "vitesse": 700
    },
    {
     "texte": "La boucle passe d'un vaisseau à l'autre.",
     "action": "pas",
-    "valeur": 7,
+    "valeur": 5,
     "pause": 3600,
     "vitesse": 700
    },

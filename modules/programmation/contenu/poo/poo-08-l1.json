@@ -19,7 +19,7 @@
   },
   {
    "titre": "Qui est responsable ?",
-   "html": "<p>Donne chaque action à l'objet qui possède les données nécessaires : c'est le compte qui vérifie son solde, pas le client. Si une classe fait tout, découpe-la.</p><div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Vaisseau</b></div><ul class='uml-etage'><li class='private'><i>−</i>nom : string</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Vitesse() : int</li></ul><ul class='uml-liens'><li>◇ un Moteur</li><li>◇ plusieurs Passager</li></ul></div><div class='uml'><div class='uml-nom'><b>Moteur</b></div><ul class='uml-etage'><li class='public'><i>+</i>Puissance : int</li></ul></div><div class='uml'><div class='uml-nom'><b>Passager</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li></ul></div></div>"
+   "html": "<p>Donne chaque action à l'objet qui possède les données nécessaires : c'est le compte qui vérifie son solde, pas le client. Si une classe fait tout, découpe-la.</p><div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Vaisseau</b></div><ul class='uml-etage'><li class='private'><i>−</i> nom : string</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Vitesse() : int</li></ul><ul class='uml-liens'><li>◇ un Moteur</li><li>◇ plusieurs Passager</li></ul></div><div class='uml'><div class='uml-nom'><b>Moteur</b></div><ul class='uml-etage'><li class='public'><i>+</i> Puissance : int</li></ul></div><div class='uml'><div class='uml-nom'><b>Passager</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li></ul></div></div>"
   }
  ],
  "demo": {
@@ -38,7 +38,7 @@
    {
     "texte": "Zed attaque : this est #1, cible est #2.",
     "action": "pas",
-    "valeur": 2,
+    "valeur": 1,
     "pause": 3600,
     "vitesse": 1000
    },

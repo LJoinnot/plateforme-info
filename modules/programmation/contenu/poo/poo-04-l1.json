@@ -44,7 +44,7 @@
    {
     "texte": "On tente −9000 : la condition est fausse, rien ne change.",
     "action": "pas",
-    "valeur": 3,
+    "valeur": 2,
     "pause": 3600,
     "vitesse": 1200
    },

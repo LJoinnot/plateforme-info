@@ -11,7 +11,7 @@
   },
   {
    "titre": "Le diagramme de classe",
-   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Drone</b></div><ul class='uml-etage'><li class='private'><i>−</i>numero : int</li><li class='private'><i>−</i>batterie : int</li><li class='private'><i>−</i>enVol : bool</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Drone(numero : int)</li><li class='public'><i>+</i>Decoller() : void</li><li class='public'><i>+</i>Atterrir() : void</li><li class='public'><i>+</i>Livrer(km : int) : bool</li></ul></div></div><p>Trois étages : le nom, les attributs, les méthodes. <code>+</code> veut dire public, <code>−</code> privé. Le type s'écrit <strong>après</strong> les deux points. Ce dessin se lit de la même façon en C#, en Java ou en Python. Le bouton 📐 te montre celui de ton code.</p>"
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Drone</b></div><ul class='uml-etage'><li class='private'><i>−</i> numero : int</li><li class='private'><i>−</i> batterie : int</li><li class='private'><i>−</i> enVol : bool</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Drone(numero : int)</li><li class='public'><i>+</i> Decoller() : void</li><li class='public'><i>+</i> Atterrir() : void</li><li class='public'><i>+</i> Livrer(km : int) : bool</li></ul></div></div><p>Trois étages : le nom, les attributs, les méthodes. <code>+</code> veut dire public, <code>−</code> privé. Le type s'écrit <strong>après</strong> les deux points. Ce dessin se lit de la même façon en C#, en Java ou en Python. Le bouton 📐 te montre celui de ton code.</p>"
   },
   {
    "titre": "Des noms qui parlent",

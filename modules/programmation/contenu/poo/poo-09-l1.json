@@ -36,7 +36,7 @@
    {
     "texte": "Raté ! Le cas normal marchait, le cas limite non. Pas à pas…",
     "action": "pas",
-    "valeur": 4,
+    "valeur": 3,
     "pause": 3200,
     "vitesse": 700
    },

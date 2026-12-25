@@ -86,7 +86,7 @@
    "points": 3,
    "depart": "class Heros\n{\n\n}\n",
    "objets": true,
-   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int { get; private set; }</li><li class='private'><i>−</i>potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Subir(degats : int) : void</li><li class='public'><i>+</i>BoirePotion() : bool</li></ul></div></div>"
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li><li class='public'><i>+</i> Vie : int { get; private set; }</li><li class='private'><i>−</i> potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Subir(degats : int) : void</li><li class='public'><i>+</i> BoirePotion() : bool</li></ul></div></div>"
   },
   {
    "id": "p2",

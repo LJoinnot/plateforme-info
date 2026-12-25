@@ -31,7 +31,7 @@
    {
     "texte": "new appelle le constructeur à deux paramètres.",
     "action": "pas",
-    "valeur": 1,
+    "valeur": 0,
     "pause": 3200
    },
    {
@@ -44,13 +44,13 @@
     "texte": "Les paramètres remplissent les attributs, un par un.",
     "action": "pas",
     "valeur": 2,
-    "pause": 3800,
+    "pause": 3400,
     "vitesse": 1500
    },
    {
     "texte": "« Puce » passe par l'autre constructeur, qui relaie avec 100.",
     "action": "pas",
-    "valeur": 5,
+    "valeur": 1,
     "pause": 4200,
     "vitesse": 1100
    },

@@ -40024,7 +40024,7 @@ var THEORIE_ENTRAINEMENTS = {
     "points": 2,
     "depart": "class Ascenseur\n{\n    \n}\n",
     "objets": true,
-    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i>etageMax : int</li><li class='public'><i>+</i>Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Ascenseur(etageMax : int)</li><li class='public'><i>+</i>Monter() : void</li><li class='public'><i>+</i>Descendre() : void</li></ul></div></div>"
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i> etageMax : int</li><li class='public'><i>+</i> Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Ascenseur(etageMax : int)</li><li class='public'><i>+</i> Monter() : void</li><li class='public'><i>+</i> Descendre() : void</li></ul></div></div>"
    },
    {
     "id": "a1",
@@ -40048,7 +40048,7 @@ var THEORIE_ENTRAINEMENTS = {
      3
     ],
     "points": 2,
-    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i>pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Soigner(n : int) : void</li><li class='public'><i>+</i>EstKo() : bool</li></ul></div></div>"
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i> pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Soigner(n : int) : void</li><li class='public'><i>+</i> EstKo() : bool</li></ul></div></div>"
    },
    {
     "id": "c2",
@@ -41371,7 +41371,7 @@ var THEORIE_ENTRAINEMENTS = {
     "points": 3,
     "depart": "class Heros\n{\n\n}\n",
     "objets": true,
-    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int { get; private set; }</li><li class='private'><i>−</i>potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Subir(degats : int) : void</li><li class='public'><i>+</i>BoirePotion() : bool</li></ul></div></div>"
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li><li class='public'><i>+</i> Vie : int { get; private set; }</li><li class='private'><i>−</i> potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Subir(degats : int) : void</li><li class='public'><i>+</i> BoirePotion() : bool</li></ul></div></div>"
    },
    {
     "id": "p2",

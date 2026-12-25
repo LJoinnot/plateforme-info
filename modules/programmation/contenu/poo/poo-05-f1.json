@@ -11,7 +11,7 @@
    "points": 6,
    "depart": "// Écris la classe Plante\n",
    "objets": true,
-   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Plante</b></div><ul class='uml-etage'><li class='private'><i>−</i>humidite : int</li><li class='public'><i>+</i>Nom : string { get; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Plante(nom : string)</li><li class='public'><i>+</i>Arroser() : void</li><li class='public'><i>+</i>PasserJour() : void</li><li class='public'><i>+</i>EstFanee() : bool</li></ul></div></div>"
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Plante</b></div><ul class='uml-etage'><li class='private'><i>−</i> humidite : int</li><li class='public'><i>+</i> Nom : string { get; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Plante(nom : string)</li><li class='public'><i>+</i> Arroser() : void</li><li class='public'><i>+</i> PasserJour() : void</li><li class='public'><i>+</i> EstFanee() : bool</li></ul></div></div>"
   },
   {
    "id": "c1",

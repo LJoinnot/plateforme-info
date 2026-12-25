@@ -37,14 +37,14 @@
    {
     "texte": "new Alien appelle d'abord le constructeur d'Animal.",
     "action": "pas",
-    "valeur": 2,
+    "valeur": 1,
     "pause": 3600,
     "vitesse": 1100
    },
    {
     "texte": "Puis Alien ajoute ses tentacules. Un seul objet, deux étages.",
     "action": "pas",
-    "valeur": 3,
+    "valeur": 2,
     "pause": 3800,
     "vitesse": 1100
    },

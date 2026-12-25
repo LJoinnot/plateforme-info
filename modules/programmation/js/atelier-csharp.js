@@ -240,6 +240,7 @@ export class AtelierCsharp {
     const verif = this.analyser();
     if (!verif) return null;
     if (verif.vide) { this.message.append(el("p", { className: "ap-avert" }, "Le programme est vide.")); return null; }
+    if (this.objets && verif.erreurs.length === 1 && verif.erreurs[0].code === "CS5001") { this.message.append(el("p", { className: "ap-avert" }, "Ta classe est correcte, mais aucun programme ne l'utilise. Écris au-dessus d'elle quelques lignes qui créent un objet avec new, puis relance.")); return null; }
     if (verif.erreurs.length) { this.message.append(el("p", { className: "ap-erreur" }, "La compilation a échoué : corrige d'abord la première erreur de la liste, puis relance.")); return null; }
     return new window.AstroCsharp.Machine(this.code(), { interactif: true, objets: this.objets, arene: this.t.arene, graine: 1 + Math.floor(Math.random() * 1e6), scenario: {}, ...options });
   }

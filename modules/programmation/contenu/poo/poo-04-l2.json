@@ -31,7 +31,7 @@
    {
     "texte": "v.Coque = 250 : cela ressemble à un attribut…",
     "action": "pas",
-    "valeur": 2,
+    "valeur": 1,
     "pause": 3000
    },
    {
@@ -43,7 +43,7 @@
    {
     "texte": "value est ramené à 100 avant d'être rangé.",
     "action": "pas",
-    "valeur": 3,
+    "valeur": 4,
     "pause": 3600,
     "vitesse": 1200
    },
