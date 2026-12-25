@@ -117,11 +117,11 @@
    "choix": [
     "10",
     "9,99",
-    "9",
-    "Une erreur"
+    "Une erreur",
+    "9"
    ],
    "bonnes": [
-    2
+    3
    ],
    "points": 1,
    "astuce": "Un cast coupe, il n'arrondit pas."

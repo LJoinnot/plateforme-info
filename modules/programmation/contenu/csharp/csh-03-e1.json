@@ -111,13 +111,13 @@
    "type": "qcm",
    "consigne": "L'utilisateur tape 4 puis 5. Que voit-on ?",
    "choix": [
-    "45",
     "9",
+    "45",
     "4 + 5",
     "Une exception"
    ],
    "bonnes": [
-    0
+    1
    ],
    "points": 1,
    "astuce": "a et b sont des textes…",

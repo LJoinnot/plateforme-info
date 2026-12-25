@@ -24,8 +24,8 @@
    "type": "qcm",
    "consigne": "Pourquoi le compilateur refuse-t-il ?",
    "choix": [
-    "Une méthode void ne renvoie rien",
     "Il manque un paramètre",
+    "Une méthode void ne renvoie rien",
     "x n'est pas un entier",
     "Calculer doit être écrit en minuscules"
    ],
@@ -46,8 +46,8 @@
    "consigne": "Que fait return dans une fonction ?",
    "choix": [
     "Il affiche la valeur",
-    "Il renvoie la valeur et termine la fonction",
     "Il recommence la fonction",
+    "Il renvoie la valeur et termine la fonction",
     "Il range la valeur dans le paramètre"
    ],
    "points": 1,

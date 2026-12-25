@@ -24,10 +24,10 @@
    "type": "qcm",
    "consigne": "Que contient t après l'appel ?",
    "choix": [
+    "5, 2, 3",
     "1, 2, 3",
     "5",
-    "Une erreur : t est en lecture seule",
-    "5, 2, 3"
+    "Une erreur : t est en lecture seule"
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>static void Modifier(int[] x) { x[0] = 5; }\n\nint[] t = { 1, 2, 3 };\nModifier(t);</code></pre>",

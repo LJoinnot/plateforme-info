@@ -166,12 +166,12 @@
    "consigne": "Quel appel donne un nombre au hasard de 1 à 6 ?",
    "choix": [
     "hasard.Next(1, 6)",
-    "hasard.Next(1, 7)",
     "hasard.Next(6)",
+    "hasard.Next(1, 7)",
     "hasard.Next(0, 6)"
    ],
    "bonnes": [
-    1
+    2
    ],
    "points": 1
   }

@@ -138,13 +138,13 @@
    "type": "qcm",
    "consigne": "Que fait ce programme ?",
    "choix": [
-    "Il ne s'arrête jamais",
     "Il affiche 0 à 4",
+    "Il ne s'arrête jamais",
     "Il affiche 0 à 5",
     "Il n'affiche rien"
    ],
    "bonnes": [
-    0
+    1
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"

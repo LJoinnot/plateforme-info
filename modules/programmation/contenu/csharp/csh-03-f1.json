@@ -25,8 +25,8 @@
    "consigne": "Quel est le type de ce que donne Console.ReadLine() ?",
    "choix": [
     "int",
-    "string",
     "double",
+    "string",
     "Ça dépend de ce qu'on tape"
    ],
    "points": 1,

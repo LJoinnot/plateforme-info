@@ -32,8 +32,8 @@
    "consigne": "Que donne t.GetLength(0) ?",
    "choix": [
     "2",
-    "3",
     "6",
+    "3",
     "0"
    ],
    "points": 1,
@@ -47,8 +47,8 @@
    "choix": [
     "char[] ecran = new char[8, 10];",
     "char[,] ecran = new char[10, 8];",
-    "char[,] ecran = new char[8, 10];",
-    "char ecran = new char[8][10];"
+    "char ecran = new char[8][10];",
+    "char[,] ecran = new char[8, 10];"
    ],
    "points": 1,
    "multiple": false

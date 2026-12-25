@@ -162,13 +162,13 @@
    "type": "qcm",
    "consigne": "Que s'affiche-t-il ?",
    "choix": [
+    "5",
     "6",
     "0",
-    "Une erreur",
-    "5"
+    "Une erreur"
    ],
    "bonnes": [
-    3
+    0
    ],
    "points": 1,
    "astuce": "La méthode reçoit une copie.",

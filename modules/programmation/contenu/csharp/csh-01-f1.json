@@ -45,6 +45,19 @@
    "multiple": false
   },
   {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Quelle est la différence entre un compilateur et un interpréteur ?",
+   "choix": [
+    "Le compilateur corrige les erreurs, l'interpréteur les affiche",
+    "Le compilateur sert aux jeux, l'interpréteur aux sites",
+    "Le compilateur traduit tout avant le départ, l'interpréteur traduit pendant l'exécution",
+    "Il n'y en a pas : ce sont deux mots pour la même chose"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
    "id": "o1",
    "type": "ordonner",
    "consigne": "Remets la vie d'un programme dans l'ordre.",

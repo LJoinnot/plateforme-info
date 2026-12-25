@@ -26,8 +26,8 @@
    "choix": [
     "B",
     "A puis B",
-    "A",
-    "C"
+    "C",
+    "A"
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>if (x &gt; 10) Console.WriteLine(\"A\");\nelse if (x &gt; 15) Console.WriteLine(\"B\");\nelse Console.WriteLine(\"C\");</code></pre>",
@@ -38,10 +38,10 @@
    "type": "qcm",
    "consigne": "Que manque-t-il ?",
    "choix": [
+    "break;",
     "default:",
     "else",
-    "Rien",
-    "break;"
+    "Rien"
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>switch (n)\n{\n    case 1:\n        Console.WriteLine(\"un\");\n    case 2:\n        Console.WriteLine(\"deux\");\n        break;\n}</code></pre>",

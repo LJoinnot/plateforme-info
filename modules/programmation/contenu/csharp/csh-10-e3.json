@@ -1,0 +1,361 @@
+{
+ "titre": "Projet : le réfectoire de la station",
+ "enonce": "<p>Lis le cahier des charges, puis avance dans l'ordre : analyser, coder, tester, améliorer.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque élément du cahier des charges.",
+   "categories": [
+    "Donnée",
+    "Action (méthode)",
+    "Règle à vérifier",
+    "Hors du code"
+   ],
+   "elements": [
+    "3 tables de 4 places",
+    "Afficher le plan",
+    "Refuser une place déjà prise",
+    "Livraison vendredi",
+    "Compter les places libres",
+    "Refuser une place inexistante"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    1,
+    2
+   ],
+   "points": 2,
+   "html": "<div class='note-lecon'><p><strong>Cahier des charges : le réfectoire de la station</strong></p><p>La station compte 3 tables de 4 places. Le responsable veut un programme qui affiche le plan des places, qui installe une personne à une place choisie et qui indique combien de places restent libres. Une place déjà prise doit être refusée, une place inexistante aussi. Le plan utilise « . » pour une place libre et « X » pour une place occupée. Livraison : vendredi.</p></div>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle structure retient le mieux l'état des places ?",
+   "choix": [
+    "bool[,] places = new bool[3, 4];",
+    "int places = 12;",
+    "string places = \"3 x 4\";",
+    "bool places = false;"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Libres(bool[,] places) qui renvoie le nombre de places libres (false), et Afficher(bool[,] places) qui dessine le plan : une table par ligne, « . » si la place est libre, « X » si elle est occupée.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Libres ne renvoie pas le bon nombre.",
+     "nom": "Libres",
+     "params": [
+      "bool[,]"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          false,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ]
+       ],
+       "retour": 3
+      },
+      {
+       "args": [
+        [
+         [
+          true,
+          true,
+          true
+         ]
+        ]
+       ],
+       "retour": 0
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "Le plan affiché n'est pas correct.",
+     "nom": "Afficher",
+     "params": [
+      "bool[,]"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          false,
+          true,
+          false
+         ],
+         [
+          true,
+          true,
+          false
+         ]
+        ]
+       ],
+       "sortie": [
+        ".X.",
+        "XX."
+       ]
+      },
+      {
+       "args": [
+        [
+         [
+          false
+         ]
+        ]
+       ],
+       "sortie": [
+        "."
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le programme d'un collègue ne respecte pas le cahier des charges : il accepte une place déjà prise et s'arrête sur une exception pour une place inexistante. Corrige Installer, puis ajoute un commentaire qui explique son rôle.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Installer doit accepter une place libre et refuser une place prise.",
+     "nom": "Installer",
+     "params": [
+      "bool[,]",
+      "int",
+      "int"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          false,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ],
+        1,
+        0
+       ],
+       "retour": true,
+       "apres": {
+        "0": [
+         [
+          false,
+          true
+         ],
+         [
+          true,
+          false
+         ]
+        ]
+       }
+      },
+      {
+       "args": [
+        [
+         [
+          false,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ],
+        0,
+        1
+       ],
+       "retour": false,
+       "apres": {
+        "0": [
+         [
+          false,
+          true
+         ],
+         [
+          false,
+          false
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "Installer doit renvoyer false pour une place inexistante, sans exception.",
+     "nom": "Installer",
+     "params": [
+      "bool[,]",
+      "int",
+      "int"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          false,
+          false
+         ]
+        ],
+        1,
+        0
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         [
+          false,
+          false
+         ]
+        ],
+        0,
+        2
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         [
+          false,
+          false
+         ]
+        ],
+        -1,
+        0
+       ],
+       "retour": false
+      }
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n",
+   "astuce": "Les limites d'abord, la place prise ensuite."
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Quel genre de test ?",
+   "categories": [
+    "Cas normal",
+    "Cas limite",
+    "Cas d'erreur"
+   ],
+   "elements": [
+    "Installer à la table 1, place 2, libre",
+    "Installer à la dernière place de la dernière table",
+    "Installer à la table 12",
+    "Compter les places quand tout est occupé"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "points": 2,
+   "astuce": "Un cas limite est permis, mais tout au bord."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Améliore ce programme : le même calcul est écrit trois fois. Écris une fonction Pourcentage(int prises, int total) qui renvoie le pourcentage (int) et utilise-la. L'affichage ne doit pas changer.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "L'affichage doit rester Midi : 75 %, Soir : 50 %, Nuit : 25 %.",
+     "attendu": [
+      "Midi : 75 %",
+      "Soir : 50 %",
+      "Nuit : 25 %"
+     ],
+     "exact": true
+    },
+    {
+     "type": "fonction",
+     "message": "Pourcentage(9, 12) doit renvoyer 75.",
+     "nom": "Pourcentage",
+     "params": [
+      "int",
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        9,
+        12
+       ],
+       "retour": 75
+      },
+      {
+       "args": [
+        1,
+        3
+       ],
+       "retour": 33
+      },
+      {
+       "args": [
+        0,
+        12
+       ],
+       "retour": 0
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise ta fonction pour les trois lignes.",
+     "contient": "appel:Pourcentage",
+     "min": 3,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n",
+   "astuce": "prises * 100 / total : multiplier d'abord, à cause de la division entière."
+  }
+ ]
+}

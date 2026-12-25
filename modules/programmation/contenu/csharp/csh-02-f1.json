@@ -24,10 +24,10 @@
    "type": "qcm",
    "consigne": "Quelle erreur le compilateur signale-t-il ?",
    "choix": [
+    "Conversion impossible : 7.5 est un double",
     "Il manque un point-virgule",
     "score est mal écrit",
-    "Aucune erreur",
-    "Conversion impossible : 7.5 est un double"
+    "Aucune erreur"
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>int score = 7.5;</code></pre>",

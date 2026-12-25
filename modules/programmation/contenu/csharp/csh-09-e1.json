@@ -229,11 +229,11 @@
    "choix": [
     "1",
     "0",
-    "99",
-    "Une erreur"
+    "Une erreur",
+    "99"
    ],
    "bonnes": [
-    2
+    3
    ],
    "points": 1,
    "astuce": "a et b désignent le même tableau.",

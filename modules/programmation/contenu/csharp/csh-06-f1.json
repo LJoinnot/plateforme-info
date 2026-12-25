@@ -20,14 +20,22 @@
    "depart": "int[] carres = new int[8];\n"
   },
   {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "nb est le nombre de cases utilisées. Insère 6 à l'indice 1 (sans perdre de valeur) et mets nb à jour.",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "int[] codes = { 2, 5, 8, 0, 0 };\nint nb = 3;\n"
+  },
+  {
    "id": "q1",
    "type": "qcm",
    "consigne": "Que se passe-t-il ?",
    "choix": [
+    "Une exception : la case 3 n'existe pas",
     "Affiche 0",
     "Affiche 30",
-    "Une erreur de compilation",
-    "Une exception : la case 3 n'existe pas"
+    "Une erreur de compilation"
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30 };\nConsole.WriteLine(t[3]);</code></pre>",
@@ -45,8 +53,8 @@
    "type": "qcm",
    "consigne": "Quelle déclaration est correcte ?",
    "choix": [
-    "int[] t = new int[10];",
     "int t[] = new int[10];",
+    "int[] t = new int[10];",
     "int[10] t;",
     "int[] t = new int(10);"
    ],

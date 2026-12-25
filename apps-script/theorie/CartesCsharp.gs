@@ -15,7 +15,8 @@ SERIES_CARTES.push(
   {"id": "csh-grilles", "app": "csh", "module": "csh-07", "nom": "Deux dimensions", "icone": "🔲", "legendaire": "csh-oxo"},
   {"id": "csh-methodes", "app": "csh", "module": "csh-08", "nom": "Procédures et fonctions", "icone": "🧰", "legendaire": "csh-wheeler"},
   {"id": "csh-algos", "app": "csh", "module": "csh-09", "nom": "Méthodes et tableaux", "icone": "🧠", "legendaire": "csh-hoare"},
-  {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"}
+  {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"},
+  {"id": "csh-methode", "app": "csh", "module": "csh-10", "nom": "Méthode de travail", "icone": "📐", "legendaire": "csh-lovelace"}
 );
 CARTES.push(
   { id: "csh-writeline", app: "csh", serie: "csh-console", rarete: "commune", nom: "WriteLine et Write", icone: "🖨️",
@@ -257,5 +258,29 @@ CARTES.push(
   { id: "csh-hamilton", app: "csh", serie: "csh-projets", rarete: "legendaire", nom: "Le code de la Lune", icone: "🌙",
     theorie: "En 1969, l'ordinateur d'Apollo 11 est surchargé juste avant de se poser sur la Lune. Le logiciel de l'équipe de Margaret Hamilton garde les tâches vitales et abandonne le reste : mission sauvée.",
     exemple: { etapes: ["1969", "Margaret Hamilton", "Priorité au vital"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui dirigeait l'équipe du logiciel de vol d'Apollo ?", ["Neil Armstrong", "Margaret Hamilton", "Ada Lovelace"], [1])]) }
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui dirigeait l'équipe du logiciel de vol d'Apollo ?", ["Neil Armstrong", "Margaret Hamilton", "Ada Lovelace"], [1])]) },
+  { id: "csh-pseudo-code", app: "csh", serie: "csh-methode", rarete: "commune", nom: "Le pseudo-code", icone: "📝",
+    theorie: "Un algorithme écrit en français bien rangé : LIRE, SI, TANT QUE, AFFICHER. On cherche la solution d'abord, les points-virgules ensuite.",
+    exemple: { etapes: ["LIRE n", "SI … ALORS …", "Puis on traduit"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe chaque ligne à sa traduction.", [["AFFICHER n", "Console.WriteLine(n);"], ["n ← 5", "n = 5;"], ["TANT QUE n > 0", "while (n > 0)"]])]) },
+  { id: "csh-interprete", app: "csh", serie: "csh-methode", rarete: "commune", nom: "Compilé ou interprété", icone: "🗣️",
+    theorie: "Le compilateur traduit tout le livre avant l'impression. L'interpréteur traduit la conférence en direct. C# est compilé, Python est interprété.",
+    exemple: { etapes: ["Compilé : tout, avant", "Interprété : au fur et à mesure"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Compilé ou interprété ?", ["Compilé", "Interprété"], [["C#", 0], ["Python", 1], ["Tout est traduit avant le départ", 0], ["Traduit pendant l'exécution", 1]])]) },
+  { id: "csh-cahier-charges", app: "csh", serie: "csh-methode", rarete: "peu-commune", nom: "Le cahier des charges", icone: "📋",
+    theorie: "Il dit ce que le client veut, pas comment le faire. Les noms donnent les données, les verbes donnent les méthodes, les « doit » donnent les tests.",
+    exemple: { etapes: ["Noms : données", "Verbes : méthodes", "Règles : if et tests"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Donnée ou méthode ?", ["Donnée", "Méthode"], [["Le plan des sièges", 0], ["Réserver un siège", 1], ["Le nombre de tables", 0], ["Afficher le plan", 1]])]) },
+  { id: "csh-decalage", app: "csh", serie: "csh-methode", rarete: "rare", nom: "Le grand décalage", icone: "🚃",
+    theorie: "Insérer dans un tableau : pousser les cases vers la droite en partant de la FIN. Supprimer : les ramener vers la gauche en partant du trou.",
+    exemple: { etapes: ["Insérer : de la fin", "Supprimer : du trou", "nb++ ou nb--"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("nb = 20. On insère à l'indice 15. Combien de cases décaler ?", 5, "cases")]) },
+  { id: "csh-jeu-tests", app: "csh", serie: "csh-methode", rarete: "epique", nom: "Le jeu de tests", icone: "🧪",
+    theorie: "Trois familles : le cas normal, le cas limite (zéro, dernière case, tableau vide) et le cas d'erreur. Les bugs adorent les bords.",
+    exemple: { etapes: ["Normal", "Limite", "Erreur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour « majeur à partir de 18 ans », quel âge faut-il absolument tester ?", ["18", "35", "50"], [0])]) },
+  { id: "csh-lovelace", app: "csh", serie: "csh-methode", rarete: "legendaire", nom: "Un siècle d'avance", icone: "👩‍💻",
+    theorie: "En 1843, Ada Lovelace publie, étape par étape, la façon de calculer des nombres de Bernoulli avec la machine analytique de Charles Babbage. La machine ne sera jamais terminée : l'algorithme est né avant l'ordinateur.",
+    exemple: { etapes: ["1843", "Un algorithme publié", "Avant l'ordinateur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'a publié Ada Lovelace en 1843 ?", ["Le premier jeu vidéo", "Le premier langage compilé", "Un algorithme pour une machine jamais terminée"], [2])]) }
 );

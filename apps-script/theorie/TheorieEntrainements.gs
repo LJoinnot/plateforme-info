@@ -11796,6 +11796,111 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-01-e3": {
+  "titre": "Compilé ou interprété ?",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilateur",
+     "Interpréteur"
+    ],
+    "elements": [
+     "Traduit tout le programme avant de le lancer",
+     "Exécute les instructions au fur et à mesure",
+     "Refuse de démarrer s'il reste une erreur de type",
+     "Peut afficher le début avant de tomber sur une faute"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Le moteur d'exécution le traduit pour le processeur",
+     "Le code source est écrit",
+     "Le programme s'exécute",
+     "Le compilateur vérifie tout",
+     "Le code intermédiaire est produit"
+    ],
+    "ordre": [
+     1,
+     3,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Une, puis une erreur",
+     "Aucune : il ne compile pas",
+     "Deux",
+     "Trois"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(troi);</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut Un, Deux, Trois, un par ligne.",
+      "attendu": [
+       "Un",
+       "Deux",
+       "Trois"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(Trois);\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "source code",
+     "compiler",
+     "debugging",
+     "runtime",
+     "IDE"
+    ],
+    "droite": [
+     "code source",
+     "compilateur",
+     "recherche des erreurs",
+     "moteur d'exécution",
+     "environnement de développement"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
  "csh-02-e1": {
   "titre": "Déclarer et afficher",
   "module": "csh-02",
@@ -12026,11 +12131,11 @@ var THEORIE_ENTRAINEMENTS = {
     "choix": [
      "10",
      "9,99",
-     "9",
-     "Une erreur"
+     "Une erreur",
+     "9"
     ],
     "bonnes": [
-     2
+     3
     ],
     "points": 1
    }
@@ -12143,13 +12248,13 @@ var THEORIE_ENTRAINEMENTS = {
     "id": "q1",
     "type": "qcm",
     "choix": [
-     "45",
      "9",
+     "45",
      "4 + 5",
      "Une exception"
     ],
     "bonnes": [
-     0
+     1
     ],
     "points": 1,
     "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
@@ -12850,13 +12955,13 @@ var THEORIE_ENTRAINEMENTS = {
     "id": "q1",
     "type": "qcm",
     "choix": [
-     "Il ne s'arrête jamais",
      "Il affiche 0 à 4",
+     "Il ne s'arrête jamais",
      "Il affiche 0 à 5",
      "Il n'affiche rien"
     ],
     "bonnes": [
-     0
+     1
     ],
     "points": 1,
     "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
@@ -13172,14 +13277,208 @@ var THEORIE_ENTRAINEMENTS = {
     "type": "qcm",
     "choix": [
      "hasard.Next(1, 6)",
-     "hasard.Next(1, 7)",
      "hasard.Next(6)",
+     "hasard.Next(1, 7)",
      "hasard.Next(0, 6)"
     ],
     "bonnes": [
-     1
+     2
     ],
     "points": 1
+   }
+  ]
+ },
+ "csh-05-e4": {
+  "titre": "De l'algorithme au code",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 30, 50, 80 puis 0 : Trop bas, Correct, Correct, Fin du contrôle.",
+      "attendu": [
+       "Trop bas",
+       "Correct",
+       "Correct",
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "30",
+        "50",
+        "80",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : seulement « Fin du contrôle ».",
+      "attendu": [
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "TANT QUE se traduit par une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>DÉBUT\n    LIRE n\n    TANT QUE n ≠ 0\n        SI n &lt; 50 ALORS\n            AFFICHER \"Trop bas\"\n        SINON\n            AFFICHER \"Correct\"\n        FIN SI\n        LIRE n\n    FIN TANT QUE\n    AFFICHER \"Fin du contrôle\"\nFIN</code></pre>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 1, puis 1 2, puis 1 2 3.",
+      "attendu": [
+       "1 ",
+       "1 2 ",
+       "1 2 3 "
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1, il faut seulement 1.",
+      "attendu": [
+       "1 "
+      ],
+      "scenario": {
+       "entrees": [
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Un POUR dans un POUR : une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>LIRE n\nPOUR i DE 1 À n\n    POUR j DE 1 À i\n        AFFICHER j suivi d'un espace, sans aller à la ligne\n    FIN POUR\n    ALLER À LA LIGNE\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "LIRE la note suivante",
+     "nb ← 0 puis LIRE note",
+     "AFFICHER nb",
+     "SI note ≥ 10 ALORS nb ← nb + 1",
+     "FIN TANT QUE",
+     "TANT QUE note ≠ -1"
+    ],
+    "ordre": [
+     1,
+     5,
+     3,
+     0,
+     4,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>s ← 0\nPOUR i DE 1 À 6\n    SI i &gt; 3 ET i ≠ 5 ALORS\n        s ← s + i\n    FIN SI\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "do { … } while (n == 7);",
+     "while (n == 7) { … }",
+     "do { … } while (n != 7);",
+     "for (n = 7) { … }"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>RÉPÉTER\n    …\nJUSQU'À n = 7</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, -1, 0, -8, 5 : deux fois « Gel », puis « Jours de gel : 2 ».",
+      "attendu": [
+       "Gel",
+       "Gel",
+       "Jours de gel : 2"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3",
+        "-1",
+        "0",
+        "-8",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq températures positives : « Jours de gel : 0 ».",
+      "attendu": [
+       "Jours de gel : 0"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Lis les 5 températures avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Mon algorithme :\n// \n// \n\n// Ma traduction :\n"
    }
   ]
  },
@@ -13595,6 +13894,192 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 1
+   }
+  ]
+ },
+ "csh-06-e4": {
+  "titre": "Insérer et supprimer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 7, 8, 9, 12, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       7,
+       8,
+       9,
+       12,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 5.",
+      "nom": "nb",
+      "valeur": 5
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0, 0 };\nint nb = 4;\nint pos = 2;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 9, 12, 0, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       9,
+       12,
+       0,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 3.",
+      "nom": "nb",
+      "valeur": 3
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0 };\nint nb = 4;\nint pos = 1;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, t doit contenir 1, 4, 7, 9.",
+      "nom": "t",
+      "valeur": [
+       1,
+       4,
+       7,
+       9
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Garde une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] t = { 4, 7, 9, 0 };\nfor (int i = 1; i < 4; i++)\n{\n    t[i] = t[i - 1];\n}\nt[0] = 1;\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 25, il faut 10 20 25 30.",
+      "attendu": [
+       "10 20 25 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "25"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 5, il faut 5 10 20 30.",
+      "attendu": [
+       "5 10 20 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 99, il faut 10 20 30 99.",
+      "attendu": [
+       "10 20 30 99"
+      ],
+      "scenario": {
+       "entrees": [
+        "99"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : trouve la place, puis décale.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int[] scores = { 10, 20, 30, 0, 0 };\nint nb = 3;\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 50,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "De la fin vers le début",
+     "Du début vers la fin"
+    ],
+    "elements": [
+     "Insérer une valeur au milieu",
+     "Supprimer une valeur au milieu",
+     "Insérer au tout début",
+     "Supprimer la première case"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
    }
   ]
  },
@@ -14017,13 +14502,13 @@ var THEORIE_ENTRAINEMENTS = {
     "id": "q1",
     "type": "qcm",
     "choix": [
+     "5",
      "6",
      "0",
-     "Une erreur",
-     "5"
+     "Une erreur"
     ],
     "bonnes": [
-     3
+     0
     ],
     "points": 1,
     "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
@@ -14718,11 +15203,11 @@ var THEORIE_ENTRAINEMENTS = {
     "choix": [
      "1",
      "0",
-     "99",
-     "Une erreur"
+     "Une erreur",
+     "99"
     ],
     "bonnes": [
-     2
+     3
     ],
     "points": 1,
     "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
@@ -15025,6 +15510,253 @@ var THEORIE_ENTRAINEMENTS = {
     ],
     "points": 1,
     "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-09-e3": {
+  "titre": "Une boîte à outils pour tableaux",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ajouter([1, 2], 9) doit renvoyer 1, 2, 9. Pense au tableau vide.",
+      "nom": "Ajouter",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2
+         ],
+         9
+        ],
+        "retour": [
+         1,
+         2,
+         9
+        ]
+       },
+       {
+        "args": [
+         [],
+         5
+        ],
+        "retour": [
+         5
+        ]
+       },
+       {
+        "args": [
+         [
+          7
+         ],
+         7
+        ],
+        "retour": [
+         7,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int[] Ajouter(int[] t, int valeur)\n{\n    int[] r = new int[t.Length + 1];\n    // recopie t, puis place la valeur\n    return r;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Inserer doit marcher au milieu, au début et à la fin.",
+      "nom": "Inserer",
+      "params": [
+       "int[]",
+       "int",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1,
+         5
+        ],
+        "retour": [
+         4,
+         5,
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         0,
+         1
+        ],
+        "retour": [
+         1,
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2,
+         8
+        ],
+        "retour": [
+         4,
+         7,
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Supprimer doit marcher au milieu, au début et à la fin.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1
+        ],
+        "retour": [
+         4,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         0
+        ],
+        "retour": [
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Si pos n'existe pas, le tableau est renvoyé sans changement.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         -1
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "4",
+     "0",
+     "Une erreur",
+     "3"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static int[] Ajouter(int[] t, int v)\n{\n    int[] r = new int[t.Length + 1];\n    for (int i = 0; i &lt; t.Length; i++) r[i] = t[i];\n    r[t.Length] = v;\n    return r;\n}\n\nint[] t = { 1, 2, 3 };\nAjouter(t, 4);</code></pre>"
    }
   ]
  },
@@ -15710,6 +16442,357 @@ var THEORIE_ENTRAINEMENTS = {
      1
     ],
     "points": 2
+   }
+  ]
+ },
+ "csh-10-e3": {
+  "titre": "Projet : le réfectoire de la station",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Donnée",
+     "Action (méthode)",
+     "Règle à vérifier",
+     "Hors du code"
+    ],
+    "elements": [
+     "3 tables de 4 places",
+     "Afficher le plan",
+     "Refuser une place déjà prise",
+     "Livraison vendredi",
+     "Compter les places libres",
+     "Refuser une place inexistante"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     1,
+     2
+    ],
+    "points": 2,
+    "html": "<div class='note-lecon'><p><strong>Cahier des charges : le réfectoire de la station</strong></p><p>La station compte 3 tables de 4 places. Le responsable veut un programme qui affiche le plan des places, qui installe une personne à une place choisie et qui indique combien de places restent libres. Une place déjà prise doit être refusée, une place inexistante aussi. Le plan utilise « . » pour une place libre et « X » pour une place occupée. Livraison : vendredi.</p></div>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "bool[,] places = new bool[3, 4];",
+     "int places = 12;",
+     "string places = \"3 x 4\";",
+     "bool places = false;"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Libres ne renvoie pas le bon nombre.",
+      "nom": "Libres",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           true,
+           true,
+           true
+          ]
+         ]
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Le plan affiché n'est pas correct.",
+      "nom": "Afficher",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true,
+           false
+          ],
+          [
+           true,
+           true,
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         ".X.",
+         "XX."
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         "."
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Installer doit accepter une place libre et refuser une place prise.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           true,
+           false
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Installer doit renvoyer false pour une place inexistante, sans exception.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Cas normal",
+     "Cas limite",
+     "Cas d'erreur"
+    ],
+    "elements": [
+     "Installer à la table 1, place 2, libre",
+     "Installer à la dernière place de la dernière table",
+     "Installer à la table 12",
+     "Compter les places quand tout est occupé"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "L'affichage doit rester Midi : 75 %, Soir : 50 %, Nuit : 25 %.",
+      "attendu": [
+       "Midi : 75 %",
+       "Soir : 50 %",
+       "Nuit : 25 %"
+      ],
+      "exact": true
+     },
+     {
+      "type": "fonction",
+      "message": "Pourcentage(9, 12) doit renvoyer 75.",
+      "nom": "Pourcentage",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         9,
+         12
+        ],
+        "retour": 75
+       },
+       {
+        "args": [
+         1,
+         3
+        ],
+        "retour": 33
+       },
+       {
+        "args": [
+         0,
+         12
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise ta fonction pour les trois lignes.",
+      "contient": "appel:Pourcentage",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
    }
   ]
  },

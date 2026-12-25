@@ -1,0 +1,53 @@
+{
+ "titre": "Compilé ou interprété ?",
+ "sections": [
+  {
+   "titre": "La machine ne lit pas ton code",
+   "html": "<p>Le processeur ne comprend que des nombres : le <strong>langage machine</strong>. Ton <strong>code source</strong> doit donc être traduit. Il existe deux grandes façons de le faire.</p>"
+  },
+  {
+   "titre": "Deux façons de traduire",
+   "html": "<ul><li><strong>Langage compilé</strong> : un <strong>compilateur</strong> traduit <strong>tout</strong> le programme avant de le lancer, comme on traduit un livre entier avant de l'imprimer.</li><li><strong>Langage interprété</strong> : un <strong>interpréteur</strong> lit et exécute les instructions <strong>au fur et à mesure</strong>, comme un interprète qui traduit une conférence en direct.</li></ul><table><tr><th></th><th>Compilé</th><th>Interprété</th></tr><tr><td>Traduction</td><td>tout, avant de démarrer</td><td>pendant l'exécution</td></tr><tr><td>Erreur d'écriture ou de type</td><td>signalée avant le départ</td><td>le plus souvent découverte en arrivant dessus</td></tr><tr><td>Vitesse</td><td>en général plus rapide</td><td>en général plus lent</td></tr><tr><td>Après un changement</td><td>il faut recompiler</td><td>on relance directement</td></tr><tr><td>Exemples</td><td>C, C++, Rust</td><td>Python, JavaScript</td></tr></table>"
+  },
+  {
+   "titre": "La même faute, deux comportements",
+   "html": "<p>Ces trois lignes, en Python, contiennent une faute dans la dernière :</p><pre class=\"code-lecon\"><code>print(\"Contrôle du carburant\")\nprint(\"Contrôle des moteurs\")\nprint(vitese)      # faute : la variable n'existe pas</code></pre><p>Python affiche les deux premières lignes, <strong>puis</strong> s'arrête sur l'erreur. Le même programme en C# n'affiche <strong>rien</strong> : le compilateur signale CS0103 et refuse de démarrer. C'est plus sévère, mais l'utilisateur ne tombera jamais sur cette faute.</p>"
+  },
+  {
+   "titre": "Et C# ?",
+   "html": "<p>C# est un langage <strong>compilé</strong>, en deux temps :</p><ol><li>le compilateur vérifie tout et traduit le code source en un <strong>code intermédiaire</strong>, le même pour tous les ordinateurs ;</li><li>au lancement, un <strong>moteur d'exécution</strong> traduit ce code intermédiaire pour le processeur de la machine.</li></ol><p>La frontière n'est pas toujours nette : Python aussi prépare un code intermédiaire avant de l'interpréter. La bonne question à se poser : « qui vérifie quoi, et <strong>quand</strong> ? »</p>"
+  },
+  {
+   "titre": "Le vocabulaire des pros",
+   "html": "<p>La documentation est presque toujours en anglais. Ces mots reviennent sans arrêt :</p><table><tr><th>Anglais</th><th>Français</th></tr><tr><td>source code</td><td>code source</td></tr><tr><td>compiler</td><td>compilateur</td></tr><tr><td>runtime</td><td>moteur d'exécution, ou « pendant l'exécution »</td></tr><tr><td>bug, debugging</td><td>erreur, recherche des erreurs</td></tr><tr><td>IDE (Integrated Development Environment)</td><td>environnement de développement : éditeur, compilateur et débogueur réunis</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Rien ne démarre avec une erreur",
+  "langage": "csharp",
+  "depart": "Console.WriteLine(\"Contrôle du carburant\");\nConsole.WriteLine(\"Contrôle des moteurs\");\nConsole.WriteLine(vitese);\n",
+  "etapes": [
+   {
+    "texte": "La faute est à la ligne 3. Les deux premières lignes sont correctes.",
+    "pause": 3400
+   },
+   {
+    "texte": "▶ Exécuter : la console reste vide. Le compilateur a TOUT lu avant de démarrer.",
+    "action": "executer",
+    "pause": 4600
+   },
+   {
+    "texte": "On déclare la variable et on corrige son nom.",
+    "action": "code",
+    "valeur": "int vitesse = 28000;\nConsole.WriteLine(\"Contrôle du carburant\");\nConsole.WriteLine(\"Contrôle des moteurs\");\nConsole.WriteLine(vitesse);\n",
+    "pause": 3400
+   },
+   {
+    "texte": "La compilation réussit : cette fois, tout s'exécute.",
+    "action": "executer",
+    "pause": 3600
+   }
+  ]
+ }
+}

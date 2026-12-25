@@ -1,8 +1,28 @@
 {
  "titre": "Formatif : la billetterie de la navette",
- "enonce": "<p>Un petit projet complet avec une grille de sièges.</p>",
+ "enonce": "<p>Un petit projet complet avec une grille de sièges, à partir d'un cahier des charges.</p>",
  "type": "formatif",
  "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque élément du cahier des charges.",
+   "categories": [
+    "Donnée",
+    "Action (méthode)",
+    "Règle à vérifier",
+    "Hors du code"
+   ],
+   "elements": [
+    "Réserver un siège",
+    "Le plan des sièges, par rangs",
+    "Un siège pris ne peut pas être vendu deux fois",
+    "Budget de 500 €",
+    "Afficher le plan"
+   ],
+   "points": 2,
+   "html": "<div class='note-lecon'><p><strong>Cahier des charges : la billetterie</strong></p><p>La navette a des rangs de sièges. Le guichet veut voir le plan, réserver un siège et connaître le nombre de places libres. Un siège pris ne peut pas être vendu deux fois. Budget : 500 €.</p></div>"
+  },
   {
    "id": "p1",
    "type": "programme",
@@ -24,8 +44,8 @@
    "type": "qcm",
    "consigne": "Pourquoi écrire l < g.GetLength(0) AVANT g[l, c] == ' ' dans une condition avec && ?",
    "choix": [
-    "Pour ne pas lire une case qui n'existe pas",
     "Pour que ce soit plus rapide à écrire",
+    "Pour ne pas lire une case qui n'existe pas",
     "L'ordre n'a aucune importance",
     "Parce que && exige un nombre à gauche"
    ],
@@ -38,8 +58,8 @@
    "consigne": "Le programme compile, mais affiche un mauvais score. C'est…",
    "choix": [
     "une erreur de compilation",
-    "une erreur de logique",
     "une exception",
+    "une erreur de logique",
     "un avertissement"
    ],
    "points": 1,
