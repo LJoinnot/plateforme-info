@@ -1,0 +1,89 @@
+{
+ "titre": "La couleur à l'écran",
+ "sections": [
+  {
+   "titre": "La synthèse additive",
+   "html": "<p>Un écran est fait de points minuscules, les <strong>pixels</strong>. Chaque pixel contient trois petites lampes : <strong>rouge</strong>, <strong>verte</strong> et <strong>bleue</strong>. En anglais : <strong>RGB</strong> (<em>red, green, blue</em>) ; en français : RVB.</p><p>On part du noir et on <strong>ajoute</strong> de la lumière : c'est la <strong>synthèse additive</strong>.</p><p><img src=\"modules/html-css/contenu/medias/synthese-additive.svg\" alt=\"Rouge et vert donnent jaune, rouge et bleu donnent magenta, vert et bleu donnent cyan, les trois donnent blanc\" style=\"max-width:100%\"></p><p class=\"encadre\">Ne confonds pas avec la peinture ou l'imprimante, où l'on enlève de la lumière : le mélange de toutes les encres va vers le noir.</p>"
+  },
+  {
+   "titre": "De 0 à 255",
+   "html": "<p>L'intensité de chaque lampe tient dans un <strong>octet</strong> : de <strong>0</strong> (éteinte) à <strong>255</strong> (à fond). Trois octets par pixel, soit 256 × 256 × 256 = plus de <strong>16 millions</strong> de couleurs.</p><p>En CSS : <code>color: rgb(255, 136, 0);</code></p>"
+  },
+  {
+   "titre": "Le code hexadécimal",
+   "html": "<p>On écrit chaque intensité avec <strong>deux chiffres hexadécimaux</strong>, dans l'ordre rouge, vert, bleu, après un dièse :</p><table><tr><th></th><th>Rouge</th><th>Vert</th><th>Bleu</th></tr><tr><td>Décimal</td><td>255</td><td>136</td><td>0</td></tr><tr><td>Hexadécimal</td><td>FF</td><td>88</td><td>00</td></tr></table><p>Résultat : <code>#FF8800</code>, un orange. Pour convertir : 136 ÷ 16 = 8, reste 8 → <code>88</code>.</p>"
+  },
+  {
+   "titre": "Lire un code d'un coup d'œil",
+   "html": "<table><tr><th>Code</th><th>Couleur</th><th>Pourquoi ?</th></tr><tr><td><code>#000000</code></td><td>noir</td><td>tout est éteint</td></tr><tr><td><code>#FFFFFF</code></td><td>blanc</td><td>tout est à fond</td></tr><tr><td><code>#808080</code></td><td>gris</td><td>les trois valeurs sont égales</td></tr><tr><td><code>#FF0000</code></td><td>rouge</td><td>seul le rouge est allumé</td></tr><tr><td><code>#FFFF00</code></td><td>jaune</td><td>rouge + vert</td></tr></table><p>Astuce : si les deux chiffres de chaque paire sont pareils, on peut raccourcir. <code>#FF8800</code> = <code>#F80</code>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "Trois lampes, toutes les couleurs",
+  "tache": {
+   "id": "demo",
+   "type": "couleur"
+  },
+  "etapes": [
+   {
+    "texte": "Les trois lampes sont éteintes : noir, #000000.",
+    "pause": 3000
+   },
+   {
+    "texte": "Le rouge à fond : 255, soit FF.",
+    "valeur": [
+     255,
+     0,
+     0
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "On ajoute le vert à fond : du jaune !",
+    "valeur": [
+     255,
+     255,
+     0
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "On baisse le vert de moitié : orange.",
+    "valeur": [
+     255,
+     136,
+     0
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Les trois à fond : blanc.",
+    "valeur": [
+     255,
+     255,
+     255
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Les trois à la même valeur moyenne : gris.",
+    "valeur": [
+     128,
+     128,
+     128
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Un peu de vert, beaucoup de bleu : un bleu ciel, #3399FF.",
+    "valeur": [
+     51,
+     153,
+     255
+    ],
+    "pause": 3600
+   }
+  ]
+ }
+}

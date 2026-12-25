@@ -13,7 +13,7 @@
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.8";
+var VERSION_API = "2026-12-25.10";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -1706,7 +1706,8 @@ function competencesDeLigne(exId, detailJson, cumul) {
   detail.forEach(function (d) {
     var t = taches.filter(function (x) { return (d.i && x.id === d.i) || (!d.i && (x.cell === d.c || x.plage === d.c)); })[0];
     if (!t) return;
-    var k = estExerciceWeb(exId) ? WebEngine.competence(t) : estExerciceTheorie(exId) ? TheorieEngine.competence(t) : CalcEngine.competence(t);
+    var theorie = estExerciceTheorie(exId) || (estExerciceWeb(exId) && !t.selecteur && TheorieEngine.connait(t.type)); // un chapitre web peut utiliser les activités théoriques
+    var k = estExerciceWeb(exId) && !theorie ? WebEngine.competence(t) : theorie ? TheorieEngine.competence(t) : CalcEngine.competence(t);
     var c = cumul[k] || (cumul[k] = { ok: 0, total: 0 });
     c.total++;
     if (d.ok) c.ok++;

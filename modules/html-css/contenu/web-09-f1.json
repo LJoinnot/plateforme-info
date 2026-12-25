@@ -1,0 +1,72 @@
+{
+ "titre": "Formatif : l'affiche du festival",
+ "enonce": "<p>Le festival de l'école a besoin d'un site et d'une affiche. Tu t'occupes des couleurs et des images.</p>",
+ "type": "formatif",
+ "moteur": "theorie",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "couleur",
+   "consigne": "Le titre est magenta vif : règle les lampes.",
+   "hexa": true,
+   "points": 1
+  },
+  {
+   "id": "c2",
+   "type": "couleur",
+   "consigne": "Le fond est #204080 : règle les lampes exactement.",
+   "hexa": false,
+   "points": 2
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Le bouton est rgb(255, 160, 0). Écris son code hexadécimal.",
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel format d'image ?",
+   "gauche": [
+    "La photo du groupe de musique",
+    "Le logo, du badge à la banderole",
+    "Une capture d'écran du plan, sans aucune perte",
+    "Une mini-animation de 3 secondes"
+   ],
+   "droite": [
+    "JPEG",
+    "SVG",
+    "PNG",
+    "GIF"
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "La bannière mesure 1 200 × 400. Combien de pixels ?",
+   "unite": "pixels",
+   "points": 1
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "La photo de l'affiche a 2 400 pixels de large et sera imprimée à 300 ppp. Quelle largeur, en pouces ?",
+   "unite": "pouces",
+   "points": 1
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "La page met dix secondes à s'afficher : chaque photo pèse 6 Mo. Que fais-tu ?",
+   "choix": [
+    "Je redimensionne et je compresse les photos",
+    "Je renomme les photos en .png",
+    "J'augmente la résolution à 600 ppp"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

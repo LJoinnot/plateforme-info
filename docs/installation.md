@@ -25,6 +25,8 @@ mais les résultats restent sur l'ordinateur utilisé. Codes d'essai : `DEMO-ELV
    Modules Le matériel et Logiciels et systèmes (ouverts aux élèves le 13/12) : onglets cachés `Matériel - Corrigés` et `Logiciels - Corrigés`, fichier privé `Import-corriges-theorie` (fonction `importerMesCorrigesTheorie`, généré par `node tools/corriges-theorie.js <source privée>`). Résultats dans `Matériel - …` et `Logiciels - …` (Formatif, Progression, Sommatif, Brouillons, Connexions sommatif).
    Modules Utiliser le clavier et Traitement de texte (masqués aux élèves pour l'instant) : onglets cachés `Clavier - Corrigés` et `Texte - Corrigés`, fichier privé `Import-corriges-clavier-texte` (fonction `importerMesCorrigesClavierTexte`, généré par `node tools/corriges-theorie.js <theorie-formatifs.json> <clavier-texte-formatifs.json>`). Résultats dans `Clavier - …` et `Texte - …` (mêmes onglets). Après recollage du script : Initialiser/réparer crée ces onglets.
 
+   Compléments de 3e (chapitres log-06, log-07, mat-06, mat-07, dia-06, web-08 à web-10 et leurs sommatifs `-eval-s2`) : un seul fichier privé `Import-corriges-complements3` (fonction `importerMesCorrigesComplements3`), qui écrit dans les onglets cachés `Logiciels`, `Matériel`, `Diapo` et `Web - Corrigés` sans toucher aux corrigés déjà importés. Dans le module HTML et CSS, les étapes marquées `"moteur": "theorie"` au catalogue utilisent les activités de théorie au lieu de l'éditeur de code.
+
 > Chaque fois que tu modifies le script, fais **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version**, sinon l'ancienne version reste en ligne.
 
 ## 2. Le site (GitHub Pages)

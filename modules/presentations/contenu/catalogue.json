@@ -137,6 +137,28 @@
    ]
   },
   {
+   "id": "dia-06",
+   "titre": "Présentations 6 — Combiner les logiciels",
+   "description": "Choisir le bon logiciel, puis réunir textes, tableaux et images dans un même travail.",
+   "etapes": [
+    {
+     "id": "dia-06-l1",
+     "type": "lecon",
+     "titre": "Faire travailler les logiciels ensemble"
+    },
+    {
+     "id": "dia-06-e1",
+     "type": "entrainement",
+     "titre": "Du tableur au document"
+    },
+    {
+     "id": "dia-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : le dossier de la fête de l'école"
+    }
+   ]
+  },
+  {
    "id": "dia-eval",
    "titre": "Évaluation — Présentations",
    "description": "Le sommatif, ouvert par ton professeur.",

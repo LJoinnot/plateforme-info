@@ -221,7 +221,7 @@ div.activite-etiqueter { display: grid; grid-template-columns: minmax(0, 3fr) mi
 .lecon-texte .tableau-defile > table:not(.tableau-lecon) { border-collapse: collapse; }
 .lecon-texte .tableau-defile > table:not(.tableau-lecon) :is(th, td) { padding: .3rem .75rem; vertical-align: top; text-align: left; }
 .lecon-texte .tableau-defile > table:not(.tableau-lecon) tr + tr :is(th, td) { border-top: 1px solid var(--bordure); }
-.lecon-texte .tableau-defile > table:not(.tableau-lecon) th { overflow-wrap: break-word; } /* un titre de colonne ne se coupe pas au milieu d'un mot */
+.lecon-texte .tableau-defile > table:not(.tableau-lecon) :is(th, td) { overflow-wrap: break-word; } /* un mot ne se coupe jamais en deux : le tableau défile s'il est trop large */
 @media (max-width: 520px) { .lecon-texte .tableau-defile > table:not(.tableau-lecon) :is(th, td) { padding: .3rem .4rem; } }
 .lecon-corps code, .activite-consigne code, .lecon-theorie .section-lecon .lecon-texte code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
 /* Programmes d'exemple dans les leçons (galaxie des 4e) */

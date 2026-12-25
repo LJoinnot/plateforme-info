@@ -1,0 +1,60 @@
+{
+ "titre": "Réparer les accents",
+ "enonce": "<p>Cette page a été enregistrée avec le mauvais code de caractères : les accents sont devenus du charabia. En plus, son lien ne marche pas. Répare-la !</p><p>Aide : <code>Ã©</code> = é, <code>Ã¨</code> = è, <code>Ã</code> suivi d'un espace = à.</p>",
+ "projet": {
+  "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"ISO-8859-1\">\n  <title>Bibliotheque</title>\n</head>\n<body>\n  <h1>BibliothÃ¨que de l'Ã©cole</h1>\n  <p>Ouverte Ã  tous les Ã©lÃ¨ves, de 8 h Ã  16 h.</p>\n  <a href=\"www.bibliotheque.exemple\">Le rÃ©seau des bibliothÃ¨ques</a>\n</body>\n</html>\n"
+ },
+ "taches": [
+  {
+   "id": "t1",
+   "type": "attribut",
+   "libelle": "la balise <meta charset>",
+   "selecteur": "head > meta[charset]",
+   "nom": "charset",
+   "motif": "^utf-8$",
+   "consigne": "La page annonce le code UTF-8, dans le <head>.",
+   "points": 1,
+   "astuce": "<meta charset=\"UTF-8\">"
+  },
+  {
+   "id": "t2",
+   "type": "texte",
+   "libelle": "le titre <h1>",
+   "selecteur": "h1",
+   "contient": "Bibliothèque de l'école",
+   "consigne": "Le grand titre s'affiche avec ses accents.",
+   "points": 1,
+   "astuce": "Ã¨ vaut è, Ã© vaut é."
+  },
+  {
+   "id": "t3",
+   "type": "texte",
+   "libelle": "le paragraphe",
+   "selecteur": "p",
+   "contient": "à tous les élèves, de 8 h à 16 h",
+   "consigne": "Le paragraphe est corrigé.",
+   "points": 1,
+   "astuce": "Ã suivi d'un espace vaut à."
+  },
+  {
+   "id": "t4",
+   "type": "texte",
+   "libelle": "le lien",
+   "selecteur": "a",
+   "contient": "réseau des bibliothèques",
+   "consigne": "Le texte du lien est corrigé.",
+   "points": 1
+  },
+  {
+   "id": "t5",
+   "type": "attribut",
+   "libelle": "le lien",
+   "selecteur": "a",
+   "nom": "href",
+   "motif": "^https://www\\.bibliotheque\\.exemple/?$",
+   "consigne": "Le lien mène vraiment au site www.bibliotheque.exemple (lien absolu).",
+   "points": 1,
+   "astuce": "Un lien vers un autre site commence par https://"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "titre": "Formatif : le dossier de la fête de l'école",
+ "enonce": "<p>Le directeur attend un dossier complet : un rapport écrit et quelques diapositives.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel logiciel ou quel format ?",
+   "gauche": [
+    "Calculer le bénéfice de chaque stand",
+    "Rédiger le rapport de deux pages",
+    "Montrer les photos et trois chiffres à l'assemblée",
+    "Envoyer le rapport final sans qu'on puisse le modifier facilement"
+   ],
+   "droite": [
+    "Tableur",
+    "Traitement de texte",
+    "Présentation",
+    "PDF"
+   ],
+   "points": 2
+  },
+  {
+   "id": "d1",
+   "type": "document",
+   "consigne": "Copie le tableau du budget dans le dossier, mets sa première ligne en gras, puis écris sous le tableau : « Source : tableur du comité ».",
+   "depart": "<p>Budget de la fête</p>",
+   "points": 4,
+   "html": "<p>Sélectionne ce tableau, copie-le, puis colle-le dans le document.</p><table><tr><th>Stand</th><th>Recettes</th><th>Dépenses</th></tr><tr><td>Crêpes</td><td>240</td><td>45</td></tr><tr><td>Tombola</td><td>170</td><td>60</td></tr></table>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Les recettes seront corrigées demain dans le tableur. Quel collage met le rapport à jour ?",
+   "choix": [
+    "Le collage en image",
+    "Le collage simple",
+    "Le collage avec liaison"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Le tableau complet a 40 lignes. Que mets-tu sur la diapositive ?",
+   "choix": [
+    "Les 40 lignes, en petits caractères",
+    "Les 3 ou 4 lignes les plus importantes, en grand, avec un titre",
+    "Une photo de l'écran du tableur"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

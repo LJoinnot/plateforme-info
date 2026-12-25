@@ -1,0 +1,54 @@
+{
+ "titre": "La palette du club",
+ "enonce": "<p>Applique la palette du club dans <code>style.css</code>. La graphiste te donne les couleurs en RVB : <strong>convertis-les en hexadécimal</strong> avant de les écrire.</p><p>Rappel : <code>#</code>, puis deux chiffres pour le rouge, deux pour le vert, deux pour le bleu.</p>",
+ "projet": {
+  "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Club d'astronomie</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Club d'astronomie</h1>\n  <p>Rendez-vous le vendredi soir.</p>\n  <p class=\"alerte\">Séance annulée en cas de pluie.</p>\n</body>\n</html>\n",
+  "style.css": "body {\n  font-family: Arial, sans-serif;\n}\n"
+ },
+ "taches": [
+  {
+   "id": "t1",
+   "type": "style",
+   "libelle": "la page <body>",
+   "selecteur": "body",
+   "propriete": "background-color",
+   "valeur": "#101040",
+   "consigne": "Le fond de la page (body) est rgb(16, 16, 64), écrit en hexadécimal.",
+   "points": 1,
+   "astuce": "16 = 10 en hexadécimal, 64 = 40."
+  },
+  {
+   "id": "t2",
+   "type": "style",
+   "libelle": "le titre <h1>",
+   "selecteur": "h1",
+   "propriete": "color",
+   "valeur": "#ffcc00",
+   "consigne": "Le titre h1 est rgb(255, 204, 0).",
+   "points": 1,
+   "astuce": "204 ÷ 16 = 12, reste 12 : CC."
+  },
+  {
+   "id": "t3",
+   "type": "style",
+   "libelle": "les paragraphes",
+   "selecteur": "p:not(.alerte)",
+   "propriete": "color",
+   "valeur": "#ffffff",
+   "consigne": "Les paragraphes sont blancs, avec le code hexadécimal du blanc.",
+   "points": 1,
+   "astuce": "Les trois lampes à fond."
+  },
+  {
+   "id": "t4",
+   "type": "style",
+   "libelle": "l'alerte",
+   "selecteur": ".alerte",
+   "propriete": "color",
+   "valeur": "#ff8080",
+   "consigne": "Le message de classe alerte est rgb(255, 128, 128).",
+   "points": 1,
+   "astuce": "Écris la règle .alerte après la règle p. 128 = 80 en hexadécimal."
+  }
+ ]
+}

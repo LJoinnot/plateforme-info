@@ -1,0 +1,53 @@
+{
+ "titre": "Liens absolus, relatifs et plan du site",
+ "sections": [
+  {
+   "titre": "Le lien relatif",
+   "html": "<p>Un lien <strong>relatif</strong> part de la page où l'on se trouve. On l'utilise <strong>à l'intérieur</strong> de son site.</p><table><tr><th>Depuis</th><th>Vers</th><th>Lien relatif</th></tr><tr><td>index.html</td><td>pages/agenda.html</td><td><code>pages/agenda.html</code></td></tr><tr><td>pages/agenda.html</td><td>index.html</td><td><code>../index.html</code></td></tr></table><p>Si on déplace tout le site, les liens continuent de marcher.</p>"
+  },
+  {
+   "titre": "Le lien absolu",
+   "html": "<p>Un lien <strong>absolu</strong> donne l'adresse <strong>complète</strong>, avec le protocole. Il mène au même endroit, d'où que l'on parte. On l'utilise pour <strong>un autre site</strong>.</p><p><code>&lt;a href=\"https://www.musee.exemple/horaires.html\"&gt;Horaires&lt;/a&gt;</code></p><p class=\"encadre\">Piège n° 1 : oublier <code>https://</code>. Avec <code>href=\"www.musee.exemple\"</code>, le navigateur cherche un fichier de ce nom dans ton propre site : erreur 404.</p><p class=\"encadre\">Piège n° 2 : <code>C:/Documents/photo.jpg</code>. C'est l'adresse d'un fichier sur <em>ton</em> PC : personne d'autre ne le verra.</p>"
+  },
+  {
+   "titre": "Trois structures de site",
+   "html": "<p><img src=\"modules/html-css/contenu/medias/structures-site.svg\" alt=\"Structure linéaire, hiérarchique et en réseau\" style=\"max-width:100%\"></p><table><tr><th>Structure</th><th>On navigue…</th><th>Exemple</th></tr><tr><td><strong>Linéaire</strong></td><td>page suivante, page précédente</td><td>histoire, mode d'emploi, questionnaire</td></tr><tr><td><strong>Hiérarchique</strong></td><td>par un menu, de l'accueil aux rubriques</td><td>site d'une école, d'un magasin</td></tr><tr><td><strong>En réseau</strong></td><td>librement, chaque page renvoie à d'autres</td><td>encyclopédie en ligne</td></tr></table>"
+  },
+  {
+   "titre": "Dessiner avant de coder",
+   "html": "<ol><li>Liste les pages nécessaires.</li><li>Dessine l'arbre : l'accueil en haut, les rubriques en dessous.</li><li>Les rubriques deviennent le <strong>menu</strong>, le même sur toutes les pages.</li><li>Vérifie : chaque page est à 3 clics au plus de l'accueil, et permet d'y revenir.</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Trois plans de site",
+  "fichier": "medias/structures-site.svg",
+  "etapes": [
+   {
+    "texte": "Comment relier les pages d'un site ? Trois grandes structures.",
+    "allumer": []
+   },
+   {
+    "texte": "Linéaire : on avance page après page, comme dans un livre.",
+    "allumer": [
+     "#s-lineaire"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Hiérarchique : l'accueil mène aux rubriques, qui mènent aux pages. C'est la plus courante.",
+    "allumer": [
+     "#s-hierarchique"
+    ],
+    "pause": 3600
+   },
+   {
+    "texte": "En réseau : chaque page renvoie à plusieurs autres. Très libre, mais on peut s'y perdre.",
+    "allumer": [
+     "#s-reseau"
+    ],
+    "pause": 3600
+   }
+  ]
+ }
+}

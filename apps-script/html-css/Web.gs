@@ -10,6 +10,10 @@ var TAILLE_MAX_CELLULE = 45000; // une cellule du classeur contient au plus 50 0
 var SOURCE_WEB = { source: "vide", erreurs: [] };
 var TAILLE_MAX_PROJET = 200000; // caractères (tous les fichiers du projet de l'élève)
 
+// Certains chapitres du module (bases de numération, couleurs, encodage) utilisent les activités du moteur théorique au lieu de
+// l'éditeur de code : leurs exercices portent moteur: "theorie" et l'élève envoie « reponses » au lieu de « projet ».
+function estWebTheorie(ex) { return !!ex && ex.moteur === "theorie"; }
+function corrigerExerciceWeb(ex, req) { return estWebTheorie(ex) ? corrigerTheorie(ex.taches, req.reponses) : corrigerWeb(ex.taches, req.projet); } // Theorie.gs
 function estExerciceWeb(exId) { return /^web-/.test(String(exId || "")); }
 function ongletProgression(exId) { return ONGLETS_MODULES[moduleDe(exId)].progression; } // Code.gs : un onglet par module
 
@@ -41,7 +45,7 @@ function chargerExercicesWeb() {
   } else SOURCE_WEB = { source: Object.keys(f).length || Object.keys(so).length ? "classeur" : "vide", erreurs: erreurs };
   WEB_FORMATIFS = f; WEB_SOMMATIFS = so;
   // Les épreuves HTML/CSS rejoignent la liste commune des sommatifs (un seul sommatif actif à la fois, choisi par le professeur)
-  Object.keys(so).forEach(function (id) { var e = {}; Object.keys(so[id]).forEach(function (k) { e[k] = so[id][k]; }); e.moteur = "web"; SOMMATIFS[id] = e; });
+  Object.keys(so).forEach(function (id) { var e = {}; Object.keys(so[id]).forEach(function (k) { e[k] = so[id][k]; }); e.moteur = estWebTheorie(so[id]) ? "theorie" : "web"; SOMMATIFS[id] = e; });
 }
 
 /** Écrit des formatifs HTML/CSS dans l'onglet « Web - Corrigés » (appelé par le fichier privé Import-corriges-web.gs). */
@@ -96,6 +100,7 @@ function corrigerWeb(taches, projet) {
 }
 
 function exigerCorrigeWeb(ex) {
+  if (estWebTheorie(ex)) return exigerCorrigeTheorie(ex); // Theorie.gs
   var manque = ex.taches.some(function (t) { return !t.type; });
   if (manque) throw new ErreurUtilisateur("Les corrigés de cet exercice ne sont pas encore dans le classeur : préviens ton professeur (onglet « Web - Corrigés »).");
 }
@@ -112,7 +117,7 @@ function actionWebFormatifSoumettre(req) {
   var ex = WEB_FORMATIFS[req.exId];
   if (!ex) throw new ErreurUtilisateur("Exercice inconnu, ou corrigé pas encore dans le classeur (onglet « Web - Corrigés »).");
   exigerCorrigeWeb(ex);
-  var correction = corrigerWeb(ex.taches, req.projet);
+  var correction = corrigerExerciceWeb(ex, req);
   var idEnvoi = idEnvoiPropre(req.idEnvoi);
   return avecEleve(u, function () {
     var deja = u.role === "eleve" ? ligneEnvoi(ONGLETS.WEB_FORMATIF, COL.FORMATIF_ID, idEnvoi) : null;
@@ -160,7 +165,7 @@ function actionWebEntrainementValider(req) {
   var u = exigerEleve(req);
   var ex = typeof WEB_ENTRAINEMENTS !== "undefined" ? WEB_ENTRAINEMENTS[String(req.exId || "")] : null;
   if (!ex) throw new ErreurUtilisateur("Entraînement inconnu.");
-  var correction = corrigerWeb(ex.taches, req.projet);
+  var correction = corrigerExerciceWeb(ex, req);
   var reussi = correction.total === correction.max;
   if (u.role !== "eleve") return { ok: true, enregistre: false, reussi: reussi, score: correction.total, max: correction.max, gains: [], remediation: [] };
   var idEnvoi = idEnvoiPropre(req.idEnvoi);

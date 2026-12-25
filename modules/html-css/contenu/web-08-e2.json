@@ -1,0 +1,128 @@
+{
+ "titre": "Binaire et hexadécimal",
+ "enonce": "<p>Écris les nombres binaires sans espace. Majuscules ou minuscules, peu importe pour l'hexadécimal.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Relie chaque chiffre hexadécimal à sa valeur décimale.",
+   "gauche": [
+    "A",
+    "C",
+    "E",
+    "F"
+   ],
+   "droite": [
+    "10",
+    "12",
+    "14",
+    "15"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 1
+  },
+  {
+   "id": "a2",
+   "type": "associer",
+   "consigne": "Relie chaque chiffre hexadécimal à ses 4 bits.",
+   "gauche": [
+    "3",
+    "8",
+    "A",
+    "F"
+   ],
+   "droite": [
+    "0011",
+    "1000",
+    "1010",
+    "1111"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien vaut 1C (hexadécimal) en décimal ?",
+   "attendu": 28,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "1 × 16 + 12."
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Combien vaut FF (hexadécimal) en décimal ?",
+   "attendu": 255,
+   "tolerance": 0,
+   "points": 1
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Écris 32 (décimal) en hexadécimal.",
+   "acceptes": [
+    "20",
+    "0x20",
+    "#20"
+   ],
+   "points": 1,
+   "astuce": "32 ÷ 16 = 2, reste 0."
+  },
+  {
+   "id": "t2",
+   "type": "texte",
+   "consigne": "Écris 11110000 (binaire) en hexadécimal.",
+   "acceptes": [
+    "F0",
+    "0xF0",
+    "#F0"
+   ],
+   "points": 1,
+   "astuce": "1111 = F et 0000 = 0."
+  },
+  {
+   "id": "t3",
+   "type": "texte",
+   "consigne": "Écris 9 (hexadécimal) sur 4 bits.",
+   "acceptes": [
+    "1001"
+   ],
+   "points": 1
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Range du plus petit au plus grand.",
+   "elements": [
+    "10 en hexadécimal",
+    "FF en hexadécimal",
+    "111 en binaire",
+    "11111 en binaire",
+    "10 en décimal"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "partiel": true,
+   "points": 2,
+   "astuce": "Convertis tout en décimal : 7, 10, 16…"
+  }
+ ],
+ "moteur": "theorie"
+}

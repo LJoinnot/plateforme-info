@@ -1,0 +1,192 @@
+{
+ "titre": "Régler un compte",
+ "enonce": "<p>Lina, 15 ans, vient de créer un compte. Elle veut partager ses dessins avec ses amis, pas avec le monde entier.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reglages",
+   "consigne": "Règle le compte de Lina : seuls ses amis la voient et lui écrivent, elle n'est pas dans les moteurs de recherche, sa position et ses habitudes restent privées, son compte est bien protégé.",
+   "cadre": "Compte de Lina — Confidentialité",
+   "groupes": [
+    {
+     "titre": "Qui peut me voir ?",
+     "options": [
+      {
+       "id": "profil",
+       "nom": "Visibilité du profil",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "mes amis",
+        "moi seulement"
+       ]
+      },
+      {
+       "id": "messages",
+       "nom": "Qui peut m'envoyer un message ?",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "mes amis",
+        "personne"
+       ]
+      },
+      {
+       "id": "moteurs",
+       "nom": "Apparaître dans les moteurs de recherche",
+       "depart": true
+      }
+     ]
+    },
+    {
+     "titre": "Mes données",
+     "options": [
+      {
+       "id": "position",
+       "nom": "Partager ma position",
+       "depart": true,
+       "aide": "les autres voient où tu te trouves"
+      },
+      {
+       "id": "pub",
+       "nom": "Publicité personnalisée",
+       "depart": true,
+       "aide": "d'après ce que tu regardes"
+      }
+     ]
+    },
+    {
+     "titre": "Sécurité",
+     "options": [
+      {
+       "id": "double",
+       "nom": "Double authentification",
+       "depart": false,
+       "aide": "un code en plus du mot de passe"
+      },
+      {
+       "id": "alerte",
+       "nom": "M'avertir d'une connexion inconnue",
+       "depart": true
+      }
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "egal",
+     "message": "Son profil doit être visible par ses amis.",
+     "id": "profil",
+     "valeur": "mes amis"
+    },
+    {
+     "type": "egal",
+     "message": "Seuls ses amis peuvent lui écrire.",
+     "id": "messages",
+     "valeur": "mes amis"
+    },
+    {
+     "type": "egal",
+     "message": "Son profil apparaît encore dans les moteurs de recherche.",
+     "id": "moteurs",
+     "valeur": false
+    },
+    {
+     "type": "egal",
+     "message": "Sa position est encore partagée.",
+     "id": "position",
+     "valeur": false
+    },
+    {
+     "type": "egal",
+     "message": "La publicité utilise encore ses habitudes.",
+     "id": "pub",
+     "valeur": false
+    },
+    {
+     "type": "egal",
+     "message": "La double authentification n'est pas activée.",
+     "id": "double",
+     "valeur": true
+    },
+    {
+     "type": "egal",
+     "message": "Garde l'alerte de connexion inconnue : elle la protège.",
+     "id": "alerte",
+     "valeur": true
+    }
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Que fais-tu dans chaque situation ?",
+   "gauche": [
+    "Tu vas chercher une feuille à l'imprimante, deux minutes",
+    "Le cours est fini, tu pars",
+    "Tu quittes ta messagerie sur l'ordinateur d'un ami",
+    "La session d'un camarade est restée ouverte"
+   ],
+   "droite": [
+    "Verrouiller la session",
+    "Fermer la session",
+    "Cliquer sur « Se déconnecter »",
+    "La fermer sans rien lire"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Qui peut le faire ?",
+   "categories": [
+    "Tout utilisateur",
+    "Administrateur seulement"
+   ],
+   "elements": [
+    "Changer son propre mot de passe",
+    "Créer un document",
+    "Installer un logiciel pour tous",
+    "Créer un compte pour un nouvel élève",
+    "Supprimer le compte d'un autre"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "a2",
+   "type": "associer",
+   "consigne": "Quel droit donner sur ton document partagé ?",
+   "gauche": [
+    "Ton binôme, qui rédige avec toi",
+    "Ta grand-mère, pour qu'elle voie le résultat",
+    "Une personne que tu ne connais pas"
+   ],
+   "droite": [
+    "Modification",
+    "Lecture seule",
+    "Aucun accès"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 1
+  }
+ ]
+}
