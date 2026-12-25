@@ -1,0 +1,177 @@
+{
+ "titre": "Le ET logique et l'étendue des adresses",
+ "enonce": "<p>Calcule comme un routeur : adresse ET masque, puis l'étendue des adresses disponibles.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Complète la table du ET logique.",
+   "colonnes": [
+    "a",
+    "b",
+    "a ET b"
+   ],
+   "lignes": [
+    [
+     "0",
+     "0",
+     {
+      "choix": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    [
+     "0",
+     "1",
+     {
+      "choix": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    [
+     "1",
+     "0",
+     {
+      "choix": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    [
+     "1",
+     "1",
+     {
+      "choix": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     null,
+     "0"
+    ],
+    [
+     null,
+     null,
+     "0"
+    ],
+    [
+     null,
+     null,
+     "0"
+    ],
+    [
+     null,
+     null,
+     "1"
+    ]
+   ],
+   "points": 2
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Calcule chaque ET bit à bit en allumant les bits du résultat.",
+   "cibles": [
+    "?",
+    "?",
+    "?"
+   ],
+   "n": 8,
+   "points": 3,
+   "somme": false,
+   "et": [
+    [
+     200,
+     240
+    ],
+    [
+     77,
+     192
+    ],
+    [
+     173,
+     224
+    ]
+   ],
+   "astuce": "Écris les deux nombres en binaire l'un sous l'autre : le résultat a un 1 seulement là où les deux ont un 1."
+  },
+  {
+   "id": "t2",
+   "type": "tableau",
+   "consigne": "Calcule l'étendue des adresses disponibles de chaque réseau.",
+   "colonnes": [
+    "Adresse et masque",
+    "Adresse du réseau",
+    "Première utilisable",
+    "Dernière utilisable",
+    "Diffusion",
+    "Nb d'hôtes"
+   ],
+   "lignes": [
+    [
+     "192.168.5.77 /26",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "10.4.200.9 /24",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "172.16.45.130 /25",
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "192.168.5.64",
+     "192.168.5.65",
+     "192.168.5.126",
+     "192.168.5.127",
+     "62"
+    ],
+    [
+     null,
+     "10.4.200.0",
+     "10.4.200.1",
+     "10.4.200.254",
+     "10.4.200.255",
+     "254"
+    ],
+    [
+     null,
+     "172.16.45.128",
+     "172.16.45.129",
+     "172.16.45.254",
+     "172.16.45.255",
+     "126"
+    ]
+   ],
+   "points": 6,
+   "astuce": "/26 : 64 adresses par bloc (0, 64, 128, 192) ; /25 : 128 adresses par bloc (0, 128)."
+  }
+ ]
+}

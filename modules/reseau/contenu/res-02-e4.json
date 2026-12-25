@@ -1,0 +1,254 @@
+{
+ "titre": "☄️ La pluie de météores",
+ "enonce": "<p>Le réseau des relais spatiaux est maillé : plusieurs chemins existent entre deux relais. C'est ce qui le sauve quand des météores coupent des liaisons.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "chemin",
+   "consigne": "Guide le message de la Terre jusqu'à Titan par le chemin le moins coûteux.",
+   "noeuds": [
+    {
+     "id": "TER",
+     "nom": "Terre",
+     "x": 6,
+     "y": 50
+    },
+    {
+     "id": "LUN",
+     "nom": "Lune",
+     "x": 26,
+     "y": 18
+    },
+    {
+     "id": "ORB",
+     "nom": "Orbitale",
+     "x": 26,
+     "y": 82
+    },
+    {
+     "id": "MAR",
+     "nom": "Mars",
+     "x": 50,
+     "y": 50
+    },
+    {
+     "id": "CER",
+     "nom": "Cérès",
+     "x": 72,
+     "y": 16
+    },
+    {
+     "id": "EUR",
+     "nom": "Europe",
+     "x": 72,
+     "y": 84
+    },
+    {
+     "id": "TIT",
+     "nom": "Titan",
+     "x": 94,
+     "y": 50
+    }
+   ],
+   "liens": [
+    [
+     "TER",
+     "LUN",
+     2
+    ],
+    [
+     "TER",
+     "ORB",
+     3
+    ],
+    [
+     "LUN",
+     "MAR",
+     4
+    ],
+    [
+     "ORB",
+     "MAR",
+     2
+    ],
+    [
+     "LUN",
+     "CER",
+     7
+    ],
+    [
+     "MAR",
+     "CER",
+     3
+    ],
+    [
+     "MAR",
+     "EUR",
+     4
+    ],
+    [
+     "ORB",
+     "EUR",
+     6
+    ],
+    [
+     "CER",
+     "TIT",
+     2
+    ],
+    [
+     "EUR",
+     "TIT",
+     3
+    ]
+   ],
+   "de": "TER",
+   "vers": "TIT",
+   "points": 2,
+   "astuce": "Additionne les coûts des liaisons : le chemin le plus court n'est pas forcément celui qui a le moins de sauts."
+  },
+  {
+   "id": "c2",
+   "type": "chemin",
+   "consigne": "Pluie de météores ! Deux liaisons sont coupées (☄️). Trouve le nouveau meilleur chemin de la Terre à Titan.",
+   "noeuds": [
+    {
+     "id": "TER",
+     "nom": "Terre",
+     "x": 6,
+     "y": 50
+    },
+    {
+     "id": "LUN",
+     "nom": "Lune",
+     "x": 26,
+     "y": 18
+    },
+    {
+     "id": "ORB",
+     "nom": "Orbitale",
+     "x": 26,
+     "y": 82
+    },
+    {
+     "id": "MAR",
+     "nom": "Mars",
+     "x": 50,
+     "y": 50
+    },
+    {
+     "id": "CER",
+     "nom": "Cérès",
+     "x": 72,
+     "y": 16
+    },
+    {
+     "id": "EUR",
+     "nom": "Europe",
+     "x": 72,
+     "y": 84
+    },
+    {
+     "id": "TIT",
+     "nom": "Titan",
+     "x": 94,
+     "y": 50
+    }
+   ],
+   "liens": [
+    [
+     "TER",
+     "LUN",
+     2
+    ],
+    [
+     "TER",
+     "ORB",
+     3
+    ],
+    [
+     "LUN",
+     "MAR",
+     4
+    ],
+    [
+     "ORB",
+     "MAR",
+     2
+    ],
+    [
+     "LUN",
+     "CER",
+     7
+    ],
+    [
+     "MAR",
+     "CER",
+     3
+    ],
+    [
+     "MAR",
+     "EUR",
+     4
+    ],
+    [
+     "ORB",
+     "EUR",
+     6
+    ],
+    [
+     "CER",
+     "TIT",
+     2
+    ],
+    [
+     "EUR",
+     "TIT",
+     3
+    ]
+   ],
+   "de": "TER",
+   "vers": "TIT",
+   "points": 2,
+   "pannes": [
+    [
+     "MAR",
+     "CER"
+    ],
+    [
+     "ORB",
+     "MAR"
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi le message arrive-t-il encore malgré les météores ?",
+   "choix": [
+    "Parce que le réseau est maillé : il existe d'autres chemins",
+    "Parce que les relais sont en étoile",
+    "Parce que le message est en UDP"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Dans une topologie en bus, un seul câble principal est coupé. Que se passe-t-il ?",
+   "choix": [
+    "Le réseau est coupé en deux",
+    "Les données prennent un autre chemin",
+    "Rien du tout"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

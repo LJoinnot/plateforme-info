@@ -14,6 +14,14 @@
    "html": "<p>Régler l'adresse de 500 PC à la main ? Impossible. Le <strong>serveur DHCP</strong> distribue automatiquement une adresse IP, le masque, la passerelle et le serveur DNS, pour une durée limitée (le <strong>bail</strong>). En 4 messages : <strong>D</strong>iscover (« y a-t-il un serveur DHCP ? », en diffusion), <strong>O</strong>ffer (« je te propose 192.168.1.100 »), <strong>R</strong>equest (« je la prends »), <strong>A</strong>ck (« c'est noté »).</p><p>La demande est une <strong>diffusion</strong> : elle ne traverse pas le routeur. Il faut donc un serveur DHCP dans chaque réseau local (souvent, c'est le routeur ou la box qui s'en charge). Sans réponse, l'ordinateur se donne une adresse 169.254.x.x et ne joint plus rien.</p>"
   },
   {
+   "titre": "Configurer un serveur DHCP",
+   "html": "<p>Pour configurer un serveur DHCP, on lui donne :</p><ul><li>l'<strong>étendue</strong> : la première et la dernière adresse qu'il peut distribuer ;</li><li>les <strong>exclusions</strong> : des adresses de l'étendue qu'il ne doit <strong>jamais</strong> donner, parce qu'elles sont déjà prises à la main (imprimante, serveur, caméra…) ;</li><li>le <strong>masque</strong>, la <strong>passerelle</strong> et le <strong>serveur DNS</strong> que recevront les clients.</li></ul><p>Oublier une exclusion, c'est risquer un <strong>conflit d'adresses</strong> : deux appareils avec la même IP, et l'un des deux ne marche plus.</p>"
+  },
+  {
+   "titre": "Intégrer un nouvel appareil",
+   "html": "<p>Pour ajouter un appareil dans un réseau existant : 1) le câbler sur un port libre ; 2) vérifier que sa <strong>carte réseau est activée</strong> ; 3) lui donner une adresse : DHCP, ou une adresse fixe <strong>du bon réseau</strong>, <strong>libre</strong> et <strong>hors de l'étendue DHCP</strong> (ou exclue), avec le même masque, la passerelle et le DNS ; 4) tester avec <code>ping</code>.</p>"
+  },
+  {
    "titre": "DNS : l'annuaire des noms",
    "html": "<p>Retenir <code>142.250.74.110</code> ? Personne. On tape un <strong>nom de domaine</strong> (<code>www.station.astro</code>) et le <strong>serveur DNS</strong> répond l'adresse IP correspondante, comme un annuaire. Si le DNS ne répond pas, Internet a l'air « en panne » alors que les adresses IP fonctionnent encore.</p><p>Les noms sont organisés en arbre, lus de droite à gauche : <code>.be</code> (domaine de premier niveau), <code>ecole.be</code>, <code>www.ecole.be</code>.</p>"
   },

@@ -1,0 +1,129 @@
+{
+ "titre": "⭐ Défi : relier les VLAN",
+ "enonce": "<p>Les professeurs (VLAN 20) veulent joindre les PC des élèves (VLAN 10). Deux VLAN = deux réseaux : il faut un routeur.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Relie R1 deux fois à SW1 (câbles droits : g0 puis g1). Dans l'administration de SW1, mets le port où arrive g0 dans le VLAN 10 et celui où arrive g1 dans le VLAN 20. Donne enfin à R1 l'adresse 192.168.10.1/24 sur g0 et 192.168.20.1/24 sur g1. Prof1 doit joindre Élève1.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "E1",
+      "type": "pc",
+      "nom": "Élève1",
+      "x": 8,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.11",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.10.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "E2",
+      "type": "pc",
+      "nom": "Élève2",
+      "x": 8,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.12",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.10.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 40,
+      "y": 50,
+      "cfg": {
+       "vlan": {
+        "p1": 10,
+        "p2": 10,
+        "p3": 20
+       }
+      },
+      "fixe": true
+     },
+     {
+      "id": "P1",
+      "type": "pc",
+      "nom": "Prof1",
+      "x": 92,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.20.11",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.20.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "R1",
+      "type": "routeur",
+      "nom": "R1",
+      "x": 70,
+      "y": 18,
+      "cfg": {
+       "interfaces": {},
+       "routes": []
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "E1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "E2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P1",
+      "b": "SW1",
+      "pb": "p3"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "ping",
+     "message": "Prof1 ne joint pas encore Élève1.",
+     "de": "P1",
+     "vers": "192.168.10.11"
+    },
+    {
+     "type": "ping",
+     "message": "Élève2 ne joint pas Prof1.",
+     "de": "E2",
+     "vers": "192.168.20.11"
+    },
+    {
+     "type": "config",
+     "message": "La passerelle des élèves doit rester 192.168.10.1.",
+     "appareil": "E1",
+     "champ": "passerelle",
+     "valeur": "192.168.10.1",
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "astuce": "Une interface de routeur par VLAN : c'est la passerelle de ce VLAN. La colonne « Branché à » du tableau des ports te montre où R1 est arrivé."
+  }
+ ]
+}

@@ -107,6 +107,12 @@ export class AtelierReseau {
       this.barre.append(ajouts, el("div", { className: "ar-groupe" }, el("span", { className: "ar-groupe-titre" }, "Câbles"), this.selectCable, this.btnRelier, this.btnSuppr));
     }
     this.aide = el("p", { className: "ar-aide", "aria-live": "polite" });
+    // Mission budget : matériel ajouté + câbles au mètre ; or et argent sous un coût donné
+    this.record = el("span", { className: "ar-record" });
+    this.compteur = el("strong", { className: "ar-cout" });
+    this.bandeauMission = this.t.medailles && !this.lectureSeule ? el("p", { className: "ar-mission" },
+      el("span", { className: "ar-mission-titre" }, "💰 Mission budget"), el("span", {}, "Coût : ", this.compteur),
+      el("span", {}, "🥈 ≤ " + this.t.medailles.argent + " cr."), el("span", {}, "🥇 ≤ " + this.t.medailles.or + " cr."), this.record) : null;
     // Plan
     this.svg = s("svg", { viewBox: `0 0 ${L} ${H}`, class: "ar-plan", role: "img", "aria-label": "Plan du réseau" });
     const defs = s("defs", {}, s("pattern", { id: "arGrille", width: 40, height: 40, patternUnits: "userSpaceOnUse" }, s("path", { d: "M40 0 L0 0 0 40", class: "ar-grille" })));
@@ -128,7 +134,7 @@ export class AtelierReseau {
     this.console.append(el("div", { className: "ar-console-titre" }, el("span", {}, "⌨️ Invite de commandes de "), this.choixConsole), this.sortie, this.ligneSaisie);
     if (this.lectureSeule) { this.champ.readOnly = true; }
     const corps = el("div", { className: "ar-corps" }, el("div", { className: "ar-plan-hote" }, this.svg), el("div", { className: "ar-droite" }, this.panneau, this.console));
-    this.noeud.append(this.barre, this.aide, corps);
+    this.noeud.append(...[this.bandeauMission, this.barre, this.aide, corps].filter(Boolean));
     this.dessiner();
     this.selectionner(null);
     this.majConsole();
@@ -148,11 +154,19 @@ export class AtelierReseau {
 
   app(id) { return this.etat.appareils.find((a) => a.id === id); }
   changer() { this.dessiner(); this.majConsole(); if (this.opts.onChange) this.opts.onChange(); }
+  /** Meilleure médaille déjà gagnée (mission budget). */
+  montrerRecord(niveau) {
+    if (!this.bandeauMission) return;
+    const M = { bronze: "🥉 de bronze", argent: "🥈 d'argent", or: "🥇 d'or" };
+    this.record.textContent = niveau && M[niveau] ? "Ton record : " + M[niveau] : "";
+    this.record.dataset.niveau = niveau || "";
+  }
 
   // ------------------------------------------------------------------------------------------- dessin
   dessiner() {
     const R = window.AstroReseau;
     const b = R ? R.bilan(this.etat) : { liens: [], adresses: {} };
+    if (this.compteur && R) this.compteur.textContent = R.cout(this.t, this.etat) + " crédits";
     this.calqueLiens.replaceChildren(); this.calqueApp.replaceChildren();
     const pos = (a) => [a.x / 100 * L, a.y / 100 * H];
     b.liens.forEach((li, k) => {
@@ -165,7 +179,8 @@ export class AtelierReseau {
       g.append(titre, s("line", { x1, y1, x2, y2, class: "ar-lien-zone" }), s("line", { x1, y1, x2, y2, class: "ar-lien-trait" }));
       // Pastilles d'état aux deux bouts (vert : lien actif ; rouge : lien éteint)
       const t1 = 0.18, t2 = 0.82;
-      [[t1, li.pa], [t2, li.pb]].forEach(([t, port]) => g.append(s("circle", { cx: x1 + (x2 - x1) * t, cy: y1 + (y2 - y1) * t, r: 6, class: "ar-pastille" }),
+      const etiquette = (X, port) => { const v = R && X.type === "switch" ? R.vlanDe(X, port) : 1; return v === "trunk" ? port + "·T" : v !== 1 ? port + "·V" + v : port; };
+      [[t1, etiquette(A, li.pa)], [t2, etiquette(B, li.pb)]].forEach(([t, port]) => g.append(s("circle", { cx: x1 + (x2 - x1) * t, cy: y1 + (y2 - y1) * t, r: 6, class: "ar-pastille" }),
         s("text", { x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t - 10, class: "ar-port-txt" }, port)));
       g.addEventListener("click", (e) => { e.stopPropagation(); if (this.mode === "supprimer" && !this.lectureSeule && !this.verrou) { this.etat.cables.splice(k, 1); this.changer(); } });
       this.calqueLiens.append(g);
@@ -300,6 +315,9 @@ export class AtelierReseau {
         this.panneau.append(champ("Adresse IP", c.ip, (v) => { c.ip = v; this.changer(); }, "192.168.1.10"), champ("Masque", c.masque, (v) => { c.masque = v; this.changer(); }, "255.255.255.0"),
           champ("Passerelle", c.passerelle, (v) => { c.passerelle = v; this.changer(); }, "192.168.1.1"), champ("Serveur DNS", c.dns, (v) => { c.dns = v; this.changer(); }, "192.168.1.53"));
       } else this.panneau.append(el("p", { className: "petit" }, "L'adresse sera donnée par un serveur DHCP du même réseau local. Vérifie avec « ipconfig /all »."));
+      const R0 = window.AstroReseau;
+      this.panneau.append(el("label", { className: "ar-case" }, el("input", { type: "checkbox", className: "ar-carte", checked: c.carte !== "off", disabled: ro, onchange: (e) => { if (e.target.checked) delete c.carte; else c.carte = "off"; this.changer(); } }), " Carte réseau activée"),
+        el("p", { className: "petit ar-mac" }, "Adresse physique (MAC) : ", el("code", {}, R0 ? R0.adresseMac(a.id) : "")));
       if (a.type === "serveur") this.reglagesServeur(a, ro, champ);
     } else if (a.type === "routeur") {
       c.interfaces = c.interfaces || {}; c.routes = c.routes || [];
@@ -313,6 +331,8 @@ export class AtelierReseau {
         champ("Via", r.via, (v) => { r.via = v; this.changer(); }, "172.16.0.2"), ro ? null : el("button", { type: "button", className: "bouton petit", title: "Supprimer la route", onclick: () => { c.routes.splice(k, 1); this.changer(); this.selectionner(id); } }, "✕"))));
       if (!ro && c.routes.length < 6) this.panneau.append(el("button", { type: "button", className: "bouton petit", onclick: () => { c.routes.push({ reseau: "", masque: "", via: "" }); this.selectionner(id); } }, "+ Ajouter une route"));
       this.reglagesDhcp(a, ro, champ);
+    } else if (a.type === "switch") {
+      this.reglagesSwitch(a, ro, champ);
     } else {
       this.panneau.append(el("p", { className: "petit" }, a.type === "switch" ? "Un switch n'a pas d'adresse à régler : il apprend les adresses physiques (MAC) et envoie chaque trame seulement vers le bon port." :
         a.type === "hub" ? "Un hub répète tout ce qu'il reçoit sur TOUS ses ports (ancien, à éviter : collisions)." : "Un point d'accès relie les appareils sans fil (portables) au réseau câblé."));
@@ -340,6 +360,37 @@ export class AtelierReseau {
     const web = el("label", { className: "ar-case" }, el("input", { type: "checkbox", checked: !!c.web, disabled: ro, onchange: (e) => { c.web = e.target.checked; this.changer(); } }), " 🌐 Serveur web (HTTP, port 80)");
     this.panneau.append(dns, web);
   }
+  /** Commutateur administrable : VLAN par port (ou trunk), ports désactivés, mot de passe, table de commutation. */
+  reglagesSwitch(a, ro, champ) {
+    const R = window.AstroReseau, c = a.cfg;
+    this.panneau.append(el("p", { className: "petit" }, "Un switch apprend les adresses physiques (MAC) et envoie chaque trame seulement vers le bon port. Celui-ci est administrable : VLAN, ports, mot de passe."));
+    const adm = el("details", { className: "ar-service ar-admin", open: !!(c.vlan || c.coupes || c.mdp) }, el("summary", {}, "🛠️ Administration (VLAN et ports)"));
+    const ports = (R ? R.PORTS.switch : []);
+    const branche = (p) => { const x = this.etat.cables.find((k) => (k.a === a.id && k.pa === p) || (k.b === a.id && k.pb === p)); if (!x) return "—"; const o = this.app(x.a === a.id ? x.b : x.a); return o ? o.nom : "?"; };
+    const table = el("table", { className: "ar-table-ports" }, el("thead", {}, el("tr", {}, el("th", {}, "Port"), el("th", {}, "Branché à"), el("th", {}, "VLAN"), el("th", {}, "Trunk"), el("th", {}, "Activé"))));
+    const corps = el("tbody");
+    ports.forEach((p) => {
+      const v = c.vlan && c.vlan[p], trunk = v === "trunk", coupe = (c.coupes || []).includes(p);
+      const num = el("input", { type: "number", min: 1, max: 4094, value: trunk ? "" : v || 1, disabled: ro || trunk, "aria-label": "VLAN du port " + p, className: "ar-vlan",
+        onchange: (e) => { const n = Math.floor(Number(e.target.value)) || 1; c.vlan = c.vlan || {}; if (n === 1) delete c.vlan[p]; else c.vlan[p] = n; if (!Object.keys(c.vlan).length) delete c.vlan; this.changer(); this.selectionner(a.id); } });
+      const tr = el("input", { type: "checkbox", checked: trunk, disabled: ro, "aria-label": "Port " + p + " en trunk",
+        onchange: (e) => { c.vlan = c.vlan || {}; if (e.target.checked) c.vlan[p] = "trunk"; else delete c.vlan[p]; if (!Object.keys(c.vlan).length) delete c.vlan; this.changer(); this.selectionner(a.id); } });
+      const on = el("input", { type: "checkbox", checked: !coupe, disabled: ro, "aria-label": "Port " + p + " activé",
+        onchange: (e) => { const l = new Set(c.coupes || []); if (e.target.checked) l.delete(p); else l.add(p); c.coupes = ports.filter((x) => l.has(x)); if (!c.coupes.length) delete c.coupes; this.changer(); this.selectionner(a.id); } });
+      corps.append(el("tr", { className: coupe ? "ar-port-coupe" : "" }, el("td", {}, p), el("td", {}, branche(p)), el("td", {}, num), el("td", {}, tr), el("td", {}, on)));
+    });
+    table.append(corps);
+    adm.append(el("div", { className: "ar-table-defile" }, table),
+      el("p", { className: "petit" }, "Même numéro de VLAN = même réseau local. Un port « trunk » transporte tous les VLAN vers un autre switch."),
+      champ("Mot de passe d'administration", c.mdp, (v) => { if (v) c.mdp = v; else delete c.mdp; this.changer(); }, "au moins 8 caractères"));
+    this.panneau.append(adm);
+    const lignes = R ? R.tableCommutation(this.etat, a.id) : [];
+    const tc = el("details", { className: "ar-service" }, el("summary", {}, "📒 Table de commutation (MAC → port)"));
+    tc.append(lignes.length ? el("div", { className: "ar-table-defile" }, el("table", { className: "ar-table-ports" }, el("thead", {}, el("tr", {}, el("th", {}, "Adresse MAC"), el("th", {}, "Appareil"), el("th", {}, "Port"), el("th", {}, "VLAN"))),
+      el("tbody", {}, ...lignes.map((l) => el("tr", {}, el("td", {}, el("code", {}, l.mac)), el("td", {}, (this.app(l.appareil) || {}).nom || l.appareil), el("td", {}, l.port), el("td", {}, String(l.vlan)))))))
+      : el("p", { className: "petit" }, "Vide : aucun appareil n'est encore joignable par ce switch."));
+    this.panneau.append(tc);
+  }
   reglagesDhcp(a, ro, champ) {
     const c = a.cfg;
     const d = el("details", { className: "ar-service", open: !!c.dhcp }, el("summary", {}, "🎟️ DHCP (distribuer des adresses)"));
@@ -348,7 +399,8 @@ export class AtelierReseau {
     if (c.dhcp) {
       const p = c.dhcp;
       d.append(champ("Première adresse", p.debut, (v) => { p.debut = v; this.changer(); }, "192.168.1.100"), champ("Dernière adresse", p.fin, (v) => { p.fin = v; this.changer(); }, "192.168.1.150"),
-        champ("Masque", p.masque, (v) => { p.masque = v; this.changer(); }, "255.255.255.0"), champ("Passerelle", p.passerelle, (v) => { p.passerelle = v; this.changer(); }, "192.168.1.1"), champ("DNS", p.dns, (v) => { p.dns = v; this.changer(); }, "192.168.1.53"));
+        champ("Masque", p.masque, (v) => { p.masque = v; this.changer(); }, "255.255.255.0"), champ("Passerelle", p.passerelle, (v) => { p.passerelle = v; this.changer(); }, "192.168.1.1"), champ("DNS", p.dns, (v) => { p.dns = v; this.changer(); }, "192.168.1.53"),
+        champ("Exclusions", (p.exclusions || []).join(", "), (v) => { const l = v.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); if (l.length) p.exclusions = l; else delete p.exclusions; this.changer(); }, "192.168.1.100-192.168.1.109", true));
     }
     this.panneau.append(d);
   }

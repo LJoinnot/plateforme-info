@@ -1,0 +1,206 @@
+{
+ "titre": "📒 Le switch apprend",
+ "enonce": "<p>Un switch neuf vient d'être branché : sa table est vide. A est sur le port p1, B sur p2, C sur p3. Suis les trames une par une.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Pour chaque trame (dans l'ordre), que fait le switch ?",
+   "colonnes": [
+    "Trame",
+    "Destination déjà connue ?",
+    "Envoyée vers",
+    "Ce que le switch apprend"
+   ],
+   "lignes": [
+    [
+     "1. A → B",
+     {
+      "choix": [
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "p3",
+       "tous les ports sauf celui d'arrivée"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "C → p3",
+       "rien de nouveau"
+      ]
+     }
+    ],
+    [
+     "2. B → A",
+     {
+      "choix": [
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "p3",
+       "tous les ports sauf celui d'arrivée"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "C → p3",
+       "rien de nouveau"
+      ]
+     }
+    ],
+    [
+     "3. A → B",
+     {
+      "choix": [
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "p3",
+       "tous les ports sauf celui d'arrivée"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "C → p3",
+       "rien de nouveau"
+      ]
+     }
+    ],
+    [
+     "4. C → A",
+     {
+      "choix": [
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "p3",
+       "tous les ports sauf celui d'arrivée"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "C → p3",
+       "rien de nouveau"
+      ]
+     }
+    ],
+    [
+     "5. A → C",
+     {
+      "choix": [
+       "Oui",
+       "Non"
+      ]
+     },
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "p3",
+       "tous les ports sauf celui d'arrivée"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "C → p3",
+       "rien de nouveau"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "Non",
+     "tous les ports sauf celui d'arrivée",
+     "A → p1"
+    ],
+    [
+     null,
+     "Oui",
+     "p1",
+     "B → p2"
+    ],
+    [
+     null,
+     "Oui",
+     "p2",
+     "rien de nouveau"
+    ],
+    [
+     null,
+     "Oui",
+     "p1",
+     "C → p3"
+    ],
+    [
+     null,
+     "Oui",
+     "p3",
+     "rien de nouveau"
+    ]
+   ],
+   "points": 7,
+   "astuce": "Le switch apprend toujours l'EXPÉDITEUR ; il cherche le DESTINATAIRE dans sa table."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "À quoi sert la table de commutation ?",
+   "choix": [
+    "À envoyer chaque trame seulement sur le port du destinataire",
+    "À donner des adresses IP",
+    "À traduire les noms en adresses"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un hub a-t-il une table de commutation ?",
+   "choix": [
+    "Non : il répète tout sur tous ses ports",
+    "Oui, comme le switch"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

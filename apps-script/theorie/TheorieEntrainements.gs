@@ -11895,6 +11895,132 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "res-02-e1": {
   "titre": "Reconnaître les topologies",
   "module": "res-02",
@@ -12235,6 +12361,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -12680,6 +13054,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -12886,6 +13471,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -13261,6 +14073,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -14006,6 +15055,1254 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
    }
   ]
  }

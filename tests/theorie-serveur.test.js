@@ -30,9 +30,9 @@ const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "m
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
   for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "Réseau"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
 });
-t("56 formatifs et 10 sommatifs privés", () => {
-  assert.strictEqual(Object.keys(FORMATIFS).length, 56);
-  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "sec-eval-s1", "txt-eval-s1"]);
+t("57 formatifs et 11 sommatifs privés", () => {
+  assert.strictEqual(Object.keys(FORMATIFS).length, 57);
+  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "res-eval-s2", "sec-eval-s1", "txt-eval-s1"]);
 });
 for (const [id, ex] of Object.entries(FORMATIFS)) {
   t(`${id} : énoncé public identique au corrigé, sans solution`, () => {
@@ -151,12 +151,38 @@ t("prof : essais supplémentaires accordés sur un formatif du Clavier (et list�
   assert.strictEqual(r.ok, true, r.erreur);
   assert.strictEqual(C.essaisPermis(C.lireConfig(), C.normaliserCode(e3), "cla-01-f1"), avant + 2);
 });
+// ---------------------------------------------------------------------------- Missions budget (réseau, galaxie des 6e)
+// Le serveur recalcule le coût du réseau envoyé (matériel ajouté + câbles au mètre) avant d'inscrire la médaille.
+const fichierRes = path.join(__dirname, ".solutions-reseaux.json");
+if (fs.existsSync(fichierRes)) {
+  const SOLR = JSON.parse(fs.readFileSync(fichierRes, "utf8"));
+  const budgets = [];
+  for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "reseau") budgets.push([exId, x]); });
+  t("missions budget du réseau : au moins une, seuils or < argent", () => {
+    assert.ok(budgets.length >= 1);
+    budgets.forEach(([id, x]) => assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id));
+  });
+  const ingenieur = importer("Budget", "Inès");
+  for (const [exId, x] of budgets) {
+    t(`${exId}/${x.id} : médaille d'or pour le réseau de référence, bronze pour un réseau trop cher, comptée une fois`, () => {
+      const sol = SOLR[exId + "/" + x.id];
+      const r = gas.post({ action: "mission.medaille", code: ingenieur, exId, tache: x.id, reponse: sol });
+      assert.ok(r.ok && r.reussi && r.enregistre && r.medaille === "or" && r.cout <= x.medailles.or, JSON.stringify(r));
+      const cher = JSON.parse(JSON.stringify(sol));
+      cher.appareils.forEach((a) => { if (a.type === "switch") { a.x = 97; a.y = 6; } });
+      const r2 = gas.post({ action: "mission.medaille", code: ingenieur, exId, tache: x.id, reponse: cher });
+      assert.ok(r2.reussi && r2.medaille !== "or" && r2.cout > r.cout, JSON.stringify(r2));
+      const encore = gas.post({ action: "mission.medaille", code: ingenieur, exId, tache: x.id, reponse: sol });
+      assert.deepStrictEqual({ cristaux: encore.gains.cristaux, credits: encore.gains.credits }, { cristaux: 0, credits: 0 }, "rejouer ne rapporte rien de plus");
+    });
+  }
+}
 // ---------------------------------------------------------------------------- Sommatifs
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 for (const [idS, S] of Object.entries(SOMMATIFS)) {
   const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" }[idS.slice(0, 3)];
-  const a = importer("Leroy" + idS.slice(0, 3), "Sam"), b = importer("Noel" + idS.slice(0, 3), "Ana");
+  const a = importer("Leroy" + idS.slice(0, 3) + idS.slice(-1), "Sam"), b = importer("Noel" + idS.slice(0, 3) + idS.slice(-1), "Ana");
   t(`${idS} : pas dans le dépôt, proposé au professeur, 20 points`, () => {
     assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", DOSSIER[idS.slice(0, 3)], idS + ".json")));
     assert.ok(gas.post({ action: "admin.etat", code: prof }).sommatifs.some((x) => x.id === idS));
@@ -209,7 +235,7 @@ if (fs.existsSync(fichierSol)) {
   const SOL = JSON.parse(fs.readFileSync(fichierSol, "utf8"));
   const NIV = ["bronze", "argent", "or"];
   const missions = [];
-  for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles) missions.push([exId, x]); });
+  for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "programme") missions.push([exId, x]); });
   t("missions chronométrées : au moins 9, seuils or < argent, uniquement des programmes avec un monde", () => {
     assert.ok(missions.length >= 9, missions.length + " missions");
     missions.forEach(([id, x]) => { assert.strictEqual(x.type, "programme", id); assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id + "/" + x.id); assert.ok(x.monde && (x.monde.arene || x.monde.espace), id + "/" + x.id); });

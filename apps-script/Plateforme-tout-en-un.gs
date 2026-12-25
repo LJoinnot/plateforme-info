@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-19.2";
+var VERSION_API = "2026-12-25.7";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -9224,7 +9224,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -9851,7 +9851,19 @@ function projetPourCellule(projet) {
         });
         r.ok = total > 0 && bons === total && !enfreintR;
         if (enfreintR) bons = bons / 2;
+        // Mission budget : coût du matériel ajouté et des câbles → médaille (bronze, argent, or)
+        if (r.ok && t.medailles) { var mb = AR.medailleBudget(t, reponse); r.cout = mb.cout; r.medaille = mb.medaille; }
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vr.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "bits": case "rj45": case "chemin": case "tableau": {
+        // Mini-jeux du réseau (cadenas binaire, sertissage, course du paquet, tableaux) : corrigés par AstroRéseau
+        if (!root.AstroReseau) { r.message = "Le moteur du réseau n'est pas chargé."; break; }
+        var j = root.AstroReseau.noterJeu(t, reponse, detail);
+        total = j.total; bons = j.bons; rates = j.rates;
+        r.ok = total > 0 && bons === total;
+        if (t.type === "chemin" && j.cout !== undefined) r.cout = j.cout;
+        if (!r.ok) r.message = j.message || (detail ? "À revoir : " + liste(rates.slice(0, 4)) + (rates.length > 4 ? "…" : "") + "." : (total - bons) + " élément(s) sur " + total + " à revoir.");
         break;
       }
       default:
@@ -9899,12 +9911,13 @@ function projetPourCellule(projet) {
       else if (t.type === "diaporama") propres[t.id] = nettoyerDiaporama(v);
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
+      else if (t.type === "bits" || t.type === "rj45" || t.type === "chemin" || t.type === "tableau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyerJeu(t, v) : [];
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau" };
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {
@@ -11886,7 +11899,10 @@ function projetPourCellule(projet) {
  *
  * Activité « reseau » : { depart: réseau de départ, palette: [types ajoutables], verifs: [vérification] }   réponse : réseau
  *   vérification : { type, message, garde? } ; types : ping, joignables, appareils, relie, etoile, cablesCorrects, ipDans,
- *   config, ipUniques, dhcp, nomResolu, maille, liensActifs.
+ *   config, ipUniques, dhcp, nomResolu, maille, liensActifs, portsCoupes, mdpAdmin, vlanPort, exclue.
+ *   Mission budget : medailles { or, argent } = coûts maximum (crédits) du matériel ajouté et des câbles (au mètre).
+ *
+ * Mini-jeux corrigés ici aussi (bits, rj45, chemin, tableau) : voir noterJeu.
  */
 (function (root) {
   "use strict";
@@ -11945,6 +11961,7 @@ function projetPourCellule(projet) {
     c = c && typeof c === "object" ? c : {};
     if (HOTES[type]) {
       var h = { mode: c.mode === "dhcp" ? "dhcp" : "statique", ip: texte(c.ip, 20), masque: texte(c.masque, 20), passerelle: texte(c.passerelle, 20), dns: texte(c.dns, 20) };
+      if (c.carte === "off") h.carte = "off"; // carte réseau désactivée (panne classique)
       if (type === "serveur") {
         if (c.dhcp && typeof c.dhcp === "object") h.dhcp = nettoyerDhcp(c.dhcp);
         h.annuaire = tableau(c.annuaire).slice(0, 20).map(function (e) { return { nom: texte(e && e.nom, 60).toLowerCase().trim(), ip: texte(e && e.ip, 20) }; }).filter(function (e) { return e.nom; });
@@ -11961,9 +11978,44 @@ function projetPourCellule(projet) {
       if (c.dhcp && typeof c.dhcp === "object") r.dhcp = nettoyerDhcp(c.dhcp);
       return r;
     }
+    if (type === "switch") {
+      // Commutateur administrable : VLAN de chaque port (1 par défaut) ou « trunk » (transporte tous les VLAN),
+      // ports désactivés, mot de passe d'administration, noms des VLAN.
+      var sw = {};
+      if (c.vlan && typeof c.vlan === "object") {
+        var v = {};
+        PORTS["switch"].forEach(function (p) {
+          var x = c.vlan[p];
+          if (x === "trunk") v[p] = "trunk";
+          else if (x !== undefined && x !== null && x !== "") { var n = Math.floor(Number(x)); if (n >= 1 && n <= 4094 && n !== 1) v[p] = n; }
+        });
+        if (Object.keys(v).length) sw.vlan = v;
+      }
+      var coupes = tableau(c.coupes).filter(function (p, k, a) { return PORTS["switch"].indexOf(p) >= 0 && a.indexOf(p) === k; });
+      if (coupes.length) sw.coupes = coupes;
+      if (c.mdp) sw.mdp = texte(c.mdp, 40);
+      if (c.nomsVlan && typeof c.nomsVlan === "object") {
+        var nv = {};
+        Object.keys(c.nomsVlan).slice(0, 10).forEach(function (k) { var n = Math.floor(Number(k)); if (n >= 1 && n <= 4094) nv[n] = texte(c.nomsVlan[k], 20); });
+        if (Object.keys(nv).length) sw.nomsVlan = nv;
+      }
+      return sw;
+    }
     return {};
   }
-  function nettoyerDhcp(d) { return { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) }; }
+  function nettoyerDhcp(d) {
+    var x = { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) };
+    // Exclusions : adresses de l'étendue que le serveur ne distribue jamais (serveurs, imprimantes à adresse fixe) : « 192.168.1.10 » ou « 192.168.1.10-192.168.1.20 »
+    var ex = tableau(d.exclusions).slice(0, 6).map(function (e) { return texte(e, 40).replace(/\s+/g, ""); }).filter(Boolean);
+    if (ex.length) x.exclusions = ex;
+    return x;
+  }
+  function exclu(d, n) {
+    return tableau(d.exclusions).some(function (e) {
+      var morceaux = String(e).split("-"), a = ipVersNombre(morceaux[0]), b = morceaux[1] ? ipVersNombre(morceaux[1]) : a;
+      return a !== null && b !== null && n >= a && n <= b;
+    });
+  }
 
   /** Réseau propre (taille bornée, ports choisis, câbles impossibles retirés). */
   function nettoyer(etat) {
@@ -12009,6 +12061,8 @@ function projetPourCellule(projet) {
   function cableCorrect(r, c) {
     var A = trouverAppareil(r, c.a), B = trouverAppareil(r, c.b);
     if (!A || !B) return { ok: false, raison: "appareil manquant" };
+    var coupe = portCoupe(A, c.pa) ? [A, c.pa] : portCoupe(B, c.pb) ? [B, c.pb] : null;
+    if (coupe) return { ok: false, raison: "le port " + coupe[1] + " de " + coupe[0].nom + " est désactivé" };
     if (c.type === "wifi") return { ok: true };
     if (c.type === "fibre") {
       var eq = function (t) { return t === "switch" || t === "routeur"; };
@@ -12026,18 +12080,92 @@ function projetPourCellule(projet) {
     return null;
   }
 
-  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » reliée → numéro de segment. */
+  function portCoupe(a, p) { return !!a && a.type === "switch" && tableau(a.cfg && a.cfg.coupes).indexOf(p) >= 0; }
+  /** VLAN d'un port de switch : un nombre (1 par défaut) ou « trunk ». */
+  function vlanDe(a, p) { var v = a && a.type === "switch" && a.cfg && a.cfg.vlan ? a.cfg.vlan[p] : undefined; return v === "trunk" ? "trunk" : v ? Number(v) : 1; }
+  function vlansDu(r) {
+    var vs = { 1: 1 };
+    r.appareils.forEach(function (a) { if (a.type === "switch" && a.cfg.vlan) Object.keys(a.cfg.vlan).forEach(function (p) { if (a.cfg.vlan[p] !== "trunk") vs[a.cfg.vlan[p]] = 1; }); });
+    return Object.keys(vs).map(Number);
+  }
+  /**
+   * Graphe de niveau 2 : nœuds « id:port » (et, pour un switch, « id:v10 » = le VLAN 10 dans ce switch, « id:p8#10 » = le
+   * VLAN 10 sur un port trunk). Arêtes : câbles en état de marche + liaisons internes des switchs, hubs et points d'accès.
+   */
+  function grapheNiveau2(r, sauf) {
+    var aretes = [], vlans = null, parId = {};
+    r.appareils.forEach(function (a) { parId[a.id] = a; });
+    function lier(x, y) { aretes.push([x, y]); }
+    function trunk(id, p) { var a = parId[id]; return a && a.type === "switch" && vlanDe(a, p) === "trunk"; }
+    r.appareils.forEach(function (a) {
+      if (!NIVEAU2[a.type] || a.id === sauf) return;
+      var ps = PORTS[a.type];
+      if (a.type === "switch") {
+        vlans = vlans || vlansDu(r);
+        ps.forEach(function (p) {
+          if (portCoupe(a, p)) return;
+          var v = vlanDe(a, p);
+          if (v === "trunk") vlans.forEach(function (x) { lier(a.id + ":" + p + "#" + x, a.id + ":v" + x); });
+          else lier(a.id + ":" + p, a.id + ":v" + v);
+        });
+      } else for (var i = 1; i < ps.length; i++) lier(a.id + ":" + ps[i], a.id + ":" + ps[0]);
+    });
+    r.cables.forEach(function (c) {
+      if (!cableCorrect(r, c).ok) return;
+      var ta = trunk(c.a, c.pa), tb = trunk(c.b, c.pb);
+      if (ta && tb) { vlans = vlans || vlansDu(r); vlans.forEach(function (x) { lier(c.a + ":" + c.pa + "#" + x, c.b + ":" + c.pb + "#" + x); }); }
+      else if (ta) lier(c.a + ":" + c.pa + "#1", c.b + ":" + c.pb);
+      else if (tb) lier(c.a + ":" + c.pa, c.b + ":" + c.pb + "#1");
+      else lier(c.a + ":" + c.pa, c.b + ":" + c.pb);
+    });
+    return aretes;
+  }
+  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » → numéro de segment (les VLAN séparent). */
   function segments(r) {
     var parent = {};
-    function cle(id, p) { return id + ":" + p; }
-    function racine(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function racine(x) { if (!(x in parent)) parent[x] = x; while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
     function unir(x, y) { parent[racine(x)] = racine(y); }
-    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { parent[cle(a.id, p)] = cle(a.id, p); }); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 1; i < ps.length; i++) unir(cle(a.id, ps[i]), cle(a.id, ps[0])); } });
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) unir(cle(c.a, c.pa), cle(c.b, c.pb)); });
+    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { racine(a.id + ":" + p); }); });
+    grapheNiveau2(r).forEach(function (e) { unir(e[0], e[1]); });
     var seg = {};
     Object.keys(parent).forEach(function (k) { seg[k] = racine(k); });
     return seg;
+  }
+  /** Table de commutation d'un switch (une fois que chaque appareil a parlé) : [{ appareil, mac, port, vlan }]. */
+  function tableCommutation(r, swId) {
+    var S = trouverAppareil(r, swId);
+    if (!S || S.type !== "switch") return [];
+    var voisins = {};
+    grapheNiveau2(r, S.id).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
+    var lignes = [], connus = {};
+    var hotes = {};
+    interfaces(r).forEach(function (i) { hotes[i.appareil + ":" + i.port] = i; });
+    var relies = portsRelies(r);
+    PORTS["switch"].forEach(function (p) {
+      var c = relies[S.id + ":" + p];
+      if (!c || portCoupe(S, p)) return;
+      var v = vlanDe(S, p);
+      var autre = c.a === S.id && c.pa === p ? c.b + ":" + c.pb : c.a + ":" + c.pa;
+      var departs = v === "trunk" ? vlansDu(r).map(function (x) { return { cle: grapheTrunkCote(r, c, S.id, x), vlan: x }; }) : [{ cle: autre, vlan: v }];
+      departs.forEach(function (d) {
+        var vu = {}, file = [d.cle];
+        vu[d.cle] = 1;
+        while (file.length) {
+          var x = file.shift();
+          if (hotes[x] && !connus[x]) {
+            connus[x] = 1;
+            lignes.push({ appareil: x.split(":")[0], mac: adresseMac(x.split(":")[0]), port: p, vlan: d.vlan });
+          }
+          (voisins[x] || []).forEach(function (y) { if (!vu[y] && y.split(":")[0] !== S.id) { vu[y] = 1; file.push(y); } });
+        }
+      });
+    });
+    return lignes.sort(function (a, b) { return PORTS["switch"].indexOf(a.port) - PORTS["switch"].indexOf(b.port) || (a.appareil < b.appareil ? -1 : 1); });
+  }
+  function grapheTrunkCote(r, c, swId, v) {
+    var autreId = c.a === swId ? c.b : c.a, autrePort = c.a === swId ? c.pb : c.pa;
+    var A = trouverAppareil(r, autreId);
+    return A && A.type === "switch" && vlanDe(A, autrePort) === "trunk" ? autreId + ":" + autrePort + "#" + v : v === 1 ? autreId + ":" + autrePort : "-";
   }
   function portsRelies(r) {
     var p = {};
@@ -12054,7 +12182,7 @@ function projetPourCellule(projet) {
       if (HOTES[a.type]) {
         var port = a.type === "portable" ? (relies[a.id + ":wifi0"] ? "wifi0" : "eth0") : "eth0";
         var c = a.cfg;
-        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port], seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
+        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port] && c.carte !== "off", carteOff: c.carte === "off", seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
         if (c.mode === "dhcp") hotesDhcp.push(i);
         else { i.ip = ipVersNombre(c.ip); i.bits = bitsMasque(c.masque); i.passerelle = ipVersNombre(c.passerelle); i.dns = ipVersNombre(c.dns); if (i.ip === null || i.bits === null) i.ip = null; }
         res.push(i);
@@ -12076,13 +12204,13 @@ function projetPourCellule(projet) {
       var debut = ipVersNombre(d.debut), fin = ipVersNombre(d.fin), b = bitsMasque(d.masque);
       if (debut === null || fin === null || b === null || fin < debut) return;
       var segs = res.filter(function (i) { return i.appareil === a.id && i.ip !== null && i.relie && (a.type !== "routeur" || memeReseau(i.ip, debut, i.bits)); }).map(function (i) { return i.seg; });
-      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id });
+      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id, d: d });
     });
     hotesDhcp.sort(function (x, y) { return x.appareil < y.appareil ? -1 : 1; });
     hotesDhcp.forEach(function (i) {
       var f = i.relie ? fournisseurs.filter(function (x) { return x.seg === i.seg; })[0] : null;
       if (f) {
-        while (f.suivant <= f.fin && res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; })) f.suivant++;
+        while (f.suivant <= f.fin && (exclu(f.d, f.suivant) || res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; }))) f.suivant++;
         if (f.suivant <= f.fin) { i.ip = f.suivant++; i.bits = f.bits; i.passerelle = f.passerelle; i.dns = f.dns; i.dhcp = f.par; return; }
       }
       // Pas de serveur DHCP joignable : adresse automatique privée (169.254.x.y), comme un vrai ordinateur
@@ -12100,9 +12228,7 @@ function projetPourCellule(projet) {
   function cheminNiveau2(r, deId, dePort, versId, versPort) {
     var depart = deId + ":" + dePort, but = versId + ":" + versPort;
     var voisins = {};
-    function lier(x, y) { (voisins[x] = voisins[x] || []).push(y); (voisins[y] = voisins[y] || []).push(x); }
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) lier(c.a + ":" + c.pa, c.b + ":" + c.pb); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) lier(a.id + ":" + ps[i], a.id + ":" + ps[j]); } });
+    grapheNiveau2(r).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
     var prec = {}, file = [depart];
     prec[depart] = null;
     while (file.length) {
@@ -12250,7 +12376,7 @@ function projetPourCellule(projet) {
     var r = propre(etat), a = trouverAppareil(r, id), i = a && interfaceHote(r, a.id);
     if (!a || !HOTES[a.type]) return { lignes: ["Commande disponible sur un PC, un portable ou un serveur."] };
     var l = ["Configuration IP", "", "Carte " + (i.port === "wifi0" ? "réseau sans fil Wi-Fi" : "Ethernet") + " :"];
-    if (!i.relie) { l.push("  Statut du média. . . . : Média déconnecté"); return { lignes: l }; }
+    if (!i.relie) { l.push("  Statut du média. . . . : " + (i.carteOff ? "Carte réseau désactivée" : "Média déconnecté")); return { lignes: l }; }
     if (tout) l.push("  DHCP activé. . . . . . : " + (a.cfg.mode === "dhcp" ? "Oui" : "Non"));
     if (i.ip === null) { l.push("  (aucune adresse IP valide)"); return { lignes: l }; }
     l.push("  Adresse IPv4 . . . . . : " + nombreVersIp(i.ip) + (i.apipa ? " (adresse automatique, aucun serveur DHCP trouvé)" : ""));
@@ -12349,9 +12475,152 @@ function projetPourCellule(projet) {
         return its.filter(function (z) { return z.ip !== null; }).every(function (z) { var k = z.ip; if (vues[k]) return false; vues[k] = 1; return true; });
       }
       case "dhcp": A = trouverAppareil(r, v.appareil); i = A && interfaceHote(r, A.id); return !!i && !!i.dhcp;
+      case "portsCoupes": { // ports libres du switch désactivés (sécurité : personne ne s'y branche en douce)
+        A = trouverAppareil(r, v.appareil);
+        if (!A || A.type !== "switch") return false;
+        var utilises = {};
+        r.cables.forEach(function (c) { if (c.a === A.id) utilises[c.pa] = 1; if (c.b === A.id) utilises[c.pb] = 1; });
+        return PORTS["switch"].every(function (p) { return utilises[p] || portCoupe(A, p); });
+      }
+      case "mdpAdmin": { A = trouverAppareil(r, v.appareil); var m = A && A.cfg && A.cfg.mdp || ""; return m.length >= (v.min || 8) && /[0-9]/.test(m) && /[a-zA-Z]/.test(m) && !/^(admin|password|motdepasse|123)/i.test(m); }
+      case "vlanPort": { A = trouverAppareil(r, v.appareil); return !!A && A.type === "switch" && String(vlanDe(A, v.port)) === String(v.vlan); }
+      case "exclue": { // l'adresse ne sera jamais distribuée par le serveur DHCP
+        A = trouverAppareil(r, v.appareil); var dd = A && A.cfg && A.cfg.dhcp, nn = ipVersNombre(v.ip);
+        if (!dd || nn === null) return false;
+        var de = ipVersNombre(dd.debut), fi = ipVersNombre(dd.fin);
+        return de === null || fi === null || nn < de || nn > fi || exclu(dd, nn);
+      }
       case "nomResolu": A = trouverAppareil(r, v.de); i = A && interfaceHote(r, A.id); return !!i && i.ip !== null && resoudre(r, i, v.nom).ok;
     }
     return false;
+  }
+
+
+  // ================================================================================== budget et médailles
+  // Mission budget : le matériel ajouté coûte des crédits, les câbles se paient au mètre (le plan fait 50 m de large).
+  // Placer un switch au bon endroit fait donc baisser la facture : médaille d'or, d'argent ou de bronze.
+  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150 };
+  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0 };
+  function longueur(r, c) {
+    var a = trouverAppareil(r, c.a), b = trouverAppareil(r, c.b);
+    if (!a || !b) return 0;
+    var dx = (a.x - b.x) * 0.5, dy = (a.y - b.y) * 0.28;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function factureDe(etat) {
+    var r = propre(etat), cout = 0;
+    r.appareils.forEach(function (a) { cout += PRIX[a.type] || 0; });
+    r.cables.forEach(function (c) { cout += Math.ceil(longueur(r, c)) * (PRIX_METRE[c.type] || 0); });
+    return cout;
+  }
+  /** Coût de ce que l'élève a ajouté ou tiré (en crédits) par rapport au réseau de départ. */
+  function cout(t, etat) { return Math.max(0, factureDe(etat) - factureDe(t.depart || {})); }
+  /** Médaille d'une mission budget réussie : t.medailles = { or: coût maxi, argent: coût maxi } ; sinon bronze. */
+  function medailleBudget(t, etat) {
+    var c = cout(t, etat), m = t.medailles || {};
+    return { cout: c, medaille: c <= m.or ? "or" : c <= m.argent ? "argent" : "bronze" };
+  }
+
+  // ================================================================================== mini-jeux du réseau
+  // bits    : { cibles: [172, "/26", …], n: 8, et: [[a, b]] }   réponse : ["10101100", …] (une serrure par cible ; « et » : a ET b)
+  // rj45    : { extremites: ["T568B", "T568A"] }          réponse : [[8 couleurs], [8 couleurs]]
+  // chemin  : { noeuds: [{ id, nom, x, y }], liens: [[a, b, coût]], de, vers, pannes: [[a, b]] }   réponse : [ids]
+  // tableau : { colonnes, lignes: [[cellule]], solution: [[réponses]] } ; cellule : texte fixe, null (à écrire)
+  //           ou { choix: [...] } (liste) ; réponse : [[textes]]
+  var COULEURS = { bo: "blanc-orange", o: "orange", bv: "blanc-vert", b: "bleu", bb: "blanc-bleu", v: "vert", bm: "blanc-marron", m: "marron" };
+  var NORMES = { T568B: ["bo", "o", "bv", "b", "bb", "v", "bm", "m"], T568A: ["bv", "v", "bo", "b", "bb", "o", "bm", "m"] };
+  function valeurCible(c, n) {
+    if (typeof c === "string" && c.charAt(0) === "/") { var k = Number(c.slice(1)), s = ""; for (var i = 0; i < n; i++) s += i < k ? "1" : "0"; return s; }
+    return binaire(Number(c), n);
+  }
+  function plusCourt(t, chemin) {
+    // Dijkstra sur le graphe (liens en panne retirés) : coût du meilleur chemin de t.de à t.vers
+    var enPanne = function (a, b) { return tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); };
+    var dist = {}, fait = {}, prec = {};
+    tableau(t.noeuds).forEach(function (n) { dist[n.id] = Infinity; });
+    dist[t.de] = 0;
+    for (;;) {
+      var u = null;
+      Object.keys(dist).forEach(function (k) { if (!fait[k] && dist[k] < Infinity && (u === null || dist[k] < dist[u])) u = k; });
+      if (u === null) break;
+      fait[u] = true;
+      tableau(t.liens).forEach(function (l) {
+        if (enPanne(l[0], l[1])) return;
+        var w = l[0] === u ? l[1] : l[1] === u ? l[0] : null;
+        if (w !== null && dist[u] + (Number(l[2]) || 1) < dist[w]) { dist[w] = dist[u] + (Number(l[2]) || 1); prec[w] = u; }
+      });
+    }
+    if (chemin) { var c = [], k = t.vers; if (dist[k] === Infinity) return []; while (k !== undefined) { c.unshift(k); k = prec[k]; } return c; }
+    return dist[t.vers];
+  }
+  function lienEntre(t, a, b) {
+    var enPanne = tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); });
+    if (enPanne) return null;
+    return tableau(t.liens).filter(function (l) { return (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a); })[0] || null;
+  }
+  /** Coût d'un chemin (ou un message s'il n'est pas valable). */
+  function evaluerChemin(t, chemin) {
+    var c = tableau(chemin);
+    if (!c.length) return { erreur: "Tu n'as encore choisi aucun chemin." };
+    if (c[0] !== t.de) return { erreur: "Le chemin doit partir de " + nomNoeud(t, t.de) + "." };
+    var total = 0;
+    for (var k = 1; k < c.length; k++) {
+      if (c.indexOf(c[k]) !== k) return { erreur: "Le paquet repasse par " + nomNoeud(t, c[k]) + " : il tourne en rond." };
+      var l = lienEntre(t, c[k - 1], c[k]);
+      if (!l) return { erreur: "Pas de liaison en état de marche entre " + nomNoeud(t, c[k - 1]) + " et " + nomNoeud(t, c[k]) + "." };
+      total += Number(l[2]) || 1;
+    }
+    if (c[c.length - 1] !== t.vers) return { erreur: "Le chemin n'arrive pas encore à " + nomNoeud(t, t.vers) + "." };
+    return { cout: total };
+  }
+  function nomNoeud(t, id) { var n = tableau(t.noeuds).filter(function (x) { return x.id === id; })[0]; return n ? n.nom || n.id : String(id); }
+  function normaliserCase(v) { return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, "").replace(/[’']/g, "'").replace(/,/g, "."); }
+
+  /** Correction d'un mini-jeu : { total, bons, rates: [textes], message? }. */
+  function noterJeu(t, rep, detail) {
+    var out = { total: 0, bons: 0, rates: [] };
+    if (t.type === "bits") {
+      var n = Number(t.n) || 8;
+      tableau(t.cibles).forEach(function (c, k) {
+        out.total++;
+        var donne = String(tableau(rep)[k] == null ? "" : tableau(rep)[k]);
+        var attendu = t.et && t.et[k] ? binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : valeurCible(c, n);
+        if (donne === attendu) out.bons++; else out.rates.push("serrure " + (k + 1) + (detail ? " (" + c + ")" : ""));
+      });
+    } else if (t.type === "rj45") {
+      tableau(t.extremites).forEach(function (norme, k) {
+        var attendu = NORMES[norme] || [], donne = tableau(tableau(rep)[k]), faux = 0;
+        attendu.forEach(function (x, b) { out.total++; if (donne[b] === x) out.bons++; else faux++; });
+        if (faux) out.rates.push((tableau(t.extremites).length > 1 ? "prise " + (k + 1) + " : " : "") + faux + " fil" + (faux > 1 ? "s" : "") + " mal placé" + (faux > 1 ? "s" : ""));
+      });
+    } else if (t.type === "chemin") {
+      var e = evaluerChemin(t, rep), best = plusCourt(t);
+      out.total = 2;
+      if (e.erreur) { out.message = e.erreur; out.rates.push(e.erreur); }
+      else if (e.cout > best) { out.bons = 1; out.message = "Ton chemin arrive bien, mais il coûte " + e.cout + " : il existe un chemin plus court" + (detail ? " (coût " + best + ")" : "") + "."; out.rates.push(out.message); }
+      else out.bons = 2;
+      out.cout = e.cout;
+    } else if (t.type === "tableau") {
+      var sol = tableau(t.solution);
+      tableau(t.lignes).forEach(function (ligne, i) {
+        tableau(ligne).forEach(function (cel, j) {
+          var s = tableau(sol[i])[j];
+          if (s === null || s === undefined || (typeof cel === "string")) return;
+          out.total++;
+          var donne = normaliserCase(tableau(tableau(rep)[i])[j]);
+          var ok = !!donne && (tableau(s).length ? tableau(s) : [s]).some(function (x) { return normaliserCase(x) === donne; });
+          if (ok) out.bons++; else out.rates.push((t.lignes[i][0] && typeof t.lignes[i][0] === "string" ? "« " + t.lignes[i][0] + " »" : "ligne " + (i + 1)) + ", " + (tableau(t.colonnes)[j] || "colonne " + (j + 1)));
+        });
+      });
+    }
+    return out;
+  }
+  function nettoyerJeu(t, v) {
+    if (t.type === "chemin") return tableau(v).slice(0, 40).map(function (x) { return texte(x, 20); });
+    if (t.type === "rj45") return tableau(v).slice(0, 2).map(function (x) { return tableau(x).slice(0, 8).map(function (c) { return COULEURS[c] ? c : null; }); });
+    if (t.type === "bits") return tableau(v).slice(0, 12).map(function (x) { return String(x == null ? "" : x).replace(/[^01]/g, "").slice(0, 32); });
+    if (t.type === "tableau") return tableau(v).slice(0, 30).map(function (l) { return tableau(l).slice(0, 10).map(function (x) { return texte(x, 60); }); });
+    return null;
   }
 
   /** Correction d'une activité « reseau » : { vide, resultats: [{ ok, garde, message }] } */
@@ -12374,6 +12643,9 @@ function projetPourCellule(projet) {
     resoudreNom: function (etat, id, nom) { var r = propre(etat), i = interfaceHote(r, id); return i ? resoudre(r, i, nom) : { ok: false }; },
     ipVersNombre: ipVersNombre, nombreVersIp: nombreVersIp, bitsMasque: bitsMasque, masqueTexte: masqueTexte, reseauDe: reseauDe, diffusionDe: diffusionDe,
     nbHotes: nbHotes, lireCidr: lireCidr, classePrivee: classePrivee, binaire: binaire, ipBinaire: ipBinaire,
+    tableCommutation: function (etat, id) { return tableCommutation(propre(etat), id); }, vlanDe: vlanDe,
+    cout: cout, facture: factureDe, medailleBudget: medailleBudget, PRIX: PRIX, PRIX_METRE: PRIX_METRE, longueur: function (etat, c) { return longueur(propre(etat), c); },
+    noterJeu: noterJeu, nettoyerJeu: nettoyerJeu, plusCourt: plusCourt, meilleurChemin: function (t) { return plusCourt(t, true); }, evaluerChemin: evaluerChemin, valeurCible: valeurCible, COULEURS: COULEURS, NORMES: NORMES,
     PORTS: PORTS, NOMS_TYPES: NOMS_TYPES, NOMS_CABLES: NOMS_CABLES, HOTES: HOTES, liste: liste,
   };
   root.AstroReseau = AstroReseau;
@@ -24279,6 +24551,132 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "res-02-e1": {
   "titre": "Reconnaître les topologies",
   "module": "res-02",
@@ -24619,6 +25017,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -25064,6 +25710,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -25270,6 +26127,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -25645,6 +26729,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -26390,6 +27711,1254 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
    }
   ]
  }
@@ -27691,7 +30260,9 @@ SERIES_CARTES.push(
   {"id": "res-bases", "app": "res", "module": "res-01", "nom": "Les bases du réseau", "icone": "🌐", "legendaire": "res-arpanet"},
   {"id": "res-topologies", "app": "res", "module": "res-02", "nom": "Topologies et supports", "icone": "🕸️", "legendaire": "res-cables-sous-marins"},
   {"id": "res-adresses", "app": "res", "module": "res-03", "nom": "Bits et adresses", "icone": "🔢", "legendaire": "res-ipv4-epuise"},
-  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"}
+  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"},
+  {"id": "res-commutation", "app": "res", "module": "res-05", "nom": "Câbles et commutation", "icone": "🔌", "legendaire": "res-ethernet"},
+  {"id": "res-vlan", "app": "res", "module": "res-07", "nom": "VLAN et administration", "icone": "🧩", "legendaire": "res-8021q"}
 );
 CARTES.push(
   { id: "res-lan", app: "res", serie: "res-bases", rarete: "commune", nom: "Le réseau local", icone: "🏠",
@@ -27789,7 +30360,55 @@ CARTES.push(
   { id: "res-web", app: "res", serie: "res-services", rarete: "legendaire", nom: "La naissance du Web", icone: "🕸️",
     theorie: "En 1989, au laboratoire européen de physique près de Genève, Tim Berners-Lee propose le Web : des pages reliées par des liens, avec HTTP et HTML. Le premier site ouvre en 1991.",
     exemple: { etapes: ["1989 : l'idée", "HTTP + HTML", "1991 : le premier site"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) }
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) },
+  { id: "res-carte-reseau", app: "res", serie: "res-commutation", rarete: "commune", nom: "La carte réseau", icone: "🪪",
+    theorie: "La carte réseau relie l'appareil au réseau. Elle a une adresse MAC gravée en usine et des réglages IP : adresse, masque, passerelle, DNS. Désactivée par erreur ? « Média déconnecté ».",
+    exemple: { etapes: ["Adresse MAC", "IP, masque, passerelle, DNS", "Activée ou désactivée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où lire l'adresse MAC et les réglages IP d'un PC ?", ["ipconfig /all", "ping", "tracert"], [0])]) },
+  { id: "res-t568b", app: "res", serie: "res-commutation", rarete: "commune", nom: "La norme T568B", icone: "🌈",
+    theorie: "Dans une prise RJ45 en T568B : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron. Les deux bouts pareils : câble droit.",
+    exemple: { etapes: ["8 fils, 4 paires", "T568B aux deux bouts", "= câble droit"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets les 4 premiers fils de la norme T568B dans l'ordre.", ["blanc-orange", "orange", "blanc-vert", "bleu"], [2, 0, 3, 1])]) },
+  { id: "res-cable-croise", app: "res", serie: "res-commutation", rarete: "peu-commune", nom: "Le câble croisé", icone: "✖️",
+    theorie: "Un bout en T568B, l'autre en T568A : les paires orange et verte sont croisées. Il relie deux appareils de la même famille : PC ↔ PC, switch ↔ switch.",
+    exemple: { etapes: ["T568B ↔ T568A", "Même famille", "PC ↔ PC, switch ↔ switch"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Droit ou croisé ?", ["Droit", "Croisé"], [["PC ↔ switch", 0], ["Switch ↔ switch", 1], ["PC ↔ PC", 1]])]) },
+  { id: "res-table-mac", app: "res", serie: "res-commutation", rarete: "rare", nom: "La table de commutation", icone: "📒",
+    theorie: "Le switch apprend l'adresse MAC de chaque expéditeur et le port où elle se trouve. Destinataire connu : un seul port. Inconnu : tous les ports sauf celui d'arrivée.",
+    exemple: { etapes: ["Il apprend l'expéditeur", "Il cherche le destinataire", "Inconnu : inondation"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le destinataire n'est pas encore dans la table. Le switch envoie la trame…", ["sur tous les ports sauf celui d'arrivée", "nulle part", "seulement au routeur"], [0])]) },
+  { id: "res-boole", app: "res", serie: "res-commutation", rarete: "epique", nom: "Le ET logique", icone: "🧮",
+    theorie: "Algèbre de Boole : 1 ET 1 = 1, sinon 0. Adresse IP ET masque = adresse du réseau. Exemple : 77 ET 192 = 64, donc 192.168.5.77/26 est dans le réseau 192.168.5.64.",
+    exemple: { etapes: ["1 ET 1 = 1", "Sinon 0", "IP ET masque = réseau"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien vaut 200 ET 240 ?", 192, "")]) },
+  { id: "res-ethernet", app: "res", serie: "res-commutation", rarete: "legendaire", nom: "La naissance d'Ethernet", icone: "⚡",
+    theorie: "Le 22 mai 1973, en Californie, Robert Metcalfe décrit dans une note un réseau local par câble : Ethernet. Cinquante ans plus tard, presque tous les réseaux câblés l'utilisent encore.",
+    exemple: { etapes: ["1973", "Une simple note", "Toujours là aujourd'hui"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("En quelle année Ethernet a-t-il été décrit pour la première fois ?", ["1973", "1995", "2007"], [0])]) },
+  { id: "res-vlan-def", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le VLAN", icone: "🧩",
+    theorie: "Un VLAN découpe un switch en plusieurs réseaux locaux séparés. Même numéro de VLAN = même réseau ; deux VLAN différents ne se parlent pas sans routeur.",
+    exemple: { etapes: ["Un numéro par port", "Même VLAN = même réseau", "Sinon : routeur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Deux PC sur le même switch, VLAN 10 et VLAN 20 : se joignent-ils sans routeur ?", ["Non", "Oui"], [0])]) },
+  { id: "res-trunk", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le port trunk", icone: "🚇",
+    theorie: "Un port trunk transporte tous les VLAN d'un switch à l'autre. Chaque trame y porte une étiquette de 4 octets avec le numéro de son VLAN.",
+    exemple: { etapes: ["Entre deux switchs", "Tous les VLAN", "Étiquette 802.1Q"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Port d'accès ou trunk ?", ["Accès", "Trunk"], [["Le port d'un PC", 0], ["Le lien entre deux étages", 1], ["Le port d'une imprimante", 0]])]) },
+  { id: "res-admin", app: "res", serie: "res-vlan", rarete: "peu-commune", nom: "Le commutateur administrable", icone: "🛠️",
+    theorie: "Il se règle par une page web ou une console : VLAN des ports, trunk, ports coupés, mot de passe, table de commutation. Un switch de base, lui, ne se règle pas.",
+    exemple: { etapes: ["VLAN et trunk", "Ports coupés", "Mot de passe"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["VLAN par port", "Séparer les services"], ["Port coupé", "Bloquer un branchement sauvage"], ["Mot de passe", "Protéger la configuration"]])]) },
+  { id: "res-ports-coupes", app: "res", serie: "res-vlan", rarete: "rare", nom: "Les ports coupés", icone: "🚫",
+    theorie: "Un port libre et actif, c'est une porte ouverte : n'importe qui peut y brancher un PC. On désactive les ports inutilisés dans l'administration du switch.",
+    exemple: { etapes: ["Port libre = porte ouverte", "On le désactive", "On le réactive au besoin"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faire des ports inutilisés d'un switch administrable ?", ["Les désactiver", "Les mettre en trunk", "Rien"], [0])]) },
+  { id: "res-vlan-routeur", app: "res", serie: "res-vlan", rarete: "epique", nom: "Relier les VLAN", icone: "🔁",
+    theorie: "Deux VLAN = deux réseaux IP. Pour qu'ils échangent, il faut un routeur avec une interface dans chaque VLAN : c'est la passerelle de ce VLAN.",
+    exemple: { etapes: ["Deux VLAN, deux réseaux", "Un routeur", "Une interface par VLAN"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel équipement permet à deux VLAN de communiquer ?", ["Un routeur", "Un hub", "Un câble croisé"], [0])]) },
+  { id: "res-8021q", app: "res", serie: "res-vlan", rarete: "legendaire", nom: "La norme des VLAN", icone: "📜",
+    theorie: "En 1998, les ingénieurs des réseaux adoptent la norme 802.1Q : une étiquette de 4 octets dans chaque trame, avec un numéro de VLAN de 1 à 4094. Les switchs de toutes les marques se comprennent enfin.",
+    exemple: { etapes: ["1998", "Étiquette de 4 octets", "VLAN 1 à 4094"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de numéros de VLAN utilisables va de 1 à 4094 ?", 4094, "")]) }
 );
 
 
@@ -27885,8 +30504,10 @@ function corrigerTheorie(taches, reponses, opts) {
 
 function exigerCorrigeTheorie(ex) {
   var champs = TheorieEngine.champsSolution();
-  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse).
-  var manque = ex.taches.some(function (t) { return !t.type || (t.type !== "frappe" && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
+  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse). Les mini-jeux du
+  // réseau (bits, rj45, chemin) se corrigent par le calcul (valeur des bits, norme de câblage, plus court chemin).
+  var SANS_CORRIGE = { frappe: 1, bits: 1, rj45: 1, chemin: 1 };
+  var manque = ex.taches.some(function (t) { return !t.type || (!SANS_CORRIGE[t.type] && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
   if (manque) throw new ErreurUtilisateur("Les corrigés de cet exercice ne sont pas encore dans le classeur : préviens ton professeur (onglet « … - Corrigés » du module).");
 }
 
@@ -27962,18 +30583,19 @@ function actionTheorieEntrainementValider(req) {
   });
 }
 
-// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms) :
+// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms)
+// et missions budget du réseau (tâches « reseau » avec medailles = { or, argent } en crédits) :
 // le serveur REJOUE le programme (temps virtuel : le résultat ne dépend pas du PC) avant d'inscrire la médaille au profil
 // de l'Académie. Chaque niveau (bronze, argent, or) rapporte une seule fois ; aucun effet sur les notes.
 function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && x.type === "programme" && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {
