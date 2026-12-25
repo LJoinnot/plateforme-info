@@ -27,7 +27,7 @@ const PLANETES = {
   unity: { nom: "Chantier Orbital", palette: ["#ecfccb", "#a3e635", "#4d7c0f", "#1a2e05"], motif: "blocs", anneau: "#fb923c" },
   // Galaxie des 6e
   reseau: { nom: "Nébuleuse Réseau", palette: ["#e0f2fe", "#38bdf8", "#0369a1", "#082f49"], motif: "lignes", anneau: "#a78bfa" },
-  poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs" },
+  poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs", anneau: "#f59e0b" },
   "projet-6e": { nom: "Station Projet", palette: ["#dcfce7", "#4ade80", "#15803d", "#052e16"], motif: "continents" },
 };
 const GRIS = ["#cbd5e1", "#64748b", "#334155", "#111827"];

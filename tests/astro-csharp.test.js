@@ -137,6 +137,40 @@ test("verifier : sortie, variable, fonction, structure", () => {
   assert.ok(v([{ type: "variable", nom: "notes", typ: "int[]", valeur: [1, 2] }, { type: "structure", contient: "for" }, { type: "structure", contient: "while", max: 0 }], "int[] notes = new int[2]; for (int i = 0; i < 2; i++) notes[i] = i + 1;").ok);
   assert.ok(v([{ type: "variable", nom: "p", typ: "double", valeur: 0.3 }], "double p = 0.1 + 0.2;").ok);
 });
+
+// ---------------------------------------------------------------- Option « objets » (planète POO des 6e). Résultats vérifiés avec le vrai compilateur C# (.NET 8).
+const O = { objets: true };
+const sortieO = (c) => { const m = Cs.executer(c, O); assert.ok(!m.erreur, m.erreur && m.erreur.texte()); return m.lignesSortie().filter((l) => l); };
+const codesO = (c) => new Cs.Machine(c, O).erreurs.map((e) => e.code);
+const ROBOT = "class Robot { public string Nom { get; } public int X { get; protected set; } private int vie = 100; public static int Nombre; public Robot(string nom) { Nom = nom; Nombre++; } public virtual void Avancer(int n) { X += n; } public void Subir(int d) { vie = Math.Max(0, vie - d); } public int Vie { get { return vie; } } }";
+test("objets : références, attributs, méthodes, constructeurs, static", () => {
+  assert.deepStrictEqual(sortieO('Robot a = new Robot("R2"); Robot b = a; Robot c = new Robot("Bip"); b.Avancer(3); c.Subir(130); Console.WriteLine($"{a.X} {c.X} {a == b} {c.Vie} {Robot.Nombre}"); ' + ROBOT), ["3 0 True 0 2"]);
+  assert.strictEqual(Cs.executer("Robot r = null; r.Avancer(1); " + ROBOT, O).erreur.nom || /NullReference/.test(Cs.executer("Robot r = null; r.Avancer(1); " + ROBOT, O).erreur.texte()) && "NullReferenceException", "NullReferenceException");
+});
+test("objets : erreurs de compilation", () => {
+  for (const [c, attendu] of [["Robot r = new Robot();", "CS7036"], ['new Robot("a").vie = 3;', "CS0122"], ['new Robot("a").X = 3;', "CS0272"], ['new Robot("a").Nom = "b";', "CS0200"], ['new Robot("a").Tirer();', "CS1061"], ["Robot.Avancer(2);", "CS0120"], ["Robto r = null;", "CS0246"]]) assert.strictEqual(codesO(c + "\n" + ROBOT)[0], attendu, c);
+  assert.ok(codesO("abstract class F { public abstract int A(); } class C : F { }").includes("CS0534"));
+  assert.deepStrictEqual(new Cs.Machine("class A { }", {}).erreurs.map((e) => e.code).slice(0, 1).length, 1, "sans l'option, le C# des 5e refuse toujours");
+});
+test("objets : héritage, polymorphisme, interface, enum, listes, dictionnaires", () => {
+  assert.deepStrictEqual(sortieO('List<Robot> l = new List<Robot> { new Robot("a"), new Fusee("b") }; foreach (Robot r in l) r.Avancer(2); Console.WriteLine($"{l[0].X} {l[1].X} {l[1] is Fusee} {l.Count}"); class Fusee : Robot { public Fusee(string n) : base(n) { } public override void Avancer(int n) { base.Avancer(n * 3); } } ' + ROBOT), ["2 6 True 2"]);
+  assert.deepStrictEqual(sortieO('Dictionary<string, int> d = new Dictionary<string, int>(); d["a"] = 1; d["a"] += 4; Console.WriteLine($"{d["a"]} {d.ContainsKey("b")} {(int)E.B} {E.B}"); IDire x = new P(); x.Dire(); enum E { A, B } interface IDire { void Dire(); } class P : IDire { public void Dire() { Console.WriteLine("ok"); } }'), ["5 False 1 B", "ok"]);
+});
+test("objets : mémoire (pas à pas) et diagramme de classes", () => {
+  const m = Cs.executer('Robot a = new Robot("R2");\nRobot b = a;\nb.Subir(30);\n' + ROBOT, { objets: true, trace: true }), f = m.etapes[m.etapes.length - 1];
+  assert.strictEqual(f.tas.length, 1); assert.deepStrictEqual(f.vars.map((v) => v.v), [{ ref: 1, c: "Robot" }, { ref: 1, c: "Robot" }]);
+  assert.deepStrictEqual(f.tas[0].champs.find((c) => c[0] === "vie").slice(1), ["70", "private"]);
+  const d = Cs.diagramme(m).find((t) => t.nom === "Robot");
+  assert.ok(d.attributs.some((a) => a.nom === "vie" && a.acces === "private") && d.methodes.some((x) => x.ctor) && d.methodes.some((x) => x.nom === "Avancer" && x.virt));
+});
+test("objets : verifier (classe, test, refus, arène)", () => {
+  const v = (verifs, code, plus) => Cs.verifier({ objets: true, verifs, ...plus }, { code }, { detail: true });
+  assert.ok(v([{ type: "classe", nom: "Robot", membres: [{ g: "champ", nom: "vie", t: "int", acces: "private" }, { g: "propriete", nom: "Nom", t: "string", ecriture: "aucune" }, { g: "constructeur", params: ["string"] }] }, { type: "test", code: 'Robot r = new Robot("z"); r.Avancer(4); Console.WriteLine(r.X);', attendu: ["4"] }, { type: "refus", code: 'new Robot("z").vie = 1;' }], ROBOT).ok, "une classe seule se corrige sans programme principal");
+  assert.match(v([{ type: "classe", nom: "Robot", membres: [{ g: "methode", nom: "Avance", params: ["int"] }] }], ROBOT).message, /tu as écrit « Avancer »/);
+  const arene = { largeur: 6, hauteur: 2, roles: { Robot: { nom: "Nom" } }, decor: [{ x: 2, y: 0, i: "💎", r: "cristal" }, { x: 5, y: 0, i: "☄️", r: "mur" }, { x: 4, y: 0, i: "🏁", r: "but" }] };
+  const A = (c) => v([{ type: "arene", message: "x" }], 'Robot r = new Robot("z");\n' + c + "\nclass Robot { public string Nom; public int X; public int Y; public Robot(string n) { Nom = n; } }", { arene });
+  assert.ok(A("r.X = 4;").ok, "le cristal est ramassé au passage"); assert.match(A("r.X = 3;").message, /personne n'est sur/); assert.match(A("r.X = 5; r.X = 4;").message, /percute/); assert.match(A("r.Y = 1; r.X = 4; r.Y = 0;").message, /ramasser/); assert.match(A("r.X = 9;").message, /percute|sort/);
+});
 test("compatible avec Apps Script : pas de champ de classe, de ?. ni de littéral 10n", () => {
   const s = require("fs").readFileSync(require.resolve("../modules/programmation/js/moteur/astro-csharp.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.ok(!/\?\.[a-zA-Z(\[]/.test(s.replace(/"[^"]*"/g, '""')) && !/[^\w"]\d+n\b/.test(s.replace(/"[^"]*"/g, '""')));

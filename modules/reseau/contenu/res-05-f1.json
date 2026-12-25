@@ -153,6 +153,63 @@
     ]
    },
    "points": 6
+  },
+  {
+   "id": "j1",
+   "type": "rj45",
+   "consigne": "Sertis un câble croisé : prise 1 en T568B, prise 2 en T568A.",
+   "extremites": [
+    "T568B",
+    "T568A"
+   ],
+   "points": 2
+  },
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Le switch vient de démarrer (table vide). A est sur p1, B sur p2. Que fait-il ?",
+   "colonnes": [
+    "Trame",
+    "Envoyée vers",
+    "Ce qu'il apprend"
+   ],
+   "lignes": [
+    [
+     "1. A → B",
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "tous les ports sauf p1"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "rien"
+      ]
+     }
+    ],
+    [
+     "2. B → A",
+     {
+      "choix": [
+       "p1",
+       "p2",
+       "tous les ports sauf p2"
+      ]
+     },
+     {
+      "choix": [
+       "A → p1",
+       "B → p2",
+       "rien"
+      ]
+     }
+    ]
+   ],
+   "points": 2
   }
  ]
 }

@@ -115,12 +115,12 @@
    "consigne": "Que veut dire null ?",
    "choix": [
     "Le nombre 0",
-    "Aucun objet au bout de la référence",
     "Un texte vide",
+    "Aucun objet au bout de la référence",
     "Une erreur de compilation"
    ],
    "bonnes": [
-    1
+    2
    ],
    "points": 1
   }

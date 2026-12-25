@@ -97,7 +97,7 @@
     }
    ],
    "points": 3,
-   "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nwhile (a.Energie > 0 && b.Energie > 0)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+   "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
    "astuce": "Math.Max(0, Energie - degats) garde le plus grand des deux.",
    "objets": true,
    "arene": {

@@ -1,0 +1,38 @@
+{
+ "titre": "Formatif : le distributeur de la base",
+ "enonce": "<p>Une petite application complète à partir d'un cahier des charges.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Boisson : constructeur Boisson(string nom, int prix, int stock) ; Nom et Prix en lecture seule ; Stock lu partout mais modifié seulement par la classe ; Servir() retire une unité et renvoie true, ou renvoie false si le stock est vide.",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "// Écris la classe Boisson\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Distributeur, qui utilise la classe Boisson donnée : Ajouter(Boisson b) ; Inserer(int montant), qui augmente le Credit ; Acheter(string nom), qui renvoie « Voici : <nom> », « Crédit insuffisant », « Épuisé » ou « Inconnu ». Le crédit ne baisse que si la boisson est servie. Vérifie dans cet ordre : inconnu, crédit, stock.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "class Boisson\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public int Stock { get; private set; }\n    public Boisson(string nom, int prix, int stock) { Nom = nom; Prix = prix; Stock = stock; }\n    public bool Servir()\n    {\n        if (Stock == 0) return false;\n        Stock--;\n        return true;\n    }\n}\n\n// Écris la classe Distributeur\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Par quoi commence-t-on un projet ?",
+   "choix": [
+    "Écrire tout le code d'un coup",
+    "Lire le cahier des charges et repérer les classes",
+    "Choisir les couleurs",
+    "Écrire le mode d'emploi"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

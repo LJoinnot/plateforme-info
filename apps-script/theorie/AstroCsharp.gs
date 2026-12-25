@@ -1,6 +1,6 @@
 // AstroCsharp.gs — COPIE AUTOMATIQUE de modules/programmation/js/moteur/astro-csharp.js (ne pas modifier ici : lancer node tools/sync-engine.js)
 /*
- * astro-csharp.js — Moteur C# de la planète C# (galaxie des 5e) : compilateur et exécution d'un sous-ensemble de C#.
+ * astro-csharp.js — Moteur C# des planètes C# (galaxie des 5e) et POO (galaxie des 6e) : compilateur et exécution d'un sous-ensemble de C#.
  * Écrit pour la plateforme, sans dépendance ; le même fichier tourne dans le navigateur (atelier) et dans Apps Script
  * (AstroCsharp.gs, copie automatique : node tools/sync-engine.js).
  *
@@ -12,6 +12,11 @@
  * méthodes (void ou avec retour, surcharge, valeurs par défaut, ref, out), fonctions locales, champs statiques ;
  * Console, Math, Convert, Random, Array, string, char, Thread.Sleep.
  * Pas de classes d'objets, de listes ni de LINQ (hors programme des 5e) : un message le dit clairement.
+ *
+ * Option « objets » (planète POO des 6e) : classes, attributs, propriétés, constructeurs, private / protected / public, static, readonly,
+ * enum, héritage, virtual / override / abstract, interfaces, is / as, List<T>, Dictionary<K, V>, exceptions personnelles.
+ * Section « Objets » plus bas. Pas de LINQ, de lambda, de types génériques personnels ni de struct.
+ *   .types : description des classes (diagramme de classes) ; .etapes[i].tas : objets en mémoire (pas à pas) ; .images : arène animée.
  *
  * Culture : français de Belgique, comme sur les PC des élèves. Dans le CODE : 3.5 ; à l'ÉCRAN et au CLAVIER : 3,5.
  *
@@ -27,6 +32,10 @@
  *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
  *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
  *   { type: "sansErreur", scenario? }
+ *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
+ *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
+ *   { type: "refus", code, erreurs: ["CS0122"…] }                  « code » ne doit PAS compiler avec les classes de l'élève (ex. attribut privé)
+ *   { type: "arene", scenario? }                                   mission de tache.arene réussie : voir bilanArene
  */
 (function (root) {
   "use strict";
@@ -57,6 +66,8 @@
     return meilleur;
   }
   function vide() { return Object.create(null); }
+  /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
+  var REG = null;
 
   // =====================================================================================================
   // Découpage en jetons
@@ -185,11 +196,12 @@
   var TYPES_BASE = ensemble("int long float double decimal bool char string");
   var TYPES_ABSENTS = ensemble("byte sbyte short ushort uint ulong object");
   var ALIAS = vide(); ALIAS.String = "string"; ALIAS.Int32 = "int"; ALIAS.Int64 = "long"; ALIAS.Double = "double"; ALIAS.Single = "float"; ALIAS.Decimal = "decimal"; ALIAS.Boolean = "bool"; ALIAS.Char = "char";
-  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException");
+  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException ArgumentNullException ArgumentOutOfRangeException InvalidOperationException InvalidCastException NullReferenceException KeyNotFoundException NotImplementedException");
   var HORS_PROGRAMME = vide(); HORS_PROGRAMME.List = HORS_PROGRAMME.ArrayList = "une liste"; HORS_PROGRAMME.Dictionary = "un dictionnaire"; HORS_PROGRAMME.Stack = "une pile"; HORS_PROGRAMME.Queue = "une file"; HORS_PROGRAMME.HashSet = "un ensemble"; HORS_PROGRAMME.Tuple = "un tuple";
   var MODIFS = ensemble("public private internal protected static readonly sealed abstract virtual override unsafe extern");
 
-  function Analyseur(jetons) { this.t = jetons; this.p = 0; }
+  /** opts (planète POO) : { types } = noms des classes, interfaces et enum déclarés dans le programme. */
+  function Analyseur(jetons, opts) { this.t = jetons; this.p = 0; this.opts = opts || null; this.objets = !!opts; this.types = opts ? opts.types : vide(); }
   Analyseur.prototype = {
     j: function (k) { return this.t[Math.min(this.p + (k || 0), this.t.length - 1)]; },
     est: function (v, k) { var x = this.j(k); return (x.k === "op" || x.k === "mot") && x.v === v; },
@@ -225,11 +237,13 @@
       else if (x.k === "id") {
         if (x.v === "System" && this.est(".", k + 1)) { k += 2; x = this.j(k); if (x.k !== "id") return null; }
         b = ALIAS[x.v] || x.v;
+        if (this.objets && GENERIQUES[x.v] && this.est("<", k + 1)) return this.voirGenerique(k);
         if (HORS_PROGRAMME[x.v] && this.est("<", k + 1)) return { t: b, k: k + 1, hors: x };
       } else return null;
       k++;
       if (this.est("?", k)) { // string? : accepté ; int? : hors programme
         if (b === "string" && !this.est("[", k + 1)) k++;
+        else if (this.objets && x.k === "id" && this.apresPoint(k + 1)) k++; // Robot? r : référence qui peut valoir null
         else if (x.k === "mot" && this.estId(undefined, k + 1) && (this.est("=", k + 2) || this.est(";", k + 2))) return { t: b, k: k + 1, nullable: x };
       }
       var cr = this.crochetsType(k);
@@ -246,10 +260,13 @@
       if (r.hors) throw this.err("ATELIER", "« " + r.hors.v + " » (" + HORS_PROGRAMME[r.hors.v] + ") n'est pas au programme de cette planète", "Utilise un tableau : int[] nombres = new int[10];", r.hors);
       if (r.nullable) throw this.err("ATELIER", "Les types « " + r.t + "? » ne sont pas disponibles dans cet atelier", "Enlève le point d'interrogation.", r.nullable);
       var b = r.t.replace(/\[.*$/, "");
+      if (this.objets && r.bases) { var self = this; r.bases.forEach(function (x) { self.controlerType({ t: x.t }, x.j); }); return; }
+      if (this.objets && (this.types[b] || b === "object")) return;
+      if (this.objets && GENERIQUES[b]) throw this.err("CS0305", "L'utilisation du type générique '" + b + "' requiert " + (b === "List" ? "un argument de type" : "deux arguments de type"), b === "List" ? "Précise ce que contient la liste : List<int>, List<Robot>…" : "Dictionary<string, int>", j);
       if (TYPES_ABSENTS[b]) throw this.err("ATELIER", "Le type « " + b + " » n'est pas disponible dans cet atelier", "Utilise int (entiers), long (très grands entiers) ou double (nombres à virgule).", j);
       if (!TYPES_BASE[b] && !TYPES_AUTRES[b] && b !== "var" && b !== "void") {
-        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var"));
-        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
+        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var", Object.keys(this.types)));
+        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", !p && this.objets ? "Aucune classe ne porte ce nom : écris-la, ou vérifie l'orthographe." : p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
       }
     },
     // --- programme ---------------------------------------------------------
@@ -272,6 +289,7 @@
         }
         var k = 0; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) k++;
         if (this.est("class", k) || this.est("struct", k) || this.est("enum", k) || this.est("interface", k)) {
+          if (this.objets && !this.est("struct", k)) { var mc = {}; for (; k > 0; k--) mc[this.t[this.p++].v] = 1; prog.classes.push(this.typeObjet(mc)); continue; }
           if (!this.est("class", k)) throw this.err("ATELIER", "« " + this.j(k).v + " » n'est pas au programme de cette planète", "", this.j(k));
           this.p += k; prog.classes.push(this.classe()); continue;
         }
@@ -303,8 +321,8 @@
       this.attendre("}"); this.prendre(";");
       return c;
     },
-    finMethode: function (t, nm, mods) {
-      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: [], corps: null };
+    finParams: function () { // ( … ) d'une méthode ou d'un constructeur
+      var l = [];
       this.attendre("(");
       if (!this.est(")")) do {
         var mode = "";
@@ -313,10 +331,16 @@
         if (this.estId() && (this.est(",", 1) || this.est(")", 1))) throw this.err("CS1001", "Identificateur attendu", "Chaque paramètre a un type ET un nom : int " + this.j().v + ".", this.j(1));
         var pt = this.type(), pn = this.nom(), def = null;
         if (this.prendre("=")) def = this.expr();
-        m.params.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
+        l.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
       } while (this.prendre(","));
       this.attendre(")");
+      return l;
+    },
+    finMethode: function (t, nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: this.finParams(), corps: null };
       if (this.prendre("=>")) { var e = this.expr(); m.corps = { k: "bloc", l: nm.l, corps: [t === "void" ? { k: "expr", e: e, l: e.l } : { k: "return", e: e, l: e.l, j: e.j }], fin: nm.l }; this.attendre(";"); return m; }
+      if (mods.sansCorps && this.prendre(";")) return m; // méthode abstraite ou d'interface
+      if (mods.sansCorps && this.est("{")) throw this.err("CS0500", "'" + nm.v + "(…)' ne peut pas déclarer un corps, car elle est marquée abstract", "Une méthode abstraite se termine par un point-virgule : chaque classe dérivée écrira la sienne.", nm);
       if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Pas de point-virgule après la ligne de titre d'une méthode : le code vient juste après, entre { et }.");
       m.corps = this.bloc();
       return m;
@@ -389,7 +413,7 @@
         }
         case "case": case "default": throw this.err("CS1003", "Erreur de syntaxe, 'switch' attendu", "« " + x.v + " » s'écrit seulement à l'intérieur d'un switch.");
         case "goto": throw this.err("ATELIER", "goto n'est pas disponible (et c'est mieux ainsi !)", "Utilise une boucle ou une méthode.");
-        case "class": case "struct": case "enum": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
+        case "class": case "struct": case "enum": case "interface": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
       }
       if (this.estDeclaration()) { s = this.declaration(); if (s.k !== "fonction") this.attendre(";"); return s; }
       s = this.instrExpr(); this.attendre(";"); return s;
@@ -417,7 +441,7 @@
     },
     instrExpr: function () {
       var j = this.j(), e = this.expr();
-      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k)) {
+      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k === "siNonNul" ? e.suite.k : e.k)) {
         var conseil = e.k === "bin" && e.op === "==" ? "== compare deux valeurs. Pour ranger une valeur dans une variable, utilise un seul =." : e.k === "membre" ? "Il manque peut-être les parenthèses : " + (e.o.nom ? e.o.nom + "." : "") + e.nom + "();" : "Cette ligne calcule quelque chose mais n'en fait rien : range le résultat dans une variable ou affiche-le.";
         throw this.err("CS0201", "Seules les expressions d'assignation, d'appel, d'incrémentation et de décrémentation peuvent être utilisées comme instruction", conseil, j);
       }
@@ -446,6 +470,10 @@
       if (this.estId("not")) { this.p++; return { k: "non", a: this.motifSimple() }; }
       if (this.estId("_")) { this.p++; return { k: "tout" }; }
       if (this.est("<") || this.est(">") || this.est("<=") || this.est(">=")) { this.p++; return { k: "rel", op: j.v, e: this.binaire(8), j: j }; }
+      if (this.objets) {
+        var r = (j.k === "mot" && TYPES_BASE[j.v] && !this.est(".", 1)) || (j.k === "id" && (GENERIQUES[j.v] || this.types[j.v] || /Exception$/.test(j.v)) && !this.est(".", 1)) ? this.voirType(0) : null;
+        if (r) { this.controlerType(r, j); this.p += r.k; var mt = { k: "type", t: r.t, j: j, nom: null }; if (this.estId() && !this.estId("and") && !this.estId("or") && !this.estId("when")) { mt.jn = this.nom(); mt.nom = mt.jn.v; } return mt; }
+      }
       return { k: "val", e: this.binaire(8), j: j };
     },
     essai: function () {
@@ -476,7 +504,7 @@
       if (this.est("?")) { var j = this.t[this.p++], a = this.expr(); if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "L'opérateur conditionnel s'écrit : condition ? siVrai : siFaux."); return { k: "cond", c: c, a: a, b: this.expr(), l: c.l, j: j }; }
       return c;
     },
-    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
+    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is", "as"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
     binaire: function (n) {
       if (n >= this.NIVEAUX.length) return this.unaire();
       var g = this.binaire(n + 1), ops = this.NIVEAUX[n];
@@ -486,6 +514,7 @@
         else if ((x.k === "op" || x.k === "mot") && ops.indexOf(x.v) >= 0) op = x.v;
         if (!op) return g;
         this.p++;
+        if (op === "as") { if (!this.objets) throw this.err("ATELIER", "« as » sert aux objets : c'est au programme des 6e", "", x); g = { k: "as", e: g, t: this.type(), l: g.l, j: x }; continue; }
         if (op === "is") { g = { k: "is", e: g, m: this.motif(), l: g.l, j: x }; continue; }
         g = { k: "bin", op: op, g: g, d: this.binaire(n + 1), l: x.l, j: x };
       }
@@ -503,6 +532,10 @@
         var p0 = this.p; this.p++; var r = this.voirType(0);
         if (r && this.est(")", r.k)) { var t = this.type(); this.attendre(")"); return { k: "cast", t: t, e: this.unaire(), l: x.l, j: x }; }
         this.p = p0;
+      }
+      if (this.objets && this.est("(") && this.j(1).k === "id" && (this.types[this.j(1).v] || GENERIQUES[this.j(1).v] || /Exception$/.test(this.j(1).v))) { // (Robot)objet
+        var rc = this.voirType(1), ap = rc && rc.t && this.est(")", rc.k) ? this.j(rc.k + 1) : null;
+        if (ap && (/^(id|int|str|interp|char|double)$/.test(ap.k) || ap.v === "(" || (ap.k === "mot" && /^(this|base|new|true|false|null|int|long|double|float|decimal|bool|char|string)$/.test(ap.v)))) { this.p++; var tc = this.type(); this.attendre(")"); return { k: "cast", t: tc, e: this.unaire(), l: x.l, j: x }; }
       }
       return this.suffixe(this.primaire());
     },
@@ -525,6 +558,7 @@
       for (;;) {
         var x = this.j();
         if (this.est(".")) { this.p++; var n = this.nom(); e = { k: "membre", o: e, nom: n.v, l: n.l, j: n }; }
+        else if (this.objets && this.est("?") && this.est(".", 1) && this.j(1).c === x.f) { this.p++; var tempo = { k: "tempo", pile: [], j: x }; e = { k: "siNonNul", o: e, tempo: tempo, suite: this.suffixe(tempo), l: x.l, j: x }; }
         else if (this.est("(")) { this.p++; e = { k: "appel", f: e, args: this.args(")"), l: x.l, j: e.j || x }; }
         else if (this.est("[")) { this.p++; if (this.est("]")) throw this.err("CS0443", "Erreur de syntaxe ; valeur attendue", "Entre les crochets, donne l'indice de la case : t[0]."); e = { k: "index", o: e, i: this.args("]"), l: x.l, j: x }; }
         else if (this.est("++") || this.est("--")) { this.p++; e = { k: "incdec", op: x.v, avant: false, e: e, l: x.l, j: x }; }
@@ -544,22 +578,25 @@
         case "int": case "long": case "double": case "float": case "decimal": case "char": this.p++; return { k: "lit", t: x.k, v: x.v, l: x.l, j: x };
         case "str": this.p++; return { k: "lit", t: "string", v: x.v, l: x.l, j: x };
         case "interp":
-          this.p++;
+          this.p++; var self = this;
           return { k: "interp", l: x.l, j: x, parties: x.parties.map(function (p) {
             if (p.jetons === undefined) return p;
-            var a = new Analyseur(p.jetons), e = a.expr();
+            var a = new Analyseur(p.jetons, self.opts), e = a.expr();
             if (a.j().k !== "fin") throw a.err("CS8361", "Un caractère est en trop dans les accolades du texte interpolé", "Entre { et }, écris une seule variable ou un seul calcul (un ? : se met entre parenthèses).");
             return { e: e, align: p.align, format: p.format };
           }) };
         case "id":
           this.p++;
-          if (HORS_PROGRAMME[x.v] && this.est("<")) this.controlerType({ hors: x });
+          if (this.objets && x.v === "nameof" && this.est("(")) { this.p++; var no = this.expr(); this.attendre(")"); return { k: "lit", t: "string", v: no.nom || "", l: x.l, j: x }; }
+          if (HORS_PROGRAMME[x.v] && this.est("<") && !(this.objets && GENERIQUES[x.v])) this.controlerType({ hors: x });
           return { k: "nom", nom: x.v, l: x.l, j: x };
         case "mot":
           if (x.v === "true" || x.v === "false") { this.p++; return { k: "lit", t: "bool", v: x.v === "true", l: x.l, j: x }; }
           if (x.v === "null") { this.p++; return { k: "lit", t: "null", v: null, l: x.l, j: x }; }
           if (TYPES_BASE[x.v] && this.est(".", 1)) { this.p++; return { k: "nom", nom: x.v, l: x.l, j: x }; }
           if (x.v === "new") return this.nouveau();
+          if (this.objets && x.v === "this") { this.p++; return { k: "this", l: x.l, j: x }; }
+          if (this.objets && x.v === "base") { this.p++; if (!this.est(".")) throw this.err("CS0175", "L'utilisation du mot clé 'base' n'est pas valide dans ce contexte", "base s'utilise avec un point : base.Methode()."); return { k: "base", l: x.l, j: x }; }
           if (x.v === "this" || x.v === "base") throw this.err("ATELIER", "« " + x.v + " » sert aux objets : c'est au programme des 6e", "");
           if (TYPES_BASE[x.v]) throw this.err("CS1525", "Terme '" + x.v + "' non valide dans l'expression", "Un type ne s'écrit que quand on crée la variable. Ensuite, on utilise juste son nom.");
           break;
@@ -572,15 +609,23 @@
     },
     nouveau: function () {
       var j = this.attendre("new"), e = { k: "nouveau", l: j.l, j: j, t: null, dims: null, init: null, args: null };
-      if (this.prendre("(")) { e.args = this.args(")"); return e; }
+      if (this.prendre("(")) { e.args = this.args(")"); if (this.objets && this.est("{")) e.contenu = this.contenuObjet(); return e; }
       if (this.est("[")) { // new[] { … }
         var cr = this.crochetsType(0); if (!cr.txt) throw this.err("CS1031", "Type attendu", "new int[5]"); this.p += cr.k; e.deduit = cr.txt; e.init = this.accolades(); return e;
       }
       var jt = this.j(), r = this.voirType(0);
       if (!r) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "");
       if (r.hors) this.controlerType(r, jt);
+      if (this.objets && (r.bases || this.types[r.t] || r.t === "object") && !this.est("[", r.k)) { // new Robot(…) { … }, new List<Robot> { … }
+        this.controlerType(r, jt); this.p += r.k; e.t = r.t; e.jt = jt;
+        if (estTab(r.t)) { if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "new Robot[5]"); e.init = this.accolades(); return e; }
+        if (this.prendre("(")) e.args = this.args(")");
+        else if (!this.est("{")) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "new " + r.t + "()");
+        e.args = e.args || []; if (this.est("{")) e.contenu = this.contenuObjet();
+        return e;
+      }
       var base = r.t.replace(/\[.*$/, "");
-      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base]) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
+      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base] && !this.objets) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
       this.controlerType({ t: base }, jt);
       this.p += r.k;
       if (r.t !== base) { e.t = r.t; if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "Donne la taille : new int[5], ou les valeurs : new int[] { 1, 2, 3 }."); e.init = this.accolades(); return e; }
@@ -595,7 +640,134 @@
       throw this.err("CS1526", "Une expression new exige () ou [] après le type", base === "Random" ? "new Random()" : "new " + base + "[5]");
     },
   };
-  function analyser(source) { return new Analyseur(decouper(source)).programme(); }
+
+  // --- Objets (planète POO) : classes, interfaces, enum, listes -------------------------------------------
+  var GENERIQUES = ensemble("List Dictionary KeyValuePair");
+  function nomsTypes(jetons, types) { // classes, interfaces et enum déclarés (utilisables avant leur déclaration)
+    types = types || vide();
+    jetons.forEach(function (x, i) { if (x.k === "mot" && /^(class|interface|enum)$/.test(x.v) && jetons[i + 1] && jetons[i + 1].k === "id") types[jetons[i + 1].v] = 1; });
+    return types;
+  }
+  var AnalyseObjets = {
+    /** Après un « ? » de type (Robot? r) : le mot suivant est-il bien le nom déclaré, et pas la suite de « test ? a : b » ? */
+    apresPoint: function (k) {
+      if (this.est("[", k) || this.est(">", k) || this.est(")", k)) return this.dansMembre || this.est(">", k);
+      return this.estId(undefined, k) && (this.est("=", k + 1) || this.est(";", k + 1) || this.est(",", k + 1) || this.est(")", k + 1) || this.est("in", k + 1) || (this.dansMembre && (this.est("(", k + 1) || this.est("{", k + 1) || this.est("=>", k + 1))));
+    },
+    voirGenerique: function (k) { // List<T>, Dictionary<K, V>
+      var x = this.j(k), nb = x.v === "List" ? 1 : 2, args = [], bases = [], q = k + 2;
+      for (;;) {
+        var jt = this.j(q), r = this.voirType(q); if (!r || r.hors || r.nullable) return r && (r.hors || r.nullable) ? r : null;
+        args.push(r.t); bases = bases.concat(r.bases || [{ t: r.t, j: jt }]); q = r.k;
+        if (this.est(",", q)) { q++; continue; }
+        break;
+      }
+      if (!this.est(">", q) || args.length !== nb) return null;
+      q++; if (this.est("?", q) && this.apresPoint(q + 1)) q++;
+      var cr = this.crochetsType(q); return { t: x.v + "<" + args.join(",") + ">" + cr.txt, k: cr.k, bases: bases };
+    },
+    contenuObjet: function () { // { Nom = "R2", X = 3 } ou { a, b } ou { ["clé"] = valeur } ou { { "clé", valeur } }
+      var o = this.attendre("{"), l = []; l.j = o;
+      while (!this.est("}")) {
+        if (this.j().k === "fin") this.attendre("}");
+        if (this.estId() && this.est("=", 1)) { var n = this.nom(); this.p++; l.push({ nom: n.v, j: n, e: this.valeurInitiale() }); }
+        else if (this.est("[")) { this.p++; var c = this.expr(); this.attendre("]"); this.attendre("="); l.push({ cle: c, e: this.expr() }); }
+        else if (this.est("{")) { var a = this.accolades(); l.push({ els: a.els, j: a.j }); }
+        else l.push({ els: [this.expr()], j: this.j() });
+        if (!this.prendre(",")) break;
+      }
+      this.attendre("}"); return l;
+    },
+    typeObjet: function (mods) {
+      var g = this.t[this.p++].v, n = this.nom(), c = { genre: g, nom: n.v, l: n.l, j: n, mods: mods, bases: [], methodes: [], champs: [], props: [], ctors: [], valeurs: [] };
+      if (this.est("<")) throw this.err("ATELIER", "Écrire ses propres types génériques n'est pas au programme de cette planète", "");
+      if (this.est("(")) throw this.err("ATELIER", "Le constructeur principal « class " + c.nom + "(…) » n'est pas disponible dans cet atelier", "Écris le constructeur à l'intérieur de la classe : public " + c.nom + "(…) { … }");
+      if (this.prendre(":")) do { var jb = this.j(), rb = this.voirType(0); if (g !== "enum" && (!rb || rb.bases)) throw this.err("ATELIER", "Ce type ne peut pas servir de base ici", "Après les deux-points : le nom d'une classe ou d'une interface.", jb); this.p += rb.k; c.bases.push({ v: rb.t, j: jb }); } while (this.prendre(","));
+      if (this.est(";")) throw this.err("CS1514", "'{' attendue", "Pas de point-virgule après le nom : le contenu vient entre { et }.");
+      this.attendre("{");
+      if (g === "enum") {
+        while (!this.est("}")) { var v = this.nom(); c.valeurs.push({ nom: v.v, j: v, e: this.prendre("=") ? this.expr() : null }); if (!this.prendre(",")) break; }
+        this.attendre("}"); this.prendre(";"); return c;
+      }
+      while (!this.est("}")) { if (this.j().k === "fin") this.attendre("}"); this.membre(c); }
+      this.attendre("}"); this.prendre(";");
+      return c;
+    },
+    membre: function (c) {
+      var debut = this.j(), mods = {};
+      while (this.j().k === "mot" && (MODIFS[this.j().v] || this.j().v === "const" || (this.j().v === "new" && !this.est("(", 1)))) { var mo = this.t[this.p++]; if (mods[mo.v]) throw this.err("CS1004", "Modificateur '" + mo.v + "' en double", "", mo); mods[mo.v] = 1; }
+      var x = this.j();
+      if (this.est("class") || this.est("enum") || this.est("interface") || this.est("struct")) throw this.err("ATELIER", "Un type déclaré à l'intérieur d'une classe n'est pas disponible dans cet atelier", "Place « " + x.v + " " + (this.j(1).v || "") + " » en dehors de la classe " + c.nom + ".");
+      if (this.est("~")) throw this.err("ATELIER", "Les destructeurs ne sont pas au programme de cette planète", "La mémoire est libérée toute seule.");
+      if (x.k === "id" && this.est("(", 1)) {
+        if (x.v !== c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", proche(x.v, [c.nom]) ? "Un constructeur porte exactement le nom de la classe : " + c.nom + "." : "Écris le type avant le nom : void " + x.v + "(…). Seul le constructeur n'en a pas, et il s'appelle " + c.nom + ".");
+        if (c.genre === "interface") throw this.err("CS0526", "Les interfaces ne peuvent pas contenir de constructeurs", "");
+        this.p++; c.ctors.push(this.constructeur(x, mods)); return;
+      }
+      if ((x.k === "mot" && /^(for|foreach|while|if|do|switch|return|try|break|this|base)$/.test(x.v)) || (x.k === "id" && (this.est(".", 1) || this.est("=", 1))) || (x.k === "op" && x.v !== "[")) throw this.err("CS1519", "Jeton '" + x.v + "' non valide dans une déclaration de membre de classe", x.k === "op" ? "Vérifie les accolades et les points-virgules juste avant." : "Une instruction doit être dans une méthode ou un constructeur. Vérifie aussi que tu n'as pas fermé une accolade trop tôt.");
+      this.dansMembre = true; var jt = this.j(), t = this.type(); this.dansMembre = false;
+      if (this.est("this") || this.estId("operator")) throw this.err("ATELIER", "Les indexeurs et les opérateurs personnels ne sont pas au programme de cette planète", "");
+      if (this.est("(") && t === c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", "", jt);
+      var nm = this.nom();
+      if (nm.v === c.nom) throw this.err("CS0542", "'" + nm.v + "' : les noms de membres ne peuvent pas être identiques à leur type englobant", this.est("(") ? "Un constructeur n'a PAS de type de retour : enlève « " + t + " »." : "Choisis un autre nom que celui de la classe.", nm);
+      if (this.est("(")) {
+        mods.sansCorps = !!mods["abstract"] || c.genre === "interface";
+        var m = this.finMethode(t, nm, mods); m.mods = mods; c.methodes.push(m); return;
+      }
+      if (t === "void") throw this.err("CS0670", "Le champ ne peut pas avoir un type void", "void est réservé aux méthodes : void " + nm.v + "().", jt);
+      if (this.est("{") || this.est("=>")) { c.props.push(this.propriete(t, nm, mods, c)); return; }
+      if (c.genre === "interface") throw this.err("CS0525", "Les interfaces ne peuvent pas contenir de champs d'instance", "Écris une propriété : " + t + " " + nm.v + " { get; }");
+      if (mods["virtual"] || mods["override"] || mods["abstract"]) throw this.err("CS0106", "Le modificateur '" + (mods["virtual"] ? "virtual" : mods["override"] ? "override" : "abstract") + "' n'est pas valide pour cet élément", "Un attribut simple ne se redéfinit pas ; une propriété ou une méthode, oui.", debut);
+      for (;;) {
+        if (this.est("[")) throw this.err("CS0650", "Déclarateur de tableau incorrect", "En C#, les crochets vont avec le type : " + t + "[] " + nm.v + ";");
+        c.champs.push({ t: t, nom: nm.v, j: nm, ini: this.prendre("=") ? this.valeurInitiale() : null, stat: !!mods["static"] || !!mods["const"], cst: !!mods["const"], ro: !!mods["readonly"], mods: mods });
+        if (!this.prendre(",")) break; nm = this.nom();
+      }
+      this.attendre(";");
+    },
+    constructeur: function (nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: "void", mods: mods, stat: !!mods["static"], ctor: true, params: [], init: null };
+      if (mods["static"]) throw this.err("ATELIER", "Les constructeurs statiques ne sont pas au programme de cette planète", "Donne la valeur de départ directement à l'attribut static.", nm);
+      var f = this.finParams(); m.params = f;
+      if (this.prendre(":")) {
+        var q = this.j(); if (!this.est("base") && !this.est("this")) throw this.err("CS1018", "Mot clé 'this' ou 'base' attendu", ": base(…) appelle le constructeur de la classe mère.");
+        this.p++; this.attendre("("); m.init = { sorte: q.v, j: q, l: q.l, args: this.args(")") };
+      }
+      if (this.prendre("=>")) { var e = this.instrExpr(); this.attendre(";"); m.corps = { k: "bloc", l: nm.l, corps: [e], fin: nm.l }; }
+      else { if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Le code du constructeur vient entre { et }."); m.corps = this.bloc(); }
+      return m;
+    },
+    propriete: function (t, nm, mods, c) {
+      var p = { t: t, nom: nm.v, j: nm, mods: mods, stat: !!mods["static"], get: null, set: null, ini: null }, abstrait = !!mods["abstract"] || c.genre === "interface";
+      if (this.prendre("=>")) { var e = this.expr(); this.attendre(";"); p.get = { j: nm, mods: {}, corps: { k: "bloc", l: nm.l, corps: [{ k: "return", e: e, l: e.l || nm.l, j: e.j }], fin: nm.l } }; return p; }
+      this.attendre("{");
+      while (!this.est("}")) {
+        var ma = {}; while (this.j().k === "mot" && MODIFS[this.j().v]) ma[this.t[this.p++].v] = 1;
+        var a = this.j();
+        if (!this.estId("get") && !this.estId("set") && !this.estId("init")) { if (a.k === "fin") this.attendre("}"); throw this.err("CS1014", "Accesseur get ou set attendu", "Une propriété s'écrit : " + t + " " + nm.v + " { get; set; }. Pour une méthode, ajoute des parenthèses après le nom."); }
+        this.p++; var ac = { j: a, mods: ma, corps: null, init: a.v === "init" }, cle = a.v === "get" ? "get" : "set";
+        if (p[cle]) throw this.err("CS1007", "Accesseur de propriété déjà défini", "", a);
+        if (this.prendre("=>")) { var ex = cle === "get" ? this.expr() : this.instrExpr(); ac.corps = { k: "bloc", l: a.l, corps: [cle === "get" ? { k: "return", e: ex, l: a.l, j: ex.j } : ex], fin: a.l }; this.attendre(";"); }
+        else if (this.est("{")) ac.corps = this.bloc();
+        else this.attendre(";");
+        p[cle] = ac;
+      }
+      this.attendre("}");
+      if (this.est("=")) { this.p++; p.ini = this.valeurInitiale(); this.attendre(";"); }
+      if (!p.get && !p.set) throw this.err("CS0548", "'" + nm.v + "' : la propriété doit avoir au moins un accesseur", "{ get; set; }", nm);
+      p.auto = !abstrait && !(p.get && p.get.corps) && !(p.set && p.set.corps); p.abstrait = abstrait;
+      if (abstrait && ((p.get && p.get.corps) || (p.set && p.set.corps))) throw this.err("CS0500", "'" + nm.v + "' ne peut pas déclarer un corps, car elle est abstraite", "", nm);
+      if (p.auto && !p.get) throw this.err("CS8051", "Les propriétés implémentées automatiquement doivent avoir des accesseurs get", "{ get; set; } ou { get; private set; }", nm);
+      if (!p.auto && !abstrait && ((p.get && !p.get.corps) || (p.set && !p.set.corps))) throw this.err("CS0501", "'" + nm.v + "." + (p.get && !p.get.corps ? "get" : "set") + "' doit déclarer un corps, car il n'est pas marqué abstract", "Si tu écris le code de get, écris aussi celui de set (et l'inverse).", (p.get && !p.get.corps ? p.get : p.set).j);
+      return p;
+    },
+  };
+  Object.keys(AnalyseObjets).forEach(function (k) { Analyseur.prototype[k] = AnalyseObjets[k]; });
+
+  function analyser(source, opts) {
+    var jetons = decouper(source); if (!opts) return new Analyseur(jetons).programme();
+    return new Analyseur(jetons, { types: nomsTypes(jetons, opts.types) }).programme();
+  }
 
   // =====================================================================================================
   // Valeurs : nombres, decimal, textes (culture fr-BE)
@@ -663,6 +835,7 @@
       case "string": case "null": case "ConsoleColor": case "erreur": case "?": return function (v) { return v === null || v === undefined ? "" : String(v); };
       case "Exception": return function (v) { return "System." + v.nom + ": " + v.message; };
     }
+    if (REG) { var to = texteObjet(t); if (to) return to; }
     var crochet = t.indexOf("["), aff = "System." + (crochet > 0 ? (NOMS_NET[t.slice(0, crochet)] || t.slice(0, crochet)) + t.slice(crochet) : t);
     return function (v) { return v === null ? "" : aff; };
   }
@@ -732,16 +905,17 @@
   }
 
   function Tableau(el, dims, a) { this.el = el; this.d = dims; this.a = a; }
-  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : null; }
+  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : estEnum(t) ? 0 : null; }
   function estTab(t) { return t.charAt(t.length - 1) === "]"; }
-  function elem(t) { var a = t.indexOf("["), b = t.indexOf("]"); return t.slice(0, a) + t.slice(b + 1); }
-  function rang(t) { return t.indexOf("]") - t.indexOf("["); }
-  function tabDe(t) { var a = t.indexOf("["); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
+  function crochetDe(t) { return t.indexOf("[", t.lastIndexOf(">") + 1); } // List<int[]>[] : le crochet après le >
+  function elem(t) { var a = crochetDe(t), b = t.indexOf("]", a); return t.slice(0, a) + t.slice(b + 1); }
+  function rang(t) { var a = crochetDe(t); return t.indexOf("]", a) - a; }
+  function tabDe(t) { var a = crochetDe(t); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
   function horsLimites(i, t, d) {
     var n = t.d[d];
     return new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "Indice " + i + " demandé" + (t.d.length > 1 ? (d === 0 ? " pour la ligne" : d === 1 ? " pour la colonne" : "") : "") + ", mais " + (n ? "les indices vont de 0 à " + (n - 1) : "le tableau est vide") + ".");
   }
-  function nulRef() { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
+  function nulRef(objet) { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", objet || REG ? "Ce qui est à gauche du point vaut null : aucun objet n'y est rangé. Crée-le avec new, ou teste if (x != null)." : "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
 
   // =====================================================================================================
   // Types : conversions
@@ -751,7 +925,8 @@
   /** Coût de la conversion implicite de → vers (0 = même type), -1 = impossible. */
   function implicite(de, vers) {
     if (de === vers || de === "erreur" || vers === "erreur") return 0;
-    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" ? 1 : -1;
+    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" || (REG && estRef(vers)) ? 1 : -1;
+    if (REG) { var co = impliciteObjet(de, vers); if (co >= 0) return co; }
     if (numerique(de) && numerique(vers)) {
       if (vers === "char") return -1;
       if (vers === "decimal") return de === "char" || de === "int" || de === "long" ? 6 : -1;
@@ -761,6 +936,7 @@
     return -1;
   }
   function convertisseur(de, vers) { // conversion de valeur (implicite ou cast) ; null = rien à faire
+    if (REG && vers === "object" && !estRef(de)) return function (v) { return new Boite(de, v); };
     if (de === vers || !numerique(de) || !numerique(vers)) return null;
     if (vers === "decimal") {
       if (de === "long") return function (v) { return new Dec(v, 0); };
@@ -818,6 +994,7 @@
 
     // ---------------------------------------------------------------- programme
     programme: function (prog) {
+      if (this.m.objets) return this.programmeObjets(prog);
       var self = this, m = this.m, principale = null;
       prog.classes.forEach(function (c) {
         if (self.classes[c.nom]) self.err("CS0101", "L'espace de noms contient déjà une définition pour '" + c.nom + "'", c.j);
@@ -860,6 +1037,7 @@
     },
     declarerMethode: function (table, a, cl) {
       var self = this, x = { nom: a.nom, nomAff: a.nom, j: a.j, t: a.t, params: a.params, corps: a.corps, stat: a.stat, cl: cl, f: null };
+      if (a.mods) { x.mods = a.mods; x.nomAff = cl.nom + "." + a.nom; }
       if (a.t === "var") this.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", a.j, "Une méthode annonce son vrai type de retour : int, string, bool… ou void.");
       var l = table[a.nom] = table[a.nom] || [], vuDef = false;
       if (l.some(function (y) { return y.params.length === x.params.length && y.params.every(function (p, i) { return p.t === x.params[i].t; }); })) this.err("CS0111", "Une méthode appelée '" + a.nom + "' avec les mêmes types de paramètres est déjà définie", a.j, "Donne un autre nom à l'une des deux.");
@@ -881,6 +1059,7 @@
         var v = self.declarer(p.nom, p.t, p.j); v.ref = p.mode; v.lu = true; p.v = v;
         if (p.mode !== "out") self.fl.s.add(v.id);
       });
+      var tete = meth.ctor ? this.teteConstructeur(meth) : null;
       meth.f = this.enchainer(this.suite(meth.corps.corps));
       if (!this.fl.mort) {
         if (meth.t !== "void") this.err("CS0161", "'" + this.signature(meth) + "' : les chemins du code ne retournent pas tous une valeur", meth.j, "Cette méthode annonce " + meth.t + " : elle doit renvoyer une valeur avec return dans TOUS les cas (pense au else).");
@@ -888,6 +1067,7 @@
       }
       ctx.toutes.forEach(function (v) { if (!v.lu) self.warn(v.assigne ? "CS0219" : "CS0168", "La variable '" + v.nom + "' est " + (v.assigne ? "assignée, mais sa valeur n'est jamais utilisée" : "déclarée, mais jamais utilisée"), v.j); });
       meth.ctx = ctx; meth.vars = ctx.toutes;
+      if (tete) { var suite = meth.f; meth.f = function (fr) { tete(fr); return suite(fr); }; }
       this.ctx = ancCtx; this.fl = ancFl; this.boucles = ancB;
     },
 
@@ -906,16 +1086,19 @@
     },
     chercher: function (nom) {
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].v[nom]) return { v: c.portees[i].v[nom], prof: prof };
+      if (this.m.objets) { var mb = this.classe && this.membreDe(this.classe, nom); return mb ? { v: mb, prof: -1, membre: true } : null; }
       if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
       return null;
     },
     methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
+      if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
       if (this.classe && this.classe.methodes[nom]) return { l: this.classe.methodes[nom], prof: -1 };
       return null;
     },
     noms: function (quoi) { // noms visibles : "v" (variables) ou "m" (méthodes)
       var r = []; for (var c = this.ctx; c; c = c.parent) c.portees.forEach(function (p) { r = r.concat(Object.keys(p[quoi])); });
+      if (this.m.objets) return this.classe ? r.concat(this.nomsMembres(this.classe, quoi)) : r;
       return this.classe ? r.concat(Object.keys(quoi === "v" ? this.classe.champs : this.classe.methodes)) : r;
     },
     /** Regarde un nom dans une autre classe : change le contexte le temps de f. */
@@ -930,8 +1113,9 @@
       if (this.enTete) return f; // départ d'un for : même étape que son premier test
       if (m.trace) {
         vis = []; ctx.portees.forEach(function (p) { Object.keys(p.v).forEach(function (n) { vis.push(p.v[n]); }); });
-        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.noter(l, fr, vis, ctx); return f(fr); };
+        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; if (m.arene) m.photographier(); m.noter(l, fr, vis, ctx); return f(fr); };
       }
+      if (m.arene) return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.photographier(); return f(fr); };
       return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; return f(fr); };
     },
     entrer: function () { this.ctx.portees.push(new Portee()); },
@@ -1035,15 +1219,17 @@
         }
         case "foreach": {
           this.n("foreach"); this.n("boucle");
-          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : "erreur", conv = null;
-          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau ou un texte. Pour compter, utilise for.");
+          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : elemSuite(it.t) || "erreur", conv = null, suivie = !!elemSuite(it.t);
+          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau" + (m.objets ? ", une liste" : "") + " ou un texte. Pour compter, utilise for.");
           this.entrer(); var avant = copieE(this.fl), v = this.declarer(s.nom, s.t === "var" ? te : s.t, s.j);
-          if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
+          if (s.t !== "var" && te !== "erreur" && m.objets && !numerique(te) && te !== s.t) { var ca0 = this.castObjet(te, s.t); if (!ca0) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Cette collection contient des valeurs de type " + te + "."); else conv = ca0; }
+          else if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
           v.ro = true; v.lu = true; this.fl.s.add(v.id);
           var pose = this.pas(s.l, function () { return NORMAL; }), be = this.boucle(s.corps), ce = be.f, itf = it.f, ca = v.case;
           this.sortir(); this.joindreTous(avant, be.coupes);
           return function (fr) {
             m.l = s.l; var o = itf(fr); if (o === null || o === undefined) throw nulRef();
+            if (suivie) return parcourirSuite(o, function (x) { fr.v[ca] = conv ? conv(x) : x; pose(fr); return ce(fr); }, function () { m.l = s.l; });
             var txt = typeof o === "string", n = txt ? o.length : o.a.length;
             for (var i = 0; i < n; i++) { var x = txt ? o.charCodeAt(i) : o.a[i]; fr.v[ca] = conv ? conv(x) : x; pose(fr); var r = ce(fr); if (r === COUPE) break; if (r === RETOUR) return r; }
             return NORMAL;
@@ -1071,7 +1257,7 @@
         }
         case "try": return this.essai(s);
         case "throw": {
-          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur") this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
+          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur" && implicite(et.t, "Exception") < 0) this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
           this.fl = mortE(); return this.pas(s.l, function (fr) { throw et ? et.f(fr) : m.excCourante || new ExceptionCs("Exception", ""); });
         }
       }
@@ -1081,8 +1267,9 @@
       var self = this, m = this.m, avant = copieE(this.fl), corps = this.bloc(s.corps), fin = this.fl, ff = null; this.n("try");
       var att = s.attrapes.map(function (c) {
         self.fl = copieE(avant); self.entrer(); var v = null;
-        if (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t)) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
-        if (c.nom) { v = self.declarer(c.nom, "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
+        var perso = REG && REG.types[c.t] && implicite(c.t, "Exception") >= 0;
+        if (!perso && (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t))) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
+        if (c.nom) { v = self.declarer(c.nom, perso ? c.t : "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
         var f = self.bloc(c.corps); self.sortir(); fin = joindre(fin, self.fl);
         return { t: c.t, v: v, f: f };
       });
@@ -1091,7 +1278,7 @@
         var r = NORMAL, prof = m.prof;
         try { r = corps(fr); } catch (e) {
           if (!(e instanceof ExceptionCs) || e.nom === "StackOverflowException") throw e;
-          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)); })[0];
+          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)) || (e.c && derive(e.c, x.t)); })[0];
           if (!a) { if (ff) ff(fr); throw e; }
           m.prof = prof; m.excCourante = e; if (a.v) fr.v[a.v.case] = e; r = a.f(fr);
         }
@@ -1100,7 +1287,7 @@
       };
     },
     declaration: function (s) {
-      var self = this;
+      var self = this, m = this.m;
       return this.enchainer(s.vars.map(function (d) {
         var t = s.t, e = null;
         if (t === "var") {
@@ -1118,7 +1305,7 @@
           else if (e.cst === undefined && e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + d.nom + "' doit être une constante", d.ini.j, "La valeur d'une constante doit être connue avant l'exécution.");
           else v.cst = e.cst;
         }
-        if (e) { v.assigne = true; self.fl.s.add(v.id); } else self.fl.s.delete(v.id);
+        if (e) { v.assigne = true; self.fl.s.add(v.id); if (m.objets && e.cst === undefined) v.lu = true; /* CS0219 : seulement pour une valeur constante */ } else self.fl.s.delete(v.id);
         var c = v.case, ef = e && e.f;
         return self.pas(s.l, function (fr) { fr.v[c] = ef ? ef(fr) : undefined; return NORMAL; });
       }));
@@ -1127,9 +1314,10 @@
       var a, b;
       switch (p.k) {
         case "tout": return function () { return true; };
-        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v) { return a(v) || b(v); };
-        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v) { return a(v) && b(v); };
-        case "non": a = this.motif(p.a, t); return function (v) { return !a(v); };
+        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v, fr) { return a(v, fr) || b(v, fr); };
+        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v, fr) { return a(v, fr) && b(v, fr); };
+        case "non": a = this.motif(p.a, t); return function (v, fr) { return !a(v, fr); };
+        case "type": return this.motifType(p, t);
       }
       var e = this.ex(p.e, t), cst;
       if (e.t === "erreur" || t === "erreur") return RIEN;
@@ -1148,7 +1336,7 @@
       var secs = s.sections.map(function (sec) {
         self.fl = copieE(base);
         if (sec.defaut) { aDefaut = true; self.n("default"); }
-        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v) && (!g || g(fr)); }; });
+        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v, fr) && (!g || g(fr)); }; });
         var corps = self.enchainer(self.suite(sec.corps));
         if (!self.fl.mort) self.err("CS0163", "Le contrôle ne peut pas passer d'une étiquette case à une autre", sec.j, "Termine chaque case par break;");
         return { ms: ms, corps: corps, defaut: sec.defaut };
@@ -1169,6 +1357,7 @@
     vers: function (e, t, node) {
       if (e.t === t || e.t === "erreur" || t === "erreur") return e;
       var j = node && node.j, conseil = "";
+      if (this.m.objets && (estRef(t) || estRef(e.t) || estEnum(t) || estEnum(e.t)) && implicite(e.t, t) < 0) conseil = this.conseilObjet(e.t, t);
       if (e.t === "void") return this.err("CS0029", "Impossible de convertir implicitement le type 'void' en '" + t + "'", j, "Cette méthode ne renvoie rien (void) : elle n'a pas de résultat à utiliser.");
       if (implicite(e.t, t) >= 0) {
         var c = convertisseur(e.t, t), f = e.f; if (!c) return { t: t, f: f, cst: e.cst };
@@ -1179,7 +1368,8 @@
         if (node && node.k === "lit" && e.t === "double" && (t === "decimal" || t === "float")) return this.err("CS0664", "Un littéral de type double ne peut pas être converti implicitement en type '" + t + "'", j, "Ajoute le suffixe " + (t === "decimal" ? "m : " + node.v + "m" : "f : " + node.v + "f") + ".");
         return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, t === "int" && (e.t === "double" || e.t === "decimal" || e.t === "float") ? "Un int n'a pas de décimales : déclare la variable en " + e.t + ", ou coupe les décimales avec (int)." : "Écris la conversion : (" + t + ").");
       }
-      if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
+      if (conseil) { /* conseil déjà trouvé */ }
+      else if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
       else if (e.t === "string" && numerique(t)) conseil = "Console.ReadLine() et les textes ne sont pas des nombres : convertis avec " + t + ".Parse(…).";
       else if (e.t === "string" && t === "bool") conseil = "Un bool vaut true ou false, sans guillemets.";
       else if (t === "string" && e.t === "char") conseil = "Mets des guillemets \"…\" pour un texte, ou ajoute .ToString().";
@@ -1187,6 +1377,7 @@
       else if (estTab(e.t) && !estTab(t)) conseil = "C'est tout un tableau : précise la case voulue avec [ ].";
       else if (t === "string") conseil = "Ajoute .ToString(), ou utilise un texte interpolé $\"{…}\".";
       else if (t === "bool") conseil = "Un bool vaut true ou false.";
+      if (this.m.objets && (this.castObjet(e.t, t) || (estEnum(t) && e.t === "int") || (estEnum(e.t) && numerique(t)))) return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, conseil);
       return this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", j, conseil);
     },
 
@@ -1229,8 +1420,11 @@
           var plus = tt === "int" ? function (v) { return (v + d) | 0; } : tt === "char" ? function (v) { return (v + d) & 65535; } : arith("+", tt);
           return { t: tt, f: function (fr) { return mod(fr, function (v) { return plus(v, D); }, av); } };
         }
+        case "this": if (!this.enInstance()) return this.err(this.classe ? "CS0026" : "CS0027", "Le mot clé 'this' n'est pas valide ici", e.j, this.classe ? "this désigne l'objet en cours : une méthode static n'en a pas." : "this s'utilise à l'intérieur d'une classe."); this.n("this"); return { t: this.classe.nom, f: function (fr) { return fr.o; } };
+        case "as": case "siNonNul": case "tempo": return this.exObjet(e);
         case "cast": {
           var x = this.ex(e.e); if (x.t === "erreur") return x; this.n("cast"); this.n("cast:" + e.t);
+          if (this.m.objets && !(numerique(x.t) && numerique(e.t))) { var co = this.castObjet(x.t, e.t); if (co) { var xo = x.f; return { t: e.t, f: function (fr) { return co(xo(fr)); }, cst: x.cst !== undefined && (estEnum(e.t) || estEnum(x.t)) ? x.cst : undefined }; } }
           if (!(numerique(x.t) && numerique(e.t)) && implicite(x.t, e.t) < 0) return this.err("CS0030", "Impossible de convertir le type '" + x.t + "' en '" + e.t + "'", e.j, x.t === "string" && numerique(e.t) ? "Un cast ne transforme pas un texte en nombre : utilise " + e.t + ".Parse(…)." : e.t === "string" ? "Utilise .ToString()." : "");
           var cv = convertisseur(x.t, e.t), xf = x.f; if (!cv) return { t: e.t, f: xf, cst: x.cst };
           return { t: e.t, f: function (fr) { return cv(xf(fr)); }, cst: x.cst === undefined ? undefined : cv(x.cst) };
@@ -1238,18 +1432,19 @@
         case "nouveau": return this.exNouveau(e, cible);
         case "init":
           if (cible && estTab(cible)) return this.initTableau(e, cible, null);
+          if (cible && this.m.objets && /^List</.test(cible)) return this.creerSuite(cible, [], e.els.map(function (x) { return { els: [x], j: x.j }; }), e.j);
           return this.err(cible ? "CS0622" : "CS9176", cible ? "Une liste de valeurs ne peut servir qu'à un type tableau ('" + cible + "' n'en est pas un)" : "Il n'existe pas de type cible pour cette liste de valeurs", e.j, cible && cible !== "erreur" ? "Ajoute des crochets au type : " + cible + "[]." : "");
         case "index": { var li = this.exIndex(e); return { t: li.t, f: li.f }; }
         case "membre": return this.exMembre(e);
         case "appel": return this.exAppel(e);
         case "depuisFin": return this.err("CS1525", "'^' n'est pas valide ici", e.j, "^1 (le dernier) ne s'utilise qu'entre crochets : t[^1]. Pour une puissance : Math.Pow(x, 2).");
-        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr)); } }; }
+        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr), fr); } }; }
         case "switchExpr": {
           var se = this.ex(e.e), sf = se.f, base = copieE(this.fl), tr = null, ts = texteDe(se.t); this.n("switch");
           var bras = e.bras.map(function (br) { self.fl = copieE(base); var mm = self.motif(br.m, se.t), g = br.garde ? self.condition(br.garde).f : null, y = self.ex(br.e, cible); if (!tr || implicite(tr, y.t) > 0) tr = y.t; return { m: mm, g: g, e: y, n: br.e }; });
           this.fl = base; if (cible && bras.every(function (b) { return implicite(b.e.t, cible) >= 0; })) tr = cible;
           bras.forEach(function (b) { b.f = self.vers(b.e, tr || "erreur", b.n).f; });
-          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
+          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v, fr) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
         }
       }
       throw new Error("expression inconnue " + e.k);
@@ -1257,6 +1452,7 @@
     exNom: function (e) {
       var r = this.chercher(e.nom), m = this.m;
       if (!r) return this.nomInconnu(e);
+      if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
       var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
       if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
       if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
@@ -1295,7 +1491,7 @@
       a = this.ex(e.g);
       if (op === "??") {
         var av = copieE(this.fl); b = this.ex(e.d, a.t); this.fl = av;
-        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t)) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
+        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t) && !(REG && estRef(a.t))) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
         var a0 = a.f, b0 = this.vers(b, a.t, e.d).f; return { t: a.t, f: function (fr) { var v = a0(fr); return v === null ? b0(fr) : v; } };
       }
       b = this.ex(e.d); this.n("op:" + op);
@@ -1330,6 +1526,7 @@
         if (csts) { try { r.cst = g(ca ? ca(a.cst) : a.cst, cb ? cb(b.cst) : b.cst); } catch (x) { /* débordement de decimal : signalé à l'exécution */ } }
         return r;
       }
+      if (REG && ta === tb && cmp && estEnum(ta)) { var ge = comparateur(op, "int"); return { t: "bool", f: function (fr) { return ge(fa(fr), fb(fr)); } }; }
       if (op === "==" || op === "!=") {
         if (implicite(ta, tb) >= 0 || implicite(tb, ta) >= 0) {
           var eg = op === "=="; return { t: "bool", f: eg ? function (fr) { return fa(fr) === fb(fr); } : function (fr) { return fa(fr) !== fb(fr); }, cst: csts ? (a.cst === b.cst) === eg : undefined };
@@ -1348,6 +1545,7 @@
       var m = this.m;
       if (e.k === "nom") {
         var r = this.chercher(e.nom); if (!r) return this.nomInconnu(e);
+        if (r.membre) return this.accesImplicite(r.v, e.j, lit, true);
         var v = r.v, c = v.case, prof = r.prof;
         if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
         if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
@@ -1366,6 +1564,7 @@
           if (e.nom === "CursorVisible") return { t: "bool", ecrire: RIEN, modifier: RIEN };
         }
         if (e.o.k === "nom" && !this.chercher(e.o.nom) && this.classes[e.o.nom] && this.classes[e.o.nom].champs[e.nom]) return this.dansClasse(this.classes[e.o.nom], function () { return this.cibleDe({ k: "nom", nom: e.nom, j: e.j }, lit); });
+        if (this.m.objets) { var am = this.accesPoint(e, lit, true); if (am) return am; }
         var o = this.exMembre(e); if (o.t === "erreur") return o;
         return this.err("CS0200", "Impossible d'assigner à la propriété '" + e.nom + "' : elle est en lecture seule", e.j, e.nom === "Length" ? "La taille d'un tableau ne change pas : crée un nouveau tableau plus grand." : "");
       }
@@ -1375,7 +1574,8 @@
     typeCible: function (e) { // type attendu à droite d'une assignation (pour new() et les listes de valeurs)
       while (e.k === "paren") e = e.e;
       if (e.k === "nom") { var r = this.chercher(e.nom); return r ? r.v.t : null; }
-      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : null; }
+      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : t && generique(t) ? generique(t).a.slice(-1)[0] : null; }
+      if (e.k === "membre" && this.m.objets) return this.typeMembre(e);
       return null;
     },
     exAffect: function (e) {
@@ -1404,6 +1604,7 @@
         if (!a.e) return { f: RIEN };
         var fin = a.e.k === "depuisFin", x = self.ex(fin ? a.e.e : a.e), f = x.f;
         if (x.t === "long") return { f: function (fr) { return Number(f(fr)); }, fin: fin };
+        if (self.m.objets && /^Dictionary</.test(o.t)) { var tk = generique(o.t).a[0]; if (x.t !== "erreur" && implicite(x.t, tk) < 0) { self.err("CS1503", "Argument 1 : conversion impossible de '" + x.t + "' en '" + tk + "'", a.e.j, "Les clés de ce dictionnaire sont de type " + tk + "."); return { f: RIEN }; } return { f: self.vers(x, tk, a.e).f }; }
         return { f: self.vers(x, "int", a.e).f, fin: fin };
       });
       if (o.t === "erreur") return o;
@@ -1412,6 +1613,7 @@
         var i0 = idx[0]; this.n("index-texte");
         return { t: "char", f: function (fr) { var s = of(fr), i = i0.f(fr); if (s === null) throw nulRef(); if (i0.fin) i = s.length - i; if (i < 0 || i >= s.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du texte.", "Indice " + i + " demandé, mais " + (s.length ? "les indices vont de 0 à " + (s.length - 1) : "le texte est vide") + "."); return s.charCodeAt(i); } };
       }
+      if (this.m.objets && generique(o.t)) return this.exIndexSuite(o, e, idx[0]);
       if (!estTab(o.t)) return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Seuls les tableaux et les textes ont des cases numérotées.");
       var r = rang(o.t);
       if (r !== n) return this.err("CS0022", "Nombre d'index incorrects dans [], " + r + " attendu(s)", e.j, r === 2 ? "Ce tableau a deux dimensions : t[ligne, colonne]." : r === 1 ? "Ce tableau n'a qu'une dimension : t[i]." : "");
@@ -1434,7 +1636,8 @@
         var te = null; e.init.els.forEach(function (x) { var y = self.ex(x); if (y.t === "erreur") te = "erreur"; else if (!te || implicite(te, y.t) > 0) te = y.t; });
         return this.initTableau(e.init, tabDe(te || "erreur"), null);
       }
-      if (!t) { t = cible; if (t !== "Random") return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (!t) { t = cible; if (t !== "Random" && !(this.m.objets && t && (REG.types[t] || generique(t)))) return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (this.m.objets && !estTab(t) && (REG.types[t] || generique(t) || t === "object")) return this.nouvelObjet(t, e);
       if (estTab(t)) {
         this.n(rang(t) > 1 ? "new-tableau2d" : "new-tableau");
         var dims = e.dims ? e.dims.map(function (x) { return self.vers(self.ex(x), "int", x); }) : null;
@@ -1448,6 +1651,7 @@
       }
       var args = e.args.map(function (a) { return a.e ? self.ex(a.e) : { t: "erreur", f: RIEN }; }), n0 = e.args[0] && e.args[0].e;
       if (t === "Random") { this.n("Random"); var gr = args[0] ? this.vers(args[0], "int", n0).f : null; return { t: "Random", f: function (fr) { return m.nouveauRandom(gr ? gr(fr) : null); } }; }
+      if (/^Argument.*Exception$/.test(t) && args.length && this.m.objets) return this.exceptionArgument(t, args);
       if (/Exception$/.test(t)) { var msg = args[0] ? this.vers(args[0], "string", n0).f : function () { return "Une exception de type '" + t + "' a été levée."; }; return { t: "Exception", f: function (fr) { return new ExceptionCs(t, msg(fr)); } }; }
       return this.err("CS1729", "'" + t + "' ne contient pas de constructeur utilisable ici", e.j, "Pour une variable simple, écris juste la valeur : " + t + " x = …;");
     },
@@ -1478,7 +1682,9 @@
       return o.k === "nom" && !this.chercher(o.nom) ? ALIAS[o.nom] || o.nom : null;
     },
     exMembre: function (e) {
-      var nom = e.nom, m = this.m, cl = this.classeDe(e.o);
+      var nom = e.nom, m = this.m;
+      if (m.objets) { var am = this.accesPoint(e, true, false); if (am) return am; }
+      var cl = this.classeDe(e.o);
       if (cl && this.classes[cl]) {
         if (this.classes[cl].champs[nom]) return this.dansClasse(this.classes[cl], function () { return this.exNom({ k: "nom", nom: nom, j: e.j }); });
         return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j);
@@ -1504,6 +1710,7 @@
       return this.membreInconnu(t, nom, e.j);
     },
     membreInconnu: function (t, nom, j) {
+      if (REG && !estTab(t) && (REG.types[t] || generique(t))) return this.membreObjetInconnu(t, nom, j);
       var tab = estTab(t), dispo = tab ? ["Length", "GetLength", "Rank", "Clone"] : (t === "string" ? ["Length"] : []).concat(Object.keys(INSTANCE[t] || {}), "ToString"), p = proche(nom, dispo), conseil;
       if (/^(count|length|lenght|size|taille)$/i.test(nom) && (tab || t === "string")) conseil = "La taille s'écrit .Length.";
       else if (tab && /^(Sum|Average|Max|Min|ToList|ToArray|Where|Select|OrderBy|Reverse|First|Last|Any|All|Distinct|Contains)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
@@ -1524,9 +1731,10 @@
         if (a.mode) {
           if (a.e.k === "nom" && a.e.nom === "_" && !self.chercher("_")) { r.cible = { ecrire: RIEN }; return r; }
           var ci = self.cibleDe(a.e, a.mode === "ref"); r.t = ci.t; if (ci.t === "erreur") return r;
+          if (ci.prop) { self.err("CS0206", "Une propriété ne peut pas être passée en tant que paramètre de sortie ou de référence", a.j, "Range d'abord la valeur dans une variable."); r.t = "erreur"; return r; }
           var lec = a.e.k === "index" ? ci.f : self.ex(a.e).f; r.cible = { ecrire: ci.ecrire, lire: lec }; return r;
         }
-        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { r.differe = true; return r; }
+        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { /* le type dépend de la méthode choisie */ r.differe = true; return r; }
         var x = self.ex(a.e); r.t = x.t; r.f = x.f; r.cst = x.cst; return r;
       });
     },
@@ -1541,6 +1749,7 @@
         return this.err("CS0103", "Le nom '" + nom + "' n'existe pas dans le contexte actuel", f.j, possede(DEBUT_OUBLIE, nom) ? "Il manque le début : " + DEBUT_OUBLIE[nom] + "." : p ? "Voulais-tu écrire « " + p + " » ?" : "Aucune méthode ne porte ce nom : écris-la, ou vérifie l'orthographe.");
       }
       if (f.k !== "membre") { this.ex(f); return this.err("CS0149", "Nom de méthode attendu", e.j, "Pour multiplier, écris le signe * : 2 * (a + b)."); }
+      if (this.m.objets) { var ao = this.appelObjet(e, f); if (ao) return ao; }
       nom = f.nom; var o = f.o, cl = this.classeDe(o);
       if (o.k === "membre" && o.nom === "Shared" && this.classeDe(o.o) === "Random") { o = { k: "nouveau", t: "Random", args: [], j: o.j }; cl = null; }
       args = this.lireArgs(e.args);
@@ -1570,7 +1779,7 @@
       return this.appelNatif(t + "." + nom, INSTANCE[t][nom], args, e, xf);
     },
     /** Choisit la surcharge parmi [{ p: [types], modes?, min?, noms? }], ou signale l'erreur et rend null. */
-    choisir: function (nomAff, cands, args, j) {
+    choisir: function (nomAff, cands, args, j, ctor) {
       var meilleur = null, mc = 1e9, court = nomAff.replace(/\(.*$/, "").split(".").pop();
       function bonNombre(c) { return args.length <= c.p.length && args.length >= (c.min === undefined ? c.p.length : c.min); }
       cands.filter(bonNombre).forEach(function (c) {
@@ -1585,6 +1794,7 @@
       var c0 = cands[0], bon = cands.filter(bonNombre)[0];
       if (!bon) {
         if (cands.length === 1 && args.length < c0.p.length && c0.noms) this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + c0.noms[args.length] + "' de '" + nomAff + "'", j, "Cette méthode attend " + c0.p.length + " valeur(s) : " + c0.p.map(function (t, i) { return t + " " + c0.noms[i]; }).join(", ") + ".");
+        else if (ctor) this.err("CS1729", "'" + court + "' ne contient pas de constructeur qui accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, "Constructeurs disponibles : " + cands.map(function (c) { return court + "(" + c.p.map(function (t, i) { return t + " " + c.noms[i]; }).join(", ") + ")"; }).join(" ; ") + ".");
         else this.err("CS1501", "Aucune surcharge pour la méthode '" + court + "' n'accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, cands.length > 1 ? "" : c0.p.length ? "Elle attend " + c0.p.length + " valeur(s)." : "Cette méthode ne reçoit rien : laisse les parenthèses vides.");
         return null;
       }
@@ -1613,7 +1823,8 @@
         return fn.apply(m, v);
       } };
     },
-    appelUtilisateur: function (liste, args, e, prof) {
+    /** cible (objets) : { f: fr → objet (absent = objet en cours ou static), sup: appel base.X, ctor } */
+    appelUtilisateur: function (liste, args, e, prof, cible) {
       var self = this, m = this.m, j = e.f.j || e.j, ps = liste[0].params;
       this.n("appel:" + liste[0].nom); this.n("appel-methode");
       if (this.ctx.meth && liste.indexOf(this.ctx.meth) >= 0) this.n("recursion");
@@ -1624,10 +1835,17 @@
         if (faux) return { t: "erreur", f: RIEN };
         args = range;
       }
-      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j);
+      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, ctor: x.ctor, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j, liste[0].ctor);
       if (!c) return { t: liste.length === 1 && liste[0].t !== "void" ? liste[0].t : "erreur", f: RIEN };
-      var x = c.x; if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
+      var x = c.x, versObjet = null;
+      if (this.m.objets && x.cl) { versObjet = this.recepteur(x, j, cible); if (versObjet === false) return { t: x.t, f: RIEN }; }
+      else if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
       var fs = x.params.map(function (p, i) { return args[i] ? self.finirArg(args[i], p.t) : p.valDef; }), nb = fs.length, refs = x.params.map(function (p, i) { return p.mode && args[i] ? args[i].cible : null; });
+      if (versObjet) return { t: x.t, f: function (fr) {
+        var o = versObjet.f(fr), v = new Array(nb); for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
+        if (o === null || o === undefined) throw nulRef(true);
+        return m.appeler(versObjet.slot && o.c.vt[versObjet.slot] || x, v, null, o);
+      } };
       return { t: x.t, f: function (fr) {
         var v = new Array(nb), p = null, k; for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
         if (prof >= 0) for (p = fr, k = 0; k < prof; k++) p = p.p;
@@ -1682,6 +1900,8 @@
       if (a0.t === "void" || a0.differe) return this.err("CS1503", "Argument 1 : conversion impossible de '" + (a0.differe ? "liste de valeurs" : "void") + "' en 'string'", a0.j, a0.differe ? "" : "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne, sans Console.WriteLine.");
       if (args.length === 1) {
         var t = a0.t, af = a0.f, tx = t === "char[]" ? function (v) { return v === null ? "" : String.fromCharCode.apply(null, v.a); } : texteDe(t);
+        if (elemSuite(t)) this.warn("ATELIER", "Afficher une liste entière ne montre que son type (System…)", a0.j, "Parcours la liste avec foreach, ou utilise string.Join(\", \", liste).");
+        if (REG && REG.types[t] && REG.types[t].genre === "class" && !REG.types[t].exc && !this.aToString(REG.types[t])) this.warn("ATELIER", "Afficher cet objet ne montre que le nom de sa classe (" + t + ")", a0.j, "Affiche ses propriétés, ou écris dans la classe : public override string ToString() { return …; }");
         if (estTab(t) && t !== "char[]") this.warn("ATELIER", "Afficher un tableau entier ne montre que son type (System…)", a0.j, "Parcours le tableau avec une boucle, ou utilise string.Join(\", \", tableau).");
         return { t: "void", f: function (fr) { mac.ecrire(tx(af(fr)) + fin); } };
       }
@@ -1734,9 +1954,9 @@
       if (separe && args.length < 2) return this.err("CS1501", "Aucune surcharge pour la méthode 'Join' n'accepte " + args.length + " argument(s)", f.j, "string.Join(\", \", tableau)");
       if (args.some(function (a) { return a.t === "erreur"; })) return { t: "string", f: RIEN };
       var tx = args.map(function (a) { return texteDe(a.t); }), sep = separe ? function (fr) { return tx[0](args[0].f(fr)); } : function () { return ""; }, reste = args.slice(separe ? 1 : 0), dec = separe ? 1 : 0;
-      if (reste.length === 1 && estTab(reste[0].t)) {
-        if (rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
-        var te = texteDe(elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
+      if (reste.length === 1 && (estTab(reste[0].t) || elemSuite(reste[0].t))) {
+        if (estTab(reste[0].t) && rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
+        var te = texteDe(elemSuite(reste[0].t) || elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
       }
       return { t: "string", f: function (fr) { return reste.map(function (a, i) { return tx[i + dec](a.f(fr)); }).join(sep(fr)); } };
     };
@@ -1828,6 +2048,579 @@
   TYPES_CALC.concat("char", "string").forEach(function (t) { INSTANCE[t] = INSTANCE[t] || {}; INSTANCE[t].CompareTo = [S([t], "int", compEl(t))]; });
 
   // =====================================================================================================
+  // Objets (planète POO) : types, mémoire et compilation des classes
+  // =====================================================================================================
+  function Objet() { this.c = null; this.id = 0; this.v = []; }        // c : classe, id : numéro (#1, #2…), v : valeurs des attributs
+  function Suite(t, a) { this.t = t; this.a = a; this.ver = 0; this.id = 0; }  // List<T>
+  function Dico(t) { this.t = t; this.m = new Map(); this.ver = 0; this.id = 0; } // Dictionary<K, V>
+  function Paire(k, v) { this.k = k; this.v2 = v; }
+  function Boite(t, v) { this.t = t; this.v = v; }                      // valeur simple rangée dans un object
+  function estEnum(t) { return !!(REG && REG.types[t] && REG.types[t].genre === "enum"); }
+  function generique(t) { // "Dictionary<string,int>" → { g: "Dictionary", a: ["string", "int"] }
+    var m = /^(List|Dictionary|KeyValuePair)<(.*)>$/.exec(t || ""); if (!m) return null;
+    for (var a = [], prof = 0, d = 0, i = 0, x = m[2]; i <= x.length; i++) { var c = x[i]; if (c === "<") prof++; else if (c === ">") prof--; if (i === x.length || (c === "," && !prof && !/\[,*$/.test(x.slice(0, i)))) { a.push(x.slice(d, i)); d = i + 1; } }
+    return { g: m[1], a: a };
+  }
+  function elemSuite(t) { var g = generique(t); return !g || g.g === "KeyValuePair" ? null : g.g === "List" ? g.a[0] : "KeyValuePair<" + g.a.join(",") + ">"; }
+  function estRef(t) { return t === "string" || t === "object" || t === "Exception" || t === "Random" || t === "null" || estTab(t) || /^(List|Dictionary)</.test(t) || !!(REG && REG.types[t] && REG.types[t].genre !== "enum"); }
+  /** La classe k descend-elle du type nommé t (classe, interface ou exception) ? */
+  function derive(k, t) {
+    for (var c = k; c; c = c.parent) { if (c.nom === t || (c.exc && (c.exc === t || t === "Exception"))) return true; if (c.ifaces.some(function (i) { return derive(i, t); })) return true; }
+    return false;
+  }
+  function impliciteObjet(de, vers) {
+    if (vers === "object") return de === "void" ? -1 : 9;
+    var k = REG.types[de]; if (!k || k.genre === "enum") return -1;
+    for (var c = k, n = 0; c; c = c.parent, n++) { if (c.nom === vers) return n; if (c.exc === vers || (c.exc && vers === "Exception")) return n + 1; }
+    return derive(k, vers) ? 5 : -1;
+  }
+  function estInstance(v, t) {
+    if (v === null || v === undefined) return false;
+    if (t === "object") return true;
+    if (v instanceof Boite) return v.t === t;
+    if (typeof v === "string") return t === "string";
+    if (v instanceof Suite || v instanceof Dico) return v.t === t;
+    if (v instanceof ExceptionCs && !v.c) return t === "Exception" || v.nom === t;
+    return v.c ? derive(v.c, t) : v instanceof Tableau;
+  }
+  function nomDeValeur(v) { return v.c ? v.c.nom : v instanceof Boite ? v.t : typeof v === "string" ? "string" : v.t || v.nom || "object"; }
+  function parcourirSuite(o, corps, avancer) { // foreach sur une liste ou un dictionnaire : interdit de les modifier pendant le parcours
+    var ver = o.ver, l = o instanceof Dico ? Array.from(o.m).map(function (x) { return new Paire(x[0], x[1]); }) : o.a;
+    for (var i = 0; ; i++) {
+      if (o.ver !== ver) { avancer(); throw new ExceptionCs("InvalidOperationException", "La collection a été modifiée ; l'opération d'énumération peut ne pas s'exécuter.", "On ne peut ni ajouter ni enlever pendant un foreach. Utilise une boucle for (à l'envers pour enlever)."); }
+      if (i >= l.length) return NORMAL;
+      var r = corps(l[i]); if (r === COUPE) return NORMAL; if (r === RETOUR) return r;
+    }
+  }
+  function nomNet(t) { var k = NOMS_NET[t]; return k ? "System." + k : t; }
+  function texteObjet(t) { // affichage d'une valeur de type t (ToString)
+    var k = REG.types[t], g = generique(t), m = REG.m;
+    if (k && k.genre === "enum") return function (v) { return possede(k.noms, v) ? k.noms[v] : String(v); };
+    if (g && g.g === "KeyValuePair") { var a = texteDe(g.a[0]), b = texteDe(g.a[1]); return function (v) { return "[" + a(v.k) + ", " + b(v.v2) + "]"; }; }
+    if (g) { var n = "System.Collections.Generic." + g.g + "`" + g.a.length + "[" + g.a.map(nomNet).join(",") + "]"; return function (v) { return v === null ? "" : n; }; }
+    if (t === "Type") return function (v) { return v.nom; };
+    if (t === "object" || k) return function (v) { return m.texteDeValeur(v); };
+    return null;
+  }
+
+  var RACINE = { "ToString()": ["TS", "string"], "Equals(object)": ["EQ", "bool"], "GetHashCode()": ["GH", "int"] }; // ce que tout objet reçoit de la classe object
+  function cle(x) { return x.nom + "(" + x.params.map(function (p) { return p.t; }).join(",") + ")"; }
+  function acces(mods, defaut) { return mods["public"] ? "public" : mods["protected"] ? "protected" : mods["private"] ? "private" : mods["internal"] ? "public" : defaut; }
+
+  var CompilerObjets = {
+    programmeObjets: function (prog) {
+      var self = this, m = this.m, liste = [], T = REG.types;
+      prog.classes.forEach(function (c) {
+        if (T[c.nom]) { self.err("CS0101", "L'espace de noms '<global namespace>' contient déjà une définition pour '" + c.nom + "'", c.j, "Deux classes ne peuvent pas porter le même nom."); return; }
+        var k = T[c.nom] = { nom: c.nom, genre: c.genre, ast: c, j: c.j, parent: null, exc: "", ifaces: [], abs: !!c.mods["abstract"], sealed: !!c.mods["sealed"], stat: !!c.mods["static"], champs: vide(), props: vide(), methodes: vide(), ctors: [], nb: 0, defauts: [], inits: [], vt: vide(), attributs: [], valeurs: vide(), noms: vide() };
+        self.n(c.genre); self.n(c.genre + ":" + c.nom); if (k.abs) self.n("classe-abstraite"); if (k.stat) self.n("classe-static"); liste.push(k);
+      });
+      this.classes = T; this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      liste.forEach(function (k) { if (k.genre === "enum") self.valeursEnum(k); });
+      liste.forEach(function (k) { if (k.genre !== "enum") self.bases(k); });
+      liste.forEach(function (k) { for (var c = k.parent, n = 0; c; c = c.parent) if (c === k || ++n > 50) { self.err("CS0146", "Dépendance circulaire de classe de base impliquant '" + k.nom + "'", k.j, "Une classe ne peut pas être sa propre ancêtre."); k.parent = null; break; } });
+      var faits = vide(), ordre = [];
+      (function visiter(l) { l.forEach(function (k) { if (faits[k.nom]) return; faits[k.nom] = 1; visiter(k.ifaces); if (k.parent) visiter([k.parent]); ordre.push(k); }); })(liste.filter(function (k) { return k.genre !== "enum"; }));
+      ordre.forEach(function (k) { self.membres(k); });
+      ordre.forEach(function (k) { self.tableVirtuelle(k); });
+      // constantes d'abord : elles servent dans tout le reste
+      function champsDe(f) { ordre.forEach(function (k) { self.classe = k; k.attributs.forEach(function (ch) { if (f(ch)) self.valeurDepart(k, ch); }); }); }
+      champsDe(function (ch) { return ch.estCst; }); champsDe(function (ch) { return !ch.estCst; });
+      this.classe = null; this.ctx = null;
+      m.types = liste; m.ordre = ordre;
+      this.pointEntree(prog, liste);
+      ordre.forEach(function (k) {
+        self.classe = k;
+        k.ctors.forEach(function (x) { self.compilerCorps(x, null); });
+        Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x && x.corps) self.compilerCorps(x, null); }); });
+        Object.keys(k.methodes).forEach(function (n) { k.methodes[n].forEach(function (x) { if (x.corps) self.compilerCorps(x, null); }); });
+      });
+      m.methodes = this.toutesMethodes;
+    },
+    pointEntree: function (prog, liste) {
+      var self = this, m = this.m, mains = [], mal = null;
+      if (prog.instr.length) {
+        m.principale = { nom: "<Main>", nomAff: "<Main>", params: [], t: "void", corps: { k: "bloc", l: 1, corps: prog.instr, fin: 0 }, stat: true };
+        this.compilerCorps(m.principale, null); return;
+      }
+      liste.forEach(function (k) { mains = mains.concat(k.methodes.Main || []); });
+      if (mains.length && mains[0].stat) { m.principale = mains[0]; return; }
+      prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { if (a.nom.toLowerCase() === "main") mal = a; }); });
+      m.principale = null;
+      self.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", mal ? mal.j : { l: 1, c: 1, f: 2 }, mal ? (mal.nom === "Main" ? "Ajoute static devant void Main()." : "Main prend une majuscule.") : "Tes classes sont des plans : écris au-dessus d'elles le programme principal qui crée les objets.");
+    },
+    valeursEnum: function (k) {
+      var self = this, suiv = 0;
+      k.ast.valeurs.forEach(function (v) {
+        if (possede(k.valeurs, v.nom) || k.valeurs[v.nom] !== undefined) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + v.nom + "'", v.j);
+        if (v.e) { var e = self.vers(self.ex(v.e, "int"), "int", v.e); if (e.cst === undefined) { if (e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + v.nom + "' doit être une constante", v.j); } else suiv = e.cst; }
+        k.valeurs[v.nom] = suiv; if (k.noms[suiv] === undefined) k.noms[suiv] = v.nom; suiv++;
+      });
+      k.noms = Object.assign({}, k.noms);
+    },
+    bases: function (k) {
+      var self = this, T = REG.types;
+      k.ast.bases.forEach(function (b, i) {
+        var p = T[b.v];
+        if (!p && /Exception$/.test(b.v) && TYPES_AUTRES[b.v] && k.genre === "class") { k.exc = b.v; self.n("heritage"); self.n("exception-perso"); return; }
+        if (!p && b.v === "object") return;
+        if (!p) {
+          if (/^(IComparable|IDisposable|IEnumerable|ICloneable|IEquatable)$/.test(b.v)) { self.err("ATELIER", "L'interface « " + b.v + " » n'est pas disponible dans cet atelier", b.j, "Écris ta propre interface."); return; }
+          var pr = proche(b.v, Object.keys(T)); self.err("CS0246", "Le nom de type ou d'espace de noms '" + b.v + "' est introuvable", b.j, pr ? "Voulais-tu écrire « " + pr + " » ?" : "Après les deux-points, on met le nom de la classe mère."); return;
+        }
+        if (p.genre === "enum") { self.err("CS0527", "Le type '" + b.v + "' ne peut pas servir de base", b.j, "Une énumération n'est pas une classe."); return; }
+        if (p.genre === "interface") { k.ifaces.push(p); self.n("implemente"); self.n("implemente:" + p.nom); return; }
+        if (k.genre === "interface") { self.err("CS0527", "Le type '" + b.v + "' dans la liste des interfaces n'est pas une interface", b.j); return; }
+        if (k.parent || k.exc) { self.err("CS1721", "La classe '" + k.nom + "' ne peut pas avoir plusieurs classes de base : '" + (k.parent ? k.parent.nom : k.exc) + "' et '" + b.v + "'", b.j, "En C#, une classe a UNE seule classe mère, mais elle peut avoir plusieurs interfaces."); return; }
+        if (i > 0) self.err("CS1722", "La classe de base '" + b.v + "' doit précéder toutes les interfaces", b.j, "La classe mère s'écrit en premier.");
+        if (p.stat) { self.err("CS0709", "'" + k.nom + "' : impossible de dériver de la classe static '" + b.v + "'", b.j); return; }
+        if (p.sealed) { self.err("CS0509", "'" + k.nom + "' : impossible de dériver du type sealed '" + b.v + "'", b.j, "sealed interdit l'héritage."); return; }
+        k.parent = p; self.n("heritage"); self.n("herite:" + p.nom);
+      });
+    },
+    /** Déclare les attributs, propriétés, méthodes et constructeurs d'une classe. */
+    membres: function (k) {
+      var self = this, m = this.m, c = k.ast, defaut = k.genre === "interface" ? "public" : "private", P = k.parent;
+      this.classe = k; if (P) { k.nb = P.nb; k.defauts = P.defauts.slice(); k.exc = k.exc || P.exc; }
+      function libre(n, j, methode) {
+        if (k.champs[n] || k.props[n] || (!methode && k.methodes[n])) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + n + "'", j, "Chaque membre a son propre nom. (nom et Nom sont deux noms différents.)");
+      }
+      function place(ch) { if (ch.stat) { ch.case = m.nbChamps++; } else { if (k.stat) self.err("CS0708", "'" + ch.nom + "' : impossible de déclarer des membres d'instance dans une classe static", ch.j, "Ajoute static, ou enlève static devant class."); ch.case = k.nb++; k.defauts[ch.case] = valeurDefaut(ch.t); } k.attributs.push(ch); }
+      function typeOk(t, j) { if (t === "var") self.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", j, "Un attribut annonce son vrai type : int, string…"); }
+      c.champs.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var ch = { genre: "champ", nom: a.nom, t: a.t, stat: a.stat, estCst: a.cst, cst: undefined, ro: a.ro, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true }; k.champs[a.nom] = ch; place(ch);
+        self.n("attribut"); self.n("attribut-" + ch.acces); if (a.stat && !a.cst) self.n("static-attribut"); if (a.ro) self.n("readonly"); if (a.cst) self.n("const");
+        if (P && !a.mods["new"]) { var h = self.membreDe(P, a.nom); if (h && h.acces !== "private") self.warn("CS0108", "'" + k.nom + "." + a.nom + "' masque le membre hérité '" + h.cl.nom + "." + a.nom + "'", a.j, "La classe mère a déjà « " + a.nom + " » : enlève cette ligne et utilise celui dont tu hérites."); }
+      });
+      c.props.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var p = { genre: "prop", nom: a.nom, t: a.t, stat: a.stat, auto: a.auto, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true, get: null, set: null, mods: a.mods };
+        k.props[a.nom] = p; if (p.auto) place(p); else if (a.ini) self.err("CS8050", "Seules les propriétés implémentées automatiquement peuvent avoir des initialiseurs", a.j);
+        self.n("propriete"); self.n("propriete:" + a.nom); self.n(p.auto ? "propriete-auto" : "propriete-code");
+        function acc(o, nom, params, t) { if (!o) return null; return { nom: nom + a.nom, nomAff: k.nom + "." + a.nom + " (" + nom.slice(0, 3) + ")", j: o.j, t: t, params: params, corps: o.corps, stat: a.stat, cl: k, mods: a.mods, acces: acces(o.mods, p.acces), propre: o.mods["private"] || o.mods["protected"], f: null, init: o.init, prop: p }; }
+        p.get = acc(a.get, "get_", [], a.t); p.set = acc(a.set, "set_", [{ t: a.t, nom: "value", j: a.set && a.set.j, mode: "" }], "void");
+        if (p.auto) {
+          var i = p.case, st = p.stat; // accesseurs automatiques
+          p.get.f = st ? function () { m.ret = m.champs[i]; return RETOUR; } : function (fr) { m.ret = fr.o.v[i]; return RETOUR; };
+          if (p.set) p.set.f = st ? function (fr) { m.champs[i] = fr.v[0]; return NORMAL; } : function (fr) { fr.o.v[i] = fr.v[0]; return NORMAL; };
+        }
+        if (p.set && p.set.acces === "private" && p.acces !== "private") self.n("set-prive");
+      });
+      c.methodes.forEach(function (a) {
+        libre(a.nom, a.j, true); if (k.stat && !a.stat) self.err("CS0708", "'" + a.nom + "' : impossible de déclarer des membres d'instance dans une classe static", a.j, "Ajoute static devant la méthode.");
+        var x = self.declarerMethode(k.methodes, a, k); x.acces = acces(a.mods, defaut);
+        if (a.nom !== "Main") { self.n("methode-" + (a.stat ? "static" : "objet")); self.n("methode-" + x.acces); }
+      });
+      if (k.genre === "interface") return;
+      c.ctors.forEach(function (a) {
+        if (k.stat) self.err("CS0710", "Les classes static ne peuvent pas avoir de constructeurs d'instance", a.j);
+        var t = vide(); t[a.nom] = k.ctors; var n0 = self.toutesMethodes.length, x = self.declarerMethode(t, a, k); self.toutesMethodes.length = n0;
+        x.ctor = true; x.init = a.init; x.acces = acces(a.mods, "private"); x.nomAff = "constructeur " + k.nom;
+        self.n("constructeur"); if (a.params.length) self.n("constructeur-params"); if (a.init) self.n("constructeur-" + a.init.sorte);
+      });
+      if (!k.ctors.length && !k.stat) k.ctors.push({ nom: k.nom, nomAff: "constructeur " + k.nom, j: k.j, t: "void", params: [], corps: { k: "bloc", l: k.j.l, corps: [], fin: k.j.l }, ctor: true, auto: true, init: null, acces: k.abs ? "protected" : "public", cl: k, mods: {} });
+    },
+    /** virtual, override, abstract, interfaces : quelle version d'une méthode chaque classe utilise-t-elle ? */
+    tableVirtuelle: function (k) {
+      var self = this, P = k.parent, tout = [];
+      Object.keys(k.methodes).forEach(function (n) { tout = tout.concat(k.methodes[n]); });
+      Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x) tout.push(x); }); });
+      if (P) for (var s in P.vt) k.vt[s] = P.vt[s];
+      function cherche(x) { for (var c = P; c; c = c.parent) { var y = /^[gs]et_/.test(x.nom) && x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0]; if (y) return y; } return null; }
+      tout.forEach(function (x) {
+        var mo = x.mods || {}, nom = x.prop ? x.prop.nom : self.signature(x), b = cherche(x), r = !x.prop && RACINE[cle(x)], quoi = x.prop ? "propriété" : "méthode", conseil;
+        x.virt = !!(mo["virtual"] || mo["override"] || mo["abstract"] || k.genre === "interface"); x.abs = !!mo["abstract"] || k.genre === "interface"; x.id = x.id || "v" + (++self.ids);
+        if (mo["virtual"]) self.n("virtual"); if (mo["override"]) self.n("override"); if (mo["abstract"]) self.n("abstract");
+        if (k.genre === "interface") { x.slot = "I" + x.id; return; }
+        if (mo["abstract"] && !k.abs) self.err("CS0513", "'" + k.nom + "." + nom + "' est abstraite, mais elle est contenue dans la classe non abstraite '" + k.nom + "'", x.j, "Écris abstract class " + k.nom + ".");
+        if (x.virt && x.acces === "private") self.err("CS0621", "'" + k.nom + "." + nom + "' : les membres virtuels ou abstraits ne peuvent pas être privés", x.j, "Mets public (ou protected) devant " + (mo["override"] ? "override" : mo["virtual"] ? "virtual" : "abstract") + ".");
+        if (mo["override"]) {
+          if (!b && !r) {
+            var noms = P ? self.nomsMembres(P, x.prop ? "v" : "m") : [], pr = proche(x.prop ? x.prop.nom : x.nom, noms.concat("ToString"));
+            conseil = !P && !k.exc ? "La classe " + k.nom + " n'a pas de classe mère : ajoute « : ClasseMere », ou enlève override." : pr ? "Voulais-tu écrire « " + pr + " » ?" : "La classe mère n'a pas cette " + quoi + " : vérifie le nom et les paramètres.";
+            self.err("CS0115", "'" + k.nom + "." + nom + "' : aucune " + quoi + " appropriée n'a été trouvée pour la substitution", x.j, conseil); return;
+          }
+          if (b) {
+            if (!b.virt) { self.err("CS0506", "'" + k.nom + "." + nom + "' : impossible de substituer le membre hérité '" + b.cl.nom + "." + nom + "', car il n'est pas marqué virtual, abstract ou override", x.j, "Ajoute virtual dans la classe " + b.cl.nom + "."); return; }
+            if (b.mods["sealed"]) self.err("CS0239", "'" + k.nom + "." + nom + "' : impossible de substituer un membre sealed", x.j);
+            if (b.t !== x.t) self.err(x.prop ? "CS1715" : "CS0508", "'" + k.nom + "." + nom + "' : le type doit être '" + b.t + "' pour correspondre au membre substitué", x.j, "Garde exactement la même première ligne que dans " + b.cl.nom + ".");
+            if (b.acces !== x.acces) self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (" + b.acces + ") du membre hérité", x.j, "Écris " + b.acces + " override.");
+            x.slot = b.slot; x.base = b;
+          } else { x.slot = r[0]; if (x.t !== r[1]) self.err("CS0508", "'" + k.nom + "." + nom + "' : le type de retour doit être '" + r[1] + "'", x.j, "public override string ToString()"); if (x.acces !== "public") self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (public) du membre hérité", x.j, "Écris public override."); }
+          k.vt[x.slot] = x; return;
+        }
+        if (x.virt) { x.slot = x.id; k.vt[x.slot] = x; }
+        if ((b && b.acces !== "private") || (r && !x.stat)) {
+          if (mo["new"]) return;
+          var bv = r ? true : b.virt, bn = b ? b.cl.nom : "object";
+          self.warn(bv ? "CS0114" : "CS0108", "'" + k.nom + "." + nom + "' masque le membre hérité '" + bn + "." + nom + "'" + (bv ? ". Pour substituer ce membre, ajoutez le mot clé override" : ""), x.j, bv ? "Ajoute override : sinon, ta version sera ignorée quand l'objet est vu comme un " + bn + "." : "Pour remplacer la méthode de " + bn + ", mets virtual dans " + bn + " et override ici.");
+        }
+      });
+      // tout ce qui est abstrait doit être écrit dans une classe normale
+      if (k.genre === "class" && !k.abs) for (var q in k.vt) if (k.vt[q].abs && k.vt[q].cl !== k) { var a = k.vt[q]; this.err("CS0534", "'" + k.nom + "' n'implémente pas le membre abstrait hérité '" + a.cl.nom + "." + (a.prop ? a.prop.nom + "." + a.nom.slice(0, 3) : this.signature(a)) + "'", k.j, "Écris dans " + k.nom + " : public override " + (a.prop ? a.t + " " + a.prop.nom : a.t + " " + this.signature(a)) + " …"); }
+      if (k.genre !== "class") return;
+      var vues = [];
+      (function voir(l) { l.forEach(function (i) { if (vues.indexOf(i) < 0) { vues.push(i); voir(i.ifaces); } }); })((function () { for (var l = [], c = k; c; c = c.parent) l = l.concat(c.ifaces); return l; })());
+      vues.forEach(function (i) {
+        var att = []; Object.keys(i.methodes).forEach(function (n) { att = att.concat(i.methodes[n]); }); Object.keys(i.props).forEach(function (n) { [i.props[n].get, i.props[n].set].forEach(function (x) { if (x) att.push(x); }); });
+        att.forEach(function (x) {
+          var y = null, nom = x.prop ? x.prop.nom : self.signature(x);
+          for (var c = k; c && !y; c = c.parent) y = x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0];
+          if (!y) self.err("CS0535", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "'", k.j, "Une classe qui signe le contrat " + i.nom + " doit écrire : public " + (x.prop ? x.prop.t : x.t) + " " + nom + (x.prop ? " { get; }" : "") + ".");
+          else if (y.acces !== "public") self.err("CS0737", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : il n'est pas public", k.j, "Ajoute public devant " + (x.prop ? x.prop.nom : x.nom) + ".");
+          else if (y.t !== x.t) self.err("CS0738", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : le type de retour devrait être '" + x.t + "'", k.j);
+          else { k.vt[x.slot] = y; if (y.slot && k.vt[y.slot]) k.vt[x.slot] = k.vt[y.slot]; }
+        });
+      });
+    },
+    valeurDepart: function (k, ch) { // = valeur, à la déclaration d'un attribut ou d'une propriété
+      var m = this.m, ini = ch.ast.ini, e = null, d = valeurDefaut(ch.t), i = ch.case;
+      this.ctx = new Contexte(null, k.nom, "void"); this.ctx.portees.push(new Portee()); this.fl = new Etat(new Set(), false); this.enDepart = true;
+      if (ini) e = this.vers(this.ex(ini, ch.t), ch.t, ini);
+      this.enDepart = false;
+      if (ch.estCst) { if (!e) this.err("CS0145", "Un champ const requiert qu'une valeur soit fournie", ch.j); else if (e.cst === undefined) { if (e.t !== "erreur") this.err("CS0133", "L'expression assignée à '" + ch.nom + "' doit être une constante", ini.j); } else ch.cst = e.cst; }
+      if (ch.stat) m.initChamps.push(function () { m.champs[i] = d; });
+      if (ch.stat && e) m.initStat.push(function () { m.champs[i] = e.f({ v: [], p: null, o: null }); });
+      if (!ch.stat && e) k.inits.push(function (o) { o.v[i] = e.f({ v: [], p: null, o: null }); });
+    },
+    /** Début d'un constructeur : valeurs de départ, puis constructeur de la classe mère (ou : this(…)). */
+    teteConstructeur: function (x) {
+      var self = this, m = this.m, k = x.cl, ini = x.init, appel = null, P = k.parent;
+      this.enTeteCtor = true;
+      if (ini) {
+        var args = this.lireArgs(ini.args);
+        if (ini.sorte === "base" && !P) {
+          if (k.exc) { var fa = args[0] ? this.vers(args[0], "string", args[0].node).f : null; appel = function (fr) { if (fa) fr.o.message = fa(fr); }; }
+          else if (args.length) this.err("CS1729", "'object' ne contient pas de constructeur qui accepte " + args.length + " argument(s)", ini.j, "La classe " + k.nom + " n'a pas de classe mère : enlève : base(…).");
+        } else {
+          var cible = ini.sorte === "this" ? k : P, liste = ini.sorte === "this" ? k.ctors.filter(function (y) { return y !== x; }) : P.ctors;
+          if (!liste.length) this.err("CS0516", "Le constructeur '" + k.nom + "' ne peut pas s'appeler lui-même", ini.j);
+          else { var a = this.appelUtilisateur(liste, args, { f: { j: ini.j }, j: ini.j }, -1, { f: function (fr) { return fr.o; }, ctor: true, interne: true }); appel = a.f; void cible; }
+        }
+      } else if (P) {
+        var sans = P.ctors.filter(function (y) { return y.params.every(function (p) { return p.def; }); })[0];
+        if (!sans) { var y0 = P.ctors[0]; this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + y0.params[0].nom + "' de '" + this.signature(y0) + "'", x.j, "La classe mère " + P.nom + " a besoin de valeurs : " + (x.auto ? "écris un constructeur dans " + k.nom + " qui les transmet avec : base(…)." : "ajoute : base(" + y0.params.map(function (p) { return p.nom; }).join(", ") + ") après les parenthèses.")); }
+        else { if (sans.acces === "private") this.err("CS0122", "'" + self.signature(sans) + "' est inaccessible en raison de son niveau de protection", x.j); appel = function (fr) { m.appeler(sans, sans.params.map(function (p) { return p.valDef(fr); }), null, fr.o); }; }
+      }
+      this.enTeteCtor = false;
+      var inits = ini && ini.sorte === "this" ? [] : k.inits;
+      return function (fr) { for (var i = 0; i < inits.length; i++) inits[i](fr.o); if (appel) appel(fr); };
+    },
+
+    // ---------------------------------------------------------------- recherche des membres
+    enInstance: function () { if (this.enDepart || this.enTeteCtor) return false; for (var c = this.ctx; c; c = c.parent) if (c.meth && c.meth.cl) return !c.meth.stat; return false; },
+    parAutrui: function (mb, base) { return mb.acces === "protected" && !!base && !!base.t && !base.soi && this.classe !== mb.cl && !!this.classe && !!REG.types[base.t] && !derive(REG.types[base.t], this.classe.nom); },
+    enConstructeurDe: function (k) { return !!(this.ctx && this.ctx.meth && this.ctx.meth.ctor && this.ctx.meth.cl === k); },
+    membreDe: function (k, nom) {
+      for (var c = k; c; c = c.parent) { if (c.champs[nom]) return c.champs[nom]; if (c.props[nom]) return c.props[nom]; if (c.genre === "interface") for (var i = 0; i < c.ifaces.length; i++) { var r = this.membreDe(c.ifaces[i], nom); if (r) return r; } }
+      return null;
+    },
+    methodesK: function (k, nom) { // les plus proches d'abord ; une méthode redéfinie n'est comptée qu'une fois
+      var l = [], vus = vide();
+      (function voir(c) { for (; c; c = c.parent) { (c.methodes[nom] || []).forEach(function (x) { if (!vus[cle(x)]) { vus[cle(x)] = 1; l.push(x); } }); if (c.genre === "interface") c.ifaces.forEach(voir); } })(k);
+      return l;
+    },
+    nomsMembres: function (k, quoi) { var r = []; for (var c = k; c; c = c.parent) r = r.concat(quoi === "m" ? Object.keys(c.methodes) : Object.keys(c.champs).concat(Object.keys(c.props))); return r; },
+    aToString: function (k) { if (k.genre === "interface" || k.abs) return true; for (var c = k; c; c = c.parent) if ((c.methodes.ToString || []).some(function (x) { return !x.params.length; })) return true; return Object.keys(REG.types).some(function (n) { var d = REG.types[n]; return d !== k && d.genre === "class" && derive(d, k.nom) && (d.methodes.ToString || []).length; }); },
+    accesOk: function (cl, a) { return a === "public" || this.classe === cl || (a === "protected" && !!this.classe && derive(this.classe, cl.nom)); },
+    refusAcces: function (cl, nom, a, j) {
+      return this.err("CS0122", "'" + cl.nom + "." + nom + "' est inaccessible en raison de son niveau de protection", j, a === "protected" ? "protected : seules la classe " + cl.nom + " et ses classes dérivées y ont accès." : "« " + nom + " » est privé (private, ou aucun mot devant) : seul le code de la classe " + cl.nom + " y a accès. Passe par une méthode ou une propriété publique.");
+    },
+    sansObjet: function (cl, nom, j, methode) {
+      if (this.enDepart || this.enTeteCtor) return this.err(this.enDepart ? "CS0236" : "CS0120", this.enDepart ? "Un initialiseur de champ ne peut pas faire référence au membre non statique '" + cl.nom + "." + nom + "'" : "Une référence d'objet est requise pour le membre non statique '" + cl.nom + "." + nom + "'", j, "L'objet n'est pas encore construit à cet endroit : fais ce calcul dans le constructeur.");
+      return this.err("CS0120", "Une référence d'objet est requise pour " + (methode ? "la méthode non statique" : "la propriété ou le champ non statique") + " '" + cl.nom + "." + nom + "'", j, this.classe ? "Une méthode static n'a pas d'objet en cours. Enlève static, ou crée un objet : " + cl.nom + " x = new …" : cl.nom + " est le plan, pas un objet. Crée d'abord un objet avec new, puis écris nomDeLObjet." + nom + ".");
+    },
+    /** Quel objet reçoit l'appel ? null : méthode static ; false : erreur déjà signalée. */
+    recepteur: function (x, j, cible) {
+      if (!this.accesOk(x.cl, x.acces) && !(cible && cible.interne && x.acces !== "private")) { this.refusAcces(x.cl, x.nom + (x.ctor ? "(…)" : ""), x.acces, j); return false; }
+      if (x.ctor) return { f: cible.f, slot: null };
+      if (this.parAutrui(x, cible)) { this.err("CS1540", "Impossible d'accéder au membre protégé '" + x.cl.nom + "." + x.nom + "' par l'intermédiaire d'un qualificateur de type '" + cible.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME."); return false; }
+      if (x.stat) { if (cible && cible.f && !cible.sup) { this.err("CS0176", "Le membre '" + x.cl.nom + "." + x.nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", j, "Une méthode static s'appelle sur la classe : " + x.cl.nom + "." + x.nom + "(…)."); return false; } return null; }
+      if (cible && cible.type) { this.sansObjet(x.cl, x.nom, j, true); return false; }
+      if (!cible || !cible.f) { if (!this.enInstance()) { this.sansObjet(x.cl, x.nom, j, true); return false; } return { f: function (fr) { return fr.o; }, slot: x.slot }; }
+      if (cible.sup && x.abs) { this.err("CS0205", "Impossible d'appeler un membre de base abstrait : '" + x.cl.nom + "." + this.signature(x) + "'", j, "La classe mère n'a pas écrit de code pour cette méthode."); return false; }
+      return { f: cible.f, slot: cible.sup ? null : x.slot };
+    },
+    accesImplicite: function (mb, j, lit, ecrit) {
+      if (mb.stat) return this.acceder(mb, null, j, lit, ecrit);
+      if (!this.enInstance()) return this.sansObjet(mb.cl, mb.nom, j);
+      return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true }, j, lit, ecrit);
+    },
+    /** Attribut ou propriété : { t, f, ecrire, modifier, preparer } ; base = { f, soi, sup, init } ou null (static). */
+    acceder: function (mb, base, j, lit, ecrit) {
+      var m = this.m, i = mb.case, st = mb.stat, of = base && base.f, plein = mb.cl.nom + "." + mb.nom, soi = !base || base.soi, dansCtor = soi && this.enConstructeurDe(mb.cl) && !st, get, set;
+      if (!this.accesOk(mb.cl, mb.acces)) return this.refusAcces(mb.cl, mb.nom, mb.acces, j);
+      if (this.parAutrui(mb, base)) return this.err("CS1540", "Impossible d'accéder au membre protégé '" + plein + "' par l'intermédiaire d'un qualificateur de type '" + base.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME, pas sur un autre " + base.t + ".");
+      this.n(ecrit ? "ecrit:" + mb.nom : "lit:" + mb.nom);
+      if (mb.estCst) { if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + mb.nom + "' est une constante", j, "Une constante ne change jamais."); var k = mb.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: mb.t, f: function () { return k; }, cst: k }; }
+      function obj(fr) { var o = of(fr); if (o === null || o === undefined) throw nulRef(true); return o; }
+      if (mb.genre === "champ") {
+        if (ecrit && mb.ro && !dansCtor) return this.err(st ? "CS0198" : "CS0191", "Un champ readonly ne peut pas être assigné (sauf dans un constructeur ou un initialiseur)", j, "readonly : « " + mb.nom + " » reçoit sa valeur à la construction, puis ne change plus.");
+        get = function (o) { return o.v[i]; }; set = function (o, v) { o.v[i] = v; };
+        if (st) { get = function () { return m.champs[i]; }; set = function (o, v) { m.champs[i] = v; }; }
+      } else {
+        if (lit && !mb.get) return this.err("CS0154", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car il lui manque l'accesseur get", j, "Cette propriété s'écrit mais ne se lit pas.");
+        if (lit && !this.accesOk(mb.cl, mb.get.acces)) return this.err("CS0271", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur get n'est pas accessible", j);
+        if (ecrit && !mb.set && !(mb.auto && (dansCtor || (st && !this.ctx.meth)))) return this.err("CS0200", "Impossible d'assigner à la propriété ou à l'indexeur '" + plein + "' : il est en lecture seule", j, "Cette propriété n'a pas de set : sa valeur se décide dans la classe" + (mb.auto ? ", dans le constructeur" : "") + ".");
+        if (ecrit && mb.set && mb.set.init && !dansCtor && !(base && base.init)) return this.err("CS8852", "La propriété init-only '" + plein + "' peut uniquement être assignée dans un initialiseur d'objet ou un constructeur", j, "init : la valeur se donne à la création, puis ne change plus.");
+        if (ecrit && mb.set && !this.accesOk(mb.cl, mb.set.acces)) return this.err("CS0272", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur set n'est pas accessible", j, "Le set est " + mb.set.acces + " : de l'extérieur, on lit " + mb.nom + " mais on ne le change pas. Utilise une méthode de la classe.");
+        var direct = mb.auto && !(mb.get && mb.get.virt), slotG = base && !base.sup && mb.get && mb.get.slot, slotS = base && !base.sup && mb.set && mb.set.slot, xg = mb.get, xs = mb.set;
+        if (ecrit && !mb.set) { set = function (o, v) { o.v[i] = v; }; }
+        else if (direct) set = st ? function (o, v) { m.champs[i] = v; } : function (o, v) { o.v[i] = v; };
+        else set = function (o, v) { m.appeler(slotS && o.c.vt[slotS] || xs, [v], null, o); };
+        if (direct) get = st ? function () { return m.champs[i]; } : function (o) { return o.v[i]; };
+        else get = function (o) { return m.appeler(slotG && o.c.vt[slotG] || xg, [], null, o); };
+        if (soi && !mb.auto && this.ctx && this.ctx.meth && this.ctx.meth.prop === mb && (this.ctx.meth === mb.get ? lit : ecrit)) this.warn("ATELIER", "La propriété " + mb.nom + " s'utilise elle-même : elle tournerait en rond sans fin", j, "Range la valeur dans un attribut privé, par exemple " + mb.nom.charAt(0).toLowerCase() + mb.nom.slice(1) + " (en minuscule).");
+      }
+      if (st) return { t: mb.t, f: function () { return get(null); }, ecrire: function (fr, v) { set(null, v); }, modifier: function (fr, g, avant) { var a = get(null), n = g(a); set(null, n); return avant ? n : a; } };
+      return { t: mb.t, prop: mb.genre === "prop", f: function (fr) { return get(obj(fr)); }, ecrire: function (fr, v) { set(obj(fr), v); },
+        preparer: function (fr) { var o = of(fr), l = m.l; return function (v) { m.l = l; if (o === null || o === undefined) throw nulRef(true); set(o, v); }; },
+        modifier: function (fr, g, avant) { var o = obj(fr), a = get(o), n = g(a); set(o, n); return avant ? n : a; } };
+    },
+    /** Type à gauche d'un point : { k } si c'est le NOM d'un type (Robot.Nombre), sinon null. Gère « Etat Etat » (propriété qui porte le nom de son type). */
+    nomDeType: function (o, membre) {
+      if (o.k !== "nom" || !REG.types[o.nom]) return null;
+      var k = REG.types[o.nom], r = this.chercher(o.nom); if (!r) return k;
+      if (r.v.t !== o.nom) return null;
+      return k.genre === "enum" ? (k.valeurs[membre] !== undefined ? k : null) : ((this.membreDe(k, membre) || {}).stat || this.methodesK(k, membre).some(function (x) { return x.stat; }) ? k : null);
+    },
+    /** x.Membre avec des objets ; null : pas concerné (Console, tableaux, textes…). */
+    accesPoint: function (e, lit, ecrit) {
+      var nom = e.nom, k, mb, p;
+      if (e.o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", e.o.j);
+        this.n("base"); k = this.classe.parent; mb = k && this.membreDe(k, nom);
+        if (!mb) return this.classe.exc && nom === "Message" ? { t: "string", f: function (fr) { return fr.o.message; } } : this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", e.j);
+        return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true, sup: true }, e.j, lit, ecrit);
+      }
+      k = this.nomDeType(e.o, nom);
+      if (k) {
+        if (k.genre === "enum") {
+          if (k.valeurs[nom] === undefined) { p = proche(nom, Object.keys(k.valeurs)); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, (p ? "Voulais-tu écrire « " + p + " » ? " : "") + "Valeurs possibles : " + Object.keys(k.valeurs).join(", ") + "."); }
+          if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable, une propriété ou un indexeur", e.j);
+          var v = k.valeurs[nom]; this.n("enum-valeur"); return { t: k.nom, f: function () { return v; }, cst: v };
+        }
+        mb = this.membreDe(k, nom);
+        if (!mb) { if (this.methodesK(k, nom).length) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : " + nom + "()."); p = proche(nom, this.nomsMembres(k, "v")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        if (!mb.stat) return this.accesOk(mb.cl, mb.acces) ? this.sansObjet(k, nom, e.j) : this.refusAcces(mb.cl, nom, mb.acces, e.j);
+        this.n("static-lu"); return this.acceder(mb, null, e.j, lit, ecrit);
+      }
+      if (this.classeDe(e.o)) return null;
+      var x = this.ex(e.o), f = x.f, t = x.t, g = generique(t); if (t === "erreur") return x;
+      k = REG.types[t];
+      if (k && k.genre !== "enum") {
+        mb = this.membreDe(k, nom);
+        if (mb && mb.stat) return this.err("CS0176", "Le membre '" + mb.cl.nom + "." + nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", e.j, "« " + nom + " » est static : il appartient à la classe. Écris " + mb.cl.nom + "." + nom + ".");
+        if (mb) return this.acceder(mb, { f: f, t: t, soi: e.o.k === "this" }, e.j, lit, ecrit);
+        if (k.exc && nom === "Message") return { t: "string", f: function (fr) { var o = f(fr); if (!o) throw nulRef(true); return o.message; } };
+        if (this.methodesK(k, nom).length || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : ." + nom + "().");
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (g) {
+        var lire = { "List.Count": ["int", function (o) { return o.a.length; }], "Dictionary.Count": ["int", function (o) { return o.m.size; }], "Dictionary.Keys": ["List<" + g.a[0] + ">", function (o) { return new Suite("List<" + g.a[0] + ">", Array.from(o.m.keys())); }], "Dictionary.Values": ["List<" + g.a[1] + ">", function (o) { return new Suite("List<" + g.a[1] + ">", Array.from(o.m.values())); }], "KeyValuePair.Key": [g.a[0], function (o) { return o.k; }], "KeyValuePair.Value": [g.a[1], function (o) { return o.v2; }] }[g.g + "." + nom];
+        if (lire) { if (ecrit) return this.err("CS0200", "Impossible d'assigner à la propriété '" + g.g + "." + nom + "' : elle est en lecture seule", e.j, "La taille change toute seule avec Add et Remove."); this.n(nom); return { t: lire[0], f: function (fr) { var o = f(fr); if (o === null || o === undefined) throw nulRef(true); return lire[1](o); } }; }
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (t === "Type" && nom === "Name") return { t: "string", f: function (fr) { return f(fr).nom; } };
+      if (t === "object" || k) return this.membreObjetInconnu(t, nom, e.j);
+      return null;
+    },
+    typeMembre: function (e) { // type d'un membre, sans rien signaler ni compter
+      var err = this.erreurs, av = this.avert, co = this.compte, fl = copieE(this.fl), r; this.erreurs = []; this.avert = []; this.compte = {};
+      try { r = this.accesPoint(e, false, false); } finally { this.erreurs = err; this.avert = av; this.compte = co; this.fl = fl; }
+      return r && r.t !== "erreur" ? r.t : null;
+    },
+    membreObjetInconnu: function (t, nom, j) {
+      var k = REG.types[t], g = generique(t), dispo, conseil = "", self = this;
+      if (g) {
+        dispo = (g.g === "KeyValuePair" ? ["Key", "Value"] : ["Count"]).concat(g.g === "Dictionary" ? ["Keys", "Values"] : [], Object.keys(this.methodesSuite(t)));
+        if (/^(length|size|taille|count)$/i.test(nom)) conseil = "Le nombre d'éléments d'une liste s'écrit .Count (et .Length pour un tableau).";
+        else if (/^(Sum|Average|Max|Min|Where|Select|OrderBy|OrderByDescending|First|FirstOrDefault|Last|Any|All|Distinct|ToList|Find|FindAll|Exists|ForEach)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
+      } else if (k) {
+        dispo = this.nomsMembres(k, "v").concat(this.nomsMembres(k, "m"), "ToString");
+        Object.keys(REG.types).some(function (n) { var d = REG.types[n]; if (d !== k && d.genre === "class" && derive(d, t) && (self.membreDe(d, nom) || self.methodesK(d, nom).length)) { conseil = "« " + nom + " » existe dans " + n + ", mais la variable est de type " + t + " : teste avec if (x is " + n + " y), ou place le membre dans " + t + "."; return true; } return false; });
+      } else dispo = ["ToString"];
+      var p = proche(nom, dispo); if (!conseil) conseil = p ? "Voulais-tu écrire « " + p + " » ?" + (p.toLowerCase() === nom.toLowerCase() ? " C# distingue les majuscules des minuscules." : "") : k ? "La classe " + t + " n'a pas ce membre : ajoute-le, ou vérifie son nom." : "";
+      return this.err("CS1061", "'" + t + "' ne contient pas de définition pour '" + nom + "'", j, conseil);
+    },
+    /** Appel x.Methode(…) avec des objets ; null : pas concerné. */
+    appelObjet: function (e, f) {
+      var nom = f.nom, o = f.o, k, l, self = this, m = this.m, args;
+      if (o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", o.j);
+        this.n("base"); k = this.classe.parent; l = k ? this.methodesK(k, nom) : []; args = this.lireArgs(e.args);
+        if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: function (fr) { return fr.o; }, sup: true });
+        if (nom === "ToString" && !args.length) return { t: "string", f: function (fr) { return fr.o.c.nom; } };
+        return this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", f.j);
+      }
+      k = this.nomDeType(o, nom);
+      if (k) {
+        l = this.methodesK(k, nom); args = this.lireArgs(e.args);
+        if (!l.length) { var p = proche(nom, this.nomsMembres(k, "m")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", f.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        this.n("appel-static"); return this.appelUtilisateur(l, args, e, -1, { type: true });
+      }
+      if (this.classeDe(o)) return null;
+      var err0 = this.erreurs.length, x = this.ex(o), xf = x.f, t = x.t, g = generique(t); if (t === "erreur") { if (this.erreurs.length === err0) return x; this.lireArgs(e.args); return x; }
+      k = REG.types[t];
+      if (!k && !g && t !== "object" && t !== "Type") { if (nom === "GetType") return this.typeReel(xf, t); return null; }
+      args = this.lireArgs(e.args);
+      if (nom === "GetType" && !args.length) return this.typeReel(xf, t);
+      if (g) {
+        var ms = this.methodesSuite(t);
+        if (possede(ms, nom)) { this.n("appel:" + g.g + "." + nom); if (typeof ms[nom] === "function") return ms[nom].call(this, args, f); return this.appelNatif(t + "." + nom, ms[nom], args, e, xf); }
+        if (nom !== "ToString") return this.membreObjetInconnu(t, nom, f.j);
+      }
+      l = k && k.genre !== "enum" ? this.methodesK(k, nom) : [];
+      if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: xf, t: t, soi: o.k === "this" });
+      if (nom === "ToString" && !args.length) { this.n("appel:ToString"); var tx = texteDe(t); return { t: "string", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return tx(y); } }; }
+      if (nom === "Equals" && args.length === 1) { var b = this.vers(args[0], estRef(t) ? "object" : t, args[0].node).f; return { t: "bool", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return m.egaux(y, b(fr)); } }; }
+      if (nom === "GetHashCode" && !args.length) return { t: "int", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return y.c && y.c.vt.GH ? m.appeler(y.c.vt.GH, [], null, y) : (y.id || 1) * 7919; } };
+      var mb = k && this.membreDe(k, nom);
+      if (mb) return this.err("CS1955", "Membre '" + mb.cl.nom + "." + nom + "' qui ne peut pas être appelé et utilisé comme une méthode", f.j, "« " + nom + " » est un" + (mb.genre === "prop" ? "e propriété" : " attribut") + " : enlève les parenthèses.");
+      void self; return this.membreObjetInconnu(t, nom, f.j);
+    },
+    typeReel: function (xf, t) { this.n("GetType"); return { t: "Type", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return { nom: estRef(t) ? nomDeValeur(y) : NOMS_NET[t] || t }; } }; },
+    exObjet: function (e) {
+      var self = this;
+      if (e.k === "tempo") { var pile = e.pile; return { t: e.t || "erreur", f: function () { return pile[pile.length - 1]; } }; }
+      if (e.k === "as") {
+        var a = this.ex(e.e), t = e.t, af = a.f; this.n("as"); if (a.t === "erreur") return a;
+        if (!estRef(t)) return this.err("CS0077", "L'opérateur as doit être utilisé avec un type référence ('" + t + "' est un type valeur)", e.j, "Pour les nombres, utilise un cast : (" + t + ")x.");
+        if (!this.castObjet(a.t, t) && a.t !== t && a.t !== "null") return this.err("CS0039", "Impossible de convertir le type '" + a.t + "' en '" + t + "'", e.j, "Ces deux types n'ont aucun lien d'héritage.");
+        return { t: t, f: function (fr) { var v = af(fr); return estInstance(v, t) ? v : null; } };
+      }
+      var o = this.ex(e.o), of = o.f; if (o.t === "erreur") return o; // x?.Suite
+      if (!estRef(o.t)) return this.err("CS0023", "Impossible d'appliquer l'opérateur '?' à un opérande de type '" + o.t + "'", e.j, "Seule une référence peut valoir null.");
+      e.tempo.t = o.t; this.n("?."); var s = this.ex(e.suite), sf = s.f, p2 = e.tempo.pile; void self;
+      if (s.t !== "void" && s.t !== "erreur" && !estRef(s.t)) return this.err("ATELIER", "« ?. » suivi d'une valeur de type " + s.t + " n'est pas disponible dans cet atelier", e.j, "Teste d'abord : if (x != null).");
+      return { t: s.t, f: function (fr) { var v = of(fr); if (v === null) return null; p2.push(v); try { return sf(fr); } finally { p2.pop(); } } };
+    },
+    // ---------------------------------------------------------------- conversions entre types d'objets
+    /** Cast de → vers : fonction de conversion, ou null s'il est impossible. */
+    castObjet: function (de, vers) {
+      if (de === vers) return function (v) { return v; };
+      if ((estEnum(de) && /^(int|long)$/.test(vers)) || (estEnum(vers) && de === "int")) return vers === "long" ? function (v) { return BigInt(v); } : function (v) { return v; };
+      if (implicite(de, vers) >= 0 && !numerique(de)) { var c = convertisseur(de, vers); return c || function (v) { return v; }; }
+      if (de === "object" && !estRef(vers)) return function (v) { if (v === null) throw nulRef(true); if (!estInstance(v, vers)) throw mauvaisCast(v, vers); return v.v; };
+      var a = REG.types[de], b = REG.types[vers], ok = de === "object" || (de === "Exception" && b && b.exc) || (a && b && a.genre !== "enum" && b.genre !== "enum" && (derive(b, de) || (a.genre === "interface" && !b.sealed) || (b.genre === "interface" && !a.sealed)));
+      return ok ? function (v) { if (v !== null && !estInstance(v, vers)) throw mauvaisCast(v, vers); return v; } : null;
+    },
+    conseilObjet: function (de, vers) {
+      var a = REG.types[de], b = REG.types[vers];
+      if (a && b && derive(b, de)) return "Tout " + vers + " est un " + de + ", mais un " + de + " n'est pas toujours un " + vers + " : teste avec if (x is " + vers + " y).";
+      if (b && b.genre === "enum") return "Écris la valeur avec son type : " + vers + "." + Object.keys(b.valeurs)[0] + ".";
+      if (a && /^List</.test(vers)) return "Il faut toute une liste. Pour y ranger un seul objet : liste.Add(objet).";
+      if (/^List</.test(de) && b) return "C'est toute une liste : précise l'élément avec [ ] ou parcours-la avec foreach.";
+      if (b && de === "string") return "Un " + vers + " est un objet : crée-le avec new " + vers + "(…).";
+      if (a && vers === "string") return "Un objet n'est pas un texte : utilise une de ses propriétés, ou .ToString().";
+      if (a && a.genre === "class" && numerique(vers)) return "C'est tout un objet : choisis une de ses propriétés avec un point.";
+      return "";
+    },
+    motifType: function (p, t) {
+      var ty = p.t, self = this, v = null, c; this.n("is"); this.n("is:" + ty);
+      if (t !== "erreur" && t !== ty && !this.castObjet(t, ty) && implicite(t, ty) < 0) this.err("CS8121", "Une expression de type '" + t + "' ne peut pas être gérée par un modèle de type '" + ty + "'", p.j, "Un " + t + " ne sera jamais un " + ty + " : ces types n'ont aucun lien.");
+      if (p.nom) { v = self.declarer(p.nom, ty, p.jn); v.lu = v.assigne = true; this.fl.s.add(v.id); c = v.case; }
+      var valeur = !estRef(ty), boite = t === "object";
+      return function (x, fr) { var ok = estRef(t) ? estInstance(x, ty) : t === ty; if (ok && v) fr.v[c] = valeur && boite ? x.v : x; return ok; };
+    },
+    // ---------------------------------------------------------------- création
+    nouvelObjet: function (t, e) {
+      var self = this, m = this.m, k = REG.types[t], g = generique(t), j = e.jt || e.j;
+      if (k) {
+        if (k.genre === "enum") return this.err("CS1729", "Une énumération ne se crée pas avec new", j, "Écris directement " + t + "." + Object.keys(k.valeurs)[0] + ".");
+        if (k.genre === "interface" || k.abs) return this.err("CS0144", "Impossible de créer une instance du type abstrait ou de l'interface '" + t + "'", j, k.genre === "interface" ? "Une interface est un contrat : crée un objet d'une classe qui le respecte." : "Une classe abstraite sert seulement de base : crée un objet d'une de ses classes dérivées.");
+        if (k.stat) return this.err("CS0712", "Impossible de créer une instance de la classe static '" + t + "'", j, "Utilise directement " + t + ".Membre.");
+        this.n("new"); this.n("new:" + t);
+        var pile = [], a = this.appelUtilisateur(k.ctors, this.lireArgs(e.args), { f: { j: j }, j: j }, -1, { f: function () { return pile[pile.length - 1]; }, ctor: true }), af = a.f;
+        var cree = function (fr) { var o = m.creer(k); pile.push(o); try { af(fr); } finally { pile.pop(); } if (!e.contenu) o.nait = false; return o; };
+        return e.contenu ? this.remplir(t, cree, e.contenu) : { t: t, f: cree };
+      }
+      if (t === "object") return { t: t, f: function () { return m.numeroter(new Objet()); } };
+      this.n("new:" + g.g); if (g.g === "KeyValuePair") return this.err("ATELIER", "On lit les KeyValuePair, on ne les crée pas ici", j);
+      return this.creerSuite(t, this.lireArgs(e.args), e.contenu || [], j);
+    },
+    remplir: function (t, cree, contenu) { // new Robot { Nom = "R2", Vie = 3 }
+      var self = this, k = REG.types[t], pile = [], base = { f: function () { return pile[pile.length - 1]; }, init: true }; this.n("initialiseur");
+      var poses = contenu.map(function (c) {
+        if (!c.nom) { self.err("CS0747", "Déclarateur de membre d'initialiseur non valide", c.j || contenu.j, "Entre les accolades : Propriete = valeur, séparées par des virgules."); return RIEN; }
+        var mb = self.membreDe(k, c.nom); if (!mb) { var p = proche(c.nom, self.nomsMembres(k, "v")); self.err("CS0117", "'" + t + "' ne contient pas de définition pour '" + c.nom + "'", c.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); return RIEN; }
+        var x = self.acceder(mb, base, c.j, false, true); if (x.t === "erreur") return RIEN;
+        var v = self.vers(self.ex(c.e, x.t), x.t, c.e).f; return function (fr) { x.ecrire(fr, v(fr)); };
+      });
+      return { t: t, f: function (fr) { var o = cree(fr); pile.push(o); try { poses.forEach(function (p) { p(fr); }); } finally { pile.pop(); } o.nait = false; return o; } };
+    },
+    creerSuite: function (t, args, contenu, j) { // new List<int> { 1, 2 }, new Dictionary<string, int> { ["a"] = 1 }
+      var self = this, m = this.m, g = generique(t), T = g.a[0], src = null;
+      if (args.length > 1) return this.err("CS1729", "'" + t + "' ne contient pas de constructeur qui accepte " + args.length + " arguments", j);
+      if (args.length && args[0].t !== "int" && args[0].t !== "erreur") { if (g.g === "List" && (args[0].t === t || args[0].t === tabDe(T))) src = args[0].f; else return this.err("CS1503", "Argument 1 : conversion impossible de '" + args[0].t + "' en 'int'", args[0].j, "new " + t + "() crée une liste vide."); }
+      var elems = contenu.map(function (c) {
+        if (g.g === "List") {
+          if (!c.els || c.els.length !== 1) { self.err("CS1501", "Aucune surcharge pour la méthode 'Add' n'accepte " + (c.els ? c.els.length : 2) + " arguments", c.j || j, "Sépare les éléments par des virgules : { a, b, c }."); return null; }
+          return { v: self.vers(self.ex(c.els[0], T), T, c.els[0]).f };
+        }
+        var kv = c.cle ? [c.cle, c.e] : c.els || []; if (kv.length !== 2) { self.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis 'value'", c.j || j, "Chaque ligne a une clé et une valeur : { \"clé\", valeur }."); return null; }
+        return { k: self.vers(self.ex(kv[0], T), T, kv[0]).f, v: self.vers(self.ex(kv[1], g.a[1]), g.a[1], kv[1]).f, remplace: !!c.cle };
+      }).filter(function (x) { return x; });
+      return { t: t, f: function (fr) {
+        var o = m.numeroter(g.g === "List" ? new Suite(t, src ? src(fr).a.slice() : []) : new Dico(t));
+        elems.forEach(function (x) { if (g.g === "List") o.a.push(x.v(fr)); else { var c = x.k(fr); if (!x.remplace && o.m.has(c)) throw cleDouble(c, T); o.m.set(c, x.v(fr)); } });
+        return o;
+      } };
+    },
+    exceptionArgument: function (t, args) {
+      var seul = /^Argument(Null|OutOfRange)/.test(t), fs = args.map(function (a) { return this.vers(a, "string", a.node).f; }, this), par = seul ? fs[0] : fs[1], msg = seul ? fs[1] : fs[0], defaut = /Null/.test(t) ? "La valeur ne peut pas être null." : "L'argument spécifié n'était pas dans les limites de la plage des valeurs valides.";
+      return { t: "Exception", f: function (fr) { return new ExceptionCs(t, (msg ? msg(fr) : defaut) + (par ? " (Paramètre '" + par(fr) + "')" : "")); } };
+    },
+    exIndexSuite: function (o, e, idx) {
+      var m = this.m, of = o.f, g = generique(o.t), nf = idx.f, fin = idx.fin, K = texteDe(g.a[0]);
+      if (e.i.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode 'this' n'accepte " + e.i.length + " arguments", e.j);
+      function suite(fr) { var s = of(fr); if (s === null || s === undefined) throw nulRef(true); return s; }
+      if (g.g === "KeyValuePair") return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Utilise .Key et .Value.");
+      if (g.g === "Dictionary") {
+        this.n("index-dico"); var lireD = function (s, k) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (!s.m.has(k)) throw new ExceptionCs("KeyNotFoundException", "La clé donnée '" + K(k) + "' n'était pas présente dans le dictionnaire.", "Teste d'abord avec ContainsKey."); return s.m.get(k); };
+        return { t: g.a[1], f: function (fr) { return lireD(suite(fr), nf(fr)); }, ecrire: function (fr, v) { var s = suite(fr), k = nf(fr); if (!s.m.has(k)) s.ver++; s.m.set(k, v); },
+          preparer: function (fr) { var s = suite(fr), k = nf(fr); return function (v) { if (!s.m.has(k)) s.ver++; s.m.set(k, v); }; }, modifier: function (fr, f, avant) { var s = suite(fr), k = nf(fr), a = lireD(s, k), n = f(a); s.m.set(k, n); return avant ? n : a; } };
+      }
+      this.n("index-liste");
+      function place(s, i) { if (fin) i = s.a.length - i; if (i < 0 || i >= s.a.length) throw horsListe(i, s.a.length); return i; }
+      return { t: g.a[0], f: function (fr) { var s = suite(fr); return s.a[place(s, nf(fr))]; }, ecrire: function (fr, v) { var s = suite(fr), i = place(s, nf(fr)); s.a[i] = v; s.ver++; },
+        preparer: function (fr) { var s = suite(fr), i = nf(fr), l = m.l; return function (v) { m.l = l; s.a[place(s, i)] = v; s.ver++; }; }, modifier: function (fr, f, avant) { var s = suite(fr), i = place(s, nf(fr)), a = s.a[i], n = f(a); s.a[i] = n; s.ver++; return avant ? n : a; } };
+    },
+    methodesSuite: function (t) {
+      if (REG.suites[t]) return REG.suites[t];
+      var g = generique(t), T = g.a[0], V = g.a[1], m = this.m, r = {};
+      function trouver(o, x) { return o.a.findIndex(function (y) { return m.egaux(y, x, T); }); }
+      if (g.g === "List") {
+        r = {
+          Add: [S([T], "void", function (o, x) { o.a.push(x); o.ver++; if (o.a.length > 200000) throw new ExceptionCs("OutOfMemoryException", "Mémoire insuffisante.", "Cette liste grandit sans fin : vérifie ta boucle."); })],
+          AddRange: [S([t], "void", function (o, x) { if (!x) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null."); o.a = o.a.concat(x.a); o.ver++; }), S([tabDe(T)], "void", function (o, x) { o.a = o.a.concat(x.a); o.ver++; })],
+          Insert: [S(["int", T], "void", function (o, i, x) { if (i < 0 || i > o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 0, x); o.ver++; })],
+          Remove: [S([T], "bool", function (o, x) { var i = trouver(o, x); if (i < 0) return false; o.a.splice(i, 1); o.ver++; return true; })],
+          RemoveAt: [S(["int"], "void", function (o, i) { if (i < 0 || i >= o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 1); o.ver++; })],
+          Clear: [S([], "void", function (o) { o.a = []; o.ver++; })], Contains: [S([T], "bool", function (o, x) { return trouver(o, x) >= 0; })], IndexOf: [S([T], "int", trouver)],
+          Reverse: [S([], "void", function (o) { o.a.reverse(); o.ver++; })], ToArray: [S([], tabDe(T), function (o) { return new Tableau(T, [o.a.length], o.a.slice()); })],
+          Sort: function (args, f) { return this.err("ATELIER", "Sort ne sait pas comparer deux objets « " + T + " »", f.j, "Écris toi-même le tri, en comparant une propriété."); },
+        };
+        if (numerique(T) || T === "string" || estEnum(T)) r.Sort = [S([], "void", function (o) { o.a.sort(compEl(T)); o.ver++; })];
+      } else if (g.g === "Dictionary") {
+        r = {
+          Add: [S([T, V], "void", function (o, k, v) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (o.m.has(k)) throw cleDouble(k, T); o.m.set(k, v); o.ver++; })],
+          ContainsKey: [S([T], "bool", function (o, k) { return o.m.has(k); })], ContainsValue: [S([V], "bool", function (o, v) { return Array.from(o.m.values()).some(function (y) { return m.egaux(y, v, V); }); })],
+          Remove: [S([T], "bool", function (o, k) { return o.m.delete(k); })], Clear: [S([], "void", function (o) { o.m.clear(); o.ver++; })],
+          TryGetValue: [S([T, V], "bool", function (o, k, sortie) { var ok = o.m.has(k); sortie(ok ? o.m.get(k) : valeurDefaut(V)); return ok; })],
+        };
+        r.TryGetValue[0].modes = ["", "out"];
+      }
+      return (REG.suites[t] = r);
+    },
+  };
+  Object.keys(CompilerObjets).forEach(function (k) { Compilateur.prototype[k] = CompilerObjets[k]; });
+  function mauvaisCast(v, vers) { return new ExceptionCs("InvalidCastException", "Impossible d'effectuer un cast d'un objet de type '" + nomDeValeur(v) + "' en type '" + vers + "'.", "Vérifie le vrai type avant : if (x is " + vers + " y) { … }"); }
+  function horsListe(i, n) { return new ExceptionCs("ArgumentOutOfRangeException", "L'index était hors limites. Il ne doit pas être négatif et doit être inférieur à la taille de la collection. (Paramètre 'index')", "Indice " + i + " demandé, mais " + (n ? "les indices vont de 0 à " + (n - 1) : "la liste est vide") + "."); }
+  function cleDouble(k, T) { return new ExceptionCs("ArgumentException", "Un élément avec la même clé a déjà été ajouté. Clé : " + texteDe(T)(k), "Chaque clé est unique. Pour remplacer la valeur : dico[clé] = valeur;"); }
+
+  // =====================================================================================================
   // Machine
   // =====================================================================================================
   var MAX_SORTIE = 60000, MAX_TEMPS = 180000, MAX_PROF = 2500, MAX_ETAPES = 3000;
@@ -1836,10 +2629,18 @@
     this.scenario = options.scenario || {}; this.entrees = (this.scenario.entrees || []).map(String);
     this.interactif = !!options.interactif; this.trace = !!options.trace; this.maxPas = options.maxPas || 5000000;
     this.graine0 = options.graine || this.scenario.graine || 20261; this.nbChamps = 0;
-    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = [];
+    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = []; this.initStat = [];
+    this.objets = !!options.objets; this.arene = options.arene || null; this.types = []; this.ordre = [];
+    REG = this.reg = this.objets ? { types: vide(), m: this, suites: vide() } : null;
     this.remettre();
     try {
-      var c = new Compilateur(this), arbre = analyser(String(code));
+      var c = new Compilateur(this), arbre;
+      if (options.test === undefined) arbre = analyser(String(code), this.objets ? {} : null);
+      else { // le programme principal est remplacé par un test ; les classes et les méthodes de l'élève restent
+        var noms = nomsTypes(decouper(String(options.test)), nomsTypes(decouper(String(code)))), essai = analyser(String(options.test), { types: noms });
+        arbre = analyser(String(code), { types: noms });
+        arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
+      }
       if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
       c.programme(arbre); this.compte = c.compte;
       this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
@@ -1849,6 +2650,7 @@
   Machine.prototype = {
     remettre: function () {
       this.pas = 0; this.l = 0; this.prof = 0; this.t = 0; this.champs = []; this.evenements = []; this.lue = 0; this.coul = ""; this.fond = ""; this.nbRandom = 0;
+      this.nbObj = 0; this.crees = []; this.pile = []; this.images = []; this.derniereImage = "";
       this.termine = false; this.attenteSaisie = null; this.etapes = []; this.traceCoupee = false; this.ret = undefined; this.cadre = null; this.invites = {}; this.lignesSaisies = {}; this.sortie = "";
     },
     /** Exécute le programme depuis le début, jusqu'à la fin, une erreur ou une saisie manquante. */
@@ -1857,33 +2659,90 @@
       this.remettre(); this.erreur = null;
       var self = this;
       this.garder(function () {
-        self.initChamps.forEach(function (f) { f(); });
+        self.initChamps.forEach(function (f) { f(); }); self.initStat.forEach(function (f) { f(); });
         self.appeler(self.principale, self.principale.params.map(function () { return tabTextes([]); }), null);
       });
+      if (this.arene) this.photographier();
       if (this.trace && this.termine && this.cadre) this.noter(0, this.cadre, this.principale.vars.filter(function (v) { return v.etage === 1; }), this.principale.ctx, true);
       return this;
     },
     garder: function (f) {
+      REG = this.reg;
       try { f(); this.termine = true; } catch (e) {
         if (e === SUSPENS) return;
         if (e === FIN_DOUCE) { this.termine = true; return; }
         if (e instanceof RangeError) e = pileePleine();
-        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. System." + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
+        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. " + (e.c ? "" : "System.") + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
         if (e instanceof ErreurCs) { this.erreur = e; return; }
         throw e;
       }
     },
-    appeler: function (x, args, parent) {
+    appeler: function (x, args, parent, o) {
       if (++this.prof > MAX_PROF) throw pileePleine();
-      var fr = { v: args, p: parent }, l = this.l; if (x === this.principale) this.cadre = fr;
+      var fr = { v: args, p: parent, o: o || (parent ? parent.o : null) }, l = this.l; if (x === this.principale) this.cadre = fr;
+      if (this.trace) { this.pile.length = this.prof; this.pile[this.prof] = { fr: fr, x: x }; }
       this.ret = undefined; x.f(fr); this.prof--; this.l = l; return this.ret;
+    },
+    // --- objets
+    numeroter: function (o) { o.id = ++this.nbObj; return o; },
+    creer: function (k) {
+      var o = k.exc ? new ExceptionCs(k.nom, "Une exception de type '" + k.nom + "' a été levée.") : new Objet();
+      o.c = k; o.v = k.defauts.slice(); this.numeroter(o); o.nait = true; if (this.arene && this.crees.length < 200) this.crees.push(o); return o;
+    },
+    texteDeValeur: function (v) { // ToString() du vrai type de l'objet
+      if (v === null || v === undefined) return "";
+      if (v instanceof Boite) return texteDe(v.t)(v.v);
+      if (typeof v === "string") return v;
+      if (v instanceof Suite || v instanceof Dico) return texteDe(v.t)(v);
+      if (v instanceof Tableau) return "System." + (NOMS_NET[v.el] || v.el) + "[]";
+      if (v.c && v.c.vt.TS) { var r = this.appeler(v.c.vt.TS, [], null, v); return r === null ? "" : r; }
+      return v.c ? v.c.nom + (v.c.exc ? ": " + v.message : "") : v instanceof ExceptionCs ? "System." + v.nom + ": " + v.message : "System.Object";
+    },
+    egaux: function (a, b, t) {
+      if (t === "decimal") return decCmp(a, b) === 0;
+      if (a instanceof Boite && b instanceof Boite) return a.t === b.t && memes(a.v, b.v, a.t);
+      if (a && a.c && a.c.vt.EQ && b !== null) return this.appeler(a.c.vt.EQ, [b], null, a);
+      return a === b;
+    },
+    /** Tous les objets encore reliés au programme (variables, attributs static), pour le pas à pas. */
+    memoire: function () {
+      var vus = [], file = [], self = this;
+      function voir(v) { if (v === null || v === undefined || typeof v !== "object") return; if (v instanceof Boite || v instanceof Paire) { voir(v.v2); return; } if (v instanceof Tableau) { if (estRef(v.el) && v.el !== "string") v.a.forEach(voir); return; } if (!v.id || vus.indexOf(v) >= 0 || vus.length >= 40) return; vus.push(v); file.push(v); }
+      for (var i = 1; i <= this.prof && i < this.pile.length; i++) { var c = this.pile[i]; if (c.x.vars) c.x.vars.forEach(function (z) { var v = c.fr.v[z.case]; if (z.ref && v) { try { v = v.lire(); } catch (e) { v = null; } } voir(v); }); voir(c.fr.o); }
+      if (this.prof < 1 && this.cadre) this.principale.vars.forEach(function (z) { voir(self.cadre.v[z.case]); });
+      this.ordre.forEach(function (k) { k.attributs.forEach(function (a) { if (a.stat && !a.estCst) voir(self.champs[a.case]); }); });
+      while (file.length) { var o = file.shift(); if (o instanceof Suite) o.a.forEach(voir); else if (o instanceof Dico) o.m.forEach(voir); else if (o.v) o.v.forEach(voir); }
+      return vus.sort(function (a, b) { return a.id - b.id; }).map(function (o) {
+        if (o instanceof Suite) { var T = generique(o.t).a[0]; return { id: o.id, c: o.t, liste: o.a.slice(0, 30).map(function (x) { return apercu(x, T); }), n: o.a.length }; }
+        if (o instanceof Dico) { var g = generique(o.t); return { id: o.id, c: o.t, champs: Array.from(o.m).slice(0, 30).map(function (x) { return [cellule(apercu(x[0], g.a[0])), apercu(x[1], g.a[1]), ""]; }) }; }
+        var ch = []; for (var k = o.c; k; k = k.parent) ch = k.attributs.filter(function (a) { return !a.stat; }).map(function (a) { return [a.nom, apercu(o.v[a.case], a.t), a.acces]; }).concat(ch);
+        return { id: o.id, c: o.c ? o.c.nom : "object", champs: ch };
+      });
+    },
+    statiques: function () { var self = this, r = []; this.ordre.forEach(function (k) { var l = k.attributs.filter(function (a) { return a.stat && !a.estCst; }); if (l.length) r.push({ c: k.nom, champs: l.map(function (a) { return [a.nom, apercu(self.champs[a.case], a.t), a.acces]; }) }); }); return r; },
+    /** Arène : photo des objets placés sur la grille, à chaque instruction qui les a changés. */
+    photographier: function () {
+      if (this.images.length >= 600) return;
+      var A = this.arene, l = [];
+      this.crees.forEach(function (o) {
+        if (o.nait) return; // constructeur pas encore terminé
+        for (var k = o.c, r = null; k && !r; k = k.parent) r = possede(A.roles, k.nom) ? A.roles[k.nom] : null; if (!r) return;
+        function lire(nom) { for (var c = o.c; c; c = c.parent) { var a = nom && (c.champs[nom] || c.props[nom]); if (a && !a.stat && a.case !== undefined) return o.v[a.case]; } return undefined; }
+        function lireAussi(nom) { var v = lire(nom); return v === undefined && nom ? lire(nom[0].toLowerCase() + nom.slice(1)) : v; } // propriété écrite sur un attribut privé : X et x
+        var x = Number(lireAussi(r.x || "X")), y = Number(lireAussi(r.y || "Y")); if (x !== x || y !== y) return;
+        var ic = lireAussi(r.symbole), vie = lireAussi(r.vie), nom = lireAussi(r.nom);
+        l.push({ id: o.id, i: typeof ic === "string" && ic ? ic : r.icone || "🤖", x: x, y: y, v: vie === undefined ? null : Number(vie), n: typeof nom === "string" ? nom : o.c.nom });
+      });
+      var cl = JSON.stringify(l); if (cl === this.derniereImage) return;
+      this.derniereImage = cl; this.images.push({ o: l, ev: this.evenements.length, l: this.l, et: this.etapes.length }); // et : étape du pas à pas
     },
     infini: function () { throw new ErreurCs("", "Le programme tourne sans fin : il a été arrêté.", this.l, 1, 0, "Une boucle ne se termine jamais. Vérifie que la condition finit par devenir fausse (oublié i++ ?)."); },
     noter: function (l, fr, vis, ctx, fin) {
       if (this.etapes.length >= MAX_ETAPES) { this.traceCoupee = true; return; }
       var vars = [];
       for (var i = 0; i < vis.length; i++) { var v = vis[i], x = fr.v[v.case]; if (v.ref && x) x = x.lire(); if (x !== undefined && v.t !== "erreur") vars.push({ nom: v.nom, t: v.t, v: apercu(x, v.t) }); }
-      this.etapes.push({ l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
+      if (this.objets && fr.o && !fin) vars.unshift({ nom: "this", t: fr.o.c.nom, v: { ref: fr.o.id, c: fr.o.c.nom } });
+      this.etapes.push({ tas: this.objets ? this.memoire() : null, stat: this.objets ? this.statiques() : null, l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
     },
     // --- console
     ecrire: function (s) {
@@ -1917,10 +2776,20 @@
     },
   };
   function pileePleine() { return new ExceptionCs("StackOverflowException", "Dépassement de la pile.", "Une méthode s'appelle elle-même sans jamais s'arrêter."); }
+  function cellule(x) { return typeof x === "string" ? x : x.ref ? "→ #" + x.ref : "{ " + x.c.join(", ") + " }"; }
   /** Valeur montrée par le pas à pas : texte, ou { d: dimensions, c: cases } pour un tableau. */
   function apercu(v, t) {
-    if (v === null) return "null";
-    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return typeof x === "string" ? x : "{ " + x.c.join(", ") + " }"; }) }; }
+    if (v === null || v === undefined) return "null";
+    if (REG) {
+      if (estEnum(t)) return t + "." + texteDe(t)(v);
+      if (v instanceof Boite) return apercu(v.v, v.t);
+      if (v instanceof Paire) return texteDe(t)(v);
+      if (v.id) return { ref: v.id, c: v.c ? v.c.nom : v.t };
+      if (typeof v === "string") return "\"" + v + "\"";
+      if (t === "Random") return "(générateur)";
+      if (v instanceof ExceptionCs) return v.nom;
+    }
+    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return cellule(x); }) }; }
     if (t === "string") return "\"" + v + "\"";
     if (t === "char") return v === 0 ? "'\\0'" : "'" + String.fromCharCode(v) + "'";
     if (t === "bool") return v ? "true" : "false";
@@ -1961,7 +2830,7 @@
   function egalJson(val, t, att) { return val !== undefined && typeConvient(t, att) && memes(val, depuisJson(att, t), t); }
   function litteral(v, t) {
     if (v === undefined) return "rien";
-    var x = apercu(v, t); if (typeof x === "string") return x;
+    var x = apercu(v, t); if (typeof x === "string") return x; if (x.ref) return "un objet " + x.c;
     if (x.d.length !== 2) return "{ " + x.c.join(", ") + " }";
     for (var l = [], i = 0; i < x.d[0]; i++) l.push("{ " + x.c.slice(i * x.d[1], (i + 1) * x.d[1]).join(", ") + " }");
     return "{ " + l.join(", ") + " }";
@@ -1981,15 +2850,36 @@
   function verifier(tache, reponse, opts) {
     opts = opts || {};
     var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
-    var maxPas = opts.maxPas || 2000000, prem = new Machine(code, { maxPas: maxPas });
+    var maxPas = opts.maxPas || 2000000, objets = !!(tache.objets || opts.objets), prem = new Machine(code, { maxPas: maxPas, objets: objets });
     if (prem.vide) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
+    // Une classe demandée seule se corrige sans programme principal
+    if (objets && prem.erreurs.length === 1 && prem.erreur.code === "CS5001") prem = new Machine(code, { maxPas: maxPas, objets: true, test: ";" });
     if (prem.erreurs.length) { var n = prem.erreurs.length; return { ok: false, resultats: [], erreur: prem.erreur.texte(), message: "Le programme ne compile pas (" + n + " erreur" + (n > 1 ? "s" : "") + "). " + prem.erreur.texte() }; }
     var cache = {}, struct = prem.compte;
-    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas }); return cache[k]; }
+    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas, objets: objets }); return cache[k]; }
     var resultats = (tache.verifs || []).map(function (v) {
       var ok = false, detail = "", m;
       if (v.type === "structure") { var nb = struct[v.contient] || 0; ok = nb >= (v.min === undefined ? (v.max === undefined ? 1 : 0) : v.min) && (v.max === undefined || nb <= v.max); }
-      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: objets }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else if (v.type === "classe") { REG = prem.reg; detail = verifierClasse(v, prem); ok = !detail; }
+      else if (v.type === "refus") {
+        m = new Machine(code, { test: v.code, objets: true }); ok = m.erreurs.some(function (e) { return (v.erreurs || ["CS0122"]).indexOf(e.code) >= 0; });
+        if (!ok) detail = m.erreurs.length ? m.erreurs[0].message : opts.detail ? "ce code devrait être refusé par le compilateur : " + v.code.split("\n").pop().trim() : "";
+      }
+      else if (v.type === "test") {
+        m = new Machine(code, { test: v.code, objets: true, scenario: v.scenario || {}, maxPas: maxPas });
+        if (m.erreurs.length) detail = "ta classe ne s'utilise pas comme demandé : " + m.erreurs[0].message + (opts.detail && m.erreurs[0].conseil ? " 💡 " + m.erreurs[0].conseil : "");
+        else {
+          m.executer();
+          if (m.erreur) detail = "pendant le test : " + m.erreur.message;
+          else if (m.attenteSaisie) detail = "ta classe attend une réponse au clavier : elle doit utiliser ses paramètres, pas ReadLine";
+          else { ok = sortieCorrespond(m, { attendu: v.attendu, exact: true }); if (!ok && opts.detail) detail = "le test affiche : " + (m.lignesSortie().filter(function (l) { return l.trim(); }).slice(0, 8).join(" / ") || "(rien)") + ", on attend : " + (v.attendu || []).join(" / "); }
+        }
+      }
+      else if (v.type === "arene") {
+        m = executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: true, arene: tache.arene });
+        detail = m.erreur ? m.erreur.texte() : m.attenteSaisie ? "le programme attend une réponse au clavier" : bilanArene(m.images, tache.arene).manque; ok = !detail;
+      }
       else {
         m = lancer(v.scenario);
         if (m.erreur) detail = m.erreur.texte();
@@ -2011,6 +2901,59 @@
     var rates = resultats.filter(function (r) { return !r.ok; });
     var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
     return { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+  }
+  /**
+   * Bilan d'une mission dans l'arène. Le décor porte un rôle : { x, y, i, r: "mur" (interdit) | "cristal" (à ramasser) | "but" (à occuper à la fin) }.
+   * Un déplacement en ligne droite passe par toutes les cases intermédiaires. Rend { pris: [indices des cristaux, dans l'ordre], manque }.
+   */
+  function bilanArene(images, arene) {
+    var decor = arene.decor || [], l = arene.largeur || 10, h = arene.hauteur || 6, pris = [], manque = "", avant = {}, fin = images.length ? images[images.length - 1].o : [];
+    function passer(o, x, y) {
+      if (!manque && (x < 0 || y < 0 || x >= l || y >= h)) manque = o.n + " sort de l'arène (" + x + " ; " + y + ")";
+      decor.forEach(function (d, i) { if (d.x !== x || d.y !== y) return; if (d.r === "mur" && !manque) manque = o.n + " percute " + d.i + " en (" + x + " ; " + y + ")"; if (d.r === "cristal" && pris.indexOf(i) < 0) pris.push(i); });
+    }
+    images.forEach(function (im) {
+      im.o.forEach(function (o) {
+        var a = avant[o.id] || o, n = Math.max(Math.abs(o.x - a.x), Math.abs(o.y - a.y)), droit = o.x === a.x || o.y === a.y;
+        for (var i = droit && n ? 1 : n; i <= n; i++) passer(o, n && droit ? a.x + (o.x - a.x) / n * i : o.x, n && droit ? a.y + (o.y - a.y) / n * i : o.y);
+        avant[o.id] = o;
+      });
+    });
+    var reste = decor.filter(function (d, i) { return d.r === "cristal" && pris.indexOf(i) < 0; });
+    if (!manque && reste.length) manque = "il reste " + reste.length + " objet" + (reste.length > 1 ? "s" : "") + " à ramasser " + reste[0].i;
+    decor.forEach(function (d) { if (!manque && d.r === "but" && !fin.some(function (o) { return o.x === d.x && o.y === d.y; })) manque = "personne n'est sur " + d.i + " en (" + d.x + " ; " + d.y + ") à la fin"; });
+    return { pris: pris, manque: manque };
+  }
+  var ACCES = { "public": "public", "private": "privé (private)", "protected": "protected" };
+  /** Compare une classe de l'élève à la description attendue ; rend "" si tout convient, sinon ce qui manque. */
+  function verifierClasse(v, m) {
+    var k = m.reg.types[v.nom], d = "", noms = Object.keys(m.reg.types), p;
+    if (!k) { p = proche(v.nom, noms); return "il n'y a pas de " + (v.genre === "interface" ? "interface" : v.genre === "enum" ? "enum" : "classe") + " « " + v.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); }
+    if (k.genre !== (v.genre || "class")) return "« " + v.nom + " » doit être une " + (v.genre || "class");
+    if (v.abstraite !== undefined && k.abs !== v.abstraite) return "la classe " + v.nom + (v.abstraite ? " doit être abstraite" : " ne doit pas être abstraite");
+    if (v.parent !== undefined && (k.parent ? k.parent.nom : k.exc || "") !== v.parent) return v.parent ? v.nom + " doit hériter de " + v.parent : v.nom + " ne doit pas avoir de classe mère";
+    (v.interfaces || []).forEach(function (i) { if (!d && !derive(k, i)) d = v.nom + " doit respecter l'interface " + i; });
+    (v.valeurs || []).forEach(function (n) { if (!d && k.valeurs[n] === undefined) d = "il manque la valeur « " + n + " » dans " + v.nom; });
+    (v.membres || []).forEach(function (a) {
+      if (d) return;
+      var x, ps = a.params && a.params.join(", ");
+      if (a.g === "constructeur") {
+        x = k.ctors.filter(function (c) { return !c.auto && (!a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps); })[0];
+        if (!x) { d = k.ctors[0] && !k.ctors[0].auto ? "il faut un constructeur " + v.nom + "(" + ps + ")" : "il manque le constructeur de " + v.nom + (a.params ? " (" + ps + ")" : ""); return; }
+      } else if (a.g === "methode") {
+        var l = k.methodes[a.nom] || []; x = l.filter(function (c) { return !a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps; })[0];
+        if (!x) { p = proche(a.nom, Object.keys(k.methodes)); d = l.length ? "les paramètres de " + a.nom + " ne conviennent pas : (" + ps + ") attendu" : "il manque la méthode « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+      } else {
+        x = a.g === "champ" ? k.champs[a.nom] : a.g === "propriete" ? k.props[a.nom] : k.champs[a.nom] || k.props[a.nom];
+        if (!x) { p = proche(a.nom, Object.keys(k.champs).concat(Object.keys(k.props))); d = a.g === "propriete" && k.champs[a.nom] ? "« " + a.nom + " » doit être une propriété (avec { get; … })" : a.g === "champ" && k.props[a.nom] ? "« " + a.nom + " » doit être un simple attribut, pas une propriété" : "il manque " + (a.g === "propriete" ? "la propriété" : "l'attribut") + " « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+        if (a.ecriture && !d) { var w = x.genre === "champ" ? x.acces : x.set ? x.set.acces : "aucune"; if (w !== a.ecriture) { d = "« " + a.nom + " » : " + (a.ecriture === "aucune" ? "il ne faut pas de set" : a.ecriture === "private" ? "le set doit être privé (private set)" : "il faut un set public"); return; } }
+      }
+      var nom = a.g === "constructeur" ? "le constructeur" : "« " + a.nom + " »";
+      if (a.t && x.t !== a.t) d = nom + " doit être de type " + a.t + " (il est de type " + x.t + ")";
+      else if (a.acces && x.acces !== a.acces) d = nom + " doit être " + ACCES[a.acces];
+      else if (a.stat !== undefined && !!x.stat !== a.stat) d = nom + (a.stat ? " doit être static" : " ne doit pas être static");
+    });
+    return d;
   }
   function verifierFonction(v, lancer, prem, opts) {
     var memeNom = prem.methodes.filter(function (x) { return x.nom === v.nom; }), detail = "";
@@ -2041,9 +2984,22 @@
     return { ok: ok, detail: detail };
   }
 
+  /** Diagramme de classes d'un programme compilé avec l'option « objets ». */
+  function diagramme(m) {
+    REG = m.reg;
+    return (m.types || []).map(function (k) {
+      if (k.genre === "enum") return { nom: k.nom, genre: "enum", valeurs: Object.keys(k.valeurs), attributs: [], methodes: [], liens: [] };
+      var ms = []; k.ctors.forEach(function (x) { if (!x.auto) ms.push(x); }); Object.keys(k.methodes).forEach(function (n) { ms = ms.concat(k.methodes[n]); });
+      var liens = []; k.attributs.forEach(function (a) { var t = a.t.replace(/\[.*$/, ""), g = generique(a.t), n = g ? g.a[g.a.length - 1] : t; if (REG.types[n] && REG.types[n].genre !== "enum" && n !== k.nom) liens.push({ vers: n, nom: a.nom, plusieurs: !!g || estTab(a.t) }); });
+      return { nom: k.nom, genre: k.genre, abs: k.abs, stat: k.stat, parent: k.parent ? k.parent.nom : k.exc, ifaces: k.ifaces.map(function (i) { return i.nom; }), liens: liens,
+        attributs: Object.keys(k.champs).map(function (n) { return k.champs[n]; }).concat(Object.keys(k.props).map(function (n) { return k.props[n]; })).map(function (a) { return { nom: a.nom, t: a.t, acces: a.acces, stat: a.stat, prop: a.genre === "prop", lecture: a.genre === "prop" && (!a.set || a.set.acces === "private") }; }),
+        methodes: ms.map(function (x) { return { nom: x.nom, ctor: !!x.ctor, t: x.t, params: x.params.map(function (p) { return p.nom + " : " + p.t; }), acces: x.acces, stat: x.stat, abs: !!x.abs, virt: !!(x.mods && (x.mods["virtual"] || x.mods["override"])) }; }) };
+    });
+  }
+
   var AstroCsharp = {
-    Machine: Machine, executer: executer, verifier: verifier,
-    structure: function (code) { return new Machine(code).compte; },
+    Machine: Machine, bilanArene: bilanArene, diagramme: diagramme, executer: executer, verifier: verifier,
+    structure: function (code, options) { return new Machine(code, options).compte; },
     COULEURS: COULEURS,
   };
   root.AstroCsharp = AstroCsharp;

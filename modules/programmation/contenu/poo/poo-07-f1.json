@@ -1,0 +1,49 @@
+{
+ "titre": "Formatif : la ludothèque",
+ "enonce": "<p>Gérer une collection d'objets dans une classe.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "La classe Jeu est donnée. Écris la classe Ludotheque, avec une liste privée : Ajouter(Jeu j) ; Nombre(), le nombre de jeux ; PourAge(int age), le nombre de jeux permis à cet âge (AgeMin inférieur ou égal) ; Trouver(string titre), qui renvoie le jeu ou null.",
+   "langage": "csharp",
+   "points": 7,
+   "depart": "class Jeu\n{\n    public string Titre { get; }\n    public int AgeMin { get; }\n    public Jeu(string titre, int ageMin) { Titre = titre; AgeMin = ageMin; }\n}\n\n// Écris la classe Ludotheque ici\n",
+   "objets": true
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>List&lt;int&gt; l = new List&lt;int&gt; { 5, 8, 9 };\nl.Add(1);\nl.RemoveAt(0);\nl.Remove(9);\nConsole.WriteLine(l.Count);</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le dernier élément d'une liste l non vide ?",
+   "choix": [
+    "l[l.Count - 1]",
+    "l[l.Count]",
+    "l.Last",
+    "l[-1]"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quel avantage a une List sur un tableau ?",
+   "choix": [
+    "Elle ne contient que du texte",
+    "Sa taille peut changer",
+    "Elle commence à 1",
+    "Elle se trie toute seule"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

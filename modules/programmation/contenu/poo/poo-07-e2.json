@@ -119,11 +119,11 @@
    "choix": [
     "Remove n'existe pas",
     "Il faut écrire l.Count()",
-    "On modifie la liste pendant qu'un foreach la parcourt",
-    "Rien : ce code est correct"
+    "Rien : ce code est correct",
+    "On modifie la liste pendant qu'un foreach la parcourt"
    ],
    "bonnes": [
-    2
+    3
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"

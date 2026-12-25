@@ -126,7 +126,7 @@ await capture(pr, "reseau-album");
 // Téléphone
 const tel = await page(390);
 await login(tel, "DEMO-PROF-2026");
-for (const h of ["#/reseau", "#/reseau/lecon/res-01-l1", "#/reseau/lecon/res-03-l2", "#/reseau/exercice/res-02-e1", "#/reseau/exercice/res-06-e3"]) {
+for (const h of ["#/reseau", "#/reseau/lecon/res-01-l1", "#/reseau/lecon/res-03-l3", "#/reseau/lecon/res-07-l1", "#/reseau/exercice/res-02-e1", "#/reseau/exercice/res-06-e3", "#/reseau/exercice/res-03-e4", "#/reseau/exercice/res-03-e5", "#/reseau/exercice/res-05-e4", "#/reseau/exercice/res-05-e5", "#/reseau/exercice/res-06-e4", "#/reseau/exercice/res-07-e2"]) {
   await tel.goto(B + h); await wait(2500);
   const d = await tel.evaluate(verif); ok(d.length === 0, "390 px " + h + " : aucun débordement " + d.slice(0, 3).join(" | "));
   await capture(tel, "tel-" + h.replace(/[#/]+/g, "-"));

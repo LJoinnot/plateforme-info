@@ -1,0 +1,160 @@
+{
+ "titre": "Élèves d'un côté, professeurs de l'autre",
+ "enonce": "<p>Le switch de la salle est administrable. Sépare les élèves et les professeurs sans toucher aux câbles.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Clique sur SW1, ouvre « Administration » : mets les ports des élèves dans le VLAN 10 et ceux des professeurs dans le VLAN 20. Vérifie : Élève1 joint Élève2, mais plus Prof1.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "E1",
+      "type": "pc",
+      "nom": "Élève1",
+      "x": 10,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "E2",
+      "type": "pc",
+      "nom": "Élève2",
+      "x": 10,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 50,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "P1",
+      "type": "pc",
+      "nom": "Prof1",
+      "x": 90,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.21",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "P2",
+      "type": "pc",
+      "nom": "Prof2",
+      "x": 90,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.22",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "E1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "E2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P2",
+      "b": "SW1",
+      "type": "droit"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "vlanPort",
+     "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+     "appareil": "SW1",
+     "port": "p1",
+     "vlan": 10
+    },
+    {
+     "type": "vlanPort",
+     "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+     "appareil": "SW1",
+     "port": "p2",
+     "vlan": 10
+    },
+    {
+     "type": "vlanPort",
+     "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+     "appareil": "SW1",
+     "port": "p3",
+     "vlan": 20
+    },
+    {
+     "type": "vlanPort",
+     "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+     "appareil": "SW1",
+     "port": "p4",
+     "vlan": 20
+    },
+    {
+     "type": "ping",
+     "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+     "de": "E1",
+     "vers": "10.0.0.21",
+     "ok": false
+    },
+    {
+     "type": "ping",
+     "message": "Élève1 doit toujours joindre Élève2.",
+     "de": "E1",
+     "vers": "10.0.0.12",
+     "garde": true
+    },
+    {
+     "type": "ping",
+     "message": "Prof1 doit toujours joindre Prof2.",
+     "de": "P1",
+     "vers": "10.0.0.22",
+     "garde": true
+    }
+   ],
+   "points": 5,
+   "astuce": "Le tableau « Branché à » te dit quel appareil est sur quel port."
+  }
+ ]
+}

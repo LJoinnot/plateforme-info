@@ -241,7 +241,7 @@ export class AtelierCsharp {
     if (!verif) return null;
     if (verif.vide) { this.message.append(el("p", { className: "ap-avert" }, "Le programme est vide.")); return null; }
     if (verif.erreurs.length) { this.message.append(el("p", { className: "ap-erreur" }, "La compilation a échoué : corrige d'abord la première erreur de la liste, puis relance.")); return null; }
-    return new window.AstroCsharp.Machine(this.code(), { interactif: true, objets: this.objets, arene: options.trace ? null : this.t.arene, graine: 1 + Math.floor(Math.random() * 1e6), scenario: {}, ...options });
+    return new window.AstroCsharp.Machine(this.code(), { interactif: true, objets: this.objets, arene: this.t.arene, graine: 1 + Math.floor(Math.random() * 1e6), scenario: {}, ...options });
   }
   lancer() {
     const m = this.preparer({});
@@ -309,6 +309,7 @@ export class AtelierCsharp {
     this.surligner(e && e.l);
     const precedent = avant && avant.ou === e.ou && avant.prof === e.prof ? avant.vars : [];
     this.variables.replaceChildren(...(e && e.vars.length ? e.vars.map((v) => dessinerVariable(v, precedent.find((x) => x.nom === v.nom))) : [el("p", { className: "cs-rien" }, "Pas encore de variable.")]));
+    if (this.arene) this.arene.rejouer(m.images.filter((im) => im.et <= p.i || bout), bout && !attend);
     if (this.memoire && e) this.memoire.replaceChildren(...dessinerMemoire(e, avant));
     this.position.textContent = !e ? "" : (e.fin ? "Fin du programme" : `Étape ${p.i + 1} : ligne ${e.l}` + (e.ou === "programme principal" ? "" : `, dans ${e.ou}`)) + (m.traceCoupee && bout ? " (suite trop longue : exécute le programme)" : "");
     this.nav.debut.disabled = this.nav.avant.disabled = p.i === 0;

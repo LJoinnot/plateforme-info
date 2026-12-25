@@ -1,0 +1,160 @@
+{
+ "titre": "Deux étages, un trunk",
+ "enonce": "<p>Le 1er étage (SW1) et le 2e étage (SW2) ont déjà leurs VLAN : 10 pour les élèves, 20 pour les professeurs. Il manque le lien entre les étages.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Relie SW1 et SW2 (câble croisé : deux switchs), puis mets ce port en « trunk » des DEUX côtés. Élève1 doit joindre Élève2 et Prof1 doit joindre Prof2.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "E1",
+      "type": "pc",
+      "nom": "Élève1",
+      "x": 8,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "P1",
+      "type": "pc",
+      "nom": "Prof1",
+      "x": 8,
+      "y": 82,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.20.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 32,
+      "y": 50,
+      "cfg": {
+       "vlan": {
+        "p1": 10,
+        "p2": 20
+       }
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW2",
+      "type": "switch",
+      "nom": "SW2",
+      "x": 68,
+      "y": 50,
+      "cfg": {
+       "vlan": {
+        "p1": 10,
+        "p2": 20
+       }
+      },
+      "fixe": true
+     },
+     {
+      "id": "E2",
+      "type": "pc",
+      "nom": "Élève2",
+      "x": 92,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "P2",
+      "type": "pc",
+      "nom": "Prof2",
+      "x": 92,
+      "y": 82,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.20.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "E1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "E2",
+      "b": "SW2",
+      "type": "droit"
+     },
+     {
+      "a": "P2",
+      "b": "SW2",
+      "type": "droit"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "ping",
+     "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+     "de": "E1",
+     "vers": "192.168.10.12"
+    },
+    {
+     "type": "ping",
+     "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+     "de": "P1",
+     "vers": "192.168.20.12"
+    },
+    {
+     "type": "cablesCorrects",
+     "message": "Un lien est rouge : mauvais type de câble."
+    }
+   ],
+   "points": 3,
+   "astuce": "Sans trunk, le lien ne transporte que le VLAN 1. Coche « Trunk » sur le port du lien, dans SW1 ET dans SW2."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi le lien entre les deux switchs doit-il être un trunk ?",
+   "choix": [
+    "Pour transporter les trames des VLAN 10 ET 20",
+    "Pour aller plus vite",
+    "Parce que c'est un câble croisé"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

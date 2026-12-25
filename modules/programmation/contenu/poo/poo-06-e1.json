@@ -117,12 +117,12 @@
    "consigne": "Pourquoi ce programme ne compile-t-il pas ?",
    "choix": [
     "Il manque un point-virgule",
-    "Une méthode static n'a pas d'objet : quelle énergie ?",
     "static est interdit dans une classe",
+    "Une méthode static n'a pas d'objet : quelle énergie ?",
     "Energie doit être un double"
    ],
    "bonnes": [
-    1
+    2
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"

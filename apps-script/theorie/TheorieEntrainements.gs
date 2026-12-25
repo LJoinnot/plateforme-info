@@ -17078,6 +17078,132 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "res-02-e1": {
   "titre": "Reconnaître les topologies",
   "module": "res-02",
@@ -17418,6 +17544,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -17863,6 +18237,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -18069,6 +18654,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -18444,6 +19256,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -19189,6 +20238,4836 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e1": {
+  "titre": "L'usine à robots",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Robot doit avoir Nom (string) et Energie (int), publics.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Energie",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un robot neuf doit avoir 100 d'énergie.",
+      "code": "Robot r = new Robot(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Robot\n{\n    // les attributs ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « R2 : 80 % » puis « Bip : 35 % ».",
+      "attendu": [
+       "R2 : 80 %",
+       "Bip : 35 %"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Fabrique deux robots avec new.",
+      "contient": "new:Robot",
+      "min": 2,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Ton programme doit garder la classe Robot et ses attributs.",
+      "contient": "attribut",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// fabrique a et b ici\n\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Classe",
+     "Objet (instance)",
+     "Instancier",
+     "Attribut"
+    ],
+    "droite": [
+     "Le moule : le plan de fabrication",
+     "Une gaufre sortie du moule",
+     "Fabriquer avec new",
+     "Une information que chaque gaufre possède"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\nRobot c = a;\nRobot d = b;\nRobot e = null;</code></pre>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Impératif",
+     "Orienté objet"
+    ],
+    "elements": [
+     "string nom1, nom2, nom3;",
+     "robot.Avancer();",
+     "« Quelles étapes, dans quel ordre ? »",
+     "« Quels objets participent ? »",
+     "new Vaisseau()",
+     "Une suite de fonctions et de variables séparées"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e2": {
+  "titre": "L'arène : premiers pilotages",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.Nom = \"R2\";\n// change X et Y\n\n\nclass Robot\n{\n    public string Nom = \"?\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.X = 3;      // il glisse jusqu'à la colonne 3\n// à toi : descends, puis va à droite…\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois objets, donc trois new.",
+      "contient": "new:Robot",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot();\na.X = 1;\na.Y = 1;\n// il manque deux robots\n\n\nclass Robot\n{\n    public string Nom = \"robot\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un programme ne peut avoir qu'un robot",
+     "b = a ne fabrique rien : a et b visent le même robot",
+     "Il faut écrire X avant Y",
+     "b n'a pas de nom"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;\na.X = 2;\nb.X = 5;</code></pre>"
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "instance"
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-02-e1": {
+  "titre": "Le tamagotchi de la station",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il manque la méthode publique Manger(), sans paramètre.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Manger",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après deux repas, l'énergie doit passer de 50 à 70.",
+      "code": "Alien a = new Alien(); a.Manger(); a.Manger(); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "70"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Alien z = new Alien();\nz.Nom = \"Zog\";\nz.Manger();\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public string Nom;\n    public int Energie = 50;\n\n    // la méthode Manger ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 d'énergie, 20 minutes de jeu doivent laisser 10.",
+      "code": "Alien a = new Alien(); a.Jouer(20); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "10"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "30 minutes coûtent 60 : l'alien doit refuser et garder 50.",
+      "code": "Alien a = new Alien(); a.Jouer(30); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "Trop fatigué !",
+       "50"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "25 minutes coûtent exactement 50 : c'est encore possible.",
+      "code": "Alien a = new Alien(); a.Jouer(25); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Alien z = new Alien();\nz.Jouer(10);\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Jouer ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Humeur() doit renvoyer un string.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Humeur",
+        "params": [],
+        "t": "string",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 60 d'énergie, il faut « heureux ».",
+      "code": "Alien a = new Alien(); a.Energie = 60; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "heureux"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 59 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 59; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 20 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 20; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 5 d'énergie, il faut « endormi ».",
+      "code": "Alien a = new Alien(); a.Energie = 5; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "endormi"
+      ]
+     }
+    ],
+    "points": 5,
+    "depart": "Alien z = new Alien();\nConsole.WriteLine(z.Humeur());\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Humeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Après Renommer(\"Zog\"), le nom doit être Zog.",
+      "code": "Alien a = new Alien(); a.Renommer(\"Zog\"); Console.WriteLine(a.Nom);",
+      "attendu": [
+       "Zog"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde le paramètre Nom et utilise this.",
+      "contient": "this",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Alien z = new Alien();\nz.Renommer(\"Zog\");\nConsole.WriteLine(z.Nom);\n\nclass Alien\n{\n    public string Nom = \"sans nom\";\n\n    public void Renommer(string Nom)\n    {\n        Nom = Nom;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "z.Energie",
+     "z.Manger();",
+     "string h = z.Humeur();",
+     "this.Energie"
+    ],
+    "droite": [
+     "Lit un attribut",
+     "Demande une action",
+     "Pose une question et garde la réponse",
+     "L'énergie de l'objet lui-même"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-02-e2": {
+  "titre": "L'arène : la course aux cristaux",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Un des quatre mouvements va dans le mauvais sens.",
+      "code": "Robot r = new Robot(); r.X = 5; r.Y = 5; r.Droite(2); r.Haut(3); r.Gauche(1); r.Bas(1); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "6 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(3);\n// la suite du trajet ici\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n\n    public void Droite(int n) { X += n; }\n    public void Gauche(int n) { }\n    public void Bas(int n) { }\n    public void Haut(int n) { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Patrouille(3) doit écrire trois fois « bip » et avancer de 3.",
+      "code": "Robot r = new Robot(); r.Patrouille(3); Console.WriteLine(r.X);",
+      "attendu": [
+       "bip",
+       "bip",
+       "bip",
+       "3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle dans Patrouille.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Patrouille(6);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y = 1;\n\n    public void Patrouille(int n)\n    {\n        // une case à la fois\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "L'énergie n'est pas gérée comme demandé.",
+      "code": "Robot r = new Robot(); r.Droite(4); r.Bas(3); Console.WriteLine($\"{r.X} {r.Y} {r.Energie}\"); r.Bas(4); Console.WriteLine($\"{r.Y} {r.Energie}\"); r.Recharger(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "4 3 30",
+       "3 30",
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(7);\nr.Bas(4);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public int Energie = 100;\n\n    public void Droite(int n)\n    {\n        X += n;\n    }\n\n    public void Bas(int n)\n    {\n        Y += n;\n    }\n\n    public void Recharger() { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2 puis 5",
+     "5 puis 5",
+     "7 puis 7",
+     "2 puis 7"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Droite(2);\nb.Droite(5);\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e1": {
+  "titre": "Le chantier naval",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Vaisseau(string, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Vaisseau(\"Titan\", 900) doit donner le nom Titan et la coque 900.",
+      "code": "Vaisseau v = new Vaisseau(\"Titan\", 900); Console.WriteLine($\"{v.Nom} {v.Coque}\");",
+      "attendu": [
+       "Titan 900"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau v = new Vaisseau(\"Aurora\", 500);\nConsole.WriteLine($\"{v.Nom} : coque {v.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    // le constructeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Bouclier(int).",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Bouclier(40) doit donner une force de 40.",
+      "code": "Bouclier b = new Bouclier(40); Console.WriteLine(b.Force);",
+      "attendu": [
+       "40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Bouclier b = new Bouclier(40);\nConsole.WriteLine(b.Force);\n\nclass Bouclier\n{\n    public int Force;\n\n    public void bouclier(int force)\n    {\n        force = Force;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Les deux constructeurs doivent marcher.",
+      "code": "Drone a = new Drone(\"Zip\"); Drone b = new Drone(\"Zap\", 30); Console.WriteLine($\"{a.Nom} {a.Batterie} {b.Nom} {b.Batterie}\");",
+      "attendu": [
+       "Zip 100 Zap 30"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le second constructeur doit appeler le premier avec : this(…).",
+      "contient": "constructeur-this",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Drone\n{\n    public string Nom;\n    public int Batterie;\n\n    public Drone(string nom, int batterie)\n    {\n        Nom = nom;\n        Batterie = batterie;\n    }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Valable",
+     "Refusé ou inutile"
+    ],
+    "elements": [
+     "public Robot() { }",
+     "public void Robot() { }",
+     "public Robot(string nom) { Nom = nom; }",
+     "public robot(int x) { X = x; }",
+     "public Robot(int x, int y) { X = x; Y = y; }"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "new Capsule(3)",
+     "new Capsule(0)",
+     "Aucune",
+     "new Capsule()"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Capsule\n{\n    public int Places;\n    public Capsule(int places)\n    {\n        Places = places;\n    }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e2": {
+  "titre": "L'arène : la formation",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur Vaisseau(string, int, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois vaisseaux.",
+      "contient": "new:Vaisseau",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau a = new Vaisseau(\"Alpha\", 1, 2);\n// Bravo et Charlie\n\n\nclass Vaisseau\n{\n    public string Nom;\n    public int X;\n    public int Y;\n\n    // le constructeur ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 7,
+     "hauteur": 4,
+     "roles": {
+      "Vaisseau": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Mine une seule fois, dans une boucle.",
+      "contient": "new:Mine",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// ta boucle ici\n\n\nclass Mine\n{\n    public int X;\n    public int Y;\n    public Mine(int x, int y)\n    {\n        X = x;\n        Y = y;\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 6,
+     "roles": {
+      "Mine": {
+       "icone": "💣"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "i": "⭕",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "Il faut une sonde en x = 0, une en x = 4 et une en x = 6."
+     },
+     {
+      "type": "test",
+      "message": "new Sonde(8) doit donner X = 8, Y = 4 et Code = S-8.",
+      "code": "Sonde s = new Sonde(8); Console.WriteLine($\"{s.X} {s.Y} {s.Code}\");",
+      "attendu": [
+       "8 4 S-8"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Sonde a = new Sonde(0);\nSonde b = new Sonde(4);\nSonde c = new Sonde(6);\n\nclass Sonde\n{\n    public int X;\n    public int Y;\n    public string Code;\n\n    public Sonde(int x)\n    {\n        // calcule les trois attributs\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Sonde": {
+       "icone": "🛰️",
+       "nom": "Code"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Les attributs sont remplis",
+     "Un objet vide est créé en mémoire",
+     "La variable reçoit la référence",
+     "Le constructeur reçoit les valeurs"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e1": {
+  "titre": "Braquage au coffre-fort",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Cambriolage réussi : credits est encore accessible de l'extérieur !",
+      "code": "Coffre c = new Coffre(); c.credits = 999999;",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Il faut credits (privé), Deposer(int) et GetCredits().",
+      "nom": "Coffre",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "credits",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "methode",
+        "nom": "Deposer",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "GetCredits",
+        "params": [],
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après Deposer(50) et Deposer(-900), il doit rester 550.",
+      "code": "Coffre c = new Coffre(); c.Deposer(50); c.Deposer(-900); Console.WriteLine(c.GetCredits());",
+      "attendu": [
+       "550"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre();\nc.Deposer(50);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    public int credits = 500;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Le code secret ne doit pas être lisible de l'extérieur : l'attribut code doit exister et être privé.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.code);",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un mauvais essai puis le bon code : il faut False, puis True.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.Ouvrir(\"0000\")); Console.WriteLine(c.Ouvrir(\"1234\"));",
+      "attendu": [
+       "False",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après 3 essais ratés, le coffre doit rester bloqué.",
+      "code": "Coffre c = new Coffre(\"77\"); c.Ouvrir(\"1\"); c.Ouvrir(\"2\"); c.Ouvrir(\"3\"); Console.WriteLine(c.Ouvrir(\"77\"));",
+      "attendu": [
+       "False"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre(\"1234\");\nConsole.WriteLine(c.Ouvrir(\"0000\"));\nConsole.WriteLine(c.Ouvrir(\"1234\"));\n\nclass Coffre\n{\n    private string code;\n    private int rates = 0;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "public",
+     "private"
+    ],
+    "elements": [
+     "ChoisirBoisson()",
+     "l'argent dans la caisse",
+     "InsererPiece()",
+     "OuvrirLaTrappe() : méthode d'aide",
+     "le nombre de canettes restantes",
+     "AnnulerAchat()"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "public",
+     "private",
+     "protected",
+     "(rien d'écrit)"
+    ],
+    "droite": [
+     "Tout le monde",
+     "Seulement la classe elle-même",
+     "La classe et celles qui en dérivent",
+     "Privé, par défaut, pour un membre de classe"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "c.Monter();",
+     "new Cabine();",
+     "c.niveau = 3;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Cabine\n{\n    int niveau = 0;\n    public void Monter() { niveau++; }\n}\n\nCabine c = new Cabine();</code></pre>"
+   }
+  ]
+ },
+ "poo-04-e2": {
+  "titre": "Boucliers et propriétés",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Les trois propriétés n'ont pas la bonne forme.",
+      "nom": "Joueur",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Pseudo",
+        "t": "string",
+        "ecriture": "public"
+       },
+       {
+        "g": "propriete",
+        "nom": "Score",
+        "t": "int",
+        "ecriture": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Id",
+        "t": "int",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Un tricheur a pu écrire dans Score !",
+      "code": "Joueur j = new Joueur(1); j.Score = 9999;",
+      "erreurs": [
+       "CS0272",
+       "CS0200",
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le joueur n'a pas les bonnes valeurs après deux Marquer.",
+      "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
+      "attendu": [
+       "7 Nova 42"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Joueur j = new Joueur(7);\nj.Pseudo = \"Nova\";\nj.Marquer(30);\nConsole.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");\n\nclass Joueur\n{\n    public int Id;\n    public string Pseudo;\n    public int Score;\n\n    public Joueur(int id)\n    {\n        Id = id;\n    }\n\n    public void Marquer(int points)\n    {\n        Score += points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'attribut privé energie et la propriété Energie.",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "energie",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 60 doit donner 60.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 60; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "60"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 250 doit donner 100.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 250; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "100"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = -5 doit donner 0.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = -5; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "Bouclier b = new Bouclier();\nb.Energie = 250;\nConsole.WriteLine(b.Energie);\n\nclass Bouclier\n{\n    private int energie = 50;\n\n    // la propriété Energie ici (tape propfull)\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Surface et EstCarre doivent être des propriétés sans set.",
+      "nom": "Rectangle",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Surface",
+        "t": "double",
+        "ecriture": "aucune"
+       },
+       {
+        "g": "propriete",
+        "nom": "EstCarre",
+        "t": "bool",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Surface et EstCarre doivent suivre les changements de taille.",
+      "code": "Rectangle r = new Rectangle(); r.Largeur = 3; r.Hauteur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\"); r.Largeur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\");",
+      "attendu": [
+       "7,5 False",
+       "6,25 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Rectangle\n{\n    public double Largeur { get; set; }\n    public double Hauteur { get; set; }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le tir de trop doit lancer InvalidOperationException, sans changer le nombre de torpilles.",
+      "code": "Canon c = new Canon(1); c.Tirer(); try { c.Tirer(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); } Console.WriteLine(c.Torpilles);",
+      "attendu": [
+       "Plus de torpilles",
+       "0"
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme principal doit afficher le message de l'exception.",
+      "attendu": [
+       "Plus de torpilles"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise try et catch.",
+      "contient": "try",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Canon c = new Canon(2);\nfor (int i = 0; i < 3; i++) c.Tirer();\n\nclass Canon\n{\n    public int Torpilles { get; private set; }\n\n    public Canon(int torpilles)\n    {\n        Torpilles = torpilles;\n    }\n\n    public void Tirer()\n    {\n        Torpilles--;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "{ get; set; }",
+     "{ get; private set; }",
+     "{ get; }",
+     "=> Largeur * Hauteur"
+    ],
+    "droite": [
+     "Libre : lire et écrire",
+     "Le score : lu partout, changé par la classe",
+     "Le numéro de série, fixé à la naissance",
+     "Une valeur calculée"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e3": {
+  "titre": "L'arène : le champ de force",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "X doit rester entre 0 et 7, Y entre 0 et 4.",
+      "code": "Robot r = new Robot(); r.X = 50; r.Y = 50; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = -3; r.Y = -3; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = 5; r.Y = 2; Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "7 4",
+       "0 0",
+       "5 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.X += 20;\nr.Y += 20;\nr.X -= 50;\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    private int x;\n    private int y;\n\n    public int X\n    {\n        get { return x; }\n        set { x = value; }\n    }\n\n    public int Y\n    {\n        get { return y; }\n        set { y = value; }\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 0,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot commence à 75 : Subir(30) puis Subir(90) doit donner 45, puis 0.",
+      "code": "Robot r = new Robot(\"A\", 0); r.Subir(30); Console.WriteLine(r.Energie); r.Subir(90); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "45",
+       "0"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Energie doit être une propriété avec private set.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "private"
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le duel n'a pas la bonne fin.",
+      "attendu": [
+       "Bip gagne avec 25 %"
+      ],
+      "contient": true
+     }
+    ],
+    "points": 3,
+    "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": []
+    }
+   }
+  ]
+ },
+ "poo-05-e1": {
+  "titre": "L'agence des architectes",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Attribut",
+     "Méthode",
+     "Contrôle"
+    ],
+    "elements": [
+     "stock",
+     "insérer une pièce",
+     "jamais sous zéro",
+     "recette",
+     "choisir une boisson"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Titre, Auteur, Nom",
+     "Bibliotheque, Livre, Membre",
+     "Emprunter, Prêter, Rendre",
+     "Livre1, Livre2, Livre3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au diagramme.",
+      "nom": "Ascenseur",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "etageMax",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "attribut",
+        "nom": "Etage",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Monter",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Descendre",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "L'ascenseur doit rester entre 0 et l'étage maximum.",
+      "code": "Ascenseur a = new Ascenseur(2); a.Descendre(); Console.WriteLine(a.Etage); a.Monter(); a.Monter(); a.Monter(); Console.WriteLine(a.Etage); a.Descendre(); Console.WriteLine(a.Etage);",
+      "attendu": [
+       "0",
+       "2",
+       "1"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Ascenseur\n{\n    \n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i>etageMax : int</li><li class='public'><i>+</i>Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Ascenseur(etageMax : int)</li><li class='public'><i>+</i>Monter() : void</li><li class='public'><i>+</i>Descendre() : void</li></ul></div></div>"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "−pv : int",
+     "+Soigner(n : int) : void",
+     "+EstKo() : bool",
+     "+Heros(nom : string)"
+    ],
+    "droite": [
+     "Un attribut privé",
+     "Une méthode publique qui ne renvoie rien",
+     "Une méthode qui répond par vrai ou faux",
+     "Le constructeur"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i>pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Soigner(n : int) : void</li><li class='public'><i>+</i>EstKo() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Conseillé",
+     "À éviter"
+    ],
+    "elements": [
+     "class Voiture",
+     "class lesVoitures",
+     "public void Demarrer()",
+     "public void truc2()",
+     "private int vitesse;",
+     "private int x1b;"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-05-e2": {
+  "titre": "Cahier des charges : le portique",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Portique ne suit pas le cahier des charges.",
+      "nom": "Portique",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Passer",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Reinitialiser",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Passages",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Passages ne doit pas être modifiable de l'extérieur.",
+      "code": "Portique p = new Portique(\"A\", 2); p.Passages = 50;",
+      "erreurs": [
+       "CS0200",
+       "CS0272"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec une limite de 2, le comptage n'est pas correct.",
+      "code": "Portique p = new Portique(\"Hall\", 2); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passages); p.Reinitialiser(); Console.WriteLine(p.Passages); Console.WriteLine(p.Passer());",
+      "attendu": [
+       "True",
+       "True",
+       "False",
+       "2",
+       "0",
+       "True"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// D'abord, imagine le diagramme. Puis écris la classe.\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans abonnement : 4 h coûtent 20 €, 10 h coûtent 40 €.",
+      "code": "Parking p = new Parking(); Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(10));",
+      "attendu": [
+       "20",
+       "40"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un abonnement : 4 h coûtent 17 €, 0 h coûte 0 €.",
+      "code": "Parking p = new Parking(); p.EstAbonne = true; Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(0));",
+      "attendu": [
+       "17",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Parking\n{\n    public bool EstAbonne { get; set; }\n\n    public double Facture(int heures)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire la classe",
+     "Lire le cahier des charges",
+     "Tester chaque méthode",
+     "Dessiner le diagramme",
+     "Repérer les classes, attributs et méthodes"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "// on ajoute 1 à i",
+     "// ceci est une méthode",
+     "// Coûte 2 % par km : limite donnée par le constructeur du drone",
+     "// variable"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-06-e1": {
+  "titre": "Le recensement des robots",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Une par objet",
+     "static : une pour la classe"
+    ],
+    "elements": [
+     "Le nom du robot",
+     "Le nombre total de robots fabriqués",
+     "La vie maximale autorisée pour tous",
+     "L'énergie restante",
+     "Le record du jeu",
+     "La position"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Nombre doit être static et public ; Numero ne doit pas être static.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nombre",
+        "t": "int",
+        "stat": true,
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Numero",
+        "t": "int",
+        "stat": false,
+        "acces": "public",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Trois robots doivent avoir les numéros 1, 2 et 3.",
+      "code": "Robot a = new Robot(); Robot b = new Robot(); Robot c = new Robot(); Console.WriteLine($\"{a.Numero} {b.Numero} {c.Numero} {Robot.Nombre}\");",
+      "attendu": [
+       "1 2 3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot a = new Robot();\nRobot b = new Robot();\nConsole.WriteLine($\"{a.Numero} {b.Numero} {Robot.Nombre}\");\n\nclass Robot\n{\n    \n    public Robot()\n    {\n        \n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Borner doit être une méthode static publique.",
+      "nom": "Outils",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Borner",
+        "params": [
+         "int",
+         "int",
+         "int"
+        ],
+        "t": "int",
+        "acces": "public",
+        "stat": true
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Borner(150, 0, 100) doit donner 100, Borner(-8, 0, 100) doit donner 0.",
+      "code": "Console.WriteLine(Outils.Borner(150, 0, 100)); Console.WriteLine(Outils.Borner(-8, 0, 100)); Console.WriteLine(Outils.Borner(42, 0, 100));",
+      "attendu": [
+       "100",
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Console.WriteLine(Outils.Borner(150, 0, 100));\n\nstatic class Outils\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il manque un point-virgule",
+     "static est interdit dans une classe",
+     "Une méthode static n'a pas d'objet : quelle énergie ?",
+     "Energie doit être un double"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Jeu a = new Jeu();\nJeu b = new Jeu();\na.Marquer(10);\nb.Marquer(20);\nConsole.WriteLine(Jeu.Total);\n\nclass Jeu\n{\n    public static int Total = 0;\n    public void Marquer(int n) { Total += n; }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-06-e2": {
+  "titre": "Le feu du spatioport",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut une enum Couleur avec Vert, Orange et Rouge.",
+      "nom": "Couleur",
+      "genre": "enum",
+      "valeurs": [
+       "Vert",
+       "Orange",
+       "Rouge"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le feu doit passer par Rouge, Vert, Orange, puis recommencer.",
+      "code": "Feu f = new Feu(); for (int i = 0; i < 5; i++) { Console.Write(f.Couleur + \" \"); f.Suivant(); }",
+      "attendu": [
+       "Rouge Vert Orange Rouge Vert"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Feu f = new Feu();\nfor (int i = 0; i < 4; i++)\n{\n    Console.WriteLine(f.Couleur);\n    f.Suivant();\n}\n\n// l'énumération et la classe ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Une des quatre directions n'est pas bonne.",
+      "code": "Robot r = new Robot(); r.X = 3; r.Y = 3; r.Cap = Direction.Nord; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Ouest; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Sud; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Est; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "3 2",
+       "2 2",
+       "2 3",
+       "3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Avancer();\n// la suite du pilotage\n\n\nenum Direction { Nord, Est, Sud, Ouest }\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public Direction Cap = Direction.Est;\n\n    public void Avancer()\n    {\n        // un switch sur Cap\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2",
+     "Niveau.Haut",
+     "\"Haut\"",
+     "Haut"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Une faute de frappe est repérée par le compilateur",
+     "Elle s'affiche en couleur",
+     "Un texte ne peut pas être comparé",
+     "Elle accepte n'importe quelle valeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-07-e1": {
+  "titre": "Le hangar sans fin",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 2 objets : corde, carte ».",
+      "attendu": [
+       "2 objets : corde, carte"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise Add.",
+      "contient": "appel:List.Add",
+      "min": 3,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre d'objets doit venir de Count.",
+      "contient": "Count",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Une soute vide pèse 0 ; avec 12 et 30, il faut 42.",
+      "code": "List<Caisse> s = new List<Caisse>(); Console.WriteLine(Soute.Masse(s)); s.Add(new Caisse(12)); s.Add(new Caisse(30)); Console.WriteLine(Soute.Masse(s));",
+      "attendu": [
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "List<Caisse> soute = new List<Caisse> { new Caisse(12), new Caisse(30) };\nConsole.WriteLine(Soute.Masse(soute));\n\nclass Caisse\n{\n    public int Kilos { get; }\n    public Caisse(int kilos) { Kilos = kilos; }\n}\n\nstatic class Soute\n{\n    public static int Masse(List<Caisse> soute)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec A (10), B (90) et C (40) : le plus rapide est B, C va à 40, Z n'existe pas.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"A\", 10)); f.Ajouter(new Vaisseau(\"B\", 90)); f.Ajouter(new Vaisseau(\"C\", 40)); Console.WriteLine(f.PlusRapide().Nom); Console.WriteLine(f.Trouver(\"C\").Vitesse); Console.WriteLine(f.Trouver(\"Z\") == null);",
+      "attendu": [
+       "B",
+       "40",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un seul vaisseau à l'arrêt, c'est lui le plus rapide.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"Seul\", 0)); Console.WriteLine(f.PlusRapide().Nom);",
+      "attendu": [
+       "Seul"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Flotte f = new Flotte();\nf.Ajouter(new Vaisseau(\"Aurora\", 40));\nf.Ajouter(new Vaisseau(\"Puce\", 90));\nConsole.WriteLine(f.PlusRapide().Nom);\n\nclass Vaisseau\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Vaisseau(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n}\n\nclass Flotte\n{\n    private List<Vaisseau> vaisseaux = new List<Vaisseau>();\n\n    // Ajouter, Trouver et PlusRapide ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "l.Add(x)",
+     "l.RemoveAt(0)",
+     "l.Count",
+     "l[l.Count - 1]",
+     "l.Clear()"
+    ],
+    "droite": [
+     "Ajoute à la fin",
+     "Retire le premier",
+     "Le nombre d'éléments",
+     "Le dernier élément",
+     "Vide la liste"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>List&lt;Jeton&gt; l = new List&lt;Jeton&gt;();\nJeton j = new Jeton();\nl.Add(j);\nl.Add(j);\nl[0].Valeur = 5;\nConsole.WriteLine(l[1].Valeur);\n\nclass Jeton { public int Valeur; }</code></pre>"
+   }
+  ]
+ },
+ "poo-07-e2": {
+  "titre": "L'arène : l'invasion",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Utilise foreach pour les faire descendre.",
+      "contient": "foreach",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Alien une seule fois, dans une boucle.",
+      "contient": "new:Alien",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> armada = new List<Alien>();\n\n\nclass Alien\n{\n    public int X { get; private set; }\n    public int Y { get; private set; }\n    public Alien(int x, int y) { X = x; Y = y; }\n    public void Descendre(int n) { Y += n; }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Alien": {
+       "icone": "👾"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 8,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Après le tir, il doit rester 2 aliens.",
+      "attendu": [
+       "Restants : 2"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Deux épaves côte à côte : l'une des deux a échappé au nettoyage.",
+      "code": "List<Alien> l = new List<Alien> { new Alien(0, 0), new Alien(1, 0), new Alien(2, 9), new Alien(3, 0) }; Regles.NettoyerEpaves(l); Console.WriteLine($\"{l.Count} {l[0].X}\");",
+      "attendu": [
+       "1 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "List<Alien> l = new List<Alien> { new Alien(1, 100), new Alien(3, 40), new Alien(4, 20), new Alien(6, 70) };\nforeach (Alien a in l) a.Toucher(40);\nRegles.NettoyerEpaves(l);\n// affiche le nombre de survivants\n\n\nclass Alien\n{\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Vie { get; private set; }\n    public Alien(int x, int vie) { X = x; Vie = vie; }\n    public void Toucher(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nstatic class Regles\n{\n    public static void NettoyerEpaves(List<Alien> l)\n    {\n        // de la fin vers le début\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Remove n'existe pas",
+     "Il faut écrire l.Count()",
+     "Rien : ce code est correct",
+     "On modifie la liste pendant qu'un foreach la parcourt"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-08-e1": {
+  "titre": "L'équipage",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 litres : un voyage de 300 km est possible (il reste 20), le deuxième non.",
+      "code": "Reservoir r = new Reservoir(50); Vaisseau v = new Vaisseau(r); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres);",
+      "attendu": [
+       "True",
+       "20",
+       "False",
+       "20"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le réservoir du vaisseau doit être privé.",
+      "contient": "attribut-private",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau(new Reservoir(50));\nConsole.WriteLine(v.Voyager(300));\n\nclass Reservoir\n{\n    public int Litres { get; private set; }\n    public Reservoir(int litres) { Litres = litres; }\n    public bool Consommer(int n)\n    {\n        if (n > Litres) return false;\n        Litres -= n;\n        return true;\n    }\n}\n\nclass Vaisseau\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot détruit ne doit plus attaquer ; chacun utilise sa propre Force.",
+      "code": "Robot a = new Robot(\"A\", 60); Robot b = new Robot(\"B\", 25); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\"); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\");",
+      "attendu": [
+       "75 40",
+       "75 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot(\"Zed\", 60);\nRobot b = new Robot(\"Bip\", 25);\na.Attaquer(b);\nb.Attaquer(a);\na.Attaquer(b);\nConsole.WriteLine($\"{a.Nom} {a.Vie}, {b.Nom} {b.Vie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Force { get; }\n    public int Vie { get; private set; } = 100;\n    public int X { get; }\n    public int Y { get; } = 1;\n    public Robot(string nom, int force) { Nom = nom; Force = force; X = force / 10; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n\n    // Attaquer ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans pilote, puis avec Zoé, les deux messages doivent être corrects.",
+      "code": "Vaisseau v = new Vaisseau(); v.Saluer(); v.Pilote = new Pilote(\"Zoé\"); v.Saluer();",
+      "attendu": [
+       "Vaisseau sans pilote",
+       "Commandant de bord : Zoé"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau();\nv.Saluer();\n\nclass Pilote\n{\n    public string Nom { get; }\n    public Pilote(string nom) { Nom = nom; }\n}\n\nclass Vaisseau\n{\n    public Pilote Pilote { get; set; }\n\n    public void Saluer()\n    {\n        Console.WriteLine($\"Commandant de bord : {Pilote.Nom}\");\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, « a un » ou « a des »",
+     "Non"
+    ],
+    "elements": [
+     "Vaisseau et Moteur",
+     "Classe d'école et Élève",
+     "Chat et Animal",
+     "Commande et Article",
+     "Pizza et Nourriture"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le nombre 0",
+     "Un texte vide",
+     "Aucun objet au bout de la référence",
+     "Une erreur de compilation"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-08-e2": {
+  "titre": "Le marché galactique",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Il faut 12 fer, 1 or et 0 bois.",
+      "code": "Inventaire i = new Inventaire(); i.Ajouter(\"fer\", 5); i.Ajouter(\"or\", 1); i.Ajouter(\"fer\", 7); Console.WriteLine($\"{i.Quantite(\"fer\")} {i.Quantite(\"or\")} {i.Quantite(\"bois\")}\");",
+      "attendu": [
+       "12 1 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Inventaire i = new Inventaire();\ni.Ajouter(\"fer\", 5);\ni.Ajouter(\"fer\", 7);\nConsole.WriteLine(i.Quantite(\"fer\"));\n\nclass Inventaire\n{\n    private Dictionary<string, int> stock = new Dictionary<string, int>();\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 100 crédits : casque (70) oui, cape (50) non, gourde (30) oui.",
+      "code": "Marche m = new Marche(); Joueur j = new Joueur(100); Console.WriteLine(m.Vendre(j, new Article(\"casque\", 70))); Console.WriteLine(m.Vendre(j, new Article(\"cape\", 50))); Console.WriteLine(m.Vendre(j, new Article(\"gourde\", 30))); Console.WriteLine($\"{j.Credits} {j.Sac.Count} {j.Sac[1].Nom}\");",
+      "attendu": [
+       "True",
+       "False",
+       "True",
+       "0 2 gourde"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Marche m = new Marche();\nJoueur j = new Joueur(100);\nConsole.WriteLine(m.Vendre(j, new Article(\"casque\", 70)));\n\nclass Article\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public Article(string nom, int prix) { Nom = nom; Prix = prix; }\n}\n\nclass Joueur\n{\n    public int Credits { get; private set; }\n    public List<Article> Sac { get; } = new List<Article>();\n    public Joueur(int credits) { Credits = credits; }\n    public bool Payer(int prix)\n    {\n        if (prix > Credits) return false;\n        Credits -= prix;\n        return true;\n    }\n}\n\nclass Marche\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "List",
+     "Dictionary"
+    ],
+    "elements": [
+     "Les étapes d'un voyage, dans l'ordre",
+     "Retrouver un élève par son matricule",
+     "La file d'attente du manège",
+     "Le prix de chaque boisson, par son nom"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "a appelle Subir sur b",
+     "On revient dans Attaquer, puis dans le programme principal",
+     "Le programme principal appelle Attaquer sur a",
+     "La vie de b baisse"
+    ],
+    "ordre": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-09-e1": {
+  "titre": "Brigade anti-bogues",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Deux bonus doivent donner 20 points.",
+      "code": "Score s = new Score(); s.Bonus(); s.Bonus(); Console.WriteLine(s.Points);",
+      "attendu": [
+       "20"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Score s = new Score();\ns.Bonus();\ns.Bonus();\nConsole.WriteLine(s.Points);\n\nclass Score\n{\n    public int Points { get; private set; }\n\n    public void Bonus()\n    {\n        int Points = 0;\n        Points += 10;\n        this.Points = Points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Salon 10, cuisine 50 ».",
+      "attendu": [
+       "Salon 10, cuisine 50"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux objets.",
+      "contient": "new:Enceinte",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Enceinte salon = new Enceinte();\nEnceinte cuisine = salon;\nsalon.Volume = 10;\nConsole.WriteLine($\"Salon {salon.Volume}, cuisine {cuisine.Volume}\");\n\nclass Enceinte\n{\n    public int Volume { get; set; } = 50;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 20 et 31 ans, la moyenne est 25,5.",
+      "code": "Equipage e = new Equipage(); e.Ajouter(20); e.Ajouter(31); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "25,5"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Sans membre, la moyenne doit être 0.",
+      "code": "Equipage e = new Equipage(); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Equipage e = new Equipage();\ne.Ajouter(20);\ne.Ajouter(31);\nConsole.WriteLine(e.Moyenne());\n\nclass Equipage\n{\n    private List<int> ages;\n\n    public void Ajouter(int age)\n    {\n        ages.Add(age);\n    }\n\n    public double Moyenne()\n    {\n        int total = 0;\n        foreach (int a in ages) total += a;\n        return total / ages.Count;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilation",
+     "Exécution",
+     "Logique"
+    ],
+    "elements": [
+     "Il manque un point-virgule",
+     "NullReferenceException",
+     "La moyenne affichée est fausse",
+     "c.code est privé (CS0122)",
+     "Le dernier élève est toujours oublié"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-09-e2": {
+  "titre": "Le banc d'essai",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "5",
+     "6",
+     "18",
+     "-3"
+    ],
+    "droite": [
+     "0 €",
+     "5 €",
+     "9 €",
+     "refusé"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "7, 8, 9 et 10",
+     "5, 6, 17 et 18",
+     "30, 40, 50 et 60",
+     "Un seul : 12"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Écris au moins quatre appels à Verifier.",
+      "contient": "appel:Verifier",
+      "min": 4
+     },
+     {
+      "type": "test",
+      "message": "Un retrait négatif augmente encore le solde, ou le retrait complet est refusé.",
+      "code": "Compte c = new Compte(50); Console.WriteLine(c.Retirer(-10)); Console.WriteLine(c.Solde); Console.WriteLine(c.Retirer(50)); Console.WriteLine(c.Solde);",
+      "attendu": [
+       "False",
+       "50",
+       "True",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) && c.Solde == 30);\n// tes tests ici\n\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n\n    public bool Retirer(int montant)\n    {\n        if (montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le comportement a changé : compare avec la version de départ.",
+      "code": "Jauge j = new Jauge(); j.Soigner(30); Console.WriteLine(j.Niveau); j.Soigner(500); Console.WriteLine(j.Niveau); j.Blesser(40); Console.WriteLine(j.Niveau); j.Blesser(999); Console.WriteLine(j.Niveau); j.Fixer(-4); Console.WriteLine(j.Niveau); j.Fixer(70); Console.WriteLine(j.Niveau);",
+      "attendu": [
+       "80",
+       "100",
+       "60",
+       "0",
+       "0",
+       "70"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Math.Min ne doit être écrit qu'une seule fois.",
+      "contient": "appel:Math.Min",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Jauge\n{\n    private int niveau = 50;\n    public int Niveau { get { return niveau; } }\n\n    public void Soigner(int n)\n    {\n        niveau += n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Blesser(int n)\n    {\n        niveau -= n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Fixer(int n)\n    {\n        niveau = n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Avancer pas à pas et comparer avec l'attendu",
+     "Relancer TOUS les tests",
+     "Reproduire le problème avec le plus petit cas",
+     "Corriger",
+     "Trouver la première valeur fausse"
+    ],
+    "ordre": [
+     2,
+     0,
+     4,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-10-e1": {
+  "titre": "L'arcade : pierre, feuille, laser",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Égalité, ou victoire du premier joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Feuille)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Pierre));",
+      "attendu": [
+       "0",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Victoire du second joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Feuille));",
+      "attendu": [
+       "2",
+       "2",
+       "2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "enum Coup { Pierre, Feuille, Laser }\n\nstatic class Arbitre\n{\n    public static int Gagnant(Coup a, Coup b)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "En 3 manches, la partie s'arrête à 2 points gagnants.",
+      "code": "Partie p = new Partie(3); p.Marquer(1); Console.WriteLine(p.EstFinie()); p.Marquer(2); p.Marquer(1); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\"); p.Marquer(2); Console.WriteLine(p.Score());",
+      "attendu": [
+       "False",
+       "2 - 1 True",
+       "2 - 1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "En 5 manches, il faut 3 points.",
+      "code": "Partie p = new Partie(5); p.Marquer(2); p.Marquer(2); Console.WriteLine(p.EstFinie()); p.Marquer(2); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\");",
+      "attendu": [
+       "False",
+       "0 - 3 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Partie\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 0-2, 1-1 puis 1-0, le joueur 1 doit gagner 2 - 0 (une égalité au milieu).",
+      "attendu": [
+       "1 - 0",
+       "1 - 0",
+       "2 - 0",
+       "Joueur 1 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2-0, 2-1 puis 0-1, le joueur 2 doit gagner 2 à 1.",
+      "attendu": [
+       "0 - 1",
+       "1 - 1",
+       "1 - 2",
+       "Joueur 2 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "2",
+        "0",
+        "2",
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Lis un coup : Coup x = (Coup)int.Parse(Console.ReadLine());\n\n\nenum Coup { Pierre, Feuille, Laser }\n\n// reprends tes classes Arbitre et Partie ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour pouvoir servir aussi dans un jeu à fenêtres",
+     "Parce qu'une méthode static ne peut pas afficher",
+     "Pour aller plus vite",
+     "Parce que Console est privé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-10-e2": {
+  "titre": "Projet : le donjon stellaire",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au plan.",
+      "nom": "Heros",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Vie",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "champ",
+        "nom": "potions",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Subir",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "BoirePotion",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "La vie doit rester entre 0 et 100, et une potion rend 30.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(50); Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie); h.BoirePotion(); Console.WriteLine(h.Vie); h.Subir(500); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "80",
+       "100",
+       "0"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Il n'y a que trois potions.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(99); for (int i = 0; i < 4; i++) Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "True",
+       "True",
+       "False",
+       "91"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Heros\n{\n\n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int { get; private set; }</li><li class='private'><i>−</i>potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Subir(degats : int) : void</li><li class='public'><i>+</i>BoirePotion() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Viser doit marcher dans les quatre directions.",
+      "code": "Heros h = new Heros(); h.Viser(4, 2); Console.WriteLine($\"{h.X} {h.Y}\"); h.Viser(1, 0); Console.WriteLine($\"{h.X} {h.Y}\");",
+      "attendu": [
+       "4 2",
+       "1 0"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while dans Viser.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Heros h = new Heros();\nh.Viser(2, 0);\n// la suite du trajet\n\n\nclass Heros\n{\n    public string Nom = \"Nova\";\n    public int X { get; private set; }\n    public int Y { get; private set; }\n\n    public void Viser(int x, int y)\n    {\n        while (X < x) X++;\n        // il manque trois directions\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Heros": {
+       "icone": "🧑‍🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 4,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 1,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 4,
+       "i": "🚪",
+       "r": "but"
+      }
+     ],
+     "rythme": 130
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "L'ordre d'un tour, ou le choix des monstres vivants, n'est pas correct.",
+      "code": "Jeu j = new Jeu(); j.Monstres.Add(new Monstre(40, 5)); j.Monstres.Add(new Monstre(60, 10)); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[0].Vie} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine(j.VieHeros);",
+      "attendu": [
+       "85 0 60",
+       "75 20",
+       "65 0",
+       "65"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Jeu j = new Jeu();\nj.Monstres.Add(new Monstre(40, 5));\nj.Monstres.Add(new Monstre(60, 10));\nfor (int t = 1; t <= 3; t++)\n{\n    j.Tour();\n    Console.WriteLine($\"Tour {t} : {j.VieHeros} PV\");\n}\n\nclass Monstre\n{\n    public int Vie { get; private set; }\n    public int Force { get; }\n    public Monstre(int vie, int force) { Vie = vie; Force = force; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nclass Jeu\n{\n    public int VieHeros { get; private set; } = 100;\n    public List<Monstre> Monstres { get; } = new List<Monstre>();\n\n    public void Tour()\n    {\n        // les monstres attaquent, puis le héros\n    }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e1": {
+  "titre": "La famille des robots",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Foreur doit hériter de Robot et avoir Forer().",
+      "nom": "Foreur",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Forer",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "test",
+      "message": "Après deux forages, il doit rester 40 d'énergie.",
+      "code": "Foreur f = new Foreur(\"Dig\"); f.Forer(); f.Forer(); Console.WriteLine($\"{f.Nom} {f.Energie}\");",
+      "attendu": [
+       "Dig 40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Foreur f = new Foreur(\"Dig\");\nf.Forer();\nConsole.WriteLine($\"{f.Nom} {f.Energie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Energie { get; protected set; } = 100;\n    public Robot(string nom) { Nom = nom; }\n}\n\n// class Foreur ici\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Héritage (est un)",
+     "Composition (a un)"
+    ],
+    "elements": [
+     "Voiture et Véhicule",
+     "Voiture et Volant",
+     "Dragon et Monstre",
+     "École et Local",
+     "Triangle et Figure",
+     "Joueur et Inventaire"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Moto doit hériter de Vehicule.",
+      "nom": "Moto",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "classe",
+      "message": "Bus doit hériter de Vehicule.",
+      "nom": "Bus",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "test",
+      "message": "Les deux véhicules doivent garder le même comportement.",
+      "code": "Moto m = new Moto(\"Zip\", 90); Bus b = new Bus(\"Léo\", 50, 80); Console.WriteLine(m.Decrire()); Console.WriteLine(b.Decrire()); Console.WriteLine($\"{m.Cabrer()} {b.Places}\");",
+      "attendu": [
+       "Zip : 90 km/h",
+       "Léo : 50 km/h",
+       "Wheeling ! 80"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Moto\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Moto(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n    public string Cabrer() { return \"Wheeling !\"; }\n}\n\nclass Bus\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public int Places { get; }\n    public Bus(string nom, int vitesse, int places) { Nom = nom; Vitesse = vitesse; Places = places; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e2": {
+  "titre": "L'arène : l'évolution",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Fusee doit hériter de Robot et avoir Bondir().",
+      "nom": "Fusee",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Bondir",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "structure",
+      "message": "Une seule fusée.",
+      "contient": "new:Fusee",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Fusee f = new Fusee();\nf.Bondir();\n\n\nclass Robot\n{\n    public string Nom = \"F1\";\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public void Droite() { X++; }\n    public void Bas() { Y++; }\n}\n\n// class Fusee ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "f.Forer();",
+     "f.Parler();",
+     "f.energie = 5;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;\n    public void Parler() { Console.WriteLine(\"Bip\"); }\n}\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}\n\nForeur f = new Foreur();</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Terminé",
+     "Animal",
+     "Alien"
+    ],
+    "ordre": [
+     1,
+     2,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>new Alien();\nConsole.WriteLine(\"Terminé\");\n\nclass Animal { public Animal() { Console.WriteLine(\"Animal\"); } }\nclass Alien : Animal { public Alien() { Console.WriteLine(\"Alien\"); } }</code></pre>"
+   }
+  ]
+ },
+ "poo-12-e1": {
+  "titre": "Le bestiaire",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Baleine doit hériter d'Animal.",
+      "nom": "Baleine",
+      "parent": "Animal"
+     },
+     {
+      "type": "classe",
+      "message": "Perroquet doit hériter d'Animal.",
+      "nom": "Perroquet",
+      "parent": "Animal"
+     },
+     {
+      "type": "test",
+      "message": "Chaque animal doit pousser son propre cri, même rangé dans une List<Animal>.",
+      "code": "List<Animal> l = new List<Animal> { new Perroquet(), new Animal(), new Baleine() }; foreach (Animal a in l) Console.WriteLine(a.Cri());",
+      "attendu": [
+       "Coco",
+       "...",
+       "Ouuuh"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise override.",
+      "contient": "override",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "List<Animal> zoo = new List<Animal> { new Baleine(), new Perroquet() };\nforeach (Animal a in zoo) Console.WriteLine(a.Cri());\n\nclass Animal\n{\n    public virtual string Cri() { return \"...\"; }\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Figure doit être abstraite.",
+      "nom": "Figure",
+      "abstraite": true
+     },
+     {
+      "type": "test",
+      "message": "Un rectangle 3 × 2 a une aire de 6, un disque de rayon 1 une aire de 3,14.",
+      "code": "List<Figure> l = new List<Figure> { new Rectangle(3, 2), new Disque(1) }; foreach (Figure f in l) Console.WriteLine($\"{f.Aire():F2}\");",
+      "attendu": [
+       "6,00",
+       "3,14"
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "On ne doit pas pouvoir créer une figure tout court.",
+      "code": "Figure f = new Figure();",
+      "erreurs": [
+       "CS0144"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "virtual",
+     "override",
+     "abstract",
+     "interface",
+     "is"
+    ],
+    "droite": [
+     "« Tu peux me remplacer »",
+     "« Je remplace »",
+     "« Tu dois m'écrire »",
+     "Un contrat à respecter",
+     "Teste le vrai type"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-12-e2": {
+  "titre": "L'arène : la ménagerie",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Chaque classe remplace Bouger avec override.",
+      "contient": "override",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> l = new List<Alien> { new Marcheur(0, 0), new Plongeur(5, 0), new Fonceur(0, 2) };\nfor (int t = 0; t < 3; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nabstract class Alien\n{\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int x, int y) { X = x; Y = y; }\n    public abstract void Bouger();\n}\n\n// Marcheur, Plongeur et Fonceur ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "symbole": "Icone"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 2,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'interface ICibler.",
+      "nom": "ICibler",
+      "genre": "interface"
+     },
+     {
+      "type": "classe",
+      "message": "Drone doit respecter ICibler.",
+      "nom": "Drone",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Tourelle doit respecter ICibler.",
+      "nom": "Tourelle",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Toucher ne répond pas correctement.",
+      "code": "List<ICibler> l = new List<ICibler> { new Drone(2, 3), new Tourelle(4) }; foreach (ICibler c in l) Console.WriteLine($\"{c.Toucher(2, 3)} {c.Toucher(4, 0)} {c.Toucher(2, 0)}\");",
+      "attendu": [
+       "True False False",
+       "False True False"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "interface ICibler\n{\n\n}\n\n// Drone(int x, int y) et Tourelle(int x) ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Bip",
+     "...",
+     "Rien",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Animal a = new Robochat();\nConsole.WriteLine(a.Cri());\n\nclass Animal { public virtual string Cri() { return \"...\"; } }\nclass Robochat : Animal { public override string Cri() { return \"Bip\"; } }</code></pre>"
    }
   ]
  },

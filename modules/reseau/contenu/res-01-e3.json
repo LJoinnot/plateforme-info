@@ -1,0 +1,130 @@
+{
+ "titre": "💰 Mission budget : la salle de classe",
+ "enonce": "<p>La salle de classe de la station reçoit son réseau. Le budget est serré : chaque switch coûte 60 crédits et chaque mètre de câble 1 crédit. Le plan fait 50 m de large.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Relie les quatre PC et le serveur d'impression IMP avec UN switch, en câbles droits. Tous doivent se joindre. Place bien le switch : moins il y a de câble, moins ça coûte !",
+   "depart": {
+    "appareils": [
+     {
+      "id": "PC1",
+      "type": "pc",
+      "nom": "PC1",
+      "x": 12,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC2",
+      "type": "pc",
+      "nom": "PC2",
+      "x": 12,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC3",
+      "type": "pc",
+      "nom": "PC3",
+      "x": 62,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.13",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC4",
+      "type": "pc",
+      "nom": "PC4",
+      "x": 62,
+      "y": 82,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.14",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "IMP",
+      "type": "serveur",
+      "nom": "IMP",
+      "x": 90,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.50",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": []
+   },
+   "verifs": [
+    {
+     "type": "etoile",
+     "message": "Chaque appareil doit avoir son câble vers le même switch.",
+     "min": 5
+    },
+    {
+     "type": "cablesCorrects",
+     "message": "Un câble est rouge : mauvais type."
+    },
+    {
+     "type": "joignables",
+     "message": "Tous les appareils ne se joignent pas."
+    }
+   ],
+   "points": 3,
+   "palette": [
+    "switch"
+   ],
+   "astuce": "Glisse le switch : le coût change en direct dans le bandeau. Le meilleur endroit est « au milieu » de tous les appareils.",
+   "medailles": {
+    "or": 148,
+    "argent": 188
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi le switch est-il le moins cher quand il est au centre de la salle ?",
+   "choix": [
+    "Les câbles sont plus courts",
+    "Le switch consomme moins",
+    "Les PC vont plus vite"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

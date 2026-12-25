@@ -122,11 +122,11 @@
    "choix": [
     "2",
     "Niveau.Haut",
-    "Haut",
-    "\"Haut\""
+    "\"Haut\"",
+    "Haut"
    ],
    "bonnes": [
-    2
+    3
    ],
    "points": 1,
    "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
@@ -136,13 +136,13 @@
    "type": "qcm",
    "consigne": "Pourquoi préférer une enum à un texte comme \"marche\" ?",
    "choix": [
+    "Une faute de frappe est repérée par le compilateur",
     "Elle s'affiche en couleur",
     "Un texte ne peut pas être comparé",
-    "Elle accepte n'importe quelle valeur",
-    "Une faute de frappe est repérée par le compilateur"
+    "Elle accepte n'importe quelle valeur"
    ],
    "bonnes": [
-    3
+    0
    ],
    "points": 1
   }

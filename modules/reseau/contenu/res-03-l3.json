@@ -1,0 +1,21 @@
+{
+ "titre": "L'algèbre de Boole : le ET logique",
+ "sections": [
+  {
+   "titre": "Vrai ou faux, 1 ou 0",
+   "html": "<p>George Boole (1815-1864) a inventé une algèbre où il n'existe que deux valeurs : <strong>vrai (1)</strong> et <strong>faux (0)</strong>. C'est exactement le langage des circuits et des réseaux.</p><p>L'opération qui nous intéresse est le <strong>ET logique</strong> (<em>AND</em>) : le résultat vaut 1 <strong>seulement si les deux</strong> valeurs valent 1.</p><table><tr><th>a</th><th>b</th><th>a ET b</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td><strong>1</strong></td></tr></table>"
+  },
+  {
+   "titre": "Le ET bit à bit",
+   "html": "<p>On applique le ET à deux nombres binaires <strong>colonne par colonne</strong> :</p><pre>  11001000   (200)\nET 11110000  (240)\n= 11000000   (192)</pre><p>Partout où le second nombre a un 0, le résultat est 0 ; partout où il a un 1, on recopie le premier.</p>"
+  },
+  {
+   "titre": "Trouver l'adresse du réseau",
+   "html": "<p>C'est ce que fait chaque ordinateur et chaque routeur : <strong>adresse IP ET masque = adresse du réseau</strong>.</p><table><tr><th></th><th>Décimal</th><th>Binaire (dernier octet)</th></tr><tr><td>Adresse IP</td><td>192.168.5.<strong>77</strong></td><td>01001101</td></tr><tr><td>Masque /26</td><td>255.255.255.<strong>192</strong></td><td>11000000</td></tr><tr><td><strong>ET</strong> = réseau</td><td>192.168.5.<strong>64</strong></td><td>01000000</td></tr></table><p>Avec 255, l'octet est recopié ; avec 0, il devient 0. Seul l'octet « coupé » par le masque demande le calcul en binaire.</p>"
+  },
+  {
+   "titre": "L'étendue des adresses disponibles",
+   "html": "<p>Une fois l'adresse du réseau trouvée :</p><ul><li><strong>adresse du réseau</strong> : tous les bits « hôte » à 0 (la première, réservée) ;</li><li><strong>adresse de diffusion</strong> : tous les bits « hôte » à 1 (la dernière, réservée) ;</li><li><strong>étendue utilisable</strong> : tout ce qui est entre les deux ;</li><li><strong>nombre d'hôtes</strong> : 2<sup>(bits hôte)</sup> − 2.</li></ul><p>Exemple : 192.168.5.64 /26 → 6 bits hôte → de <strong>.65</strong> à <strong>.126</strong>, diffusion <strong>.127</strong>, 62 hôtes.</p>"
+  }
+ ]
+}

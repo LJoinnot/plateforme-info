@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.1";
+var VERSION_API = "2026-12-25.8";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4171,6 +4171,13 @@ var ONGLETS = {
   RES_BROUILLONS: "Réseau - Brouillons",
   RES_CONNEXIONS: "Réseau - Connexions sommatif",
   // Galaxie des 5e : « Unity » (uni-…), kit de survie pour le projet. Seul l'onglet Progression sert (ni formatif ni sommatif) ; les autres gardent la forme commune.
+  // Galaxie des 6e : « Programmation orientée objet » (poo-…), même moteur C# (AstroCsharp.gs) avec l'option « objets ».
+  POO_FORMATIF: "POO - Formatif",
+  POO_PROGRESSION: "POO - Progression",
+  POO_CORRIGES: "POO - Corrigés",
+  POO_SOMMATIF: "POO - Sommatif",
+  POO_BROUILLONS: "POO - Brouillons",
+  POO_CONNEXIONS: "POO - Connexions sommatif",
   UNI_FORMATIF: "Unity - Formatif",
   UNI_PROGRESSION: "Unity - Progression",
   UNI_CORRIGES: "Unity - Corrigés",
@@ -4198,7 +4205,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "UNI"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -4220,6 +4227,7 @@ var ONGLETS_MODULES = {
   sec: { formatif: ONGLETS.SEC_FORMATIF, progression: ONGLETS.SEC_PROGRESSION, corriges: ONGLETS.SEC_CORRIGES, sommatif: ONGLETS.SEC_SOMMATIF, brouillons: ONGLETS.SEC_BROUILLONS, connexions: ONGLETS.SEC_CONNEXIONS },
   csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
+  poo: { formatif: ONGLETS.POO_FORMATIF, progression: ONGLETS.POO_PROGRESSION, corriges: ONGLETS.POO_CORRIGES, sommatif: ONGLETS.POO_SOMMATIF, brouillons: ONGLETS.POO_BROUILLONS, connexions: ONGLETS.POO_CONNEXIONS },
   uni: { formatif: ONGLETS.UNI_FORMATIF, progression: ONGLETS.UNI_PROGRESSION, corriges: ONGLETS.UNI_CORRIGES, sommatif: ONGLETS.UNI_SOMMATIF, brouillons: ONGLETS.UNI_BROUILLONS, connexions: ONGLETS.UNI_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
@@ -4426,6 +4434,8 @@ ONGLETS_INDEXES[ONGLETS.PYT_PROGRESSION] = "qp";
 ONGLETS_INDEXES[ONGLETS.SEC_FORMATIF] = "sf";
 ONGLETS_INDEXES[ONGLETS.SEC_PROGRESSION] = "sp";
 ONGLETS_INDEXES[ONGLETS.UNI_PROGRESSION] = "up";
+ONGLETS_INDEXES[ONGLETS.POO_FORMATIF] = "of";
+ONGLETS_INDEXES[ONGLETS.POO_PROGRESSION] = "op";
 var INDEX_TTL_S = 600, LECTURE_FRAICHE = false, GENERATION_INDEX = null;
 
 function generationIndex() {
@@ -5694,7 +5704,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", uni: "Unity" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", uni: "Unity" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {
@@ -6331,7 +6341,7 @@ function boostersDe(code) { return lignesEleve(ONGLETS.BOOSTERS, code); } // COL
 // Album (module) d'un booster, d'après sa source : exercice web-…, bonus « bonus3j:web:… », série « serie:<id> », sinon tableur.
 function appDuBooster(source) {
   source = String(source || "");
-  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|uni)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|uni):/.exec(source);
+  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni):/.exec(source);
   if (a) return a[1]; // HTML et CSS (web), Le matériel (mat), Logiciels et systèmes (log)
   var m = /^serie:(.+)$/.exec(source);
   if (m) { var s = SERIES_CARTES.filter(function (x) { return x.id === m[1]; })[0]; if (s) return s.app; }
@@ -7448,11 +7458,11 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", uni: "Création de jeux" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", csh: "C#", res: "Réseau", uni: "Création de jeux" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "uni"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
-// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {
@@ -9244,7 +9254,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -9871,6 +9881,8 @@ function projetPourCellule(projet) {
         });
         r.ok = total > 0 && bons === total && !enfreintR;
         if (enfreintR) bons = bons / 2;
+        // Mission budget : coût du matériel ajouté et des câbles → médaille (bronze, argent, or)
+        if (r.ok && t.medailles) { var mb = AR.medailleBudget(t, reponse); r.cout = mb.cout; r.medaille = mb.medaille; }
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vr.resultats.length + " à revoir, dont : " + rates[0];
         break;
       }
@@ -9889,6 +9901,16 @@ function projetPourCellule(projet) {
         r.ok = total > 0 && bons === total && !enfreintS;
         if (enfreintS) bons = bons / 2;
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vs.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "bits": case "rj45": case "chemin": case "tableau": {
+        // Mini-jeux du réseau (cadenas binaire, sertissage, course du paquet, tableaux) : corrigés par AstroRéseau
+        if (!root.AstroReseau) { r.message = "Le moteur du réseau n'est pas chargé."; break; }
+        var j = root.AstroReseau.noterJeu(t, reponse, detail);
+        total = j.total; bons = j.bons; rates = j.rates;
+        r.ok = total > 0 && bons === total;
+        if (t.type === "chemin" && j.cout !== undefined) r.cout = j.cout;
+        if (!r.ok) r.message = j.message || (detail ? "À revoir : " + liste(rates.slice(0, 4)) + (rates.length > 4 ? "…" : "") + "." : (total - bons) + " élément(s) sur " + total + " à revoir.");
         break;
       }
       default:
@@ -9937,12 +9959,13 @@ function projetPourCellule(projet) {
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
       else if (t.type === "scene") propres[t.id] = root.AstroMoteur ? root.AstroMoteur.nettoyer(v) : { objets: [], scripts: {}, scenes: [] };
+      else if (t.type === "bits" || t.type === "rj45" || t.type === "chemin" || t.type === "tableau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyerJeu(t, v) : [];
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau" };
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {
@@ -11898,7 +11921,7 @@ function projetPourCellule(projet) {
 // ===== AstroCsharp.gs =====
 // AstroCsharp.gs — COPIE AUTOMATIQUE de modules/programmation/js/moteur/astro-csharp.js (ne pas modifier ici : lancer node tools/sync-engine.js)
 /*
- * astro-csharp.js — Moteur C# de la planète C# (galaxie des 5e) : compilateur et exécution d'un sous-ensemble de C#.
+ * astro-csharp.js — Moteur C# des planètes C# (galaxie des 5e) et POO (galaxie des 6e) : compilateur et exécution d'un sous-ensemble de C#.
  * Écrit pour la plateforme, sans dépendance ; le même fichier tourne dans le navigateur (atelier) et dans Apps Script
  * (AstroCsharp.gs, copie automatique : node tools/sync-engine.js).
  *
@@ -11910,6 +11933,11 @@ function projetPourCellule(projet) {
  * méthodes (void ou avec retour, surcharge, valeurs par défaut, ref, out), fonctions locales, champs statiques ;
  * Console, Math, Convert, Random, Array, string, char, Thread.Sleep.
  * Pas de classes d'objets, de listes ni de LINQ (hors programme des 5e) : un message le dit clairement.
+ *
+ * Option « objets » (planète POO des 6e) : classes, attributs, propriétés, constructeurs, private / protected / public, static, readonly,
+ * enum, héritage, virtual / override / abstract, interfaces, is / as, List<T>, Dictionary<K, V>, exceptions personnelles.
+ * Section « Objets » plus bas. Pas de LINQ, de lambda, de types génériques personnels ni de struct.
+ *   .types : description des classes (diagramme de classes) ; .etapes[i].tas : objets en mémoire (pas à pas) ; .images : arène animée.
  *
  * Culture : français de Belgique, comme sur les PC des élèves. Dans le CODE : 3.5 ; à l'ÉCRAN et au CLAVIER : 3,5.
  *
@@ -11925,6 +11953,10 @@ function projetPourCellule(projet) {
  *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
  *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
  *   { type: "sansErreur", scenario? }
+ *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
+ *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
+ *   { type: "refus", code, erreurs: ["CS0122"…] }                  « code » ne doit PAS compiler avec les classes de l'élève (ex. attribut privé)
+ *   { type: "arene", scenario? }                                   mission de tache.arene réussie : voir bilanArene
  */
 (function (root) {
   "use strict";
@@ -11955,6 +11987,8 @@ function projetPourCellule(projet) {
     return meilleur;
   }
   function vide() { return Object.create(null); }
+  /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
+  var REG = null;
 
   // =====================================================================================================
   // Découpage en jetons
@@ -12083,11 +12117,12 @@ function projetPourCellule(projet) {
   var TYPES_BASE = ensemble("int long float double decimal bool char string");
   var TYPES_ABSENTS = ensemble("byte sbyte short ushort uint ulong object");
   var ALIAS = vide(); ALIAS.String = "string"; ALIAS.Int32 = "int"; ALIAS.Int64 = "long"; ALIAS.Double = "double"; ALIAS.Single = "float"; ALIAS.Decimal = "decimal"; ALIAS.Boolean = "bool"; ALIAS.Char = "char";
-  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException");
+  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException ArgumentNullException ArgumentOutOfRangeException InvalidOperationException InvalidCastException NullReferenceException KeyNotFoundException NotImplementedException");
   var HORS_PROGRAMME = vide(); HORS_PROGRAMME.List = HORS_PROGRAMME.ArrayList = "une liste"; HORS_PROGRAMME.Dictionary = "un dictionnaire"; HORS_PROGRAMME.Stack = "une pile"; HORS_PROGRAMME.Queue = "une file"; HORS_PROGRAMME.HashSet = "un ensemble"; HORS_PROGRAMME.Tuple = "un tuple";
   var MODIFS = ensemble("public private internal protected static readonly sealed abstract virtual override unsafe extern");
 
-  function Analyseur(jetons) { this.t = jetons; this.p = 0; }
+  /** opts (planète POO) : { types } = noms des classes, interfaces et enum déclarés dans le programme. */
+  function Analyseur(jetons, opts) { this.t = jetons; this.p = 0; this.opts = opts || null; this.objets = !!opts; this.types = opts ? opts.types : vide(); }
   Analyseur.prototype = {
     j: function (k) { return this.t[Math.min(this.p + (k || 0), this.t.length - 1)]; },
     est: function (v, k) { var x = this.j(k); return (x.k === "op" || x.k === "mot") && x.v === v; },
@@ -12123,11 +12158,13 @@ function projetPourCellule(projet) {
       else if (x.k === "id") {
         if (x.v === "System" && this.est(".", k + 1)) { k += 2; x = this.j(k); if (x.k !== "id") return null; }
         b = ALIAS[x.v] || x.v;
+        if (this.objets && GENERIQUES[x.v] && this.est("<", k + 1)) return this.voirGenerique(k);
         if (HORS_PROGRAMME[x.v] && this.est("<", k + 1)) return { t: b, k: k + 1, hors: x };
       } else return null;
       k++;
       if (this.est("?", k)) { // string? : accepté ; int? : hors programme
         if (b === "string" && !this.est("[", k + 1)) k++;
+        else if (this.objets && x.k === "id" && this.apresPoint(k + 1)) k++; // Robot? r : référence qui peut valoir null
         else if (x.k === "mot" && this.estId(undefined, k + 1) && (this.est("=", k + 2) || this.est(";", k + 2))) return { t: b, k: k + 1, nullable: x };
       }
       var cr = this.crochetsType(k);
@@ -12144,10 +12181,13 @@ function projetPourCellule(projet) {
       if (r.hors) throw this.err("ATELIER", "« " + r.hors.v + " » (" + HORS_PROGRAMME[r.hors.v] + ") n'est pas au programme de cette planète", "Utilise un tableau : int[] nombres = new int[10];", r.hors);
       if (r.nullable) throw this.err("ATELIER", "Les types « " + r.t + "? » ne sont pas disponibles dans cet atelier", "Enlève le point d'interrogation.", r.nullable);
       var b = r.t.replace(/\[.*$/, "");
+      if (this.objets && r.bases) { var self = this; r.bases.forEach(function (x) { self.controlerType({ t: x.t }, x.j); }); return; }
+      if (this.objets && (this.types[b] || b === "object")) return;
+      if (this.objets && GENERIQUES[b]) throw this.err("CS0305", "L'utilisation du type générique '" + b + "' requiert " + (b === "List" ? "un argument de type" : "deux arguments de type"), b === "List" ? "Précise ce que contient la liste : List<int>, List<Robot>…" : "Dictionary<string, int>", j);
       if (TYPES_ABSENTS[b]) throw this.err("ATELIER", "Le type « " + b + " » n'est pas disponible dans cet atelier", "Utilise int (entiers), long (très grands entiers) ou double (nombres à virgule).", j);
       if (!TYPES_BASE[b] && !TYPES_AUTRES[b] && b !== "var" && b !== "void") {
-        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var"));
-        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
+        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var", Object.keys(this.types)));
+        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", !p && this.objets ? "Aucune classe ne porte ce nom : écris-la, ou vérifie l'orthographe." : p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
       }
     },
     // --- programme ---------------------------------------------------------
@@ -12170,6 +12210,7 @@ function projetPourCellule(projet) {
         }
         var k = 0; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) k++;
         if (this.est("class", k) || this.est("struct", k) || this.est("enum", k) || this.est("interface", k)) {
+          if (this.objets && !this.est("struct", k)) { var mc = {}; for (; k > 0; k--) mc[this.t[this.p++].v] = 1; prog.classes.push(this.typeObjet(mc)); continue; }
           if (!this.est("class", k)) throw this.err("ATELIER", "« " + this.j(k).v + " » n'est pas au programme de cette planète", "", this.j(k));
           this.p += k; prog.classes.push(this.classe()); continue;
         }
@@ -12201,8 +12242,8 @@ function projetPourCellule(projet) {
       this.attendre("}"); this.prendre(";");
       return c;
     },
-    finMethode: function (t, nm, mods) {
-      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: [], corps: null };
+    finParams: function () { // ( … ) d'une méthode ou d'un constructeur
+      var l = [];
       this.attendre("(");
       if (!this.est(")")) do {
         var mode = "";
@@ -12211,10 +12252,16 @@ function projetPourCellule(projet) {
         if (this.estId() && (this.est(",", 1) || this.est(")", 1))) throw this.err("CS1001", "Identificateur attendu", "Chaque paramètre a un type ET un nom : int " + this.j().v + ".", this.j(1));
         var pt = this.type(), pn = this.nom(), def = null;
         if (this.prendre("=")) def = this.expr();
-        m.params.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
+        l.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
       } while (this.prendre(","));
       this.attendre(")");
+      return l;
+    },
+    finMethode: function (t, nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: this.finParams(), corps: null };
       if (this.prendre("=>")) { var e = this.expr(); m.corps = { k: "bloc", l: nm.l, corps: [t === "void" ? { k: "expr", e: e, l: e.l } : { k: "return", e: e, l: e.l, j: e.j }], fin: nm.l }; this.attendre(";"); return m; }
+      if (mods.sansCorps && this.prendre(";")) return m; // méthode abstraite ou d'interface
+      if (mods.sansCorps && this.est("{")) throw this.err("CS0500", "'" + nm.v + "(…)' ne peut pas déclarer un corps, car elle est marquée abstract", "Une méthode abstraite se termine par un point-virgule : chaque classe dérivée écrira la sienne.", nm);
       if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Pas de point-virgule après la ligne de titre d'une méthode : le code vient juste après, entre { et }.");
       m.corps = this.bloc();
       return m;
@@ -12287,7 +12334,7 @@ function projetPourCellule(projet) {
         }
         case "case": case "default": throw this.err("CS1003", "Erreur de syntaxe, 'switch' attendu", "« " + x.v + " » s'écrit seulement à l'intérieur d'un switch.");
         case "goto": throw this.err("ATELIER", "goto n'est pas disponible (et c'est mieux ainsi !)", "Utilise une boucle ou une méthode.");
-        case "class": case "struct": case "enum": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
+        case "class": case "struct": case "enum": case "interface": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
       }
       if (this.estDeclaration()) { s = this.declaration(); if (s.k !== "fonction") this.attendre(";"); return s; }
       s = this.instrExpr(); this.attendre(";"); return s;
@@ -12315,7 +12362,7 @@ function projetPourCellule(projet) {
     },
     instrExpr: function () {
       var j = this.j(), e = this.expr();
-      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k)) {
+      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k === "siNonNul" ? e.suite.k : e.k)) {
         var conseil = e.k === "bin" && e.op === "==" ? "== compare deux valeurs. Pour ranger une valeur dans une variable, utilise un seul =." : e.k === "membre" ? "Il manque peut-être les parenthèses : " + (e.o.nom ? e.o.nom + "." : "") + e.nom + "();" : "Cette ligne calcule quelque chose mais n'en fait rien : range le résultat dans une variable ou affiche-le.";
         throw this.err("CS0201", "Seules les expressions d'assignation, d'appel, d'incrémentation et de décrémentation peuvent être utilisées comme instruction", conseil, j);
       }
@@ -12344,6 +12391,10 @@ function projetPourCellule(projet) {
       if (this.estId("not")) { this.p++; return { k: "non", a: this.motifSimple() }; }
       if (this.estId("_")) { this.p++; return { k: "tout" }; }
       if (this.est("<") || this.est(">") || this.est("<=") || this.est(">=")) { this.p++; return { k: "rel", op: j.v, e: this.binaire(8), j: j }; }
+      if (this.objets) {
+        var r = (j.k === "mot" && TYPES_BASE[j.v] && !this.est(".", 1)) || (j.k === "id" && (GENERIQUES[j.v] || this.types[j.v] || /Exception$/.test(j.v)) && !this.est(".", 1)) ? this.voirType(0) : null;
+        if (r) { this.controlerType(r, j); this.p += r.k; var mt = { k: "type", t: r.t, j: j, nom: null }; if (this.estId() && !this.estId("and") && !this.estId("or") && !this.estId("when")) { mt.jn = this.nom(); mt.nom = mt.jn.v; } return mt; }
+      }
       return { k: "val", e: this.binaire(8), j: j };
     },
     essai: function () {
@@ -12374,7 +12425,7 @@ function projetPourCellule(projet) {
       if (this.est("?")) { var j = this.t[this.p++], a = this.expr(); if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "L'opérateur conditionnel s'écrit : condition ? siVrai : siFaux."); return { k: "cond", c: c, a: a, b: this.expr(), l: c.l, j: j }; }
       return c;
     },
-    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
+    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is", "as"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
     binaire: function (n) {
       if (n >= this.NIVEAUX.length) return this.unaire();
       var g = this.binaire(n + 1), ops = this.NIVEAUX[n];
@@ -12384,6 +12435,7 @@ function projetPourCellule(projet) {
         else if ((x.k === "op" || x.k === "mot") && ops.indexOf(x.v) >= 0) op = x.v;
         if (!op) return g;
         this.p++;
+        if (op === "as") { if (!this.objets) throw this.err("ATELIER", "« as » sert aux objets : c'est au programme des 6e", "", x); g = { k: "as", e: g, t: this.type(), l: g.l, j: x }; continue; }
         if (op === "is") { g = { k: "is", e: g, m: this.motif(), l: g.l, j: x }; continue; }
         g = { k: "bin", op: op, g: g, d: this.binaire(n + 1), l: x.l, j: x };
       }
@@ -12401,6 +12453,10 @@ function projetPourCellule(projet) {
         var p0 = this.p; this.p++; var r = this.voirType(0);
         if (r && this.est(")", r.k)) { var t = this.type(); this.attendre(")"); return { k: "cast", t: t, e: this.unaire(), l: x.l, j: x }; }
         this.p = p0;
+      }
+      if (this.objets && this.est("(") && this.j(1).k === "id" && (this.types[this.j(1).v] || GENERIQUES[this.j(1).v] || /Exception$/.test(this.j(1).v))) { // (Robot)objet
+        var rc = this.voirType(1), ap = rc && rc.t && this.est(")", rc.k) ? this.j(rc.k + 1) : null;
+        if (ap && (/^(id|int|str|interp|char|double)$/.test(ap.k) || ap.v === "(" || (ap.k === "mot" && /^(this|base|new|true|false|null|int|long|double|float|decimal|bool|char|string)$/.test(ap.v)))) { this.p++; var tc = this.type(); this.attendre(")"); return { k: "cast", t: tc, e: this.unaire(), l: x.l, j: x }; }
       }
       return this.suffixe(this.primaire());
     },
@@ -12423,6 +12479,7 @@ function projetPourCellule(projet) {
       for (;;) {
         var x = this.j();
         if (this.est(".")) { this.p++; var n = this.nom(); e = { k: "membre", o: e, nom: n.v, l: n.l, j: n }; }
+        else if (this.objets && this.est("?") && this.est(".", 1) && this.j(1).c === x.f) { this.p++; var tempo = { k: "tempo", pile: [], j: x }; e = { k: "siNonNul", o: e, tempo: tempo, suite: this.suffixe(tempo), l: x.l, j: x }; }
         else if (this.est("(")) { this.p++; e = { k: "appel", f: e, args: this.args(")"), l: x.l, j: e.j || x }; }
         else if (this.est("[")) { this.p++; if (this.est("]")) throw this.err("CS0443", "Erreur de syntaxe ; valeur attendue", "Entre les crochets, donne l'indice de la case : t[0]."); e = { k: "index", o: e, i: this.args("]"), l: x.l, j: x }; }
         else if (this.est("++") || this.est("--")) { this.p++; e = { k: "incdec", op: x.v, avant: false, e: e, l: x.l, j: x }; }
@@ -12442,22 +12499,25 @@ function projetPourCellule(projet) {
         case "int": case "long": case "double": case "float": case "decimal": case "char": this.p++; return { k: "lit", t: x.k, v: x.v, l: x.l, j: x };
         case "str": this.p++; return { k: "lit", t: "string", v: x.v, l: x.l, j: x };
         case "interp":
-          this.p++;
+          this.p++; var self = this;
           return { k: "interp", l: x.l, j: x, parties: x.parties.map(function (p) {
             if (p.jetons === undefined) return p;
-            var a = new Analyseur(p.jetons), e = a.expr();
+            var a = new Analyseur(p.jetons, self.opts), e = a.expr();
             if (a.j().k !== "fin") throw a.err("CS8361", "Un caractère est en trop dans les accolades du texte interpolé", "Entre { et }, écris une seule variable ou un seul calcul (un ? : se met entre parenthèses).");
             return { e: e, align: p.align, format: p.format };
           }) };
         case "id":
           this.p++;
-          if (HORS_PROGRAMME[x.v] && this.est("<")) this.controlerType({ hors: x });
+          if (this.objets && x.v === "nameof" && this.est("(")) { this.p++; var no = this.expr(); this.attendre(")"); return { k: "lit", t: "string", v: no.nom || "", l: x.l, j: x }; }
+          if (HORS_PROGRAMME[x.v] && this.est("<") && !(this.objets && GENERIQUES[x.v])) this.controlerType({ hors: x });
           return { k: "nom", nom: x.v, l: x.l, j: x };
         case "mot":
           if (x.v === "true" || x.v === "false") { this.p++; return { k: "lit", t: "bool", v: x.v === "true", l: x.l, j: x }; }
           if (x.v === "null") { this.p++; return { k: "lit", t: "null", v: null, l: x.l, j: x }; }
           if (TYPES_BASE[x.v] && this.est(".", 1)) { this.p++; return { k: "nom", nom: x.v, l: x.l, j: x }; }
           if (x.v === "new") return this.nouveau();
+          if (this.objets && x.v === "this") { this.p++; return { k: "this", l: x.l, j: x }; }
+          if (this.objets && x.v === "base") { this.p++; if (!this.est(".")) throw this.err("CS0175", "L'utilisation du mot clé 'base' n'est pas valide dans ce contexte", "base s'utilise avec un point : base.Methode()."); return { k: "base", l: x.l, j: x }; }
           if (x.v === "this" || x.v === "base") throw this.err("ATELIER", "« " + x.v + " » sert aux objets : c'est au programme des 6e", "");
           if (TYPES_BASE[x.v]) throw this.err("CS1525", "Terme '" + x.v + "' non valide dans l'expression", "Un type ne s'écrit que quand on crée la variable. Ensuite, on utilise juste son nom.");
           break;
@@ -12470,15 +12530,23 @@ function projetPourCellule(projet) {
     },
     nouveau: function () {
       var j = this.attendre("new"), e = { k: "nouveau", l: j.l, j: j, t: null, dims: null, init: null, args: null };
-      if (this.prendre("(")) { e.args = this.args(")"); return e; }
+      if (this.prendre("(")) { e.args = this.args(")"); if (this.objets && this.est("{")) e.contenu = this.contenuObjet(); return e; }
       if (this.est("[")) { // new[] { … }
         var cr = this.crochetsType(0); if (!cr.txt) throw this.err("CS1031", "Type attendu", "new int[5]"); this.p += cr.k; e.deduit = cr.txt; e.init = this.accolades(); return e;
       }
       var jt = this.j(), r = this.voirType(0);
       if (!r) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "");
       if (r.hors) this.controlerType(r, jt);
+      if (this.objets && (r.bases || this.types[r.t] || r.t === "object") && !this.est("[", r.k)) { // new Robot(…) { … }, new List<Robot> { … }
+        this.controlerType(r, jt); this.p += r.k; e.t = r.t; e.jt = jt;
+        if (estTab(r.t)) { if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "new Robot[5]"); e.init = this.accolades(); return e; }
+        if (this.prendre("(")) e.args = this.args(")");
+        else if (!this.est("{")) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "new " + r.t + "()");
+        e.args = e.args || []; if (this.est("{")) e.contenu = this.contenuObjet();
+        return e;
+      }
       var base = r.t.replace(/\[.*$/, "");
-      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base]) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
+      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base] && !this.objets) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
       this.controlerType({ t: base }, jt);
       this.p += r.k;
       if (r.t !== base) { e.t = r.t; if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "Donne la taille : new int[5], ou les valeurs : new int[] { 1, 2, 3 }."); e.init = this.accolades(); return e; }
@@ -12493,7 +12561,134 @@ function projetPourCellule(projet) {
       throw this.err("CS1526", "Une expression new exige () ou [] après le type", base === "Random" ? "new Random()" : "new " + base + "[5]");
     },
   };
-  function analyser(source) { return new Analyseur(decouper(source)).programme(); }
+
+  // --- Objets (planète POO) : classes, interfaces, enum, listes -------------------------------------------
+  var GENERIQUES = ensemble("List Dictionary KeyValuePair");
+  function nomsTypes(jetons, types) { // classes, interfaces et enum déclarés (utilisables avant leur déclaration)
+    types = types || vide();
+    jetons.forEach(function (x, i) { if (x.k === "mot" && /^(class|interface|enum)$/.test(x.v) && jetons[i + 1] && jetons[i + 1].k === "id") types[jetons[i + 1].v] = 1; });
+    return types;
+  }
+  var AnalyseObjets = {
+    /** Après un « ? » de type (Robot? r) : le mot suivant est-il bien le nom déclaré, et pas la suite de « test ? a : b » ? */
+    apresPoint: function (k) {
+      if (this.est("[", k) || this.est(">", k) || this.est(")", k)) return this.dansMembre || this.est(">", k);
+      return this.estId(undefined, k) && (this.est("=", k + 1) || this.est(";", k + 1) || this.est(",", k + 1) || this.est(")", k + 1) || this.est("in", k + 1) || (this.dansMembre && (this.est("(", k + 1) || this.est("{", k + 1) || this.est("=>", k + 1))));
+    },
+    voirGenerique: function (k) { // List<T>, Dictionary<K, V>
+      var x = this.j(k), nb = x.v === "List" ? 1 : 2, args = [], bases = [], q = k + 2;
+      for (;;) {
+        var jt = this.j(q), r = this.voirType(q); if (!r || r.hors || r.nullable) return r && (r.hors || r.nullable) ? r : null;
+        args.push(r.t); bases = bases.concat(r.bases || [{ t: r.t, j: jt }]); q = r.k;
+        if (this.est(",", q)) { q++; continue; }
+        break;
+      }
+      if (!this.est(">", q) || args.length !== nb) return null;
+      q++; if (this.est("?", q) && this.apresPoint(q + 1)) q++;
+      var cr = this.crochetsType(q); return { t: x.v + "<" + args.join(",") + ">" + cr.txt, k: cr.k, bases: bases };
+    },
+    contenuObjet: function () { // { Nom = "R2", X = 3 } ou { a, b } ou { ["clé"] = valeur } ou { { "clé", valeur } }
+      var o = this.attendre("{"), l = []; l.j = o;
+      while (!this.est("}")) {
+        if (this.j().k === "fin") this.attendre("}");
+        if (this.estId() && this.est("=", 1)) { var n = this.nom(); this.p++; l.push({ nom: n.v, j: n, e: this.valeurInitiale() }); }
+        else if (this.est("[")) { this.p++; var c = this.expr(); this.attendre("]"); this.attendre("="); l.push({ cle: c, e: this.expr() }); }
+        else if (this.est("{")) { var a = this.accolades(); l.push({ els: a.els, j: a.j }); }
+        else l.push({ els: [this.expr()], j: this.j() });
+        if (!this.prendre(",")) break;
+      }
+      this.attendre("}"); return l;
+    },
+    typeObjet: function (mods) {
+      var g = this.t[this.p++].v, n = this.nom(), c = { genre: g, nom: n.v, l: n.l, j: n, mods: mods, bases: [], methodes: [], champs: [], props: [], ctors: [], valeurs: [] };
+      if (this.est("<")) throw this.err("ATELIER", "Écrire ses propres types génériques n'est pas au programme de cette planète", "");
+      if (this.est("(")) throw this.err("ATELIER", "Le constructeur principal « class " + c.nom + "(…) » n'est pas disponible dans cet atelier", "Écris le constructeur à l'intérieur de la classe : public " + c.nom + "(…) { … }");
+      if (this.prendre(":")) do { var jb = this.j(), rb = this.voirType(0); if (g !== "enum" && (!rb || rb.bases)) throw this.err("ATELIER", "Ce type ne peut pas servir de base ici", "Après les deux-points : le nom d'une classe ou d'une interface.", jb); this.p += rb.k; c.bases.push({ v: rb.t, j: jb }); } while (this.prendre(","));
+      if (this.est(";")) throw this.err("CS1514", "'{' attendue", "Pas de point-virgule après le nom : le contenu vient entre { et }.");
+      this.attendre("{");
+      if (g === "enum") {
+        while (!this.est("}")) { var v = this.nom(); c.valeurs.push({ nom: v.v, j: v, e: this.prendre("=") ? this.expr() : null }); if (!this.prendre(",")) break; }
+        this.attendre("}"); this.prendre(";"); return c;
+      }
+      while (!this.est("}")) { if (this.j().k === "fin") this.attendre("}"); this.membre(c); }
+      this.attendre("}"); this.prendre(";");
+      return c;
+    },
+    membre: function (c) {
+      var debut = this.j(), mods = {};
+      while (this.j().k === "mot" && (MODIFS[this.j().v] || this.j().v === "const" || (this.j().v === "new" && !this.est("(", 1)))) { var mo = this.t[this.p++]; if (mods[mo.v]) throw this.err("CS1004", "Modificateur '" + mo.v + "' en double", "", mo); mods[mo.v] = 1; }
+      var x = this.j();
+      if (this.est("class") || this.est("enum") || this.est("interface") || this.est("struct")) throw this.err("ATELIER", "Un type déclaré à l'intérieur d'une classe n'est pas disponible dans cet atelier", "Place « " + x.v + " " + (this.j(1).v || "") + " » en dehors de la classe " + c.nom + ".");
+      if (this.est("~")) throw this.err("ATELIER", "Les destructeurs ne sont pas au programme de cette planète", "La mémoire est libérée toute seule.");
+      if (x.k === "id" && this.est("(", 1)) {
+        if (x.v !== c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", proche(x.v, [c.nom]) ? "Un constructeur porte exactement le nom de la classe : " + c.nom + "." : "Écris le type avant le nom : void " + x.v + "(…). Seul le constructeur n'en a pas, et il s'appelle " + c.nom + ".");
+        if (c.genre === "interface") throw this.err("CS0526", "Les interfaces ne peuvent pas contenir de constructeurs", "");
+        this.p++; c.ctors.push(this.constructeur(x, mods)); return;
+      }
+      if ((x.k === "mot" && /^(for|foreach|while|if|do|switch|return|try|break|this|base)$/.test(x.v)) || (x.k === "id" && (this.est(".", 1) || this.est("=", 1))) || (x.k === "op" && x.v !== "[")) throw this.err("CS1519", "Jeton '" + x.v + "' non valide dans une déclaration de membre de classe", x.k === "op" ? "Vérifie les accolades et les points-virgules juste avant." : "Une instruction doit être dans une méthode ou un constructeur. Vérifie aussi que tu n'as pas fermé une accolade trop tôt.");
+      this.dansMembre = true; var jt = this.j(), t = this.type(); this.dansMembre = false;
+      if (this.est("this") || this.estId("operator")) throw this.err("ATELIER", "Les indexeurs et les opérateurs personnels ne sont pas au programme de cette planète", "");
+      if (this.est("(") && t === c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", "", jt);
+      var nm = this.nom();
+      if (nm.v === c.nom) throw this.err("CS0542", "'" + nm.v + "' : les noms de membres ne peuvent pas être identiques à leur type englobant", this.est("(") ? "Un constructeur n'a PAS de type de retour : enlève « " + t + " »." : "Choisis un autre nom que celui de la classe.", nm);
+      if (this.est("(")) {
+        mods.sansCorps = !!mods["abstract"] || c.genre === "interface";
+        var m = this.finMethode(t, nm, mods); m.mods = mods; c.methodes.push(m); return;
+      }
+      if (t === "void") throw this.err("CS0670", "Le champ ne peut pas avoir un type void", "void est réservé aux méthodes : void " + nm.v + "().", jt);
+      if (this.est("{") || this.est("=>")) { c.props.push(this.propriete(t, nm, mods, c)); return; }
+      if (c.genre === "interface") throw this.err("CS0525", "Les interfaces ne peuvent pas contenir de champs d'instance", "Écris une propriété : " + t + " " + nm.v + " { get; }");
+      if (mods["virtual"] || mods["override"] || mods["abstract"]) throw this.err("CS0106", "Le modificateur '" + (mods["virtual"] ? "virtual" : mods["override"] ? "override" : "abstract") + "' n'est pas valide pour cet élément", "Un attribut simple ne se redéfinit pas ; une propriété ou une méthode, oui.", debut);
+      for (;;) {
+        if (this.est("[")) throw this.err("CS0650", "Déclarateur de tableau incorrect", "En C#, les crochets vont avec le type : " + t + "[] " + nm.v + ";");
+        c.champs.push({ t: t, nom: nm.v, j: nm, ini: this.prendre("=") ? this.valeurInitiale() : null, stat: !!mods["static"] || !!mods["const"], cst: !!mods["const"], ro: !!mods["readonly"], mods: mods });
+        if (!this.prendre(",")) break; nm = this.nom();
+      }
+      this.attendre(";");
+    },
+    constructeur: function (nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: "void", mods: mods, stat: !!mods["static"], ctor: true, params: [], init: null };
+      if (mods["static"]) throw this.err("ATELIER", "Les constructeurs statiques ne sont pas au programme de cette planète", "Donne la valeur de départ directement à l'attribut static.", nm);
+      var f = this.finParams(); m.params = f;
+      if (this.prendre(":")) {
+        var q = this.j(); if (!this.est("base") && !this.est("this")) throw this.err("CS1018", "Mot clé 'this' ou 'base' attendu", ": base(…) appelle le constructeur de la classe mère.");
+        this.p++; this.attendre("("); m.init = { sorte: q.v, j: q, l: q.l, args: this.args(")") };
+      }
+      if (this.prendre("=>")) { var e = this.instrExpr(); this.attendre(";"); m.corps = { k: "bloc", l: nm.l, corps: [e], fin: nm.l }; }
+      else { if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Le code du constructeur vient entre { et }."); m.corps = this.bloc(); }
+      return m;
+    },
+    propriete: function (t, nm, mods, c) {
+      var p = { t: t, nom: nm.v, j: nm, mods: mods, stat: !!mods["static"], get: null, set: null, ini: null }, abstrait = !!mods["abstract"] || c.genre === "interface";
+      if (this.prendre("=>")) { var e = this.expr(); this.attendre(";"); p.get = { j: nm, mods: {}, corps: { k: "bloc", l: nm.l, corps: [{ k: "return", e: e, l: e.l || nm.l, j: e.j }], fin: nm.l } }; return p; }
+      this.attendre("{");
+      while (!this.est("}")) {
+        var ma = {}; while (this.j().k === "mot" && MODIFS[this.j().v]) ma[this.t[this.p++].v] = 1;
+        var a = this.j();
+        if (!this.estId("get") && !this.estId("set") && !this.estId("init")) { if (a.k === "fin") this.attendre("}"); throw this.err("CS1014", "Accesseur get ou set attendu", "Une propriété s'écrit : " + t + " " + nm.v + " { get; set; }. Pour une méthode, ajoute des parenthèses après le nom."); }
+        this.p++; var ac = { j: a, mods: ma, corps: null, init: a.v === "init" }, cle = a.v === "get" ? "get" : "set";
+        if (p[cle]) throw this.err("CS1007", "Accesseur de propriété déjà défini", "", a);
+        if (this.prendre("=>")) { var ex = cle === "get" ? this.expr() : this.instrExpr(); ac.corps = { k: "bloc", l: a.l, corps: [cle === "get" ? { k: "return", e: ex, l: a.l, j: ex.j } : ex], fin: a.l }; this.attendre(";"); }
+        else if (this.est("{")) ac.corps = this.bloc();
+        else this.attendre(";");
+        p[cle] = ac;
+      }
+      this.attendre("}");
+      if (this.est("=")) { this.p++; p.ini = this.valeurInitiale(); this.attendre(";"); }
+      if (!p.get && !p.set) throw this.err("CS0548", "'" + nm.v + "' : la propriété doit avoir au moins un accesseur", "{ get; set; }", nm);
+      p.auto = !abstrait && !(p.get && p.get.corps) && !(p.set && p.set.corps); p.abstrait = abstrait;
+      if (abstrait && ((p.get && p.get.corps) || (p.set && p.set.corps))) throw this.err("CS0500", "'" + nm.v + "' ne peut pas déclarer un corps, car elle est abstraite", "", nm);
+      if (p.auto && !p.get) throw this.err("CS8051", "Les propriétés implémentées automatiquement doivent avoir des accesseurs get", "{ get; set; } ou { get; private set; }", nm);
+      if (!p.auto && !abstrait && ((p.get && !p.get.corps) || (p.set && !p.set.corps))) throw this.err("CS0501", "'" + nm.v + "." + (p.get && !p.get.corps ? "get" : "set") + "' doit déclarer un corps, car il n'est pas marqué abstract", "Si tu écris le code de get, écris aussi celui de set (et l'inverse).", (p.get && !p.get.corps ? p.get : p.set).j);
+      return p;
+    },
+  };
+  Object.keys(AnalyseObjets).forEach(function (k) { Analyseur.prototype[k] = AnalyseObjets[k]; });
+
+  function analyser(source, opts) {
+    var jetons = decouper(source); if (!opts) return new Analyseur(jetons).programme();
+    return new Analyseur(jetons, { types: nomsTypes(jetons, opts.types) }).programme();
+  }
 
   // =====================================================================================================
   // Valeurs : nombres, decimal, textes (culture fr-BE)
@@ -12561,6 +12756,7 @@ function projetPourCellule(projet) {
       case "string": case "null": case "ConsoleColor": case "erreur": case "?": return function (v) { return v === null || v === undefined ? "" : String(v); };
       case "Exception": return function (v) { return "System." + v.nom + ": " + v.message; };
     }
+    if (REG) { var to = texteObjet(t); if (to) return to; }
     var crochet = t.indexOf("["), aff = "System." + (crochet > 0 ? (NOMS_NET[t.slice(0, crochet)] || t.slice(0, crochet)) + t.slice(crochet) : t);
     return function (v) { return v === null ? "" : aff; };
   }
@@ -12630,16 +12826,17 @@ function projetPourCellule(projet) {
   }
 
   function Tableau(el, dims, a) { this.el = el; this.d = dims; this.a = a; }
-  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : null; }
+  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : estEnum(t) ? 0 : null; }
   function estTab(t) { return t.charAt(t.length - 1) === "]"; }
-  function elem(t) { var a = t.indexOf("["), b = t.indexOf("]"); return t.slice(0, a) + t.slice(b + 1); }
-  function rang(t) { return t.indexOf("]") - t.indexOf("["); }
-  function tabDe(t) { var a = t.indexOf("["); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
+  function crochetDe(t) { return t.indexOf("[", t.lastIndexOf(">") + 1); } // List<int[]>[] : le crochet après le >
+  function elem(t) { var a = crochetDe(t), b = t.indexOf("]", a); return t.slice(0, a) + t.slice(b + 1); }
+  function rang(t) { var a = crochetDe(t); return t.indexOf("]", a) - a; }
+  function tabDe(t) { var a = crochetDe(t); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
   function horsLimites(i, t, d) {
     var n = t.d[d];
     return new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "Indice " + i + " demandé" + (t.d.length > 1 ? (d === 0 ? " pour la ligne" : d === 1 ? " pour la colonne" : "") : "") + ", mais " + (n ? "les indices vont de 0 à " + (n - 1) : "le tableau est vide") + ".");
   }
-  function nulRef() { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
+  function nulRef(objet) { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", objet || REG ? "Ce qui est à gauche du point vaut null : aucun objet n'y est rangé. Crée-le avec new, ou teste if (x != null)." : "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
 
   // =====================================================================================================
   // Types : conversions
@@ -12649,7 +12846,8 @@ function projetPourCellule(projet) {
   /** Coût de la conversion implicite de → vers (0 = même type), -1 = impossible. */
   function implicite(de, vers) {
     if (de === vers || de === "erreur" || vers === "erreur") return 0;
-    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" ? 1 : -1;
+    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" || (REG && estRef(vers)) ? 1 : -1;
+    if (REG) { var co = impliciteObjet(de, vers); if (co >= 0) return co; }
     if (numerique(de) && numerique(vers)) {
       if (vers === "char") return -1;
       if (vers === "decimal") return de === "char" || de === "int" || de === "long" ? 6 : -1;
@@ -12659,6 +12857,7 @@ function projetPourCellule(projet) {
     return -1;
   }
   function convertisseur(de, vers) { // conversion de valeur (implicite ou cast) ; null = rien à faire
+    if (REG && vers === "object" && !estRef(de)) return function (v) { return new Boite(de, v); };
     if (de === vers || !numerique(de) || !numerique(vers)) return null;
     if (vers === "decimal") {
       if (de === "long") return function (v) { return new Dec(v, 0); };
@@ -12716,6 +12915,7 @@ function projetPourCellule(projet) {
 
     // ---------------------------------------------------------------- programme
     programme: function (prog) {
+      if (this.m.objets) return this.programmeObjets(prog);
       var self = this, m = this.m, principale = null;
       prog.classes.forEach(function (c) {
         if (self.classes[c.nom]) self.err("CS0101", "L'espace de noms contient déjà une définition pour '" + c.nom + "'", c.j);
@@ -12758,6 +12958,7 @@ function projetPourCellule(projet) {
     },
     declarerMethode: function (table, a, cl) {
       var self = this, x = { nom: a.nom, nomAff: a.nom, j: a.j, t: a.t, params: a.params, corps: a.corps, stat: a.stat, cl: cl, f: null };
+      if (a.mods) { x.mods = a.mods; x.nomAff = cl.nom + "." + a.nom; }
       if (a.t === "var") this.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", a.j, "Une méthode annonce son vrai type de retour : int, string, bool… ou void.");
       var l = table[a.nom] = table[a.nom] || [], vuDef = false;
       if (l.some(function (y) { return y.params.length === x.params.length && y.params.every(function (p, i) { return p.t === x.params[i].t; }); })) this.err("CS0111", "Une méthode appelée '" + a.nom + "' avec les mêmes types de paramètres est déjà définie", a.j, "Donne un autre nom à l'une des deux.");
@@ -12779,6 +12980,7 @@ function projetPourCellule(projet) {
         var v = self.declarer(p.nom, p.t, p.j); v.ref = p.mode; v.lu = true; p.v = v;
         if (p.mode !== "out") self.fl.s.add(v.id);
       });
+      var tete = meth.ctor ? this.teteConstructeur(meth) : null;
       meth.f = this.enchainer(this.suite(meth.corps.corps));
       if (!this.fl.mort) {
         if (meth.t !== "void") this.err("CS0161", "'" + this.signature(meth) + "' : les chemins du code ne retournent pas tous une valeur", meth.j, "Cette méthode annonce " + meth.t + " : elle doit renvoyer une valeur avec return dans TOUS les cas (pense au else).");
@@ -12786,6 +12988,7 @@ function projetPourCellule(projet) {
       }
       ctx.toutes.forEach(function (v) { if (!v.lu) self.warn(v.assigne ? "CS0219" : "CS0168", "La variable '" + v.nom + "' est " + (v.assigne ? "assignée, mais sa valeur n'est jamais utilisée" : "déclarée, mais jamais utilisée"), v.j); });
       meth.ctx = ctx; meth.vars = ctx.toutes;
+      if (tete) { var suite = meth.f; meth.f = function (fr) { tete(fr); return suite(fr); }; }
       this.ctx = ancCtx; this.fl = ancFl; this.boucles = ancB;
     },
 
@@ -12804,16 +13007,19 @@ function projetPourCellule(projet) {
     },
     chercher: function (nom) {
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].v[nom]) return { v: c.portees[i].v[nom], prof: prof };
+      if (this.m.objets) { var mb = this.classe && this.membreDe(this.classe, nom); return mb ? { v: mb, prof: -1, membre: true } : null; }
       if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
       return null;
     },
     methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
+      if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
       if (this.classe && this.classe.methodes[nom]) return { l: this.classe.methodes[nom], prof: -1 };
       return null;
     },
     noms: function (quoi) { // noms visibles : "v" (variables) ou "m" (méthodes)
       var r = []; for (var c = this.ctx; c; c = c.parent) c.portees.forEach(function (p) { r = r.concat(Object.keys(p[quoi])); });
+      if (this.m.objets) return this.classe ? r.concat(this.nomsMembres(this.classe, quoi)) : r;
       return this.classe ? r.concat(Object.keys(quoi === "v" ? this.classe.champs : this.classe.methodes)) : r;
     },
     /** Regarde un nom dans une autre classe : change le contexte le temps de f. */
@@ -12828,8 +13034,9 @@ function projetPourCellule(projet) {
       if (this.enTete) return f; // départ d'un for : même étape que son premier test
       if (m.trace) {
         vis = []; ctx.portees.forEach(function (p) { Object.keys(p.v).forEach(function (n) { vis.push(p.v[n]); }); });
-        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.noter(l, fr, vis, ctx); return f(fr); };
+        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; if (m.arene) m.photographier(); m.noter(l, fr, vis, ctx); return f(fr); };
       }
+      if (m.arene) return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.photographier(); return f(fr); };
       return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; return f(fr); };
     },
     entrer: function () { this.ctx.portees.push(new Portee()); },
@@ -12933,15 +13140,17 @@ function projetPourCellule(projet) {
         }
         case "foreach": {
           this.n("foreach"); this.n("boucle");
-          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : "erreur", conv = null;
-          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau ou un texte. Pour compter, utilise for.");
+          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : elemSuite(it.t) || "erreur", conv = null, suivie = !!elemSuite(it.t);
+          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau" + (m.objets ? ", une liste" : "") + " ou un texte. Pour compter, utilise for.");
           this.entrer(); var avant = copieE(this.fl), v = this.declarer(s.nom, s.t === "var" ? te : s.t, s.j);
-          if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
+          if (s.t !== "var" && te !== "erreur" && m.objets && !numerique(te) && te !== s.t) { var ca0 = this.castObjet(te, s.t); if (!ca0) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Cette collection contient des valeurs de type " + te + "."); else conv = ca0; }
+          else if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
           v.ro = true; v.lu = true; this.fl.s.add(v.id);
           var pose = this.pas(s.l, function () { return NORMAL; }), be = this.boucle(s.corps), ce = be.f, itf = it.f, ca = v.case;
           this.sortir(); this.joindreTous(avant, be.coupes);
           return function (fr) {
             m.l = s.l; var o = itf(fr); if (o === null || o === undefined) throw nulRef();
+            if (suivie) return parcourirSuite(o, function (x) { fr.v[ca] = conv ? conv(x) : x; pose(fr); return ce(fr); }, function () { m.l = s.l; });
             var txt = typeof o === "string", n = txt ? o.length : o.a.length;
             for (var i = 0; i < n; i++) { var x = txt ? o.charCodeAt(i) : o.a[i]; fr.v[ca] = conv ? conv(x) : x; pose(fr); var r = ce(fr); if (r === COUPE) break; if (r === RETOUR) return r; }
             return NORMAL;
@@ -12969,7 +13178,7 @@ function projetPourCellule(projet) {
         }
         case "try": return this.essai(s);
         case "throw": {
-          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur") this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
+          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur" && implicite(et.t, "Exception") < 0) this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
           this.fl = mortE(); return this.pas(s.l, function (fr) { throw et ? et.f(fr) : m.excCourante || new ExceptionCs("Exception", ""); });
         }
       }
@@ -12979,8 +13188,9 @@ function projetPourCellule(projet) {
       var self = this, m = this.m, avant = copieE(this.fl), corps = this.bloc(s.corps), fin = this.fl, ff = null; this.n("try");
       var att = s.attrapes.map(function (c) {
         self.fl = copieE(avant); self.entrer(); var v = null;
-        if (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t)) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
-        if (c.nom) { v = self.declarer(c.nom, "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
+        var perso = REG && REG.types[c.t] && implicite(c.t, "Exception") >= 0;
+        if (!perso && (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t))) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
+        if (c.nom) { v = self.declarer(c.nom, perso ? c.t : "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
         var f = self.bloc(c.corps); self.sortir(); fin = joindre(fin, self.fl);
         return { t: c.t, v: v, f: f };
       });
@@ -12989,7 +13199,7 @@ function projetPourCellule(projet) {
         var r = NORMAL, prof = m.prof;
         try { r = corps(fr); } catch (e) {
           if (!(e instanceof ExceptionCs) || e.nom === "StackOverflowException") throw e;
-          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)); })[0];
+          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)) || (e.c && derive(e.c, x.t)); })[0];
           if (!a) { if (ff) ff(fr); throw e; }
           m.prof = prof; m.excCourante = e; if (a.v) fr.v[a.v.case] = e; r = a.f(fr);
         }
@@ -12998,7 +13208,7 @@ function projetPourCellule(projet) {
       };
     },
     declaration: function (s) {
-      var self = this;
+      var self = this, m = this.m;
       return this.enchainer(s.vars.map(function (d) {
         var t = s.t, e = null;
         if (t === "var") {
@@ -13016,7 +13226,7 @@ function projetPourCellule(projet) {
           else if (e.cst === undefined && e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + d.nom + "' doit être une constante", d.ini.j, "La valeur d'une constante doit être connue avant l'exécution.");
           else v.cst = e.cst;
         }
-        if (e) { v.assigne = true; self.fl.s.add(v.id); } else self.fl.s.delete(v.id);
+        if (e) { v.assigne = true; self.fl.s.add(v.id); if (m.objets && e.cst === undefined) v.lu = true; /* CS0219 : seulement pour une valeur constante */ } else self.fl.s.delete(v.id);
         var c = v.case, ef = e && e.f;
         return self.pas(s.l, function (fr) { fr.v[c] = ef ? ef(fr) : undefined; return NORMAL; });
       }));
@@ -13025,9 +13235,10 @@ function projetPourCellule(projet) {
       var a, b;
       switch (p.k) {
         case "tout": return function () { return true; };
-        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v) { return a(v) || b(v); };
-        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v) { return a(v) && b(v); };
-        case "non": a = this.motif(p.a, t); return function (v) { return !a(v); };
+        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v, fr) { return a(v, fr) || b(v, fr); };
+        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v, fr) { return a(v, fr) && b(v, fr); };
+        case "non": a = this.motif(p.a, t); return function (v, fr) { return !a(v, fr); };
+        case "type": return this.motifType(p, t);
       }
       var e = this.ex(p.e, t), cst;
       if (e.t === "erreur" || t === "erreur") return RIEN;
@@ -13046,7 +13257,7 @@ function projetPourCellule(projet) {
       var secs = s.sections.map(function (sec) {
         self.fl = copieE(base);
         if (sec.defaut) { aDefaut = true; self.n("default"); }
-        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v) && (!g || g(fr)); }; });
+        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v, fr) && (!g || g(fr)); }; });
         var corps = self.enchainer(self.suite(sec.corps));
         if (!self.fl.mort) self.err("CS0163", "Le contrôle ne peut pas passer d'une étiquette case à une autre", sec.j, "Termine chaque case par break;");
         return { ms: ms, corps: corps, defaut: sec.defaut };
@@ -13067,6 +13278,7 @@ function projetPourCellule(projet) {
     vers: function (e, t, node) {
       if (e.t === t || e.t === "erreur" || t === "erreur") return e;
       var j = node && node.j, conseil = "";
+      if (this.m.objets && (estRef(t) || estRef(e.t) || estEnum(t) || estEnum(e.t)) && implicite(e.t, t) < 0) conseil = this.conseilObjet(e.t, t);
       if (e.t === "void") return this.err("CS0029", "Impossible de convertir implicitement le type 'void' en '" + t + "'", j, "Cette méthode ne renvoie rien (void) : elle n'a pas de résultat à utiliser.");
       if (implicite(e.t, t) >= 0) {
         var c = convertisseur(e.t, t), f = e.f; if (!c) return { t: t, f: f, cst: e.cst };
@@ -13077,7 +13289,8 @@ function projetPourCellule(projet) {
         if (node && node.k === "lit" && e.t === "double" && (t === "decimal" || t === "float")) return this.err("CS0664", "Un littéral de type double ne peut pas être converti implicitement en type '" + t + "'", j, "Ajoute le suffixe " + (t === "decimal" ? "m : " + node.v + "m" : "f : " + node.v + "f") + ".");
         return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, t === "int" && (e.t === "double" || e.t === "decimal" || e.t === "float") ? "Un int n'a pas de décimales : déclare la variable en " + e.t + ", ou coupe les décimales avec (int)." : "Écris la conversion : (" + t + ").");
       }
-      if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
+      if (conseil) { /* conseil déjà trouvé */ }
+      else if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
       else if (e.t === "string" && numerique(t)) conseil = "Console.ReadLine() et les textes ne sont pas des nombres : convertis avec " + t + ".Parse(…).";
       else if (e.t === "string" && t === "bool") conseil = "Un bool vaut true ou false, sans guillemets.";
       else if (t === "string" && e.t === "char") conseil = "Mets des guillemets \"…\" pour un texte, ou ajoute .ToString().";
@@ -13085,6 +13298,7 @@ function projetPourCellule(projet) {
       else if (estTab(e.t) && !estTab(t)) conseil = "C'est tout un tableau : précise la case voulue avec [ ].";
       else if (t === "string") conseil = "Ajoute .ToString(), ou utilise un texte interpolé $\"{…}\".";
       else if (t === "bool") conseil = "Un bool vaut true ou false.";
+      if (this.m.objets && (this.castObjet(e.t, t) || (estEnum(t) && e.t === "int") || (estEnum(e.t) && numerique(t)))) return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, conseil);
       return this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", j, conseil);
     },
 
@@ -13127,8 +13341,11 @@ function projetPourCellule(projet) {
           var plus = tt === "int" ? function (v) { return (v + d) | 0; } : tt === "char" ? function (v) { return (v + d) & 65535; } : arith("+", tt);
           return { t: tt, f: function (fr) { return mod(fr, function (v) { return plus(v, D); }, av); } };
         }
+        case "this": if (!this.enInstance()) return this.err(this.classe ? "CS0026" : "CS0027", "Le mot clé 'this' n'est pas valide ici", e.j, this.classe ? "this désigne l'objet en cours : une méthode static n'en a pas." : "this s'utilise à l'intérieur d'une classe."); this.n("this"); return { t: this.classe.nom, f: function (fr) { return fr.o; } };
+        case "as": case "siNonNul": case "tempo": return this.exObjet(e);
         case "cast": {
           var x = this.ex(e.e); if (x.t === "erreur") return x; this.n("cast"); this.n("cast:" + e.t);
+          if (this.m.objets && !(numerique(x.t) && numerique(e.t))) { var co = this.castObjet(x.t, e.t); if (co) { var xo = x.f; return { t: e.t, f: function (fr) { return co(xo(fr)); }, cst: x.cst !== undefined && (estEnum(e.t) || estEnum(x.t)) ? x.cst : undefined }; } }
           if (!(numerique(x.t) && numerique(e.t)) && implicite(x.t, e.t) < 0) return this.err("CS0030", "Impossible de convertir le type '" + x.t + "' en '" + e.t + "'", e.j, x.t === "string" && numerique(e.t) ? "Un cast ne transforme pas un texte en nombre : utilise " + e.t + ".Parse(…)." : e.t === "string" ? "Utilise .ToString()." : "");
           var cv = convertisseur(x.t, e.t), xf = x.f; if (!cv) return { t: e.t, f: xf, cst: x.cst };
           return { t: e.t, f: function (fr) { return cv(xf(fr)); }, cst: x.cst === undefined ? undefined : cv(x.cst) };
@@ -13136,18 +13353,19 @@ function projetPourCellule(projet) {
         case "nouveau": return this.exNouveau(e, cible);
         case "init":
           if (cible && estTab(cible)) return this.initTableau(e, cible, null);
+          if (cible && this.m.objets && /^List</.test(cible)) return this.creerSuite(cible, [], e.els.map(function (x) { return { els: [x], j: x.j }; }), e.j);
           return this.err(cible ? "CS0622" : "CS9176", cible ? "Une liste de valeurs ne peut servir qu'à un type tableau ('" + cible + "' n'en est pas un)" : "Il n'existe pas de type cible pour cette liste de valeurs", e.j, cible && cible !== "erreur" ? "Ajoute des crochets au type : " + cible + "[]." : "");
         case "index": { var li = this.exIndex(e); return { t: li.t, f: li.f }; }
         case "membre": return this.exMembre(e);
         case "appel": return this.exAppel(e);
         case "depuisFin": return this.err("CS1525", "'^' n'est pas valide ici", e.j, "^1 (le dernier) ne s'utilise qu'entre crochets : t[^1]. Pour une puissance : Math.Pow(x, 2).");
-        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr)); } }; }
+        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr), fr); } }; }
         case "switchExpr": {
           var se = this.ex(e.e), sf = se.f, base = copieE(this.fl), tr = null, ts = texteDe(se.t); this.n("switch");
           var bras = e.bras.map(function (br) { self.fl = copieE(base); var mm = self.motif(br.m, se.t), g = br.garde ? self.condition(br.garde).f : null, y = self.ex(br.e, cible); if (!tr || implicite(tr, y.t) > 0) tr = y.t; return { m: mm, g: g, e: y, n: br.e }; });
           this.fl = base; if (cible && bras.every(function (b) { return implicite(b.e.t, cible) >= 0; })) tr = cible;
           bras.forEach(function (b) { b.f = self.vers(b.e, tr || "erreur", b.n).f; });
-          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
+          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v, fr) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
         }
       }
       throw new Error("expression inconnue " + e.k);
@@ -13155,6 +13373,7 @@ function projetPourCellule(projet) {
     exNom: function (e) {
       var r = this.chercher(e.nom), m = this.m;
       if (!r) return this.nomInconnu(e);
+      if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
       var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
       if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
       if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
@@ -13193,7 +13412,7 @@ function projetPourCellule(projet) {
       a = this.ex(e.g);
       if (op === "??") {
         var av = copieE(this.fl); b = this.ex(e.d, a.t); this.fl = av;
-        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t)) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
+        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t) && !(REG && estRef(a.t))) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
         var a0 = a.f, b0 = this.vers(b, a.t, e.d).f; return { t: a.t, f: function (fr) { var v = a0(fr); return v === null ? b0(fr) : v; } };
       }
       b = this.ex(e.d); this.n("op:" + op);
@@ -13228,6 +13447,7 @@ function projetPourCellule(projet) {
         if (csts) { try { r.cst = g(ca ? ca(a.cst) : a.cst, cb ? cb(b.cst) : b.cst); } catch (x) { /* débordement de decimal : signalé à l'exécution */ } }
         return r;
       }
+      if (REG && ta === tb && cmp && estEnum(ta)) { var ge = comparateur(op, "int"); return { t: "bool", f: function (fr) { return ge(fa(fr), fb(fr)); } }; }
       if (op === "==" || op === "!=") {
         if (implicite(ta, tb) >= 0 || implicite(tb, ta) >= 0) {
           var eg = op === "=="; return { t: "bool", f: eg ? function (fr) { return fa(fr) === fb(fr); } : function (fr) { return fa(fr) !== fb(fr); }, cst: csts ? (a.cst === b.cst) === eg : undefined };
@@ -13246,6 +13466,7 @@ function projetPourCellule(projet) {
       var m = this.m;
       if (e.k === "nom") {
         var r = this.chercher(e.nom); if (!r) return this.nomInconnu(e);
+        if (r.membre) return this.accesImplicite(r.v, e.j, lit, true);
         var v = r.v, c = v.case, prof = r.prof;
         if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
         if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
@@ -13264,6 +13485,7 @@ function projetPourCellule(projet) {
           if (e.nom === "CursorVisible") return { t: "bool", ecrire: RIEN, modifier: RIEN };
         }
         if (e.o.k === "nom" && !this.chercher(e.o.nom) && this.classes[e.o.nom] && this.classes[e.o.nom].champs[e.nom]) return this.dansClasse(this.classes[e.o.nom], function () { return this.cibleDe({ k: "nom", nom: e.nom, j: e.j }, lit); });
+        if (this.m.objets) { var am = this.accesPoint(e, lit, true); if (am) return am; }
         var o = this.exMembre(e); if (o.t === "erreur") return o;
         return this.err("CS0200", "Impossible d'assigner à la propriété '" + e.nom + "' : elle est en lecture seule", e.j, e.nom === "Length" ? "La taille d'un tableau ne change pas : crée un nouveau tableau plus grand." : "");
       }
@@ -13273,7 +13495,8 @@ function projetPourCellule(projet) {
     typeCible: function (e) { // type attendu à droite d'une assignation (pour new() et les listes de valeurs)
       while (e.k === "paren") e = e.e;
       if (e.k === "nom") { var r = this.chercher(e.nom); return r ? r.v.t : null; }
-      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : null; }
+      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : t && generique(t) ? generique(t).a.slice(-1)[0] : null; }
+      if (e.k === "membre" && this.m.objets) return this.typeMembre(e);
       return null;
     },
     exAffect: function (e) {
@@ -13302,6 +13525,7 @@ function projetPourCellule(projet) {
         if (!a.e) return { f: RIEN };
         var fin = a.e.k === "depuisFin", x = self.ex(fin ? a.e.e : a.e), f = x.f;
         if (x.t === "long") return { f: function (fr) { return Number(f(fr)); }, fin: fin };
+        if (self.m.objets && /^Dictionary</.test(o.t)) { var tk = generique(o.t).a[0]; if (x.t !== "erreur" && implicite(x.t, tk) < 0) { self.err("CS1503", "Argument 1 : conversion impossible de '" + x.t + "' en '" + tk + "'", a.e.j, "Les clés de ce dictionnaire sont de type " + tk + "."); return { f: RIEN }; } return { f: self.vers(x, tk, a.e).f }; }
         return { f: self.vers(x, "int", a.e).f, fin: fin };
       });
       if (o.t === "erreur") return o;
@@ -13310,6 +13534,7 @@ function projetPourCellule(projet) {
         var i0 = idx[0]; this.n("index-texte");
         return { t: "char", f: function (fr) { var s = of(fr), i = i0.f(fr); if (s === null) throw nulRef(); if (i0.fin) i = s.length - i; if (i < 0 || i >= s.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du texte.", "Indice " + i + " demandé, mais " + (s.length ? "les indices vont de 0 à " + (s.length - 1) : "le texte est vide") + "."); return s.charCodeAt(i); } };
       }
+      if (this.m.objets && generique(o.t)) return this.exIndexSuite(o, e, idx[0]);
       if (!estTab(o.t)) return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Seuls les tableaux et les textes ont des cases numérotées.");
       var r = rang(o.t);
       if (r !== n) return this.err("CS0022", "Nombre d'index incorrects dans [], " + r + " attendu(s)", e.j, r === 2 ? "Ce tableau a deux dimensions : t[ligne, colonne]." : r === 1 ? "Ce tableau n'a qu'une dimension : t[i]." : "");
@@ -13332,7 +13557,8 @@ function projetPourCellule(projet) {
         var te = null; e.init.els.forEach(function (x) { var y = self.ex(x); if (y.t === "erreur") te = "erreur"; else if (!te || implicite(te, y.t) > 0) te = y.t; });
         return this.initTableau(e.init, tabDe(te || "erreur"), null);
       }
-      if (!t) { t = cible; if (t !== "Random") return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (!t) { t = cible; if (t !== "Random" && !(this.m.objets && t && (REG.types[t] || generique(t)))) return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (this.m.objets && !estTab(t) && (REG.types[t] || generique(t) || t === "object")) return this.nouvelObjet(t, e);
       if (estTab(t)) {
         this.n(rang(t) > 1 ? "new-tableau2d" : "new-tableau");
         var dims = e.dims ? e.dims.map(function (x) { return self.vers(self.ex(x), "int", x); }) : null;
@@ -13346,6 +13572,7 @@ function projetPourCellule(projet) {
       }
       var args = e.args.map(function (a) { return a.e ? self.ex(a.e) : { t: "erreur", f: RIEN }; }), n0 = e.args[0] && e.args[0].e;
       if (t === "Random") { this.n("Random"); var gr = args[0] ? this.vers(args[0], "int", n0).f : null; return { t: "Random", f: function (fr) { return m.nouveauRandom(gr ? gr(fr) : null); } }; }
+      if (/^Argument.*Exception$/.test(t) && args.length && this.m.objets) return this.exceptionArgument(t, args);
       if (/Exception$/.test(t)) { var msg = args[0] ? this.vers(args[0], "string", n0).f : function () { return "Une exception de type '" + t + "' a été levée."; }; return { t: "Exception", f: function (fr) { return new ExceptionCs(t, msg(fr)); } }; }
       return this.err("CS1729", "'" + t + "' ne contient pas de constructeur utilisable ici", e.j, "Pour une variable simple, écris juste la valeur : " + t + " x = …;");
     },
@@ -13376,7 +13603,9 @@ function projetPourCellule(projet) {
       return o.k === "nom" && !this.chercher(o.nom) ? ALIAS[o.nom] || o.nom : null;
     },
     exMembre: function (e) {
-      var nom = e.nom, m = this.m, cl = this.classeDe(e.o);
+      var nom = e.nom, m = this.m;
+      if (m.objets) { var am = this.accesPoint(e, true, false); if (am) return am; }
+      var cl = this.classeDe(e.o);
       if (cl && this.classes[cl]) {
         if (this.classes[cl].champs[nom]) return this.dansClasse(this.classes[cl], function () { return this.exNom({ k: "nom", nom: nom, j: e.j }); });
         return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j);
@@ -13402,6 +13631,7 @@ function projetPourCellule(projet) {
       return this.membreInconnu(t, nom, e.j);
     },
     membreInconnu: function (t, nom, j) {
+      if (REG && !estTab(t) && (REG.types[t] || generique(t))) return this.membreObjetInconnu(t, nom, j);
       var tab = estTab(t), dispo = tab ? ["Length", "GetLength", "Rank", "Clone"] : (t === "string" ? ["Length"] : []).concat(Object.keys(INSTANCE[t] || {}), "ToString"), p = proche(nom, dispo), conseil;
       if (/^(count|length|lenght|size|taille)$/i.test(nom) && (tab || t === "string")) conseil = "La taille s'écrit .Length.";
       else if (tab && /^(Sum|Average|Max|Min|ToList|ToArray|Where|Select|OrderBy|Reverse|First|Last|Any|All|Distinct|Contains)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
@@ -13422,9 +13652,10 @@ function projetPourCellule(projet) {
         if (a.mode) {
           if (a.e.k === "nom" && a.e.nom === "_" && !self.chercher("_")) { r.cible = { ecrire: RIEN }; return r; }
           var ci = self.cibleDe(a.e, a.mode === "ref"); r.t = ci.t; if (ci.t === "erreur") return r;
+          if (ci.prop) { self.err("CS0206", "Une propriété ne peut pas être passée en tant que paramètre de sortie ou de référence", a.j, "Range d'abord la valeur dans une variable."); r.t = "erreur"; return r; }
           var lec = a.e.k === "index" ? ci.f : self.ex(a.e).f; r.cible = { ecrire: ci.ecrire, lire: lec }; return r;
         }
-        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { r.differe = true; return r; }
+        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { /* le type dépend de la méthode choisie */ r.differe = true; return r; }
         var x = self.ex(a.e); r.t = x.t; r.f = x.f; r.cst = x.cst; return r;
       });
     },
@@ -13439,6 +13670,7 @@ function projetPourCellule(projet) {
         return this.err("CS0103", "Le nom '" + nom + "' n'existe pas dans le contexte actuel", f.j, possede(DEBUT_OUBLIE, nom) ? "Il manque le début : " + DEBUT_OUBLIE[nom] + "." : p ? "Voulais-tu écrire « " + p + " » ?" : "Aucune méthode ne porte ce nom : écris-la, ou vérifie l'orthographe.");
       }
       if (f.k !== "membre") { this.ex(f); return this.err("CS0149", "Nom de méthode attendu", e.j, "Pour multiplier, écris le signe * : 2 * (a + b)."); }
+      if (this.m.objets) { var ao = this.appelObjet(e, f); if (ao) return ao; }
       nom = f.nom; var o = f.o, cl = this.classeDe(o);
       if (o.k === "membre" && o.nom === "Shared" && this.classeDe(o.o) === "Random") { o = { k: "nouveau", t: "Random", args: [], j: o.j }; cl = null; }
       args = this.lireArgs(e.args);
@@ -13468,7 +13700,7 @@ function projetPourCellule(projet) {
       return this.appelNatif(t + "." + nom, INSTANCE[t][nom], args, e, xf);
     },
     /** Choisit la surcharge parmi [{ p: [types], modes?, min?, noms? }], ou signale l'erreur et rend null. */
-    choisir: function (nomAff, cands, args, j) {
+    choisir: function (nomAff, cands, args, j, ctor) {
       var meilleur = null, mc = 1e9, court = nomAff.replace(/\(.*$/, "").split(".").pop();
       function bonNombre(c) { return args.length <= c.p.length && args.length >= (c.min === undefined ? c.p.length : c.min); }
       cands.filter(bonNombre).forEach(function (c) {
@@ -13483,6 +13715,7 @@ function projetPourCellule(projet) {
       var c0 = cands[0], bon = cands.filter(bonNombre)[0];
       if (!bon) {
         if (cands.length === 1 && args.length < c0.p.length && c0.noms) this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + c0.noms[args.length] + "' de '" + nomAff + "'", j, "Cette méthode attend " + c0.p.length + " valeur(s) : " + c0.p.map(function (t, i) { return t + " " + c0.noms[i]; }).join(", ") + ".");
+        else if (ctor) this.err("CS1729", "'" + court + "' ne contient pas de constructeur qui accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, "Constructeurs disponibles : " + cands.map(function (c) { return court + "(" + c.p.map(function (t, i) { return t + " " + c.noms[i]; }).join(", ") + ")"; }).join(" ; ") + ".");
         else this.err("CS1501", "Aucune surcharge pour la méthode '" + court + "' n'accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, cands.length > 1 ? "" : c0.p.length ? "Elle attend " + c0.p.length + " valeur(s)." : "Cette méthode ne reçoit rien : laisse les parenthèses vides.");
         return null;
       }
@@ -13511,7 +13744,8 @@ function projetPourCellule(projet) {
         return fn.apply(m, v);
       } };
     },
-    appelUtilisateur: function (liste, args, e, prof) {
+    /** cible (objets) : { f: fr → objet (absent = objet en cours ou static), sup: appel base.X, ctor } */
+    appelUtilisateur: function (liste, args, e, prof, cible) {
       var self = this, m = this.m, j = e.f.j || e.j, ps = liste[0].params;
       this.n("appel:" + liste[0].nom); this.n("appel-methode");
       if (this.ctx.meth && liste.indexOf(this.ctx.meth) >= 0) this.n("recursion");
@@ -13522,10 +13756,17 @@ function projetPourCellule(projet) {
         if (faux) return { t: "erreur", f: RIEN };
         args = range;
       }
-      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j);
+      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, ctor: x.ctor, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j, liste[0].ctor);
       if (!c) return { t: liste.length === 1 && liste[0].t !== "void" ? liste[0].t : "erreur", f: RIEN };
-      var x = c.x; if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
+      var x = c.x, versObjet = null;
+      if (this.m.objets && x.cl) { versObjet = this.recepteur(x, j, cible); if (versObjet === false) return { t: x.t, f: RIEN }; }
+      else if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
       var fs = x.params.map(function (p, i) { return args[i] ? self.finirArg(args[i], p.t) : p.valDef; }), nb = fs.length, refs = x.params.map(function (p, i) { return p.mode && args[i] ? args[i].cible : null; });
+      if (versObjet) return { t: x.t, f: function (fr) {
+        var o = versObjet.f(fr), v = new Array(nb); for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
+        if (o === null || o === undefined) throw nulRef(true);
+        return m.appeler(versObjet.slot && o.c.vt[versObjet.slot] || x, v, null, o);
+      } };
       return { t: x.t, f: function (fr) {
         var v = new Array(nb), p = null, k; for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
         if (prof >= 0) for (p = fr, k = 0; k < prof; k++) p = p.p;
@@ -13580,6 +13821,8 @@ function projetPourCellule(projet) {
       if (a0.t === "void" || a0.differe) return this.err("CS1503", "Argument 1 : conversion impossible de '" + (a0.differe ? "liste de valeurs" : "void") + "' en 'string'", a0.j, a0.differe ? "" : "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne, sans Console.WriteLine.");
       if (args.length === 1) {
         var t = a0.t, af = a0.f, tx = t === "char[]" ? function (v) { return v === null ? "" : String.fromCharCode.apply(null, v.a); } : texteDe(t);
+        if (elemSuite(t)) this.warn("ATELIER", "Afficher une liste entière ne montre que son type (System…)", a0.j, "Parcours la liste avec foreach, ou utilise string.Join(\", \", liste).");
+        if (REG && REG.types[t] && REG.types[t].genre === "class" && !REG.types[t].exc && !this.aToString(REG.types[t])) this.warn("ATELIER", "Afficher cet objet ne montre que le nom de sa classe (" + t + ")", a0.j, "Affiche ses propriétés, ou écris dans la classe : public override string ToString() { return …; }");
         if (estTab(t) && t !== "char[]") this.warn("ATELIER", "Afficher un tableau entier ne montre que son type (System…)", a0.j, "Parcours le tableau avec une boucle, ou utilise string.Join(\", \", tableau).");
         return { t: "void", f: function (fr) { mac.ecrire(tx(af(fr)) + fin); } };
       }
@@ -13632,9 +13875,9 @@ function projetPourCellule(projet) {
       if (separe && args.length < 2) return this.err("CS1501", "Aucune surcharge pour la méthode 'Join' n'accepte " + args.length + " argument(s)", f.j, "string.Join(\", \", tableau)");
       if (args.some(function (a) { return a.t === "erreur"; })) return { t: "string", f: RIEN };
       var tx = args.map(function (a) { return texteDe(a.t); }), sep = separe ? function (fr) { return tx[0](args[0].f(fr)); } : function () { return ""; }, reste = args.slice(separe ? 1 : 0), dec = separe ? 1 : 0;
-      if (reste.length === 1 && estTab(reste[0].t)) {
-        if (rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
-        var te = texteDe(elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
+      if (reste.length === 1 && (estTab(reste[0].t) || elemSuite(reste[0].t))) {
+        if (estTab(reste[0].t) && rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
+        var te = texteDe(elemSuite(reste[0].t) || elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
       }
       return { t: "string", f: function (fr) { return reste.map(function (a, i) { return tx[i + dec](a.f(fr)); }).join(sep(fr)); } };
     };
@@ -13726,6 +13969,579 @@ function projetPourCellule(projet) {
   TYPES_CALC.concat("char", "string").forEach(function (t) { INSTANCE[t] = INSTANCE[t] || {}; INSTANCE[t].CompareTo = [S([t], "int", compEl(t))]; });
 
   // =====================================================================================================
+  // Objets (planète POO) : types, mémoire et compilation des classes
+  // =====================================================================================================
+  function Objet() { this.c = null; this.id = 0; this.v = []; }        // c : classe, id : numéro (#1, #2…), v : valeurs des attributs
+  function Suite(t, a) { this.t = t; this.a = a; this.ver = 0; this.id = 0; }  // List<T>
+  function Dico(t) { this.t = t; this.m = new Map(); this.ver = 0; this.id = 0; } // Dictionary<K, V>
+  function Paire(k, v) { this.k = k; this.v2 = v; }
+  function Boite(t, v) { this.t = t; this.v = v; }                      // valeur simple rangée dans un object
+  function estEnum(t) { return !!(REG && REG.types[t] && REG.types[t].genre === "enum"); }
+  function generique(t) { // "Dictionary<string,int>" → { g: "Dictionary", a: ["string", "int"] }
+    var m = /^(List|Dictionary|KeyValuePair)<(.*)>$/.exec(t || ""); if (!m) return null;
+    for (var a = [], prof = 0, d = 0, i = 0, x = m[2]; i <= x.length; i++) { var c = x[i]; if (c === "<") prof++; else if (c === ">") prof--; if (i === x.length || (c === "," && !prof && !/\[,*$/.test(x.slice(0, i)))) { a.push(x.slice(d, i)); d = i + 1; } }
+    return { g: m[1], a: a };
+  }
+  function elemSuite(t) { var g = generique(t); return !g || g.g === "KeyValuePair" ? null : g.g === "List" ? g.a[0] : "KeyValuePair<" + g.a.join(",") + ">"; }
+  function estRef(t) { return t === "string" || t === "object" || t === "Exception" || t === "Random" || t === "null" || estTab(t) || /^(List|Dictionary)</.test(t) || !!(REG && REG.types[t] && REG.types[t].genre !== "enum"); }
+  /** La classe k descend-elle du type nommé t (classe, interface ou exception) ? */
+  function derive(k, t) {
+    for (var c = k; c; c = c.parent) { if (c.nom === t || (c.exc && (c.exc === t || t === "Exception"))) return true; if (c.ifaces.some(function (i) { return derive(i, t); })) return true; }
+    return false;
+  }
+  function impliciteObjet(de, vers) {
+    if (vers === "object") return de === "void" ? -1 : 9;
+    var k = REG.types[de]; if (!k || k.genre === "enum") return -1;
+    for (var c = k, n = 0; c; c = c.parent, n++) { if (c.nom === vers) return n; if (c.exc === vers || (c.exc && vers === "Exception")) return n + 1; }
+    return derive(k, vers) ? 5 : -1;
+  }
+  function estInstance(v, t) {
+    if (v === null || v === undefined) return false;
+    if (t === "object") return true;
+    if (v instanceof Boite) return v.t === t;
+    if (typeof v === "string") return t === "string";
+    if (v instanceof Suite || v instanceof Dico) return v.t === t;
+    if (v instanceof ExceptionCs && !v.c) return t === "Exception" || v.nom === t;
+    return v.c ? derive(v.c, t) : v instanceof Tableau;
+  }
+  function nomDeValeur(v) { return v.c ? v.c.nom : v instanceof Boite ? v.t : typeof v === "string" ? "string" : v.t || v.nom || "object"; }
+  function parcourirSuite(o, corps, avancer) { // foreach sur une liste ou un dictionnaire : interdit de les modifier pendant le parcours
+    var ver = o.ver, l = o instanceof Dico ? Array.from(o.m).map(function (x) { return new Paire(x[0], x[1]); }) : o.a;
+    for (var i = 0; ; i++) {
+      if (o.ver !== ver) { avancer(); throw new ExceptionCs("InvalidOperationException", "La collection a été modifiée ; l'opération d'énumération peut ne pas s'exécuter.", "On ne peut ni ajouter ni enlever pendant un foreach. Utilise une boucle for (à l'envers pour enlever)."); }
+      if (i >= l.length) return NORMAL;
+      var r = corps(l[i]); if (r === COUPE) return NORMAL; if (r === RETOUR) return r;
+    }
+  }
+  function nomNet(t) { var k = NOMS_NET[t]; return k ? "System." + k : t; }
+  function texteObjet(t) { // affichage d'une valeur de type t (ToString)
+    var k = REG.types[t], g = generique(t), m = REG.m;
+    if (k && k.genre === "enum") return function (v) { return possede(k.noms, v) ? k.noms[v] : String(v); };
+    if (g && g.g === "KeyValuePair") { var a = texteDe(g.a[0]), b = texteDe(g.a[1]); return function (v) { return "[" + a(v.k) + ", " + b(v.v2) + "]"; }; }
+    if (g) { var n = "System.Collections.Generic." + g.g + "`" + g.a.length + "[" + g.a.map(nomNet).join(",") + "]"; return function (v) { return v === null ? "" : n; }; }
+    if (t === "Type") return function (v) { return v.nom; };
+    if (t === "object" || k) return function (v) { return m.texteDeValeur(v); };
+    return null;
+  }
+
+  var RACINE = { "ToString()": ["TS", "string"], "Equals(object)": ["EQ", "bool"], "GetHashCode()": ["GH", "int"] }; // ce que tout objet reçoit de la classe object
+  function cle(x) { return x.nom + "(" + x.params.map(function (p) { return p.t; }).join(",") + ")"; }
+  function acces(mods, defaut) { return mods["public"] ? "public" : mods["protected"] ? "protected" : mods["private"] ? "private" : mods["internal"] ? "public" : defaut; }
+
+  var CompilerObjets = {
+    programmeObjets: function (prog) {
+      var self = this, m = this.m, liste = [], T = REG.types;
+      prog.classes.forEach(function (c) {
+        if (T[c.nom]) { self.err("CS0101", "L'espace de noms '<global namespace>' contient déjà une définition pour '" + c.nom + "'", c.j, "Deux classes ne peuvent pas porter le même nom."); return; }
+        var k = T[c.nom] = { nom: c.nom, genre: c.genre, ast: c, j: c.j, parent: null, exc: "", ifaces: [], abs: !!c.mods["abstract"], sealed: !!c.mods["sealed"], stat: !!c.mods["static"], champs: vide(), props: vide(), methodes: vide(), ctors: [], nb: 0, defauts: [], inits: [], vt: vide(), attributs: [], valeurs: vide(), noms: vide() };
+        self.n(c.genre); self.n(c.genre + ":" + c.nom); if (k.abs) self.n("classe-abstraite"); if (k.stat) self.n("classe-static"); liste.push(k);
+      });
+      this.classes = T; this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      liste.forEach(function (k) { if (k.genre === "enum") self.valeursEnum(k); });
+      liste.forEach(function (k) { if (k.genre !== "enum") self.bases(k); });
+      liste.forEach(function (k) { for (var c = k.parent, n = 0; c; c = c.parent) if (c === k || ++n > 50) { self.err("CS0146", "Dépendance circulaire de classe de base impliquant '" + k.nom + "'", k.j, "Une classe ne peut pas être sa propre ancêtre."); k.parent = null; break; } });
+      var faits = vide(), ordre = [];
+      (function visiter(l) { l.forEach(function (k) { if (faits[k.nom]) return; faits[k.nom] = 1; visiter(k.ifaces); if (k.parent) visiter([k.parent]); ordre.push(k); }); })(liste.filter(function (k) { return k.genre !== "enum"; }));
+      ordre.forEach(function (k) { self.membres(k); });
+      ordre.forEach(function (k) { self.tableVirtuelle(k); });
+      // constantes d'abord : elles servent dans tout le reste
+      function champsDe(f) { ordre.forEach(function (k) { self.classe = k; k.attributs.forEach(function (ch) { if (f(ch)) self.valeurDepart(k, ch); }); }); }
+      champsDe(function (ch) { return ch.estCst; }); champsDe(function (ch) { return !ch.estCst; });
+      this.classe = null; this.ctx = null;
+      m.types = liste; m.ordre = ordre;
+      this.pointEntree(prog, liste);
+      ordre.forEach(function (k) {
+        self.classe = k;
+        k.ctors.forEach(function (x) { self.compilerCorps(x, null); });
+        Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x && x.corps) self.compilerCorps(x, null); }); });
+        Object.keys(k.methodes).forEach(function (n) { k.methodes[n].forEach(function (x) { if (x.corps) self.compilerCorps(x, null); }); });
+      });
+      m.methodes = this.toutesMethodes;
+    },
+    pointEntree: function (prog, liste) {
+      var self = this, m = this.m, mains = [], mal = null;
+      if (prog.instr.length) {
+        m.principale = { nom: "<Main>", nomAff: "<Main>", params: [], t: "void", corps: { k: "bloc", l: 1, corps: prog.instr, fin: 0 }, stat: true };
+        this.compilerCorps(m.principale, null); return;
+      }
+      liste.forEach(function (k) { mains = mains.concat(k.methodes.Main || []); });
+      if (mains.length && mains[0].stat) { m.principale = mains[0]; return; }
+      prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { if (a.nom.toLowerCase() === "main") mal = a; }); });
+      m.principale = null;
+      self.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", mal ? mal.j : { l: 1, c: 1, f: 2 }, mal ? (mal.nom === "Main" ? "Ajoute static devant void Main()." : "Main prend une majuscule.") : "Tes classes sont des plans : écris au-dessus d'elles le programme principal qui crée les objets.");
+    },
+    valeursEnum: function (k) {
+      var self = this, suiv = 0;
+      k.ast.valeurs.forEach(function (v) {
+        if (possede(k.valeurs, v.nom) || k.valeurs[v.nom] !== undefined) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + v.nom + "'", v.j);
+        if (v.e) { var e = self.vers(self.ex(v.e, "int"), "int", v.e); if (e.cst === undefined) { if (e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + v.nom + "' doit être une constante", v.j); } else suiv = e.cst; }
+        k.valeurs[v.nom] = suiv; if (k.noms[suiv] === undefined) k.noms[suiv] = v.nom; suiv++;
+      });
+      k.noms = Object.assign({}, k.noms);
+    },
+    bases: function (k) {
+      var self = this, T = REG.types;
+      k.ast.bases.forEach(function (b, i) {
+        var p = T[b.v];
+        if (!p && /Exception$/.test(b.v) && TYPES_AUTRES[b.v] && k.genre === "class") { k.exc = b.v; self.n("heritage"); self.n("exception-perso"); return; }
+        if (!p && b.v === "object") return;
+        if (!p) {
+          if (/^(IComparable|IDisposable|IEnumerable|ICloneable|IEquatable)$/.test(b.v)) { self.err("ATELIER", "L'interface « " + b.v + " » n'est pas disponible dans cet atelier", b.j, "Écris ta propre interface."); return; }
+          var pr = proche(b.v, Object.keys(T)); self.err("CS0246", "Le nom de type ou d'espace de noms '" + b.v + "' est introuvable", b.j, pr ? "Voulais-tu écrire « " + pr + " » ?" : "Après les deux-points, on met le nom de la classe mère."); return;
+        }
+        if (p.genre === "enum") { self.err("CS0527", "Le type '" + b.v + "' ne peut pas servir de base", b.j, "Une énumération n'est pas une classe."); return; }
+        if (p.genre === "interface") { k.ifaces.push(p); self.n("implemente"); self.n("implemente:" + p.nom); return; }
+        if (k.genre === "interface") { self.err("CS0527", "Le type '" + b.v + "' dans la liste des interfaces n'est pas une interface", b.j); return; }
+        if (k.parent || k.exc) { self.err("CS1721", "La classe '" + k.nom + "' ne peut pas avoir plusieurs classes de base : '" + (k.parent ? k.parent.nom : k.exc) + "' et '" + b.v + "'", b.j, "En C#, une classe a UNE seule classe mère, mais elle peut avoir plusieurs interfaces."); return; }
+        if (i > 0) self.err("CS1722", "La classe de base '" + b.v + "' doit précéder toutes les interfaces", b.j, "La classe mère s'écrit en premier.");
+        if (p.stat) { self.err("CS0709", "'" + k.nom + "' : impossible de dériver de la classe static '" + b.v + "'", b.j); return; }
+        if (p.sealed) { self.err("CS0509", "'" + k.nom + "' : impossible de dériver du type sealed '" + b.v + "'", b.j, "sealed interdit l'héritage."); return; }
+        k.parent = p; self.n("heritage"); self.n("herite:" + p.nom);
+      });
+    },
+    /** Déclare les attributs, propriétés, méthodes et constructeurs d'une classe. */
+    membres: function (k) {
+      var self = this, m = this.m, c = k.ast, defaut = k.genre === "interface" ? "public" : "private", P = k.parent;
+      this.classe = k; if (P) { k.nb = P.nb; k.defauts = P.defauts.slice(); k.exc = k.exc || P.exc; }
+      function libre(n, j, methode) {
+        if (k.champs[n] || k.props[n] || (!methode && k.methodes[n])) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + n + "'", j, "Chaque membre a son propre nom. (nom et Nom sont deux noms différents.)");
+      }
+      function place(ch) { if (ch.stat) { ch.case = m.nbChamps++; } else { if (k.stat) self.err("CS0708", "'" + ch.nom + "' : impossible de déclarer des membres d'instance dans une classe static", ch.j, "Ajoute static, ou enlève static devant class."); ch.case = k.nb++; k.defauts[ch.case] = valeurDefaut(ch.t); } k.attributs.push(ch); }
+      function typeOk(t, j) { if (t === "var") self.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", j, "Un attribut annonce son vrai type : int, string…"); }
+      c.champs.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var ch = { genre: "champ", nom: a.nom, t: a.t, stat: a.stat, estCst: a.cst, cst: undefined, ro: a.ro, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true }; k.champs[a.nom] = ch; place(ch);
+        self.n("attribut"); self.n("attribut-" + ch.acces); if (a.stat && !a.cst) self.n("static-attribut"); if (a.ro) self.n("readonly"); if (a.cst) self.n("const");
+        if (P && !a.mods["new"]) { var h = self.membreDe(P, a.nom); if (h && h.acces !== "private") self.warn("CS0108", "'" + k.nom + "." + a.nom + "' masque le membre hérité '" + h.cl.nom + "." + a.nom + "'", a.j, "La classe mère a déjà « " + a.nom + " » : enlève cette ligne et utilise celui dont tu hérites."); }
+      });
+      c.props.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var p = { genre: "prop", nom: a.nom, t: a.t, stat: a.stat, auto: a.auto, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true, get: null, set: null, mods: a.mods };
+        k.props[a.nom] = p; if (p.auto) place(p); else if (a.ini) self.err("CS8050", "Seules les propriétés implémentées automatiquement peuvent avoir des initialiseurs", a.j);
+        self.n("propriete"); self.n("propriete:" + a.nom); self.n(p.auto ? "propriete-auto" : "propriete-code");
+        function acc(o, nom, params, t) { if (!o) return null; return { nom: nom + a.nom, nomAff: k.nom + "." + a.nom + " (" + nom.slice(0, 3) + ")", j: o.j, t: t, params: params, corps: o.corps, stat: a.stat, cl: k, mods: a.mods, acces: acces(o.mods, p.acces), propre: o.mods["private"] || o.mods["protected"], f: null, init: o.init, prop: p }; }
+        p.get = acc(a.get, "get_", [], a.t); p.set = acc(a.set, "set_", [{ t: a.t, nom: "value", j: a.set && a.set.j, mode: "" }], "void");
+        if (p.auto) {
+          var i = p.case, st = p.stat; // accesseurs automatiques
+          p.get.f = st ? function () { m.ret = m.champs[i]; return RETOUR; } : function (fr) { m.ret = fr.o.v[i]; return RETOUR; };
+          if (p.set) p.set.f = st ? function (fr) { m.champs[i] = fr.v[0]; return NORMAL; } : function (fr) { fr.o.v[i] = fr.v[0]; return NORMAL; };
+        }
+        if (p.set && p.set.acces === "private" && p.acces !== "private") self.n("set-prive");
+      });
+      c.methodes.forEach(function (a) {
+        libre(a.nom, a.j, true); if (k.stat && !a.stat) self.err("CS0708", "'" + a.nom + "' : impossible de déclarer des membres d'instance dans une classe static", a.j, "Ajoute static devant la méthode.");
+        var x = self.declarerMethode(k.methodes, a, k); x.acces = acces(a.mods, defaut);
+        if (a.nom !== "Main") { self.n("methode-" + (a.stat ? "static" : "objet")); self.n("methode-" + x.acces); }
+      });
+      if (k.genre === "interface") return;
+      c.ctors.forEach(function (a) {
+        if (k.stat) self.err("CS0710", "Les classes static ne peuvent pas avoir de constructeurs d'instance", a.j);
+        var t = vide(); t[a.nom] = k.ctors; var n0 = self.toutesMethodes.length, x = self.declarerMethode(t, a, k); self.toutesMethodes.length = n0;
+        x.ctor = true; x.init = a.init; x.acces = acces(a.mods, "private"); x.nomAff = "constructeur " + k.nom;
+        self.n("constructeur"); if (a.params.length) self.n("constructeur-params"); if (a.init) self.n("constructeur-" + a.init.sorte);
+      });
+      if (!k.ctors.length && !k.stat) k.ctors.push({ nom: k.nom, nomAff: "constructeur " + k.nom, j: k.j, t: "void", params: [], corps: { k: "bloc", l: k.j.l, corps: [], fin: k.j.l }, ctor: true, auto: true, init: null, acces: k.abs ? "protected" : "public", cl: k, mods: {} });
+    },
+    /** virtual, override, abstract, interfaces : quelle version d'une méthode chaque classe utilise-t-elle ? */
+    tableVirtuelle: function (k) {
+      var self = this, P = k.parent, tout = [];
+      Object.keys(k.methodes).forEach(function (n) { tout = tout.concat(k.methodes[n]); });
+      Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x) tout.push(x); }); });
+      if (P) for (var s in P.vt) k.vt[s] = P.vt[s];
+      function cherche(x) { for (var c = P; c; c = c.parent) { var y = /^[gs]et_/.test(x.nom) && x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0]; if (y) return y; } return null; }
+      tout.forEach(function (x) {
+        var mo = x.mods || {}, nom = x.prop ? x.prop.nom : self.signature(x), b = cherche(x), r = !x.prop && RACINE[cle(x)], quoi = x.prop ? "propriété" : "méthode", conseil;
+        x.virt = !!(mo["virtual"] || mo["override"] || mo["abstract"] || k.genre === "interface"); x.abs = !!mo["abstract"] || k.genre === "interface"; x.id = x.id || "v" + (++self.ids);
+        if (mo["virtual"]) self.n("virtual"); if (mo["override"]) self.n("override"); if (mo["abstract"]) self.n("abstract");
+        if (k.genre === "interface") { x.slot = "I" + x.id; return; }
+        if (mo["abstract"] && !k.abs) self.err("CS0513", "'" + k.nom + "." + nom + "' est abstraite, mais elle est contenue dans la classe non abstraite '" + k.nom + "'", x.j, "Écris abstract class " + k.nom + ".");
+        if (x.virt && x.acces === "private") self.err("CS0621", "'" + k.nom + "." + nom + "' : les membres virtuels ou abstraits ne peuvent pas être privés", x.j, "Mets public (ou protected) devant " + (mo["override"] ? "override" : mo["virtual"] ? "virtual" : "abstract") + ".");
+        if (mo["override"]) {
+          if (!b && !r) {
+            var noms = P ? self.nomsMembres(P, x.prop ? "v" : "m") : [], pr = proche(x.prop ? x.prop.nom : x.nom, noms.concat("ToString"));
+            conseil = !P && !k.exc ? "La classe " + k.nom + " n'a pas de classe mère : ajoute « : ClasseMere », ou enlève override." : pr ? "Voulais-tu écrire « " + pr + " » ?" : "La classe mère n'a pas cette " + quoi + " : vérifie le nom et les paramètres.";
+            self.err("CS0115", "'" + k.nom + "." + nom + "' : aucune " + quoi + " appropriée n'a été trouvée pour la substitution", x.j, conseil); return;
+          }
+          if (b) {
+            if (!b.virt) { self.err("CS0506", "'" + k.nom + "." + nom + "' : impossible de substituer le membre hérité '" + b.cl.nom + "." + nom + "', car il n'est pas marqué virtual, abstract ou override", x.j, "Ajoute virtual dans la classe " + b.cl.nom + "."); return; }
+            if (b.mods["sealed"]) self.err("CS0239", "'" + k.nom + "." + nom + "' : impossible de substituer un membre sealed", x.j);
+            if (b.t !== x.t) self.err(x.prop ? "CS1715" : "CS0508", "'" + k.nom + "." + nom + "' : le type doit être '" + b.t + "' pour correspondre au membre substitué", x.j, "Garde exactement la même première ligne que dans " + b.cl.nom + ".");
+            if (b.acces !== x.acces) self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (" + b.acces + ") du membre hérité", x.j, "Écris " + b.acces + " override.");
+            x.slot = b.slot; x.base = b;
+          } else { x.slot = r[0]; if (x.t !== r[1]) self.err("CS0508", "'" + k.nom + "." + nom + "' : le type de retour doit être '" + r[1] + "'", x.j, "public override string ToString()"); if (x.acces !== "public") self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (public) du membre hérité", x.j, "Écris public override."); }
+          k.vt[x.slot] = x; return;
+        }
+        if (x.virt) { x.slot = x.id; k.vt[x.slot] = x; }
+        if ((b && b.acces !== "private") || (r && !x.stat)) {
+          if (mo["new"]) return;
+          var bv = r ? true : b.virt, bn = b ? b.cl.nom : "object";
+          self.warn(bv ? "CS0114" : "CS0108", "'" + k.nom + "." + nom + "' masque le membre hérité '" + bn + "." + nom + "'" + (bv ? ". Pour substituer ce membre, ajoutez le mot clé override" : ""), x.j, bv ? "Ajoute override : sinon, ta version sera ignorée quand l'objet est vu comme un " + bn + "." : "Pour remplacer la méthode de " + bn + ", mets virtual dans " + bn + " et override ici.");
+        }
+      });
+      // tout ce qui est abstrait doit être écrit dans une classe normale
+      if (k.genre === "class" && !k.abs) for (var q in k.vt) if (k.vt[q].abs && k.vt[q].cl !== k) { var a = k.vt[q]; this.err("CS0534", "'" + k.nom + "' n'implémente pas le membre abstrait hérité '" + a.cl.nom + "." + (a.prop ? a.prop.nom + "." + a.nom.slice(0, 3) : this.signature(a)) + "'", k.j, "Écris dans " + k.nom + " : public override " + (a.prop ? a.t + " " + a.prop.nom : a.t + " " + this.signature(a)) + " …"); }
+      if (k.genre !== "class") return;
+      var vues = [];
+      (function voir(l) { l.forEach(function (i) { if (vues.indexOf(i) < 0) { vues.push(i); voir(i.ifaces); } }); })((function () { for (var l = [], c = k; c; c = c.parent) l = l.concat(c.ifaces); return l; })());
+      vues.forEach(function (i) {
+        var att = []; Object.keys(i.methodes).forEach(function (n) { att = att.concat(i.methodes[n]); }); Object.keys(i.props).forEach(function (n) { [i.props[n].get, i.props[n].set].forEach(function (x) { if (x) att.push(x); }); });
+        att.forEach(function (x) {
+          var y = null, nom = x.prop ? x.prop.nom : self.signature(x);
+          for (var c = k; c && !y; c = c.parent) y = x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0];
+          if (!y) self.err("CS0535", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "'", k.j, "Une classe qui signe le contrat " + i.nom + " doit écrire : public " + (x.prop ? x.prop.t : x.t) + " " + nom + (x.prop ? " { get; }" : "") + ".");
+          else if (y.acces !== "public") self.err("CS0737", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : il n'est pas public", k.j, "Ajoute public devant " + (x.prop ? x.prop.nom : x.nom) + ".");
+          else if (y.t !== x.t) self.err("CS0738", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : le type de retour devrait être '" + x.t + "'", k.j);
+          else { k.vt[x.slot] = y; if (y.slot && k.vt[y.slot]) k.vt[x.slot] = k.vt[y.slot]; }
+        });
+      });
+    },
+    valeurDepart: function (k, ch) { // = valeur, à la déclaration d'un attribut ou d'une propriété
+      var m = this.m, ini = ch.ast.ini, e = null, d = valeurDefaut(ch.t), i = ch.case;
+      this.ctx = new Contexte(null, k.nom, "void"); this.ctx.portees.push(new Portee()); this.fl = new Etat(new Set(), false); this.enDepart = true;
+      if (ini) e = this.vers(this.ex(ini, ch.t), ch.t, ini);
+      this.enDepart = false;
+      if (ch.estCst) { if (!e) this.err("CS0145", "Un champ const requiert qu'une valeur soit fournie", ch.j); else if (e.cst === undefined) { if (e.t !== "erreur") this.err("CS0133", "L'expression assignée à '" + ch.nom + "' doit être une constante", ini.j); } else ch.cst = e.cst; }
+      if (ch.stat) m.initChamps.push(function () { m.champs[i] = d; });
+      if (ch.stat && e) m.initStat.push(function () { m.champs[i] = e.f({ v: [], p: null, o: null }); });
+      if (!ch.stat && e) k.inits.push(function (o) { o.v[i] = e.f({ v: [], p: null, o: null }); });
+    },
+    /** Début d'un constructeur : valeurs de départ, puis constructeur de la classe mère (ou : this(…)). */
+    teteConstructeur: function (x) {
+      var self = this, m = this.m, k = x.cl, ini = x.init, appel = null, P = k.parent;
+      this.enTeteCtor = true;
+      if (ini) {
+        var args = this.lireArgs(ini.args);
+        if (ini.sorte === "base" && !P) {
+          if (k.exc) { var fa = args[0] ? this.vers(args[0], "string", args[0].node).f : null; appel = function (fr) { if (fa) fr.o.message = fa(fr); }; }
+          else if (args.length) this.err("CS1729", "'object' ne contient pas de constructeur qui accepte " + args.length + " argument(s)", ini.j, "La classe " + k.nom + " n'a pas de classe mère : enlève : base(…).");
+        } else {
+          var cible = ini.sorte === "this" ? k : P, liste = ini.sorte === "this" ? k.ctors.filter(function (y) { return y !== x; }) : P.ctors;
+          if (!liste.length) this.err("CS0516", "Le constructeur '" + k.nom + "' ne peut pas s'appeler lui-même", ini.j);
+          else { var a = this.appelUtilisateur(liste, args, { f: { j: ini.j }, j: ini.j }, -1, { f: function (fr) { return fr.o; }, ctor: true, interne: true }); appel = a.f; void cible; }
+        }
+      } else if (P) {
+        var sans = P.ctors.filter(function (y) { return y.params.every(function (p) { return p.def; }); })[0];
+        if (!sans) { var y0 = P.ctors[0]; this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + y0.params[0].nom + "' de '" + this.signature(y0) + "'", x.j, "La classe mère " + P.nom + " a besoin de valeurs : " + (x.auto ? "écris un constructeur dans " + k.nom + " qui les transmet avec : base(…)." : "ajoute : base(" + y0.params.map(function (p) { return p.nom; }).join(", ") + ") après les parenthèses.")); }
+        else { if (sans.acces === "private") this.err("CS0122", "'" + self.signature(sans) + "' est inaccessible en raison de son niveau de protection", x.j); appel = function (fr) { m.appeler(sans, sans.params.map(function (p) { return p.valDef(fr); }), null, fr.o); }; }
+      }
+      this.enTeteCtor = false;
+      var inits = ini && ini.sorte === "this" ? [] : k.inits;
+      return function (fr) { for (var i = 0; i < inits.length; i++) inits[i](fr.o); if (appel) appel(fr); };
+    },
+
+    // ---------------------------------------------------------------- recherche des membres
+    enInstance: function () { if (this.enDepart || this.enTeteCtor) return false; for (var c = this.ctx; c; c = c.parent) if (c.meth && c.meth.cl) return !c.meth.stat; return false; },
+    parAutrui: function (mb, base) { return mb.acces === "protected" && !!base && !!base.t && !base.soi && this.classe !== mb.cl && !!this.classe && !!REG.types[base.t] && !derive(REG.types[base.t], this.classe.nom); },
+    enConstructeurDe: function (k) { return !!(this.ctx && this.ctx.meth && this.ctx.meth.ctor && this.ctx.meth.cl === k); },
+    membreDe: function (k, nom) {
+      for (var c = k; c; c = c.parent) { if (c.champs[nom]) return c.champs[nom]; if (c.props[nom]) return c.props[nom]; if (c.genre === "interface") for (var i = 0; i < c.ifaces.length; i++) { var r = this.membreDe(c.ifaces[i], nom); if (r) return r; } }
+      return null;
+    },
+    methodesK: function (k, nom) { // les plus proches d'abord ; une méthode redéfinie n'est comptée qu'une fois
+      var l = [], vus = vide();
+      (function voir(c) { for (; c; c = c.parent) { (c.methodes[nom] || []).forEach(function (x) { if (!vus[cle(x)]) { vus[cle(x)] = 1; l.push(x); } }); if (c.genre === "interface") c.ifaces.forEach(voir); } })(k);
+      return l;
+    },
+    nomsMembres: function (k, quoi) { var r = []; for (var c = k; c; c = c.parent) r = r.concat(quoi === "m" ? Object.keys(c.methodes) : Object.keys(c.champs).concat(Object.keys(c.props))); return r; },
+    aToString: function (k) { if (k.genre === "interface" || k.abs) return true; for (var c = k; c; c = c.parent) if ((c.methodes.ToString || []).some(function (x) { return !x.params.length; })) return true; return Object.keys(REG.types).some(function (n) { var d = REG.types[n]; return d !== k && d.genre === "class" && derive(d, k.nom) && (d.methodes.ToString || []).length; }); },
+    accesOk: function (cl, a) { return a === "public" || this.classe === cl || (a === "protected" && !!this.classe && derive(this.classe, cl.nom)); },
+    refusAcces: function (cl, nom, a, j) {
+      return this.err("CS0122", "'" + cl.nom + "." + nom + "' est inaccessible en raison de son niveau de protection", j, a === "protected" ? "protected : seules la classe " + cl.nom + " et ses classes dérivées y ont accès." : "« " + nom + " » est privé (private, ou aucun mot devant) : seul le code de la classe " + cl.nom + " y a accès. Passe par une méthode ou une propriété publique.");
+    },
+    sansObjet: function (cl, nom, j, methode) {
+      if (this.enDepart || this.enTeteCtor) return this.err(this.enDepart ? "CS0236" : "CS0120", this.enDepart ? "Un initialiseur de champ ne peut pas faire référence au membre non statique '" + cl.nom + "." + nom + "'" : "Une référence d'objet est requise pour le membre non statique '" + cl.nom + "." + nom + "'", j, "L'objet n'est pas encore construit à cet endroit : fais ce calcul dans le constructeur.");
+      return this.err("CS0120", "Une référence d'objet est requise pour " + (methode ? "la méthode non statique" : "la propriété ou le champ non statique") + " '" + cl.nom + "." + nom + "'", j, this.classe ? "Une méthode static n'a pas d'objet en cours. Enlève static, ou crée un objet : " + cl.nom + " x = new …" : cl.nom + " est le plan, pas un objet. Crée d'abord un objet avec new, puis écris nomDeLObjet." + nom + ".");
+    },
+    /** Quel objet reçoit l'appel ? null : méthode static ; false : erreur déjà signalée. */
+    recepteur: function (x, j, cible) {
+      if (!this.accesOk(x.cl, x.acces) && !(cible && cible.interne && x.acces !== "private")) { this.refusAcces(x.cl, x.nom + (x.ctor ? "(…)" : ""), x.acces, j); return false; }
+      if (x.ctor) return { f: cible.f, slot: null };
+      if (this.parAutrui(x, cible)) { this.err("CS1540", "Impossible d'accéder au membre protégé '" + x.cl.nom + "." + x.nom + "' par l'intermédiaire d'un qualificateur de type '" + cible.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME."); return false; }
+      if (x.stat) { if (cible && cible.f && !cible.sup) { this.err("CS0176", "Le membre '" + x.cl.nom + "." + x.nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", j, "Une méthode static s'appelle sur la classe : " + x.cl.nom + "." + x.nom + "(…)."); return false; } return null; }
+      if (cible && cible.type) { this.sansObjet(x.cl, x.nom, j, true); return false; }
+      if (!cible || !cible.f) { if (!this.enInstance()) { this.sansObjet(x.cl, x.nom, j, true); return false; } return { f: function (fr) { return fr.o; }, slot: x.slot }; }
+      if (cible.sup && x.abs) { this.err("CS0205", "Impossible d'appeler un membre de base abstrait : '" + x.cl.nom + "." + this.signature(x) + "'", j, "La classe mère n'a pas écrit de code pour cette méthode."); return false; }
+      return { f: cible.f, slot: cible.sup ? null : x.slot };
+    },
+    accesImplicite: function (mb, j, lit, ecrit) {
+      if (mb.stat) return this.acceder(mb, null, j, lit, ecrit);
+      if (!this.enInstance()) return this.sansObjet(mb.cl, mb.nom, j);
+      return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true }, j, lit, ecrit);
+    },
+    /** Attribut ou propriété : { t, f, ecrire, modifier, preparer } ; base = { f, soi, sup, init } ou null (static). */
+    acceder: function (mb, base, j, lit, ecrit) {
+      var m = this.m, i = mb.case, st = mb.stat, of = base && base.f, plein = mb.cl.nom + "." + mb.nom, soi = !base || base.soi, dansCtor = soi && this.enConstructeurDe(mb.cl) && !st, get, set;
+      if (!this.accesOk(mb.cl, mb.acces)) return this.refusAcces(mb.cl, mb.nom, mb.acces, j);
+      if (this.parAutrui(mb, base)) return this.err("CS1540", "Impossible d'accéder au membre protégé '" + plein + "' par l'intermédiaire d'un qualificateur de type '" + base.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME, pas sur un autre " + base.t + ".");
+      this.n(ecrit ? "ecrit:" + mb.nom : "lit:" + mb.nom);
+      if (mb.estCst) { if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + mb.nom + "' est une constante", j, "Une constante ne change jamais."); var k = mb.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: mb.t, f: function () { return k; }, cst: k }; }
+      function obj(fr) { var o = of(fr); if (o === null || o === undefined) throw nulRef(true); return o; }
+      if (mb.genre === "champ") {
+        if (ecrit && mb.ro && !dansCtor) return this.err(st ? "CS0198" : "CS0191", "Un champ readonly ne peut pas être assigné (sauf dans un constructeur ou un initialiseur)", j, "readonly : « " + mb.nom + " » reçoit sa valeur à la construction, puis ne change plus.");
+        get = function (o) { return o.v[i]; }; set = function (o, v) { o.v[i] = v; };
+        if (st) { get = function () { return m.champs[i]; }; set = function (o, v) { m.champs[i] = v; }; }
+      } else {
+        if (lit && !mb.get) return this.err("CS0154", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car il lui manque l'accesseur get", j, "Cette propriété s'écrit mais ne se lit pas.");
+        if (lit && !this.accesOk(mb.cl, mb.get.acces)) return this.err("CS0271", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur get n'est pas accessible", j);
+        if (ecrit && !mb.set && !(mb.auto && (dansCtor || (st && !this.ctx.meth)))) return this.err("CS0200", "Impossible d'assigner à la propriété ou à l'indexeur '" + plein + "' : il est en lecture seule", j, "Cette propriété n'a pas de set : sa valeur se décide dans la classe" + (mb.auto ? ", dans le constructeur" : "") + ".");
+        if (ecrit && mb.set && mb.set.init && !dansCtor && !(base && base.init)) return this.err("CS8852", "La propriété init-only '" + plein + "' peut uniquement être assignée dans un initialiseur d'objet ou un constructeur", j, "init : la valeur se donne à la création, puis ne change plus.");
+        if (ecrit && mb.set && !this.accesOk(mb.cl, mb.set.acces)) return this.err("CS0272", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur set n'est pas accessible", j, "Le set est " + mb.set.acces + " : de l'extérieur, on lit " + mb.nom + " mais on ne le change pas. Utilise une méthode de la classe.");
+        var direct = mb.auto && !(mb.get && mb.get.virt), slotG = base && !base.sup && mb.get && mb.get.slot, slotS = base && !base.sup && mb.set && mb.set.slot, xg = mb.get, xs = mb.set;
+        if (ecrit && !mb.set) { set = function (o, v) { o.v[i] = v; }; }
+        else if (direct) set = st ? function (o, v) { m.champs[i] = v; } : function (o, v) { o.v[i] = v; };
+        else set = function (o, v) { m.appeler(slotS && o.c.vt[slotS] || xs, [v], null, o); };
+        if (direct) get = st ? function () { return m.champs[i]; } : function (o) { return o.v[i]; };
+        else get = function (o) { return m.appeler(slotG && o.c.vt[slotG] || xg, [], null, o); };
+        if (soi && !mb.auto && this.ctx && this.ctx.meth && this.ctx.meth.prop === mb && (this.ctx.meth === mb.get ? lit : ecrit)) this.warn("ATELIER", "La propriété " + mb.nom + " s'utilise elle-même : elle tournerait en rond sans fin", j, "Range la valeur dans un attribut privé, par exemple " + mb.nom.charAt(0).toLowerCase() + mb.nom.slice(1) + " (en minuscule).");
+      }
+      if (st) return { t: mb.t, f: function () { return get(null); }, ecrire: function (fr, v) { set(null, v); }, modifier: function (fr, g, avant) { var a = get(null), n = g(a); set(null, n); return avant ? n : a; } };
+      return { t: mb.t, prop: mb.genre === "prop", f: function (fr) { return get(obj(fr)); }, ecrire: function (fr, v) { set(obj(fr), v); },
+        preparer: function (fr) { var o = of(fr), l = m.l; return function (v) { m.l = l; if (o === null || o === undefined) throw nulRef(true); set(o, v); }; },
+        modifier: function (fr, g, avant) { var o = obj(fr), a = get(o), n = g(a); set(o, n); return avant ? n : a; } };
+    },
+    /** Type à gauche d'un point : { k } si c'est le NOM d'un type (Robot.Nombre), sinon null. Gère « Etat Etat » (propriété qui porte le nom de son type). */
+    nomDeType: function (o, membre) {
+      if (o.k !== "nom" || !REG.types[o.nom]) return null;
+      var k = REG.types[o.nom], r = this.chercher(o.nom); if (!r) return k;
+      if (r.v.t !== o.nom) return null;
+      return k.genre === "enum" ? (k.valeurs[membre] !== undefined ? k : null) : ((this.membreDe(k, membre) || {}).stat || this.methodesK(k, membre).some(function (x) { return x.stat; }) ? k : null);
+    },
+    /** x.Membre avec des objets ; null : pas concerné (Console, tableaux, textes…). */
+    accesPoint: function (e, lit, ecrit) {
+      var nom = e.nom, k, mb, p;
+      if (e.o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", e.o.j);
+        this.n("base"); k = this.classe.parent; mb = k && this.membreDe(k, nom);
+        if (!mb) return this.classe.exc && nom === "Message" ? { t: "string", f: function (fr) { return fr.o.message; } } : this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", e.j);
+        return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true, sup: true }, e.j, lit, ecrit);
+      }
+      k = this.nomDeType(e.o, nom);
+      if (k) {
+        if (k.genre === "enum") {
+          if (k.valeurs[nom] === undefined) { p = proche(nom, Object.keys(k.valeurs)); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, (p ? "Voulais-tu écrire « " + p + " » ? " : "") + "Valeurs possibles : " + Object.keys(k.valeurs).join(", ") + "."); }
+          if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable, une propriété ou un indexeur", e.j);
+          var v = k.valeurs[nom]; this.n("enum-valeur"); return { t: k.nom, f: function () { return v; }, cst: v };
+        }
+        mb = this.membreDe(k, nom);
+        if (!mb) { if (this.methodesK(k, nom).length) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : " + nom + "()."); p = proche(nom, this.nomsMembres(k, "v")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        if (!mb.stat) return this.accesOk(mb.cl, mb.acces) ? this.sansObjet(k, nom, e.j) : this.refusAcces(mb.cl, nom, mb.acces, e.j);
+        this.n("static-lu"); return this.acceder(mb, null, e.j, lit, ecrit);
+      }
+      if (this.classeDe(e.o)) return null;
+      var x = this.ex(e.o), f = x.f, t = x.t, g = generique(t); if (t === "erreur") return x;
+      k = REG.types[t];
+      if (k && k.genre !== "enum") {
+        mb = this.membreDe(k, nom);
+        if (mb && mb.stat) return this.err("CS0176", "Le membre '" + mb.cl.nom + "." + nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", e.j, "« " + nom + " » est static : il appartient à la classe. Écris " + mb.cl.nom + "." + nom + ".");
+        if (mb) return this.acceder(mb, { f: f, t: t, soi: e.o.k === "this" }, e.j, lit, ecrit);
+        if (k.exc && nom === "Message") return { t: "string", f: function (fr) { var o = f(fr); if (!o) throw nulRef(true); return o.message; } };
+        if (this.methodesK(k, nom).length || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : ." + nom + "().");
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (g) {
+        var lire = { "List.Count": ["int", function (o) { return o.a.length; }], "Dictionary.Count": ["int", function (o) { return o.m.size; }], "Dictionary.Keys": ["List<" + g.a[0] + ">", function (o) { return new Suite("List<" + g.a[0] + ">", Array.from(o.m.keys())); }], "Dictionary.Values": ["List<" + g.a[1] + ">", function (o) { return new Suite("List<" + g.a[1] + ">", Array.from(o.m.values())); }], "KeyValuePair.Key": [g.a[0], function (o) { return o.k; }], "KeyValuePair.Value": [g.a[1], function (o) { return o.v2; }] }[g.g + "." + nom];
+        if (lire) { if (ecrit) return this.err("CS0200", "Impossible d'assigner à la propriété '" + g.g + "." + nom + "' : elle est en lecture seule", e.j, "La taille change toute seule avec Add et Remove."); this.n(nom); return { t: lire[0], f: function (fr) { var o = f(fr); if (o === null || o === undefined) throw nulRef(true); return lire[1](o); } }; }
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (t === "Type" && nom === "Name") return { t: "string", f: function (fr) { return f(fr).nom; } };
+      if (t === "object" || k) return this.membreObjetInconnu(t, nom, e.j);
+      return null;
+    },
+    typeMembre: function (e) { // type d'un membre, sans rien signaler ni compter
+      var err = this.erreurs, av = this.avert, co = this.compte, fl = copieE(this.fl), r; this.erreurs = []; this.avert = []; this.compte = {};
+      try { r = this.accesPoint(e, false, false); } finally { this.erreurs = err; this.avert = av; this.compte = co; this.fl = fl; }
+      return r && r.t !== "erreur" ? r.t : null;
+    },
+    membreObjetInconnu: function (t, nom, j) {
+      var k = REG.types[t], g = generique(t), dispo, conseil = "", self = this;
+      if (g) {
+        dispo = (g.g === "KeyValuePair" ? ["Key", "Value"] : ["Count"]).concat(g.g === "Dictionary" ? ["Keys", "Values"] : [], Object.keys(this.methodesSuite(t)));
+        if (/^(length|size|taille|count)$/i.test(nom)) conseil = "Le nombre d'éléments d'une liste s'écrit .Count (et .Length pour un tableau).";
+        else if (/^(Sum|Average|Max|Min|Where|Select|OrderBy|OrderByDescending|First|FirstOrDefault|Last|Any|All|Distinct|ToList|Find|FindAll|Exists|ForEach)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
+      } else if (k) {
+        dispo = this.nomsMembres(k, "v").concat(this.nomsMembres(k, "m"), "ToString");
+        Object.keys(REG.types).some(function (n) { var d = REG.types[n]; if (d !== k && d.genre === "class" && derive(d, t) && (self.membreDe(d, nom) || self.methodesK(d, nom).length)) { conseil = "« " + nom + " » existe dans " + n + ", mais la variable est de type " + t + " : teste avec if (x is " + n + " y), ou place le membre dans " + t + "."; return true; } return false; });
+      } else dispo = ["ToString"];
+      var p = proche(nom, dispo); if (!conseil) conseil = p ? "Voulais-tu écrire « " + p + " » ?" + (p.toLowerCase() === nom.toLowerCase() ? " C# distingue les majuscules des minuscules." : "") : k ? "La classe " + t + " n'a pas ce membre : ajoute-le, ou vérifie son nom." : "";
+      return this.err("CS1061", "'" + t + "' ne contient pas de définition pour '" + nom + "'", j, conseil);
+    },
+    /** Appel x.Methode(…) avec des objets ; null : pas concerné. */
+    appelObjet: function (e, f) {
+      var nom = f.nom, o = f.o, k, l, self = this, m = this.m, args;
+      if (o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", o.j);
+        this.n("base"); k = this.classe.parent; l = k ? this.methodesK(k, nom) : []; args = this.lireArgs(e.args);
+        if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: function (fr) { return fr.o; }, sup: true });
+        if (nom === "ToString" && !args.length) return { t: "string", f: function (fr) { return fr.o.c.nom; } };
+        return this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", f.j);
+      }
+      k = this.nomDeType(o, nom);
+      if (k) {
+        l = this.methodesK(k, nom); args = this.lireArgs(e.args);
+        if (!l.length) { var p = proche(nom, this.nomsMembres(k, "m")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", f.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        this.n("appel-static"); return this.appelUtilisateur(l, args, e, -1, { type: true });
+      }
+      if (this.classeDe(o)) return null;
+      var err0 = this.erreurs.length, x = this.ex(o), xf = x.f, t = x.t, g = generique(t); if (t === "erreur") { if (this.erreurs.length === err0) return x; this.lireArgs(e.args); return x; }
+      k = REG.types[t];
+      if (!k && !g && t !== "object" && t !== "Type") { if (nom === "GetType") return this.typeReel(xf, t); return null; }
+      args = this.lireArgs(e.args);
+      if (nom === "GetType" && !args.length) return this.typeReel(xf, t);
+      if (g) {
+        var ms = this.methodesSuite(t);
+        if (possede(ms, nom)) { this.n("appel:" + g.g + "." + nom); if (typeof ms[nom] === "function") return ms[nom].call(this, args, f); return this.appelNatif(t + "." + nom, ms[nom], args, e, xf); }
+        if (nom !== "ToString") return this.membreObjetInconnu(t, nom, f.j);
+      }
+      l = k && k.genre !== "enum" ? this.methodesK(k, nom) : [];
+      if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: xf, t: t, soi: o.k === "this" });
+      if (nom === "ToString" && !args.length) { this.n("appel:ToString"); var tx = texteDe(t); return { t: "string", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return tx(y); } }; }
+      if (nom === "Equals" && args.length === 1) { var b = this.vers(args[0], estRef(t) ? "object" : t, args[0].node).f; return { t: "bool", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return m.egaux(y, b(fr)); } }; }
+      if (nom === "GetHashCode" && !args.length) return { t: "int", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return y.c && y.c.vt.GH ? m.appeler(y.c.vt.GH, [], null, y) : (y.id || 1) * 7919; } };
+      var mb = k && this.membreDe(k, nom);
+      if (mb) return this.err("CS1955", "Membre '" + mb.cl.nom + "." + nom + "' qui ne peut pas être appelé et utilisé comme une méthode", f.j, "« " + nom + " » est un" + (mb.genre === "prop" ? "e propriété" : " attribut") + " : enlève les parenthèses.");
+      void self; return this.membreObjetInconnu(t, nom, f.j);
+    },
+    typeReel: function (xf, t) { this.n("GetType"); return { t: "Type", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return { nom: estRef(t) ? nomDeValeur(y) : NOMS_NET[t] || t }; } }; },
+    exObjet: function (e) {
+      var self = this;
+      if (e.k === "tempo") { var pile = e.pile; return { t: e.t || "erreur", f: function () { return pile[pile.length - 1]; } }; }
+      if (e.k === "as") {
+        var a = this.ex(e.e), t = e.t, af = a.f; this.n("as"); if (a.t === "erreur") return a;
+        if (!estRef(t)) return this.err("CS0077", "L'opérateur as doit être utilisé avec un type référence ('" + t + "' est un type valeur)", e.j, "Pour les nombres, utilise un cast : (" + t + ")x.");
+        if (!this.castObjet(a.t, t) && a.t !== t && a.t !== "null") return this.err("CS0039", "Impossible de convertir le type '" + a.t + "' en '" + t + "'", e.j, "Ces deux types n'ont aucun lien d'héritage.");
+        return { t: t, f: function (fr) { var v = af(fr); return estInstance(v, t) ? v : null; } };
+      }
+      var o = this.ex(e.o), of = o.f; if (o.t === "erreur") return o; // x?.Suite
+      if (!estRef(o.t)) return this.err("CS0023", "Impossible d'appliquer l'opérateur '?' à un opérande de type '" + o.t + "'", e.j, "Seule une référence peut valoir null.");
+      e.tempo.t = o.t; this.n("?."); var s = this.ex(e.suite), sf = s.f, p2 = e.tempo.pile; void self;
+      if (s.t !== "void" && s.t !== "erreur" && !estRef(s.t)) return this.err("ATELIER", "« ?. » suivi d'une valeur de type " + s.t + " n'est pas disponible dans cet atelier", e.j, "Teste d'abord : if (x != null).");
+      return { t: s.t, f: function (fr) { var v = of(fr); if (v === null) return null; p2.push(v); try { return sf(fr); } finally { p2.pop(); } } };
+    },
+    // ---------------------------------------------------------------- conversions entre types d'objets
+    /** Cast de → vers : fonction de conversion, ou null s'il est impossible. */
+    castObjet: function (de, vers) {
+      if (de === vers) return function (v) { return v; };
+      if ((estEnum(de) && /^(int|long)$/.test(vers)) || (estEnum(vers) && de === "int")) return vers === "long" ? function (v) { return BigInt(v); } : function (v) { return v; };
+      if (implicite(de, vers) >= 0 && !numerique(de)) { var c = convertisseur(de, vers); return c || function (v) { return v; }; }
+      if (de === "object" && !estRef(vers)) return function (v) { if (v === null) throw nulRef(true); if (!estInstance(v, vers)) throw mauvaisCast(v, vers); return v.v; };
+      var a = REG.types[de], b = REG.types[vers], ok = de === "object" || (de === "Exception" && b && b.exc) || (a && b && a.genre !== "enum" && b.genre !== "enum" && (derive(b, de) || (a.genre === "interface" && !b.sealed) || (b.genre === "interface" && !a.sealed)));
+      return ok ? function (v) { if (v !== null && !estInstance(v, vers)) throw mauvaisCast(v, vers); return v; } : null;
+    },
+    conseilObjet: function (de, vers) {
+      var a = REG.types[de], b = REG.types[vers];
+      if (a && b && derive(b, de)) return "Tout " + vers + " est un " + de + ", mais un " + de + " n'est pas toujours un " + vers + " : teste avec if (x is " + vers + " y).";
+      if (b && b.genre === "enum") return "Écris la valeur avec son type : " + vers + "." + Object.keys(b.valeurs)[0] + ".";
+      if (a && /^List</.test(vers)) return "Il faut toute une liste. Pour y ranger un seul objet : liste.Add(objet).";
+      if (/^List</.test(de) && b) return "C'est toute une liste : précise l'élément avec [ ] ou parcours-la avec foreach.";
+      if (b && de === "string") return "Un " + vers + " est un objet : crée-le avec new " + vers + "(…).";
+      if (a && vers === "string") return "Un objet n'est pas un texte : utilise une de ses propriétés, ou .ToString().";
+      if (a && a.genre === "class" && numerique(vers)) return "C'est tout un objet : choisis une de ses propriétés avec un point.";
+      return "";
+    },
+    motifType: function (p, t) {
+      var ty = p.t, self = this, v = null, c; this.n("is"); this.n("is:" + ty);
+      if (t !== "erreur" && t !== ty && !this.castObjet(t, ty) && implicite(t, ty) < 0) this.err("CS8121", "Une expression de type '" + t + "' ne peut pas être gérée par un modèle de type '" + ty + "'", p.j, "Un " + t + " ne sera jamais un " + ty + " : ces types n'ont aucun lien.");
+      if (p.nom) { v = self.declarer(p.nom, ty, p.jn); v.lu = v.assigne = true; this.fl.s.add(v.id); c = v.case; }
+      var valeur = !estRef(ty), boite = t === "object";
+      return function (x, fr) { var ok = estRef(t) ? estInstance(x, ty) : t === ty; if (ok && v) fr.v[c] = valeur && boite ? x.v : x; return ok; };
+    },
+    // ---------------------------------------------------------------- création
+    nouvelObjet: function (t, e) {
+      var self = this, m = this.m, k = REG.types[t], g = generique(t), j = e.jt || e.j;
+      if (k) {
+        if (k.genre === "enum") return this.err("CS1729", "Une énumération ne se crée pas avec new", j, "Écris directement " + t + "." + Object.keys(k.valeurs)[0] + ".");
+        if (k.genre === "interface" || k.abs) return this.err("CS0144", "Impossible de créer une instance du type abstrait ou de l'interface '" + t + "'", j, k.genre === "interface" ? "Une interface est un contrat : crée un objet d'une classe qui le respecte." : "Une classe abstraite sert seulement de base : crée un objet d'une de ses classes dérivées.");
+        if (k.stat) return this.err("CS0712", "Impossible de créer une instance de la classe static '" + t + "'", j, "Utilise directement " + t + ".Membre.");
+        this.n("new"); this.n("new:" + t);
+        var pile = [], a = this.appelUtilisateur(k.ctors, this.lireArgs(e.args), { f: { j: j }, j: j }, -1, { f: function () { return pile[pile.length - 1]; }, ctor: true }), af = a.f;
+        var cree = function (fr) { var o = m.creer(k); pile.push(o); try { af(fr); } finally { pile.pop(); } if (!e.contenu) o.nait = false; return o; };
+        return e.contenu ? this.remplir(t, cree, e.contenu) : { t: t, f: cree };
+      }
+      if (t === "object") return { t: t, f: function () { return m.numeroter(new Objet()); } };
+      this.n("new:" + g.g); if (g.g === "KeyValuePair") return this.err("ATELIER", "On lit les KeyValuePair, on ne les crée pas ici", j);
+      return this.creerSuite(t, this.lireArgs(e.args), e.contenu || [], j);
+    },
+    remplir: function (t, cree, contenu) { // new Robot { Nom = "R2", Vie = 3 }
+      var self = this, k = REG.types[t], pile = [], base = { f: function () { return pile[pile.length - 1]; }, init: true }; this.n("initialiseur");
+      var poses = contenu.map(function (c) {
+        if (!c.nom) { self.err("CS0747", "Déclarateur de membre d'initialiseur non valide", c.j || contenu.j, "Entre les accolades : Propriete = valeur, séparées par des virgules."); return RIEN; }
+        var mb = self.membreDe(k, c.nom); if (!mb) { var p = proche(c.nom, self.nomsMembres(k, "v")); self.err("CS0117", "'" + t + "' ne contient pas de définition pour '" + c.nom + "'", c.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); return RIEN; }
+        var x = self.acceder(mb, base, c.j, false, true); if (x.t === "erreur") return RIEN;
+        var v = self.vers(self.ex(c.e, x.t), x.t, c.e).f; return function (fr) { x.ecrire(fr, v(fr)); };
+      });
+      return { t: t, f: function (fr) { var o = cree(fr); pile.push(o); try { poses.forEach(function (p) { p(fr); }); } finally { pile.pop(); } o.nait = false; return o; } };
+    },
+    creerSuite: function (t, args, contenu, j) { // new List<int> { 1, 2 }, new Dictionary<string, int> { ["a"] = 1 }
+      var self = this, m = this.m, g = generique(t), T = g.a[0], src = null;
+      if (args.length > 1) return this.err("CS1729", "'" + t + "' ne contient pas de constructeur qui accepte " + args.length + " arguments", j);
+      if (args.length && args[0].t !== "int" && args[0].t !== "erreur") { if (g.g === "List" && (args[0].t === t || args[0].t === tabDe(T))) src = args[0].f; else return this.err("CS1503", "Argument 1 : conversion impossible de '" + args[0].t + "' en 'int'", args[0].j, "new " + t + "() crée une liste vide."); }
+      var elems = contenu.map(function (c) {
+        if (g.g === "List") {
+          if (!c.els || c.els.length !== 1) { self.err("CS1501", "Aucune surcharge pour la méthode 'Add' n'accepte " + (c.els ? c.els.length : 2) + " arguments", c.j || j, "Sépare les éléments par des virgules : { a, b, c }."); return null; }
+          return { v: self.vers(self.ex(c.els[0], T), T, c.els[0]).f };
+        }
+        var kv = c.cle ? [c.cle, c.e] : c.els || []; if (kv.length !== 2) { self.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis 'value'", c.j || j, "Chaque ligne a une clé et une valeur : { \"clé\", valeur }."); return null; }
+        return { k: self.vers(self.ex(kv[0], T), T, kv[0]).f, v: self.vers(self.ex(kv[1], g.a[1]), g.a[1], kv[1]).f, remplace: !!c.cle };
+      }).filter(function (x) { return x; });
+      return { t: t, f: function (fr) {
+        var o = m.numeroter(g.g === "List" ? new Suite(t, src ? src(fr).a.slice() : []) : new Dico(t));
+        elems.forEach(function (x) { if (g.g === "List") o.a.push(x.v(fr)); else { var c = x.k(fr); if (!x.remplace && o.m.has(c)) throw cleDouble(c, T); o.m.set(c, x.v(fr)); } });
+        return o;
+      } };
+    },
+    exceptionArgument: function (t, args) {
+      var seul = /^Argument(Null|OutOfRange)/.test(t), fs = args.map(function (a) { return this.vers(a, "string", a.node).f; }, this), par = seul ? fs[0] : fs[1], msg = seul ? fs[1] : fs[0], defaut = /Null/.test(t) ? "La valeur ne peut pas être null." : "L'argument spécifié n'était pas dans les limites de la plage des valeurs valides.";
+      return { t: "Exception", f: function (fr) { return new ExceptionCs(t, (msg ? msg(fr) : defaut) + (par ? " (Paramètre '" + par(fr) + "')" : "")); } };
+    },
+    exIndexSuite: function (o, e, idx) {
+      var m = this.m, of = o.f, g = generique(o.t), nf = idx.f, fin = idx.fin, K = texteDe(g.a[0]);
+      if (e.i.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode 'this' n'accepte " + e.i.length + " arguments", e.j);
+      function suite(fr) { var s = of(fr); if (s === null || s === undefined) throw nulRef(true); return s; }
+      if (g.g === "KeyValuePair") return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Utilise .Key et .Value.");
+      if (g.g === "Dictionary") {
+        this.n("index-dico"); var lireD = function (s, k) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (!s.m.has(k)) throw new ExceptionCs("KeyNotFoundException", "La clé donnée '" + K(k) + "' n'était pas présente dans le dictionnaire.", "Teste d'abord avec ContainsKey."); return s.m.get(k); };
+        return { t: g.a[1], f: function (fr) { return lireD(suite(fr), nf(fr)); }, ecrire: function (fr, v) { var s = suite(fr), k = nf(fr); if (!s.m.has(k)) s.ver++; s.m.set(k, v); },
+          preparer: function (fr) { var s = suite(fr), k = nf(fr); return function (v) { if (!s.m.has(k)) s.ver++; s.m.set(k, v); }; }, modifier: function (fr, f, avant) { var s = suite(fr), k = nf(fr), a = lireD(s, k), n = f(a); s.m.set(k, n); return avant ? n : a; } };
+      }
+      this.n("index-liste");
+      function place(s, i) { if (fin) i = s.a.length - i; if (i < 0 || i >= s.a.length) throw horsListe(i, s.a.length); return i; }
+      return { t: g.a[0], f: function (fr) { var s = suite(fr); return s.a[place(s, nf(fr))]; }, ecrire: function (fr, v) { var s = suite(fr), i = place(s, nf(fr)); s.a[i] = v; s.ver++; },
+        preparer: function (fr) { var s = suite(fr), i = nf(fr), l = m.l; return function (v) { m.l = l; s.a[place(s, i)] = v; s.ver++; }; }, modifier: function (fr, f, avant) { var s = suite(fr), i = place(s, nf(fr)), a = s.a[i], n = f(a); s.a[i] = n; s.ver++; return avant ? n : a; } };
+    },
+    methodesSuite: function (t) {
+      if (REG.suites[t]) return REG.suites[t];
+      var g = generique(t), T = g.a[0], V = g.a[1], m = this.m, r = {};
+      function trouver(o, x) { return o.a.findIndex(function (y) { return m.egaux(y, x, T); }); }
+      if (g.g === "List") {
+        r = {
+          Add: [S([T], "void", function (o, x) { o.a.push(x); o.ver++; if (o.a.length > 200000) throw new ExceptionCs("OutOfMemoryException", "Mémoire insuffisante.", "Cette liste grandit sans fin : vérifie ta boucle."); })],
+          AddRange: [S([t], "void", function (o, x) { if (!x) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null."); o.a = o.a.concat(x.a); o.ver++; }), S([tabDe(T)], "void", function (o, x) { o.a = o.a.concat(x.a); o.ver++; })],
+          Insert: [S(["int", T], "void", function (o, i, x) { if (i < 0 || i > o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 0, x); o.ver++; })],
+          Remove: [S([T], "bool", function (o, x) { var i = trouver(o, x); if (i < 0) return false; o.a.splice(i, 1); o.ver++; return true; })],
+          RemoveAt: [S(["int"], "void", function (o, i) { if (i < 0 || i >= o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 1); o.ver++; })],
+          Clear: [S([], "void", function (o) { o.a = []; o.ver++; })], Contains: [S([T], "bool", function (o, x) { return trouver(o, x) >= 0; })], IndexOf: [S([T], "int", trouver)],
+          Reverse: [S([], "void", function (o) { o.a.reverse(); o.ver++; })], ToArray: [S([], tabDe(T), function (o) { return new Tableau(T, [o.a.length], o.a.slice()); })],
+          Sort: function (args, f) { return this.err("ATELIER", "Sort ne sait pas comparer deux objets « " + T + " »", f.j, "Écris toi-même le tri, en comparant une propriété."); },
+        };
+        if (numerique(T) || T === "string" || estEnum(T)) r.Sort = [S([], "void", function (o) { o.a.sort(compEl(T)); o.ver++; })];
+      } else if (g.g === "Dictionary") {
+        r = {
+          Add: [S([T, V], "void", function (o, k, v) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (o.m.has(k)) throw cleDouble(k, T); o.m.set(k, v); o.ver++; })],
+          ContainsKey: [S([T], "bool", function (o, k) { return o.m.has(k); })], ContainsValue: [S([V], "bool", function (o, v) { return Array.from(o.m.values()).some(function (y) { return m.egaux(y, v, V); }); })],
+          Remove: [S([T], "bool", function (o, k) { return o.m.delete(k); })], Clear: [S([], "void", function (o) { o.m.clear(); o.ver++; })],
+          TryGetValue: [S([T, V], "bool", function (o, k, sortie) { var ok = o.m.has(k); sortie(ok ? o.m.get(k) : valeurDefaut(V)); return ok; })],
+        };
+        r.TryGetValue[0].modes = ["", "out"];
+      }
+      return (REG.suites[t] = r);
+    },
+  };
+  Object.keys(CompilerObjets).forEach(function (k) { Compilateur.prototype[k] = CompilerObjets[k]; });
+  function mauvaisCast(v, vers) { return new ExceptionCs("InvalidCastException", "Impossible d'effectuer un cast d'un objet de type '" + nomDeValeur(v) + "' en type '" + vers + "'.", "Vérifie le vrai type avant : if (x is " + vers + " y) { … }"); }
+  function horsListe(i, n) { return new ExceptionCs("ArgumentOutOfRangeException", "L'index était hors limites. Il ne doit pas être négatif et doit être inférieur à la taille de la collection. (Paramètre 'index')", "Indice " + i + " demandé, mais " + (n ? "les indices vont de 0 à " + (n - 1) : "la liste est vide") + "."); }
+  function cleDouble(k, T) { return new ExceptionCs("ArgumentException", "Un élément avec la même clé a déjà été ajouté. Clé : " + texteDe(T)(k), "Chaque clé est unique. Pour remplacer la valeur : dico[clé] = valeur;"); }
+
+  // =====================================================================================================
   // Machine
   // =====================================================================================================
   var MAX_SORTIE = 60000, MAX_TEMPS = 180000, MAX_PROF = 2500, MAX_ETAPES = 3000;
@@ -13734,10 +14550,18 @@ function projetPourCellule(projet) {
     this.scenario = options.scenario || {}; this.entrees = (this.scenario.entrees || []).map(String);
     this.interactif = !!options.interactif; this.trace = !!options.trace; this.maxPas = options.maxPas || 5000000;
     this.graine0 = options.graine || this.scenario.graine || 20261; this.nbChamps = 0;
-    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = [];
+    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = []; this.initStat = [];
+    this.objets = !!options.objets; this.arene = options.arene || null; this.types = []; this.ordre = [];
+    REG = this.reg = this.objets ? { types: vide(), m: this, suites: vide() } : null;
     this.remettre();
     try {
-      var c = new Compilateur(this), arbre = analyser(String(code));
+      var c = new Compilateur(this), arbre;
+      if (options.test === undefined) arbre = analyser(String(code), this.objets ? {} : null);
+      else { // le programme principal est remplacé par un test ; les classes et les méthodes de l'élève restent
+        var noms = nomsTypes(decouper(String(options.test)), nomsTypes(decouper(String(code)))), essai = analyser(String(options.test), { types: noms });
+        arbre = analyser(String(code), { types: noms });
+        arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
+      }
       if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
       c.programme(arbre); this.compte = c.compte;
       this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
@@ -13747,6 +14571,7 @@ function projetPourCellule(projet) {
   Machine.prototype = {
     remettre: function () {
       this.pas = 0; this.l = 0; this.prof = 0; this.t = 0; this.champs = []; this.evenements = []; this.lue = 0; this.coul = ""; this.fond = ""; this.nbRandom = 0;
+      this.nbObj = 0; this.crees = []; this.pile = []; this.images = []; this.derniereImage = "";
       this.termine = false; this.attenteSaisie = null; this.etapes = []; this.traceCoupee = false; this.ret = undefined; this.cadre = null; this.invites = {}; this.lignesSaisies = {}; this.sortie = "";
     },
     /** Exécute le programme depuis le début, jusqu'à la fin, une erreur ou une saisie manquante. */
@@ -13755,33 +14580,90 @@ function projetPourCellule(projet) {
       this.remettre(); this.erreur = null;
       var self = this;
       this.garder(function () {
-        self.initChamps.forEach(function (f) { f(); });
+        self.initChamps.forEach(function (f) { f(); }); self.initStat.forEach(function (f) { f(); });
         self.appeler(self.principale, self.principale.params.map(function () { return tabTextes([]); }), null);
       });
+      if (this.arene) this.photographier();
       if (this.trace && this.termine && this.cadre) this.noter(0, this.cadre, this.principale.vars.filter(function (v) { return v.etage === 1; }), this.principale.ctx, true);
       return this;
     },
     garder: function (f) {
+      REG = this.reg;
       try { f(); this.termine = true; } catch (e) {
         if (e === SUSPENS) return;
         if (e === FIN_DOUCE) { this.termine = true; return; }
         if (e instanceof RangeError) e = pileePleine();
-        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. System." + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
+        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. " + (e.c ? "" : "System.") + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
         if (e instanceof ErreurCs) { this.erreur = e; return; }
         throw e;
       }
     },
-    appeler: function (x, args, parent) {
+    appeler: function (x, args, parent, o) {
       if (++this.prof > MAX_PROF) throw pileePleine();
-      var fr = { v: args, p: parent }, l = this.l; if (x === this.principale) this.cadre = fr;
+      var fr = { v: args, p: parent, o: o || (parent ? parent.o : null) }, l = this.l; if (x === this.principale) this.cadre = fr;
+      if (this.trace) { this.pile.length = this.prof; this.pile[this.prof] = { fr: fr, x: x }; }
       this.ret = undefined; x.f(fr); this.prof--; this.l = l; return this.ret;
+    },
+    // --- objets
+    numeroter: function (o) { o.id = ++this.nbObj; return o; },
+    creer: function (k) {
+      var o = k.exc ? new ExceptionCs(k.nom, "Une exception de type '" + k.nom + "' a été levée.") : new Objet();
+      o.c = k; o.v = k.defauts.slice(); this.numeroter(o); o.nait = true; if (this.arene && this.crees.length < 200) this.crees.push(o); return o;
+    },
+    texteDeValeur: function (v) { // ToString() du vrai type de l'objet
+      if (v === null || v === undefined) return "";
+      if (v instanceof Boite) return texteDe(v.t)(v.v);
+      if (typeof v === "string") return v;
+      if (v instanceof Suite || v instanceof Dico) return texteDe(v.t)(v);
+      if (v instanceof Tableau) return "System." + (NOMS_NET[v.el] || v.el) + "[]";
+      if (v.c && v.c.vt.TS) { var r = this.appeler(v.c.vt.TS, [], null, v); return r === null ? "" : r; }
+      return v.c ? v.c.nom + (v.c.exc ? ": " + v.message : "") : v instanceof ExceptionCs ? "System." + v.nom + ": " + v.message : "System.Object";
+    },
+    egaux: function (a, b, t) {
+      if (t === "decimal") return decCmp(a, b) === 0;
+      if (a instanceof Boite && b instanceof Boite) return a.t === b.t && memes(a.v, b.v, a.t);
+      if (a && a.c && a.c.vt.EQ && b !== null) return this.appeler(a.c.vt.EQ, [b], null, a);
+      return a === b;
+    },
+    /** Tous les objets encore reliés au programme (variables, attributs static), pour le pas à pas. */
+    memoire: function () {
+      var vus = [], file = [], self = this;
+      function voir(v) { if (v === null || v === undefined || typeof v !== "object") return; if (v instanceof Boite || v instanceof Paire) { voir(v.v2); return; } if (v instanceof Tableau) { if (estRef(v.el) && v.el !== "string") v.a.forEach(voir); return; } if (!v.id || vus.indexOf(v) >= 0 || vus.length >= 40) return; vus.push(v); file.push(v); }
+      for (var i = 1; i <= this.prof && i < this.pile.length; i++) { var c = this.pile[i]; if (c.x.vars) c.x.vars.forEach(function (z) { var v = c.fr.v[z.case]; if (z.ref && v) { try { v = v.lire(); } catch (e) { v = null; } } voir(v); }); voir(c.fr.o); }
+      if (this.prof < 1 && this.cadre) this.principale.vars.forEach(function (z) { voir(self.cadre.v[z.case]); });
+      this.ordre.forEach(function (k) { k.attributs.forEach(function (a) { if (a.stat && !a.estCst) voir(self.champs[a.case]); }); });
+      while (file.length) { var o = file.shift(); if (o instanceof Suite) o.a.forEach(voir); else if (o instanceof Dico) o.m.forEach(voir); else if (o.v) o.v.forEach(voir); }
+      return vus.sort(function (a, b) { return a.id - b.id; }).map(function (o) {
+        if (o instanceof Suite) { var T = generique(o.t).a[0]; return { id: o.id, c: o.t, liste: o.a.slice(0, 30).map(function (x) { return apercu(x, T); }), n: o.a.length }; }
+        if (o instanceof Dico) { var g = generique(o.t); return { id: o.id, c: o.t, champs: Array.from(o.m).slice(0, 30).map(function (x) { return [cellule(apercu(x[0], g.a[0])), apercu(x[1], g.a[1]), ""]; }) }; }
+        var ch = []; for (var k = o.c; k; k = k.parent) ch = k.attributs.filter(function (a) { return !a.stat; }).map(function (a) { return [a.nom, apercu(o.v[a.case], a.t), a.acces]; }).concat(ch);
+        return { id: o.id, c: o.c ? o.c.nom : "object", champs: ch };
+      });
+    },
+    statiques: function () { var self = this, r = []; this.ordre.forEach(function (k) { var l = k.attributs.filter(function (a) { return a.stat && !a.estCst; }); if (l.length) r.push({ c: k.nom, champs: l.map(function (a) { return [a.nom, apercu(self.champs[a.case], a.t), a.acces]; }) }); }); return r; },
+    /** Arène : photo des objets placés sur la grille, à chaque instruction qui les a changés. */
+    photographier: function () {
+      if (this.images.length >= 600) return;
+      var A = this.arene, l = [];
+      this.crees.forEach(function (o) {
+        if (o.nait) return; // constructeur pas encore terminé
+        for (var k = o.c, r = null; k && !r; k = k.parent) r = possede(A.roles, k.nom) ? A.roles[k.nom] : null; if (!r) return;
+        function lire(nom) { for (var c = o.c; c; c = c.parent) { var a = nom && (c.champs[nom] || c.props[nom]); if (a && !a.stat && a.case !== undefined) return o.v[a.case]; } return undefined; }
+        function lireAussi(nom) { var v = lire(nom); return v === undefined && nom ? lire(nom[0].toLowerCase() + nom.slice(1)) : v; } // propriété écrite sur un attribut privé : X et x
+        var x = Number(lireAussi(r.x || "X")), y = Number(lireAussi(r.y || "Y")); if (x !== x || y !== y) return;
+        var ic = lireAussi(r.symbole), vie = lireAussi(r.vie), nom = lireAussi(r.nom);
+        l.push({ id: o.id, i: typeof ic === "string" && ic ? ic : r.icone || "🤖", x: x, y: y, v: vie === undefined ? null : Number(vie), n: typeof nom === "string" ? nom : o.c.nom });
+      });
+      var cl = JSON.stringify(l); if (cl === this.derniereImage) return;
+      this.derniereImage = cl; this.images.push({ o: l, ev: this.evenements.length, l: this.l, et: this.etapes.length }); // et : étape du pas à pas
     },
     infini: function () { throw new ErreurCs("", "Le programme tourne sans fin : il a été arrêté.", this.l, 1, 0, "Une boucle ne se termine jamais. Vérifie que la condition finit par devenir fausse (oublié i++ ?)."); },
     noter: function (l, fr, vis, ctx, fin) {
       if (this.etapes.length >= MAX_ETAPES) { this.traceCoupee = true; return; }
       var vars = [];
       for (var i = 0; i < vis.length; i++) { var v = vis[i], x = fr.v[v.case]; if (v.ref && x) x = x.lire(); if (x !== undefined && v.t !== "erreur") vars.push({ nom: v.nom, t: v.t, v: apercu(x, v.t) }); }
-      this.etapes.push({ l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
+      if (this.objets && fr.o && !fin) vars.unshift({ nom: "this", t: fr.o.c.nom, v: { ref: fr.o.id, c: fr.o.c.nom } });
+      this.etapes.push({ tas: this.objets ? this.memoire() : null, stat: this.objets ? this.statiques() : null, l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
     },
     // --- console
     ecrire: function (s) {
@@ -13815,10 +14697,20 @@ function projetPourCellule(projet) {
     },
   };
   function pileePleine() { return new ExceptionCs("StackOverflowException", "Dépassement de la pile.", "Une méthode s'appelle elle-même sans jamais s'arrêter."); }
+  function cellule(x) { return typeof x === "string" ? x : x.ref ? "→ #" + x.ref : "{ " + x.c.join(", ") + " }"; }
   /** Valeur montrée par le pas à pas : texte, ou { d: dimensions, c: cases } pour un tableau. */
   function apercu(v, t) {
-    if (v === null) return "null";
-    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return typeof x === "string" ? x : "{ " + x.c.join(", ") + " }"; }) }; }
+    if (v === null || v === undefined) return "null";
+    if (REG) {
+      if (estEnum(t)) return t + "." + texteDe(t)(v);
+      if (v instanceof Boite) return apercu(v.v, v.t);
+      if (v instanceof Paire) return texteDe(t)(v);
+      if (v.id) return { ref: v.id, c: v.c ? v.c.nom : v.t };
+      if (typeof v === "string") return "\"" + v + "\"";
+      if (t === "Random") return "(générateur)";
+      if (v instanceof ExceptionCs) return v.nom;
+    }
+    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return cellule(x); }) }; }
     if (t === "string") return "\"" + v + "\"";
     if (t === "char") return v === 0 ? "'\\0'" : "'" + String.fromCharCode(v) + "'";
     if (t === "bool") return v ? "true" : "false";
@@ -13859,7 +14751,7 @@ function projetPourCellule(projet) {
   function egalJson(val, t, att) { return val !== undefined && typeConvient(t, att) && memes(val, depuisJson(att, t), t); }
   function litteral(v, t) {
     if (v === undefined) return "rien";
-    var x = apercu(v, t); if (typeof x === "string") return x;
+    var x = apercu(v, t); if (typeof x === "string") return x; if (x.ref) return "un objet " + x.c;
     if (x.d.length !== 2) return "{ " + x.c.join(", ") + " }";
     for (var l = [], i = 0; i < x.d[0]; i++) l.push("{ " + x.c.slice(i * x.d[1], (i + 1) * x.d[1]).join(", ") + " }");
     return "{ " + l.join(", ") + " }";
@@ -13879,15 +14771,36 @@ function projetPourCellule(projet) {
   function verifier(tache, reponse, opts) {
     opts = opts || {};
     var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
-    var maxPas = opts.maxPas || 2000000, prem = new Machine(code, { maxPas: maxPas });
+    var maxPas = opts.maxPas || 2000000, objets = !!(tache.objets || opts.objets), prem = new Machine(code, { maxPas: maxPas, objets: objets });
     if (prem.vide) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
+    // Une classe demandée seule se corrige sans programme principal
+    if (objets && prem.erreurs.length === 1 && prem.erreur.code === "CS5001") prem = new Machine(code, { maxPas: maxPas, objets: true, test: ";" });
     if (prem.erreurs.length) { var n = prem.erreurs.length; return { ok: false, resultats: [], erreur: prem.erreur.texte(), message: "Le programme ne compile pas (" + n + " erreur" + (n > 1 ? "s" : "") + "). " + prem.erreur.texte() }; }
     var cache = {}, struct = prem.compte;
-    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas }); return cache[k]; }
+    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas, objets: objets }); return cache[k]; }
     var resultats = (tache.verifs || []).map(function (v) {
       var ok = false, detail = "", m;
       if (v.type === "structure") { var nb = struct[v.contient] || 0; ok = nb >= (v.min === undefined ? (v.max === undefined ? 1 : 0) : v.min) && (v.max === undefined || nb <= v.max); }
-      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: objets }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else if (v.type === "classe") { REG = prem.reg; detail = verifierClasse(v, prem); ok = !detail; }
+      else if (v.type === "refus") {
+        m = new Machine(code, { test: v.code, objets: true }); ok = m.erreurs.some(function (e) { return (v.erreurs || ["CS0122"]).indexOf(e.code) >= 0; });
+        if (!ok) detail = m.erreurs.length ? m.erreurs[0].message : opts.detail ? "ce code devrait être refusé par le compilateur : " + v.code.split("\n").pop().trim() : "";
+      }
+      else if (v.type === "test") {
+        m = new Machine(code, { test: v.code, objets: true, scenario: v.scenario || {}, maxPas: maxPas });
+        if (m.erreurs.length) detail = "ta classe ne s'utilise pas comme demandé : " + m.erreurs[0].message + (opts.detail && m.erreurs[0].conseil ? " 💡 " + m.erreurs[0].conseil : "");
+        else {
+          m.executer();
+          if (m.erreur) detail = "pendant le test : " + m.erreur.message;
+          else if (m.attenteSaisie) detail = "ta classe attend une réponse au clavier : elle doit utiliser ses paramètres, pas ReadLine";
+          else { ok = sortieCorrespond(m, { attendu: v.attendu, exact: true }); if (!ok && opts.detail) detail = "le test affiche : " + (m.lignesSortie().filter(function (l) { return l.trim(); }).slice(0, 8).join(" / ") || "(rien)") + ", on attend : " + (v.attendu || []).join(" / "); }
+        }
+      }
+      else if (v.type === "arene") {
+        m = executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: true, arene: tache.arene });
+        detail = m.erreur ? m.erreur.texte() : m.attenteSaisie ? "le programme attend une réponse au clavier" : bilanArene(m.images, tache.arene).manque; ok = !detail;
+      }
       else {
         m = lancer(v.scenario);
         if (m.erreur) detail = m.erreur.texte();
@@ -13909,6 +14822,59 @@ function projetPourCellule(projet) {
     var rates = resultats.filter(function (r) { return !r.ok; });
     var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
     return { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+  }
+  /**
+   * Bilan d'une mission dans l'arène. Le décor porte un rôle : { x, y, i, r: "mur" (interdit) | "cristal" (à ramasser) | "but" (à occuper à la fin) }.
+   * Un déplacement en ligne droite passe par toutes les cases intermédiaires. Rend { pris: [indices des cristaux, dans l'ordre], manque }.
+   */
+  function bilanArene(images, arene) {
+    var decor = arene.decor || [], l = arene.largeur || 10, h = arene.hauteur || 6, pris = [], manque = "", avant = {}, fin = images.length ? images[images.length - 1].o : [];
+    function passer(o, x, y) {
+      if (!manque && (x < 0 || y < 0 || x >= l || y >= h)) manque = o.n + " sort de l'arène (" + x + " ; " + y + ")";
+      decor.forEach(function (d, i) { if (d.x !== x || d.y !== y) return; if (d.r === "mur" && !manque) manque = o.n + " percute " + d.i + " en (" + x + " ; " + y + ")"; if (d.r === "cristal" && pris.indexOf(i) < 0) pris.push(i); });
+    }
+    images.forEach(function (im) {
+      im.o.forEach(function (o) {
+        var a = avant[o.id] || o, n = Math.max(Math.abs(o.x - a.x), Math.abs(o.y - a.y)), droit = o.x === a.x || o.y === a.y;
+        for (var i = droit && n ? 1 : n; i <= n; i++) passer(o, n && droit ? a.x + (o.x - a.x) / n * i : o.x, n && droit ? a.y + (o.y - a.y) / n * i : o.y);
+        avant[o.id] = o;
+      });
+    });
+    var reste = decor.filter(function (d, i) { return d.r === "cristal" && pris.indexOf(i) < 0; });
+    if (!manque && reste.length) manque = "il reste " + reste.length + " objet" + (reste.length > 1 ? "s" : "") + " à ramasser " + reste[0].i;
+    decor.forEach(function (d) { if (!manque && d.r === "but" && !fin.some(function (o) { return o.x === d.x && o.y === d.y; })) manque = "personne n'est sur " + d.i + " en (" + d.x + " ; " + d.y + ") à la fin"; });
+    return { pris: pris, manque: manque };
+  }
+  var ACCES = { "public": "public", "private": "privé (private)", "protected": "protected" };
+  /** Compare une classe de l'élève à la description attendue ; rend "" si tout convient, sinon ce qui manque. */
+  function verifierClasse(v, m) {
+    var k = m.reg.types[v.nom], d = "", noms = Object.keys(m.reg.types), p;
+    if (!k) { p = proche(v.nom, noms); return "il n'y a pas de " + (v.genre === "interface" ? "interface" : v.genre === "enum" ? "enum" : "classe") + " « " + v.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); }
+    if (k.genre !== (v.genre || "class")) return "« " + v.nom + " » doit être une " + (v.genre || "class");
+    if (v.abstraite !== undefined && k.abs !== v.abstraite) return "la classe " + v.nom + (v.abstraite ? " doit être abstraite" : " ne doit pas être abstraite");
+    if (v.parent !== undefined && (k.parent ? k.parent.nom : k.exc || "") !== v.parent) return v.parent ? v.nom + " doit hériter de " + v.parent : v.nom + " ne doit pas avoir de classe mère";
+    (v.interfaces || []).forEach(function (i) { if (!d && !derive(k, i)) d = v.nom + " doit respecter l'interface " + i; });
+    (v.valeurs || []).forEach(function (n) { if (!d && k.valeurs[n] === undefined) d = "il manque la valeur « " + n + " » dans " + v.nom; });
+    (v.membres || []).forEach(function (a) {
+      if (d) return;
+      var x, ps = a.params && a.params.join(", ");
+      if (a.g === "constructeur") {
+        x = k.ctors.filter(function (c) { return !c.auto && (!a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps); })[0];
+        if (!x) { d = k.ctors[0] && !k.ctors[0].auto ? "il faut un constructeur " + v.nom + "(" + ps + ")" : "il manque le constructeur de " + v.nom + (a.params ? " (" + ps + ")" : ""); return; }
+      } else if (a.g === "methode") {
+        var l = k.methodes[a.nom] || []; x = l.filter(function (c) { return !a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps; })[0];
+        if (!x) { p = proche(a.nom, Object.keys(k.methodes)); d = l.length ? "les paramètres de " + a.nom + " ne conviennent pas : (" + ps + ") attendu" : "il manque la méthode « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+      } else {
+        x = a.g === "champ" ? k.champs[a.nom] : a.g === "propriete" ? k.props[a.nom] : k.champs[a.nom] || k.props[a.nom];
+        if (!x) { p = proche(a.nom, Object.keys(k.champs).concat(Object.keys(k.props))); d = a.g === "propriete" && k.champs[a.nom] ? "« " + a.nom + " » doit être une propriété (avec { get; … })" : a.g === "champ" && k.props[a.nom] ? "« " + a.nom + " » doit être un simple attribut, pas une propriété" : "il manque " + (a.g === "propriete" ? "la propriété" : "l'attribut") + " « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+        if (a.ecriture && !d) { var w = x.genre === "champ" ? x.acces : x.set ? x.set.acces : "aucune"; if (w !== a.ecriture) { d = "« " + a.nom + " » : " + (a.ecriture === "aucune" ? "il ne faut pas de set" : a.ecriture === "private" ? "le set doit être privé (private set)" : "il faut un set public"); return; } }
+      }
+      var nom = a.g === "constructeur" ? "le constructeur" : "« " + a.nom + " »";
+      if (a.t && x.t !== a.t) d = nom + " doit être de type " + a.t + " (il est de type " + x.t + ")";
+      else if (a.acces && x.acces !== a.acces) d = nom + " doit être " + ACCES[a.acces];
+      else if (a.stat !== undefined && !!x.stat !== a.stat) d = nom + (a.stat ? " doit être static" : " ne doit pas être static");
+    });
+    return d;
   }
   function verifierFonction(v, lancer, prem, opts) {
     var memeNom = prem.methodes.filter(function (x) { return x.nom === v.nom; }), detail = "";
@@ -13939,9 +14905,22 @@ function projetPourCellule(projet) {
     return { ok: ok, detail: detail };
   }
 
+  /** Diagramme de classes d'un programme compilé avec l'option « objets ». */
+  function diagramme(m) {
+    REG = m.reg;
+    return (m.types || []).map(function (k) {
+      if (k.genre === "enum") return { nom: k.nom, genre: "enum", valeurs: Object.keys(k.valeurs), attributs: [], methodes: [], liens: [] };
+      var ms = []; k.ctors.forEach(function (x) { if (!x.auto) ms.push(x); }); Object.keys(k.methodes).forEach(function (n) { ms = ms.concat(k.methodes[n]); });
+      var liens = []; k.attributs.forEach(function (a) { var t = a.t.replace(/\[.*$/, ""), g = generique(a.t), n = g ? g.a[g.a.length - 1] : t; if (REG.types[n] && REG.types[n].genre !== "enum" && n !== k.nom) liens.push({ vers: n, nom: a.nom, plusieurs: !!g || estTab(a.t) }); });
+      return { nom: k.nom, genre: k.genre, abs: k.abs, stat: k.stat, parent: k.parent ? k.parent.nom : k.exc, ifaces: k.ifaces.map(function (i) { return i.nom; }), liens: liens,
+        attributs: Object.keys(k.champs).map(function (n) { return k.champs[n]; }).concat(Object.keys(k.props).map(function (n) { return k.props[n]; })).map(function (a) { return { nom: a.nom, t: a.t, acces: a.acces, stat: a.stat, prop: a.genre === "prop", lecture: a.genre === "prop" && (!a.set || a.set.acces === "private") }; }),
+        methodes: ms.map(function (x) { return { nom: x.nom, ctor: !!x.ctor, t: x.t, params: x.params.map(function (p) { return p.nom + " : " + p.t; }), acces: x.acces, stat: x.stat, abs: !!x.abs, virt: !!(x.mods && (x.mods["virtual"] || x.mods["override"])) }; }) };
+    });
+  }
+
   var AstroCsharp = {
-    Machine: Machine, executer: executer, verifier: verifier,
-    structure: function (code) { return new Machine(code).compte; },
+    Machine: Machine, bilanArene: bilanArene, diagramme: diagramme, executer: executer, verifier: verifier,
+    structure: function (code, options) { return new Machine(code, options).compte; },
     COULEURS: COULEURS,
   };
   root.AstroCsharp = AstroCsharp;
@@ -13978,7 +14957,10 @@ function projetPourCellule(projet) {
  *
  * Activité « reseau » : { depart: réseau de départ, palette: [types ajoutables], verifs: [vérification] }   réponse : réseau
  *   vérification : { type, message, garde? } ; types : ping, joignables, appareils, relie, etoile, cablesCorrects, ipDans,
- *   config, ipUniques, dhcp, nomResolu, maille, liensActifs.
+ *   config, ipUniques, dhcp, nomResolu, maille, liensActifs, portsCoupes, mdpAdmin, vlanPort, exclue.
+ *   Mission budget : medailles { or, argent } = coûts maximum (crédits) du matériel ajouté et des câbles (au mètre).
+ *
+ * Mini-jeux corrigés ici aussi (bits, rj45, chemin, tableau) : voir noterJeu.
  */
 (function (root) {
   "use strict";
@@ -14037,6 +15019,7 @@ function projetPourCellule(projet) {
     c = c && typeof c === "object" ? c : {};
     if (HOTES[type]) {
       var h = { mode: c.mode === "dhcp" ? "dhcp" : "statique", ip: texte(c.ip, 20), masque: texte(c.masque, 20), passerelle: texte(c.passerelle, 20), dns: texte(c.dns, 20) };
+      if (c.carte === "off") h.carte = "off"; // carte réseau désactivée (panne classique)
       if (type === "serveur") {
         if (c.dhcp && typeof c.dhcp === "object") h.dhcp = nettoyerDhcp(c.dhcp);
         h.annuaire = tableau(c.annuaire).slice(0, 20).map(function (e) { return { nom: texte(e && e.nom, 60).toLowerCase().trim(), ip: texte(e && e.ip, 20) }; }).filter(function (e) { return e.nom; });
@@ -14053,9 +15036,44 @@ function projetPourCellule(projet) {
       if (c.dhcp && typeof c.dhcp === "object") r.dhcp = nettoyerDhcp(c.dhcp);
       return r;
     }
+    if (type === "switch") {
+      // Commutateur administrable : VLAN de chaque port (1 par défaut) ou « trunk » (transporte tous les VLAN),
+      // ports désactivés, mot de passe d'administration, noms des VLAN.
+      var sw = {};
+      if (c.vlan && typeof c.vlan === "object") {
+        var v = {};
+        PORTS["switch"].forEach(function (p) {
+          var x = c.vlan[p];
+          if (x === "trunk") v[p] = "trunk";
+          else if (x !== undefined && x !== null && x !== "") { var n = Math.floor(Number(x)); if (n >= 1 && n <= 4094 && n !== 1) v[p] = n; }
+        });
+        if (Object.keys(v).length) sw.vlan = v;
+      }
+      var coupes = tableau(c.coupes).filter(function (p, k, a) { return PORTS["switch"].indexOf(p) >= 0 && a.indexOf(p) === k; });
+      if (coupes.length) sw.coupes = coupes;
+      if (c.mdp) sw.mdp = texte(c.mdp, 40);
+      if (c.nomsVlan && typeof c.nomsVlan === "object") {
+        var nv = {};
+        Object.keys(c.nomsVlan).slice(0, 10).forEach(function (k) { var n = Math.floor(Number(k)); if (n >= 1 && n <= 4094) nv[n] = texte(c.nomsVlan[k], 20); });
+        if (Object.keys(nv).length) sw.nomsVlan = nv;
+      }
+      return sw;
+    }
     return {};
   }
-  function nettoyerDhcp(d) { return { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) }; }
+  function nettoyerDhcp(d) {
+    var x = { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) };
+    // Exclusions : adresses de l'étendue que le serveur ne distribue jamais (serveurs, imprimantes à adresse fixe) : « 192.168.1.10 » ou « 192.168.1.10-192.168.1.20 »
+    var ex = tableau(d.exclusions).slice(0, 6).map(function (e) { return texte(e, 40).replace(/\s+/g, ""); }).filter(Boolean);
+    if (ex.length) x.exclusions = ex;
+    return x;
+  }
+  function exclu(d, n) {
+    return tableau(d.exclusions).some(function (e) {
+      var morceaux = String(e).split("-"), a = ipVersNombre(morceaux[0]), b = morceaux[1] ? ipVersNombre(morceaux[1]) : a;
+      return a !== null && b !== null && n >= a && n <= b;
+    });
+  }
 
   /** Réseau propre (taille bornée, ports choisis, câbles impossibles retirés). */
   function nettoyer(etat) {
@@ -14101,6 +15119,8 @@ function projetPourCellule(projet) {
   function cableCorrect(r, c) {
     var A = trouverAppareil(r, c.a), B = trouverAppareil(r, c.b);
     if (!A || !B) return { ok: false, raison: "appareil manquant" };
+    var coupe = portCoupe(A, c.pa) ? [A, c.pa] : portCoupe(B, c.pb) ? [B, c.pb] : null;
+    if (coupe) return { ok: false, raison: "le port " + coupe[1] + " de " + coupe[0].nom + " est désactivé" };
     if (c.type === "wifi") return { ok: true };
     if (c.type === "fibre") {
       var eq = function (t) { return t === "switch" || t === "routeur"; };
@@ -14118,18 +15138,92 @@ function projetPourCellule(projet) {
     return null;
   }
 
-  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » reliée → numéro de segment. */
+  function portCoupe(a, p) { return !!a && a.type === "switch" && tableau(a.cfg && a.cfg.coupes).indexOf(p) >= 0; }
+  /** VLAN d'un port de switch : un nombre (1 par défaut) ou « trunk ». */
+  function vlanDe(a, p) { var v = a && a.type === "switch" && a.cfg && a.cfg.vlan ? a.cfg.vlan[p] : undefined; return v === "trunk" ? "trunk" : v ? Number(v) : 1; }
+  function vlansDu(r) {
+    var vs = { 1: 1 };
+    r.appareils.forEach(function (a) { if (a.type === "switch" && a.cfg.vlan) Object.keys(a.cfg.vlan).forEach(function (p) { if (a.cfg.vlan[p] !== "trunk") vs[a.cfg.vlan[p]] = 1; }); });
+    return Object.keys(vs).map(Number);
+  }
+  /**
+   * Graphe de niveau 2 : nœuds « id:port » (et, pour un switch, « id:v10 » = le VLAN 10 dans ce switch, « id:p8#10 » = le
+   * VLAN 10 sur un port trunk). Arêtes : câbles en état de marche + liaisons internes des switchs, hubs et points d'accès.
+   */
+  function grapheNiveau2(r, sauf) {
+    var aretes = [], vlans = null, parId = {};
+    r.appareils.forEach(function (a) { parId[a.id] = a; });
+    function lier(x, y) { aretes.push([x, y]); }
+    function trunk(id, p) { var a = parId[id]; return a && a.type === "switch" && vlanDe(a, p) === "trunk"; }
+    r.appareils.forEach(function (a) {
+      if (!NIVEAU2[a.type] || a.id === sauf) return;
+      var ps = PORTS[a.type];
+      if (a.type === "switch") {
+        vlans = vlans || vlansDu(r);
+        ps.forEach(function (p) {
+          if (portCoupe(a, p)) return;
+          var v = vlanDe(a, p);
+          if (v === "trunk") vlans.forEach(function (x) { lier(a.id + ":" + p + "#" + x, a.id + ":v" + x); });
+          else lier(a.id + ":" + p, a.id + ":v" + v);
+        });
+      } else for (var i = 1; i < ps.length; i++) lier(a.id + ":" + ps[i], a.id + ":" + ps[0]);
+    });
+    r.cables.forEach(function (c) {
+      if (!cableCorrect(r, c).ok) return;
+      var ta = trunk(c.a, c.pa), tb = trunk(c.b, c.pb);
+      if (ta && tb) { vlans = vlans || vlansDu(r); vlans.forEach(function (x) { lier(c.a + ":" + c.pa + "#" + x, c.b + ":" + c.pb + "#" + x); }); }
+      else if (ta) lier(c.a + ":" + c.pa + "#1", c.b + ":" + c.pb);
+      else if (tb) lier(c.a + ":" + c.pa, c.b + ":" + c.pb + "#1");
+      else lier(c.a + ":" + c.pa, c.b + ":" + c.pb);
+    });
+    return aretes;
+  }
+  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » → numéro de segment (les VLAN séparent). */
   function segments(r) {
     var parent = {};
-    function cle(id, p) { return id + ":" + p; }
-    function racine(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function racine(x) { if (!(x in parent)) parent[x] = x; while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
     function unir(x, y) { parent[racine(x)] = racine(y); }
-    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { parent[cle(a.id, p)] = cle(a.id, p); }); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 1; i < ps.length; i++) unir(cle(a.id, ps[i]), cle(a.id, ps[0])); } });
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) unir(cle(c.a, c.pa), cle(c.b, c.pb)); });
+    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { racine(a.id + ":" + p); }); });
+    grapheNiveau2(r).forEach(function (e) { unir(e[0], e[1]); });
     var seg = {};
     Object.keys(parent).forEach(function (k) { seg[k] = racine(k); });
     return seg;
+  }
+  /** Table de commutation d'un switch (une fois que chaque appareil a parlé) : [{ appareil, mac, port, vlan }]. */
+  function tableCommutation(r, swId) {
+    var S = trouverAppareil(r, swId);
+    if (!S || S.type !== "switch") return [];
+    var voisins = {};
+    grapheNiveau2(r, S.id).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
+    var lignes = [], connus = {};
+    var hotes = {};
+    interfaces(r).forEach(function (i) { hotes[i.appareil + ":" + i.port] = i; });
+    var relies = portsRelies(r);
+    PORTS["switch"].forEach(function (p) {
+      var c = relies[S.id + ":" + p];
+      if (!c || portCoupe(S, p)) return;
+      var v = vlanDe(S, p);
+      var autre = c.a === S.id && c.pa === p ? c.b + ":" + c.pb : c.a + ":" + c.pa;
+      var departs = v === "trunk" ? vlansDu(r).map(function (x) { return { cle: grapheTrunkCote(r, c, S.id, x), vlan: x }; }) : [{ cle: autre, vlan: v }];
+      departs.forEach(function (d) {
+        var vu = {}, file = [d.cle];
+        vu[d.cle] = 1;
+        while (file.length) {
+          var x = file.shift();
+          if (hotes[x] && !connus[x]) {
+            connus[x] = 1;
+            lignes.push({ appareil: x.split(":")[0], mac: adresseMac(x.split(":")[0]), port: p, vlan: d.vlan });
+          }
+          (voisins[x] || []).forEach(function (y) { if (!vu[y] && y.split(":")[0] !== S.id) { vu[y] = 1; file.push(y); } });
+        }
+      });
+    });
+    return lignes.sort(function (a, b) { return PORTS["switch"].indexOf(a.port) - PORTS["switch"].indexOf(b.port) || (a.appareil < b.appareil ? -1 : 1); });
+  }
+  function grapheTrunkCote(r, c, swId, v) {
+    var autreId = c.a === swId ? c.b : c.a, autrePort = c.a === swId ? c.pb : c.pa;
+    var A = trouverAppareil(r, autreId);
+    return A && A.type === "switch" && vlanDe(A, autrePort) === "trunk" ? autreId + ":" + autrePort + "#" + v : v === 1 ? autreId + ":" + autrePort : "-";
   }
   function portsRelies(r) {
     var p = {};
@@ -14146,7 +15240,7 @@ function projetPourCellule(projet) {
       if (HOTES[a.type]) {
         var port = a.type === "portable" ? (relies[a.id + ":wifi0"] ? "wifi0" : "eth0") : "eth0";
         var c = a.cfg;
-        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port], seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
+        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port] && c.carte !== "off", carteOff: c.carte === "off", seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
         if (c.mode === "dhcp") hotesDhcp.push(i);
         else { i.ip = ipVersNombre(c.ip); i.bits = bitsMasque(c.masque); i.passerelle = ipVersNombre(c.passerelle); i.dns = ipVersNombre(c.dns); if (i.ip === null || i.bits === null) i.ip = null; }
         res.push(i);
@@ -14168,13 +15262,13 @@ function projetPourCellule(projet) {
       var debut = ipVersNombre(d.debut), fin = ipVersNombre(d.fin), b = bitsMasque(d.masque);
       if (debut === null || fin === null || b === null || fin < debut) return;
       var segs = res.filter(function (i) { return i.appareil === a.id && i.ip !== null && i.relie && (a.type !== "routeur" || memeReseau(i.ip, debut, i.bits)); }).map(function (i) { return i.seg; });
-      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id });
+      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id, d: d });
     });
     hotesDhcp.sort(function (x, y) { return x.appareil < y.appareil ? -1 : 1; });
     hotesDhcp.forEach(function (i) {
       var f = i.relie ? fournisseurs.filter(function (x) { return x.seg === i.seg; })[0] : null;
       if (f) {
-        while (f.suivant <= f.fin && res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; })) f.suivant++;
+        while (f.suivant <= f.fin && (exclu(f.d, f.suivant) || res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; }))) f.suivant++;
         if (f.suivant <= f.fin) { i.ip = f.suivant++; i.bits = f.bits; i.passerelle = f.passerelle; i.dns = f.dns; i.dhcp = f.par; return; }
       }
       // Pas de serveur DHCP joignable : adresse automatique privée (169.254.x.y), comme un vrai ordinateur
@@ -14192,9 +15286,7 @@ function projetPourCellule(projet) {
   function cheminNiveau2(r, deId, dePort, versId, versPort) {
     var depart = deId + ":" + dePort, but = versId + ":" + versPort;
     var voisins = {};
-    function lier(x, y) { (voisins[x] = voisins[x] || []).push(y); (voisins[y] = voisins[y] || []).push(x); }
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) lier(c.a + ":" + c.pa, c.b + ":" + c.pb); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) lier(a.id + ":" + ps[i], a.id + ":" + ps[j]); } });
+    grapheNiveau2(r).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
     var prec = {}, file = [depart];
     prec[depart] = null;
     while (file.length) {
@@ -14342,7 +15434,7 @@ function projetPourCellule(projet) {
     var r = propre(etat), a = trouverAppareil(r, id), i = a && interfaceHote(r, a.id);
     if (!a || !HOTES[a.type]) return { lignes: ["Commande disponible sur un PC, un portable ou un serveur."] };
     var l = ["Configuration IP", "", "Carte " + (i.port === "wifi0" ? "réseau sans fil Wi-Fi" : "Ethernet") + " :"];
-    if (!i.relie) { l.push("  Statut du média. . . . : Média déconnecté"); return { lignes: l }; }
+    if (!i.relie) { l.push("  Statut du média. . . . : " + (i.carteOff ? "Carte réseau désactivée" : "Média déconnecté")); return { lignes: l }; }
     if (tout) l.push("  DHCP activé. . . . . . : " + (a.cfg.mode === "dhcp" ? "Oui" : "Non"));
     if (i.ip === null) { l.push("  (aucune adresse IP valide)"); return { lignes: l }; }
     l.push("  Adresse IPv4 . . . . . : " + nombreVersIp(i.ip) + (i.apipa ? " (adresse automatique, aucun serveur DHCP trouvé)" : ""));
@@ -14441,9 +15533,152 @@ function projetPourCellule(projet) {
         return its.filter(function (z) { return z.ip !== null; }).every(function (z) { var k = z.ip; if (vues[k]) return false; vues[k] = 1; return true; });
       }
       case "dhcp": A = trouverAppareil(r, v.appareil); i = A && interfaceHote(r, A.id); return !!i && !!i.dhcp;
+      case "portsCoupes": { // ports libres du switch désactivés (sécurité : personne ne s'y branche en douce)
+        A = trouverAppareil(r, v.appareil);
+        if (!A || A.type !== "switch") return false;
+        var utilises = {};
+        r.cables.forEach(function (c) { if (c.a === A.id) utilises[c.pa] = 1; if (c.b === A.id) utilises[c.pb] = 1; });
+        return PORTS["switch"].every(function (p) { return utilises[p] || portCoupe(A, p); });
+      }
+      case "mdpAdmin": { A = trouverAppareil(r, v.appareil); var m = A && A.cfg && A.cfg.mdp || ""; return m.length >= (v.min || 8) && /[0-9]/.test(m) && /[a-zA-Z]/.test(m) && !/^(admin|password|motdepasse|123)/i.test(m); }
+      case "vlanPort": { A = trouverAppareil(r, v.appareil); return !!A && A.type === "switch" && String(vlanDe(A, v.port)) === String(v.vlan); }
+      case "exclue": { // l'adresse ne sera jamais distribuée par le serveur DHCP
+        A = trouverAppareil(r, v.appareil); var dd = A && A.cfg && A.cfg.dhcp, nn = ipVersNombre(v.ip);
+        if (!dd || nn === null) return false;
+        var de = ipVersNombre(dd.debut), fi = ipVersNombre(dd.fin);
+        return de === null || fi === null || nn < de || nn > fi || exclu(dd, nn);
+      }
       case "nomResolu": A = trouverAppareil(r, v.de); i = A && interfaceHote(r, A.id); return !!i && i.ip !== null && resoudre(r, i, v.nom).ok;
     }
     return false;
+  }
+
+
+  // ================================================================================== budget et médailles
+  // Mission budget : le matériel ajouté coûte des crédits, les câbles se paient au mètre (le plan fait 50 m de large).
+  // Placer un switch au bon endroit fait donc baisser la facture : médaille d'or, d'argent ou de bronze.
+  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150 };
+  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0 };
+  function longueur(r, c) {
+    var a = trouverAppareil(r, c.a), b = trouverAppareil(r, c.b);
+    if (!a || !b) return 0;
+    var dx = (a.x - b.x) * 0.5, dy = (a.y - b.y) * 0.28;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function factureDe(etat) {
+    var r = propre(etat), cout = 0;
+    r.appareils.forEach(function (a) { cout += PRIX[a.type] || 0; });
+    r.cables.forEach(function (c) { cout += Math.ceil(longueur(r, c)) * (PRIX_METRE[c.type] || 0); });
+    return cout;
+  }
+  /** Coût de ce que l'élève a ajouté ou tiré (en crédits) par rapport au réseau de départ. */
+  function cout(t, etat) { return Math.max(0, factureDe(etat) - factureDe(t.depart || {})); }
+  /** Médaille d'une mission budget réussie : t.medailles = { or: coût maxi, argent: coût maxi } ; sinon bronze. */
+  function medailleBudget(t, etat) {
+    var c = cout(t, etat), m = t.medailles || {};
+    return { cout: c, medaille: c <= m.or ? "or" : c <= m.argent ? "argent" : "bronze" };
+  }
+
+  // ================================================================================== mini-jeux du réseau
+  // bits    : { cibles: [172, "/26", …], n: 8, et: [[a, b]] }   réponse : ["10101100", …] (une serrure par cible ; « et » : a ET b)
+  // rj45    : { extremites: ["T568B", "T568A"] }          réponse : [[8 couleurs], [8 couleurs]]
+  // chemin  : { noeuds: [{ id, nom, x, y }], liens: [[a, b, coût]], de, vers, pannes: [[a, b]] }   réponse : [ids]
+  // tableau : { colonnes, lignes: [[cellule]], solution: [[réponses]] } ; cellule : texte fixe, null (à écrire)
+  //           ou { choix: [...] } (liste) ; réponse : [[textes]]
+  var COULEURS = { bo: "blanc-orange", o: "orange", bv: "blanc-vert", b: "bleu", bb: "blanc-bleu", v: "vert", bm: "blanc-marron", m: "marron" };
+  var NORMES = { T568B: ["bo", "o", "bv", "b", "bb", "v", "bm", "m"], T568A: ["bv", "v", "bo", "b", "bb", "o", "bm", "m"] };
+  function valeurCible(c, n) {
+    if (typeof c === "string" && c.charAt(0) === "/") { var k = Number(c.slice(1)), s = ""; for (var i = 0; i < n; i++) s += i < k ? "1" : "0"; return s; }
+    return binaire(Number(c), n);
+  }
+  function plusCourt(t, chemin) {
+    // Dijkstra sur le graphe (liens en panne retirés) : coût du meilleur chemin de t.de à t.vers
+    var enPanne = function (a, b) { return tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); };
+    var dist = {}, fait = {}, prec = {};
+    tableau(t.noeuds).forEach(function (n) { dist[n.id] = Infinity; });
+    dist[t.de] = 0;
+    for (;;) {
+      var u = null;
+      Object.keys(dist).forEach(function (k) { if (!fait[k] && dist[k] < Infinity && (u === null || dist[k] < dist[u])) u = k; });
+      if (u === null) break;
+      fait[u] = true;
+      tableau(t.liens).forEach(function (l) {
+        if (enPanne(l[0], l[1])) return;
+        var w = l[0] === u ? l[1] : l[1] === u ? l[0] : null;
+        if (w !== null && dist[u] + (Number(l[2]) || 1) < dist[w]) { dist[w] = dist[u] + (Number(l[2]) || 1); prec[w] = u; }
+      });
+    }
+    if (chemin) { var c = [], k = t.vers; if (dist[k] === Infinity) return []; while (k !== undefined) { c.unshift(k); k = prec[k]; } return c; }
+    return dist[t.vers];
+  }
+  function lienEntre(t, a, b) {
+    var enPanne = tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); });
+    if (enPanne) return null;
+    return tableau(t.liens).filter(function (l) { return (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a); })[0] || null;
+  }
+  /** Coût d'un chemin (ou un message s'il n'est pas valable). */
+  function evaluerChemin(t, chemin) {
+    var c = tableau(chemin);
+    if (!c.length) return { erreur: "Tu n'as encore choisi aucun chemin." };
+    if (c[0] !== t.de) return { erreur: "Le chemin doit partir de " + nomNoeud(t, t.de) + "." };
+    var total = 0;
+    for (var k = 1; k < c.length; k++) {
+      if (c.indexOf(c[k]) !== k) return { erreur: "Le paquet repasse par " + nomNoeud(t, c[k]) + " : il tourne en rond." };
+      var l = lienEntre(t, c[k - 1], c[k]);
+      if (!l) return { erreur: "Pas de liaison en état de marche entre " + nomNoeud(t, c[k - 1]) + " et " + nomNoeud(t, c[k]) + "." };
+      total += Number(l[2]) || 1;
+    }
+    if (c[c.length - 1] !== t.vers) return { erreur: "Le chemin n'arrive pas encore à " + nomNoeud(t, t.vers) + "." };
+    return { cout: total };
+  }
+  function nomNoeud(t, id) { var n = tableau(t.noeuds).filter(function (x) { return x.id === id; })[0]; return n ? n.nom || n.id : String(id); }
+  function normaliserCase(v) { return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, "").replace(/[’']/g, "'").replace(/,/g, "."); }
+
+  /** Correction d'un mini-jeu : { total, bons, rates: [textes], message? }. */
+  function noterJeu(t, rep, detail) {
+    var out = { total: 0, bons: 0, rates: [] };
+    if (t.type === "bits") {
+      var n = Number(t.n) || 8;
+      tableau(t.cibles).forEach(function (c, k) {
+        out.total++;
+        var donne = String(tableau(rep)[k] == null ? "" : tableau(rep)[k]);
+        var attendu = t.et && t.et[k] ? binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : valeurCible(c, n);
+        if (donne === attendu) out.bons++; else out.rates.push("serrure " + (k + 1) + (detail ? " (" + c + ")" : ""));
+      });
+    } else if (t.type === "rj45") {
+      tableau(t.extremites).forEach(function (norme, k) {
+        var attendu = NORMES[norme] || [], donne = tableau(tableau(rep)[k]), faux = 0;
+        attendu.forEach(function (x, b) { out.total++; if (donne[b] === x) out.bons++; else faux++; });
+        if (faux) out.rates.push((tableau(t.extremites).length > 1 ? "prise " + (k + 1) + " : " : "") + faux + " fil" + (faux > 1 ? "s" : "") + " mal placé" + (faux > 1 ? "s" : ""));
+      });
+    } else if (t.type === "chemin") {
+      var e = evaluerChemin(t, rep), best = plusCourt(t);
+      out.total = 2;
+      if (e.erreur) { out.message = e.erreur; out.rates.push(e.erreur); }
+      else if (e.cout > best) { out.bons = 1; out.message = "Ton chemin arrive bien, mais il coûte " + e.cout + " : il existe un chemin plus court" + (detail ? " (coût " + best + ")" : "") + "."; out.rates.push(out.message); }
+      else out.bons = 2;
+      out.cout = e.cout;
+    } else if (t.type === "tableau") {
+      var sol = tableau(t.solution);
+      tableau(t.lignes).forEach(function (ligne, i) {
+        tableau(ligne).forEach(function (cel, j) {
+          var s = tableau(sol[i])[j];
+          if (s === null || s === undefined || (typeof cel === "string")) return;
+          out.total++;
+          var donne = normaliserCase(tableau(tableau(rep)[i])[j]);
+          var ok = !!donne && (tableau(s).length ? tableau(s) : [s]).some(function (x) { return normaliserCase(x) === donne; });
+          if (ok) out.bons++; else out.rates.push((t.lignes[i][0] && typeof t.lignes[i][0] === "string" ? "« " + t.lignes[i][0] + " »" : "ligne " + (i + 1)) + ", " + (tableau(t.colonnes)[j] || "colonne " + (j + 1)));
+        });
+      });
+    }
+    return out;
+  }
+  function nettoyerJeu(t, v) {
+    if (t.type === "chemin") return tableau(v).slice(0, 40).map(function (x) { return texte(x, 20); });
+    if (t.type === "rj45") return tableau(v).slice(0, 2).map(function (x) { return tableau(x).slice(0, 8).map(function (c) { return COULEURS[c] ? c : null; }); });
+    if (t.type === "bits") return tableau(v).slice(0, 12).map(function (x) { return String(x == null ? "" : x).replace(/[^01]/g, "").slice(0, 32); });
+    if (t.type === "tableau") return tableau(v).slice(0, 30).map(function (l) { return tableau(l).slice(0, 10).map(function (x) { return texte(x, 60); }); });
+    return null;
   }
 
   /** Correction d'une activité « reseau » : { vide, resultats: [{ ok, garde, message }] } */
@@ -14466,6 +15701,9 @@ function projetPourCellule(projet) {
     resoudreNom: function (etat, id, nom) { var r = propre(etat), i = interfaceHote(r, id); return i ? resoudre(r, i, nom) : { ok: false }; },
     ipVersNombre: ipVersNombre, nombreVersIp: nombreVersIp, bitsMasque: bitsMasque, masqueTexte: masqueTexte, reseauDe: reseauDe, diffusionDe: diffusionDe,
     nbHotes: nbHotes, lireCidr: lireCidr, classePrivee: classePrivee, binaire: binaire, ipBinaire: ipBinaire,
+    tableCommutation: function (etat, id) { return tableCommutation(propre(etat), id); }, vlanDe: vlanDe,
+    cout: cout, facture: factureDe, medailleBudget: medailleBudget, PRIX: PRIX, PRIX_METRE: PRIX_METRE, longueur: function (etat, c) { return longueur(propre(etat), c); },
+    noterJeu: noterJeu, nettoyerJeu: nettoyerJeu, plusCourt: plusCourt, meilleurChemin: function (t) { return plusCourt(t, true); }, evaluerChemin: evaluerChemin, valeurCible: valeurCible, COULEURS: COULEURS, NORMES: NORMES,
     PORTS: PORTS, NOMS_TYPES: NOMS_TYPES, NOMS_CABLES: NOMS_CABLES, HOTES: HOTES, liste: liste,
   };
   root.AstroReseau = AstroReseau;
@@ -32709,6 +33947,132 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "res-02-e1": {
   "titre": "Reconnaître les topologies",
   "module": "res-02",
@@ -33049,6 +34413,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -33494,6 +35106,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -33700,6 +35523,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -34075,6 +36125,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -34820,6 +37107,4836 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e1": {
+  "titre": "L'usine à robots",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Robot doit avoir Nom (string) et Energie (int), publics.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Energie",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un robot neuf doit avoir 100 d'énergie.",
+      "code": "Robot r = new Robot(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Robot\n{\n    // les attributs ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « R2 : 80 % » puis « Bip : 35 % ».",
+      "attendu": [
+       "R2 : 80 %",
+       "Bip : 35 %"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Fabrique deux robots avec new.",
+      "contient": "new:Robot",
+      "min": 2,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Ton programme doit garder la classe Robot et ses attributs.",
+      "contient": "attribut",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// fabrique a et b ici\n\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Classe",
+     "Objet (instance)",
+     "Instancier",
+     "Attribut"
+    ],
+    "droite": [
+     "Le moule : le plan de fabrication",
+     "Une gaufre sortie du moule",
+     "Fabriquer avec new",
+     "Une information que chaque gaufre possède"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\nRobot c = a;\nRobot d = b;\nRobot e = null;</code></pre>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Impératif",
+     "Orienté objet"
+    ],
+    "elements": [
+     "string nom1, nom2, nom3;",
+     "robot.Avancer();",
+     "« Quelles étapes, dans quel ordre ? »",
+     "« Quels objets participent ? »",
+     "new Vaisseau()",
+     "Une suite de fonctions et de variables séparées"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e2": {
+  "titre": "L'arène : premiers pilotages",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.Nom = \"R2\";\n// change X et Y\n\n\nclass Robot\n{\n    public string Nom = \"?\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.X = 3;      // il glisse jusqu'à la colonne 3\n// à toi : descends, puis va à droite…\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois objets, donc trois new.",
+      "contient": "new:Robot",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot();\na.X = 1;\na.Y = 1;\n// il manque deux robots\n\n\nclass Robot\n{\n    public string Nom = \"robot\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un programme ne peut avoir qu'un robot",
+     "b = a ne fabrique rien : a et b visent le même robot",
+     "Il faut écrire X avant Y",
+     "b n'a pas de nom"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;\na.X = 2;\nb.X = 5;</code></pre>"
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "instance"
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-02-e1": {
+  "titre": "Le tamagotchi de la station",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il manque la méthode publique Manger(), sans paramètre.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Manger",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après deux repas, l'énergie doit passer de 50 à 70.",
+      "code": "Alien a = new Alien(); a.Manger(); a.Manger(); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "70"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Alien z = new Alien();\nz.Nom = \"Zog\";\nz.Manger();\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public string Nom;\n    public int Energie = 50;\n\n    // la méthode Manger ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 d'énergie, 20 minutes de jeu doivent laisser 10.",
+      "code": "Alien a = new Alien(); a.Jouer(20); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "10"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "30 minutes coûtent 60 : l'alien doit refuser et garder 50.",
+      "code": "Alien a = new Alien(); a.Jouer(30); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "Trop fatigué !",
+       "50"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "25 minutes coûtent exactement 50 : c'est encore possible.",
+      "code": "Alien a = new Alien(); a.Jouer(25); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Alien z = new Alien();\nz.Jouer(10);\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Jouer ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Humeur() doit renvoyer un string.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Humeur",
+        "params": [],
+        "t": "string",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 60 d'énergie, il faut « heureux ».",
+      "code": "Alien a = new Alien(); a.Energie = 60; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "heureux"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 59 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 59; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 20 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 20; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 5 d'énergie, il faut « endormi ».",
+      "code": "Alien a = new Alien(); a.Energie = 5; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "endormi"
+      ]
+     }
+    ],
+    "points": 5,
+    "depart": "Alien z = new Alien();\nConsole.WriteLine(z.Humeur());\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Humeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Après Renommer(\"Zog\"), le nom doit être Zog.",
+      "code": "Alien a = new Alien(); a.Renommer(\"Zog\"); Console.WriteLine(a.Nom);",
+      "attendu": [
+       "Zog"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde le paramètre Nom et utilise this.",
+      "contient": "this",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Alien z = new Alien();\nz.Renommer(\"Zog\");\nConsole.WriteLine(z.Nom);\n\nclass Alien\n{\n    public string Nom = \"sans nom\";\n\n    public void Renommer(string Nom)\n    {\n        Nom = Nom;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "z.Energie",
+     "z.Manger();",
+     "string h = z.Humeur();",
+     "this.Energie"
+    ],
+    "droite": [
+     "Lit un attribut",
+     "Demande une action",
+     "Pose une question et garde la réponse",
+     "L'énergie de l'objet lui-même"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-02-e2": {
+  "titre": "L'arène : la course aux cristaux",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Un des quatre mouvements va dans le mauvais sens.",
+      "code": "Robot r = new Robot(); r.X = 5; r.Y = 5; r.Droite(2); r.Haut(3); r.Gauche(1); r.Bas(1); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "6 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(3);\n// la suite du trajet ici\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n\n    public void Droite(int n) { X += n; }\n    public void Gauche(int n) { }\n    public void Bas(int n) { }\n    public void Haut(int n) { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Patrouille(3) doit écrire trois fois « bip » et avancer de 3.",
+      "code": "Robot r = new Robot(); r.Patrouille(3); Console.WriteLine(r.X);",
+      "attendu": [
+       "bip",
+       "bip",
+       "bip",
+       "3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle dans Patrouille.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Patrouille(6);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y = 1;\n\n    public void Patrouille(int n)\n    {\n        // une case à la fois\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "L'énergie n'est pas gérée comme demandé.",
+      "code": "Robot r = new Robot(); r.Droite(4); r.Bas(3); Console.WriteLine($\"{r.X} {r.Y} {r.Energie}\"); r.Bas(4); Console.WriteLine($\"{r.Y} {r.Energie}\"); r.Recharger(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "4 3 30",
+       "3 30",
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(7);\nr.Bas(4);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public int Energie = 100;\n\n    public void Droite(int n)\n    {\n        X += n;\n    }\n\n    public void Bas(int n)\n    {\n        Y += n;\n    }\n\n    public void Recharger() { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2 puis 5",
+     "5 puis 5",
+     "7 puis 7",
+     "2 puis 7"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Droite(2);\nb.Droite(5);\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e1": {
+  "titre": "Le chantier naval",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Vaisseau(string, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Vaisseau(\"Titan\", 900) doit donner le nom Titan et la coque 900.",
+      "code": "Vaisseau v = new Vaisseau(\"Titan\", 900); Console.WriteLine($\"{v.Nom} {v.Coque}\");",
+      "attendu": [
+       "Titan 900"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau v = new Vaisseau(\"Aurora\", 500);\nConsole.WriteLine($\"{v.Nom} : coque {v.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    // le constructeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Bouclier(int).",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Bouclier(40) doit donner une force de 40.",
+      "code": "Bouclier b = new Bouclier(40); Console.WriteLine(b.Force);",
+      "attendu": [
+       "40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Bouclier b = new Bouclier(40);\nConsole.WriteLine(b.Force);\n\nclass Bouclier\n{\n    public int Force;\n\n    public void bouclier(int force)\n    {\n        force = Force;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Les deux constructeurs doivent marcher.",
+      "code": "Drone a = new Drone(\"Zip\"); Drone b = new Drone(\"Zap\", 30); Console.WriteLine($\"{a.Nom} {a.Batterie} {b.Nom} {b.Batterie}\");",
+      "attendu": [
+       "Zip 100 Zap 30"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le second constructeur doit appeler le premier avec : this(…).",
+      "contient": "constructeur-this",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Drone\n{\n    public string Nom;\n    public int Batterie;\n\n    public Drone(string nom, int batterie)\n    {\n        Nom = nom;\n        Batterie = batterie;\n    }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Valable",
+     "Refusé ou inutile"
+    ],
+    "elements": [
+     "public Robot() { }",
+     "public void Robot() { }",
+     "public Robot(string nom) { Nom = nom; }",
+     "public robot(int x) { X = x; }",
+     "public Robot(int x, int y) { X = x; Y = y; }"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "new Capsule(3)",
+     "new Capsule(0)",
+     "Aucune",
+     "new Capsule()"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Capsule\n{\n    public int Places;\n    public Capsule(int places)\n    {\n        Places = places;\n    }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e2": {
+  "titre": "L'arène : la formation",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur Vaisseau(string, int, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois vaisseaux.",
+      "contient": "new:Vaisseau",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau a = new Vaisseau(\"Alpha\", 1, 2);\n// Bravo et Charlie\n\n\nclass Vaisseau\n{\n    public string Nom;\n    public int X;\n    public int Y;\n\n    // le constructeur ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 7,
+     "hauteur": 4,
+     "roles": {
+      "Vaisseau": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Mine une seule fois, dans une boucle.",
+      "contient": "new:Mine",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// ta boucle ici\n\n\nclass Mine\n{\n    public int X;\n    public int Y;\n    public Mine(int x, int y)\n    {\n        X = x;\n        Y = y;\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 6,
+     "roles": {
+      "Mine": {
+       "icone": "💣"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "i": "⭕",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "Il faut une sonde en x = 0, une en x = 4 et une en x = 6."
+     },
+     {
+      "type": "test",
+      "message": "new Sonde(8) doit donner X = 8, Y = 4 et Code = S-8.",
+      "code": "Sonde s = new Sonde(8); Console.WriteLine($\"{s.X} {s.Y} {s.Code}\");",
+      "attendu": [
+       "8 4 S-8"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Sonde a = new Sonde(0);\nSonde b = new Sonde(4);\nSonde c = new Sonde(6);\n\nclass Sonde\n{\n    public int X;\n    public int Y;\n    public string Code;\n\n    public Sonde(int x)\n    {\n        // calcule les trois attributs\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Sonde": {
+       "icone": "🛰️",
+       "nom": "Code"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Les attributs sont remplis",
+     "Un objet vide est créé en mémoire",
+     "La variable reçoit la référence",
+     "Le constructeur reçoit les valeurs"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e1": {
+  "titre": "Braquage au coffre-fort",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Cambriolage réussi : credits est encore accessible de l'extérieur !",
+      "code": "Coffre c = new Coffre(); c.credits = 999999;",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Il faut credits (privé), Deposer(int) et GetCredits().",
+      "nom": "Coffre",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "credits",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "methode",
+        "nom": "Deposer",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "GetCredits",
+        "params": [],
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après Deposer(50) et Deposer(-900), il doit rester 550.",
+      "code": "Coffre c = new Coffre(); c.Deposer(50); c.Deposer(-900); Console.WriteLine(c.GetCredits());",
+      "attendu": [
+       "550"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre();\nc.Deposer(50);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    public int credits = 500;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Le code secret ne doit pas être lisible de l'extérieur : l'attribut code doit exister et être privé.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.code);",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un mauvais essai puis le bon code : il faut False, puis True.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.Ouvrir(\"0000\")); Console.WriteLine(c.Ouvrir(\"1234\"));",
+      "attendu": [
+       "False",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après 3 essais ratés, le coffre doit rester bloqué.",
+      "code": "Coffre c = new Coffre(\"77\"); c.Ouvrir(\"1\"); c.Ouvrir(\"2\"); c.Ouvrir(\"3\"); Console.WriteLine(c.Ouvrir(\"77\"));",
+      "attendu": [
+       "False"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre(\"1234\");\nConsole.WriteLine(c.Ouvrir(\"0000\"));\nConsole.WriteLine(c.Ouvrir(\"1234\"));\n\nclass Coffre\n{\n    private string code;\n    private int rates = 0;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "public",
+     "private"
+    ],
+    "elements": [
+     "ChoisirBoisson()",
+     "l'argent dans la caisse",
+     "InsererPiece()",
+     "OuvrirLaTrappe() : méthode d'aide",
+     "le nombre de canettes restantes",
+     "AnnulerAchat()"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "public",
+     "private",
+     "protected",
+     "(rien d'écrit)"
+    ],
+    "droite": [
+     "Tout le monde",
+     "Seulement la classe elle-même",
+     "La classe et celles qui en dérivent",
+     "Privé, par défaut, pour un membre de classe"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "c.Monter();",
+     "new Cabine();",
+     "c.niveau = 3;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Cabine\n{\n    int niveau = 0;\n    public void Monter() { niveau++; }\n}\n\nCabine c = new Cabine();</code></pre>"
+   }
+  ]
+ },
+ "poo-04-e2": {
+  "titre": "Boucliers et propriétés",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Les trois propriétés n'ont pas la bonne forme.",
+      "nom": "Joueur",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Pseudo",
+        "t": "string",
+        "ecriture": "public"
+       },
+       {
+        "g": "propriete",
+        "nom": "Score",
+        "t": "int",
+        "ecriture": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Id",
+        "t": "int",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Un tricheur a pu écrire dans Score !",
+      "code": "Joueur j = new Joueur(1); j.Score = 9999;",
+      "erreurs": [
+       "CS0272",
+       "CS0200",
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le joueur n'a pas les bonnes valeurs après deux Marquer.",
+      "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
+      "attendu": [
+       "7 Nova 42"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Joueur j = new Joueur(7);\nj.Pseudo = \"Nova\";\nj.Marquer(30);\nConsole.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");\n\nclass Joueur\n{\n    public int Id;\n    public string Pseudo;\n    public int Score;\n\n    public Joueur(int id)\n    {\n        Id = id;\n    }\n\n    public void Marquer(int points)\n    {\n        Score += points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'attribut privé energie et la propriété Energie.",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "energie",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 60 doit donner 60.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 60; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "60"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 250 doit donner 100.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 250; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "100"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = -5 doit donner 0.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = -5; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "Bouclier b = new Bouclier();\nb.Energie = 250;\nConsole.WriteLine(b.Energie);\n\nclass Bouclier\n{\n    private int energie = 50;\n\n    // la propriété Energie ici (tape propfull)\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Surface et EstCarre doivent être des propriétés sans set.",
+      "nom": "Rectangle",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Surface",
+        "t": "double",
+        "ecriture": "aucune"
+       },
+       {
+        "g": "propriete",
+        "nom": "EstCarre",
+        "t": "bool",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Surface et EstCarre doivent suivre les changements de taille.",
+      "code": "Rectangle r = new Rectangle(); r.Largeur = 3; r.Hauteur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\"); r.Largeur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\");",
+      "attendu": [
+       "7,5 False",
+       "6,25 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Rectangle\n{\n    public double Largeur { get; set; }\n    public double Hauteur { get; set; }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le tir de trop doit lancer InvalidOperationException, sans changer le nombre de torpilles.",
+      "code": "Canon c = new Canon(1); c.Tirer(); try { c.Tirer(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); } Console.WriteLine(c.Torpilles);",
+      "attendu": [
+       "Plus de torpilles",
+       "0"
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme principal doit afficher le message de l'exception.",
+      "attendu": [
+       "Plus de torpilles"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise try et catch.",
+      "contient": "try",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Canon c = new Canon(2);\nfor (int i = 0; i < 3; i++) c.Tirer();\n\nclass Canon\n{\n    public int Torpilles { get; private set; }\n\n    public Canon(int torpilles)\n    {\n        Torpilles = torpilles;\n    }\n\n    public void Tirer()\n    {\n        Torpilles--;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "{ get; set; }",
+     "{ get; private set; }",
+     "{ get; }",
+     "=> Largeur * Hauteur"
+    ],
+    "droite": [
+     "Libre : lire et écrire",
+     "Le score : lu partout, changé par la classe",
+     "Le numéro de série, fixé à la naissance",
+     "Une valeur calculée"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e3": {
+  "titre": "L'arène : le champ de force",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "X doit rester entre 0 et 7, Y entre 0 et 4.",
+      "code": "Robot r = new Robot(); r.X = 50; r.Y = 50; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = -3; r.Y = -3; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = 5; r.Y = 2; Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "7 4",
+       "0 0",
+       "5 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.X += 20;\nr.Y += 20;\nr.X -= 50;\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    private int x;\n    private int y;\n\n    public int X\n    {\n        get { return x; }\n        set { x = value; }\n    }\n\n    public int Y\n    {\n        get { return y; }\n        set { y = value; }\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 0,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot commence à 75 : Subir(30) puis Subir(90) doit donner 45, puis 0.",
+      "code": "Robot r = new Robot(\"A\", 0); r.Subir(30); Console.WriteLine(r.Energie); r.Subir(90); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "45",
+       "0"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Energie doit être une propriété avec private set.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "private"
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le duel n'a pas la bonne fin.",
+      "attendu": [
+       "Bip gagne avec 25 %"
+      ],
+      "contient": true
+     }
+    ],
+    "points": 3,
+    "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": []
+    }
+   }
+  ]
+ },
+ "poo-05-e1": {
+  "titre": "L'agence des architectes",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Attribut",
+     "Méthode",
+     "Contrôle"
+    ],
+    "elements": [
+     "stock",
+     "insérer une pièce",
+     "jamais sous zéro",
+     "recette",
+     "choisir une boisson"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Titre, Auteur, Nom",
+     "Bibliotheque, Livre, Membre",
+     "Emprunter, Prêter, Rendre",
+     "Livre1, Livre2, Livre3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au diagramme.",
+      "nom": "Ascenseur",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "etageMax",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "attribut",
+        "nom": "Etage",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Monter",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Descendre",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "L'ascenseur doit rester entre 0 et l'étage maximum.",
+      "code": "Ascenseur a = new Ascenseur(2); a.Descendre(); Console.WriteLine(a.Etage); a.Monter(); a.Monter(); a.Monter(); Console.WriteLine(a.Etage); a.Descendre(); Console.WriteLine(a.Etage);",
+      "attendu": [
+       "0",
+       "2",
+       "1"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Ascenseur\n{\n    \n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i>etageMax : int</li><li class='public'><i>+</i>Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Ascenseur(etageMax : int)</li><li class='public'><i>+</i>Monter() : void</li><li class='public'><i>+</i>Descendre() : void</li></ul></div></div>"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "−pv : int",
+     "+Soigner(n : int) : void",
+     "+EstKo() : bool",
+     "+Heros(nom : string)"
+    ],
+    "droite": [
+     "Un attribut privé",
+     "Une méthode publique qui ne renvoie rien",
+     "Une méthode qui répond par vrai ou faux",
+     "Le constructeur"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i>pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Soigner(n : int) : void</li><li class='public'><i>+</i>EstKo() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Conseillé",
+     "À éviter"
+    ],
+    "elements": [
+     "class Voiture",
+     "class lesVoitures",
+     "public void Demarrer()",
+     "public void truc2()",
+     "private int vitesse;",
+     "private int x1b;"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-05-e2": {
+  "titre": "Cahier des charges : le portique",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Portique ne suit pas le cahier des charges.",
+      "nom": "Portique",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Passer",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Reinitialiser",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Passages",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Passages ne doit pas être modifiable de l'extérieur.",
+      "code": "Portique p = new Portique(\"A\", 2); p.Passages = 50;",
+      "erreurs": [
+       "CS0200",
+       "CS0272"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec une limite de 2, le comptage n'est pas correct.",
+      "code": "Portique p = new Portique(\"Hall\", 2); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passages); p.Reinitialiser(); Console.WriteLine(p.Passages); Console.WriteLine(p.Passer());",
+      "attendu": [
+       "True",
+       "True",
+       "False",
+       "2",
+       "0",
+       "True"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// D'abord, imagine le diagramme. Puis écris la classe.\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans abonnement : 4 h coûtent 20 €, 10 h coûtent 40 €.",
+      "code": "Parking p = new Parking(); Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(10));",
+      "attendu": [
+       "20",
+       "40"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un abonnement : 4 h coûtent 17 €, 0 h coûte 0 €.",
+      "code": "Parking p = new Parking(); p.EstAbonne = true; Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(0));",
+      "attendu": [
+       "17",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Parking\n{\n    public bool EstAbonne { get; set; }\n\n    public double Facture(int heures)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire la classe",
+     "Lire le cahier des charges",
+     "Tester chaque méthode",
+     "Dessiner le diagramme",
+     "Repérer les classes, attributs et méthodes"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "// on ajoute 1 à i",
+     "// ceci est une méthode",
+     "// Coûte 2 % par km : limite donnée par le constructeur du drone",
+     "// variable"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-06-e1": {
+  "titre": "Le recensement des robots",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Une par objet",
+     "static : une pour la classe"
+    ],
+    "elements": [
+     "Le nom du robot",
+     "Le nombre total de robots fabriqués",
+     "La vie maximale autorisée pour tous",
+     "L'énergie restante",
+     "Le record du jeu",
+     "La position"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Nombre doit être static et public ; Numero ne doit pas être static.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nombre",
+        "t": "int",
+        "stat": true,
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Numero",
+        "t": "int",
+        "stat": false,
+        "acces": "public",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Trois robots doivent avoir les numéros 1, 2 et 3.",
+      "code": "Robot a = new Robot(); Robot b = new Robot(); Robot c = new Robot(); Console.WriteLine($\"{a.Numero} {b.Numero} {c.Numero} {Robot.Nombre}\");",
+      "attendu": [
+       "1 2 3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot a = new Robot();\nRobot b = new Robot();\nConsole.WriteLine($\"{a.Numero} {b.Numero} {Robot.Nombre}\");\n\nclass Robot\n{\n    \n    public Robot()\n    {\n        \n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Borner doit être une méthode static publique.",
+      "nom": "Outils",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Borner",
+        "params": [
+         "int",
+         "int",
+         "int"
+        ],
+        "t": "int",
+        "acces": "public",
+        "stat": true
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Borner(150, 0, 100) doit donner 100, Borner(-8, 0, 100) doit donner 0.",
+      "code": "Console.WriteLine(Outils.Borner(150, 0, 100)); Console.WriteLine(Outils.Borner(-8, 0, 100)); Console.WriteLine(Outils.Borner(42, 0, 100));",
+      "attendu": [
+       "100",
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Console.WriteLine(Outils.Borner(150, 0, 100));\n\nstatic class Outils\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il manque un point-virgule",
+     "static est interdit dans une classe",
+     "Une méthode static n'a pas d'objet : quelle énergie ?",
+     "Energie doit être un double"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Jeu a = new Jeu();\nJeu b = new Jeu();\na.Marquer(10);\nb.Marquer(20);\nConsole.WriteLine(Jeu.Total);\n\nclass Jeu\n{\n    public static int Total = 0;\n    public void Marquer(int n) { Total += n; }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-06-e2": {
+  "titre": "Le feu du spatioport",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut une enum Couleur avec Vert, Orange et Rouge.",
+      "nom": "Couleur",
+      "genre": "enum",
+      "valeurs": [
+       "Vert",
+       "Orange",
+       "Rouge"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le feu doit passer par Rouge, Vert, Orange, puis recommencer.",
+      "code": "Feu f = new Feu(); for (int i = 0; i < 5; i++) { Console.Write(f.Couleur + \" \"); f.Suivant(); }",
+      "attendu": [
+       "Rouge Vert Orange Rouge Vert"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Feu f = new Feu();\nfor (int i = 0; i < 4; i++)\n{\n    Console.WriteLine(f.Couleur);\n    f.Suivant();\n}\n\n// l'énumération et la classe ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Une des quatre directions n'est pas bonne.",
+      "code": "Robot r = new Robot(); r.X = 3; r.Y = 3; r.Cap = Direction.Nord; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Ouest; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Sud; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Est; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "3 2",
+       "2 2",
+       "2 3",
+       "3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Avancer();\n// la suite du pilotage\n\n\nenum Direction { Nord, Est, Sud, Ouest }\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public Direction Cap = Direction.Est;\n\n    public void Avancer()\n    {\n        // un switch sur Cap\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2",
+     "Niveau.Haut",
+     "\"Haut\"",
+     "Haut"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Une faute de frappe est repérée par le compilateur",
+     "Elle s'affiche en couleur",
+     "Un texte ne peut pas être comparé",
+     "Elle accepte n'importe quelle valeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-07-e1": {
+  "titre": "Le hangar sans fin",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 2 objets : corde, carte ».",
+      "attendu": [
+       "2 objets : corde, carte"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise Add.",
+      "contient": "appel:List.Add",
+      "min": 3,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre d'objets doit venir de Count.",
+      "contient": "Count",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Une soute vide pèse 0 ; avec 12 et 30, il faut 42.",
+      "code": "List<Caisse> s = new List<Caisse>(); Console.WriteLine(Soute.Masse(s)); s.Add(new Caisse(12)); s.Add(new Caisse(30)); Console.WriteLine(Soute.Masse(s));",
+      "attendu": [
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "List<Caisse> soute = new List<Caisse> { new Caisse(12), new Caisse(30) };\nConsole.WriteLine(Soute.Masse(soute));\n\nclass Caisse\n{\n    public int Kilos { get; }\n    public Caisse(int kilos) { Kilos = kilos; }\n}\n\nstatic class Soute\n{\n    public static int Masse(List<Caisse> soute)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec A (10), B (90) et C (40) : le plus rapide est B, C va à 40, Z n'existe pas.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"A\", 10)); f.Ajouter(new Vaisseau(\"B\", 90)); f.Ajouter(new Vaisseau(\"C\", 40)); Console.WriteLine(f.PlusRapide().Nom); Console.WriteLine(f.Trouver(\"C\").Vitesse); Console.WriteLine(f.Trouver(\"Z\") == null);",
+      "attendu": [
+       "B",
+       "40",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un seul vaisseau à l'arrêt, c'est lui le plus rapide.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"Seul\", 0)); Console.WriteLine(f.PlusRapide().Nom);",
+      "attendu": [
+       "Seul"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Flotte f = new Flotte();\nf.Ajouter(new Vaisseau(\"Aurora\", 40));\nf.Ajouter(new Vaisseau(\"Puce\", 90));\nConsole.WriteLine(f.PlusRapide().Nom);\n\nclass Vaisseau\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Vaisseau(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n}\n\nclass Flotte\n{\n    private List<Vaisseau> vaisseaux = new List<Vaisseau>();\n\n    // Ajouter, Trouver et PlusRapide ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "l.Add(x)",
+     "l.RemoveAt(0)",
+     "l.Count",
+     "l[l.Count - 1]",
+     "l.Clear()"
+    ],
+    "droite": [
+     "Ajoute à la fin",
+     "Retire le premier",
+     "Le nombre d'éléments",
+     "Le dernier élément",
+     "Vide la liste"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>List&lt;Jeton&gt; l = new List&lt;Jeton&gt;();\nJeton j = new Jeton();\nl.Add(j);\nl.Add(j);\nl[0].Valeur = 5;\nConsole.WriteLine(l[1].Valeur);\n\nclass Jeton { public int Valeur; }</code></pre>"
+   }
+  ]
+ },
+ "poo-07-e2": {
+  "titre": "L'arène : l'invasion",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Utilise foreach pour les faire descendre.",
+      "contient": "foreach",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Alien une seule fois, dans une boucle.",
+      "contient": "new:Alien",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> armada = new List<Alien>();\n\n\nclass Alien\n{\n    public int X { get; private set; }\n    public int Y { get; private set; }\n    public Alien(int x, int y) { X = x; Y = y; }\n    public void Descendre(int n) { Y += n; }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Alien": {
+       "icone": "👾"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 8,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Après le tir, il doit rester 2 aliens.",
+      "attendu": [
+       "Restants : 2"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Deux épaves côte à côte : l'une des deux a échappé au nettoyage.",
+      "code": "List<Alien> l = new List<Alien> { new Alien(0, 0), new Alien(1, 0), new Alien(2, 9), new Alien(3, 0) }; Regles.NettoyerEpaves(l); Console.WriteLine($\"{l.Count} {l[0].X}\");",
+      "attendu": [
+       "1 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "List<Alien> l = new List<Alien> { new Alien(1, 100), new Alien(3, 40), new Alien(4, 20), new Alien(6, 70) };\nforeach (Alien a in l) a.Toucher(40);\nRegles.NettoyerEpaves(l);\n// affiche le nombre de survivants\n\n\nclass Alien\n{\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Vie { get; private set; }\n    public Alien(int x, int vie) { X = x; Vie = vie; }\n    public void Toucher(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nstatic class Regles\n{\n    public static void NettoyerEpaves(List<Alien> l)\n    {\n        // de la fin vers le début\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Remove n'existe pas",
+     "Il faut écrire l.Count()",
+     "Rien : ce code est correct",
+     "On modifie la liste pendant qu'un foreach la parcourt"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-08-e1": {
+  "titre": "L'équipage",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 litres : un voyage de 300 km est possible (il reste 20), le deuxième non.",
+      "code": "Reservoir r = new Reservoir(50); Vaisseau v = new Vaisseau(r); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres);",
+      "attendu": [
+       "True",
+       "20",
+       "False",
+       "20"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le réservoir du vaisseau doit être privé.",
+      "contient": "attribut-private",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau(new Reservoir(50));\nConsole.WriteLine(v.Voyager(300));\n\nclass Reservoir\n{\n    public int Litres { get; private set; }\n    public Reservoir(int litres) { Litres = litres; }\n    public bool Consommer(int n)\n    {\n        if (n > Litres) return false;\n        Litres -= n;\n        return true;\n    }\n}\n\nclass Vaisseau\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot détruit ne doit plus attaquer ; chacun utilise sa propre Force.",
+      "code": "Robot a = new Robot(\"A\", 60); Robot b = new Robot(\"B\", 25); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\"); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\");",
+      "attendu": [
+       "75 40",
+       "75 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot(\"Zed\", 60);\nRobot b = new Robot(\"Bip\", 25);\na.Attaquer(b);\nb.Attaquer(a);\na.Attaquer(b);\nConsole.WriteLine($\"{a.Nom} {a.Vie}, {b.Nom} {b.Vie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Force { get; }\n    public int Vie { get; private set; } = 100;\n    public int X { get; }\n    public int Y { get; } = 1;\n    public Robot(string nom, int force) { Nom = nom; Force = force; X = force / 10; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n\n    // Attaquer ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans pilote, puis avec Zoé, les deux messages doivent être corrects.",
+      "code": "Vaisseau v = new Vaisseau(); v.Saluer(); v.Pilote = new Pilote(\"Zoé\"); v.Saluer();",
+      "attendu": [
+       "Vaisseau sans pilote",
+       "Commandant de bord : Zoé"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau();\nv.Saluer();\n\nclass Pilote\n{\n    public string Nom { get; }\n    public Pilote(string nom) { Nom = nom; }\n}\n\nclass Vaisseau\n{\n    public Pilote Pilote { get; set; }\n\n    public void Saluer()\n    {\n        Console.WriteLine($\"Commandant de bord : {Pilote.Nom}\");\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, « a un » ou « a des »",
+     "Non"
+    ],
+    "elements": [
+     "Vaisseau et Moteur",
+     "Classe d'école et Élève",
+     "Chat et Animal",
+     "Commande et Article",
+     "Pizza et Nourriture"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le nombre 0",
+     "Un texte vide",
+     "Aucun objet au bout de la référence",
+     "Une erreur de compilation"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-08-e2": {
+  "titre": "Le marché galactique",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Il faut 12 fer, 1 or et 0 bois.",
+      "code": "Inventaire i = new Inventaire(); i.Ajouter(\"fer\", 5); i.Ajouter(\"or\", 1); i.Ajouter(\"fer\", 7); Console.WriteLine($\"{i.Quantite(\"fer\")} {i.Quantite(\"or\")} {i.Quantite(\"bois\")}\");",
+      "attendu": [
+       "12 1 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Inventaire i = new Inventaire();\ni.Ajouter(\"fer\", 5);\ni.Ajouter(\"fer\", 7);\nConsole.WriteLine(i.Quantite(\"fer\"));\n\nclass Inventaire\n{\n    private Dictionary<string, int> stock = new Dictionary<string, int>();\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 100 crédits : casque (70) oui, cape (50) non, gourde (30) oui.",
+      "code": "Marche m = new Marche(); Joueur j = new Joueur(100); Console.WriteLine(m.Vendre(j, new Article(\"casque\", 70))); Console.WriteLine(m.Vendre(j, new Article(\"cape\", 50))); Console.WriteLine(m.Vendre(j, new Article(\"gourde\", 30))); Console.WriteLine($\"{j.Credits} {j.Sac.Count} {j.Sac[1].Nom}\");",
+      "attendu": [
+       "True",
+       "False",
+       "True",
+       "0 2 gourde"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Marche m = new Marche();\nJoueur j = new Joueur(100);\nConsole.WriteLine(m.Vendre(j, new Article(\"casque\", 70)));\n\nclass Article\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public Article(string nom, int prix) { Nom = nom; Prix = prix; }\n}\n\nclass Joueur\n{\n    public int Credits { get; private set; }\n    public List<Article> Sac { get; } = new List<Article>();\n    public Joueur(int credits) { Credits = credits; }\n    public bool Payer(int prix)\n    {\n        if (prix > Credits) return false;\n        Credits -= prix;\n        return true;\n    }\n}\n\nclass Marche\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "List",
+     "Dictionary"
+    ],
+    "elements": [
+     "Les étapes d'un voyage, dans l'ordre",
+     "Retrouver un élève par son matricule",
+     "La file d'attente du manège",
+     "Le prix de chaque boisson, par son nom"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "a appelle Subir sur b",
+     "On revient dans Attaquer, puis dans le programme principal",
+     "Le programme principal appelle Attaquer sur a",
+     "La vie de b baisse"
+    ],
+    "ordre": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-09-e1": {
+  "titre": "Brigade anti-bogues",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Deux bonus doivent donner 20 points.",
+      "code": "Score s = new Score(); s.Bonus(); s.Bonus(); Console.WriteLine(s.Points);",
+      "attendu": [
+       "20"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Score s = new Score();\ns.Bonus();\ns.Bonus();\nConsole.WriteLine(s.Points);\n\nclass Score\n{\n    public int Points { get; private set; }\n\n    public void Bonus()\n    {\n        int Points = 0;\n        Points += 10;\n        this.Points = Points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Salon 10, cuisine 50 ».",
+      "attendu": [
+       "Salon 10, cuisine 50"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux objets.",
+      "contient": "new:Enceinte",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Enceinte salon = new Enceinte();\nEnceinte cuisine = salon;\nsalon.Volume = 10;\nConsole.WriteLine($\"Salon {salon.Volume}, cuisine {cuisine.Volume}\");\n\nclass Enceinte\n{\n    public int Volume { get; set; } = 50;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 20 et 31 ans, la moyenne est 25,5.",
+      "code": "Equipage e = new Equipage(); e.Ajouter(20); e.Ajouter(31); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "25,5"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Sans membre, la moyenne doit être 0.",
+      "code": "Equipage e = new Equipage(); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Equipage e = new Equipage();\ne.Ajouter(20);\ne.Ajouter(31);\nConsole.WriteLine(e.Moyenne());\n\nclass Equipage\n{\n    private List<int> ages;\n\n    public void Ajouter(int age)\n    {\n        ages.Add(age);\n    }\n\n    public double Moyenne()\n    {\n        int total = 0;\n        foreach (int a in ages) total += a;\n        return total / ages.Count;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilation",
+     "Exécution",
+     "Logique"
+    ],
+    "elements": [
+     "Il manque un point-virgule",
+     "NullReferenceException",
+     "La moyenne affichée est fausse",
+     "c.code est privé (CS0122)",
+     "Le dernier élève est toujours oublié"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-09-e2": {
+  "titre": "Le banc d'essai",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "5",
+     "6",
+     "18",
+     "-3"
+    ],
+    "droite": [
+     "0 €",
+     "5 €",
+     "9 €",
+     "refusé"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "7, 8, 9 et 10",
+     "5, 6, 17 et 18",
+     "30, 40, 50 et 60",
+     "Un seul : 12"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Écris au moins quatre appels à Verifier.",
+      "contient": "appel:Verifier",
+      "min": 4
+     },
+     {
+      "type": "test",
+      "message": "Un retrait négatif augmente encore le solde, ou le retrait complet est refusé.",
+      "code": "Compte c = new Compte(50); Console.WriteLine(c.Retirer(-10)); Console.WriteLine(c.Solde); Console.WriteLine(c.Retirer(50)); Console.WriteLine(c.Solde);",
+      "attendu": [
+       "False",
+       "50",
+       "True",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) && c.Solde == 30);\n// tes tests ici\n\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n\n    public bool Retirer(int montant)\n    {\n        if (montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le comportement a changé : compare avec la version de départ.",
+      "code": "Jauge j = new Jauge(); j.Soigner(30); Console.WriteLine(j.Niveau); j.Soigner(500); Console.WriteLine(j.Niveau); j.Blesser(40); Console.WriteLine(j.Niveau); j.Blesser(999); Console.WriteLine(j.Niveau); j.Fixer(-4); Console.WriteLine(j.Niveau); j.Fixer(70); Console.WriteLine(j.Niveau);",
+      "attendu": [
+       "80",
+       "100",
+       "60",
+       "0",
+       "0",
+       "70"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Math.Min ne doit être écrit qu'une seule fois.",
+      "contient": "appel:Math.Min",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Jauge\n{\n    private int niveau = 50;\n    public int Niveau { get { return niveau; } }\n\n    public void Soigner(int n)\n    {\n        niveau += n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Blesser(int n)\n    {\n        niveau -= n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Fixer(int n)\n    {\n        niveau = n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Avancer pas à pas et comparer avec l'attendu",
+     "Relancer TOUS les tests",
+     "Reproduire le problème avec le plus petit cas",
+     "Corriger",
+     "Trouver la première valeur fausse"
+    ],
+    "ordre": [
+     2,
+     0,
+     4,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-10-e1": {
+  "titre": "L'arcade : pierre, feuille, laser",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Égalité, ou victoire du premier joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Feuille)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Pierre));",
+      "attendu": [
+       "0",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Victoire du second joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Feuille));",
+      "attendu": [
+       "2",
+       "2",
+       "2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "enum Coup { Pierre, Feuille, Laser }\n\nstatic class Arbitre\n{\n    public static int Gagnant(Coup a, Coup b)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "En 3 manches, la partie s'arrête à 2 points gagnants.",
+      "code": "Partie p = new Partie(3); p.Marquer(1); Console.WriteLine(p.EstFinie()); p.Marquer(2); p.Marquer(1); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\"); p.Marquer(2); Console.WriteLine(p.Score());",
+      "attendu": [
+       "False",
+       "2 - 1 True",
+       "2 - 1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "En 5 manches, il faut 3 points.",
+      "code": "Partie p = new Partie(5); p.Marquer(2); p.Marquer(2); Console.WriteLine(p.EstFinie()); p.Marquer(2); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\");",
+      "attendu": [
+       "False",
+       "0 - 3 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Partie\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 0-2, 1-1 puis 1-0, le joueur 1 doit gagner 2 - 0 (une égalité au milieu).",
+      "attendu": [
+       "1 - 0",
+       "1 - 0",
+       "2 - 0",
+       "Joueur 1 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2-0, 2-1 puis 0-1, le joueur 2 doit gagner 2 à 1.",
+      "attendu": [
+       "0 - 1",
+       "1 - 1",
+       "1 - 2",
+       "Joueur 2 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "2",
+        "0",
+        "2",
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Lis un coup : Coup x = (Coup)int.Parse(Console.ReadLine());\n\n\nenum Coup { Pierre, Feuille, Laser }\n\n// reprends tes classes Arbitre et Partie ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour pouvoir servir aussi dans un jeu à fenêtres",
+     "Parce qu'une méthode static ne peut pas afficher",
+     "Pour aller plus vite",
+     "Parce que Console est privé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-10-e2": {
+  "titre": "Projet : le donjon stellaire",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au plan.",
+      "nom": "Heros",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Vie",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "champ",
+        "nom": "potions",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Subir",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "BoirePotion",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "La vie doit rester entre 0 et 100, et une potion rend 30.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(50); Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie); h.BoirePotion(); Console.WriteLine(h.Vie); h.Subir(500); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "80",
+       "100",
+       "0"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Il n'y a que trois potions.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(99); for (int i = 0; i < 4; i++) Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "True",
+       "True",
+       "False",
+       "91"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Heros\n{\n\n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i>Nom : string</li><li class='public'><i>+</i>Vie : int { get; private set; }</li><li class='private'><i>−</i>potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i>Heros(nom : string)</li><li class='public'><i>+</i>Subir(degats : int) : void</li><li class='public'><i>+</i>BoirePotion() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Viser doit marcher dans les quatre directions.",
+      "code": "Heros h = new Heros(); h.Viser(4, 2); Console.WriteLine($\"{h.X} {h.Y}\"); h.Viser(1, 0); Console.WriteLine($\"{h.X} {h.Y}\");",
+      "attendu": [
+       "4 2",
+       "1 0"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while dans Viser.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Heros h = new Heros();\nh.Viser(2, 0);\n// la suite du trajet\n\n\nclass Heros\n{\n    public string Nom = \"Nova\";\n    public int X { get; private set; }\n    public int Y { get; private set; }\n\n    public void Viser(int x, int y)\n    {\n        while (X < x) X++;\n        // il manque trois directions\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Heros": {
+       "icone": "🧑‍🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 4,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 1,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 4,
+       "i": "🚪",
+       "r": "but"
+      }
+     ],
+     "rythme": 130
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "L'ordre d'un tour, ou le choix des monstres vivants, n'est pas correct.",
+      "code": "Jeu j = new Jeu(); j.Monstres.Add(new Monstre(40, 5)); j.Monstres.Add(new Monstre(60, 10)); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[0].Vie} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine(j.VieHeros);",
+      "attendu": [
+       "85 0 60",
+       "75 20",
+       "65 0",
+       "65"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Jeu j = new Jeu();\nj.Monstres.Add(new Monstre(40, 5));\nj.Monstres.Add(new Monstre(60, 10));\nfor (int t = 1; t <= 3; t++)\n{\n    j.Tour();\n    Console.WriteLine($\"Tour {t} : {j.VieHeros} PV\");\n}\n\nclass Monstre\n{\n    public int Vie { get; private set; }\n    public int Force { get; }\n    public Monstre(int vie, int force) { Vie = vie; Force = force; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nclass Jeu\n{\n    public int VieHeros { get; private set; } = 100;\n    public List<Monstre> Monstres { get; } = new List<Monstre>();\n\n    public void Tour()\n    {\n        // les monstres attaquent, puis le héros\n    }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e1": {
+  "titre": "La famille des robots",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Foreur doit hériter de Robot et avoir Forer().",
+      "nom": "Foreur",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Forer",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "test",
+      "message": "Après deux forages, il doit rester 40 d'énergie.",
+      "code": "Foreur f = new Foreur(\"Dig\"); f.Forer(); f.Forer(); Console.WriteLine($\"{f.Nom} {f.Energie}\");",
+      "attendu": [
+       "Dig 40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Foreur f = new Foreur(\"Dig\");\nf.Forer();\nConsole.WriteLine($\"{f.Nom} {f.Energie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Energie { get; protected set; } = 100;\n    public Robot(string nom) { Nom = nom; }\n}\n\n// class Foreur ici\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Héritage (est un)",
+     "Composition (a un)"
+    ],
+    "elements": [
+     "Voiture et Véhicule",
+     "Voiture et Volant",
+     "Dragon et Monstre",
+     "École et Local",
+     "Triangle et Figure",
+     "Joueur et Inventaire"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Moto doit hériter de Vehicule.",
+      "nom": "Moto",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "classe",
+      "message": "Bus doit hériter de Vehicule.",
+      "nom": "Bus",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "test",
+      "message": "Les deux véhicules doivent garder le même comportement.",
+      "code": "Moto m = new Moto(\"Zip\", 90); Bus b = new Bus(\"Léo\", 50, 80); Console.WriteLine(m.Decrire()); Console.WriteLine(b.Decrire()); Console.WriteLine($\"{m.Cabrer()} {b.Places}\");",
+      "attendu": [
+       "Zip : 90 km/h",
+       "Léo : 50 km/h",
+       "Wheeling ! 80"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Moto\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Moto(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n    public string Cabrer() { return \"Wheeling !\"; }\n}\n\nclass Bus\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public int Places { get; }\n    public Bus(string nom, int vitesse, int places) { Nom = nom; Vitesse = vitesse; Places = places; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e2": {
+  "titre": "L'arène : l'évolution",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Fusee doit hériter de Robot et avoir Bondir().",
+      "nom": "Fusee",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Bondir",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "structure",
+      "message": "Une seule fusée.",
+      "contient": "new:Fusee",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Fusee f = new Fusee();\nf.Bondir();\n\n\nclass Robot\n{\n    public string Nom = \"F1\";\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public void Droite() { X++; }\n    public void Bas() { Y++; }\n}\n\n// class Fusee ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "f.Forer();",
+     "f.Parler();",
+     "f.energie = 5;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;\n    public void Parler() { Console.WriteLine(\"Bip\"); }\n}\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}\n\nForeur f = new Foreur();</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Terminé",
+     "Animal",
+     "Alien"
+    ],
+    "ordre": [
+     1,
+     2,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>new Alien();\nConsole.WriteLine(\"Terminé\");\n\nclass Animal { public Animal() { Console.WriteLine(\"Animal\"); } }\nclass Alien : Animal { public Alien() { Console.WriteLine(\"Alien\"); } }</code></pre>"
+   }
+  ]
+ },
+ "poo-12-e1": {
+  "titre": "Le bestiaire",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Baleine doit hériter d'Animal.",
+      "nom": "Baleine",
+      "parent": "Animal"
+     },
+     {
+      "type": "classe",
+      "message": "Perroquet doit hériter d'Animal.",
+      "nom": "Perroquet",
+      "parent": "Animal"
+     },
+     {
+      "type": "test",
+      "message": "Chaque animal doit pousser son propre cri, même rangé dans une List<Animal>.",
+      "code": "List<Animal> l = new List<Animal> { new Perroquet(), new Animal(), new Baleine() }; foreach (Animal a in l) Console.WriteLine(a.Cri());",
+      "attendu": [
+       "Coco",
+       "...",
+       "Ouuuh"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise override.",
+      "contient": "override",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "List<Animal> zoo = new List<Animal> { new Baleine(), new Perroquet() };\nforeach (Animal a in zoo) Console.WriteLine(a.Cri());\n\nclass Animal\n{\n    public virtual string Cri() { return \"...\"; }\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Figure doit être abstraite.",
+      "nom": "Figure",
+      "abstraite": true
+     },
+     {
+      "type": "test",
+      "message": "Un rectangle 3 × 2 a une aire de 6, un disque de rayon 1 une aire de 3,14.",
+      "code": "List<Figure> l = new List<Figure> { new Rectangle(3, 2), new Disque(1) }; foreach (Figure f in l) Console.WriteLine($\"{f.Aire():F2}\");",
+      "attendu": [
+       "6,00",
+       "3,14"
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "On ne doit pas pouvoir créer une figure tout court.",
+      "code": "Figure f = new Figure();",
+      "erreurs": [
+       "CS0144"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "virtual",
+     "override",
+     "abstract",
+     "interface",
+     "is"
+    ],
+    "droite": [
+     "« Tu peux me remplacer »",
+     "« Je remplace »",
+     "« Tu dois m'écrire »",
+     "Un contrat à respecter",
+     "Teste le vrai type"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-12-e2": {
+  "titre": "L'arène : la ménagerie",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Chaque classe remplace Bouger avec override.",
+      "contient": "override",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> l = new List<Alien> { new Marcheur(0, 0), new Plongeur(5, 0), new Fonceur(0, 2) };\nfor (int t = 0; t < 3; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nabstract class Alien\n{\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int x, int y) { X = x; Y = y; }\n    public abstract void Bouger();\n}\n\n// Marcheur, Plongeur et Fonceur ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "symbole": "Icone"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 2,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'interface ICibler.",
+      "nom": "ICibler",
+      "genre": "interface"
+     },
+     {
+      "type": "classe",
+      "message": "Drone doit respecter ICibler.",
+      "nom": "Drone",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Tourelle doit respecter ICibler.",
+      "nom": "Tourelle",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Toucher ne répond pas correctement.",
+      "code": "List<ICibler> l = new List<ICibler> { new Drone(2, 3), new Tourelle(4) }; foreach (ICibler c in l) Console.WriteLine($\"{c.Toucher(2, 3)} {c.Toucher(4, 0)} {c.Toucher(2, 0)}\");",
+      "attendu": [
+       "True False False",
+       "False True False"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "interface ICibler\n{\n\n}\n\n// Drone(int x, int y) et Tourelle(int x) ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Bip",
+     "...",
+     "Rien",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Animal a = new Robochat();\nConsole.WriteLine(a.Cri());\n\nclass Animal { public virtual string Cri() { return \"...\"; } }\nclass Robochat : Animal { public override string Cri() { return \"Bip\"; } }</code></pre>"
    }
   ]
  },
@@ -46024,7 +53141,9 @@ SERIES_CARTES.push(
   {"id": "res-bases", "app": "res", "module": "res-01", "nom": "Les bases du réseau", "icone": "🌐", "legendaire": "res-arpanet"},
   {"id": "res-topologies", "app": "res", "module": "res-02", "nom": "Topologies et supports", "icone": "🕸️", "legendaire": "res-cables-sous-marins"},
   {"id": "res-adresses", "app": "res", "module": "res-03", "nom": "Bits et adresses", "icone": "🔢", "legendaire": "res-ipv4-epuise"},
-  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"}
+  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"},
+  {"id": "res-commutation", "app": "res", "module": "res-05", "nom": "Câbles et commutation", "icone": "🔌", "legendaire": "res-ethernet"},
+  {"id": "res-vlan", "app": "res", "module": "res-07", "nom": "VLAN et administration", "icone": "🧩", "legendaire": "res-8021q"}
 );
 CARTES.push(
   { id: "res-lan", app: "res", serie: "res-bases", rarete: "commune", nom: "Le réseau local", icone: "🏠",
@@ -46122,7 +53241,369 @@ CARTES.push(
   { id: "res-web", app: "res", serie: "res-services", rarete: "legendaire", nom: "La naissance du Web", icone: "🕸️",
     theorie: "En 1989, au laboratoire européen de physique près de Genève, Tim Berners-Lee propose le Web : des pages reliées par des liens, avec HTTP et HTML. Le premier site ouvre en 1991.",
     exemple: { etapes: ["1989 : l'idée", "HTTP + HTML", "1991 : le premier site"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) }
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) },
+  { id: "res-carte-reseau", app: "res", serie: "res-commutation", rarete: "commune", nom: "La carte réseau", icone: "🪪",
+    theorie: "La carte réseau relie l'appareil au réseau. Elle a une adresse MAC gravée en usine et des réglages IP : adresse, masque, passerelle, DNS. Désactivée par erreur ? « Média déconnecté ».",
+    exemple: { etapes: ["Adresse MAC", "IP, masque, passerelle, DNS", "Activée ou désactivée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où lire l'adresse MAC et les réglages IP d'un PC ?", ["ipconfig /all", "ping", "tracert"], [0])]) },
+  { id: "res-t568b", app: "res", serie: "res-commutation", rarete: "commune", nom: "La norme T568B", icone: "🌈",
+    theorie: "Dans une prise RJ45 en T568B : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron. Les deux bouts pareils : câble droit.",
+    exemple: { etapes: ["8 fils, 4 paires", "T568B aux deux bouts", "= câble droit"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets les 4 premiers fils de la norme T568B dans l'ordre.", ["blanc-orange", "orange", "blanc-vert", "bleu"], [2, 0, 3, 1])]) },
+  { id: "res-cable-croise", app: "res", serie: "res-commutation", rarete: "peu-commune", nom: "Le câble croisé", icone: "✖️",
+    theorie: "Un bout en T568B, l'autre en T568A : les paires orange et verte sont croisées. Il relie deux appareils de la même famille : PC ↔ PC, switch ↔ switch.",
+    exemple: { etapes: ["T568B ↔ T568A", "Même famille", "PC ↔ PC, switch ↔ switch"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Droit ou croisé ?", ["Droit", "Croisé"], [["PC ↔ switch", 0], ["Switch ↔ switch", 1], ["PC ↔ PC", 1]])]) },
+  { id: "res-table-mac", app: "res", serie: "res-commutation", rarete: "rare", nom: "La table de commutation", icone: "📒",
+    theorie: "Le switch apprend l'adresse MAC de chaque expéditeur et le port où elle se trouve. Destinataire connu : un seul port. Inconnu : tous les ports sauf celui d'arrivée.",
+    exemple: { etapes: ["Il apprend l'expéditeur", "Il cherche le destinataire", "Inconnu : inondation"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le destinataire n'est pas encore dans la table. Le switch envoie la trame…", ["sur tous les ports sauf celui d'arrivée", "nulle part", "seulement au routeur"], [0])]) },
+  { id: "res-boole", app: "res", serie: "res-commutation", rarete: "epique", nom: "Le ET logique", icone: "🧮",
+    theorie: "Algèbre de Boole : 1 ET 1 = 1, sinon 0. Adresse IP ET masque = adresse du réseau. Exemple : 77 ET 192 = 64, donc 192.168.5.77/26 est dans le réseau 192.168.5.64.",
+    exemple: { etapes: ["1 ET 1 = 1", "Sinon 0", "IP ET masque = réseau"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien vaut 200 ET 240 ?", 192, "")]) },
+  { id: "res-ethernet", app: "res", serie: "res-commutation", rarete: "legendaire", nom: "La naissance d'Ethernet", icone: "⚡",
+    theorie: "Le 22 mai 1973, en Californie, Robert Metcalfe décrit dans une note un réseau local par câble : Ethernet. Cinquante ans plus tard, presque tous les réseaux câblés l'utilisent encore.",
+    exemple: { etapes: ["1973", "Une simple note", "Toujours là aujourd'hui"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("En quelle année Ethernet a-t-il été décrit pour la première fois ?", ["1973", "1995", "2007"], [0])]) },
+  { id: "res-vlan-def", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le VLAN", icone: "🧩",
+    theorie: "Un VLAN découpe un switch en plusieurs réseaux locaux séparés. Même numéro de VLAN = même réseau ; deux VLAN différents ne se parlent pas sans routeur.",
+    exemple: { etapes: ["Un numéro par port", "Même VLAN = même réseau", "Sinon : routeur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Deux PC sur le même switch, VLAN 10 et VLAN 20 : se joignent-ils sans routeur ?", ["Non", "Oui"], [0])]) },
+  { id: "res-trunk", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le port trunk", icone: "🚇",
+    theorie: "Un port trunk transporte tous les VLAN d'un switch à l'autre. Chaque trame y porte une étiquette de 4 octets avec le numéro de son VLAN.",
+    exemple: { etapes: ["Entre deux switchs", "Tous les VLAN", "Étiquette 802.1Q"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Port d'accès ou trunk ?", ["Accès", "Trunk"], [["Le port d'un PC", 0], ["Le lien entre deux étages", 1], ["Le port d'une imprimante", 0]])]) },
+  { id: "res-admin", app: "res", serie: "res-vlan", rarete: "peu-commune", nom: "Le commutateur administrable", icone: "🛠️",
+    theorie: "Il se règle par une page web ou une console : VLAN des ports, trunk, ports coupés, mot de passe, table de commutation. Un switch de base, lui, ne se règle pas.",
+    exemple: { etapes: ["VLAN et trunk", "Ports coupés", "Mot de passe"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["VLAN par port", "Séparer les services"], ["Port coupé", "Bloquer un branchement sauvage"], ["Mot de passe", "Protéger la configuration"]])]) },
+  { id: "res-ports-coupes", app: "res", serie: "res-vlan", rarete: "rare", nom: "Les ports coupés", icone: "🚫",
+    theorie: "Un port libre et actif, c'est une porte ouverte : n'importe qui peut y brancher un PC. On désactive les ports inutilisés dans l'administration du switch.",
+    exemple: { etapes: ["Port libre = porte ouverte", "On le désactive", "On le réactive au besoin"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faire des ports inutilisés d'un switch administrable ?", ["Les désactiver", "Les mettre en trunk", "Rien"], [0])]) },
+  { id: "res-vlan-routeur", app: "res", serie: "res-vlan", rarete: "epique", nom: "Relier les VLAN", icone: "🔁",
+    theorie: "Deux VLAN = deux réseaux IP. Pour qu'ils échangent, il faut un routeur avec une interface dans chaque VLAN : c'est la passerelle de ce VLAN.",
+    exemple: { etapes: ["Deux VLAN, deux réseaux", "Un routeur", "Une interface par VLAN"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel équipement permet à deux VLAN de communiquer ?", ["Un routeur", "Un hub", "Un câble croisé"], [0])]) },
+  { id: "res-8021q", app: "res", serie: "res-vlan", rarete: "legendaire", nom: "La norme des VLAN", icone: "📜",
+    theorie: "En 1998, les ingénieurs des réseaux adoptent la norme 802.1Q : une étiquette de 4 octets dans chaque trame, avec un numéro de VLAN de 1 à 4094. Les switchs de toutes les marques se comprennent enfin.",
+    exemple: { etapes: ["1998", "Étiquette de 4 octets", "VLAN 1 à 4094"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de numéros de VLAN utilisables va de 1 à 4094 ?", 4094, "")]) }
+);
+
+
+// ===== CartesPoo.gs =====
+/**
+ * CartesPoo.gs — Album de la planète « Programmation orientée objet » de la galaxie des 6e (poo).
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la galaxie des 6e.
+ */
+MODULES_TOUJOURS_OUVERTS.push("poo-01");
+
+SERIES_CARTES.push(
+  {"id": "poo-objets", "app": "poo", "module": "poo-01", "nom": "Classes et objets", "icone": "🧱", "legendaire": "poo-simula"},
+  {"id": "poo-methodes", "app": "poo", "module": "poo-02", "nom": "Les méthodes", "icone": "⚡", "legendaire": "poo-smalltalk"},
+  {"id": "poo-constructeurs", "app": "poo", "module": "poo-03", "nom": "Les constructeurs", "icone": "🏗️", "legendaire": "poo-mars"},
+  {"id": "poo-encapsulation", "app": "poo", "module": "poo-04", "nom": "Encapsulation", "icone": "🔐", "legendaire": "poo-iceberg"},
+  {"id": "poo-modeliser", "app": "poo", "module": "poo-05", "nom": "Modéliser", "icone": "📐", "legendaire": "poo-amis-uml"},
+  {"id": "poo-static", "app": "poo", "module": "poo-06", "nom": "static et enum", "icone": "🌐", "legendaire": "poo-singleton"},
+  {"id": "poo-listes", "app": "poo", "module": "poo-07", "nom": "Listes d'objets", "icone": "📚", "legendaire": "poo-files"},
+  {"id": "poo-collaborer", "app": "poo", "module": "poo-08", "nom": "Objets qui collaborent", "icone": "🤖", "legendaire": "poo-milliard"},
+  {"id": "poo-tester", "app": "poo", "module": "poo-09", "nom": "Tester et améliorer", "icone": "🧪", "legendaire": "poo-papillon"},
+  {"id": "poo-applications", "app": "poo", "module": "poo-10", "nom": "Applications complètes", "icone": "🎮", "legendaire": "poo-patrons"},
+  {"id": "poo-heritage", "app": "poo", "module": "poo-11", "nom": "Bonus : héritage", "icone": "🧬", "legendaire": "poo-object"},
+  {"id": "poo-polymorphisme", "app": "poo", "module": "poo-12", "nom": "Bonus : polymorphisme", "icone": "🎭", "legendaire": "poo-liskov"}
+);
+CARTES.push(
+  { id: "poo-moule", app: "poo", serie: "poo-objets", rarete: "commune", nom: "La classe, le moule", icone: "🧇",
+    theorie: "Une classe est un plan de fabrication : elle décrit ce que chaque objet possède et sait faire. Le moule n'est pas une gaufre : la classe n'est pas un objet.",
+    exemple: { etapes: ["class Robot { … }", "Un seul plan", "Autant d'objets qu'on veut"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Une classe, c'est…", ["un objet terminé", "un plan de fabrication", "une variable"], [1])]) },
+  { id: "poo-new", app: "poo", serie: "poo-objets", rarete: "commune", nom: "new, la fabrique", icone: "🏭",
+    theorie: "new Robot() construit un objet en mémoire. Cela s'appelle instancier, et l'objet est une instance de la classe. Pas de new, pas d'objet !",
+    exemple: { etapes: ["Robot r = new Robot();", "Instancier", "1 new = 1 objet"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Dans un programme, new Robot() est exécuté 4 fois et suivi de 2 affectations b = a. Combien de robots ?", 4, "")]) },
+  { id: "poo-attribut", app: "poo", serie: "poo-objets", rarete: "peu-commune", nom: "L'attribut", icone: "🏷️",
+    theorie: "Un attribut est une information rangée dans l'objet : nom, énergie, position. Chaque objet a ses propres valeurs. On y accède avec un point : r.Energie.",
+    exemple: { etapes: ["public int Energie = 100;", "r.Energie", "Une valeur par objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment lire l'énergie du robot r ?", ["Energie(r)", "r.Energie", "r->Energie", "Robot.r"], [1])]) },
+  { id: "poo-reference", app: "poo", serie: "poo-objets", rarete: "rare", nom: "La flèche", icone: "🏹",
+    theorie: "Une variable d'objet contient une référence : une flèche vers l'objet. Après b = a, deux flèches visent le même robot. Changer l'un, c'est changer l'autre !",
+    exemple: { etapes: ["a → #1", "b = a", "b → #1 aussi"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("a.Vie vaut 10. On écrit b = a; puis b.Vie = 3;. Que vaut a.Vie ?", 3, "")]) },
+  { id: "poo-recyclage", app: "poo", serie: "poo-objets", rarete: "epique", nom: "Le recycleur", icone: "♻️",
+    theorie: "Quand plus aucune variable ne vise un objet, C# libère sa mémoire tout seul. Ce service s'appelle le ramasse-miettes (garbage collector).",
+    exemple: { etapes: ["Plus de référence", "Objet perdu", "Mémoire récupérée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quand un objet est-il recyclé ?", ["Au bout de 10 secondes", "Quand on l'affiche", "Quand plus rien ne le référence", "Jamais"], [2])]) },
+  { id: "poo-simula", app: "poo", serie: "poo-objets", rarete: "legendaire", nom: "Le premier objet", icone: "🚢",
+    theorie: "Dans les années 1960, en Norvège, Ole-Johan Dahl et Kristen Nygaard créent Simula pour simuler des systèmes réels, comme des ports et leurs navires. Les classes et les objets sont nés là.",
+    exemple: { etapes: ["Norvège, années 1960", "Simula", "Dahl et Nygaard"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour quoi le langage Simula a-t-il été créé ?", ["Faire des sites web", "Composer de la musique", "Simuler des systèmes réels"], [2])]) },
+  { id: "poo-action", app: "poo", serie: "poo-methodes", rarete: "commune", nom: "La méthode", icone: "🎬",
+    theorie: "Une méthode est une action de l'objet, écrite dans sa classe. On l'appelle sur un objet précis : a.Avancer(3) fait bouger a, et personne d'autre.",
+    exemple: { etapes: ["public void Avancer(int n)", "a.Avancer(3);", "Seul a bouge"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("a.Avancer(3); Qui avance ?", ["L'objet a seulement", "Tous les robots", "La classe Robot"], [0])]) },
+  { id: "poo-this", app: "poo", serie: "poo-methodes", rarete: "commune", nom: "this : moi", icone: "🪞",
+    theorie: "Dans une méthode, this désigne l'objet qui a reçu l'appel. Il sert surtout quand un paramètre porte le même nom qu'un attribut : this.nom = nom;",
+    exemple: { etapes: ["this = cet objet-ci", "this.nom : l'attribut", "nom : le paramètre"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("this.vie = vie; Que désigne le vie de droite ?", ["L'attribut", "Le paramètre", "La classe"], [1])]) },
+  { id: "poo-repondre", app: "poo", serie: "poo-methodes", rarete: "peu-commune", nom: "Agir ou répondre", icone: "💬",
+    theorie: "Une méthode void agit. Une méthode avec un type renvoie une réponse avec return : bool EstVide(), string Decrire(). L'objet connaît déjà ses propres données.",
+    exemple: { etapes: ["void : une action", "bool, int… : une réponse", "return"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Action ou réponse ?", ["Action (void)", "Réponse (return)"], [["Recharger()", 0], ["EstDetruit()", 1], ["Avancer(3)", 0], ["CalculerPrix()", 1]])]) },
+  { id: "poo-regle", app: "poo", serie: "poo-methodes", rarete: "rare", nom: "Une règle, un seul endroit", icone: "📏",
+    theorie: "« Avancer coûte de l'énergie » : écrite dans la méthode, la règle s'applique à tous les robots, partout, toujours. Changer la règle ? Une seule ligne à modifier.",
+    exemple: { etapes: ["Règle dans la méthode", "Impossible à oublier", "Une ligne à changer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Avancer(n) coûte 4 par case. Un robot à 50 avance de 6 cases. Combien lui reste-t-il ?", 26, "")]) },
+  { id: "poo-chaine", app: "poo", serie: "poo-methodes", rarete: "epique", nom: "L'effet domino", icone: "🁫",
+    theorie: "Une méthode peut en appeler d'autres du même objet, sans écrire this : Patrouiller() appelle Avancer(), puis Tourner(). De petites méthodes simples s'assemblent en grandes missions.",
+    exemple: { etapes: ["Patrouiller()", "→ Avancer()", "→ Tourner()"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Patrouiller() appelle Avancer(), puis Tourner(). Remets dans l'ordre.", ["Début de Patrouiller", "Avancer", "Tourner", "Fin de Patrouiller"], [2, 0, 3, 1])]) },
+  { id: "poo-smalltalk", app: "poo", serie: "poo-methodes", rarete: "legendaire", nom: "Des messages", icone: "✉️",
+    theorie: "Dans les années 1970, l'équipe d'Alan Kay crée Smalltalk. Son idée : un programme est une société d'objets qui s'envoient des messages. Appeler une méthode, c'est envoyer un message.",
+    exemple: { etapes: ["Années 1970", "Alan Kay", "Objets + messages"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour Alan Kay, les objets…", ["se copient sans fin", "vivent dans des tableaux", "s'envoient des messages"], [2])]) },
+  { id: "poo-ctor", app: "poo", serie: "poo-constructeurs", rarete: "commune", nom: "Le constructeur", icone: "👷",
+    theorie: "Il prépare l'objet à sa naissance. Il porte exactement le nom de la classe et n'a aucun type de retour, même pas void. new l'appelle automatiquement.",
+    exemple: { etapes: ["public Robot(string nom)", "Même nom que la classe", "Pas de type de retour"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est un constructeur de la classe Robot ?", ["public Robot(string n)", "public void Robot(string n)", "public robot(string n)"], [0])]) },
+  { id: "poo-complet", app: "poo", serie: "poo-constructeurs", rarete: "commune", nom: "Naître complet", icone: "👶",
+    theorie: "Un constructeur avec paramètres oblige à donner les informations importantes : impossible de fabriquer un vaisseau sans nom. Oublier un argument donne l'erreur CS7036.",
+    exemple: { etapes: ["new Vaisseau(\"Aurora\")", "new Vaisseau() : refusé", "CS7036"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le seul constructeur est Vaisseau(string nom). Que donne new Vaisseau() ?", ["Un vaisseau sans nom", "Une erreur de compilation", "null"], [1])]) },
+  { id: "poo-defaut", app: "poo", serie: "poo-constructeurs", rarete: "peu-commune", nom: "Le cadeau qui disparaît", icone: "🎁",
+    theorie: "Une classe sans constructeur en reçoit un, vide et gratuit. Dès que tu écris le tien, le gratuit disparaît. Pour garder les deux façons de créer, écris les deux.",
+    exemple: { etapes: ["Aucun écrit : un gratuit", "Un écrit : plus de gratuit"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une classe contient 2 constructeurs écrits par toi. De combien de façons peut-on créer un objet ?", 2, "")]) },
+  { id: "poo-surcharge", app: "poo", serie: "poo-constructeurs", rarete: "rare", nom: "Plusieurs portes d'entrée", icone: "🚪",
+    theorie: "Une classe peut avoir plusieurs constructeurs, si leurs paramètres diffèrent. : this(…) permet à l'un d'appeler l'autre, pour ne rien recopier.",
+    exemple: { etapes: ["Robot(string, int)", "Robot(string)", ": this(nom, 100)"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quel constructeur est choisi ?", [["new Robot(\"Zed\")", "Robot(string)"], ["new Robot(\"Zed\", 5)", "Robot(string, int)"], ["new Robot()", "Robot()"]])]) },
+  { id: "poo-zero", app: "poo", serie: "poo-constructeurs", rarete: "epique", nom: "Les valeurs fantômes", icone: "👻",
+    theorie: "Un attribut oublié ne contient pas n'importe quoi : un nombre vaut 0, un bool vaut false, un texte ou un objet vaut null. C'est propre, mais souvent faux !",
+    exemple: { etapes: ["int : 0", "bool : false", "string : null"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quelle valeur reçoit un attribut oublié ?", [["int", "0"], ["bool", "false"], ["string", "null"]])]) },
+  { id: "poo-mars", app: "poo", serie: "poo-constructeurs", rarete: "legendaire", nom: "Le bon plan de Mars", icone: "🛰️",
+    theorie: "En 1999, une sonde se perd près de Mars : un logiciel donnait des mesures en unités anglaises, l'autre attendait des unités métriques. Un objet Mesure avec son unité aurait évité la confusion.",
+    exemple: { etapes: ["1999, Mars", "Deux unités mélangées", "Donnée + unité = objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi cette sonde a-t-elle été perdue ?", ["Elle a été heurtée", "Il manquait un point-virgule", "Deux logiciels utilisaient des unités différentes"], [2])]) },
+  { id: "poo-private", app: "poo", serie: "poo-encapsulation", rarete: "commune", nom: "private, le verrou", icone: "🔒",
+    theorie: "Un membre privé n'est utilisable que dans sa classe. De l'extérieur, le compilateur refuse : CS0122. Sans mot de visibilité, un membre de classe est privé.",
+    exemple: { etapes: ["private int credits;", "Dehors : CS0122", "Par défaut : privé"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Accessible au programme principal ?", ["Oui", "Non"], [["public int Score;", 0], ["private int code;", 1], ["string cle;", 1], ["public void Tirer()", 0]])]) },
+  { id: "poo-guichet", app: "poo", serie: "poo-encapsulation", rarete: "commune", nom: "Le guichet", icone: "🏦",
+    theorie: "Les données sont au coffre, les méthodes publiques au guichet : elles vérifient avant d'agir. Personne ne met −9000 crédits sur un compte.",
+    exemple: { etapes: ["Donnée privée", "Méthode publique", "Contrôle au passage"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Un compte à 80 refuse les retraits trop grands. On retire 50, puis 40. Que reste-t-il ?", 30, "")]) },
+  { id: "poo-propriete", app: "poo", serie: "poo-encapsulation", rarete: "peu-commune", nom: "La propriété", icone: "🚦",
+    theorie: "Elle s'utilise comme un attribut, mais get et set sont du code. { get; private set; } : tout le monde lit, seule la classe écrit. Parfait pour un score.",
+    exemple: { etapes: ["{ get; set; }", "{ get; private set; }", "{ get; }"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quel besoin ?", [["{ get; set; }", "Lire et écrire partout"], ["{ get; private set; }", "Lire partout, écrire dans la classe"], ["{ get; }", "Fixé à la création"]])]) },
+  { id: "poo-value", app: "poo", serie: "poo-encapsulation", rarete: "rare", nom: "value, le candidat", icone: "🎟️",
+    theorie: "Dans set, value est la valeur proposée. On peut la limiter, la corriger ou la refuser avant de la ranger : la vie reste entre 0 et 100, quoi qu'il arrive.",
+    exemple: { etapes: ["v.Vie = 250;", "value = 250", "rangé : 100"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Le set limite Vie entre 0 et 100. On écrit v.Vie = 80; puis v.Vie += 35;. Que vaut v.Vie ?", 100, "")]) },
+  { id: "poo-throw", app: "poo", serie: "poo-encapsulation", rarete: "epique", nom: "Refuser franchement", icone: "🧨",
+    theorie: "throw lance une exception : la méthode s'arrête et prévient. Celui qui l'utilise peut l'attraper avec try et catch. Mieux vaut une alarme qu'une erreur silencieuse.",
+    exemple: { etapes: ["throw new …Exception", "try { … }", "catch { … }"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Un retrait impossible est attrapé. Remets dans l'ordre.", ["Entrer dans try", "La méthode lance l'exception", "Exécuter catch"], [1, 2, 0])]) },
+  { id: "poo-iceberg", app: "poo", serie: "poo-encapsulation", rarete: "legendaire", nom: "L'iceberg", icone: "🧊",
+    theorie: "Un bon objet montre peu et cache beaucoup, comme un iceberg. L'informaticien David Parnas défend cette idée dès 1972 : cacher ce qui risque de changer.",
+    exemple: { etapes: ["Visible : quelques méthodes", "Caché : le mécanisme", "Parnas, 1972"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faut-il cacher en priorité ?", ["Ce qui risque de changer", "Le nom de la classe", "Tout, sans exception"], [0])]) },
+  { id: "poo-noms-verbes", app: "poo", serie: "poo-modeliser", rarete: "commune", nom: "Noms et verbes", icone: "🔎",
+    theorie: "Dans un cahier des charges, un nom important devient une classe, un nom qui décrit devient un attribut, un verbe devient une méthode.",
+    exemple: { etapes: ["Nom : classe ou attribut", "Verbe : méthode", "« Jamais » : contrôle"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Attribut ou méthode ?", ["Attribut", "Méthode"], [["batterie", 0], ["décoller", 1], ["numéro", 0], ["livrer un colis", 1]])]) },
+  { id: "poo-uml", app: "poo", serie: "poo-modeliser", rarete: "commune", nom: "Les trois étages", icone: "🏢",
+    theorie: "Un diagramme de classe a trois étages : le nom, les attributs, les méthodes. + veut dire public, − privé, # protected. Le type s'écrit après les deux points.",
+    exemple: { etapes: ["Nom", "Attributs", "Méthodes"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Que veut dire chaque signe ?", [["+", "public"], ["−", "private"], ["#", "protected"]])]) },
+  { id: "poo-nommer", app: "poo", serie: "poo-modeliser", rarete: "peu-commune", nom: "Bien nommer", icone: "✍️",
+    theorie: "Une classe : un nom au singulier avec une majuscule (Drone). Une méthode : un verbe avec une majuscule (Decoller). Un attribut privé : une minuscule (batterie).",
+    exemple: { etapes: ["class Drone", "void Decoller()", "int batterie"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel nom convient à une classe ?", ["lesNavettes", "faireNavette", "n1", "Navette"], [3])]) },
+  { id: "poo-abstraction", app: "poo", serie: "poo-modeliser", rarete: "rare", nom: "Oublier exprès", icone: "🧹",
+    theorie: "Modéliser, c'est choisir. La couleur des cheveux d'un élève ne sert à rien dans un programme de notes : on l'oublie. Cette simplification s'appelle l'abstraction.",
+    exemple: { etapes: ["Le monde réel", "Ce qui est utile", "Le modèle"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour une application de prêt de livres, quel attribut de Livre est inutile ?", ["Le poids du papier", "Le titre", "L'auteur", "Est-il emprunté ?"], [0])]) },
+  { id: "poo-commentaire", app: "poo", serie: "poo-modeliser", rarete: "epique", nom: "Le mode d'emploi", icone: "📖",
+    theorie: "/// au-dessus d'une méthode crée sa documentation : à quoi elle sert, ses paramètres, ses limites. L'éditeur l'affiche à ceux qui l'utilisent.",
+    exemple: { etapes: ["/// <summary>", "/// <param>", "/// <returns>"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un bon commentaire explique…", ["chaque point-virgule", "le pourquoi et les limites", "ce que tout le monde voit déjà"], [1])]) },
+  { id: "poo-amis-uml", app: "poo", serie: "poo-modeliser", rarete: "legendaire", nom: "Les trois amis", icone: "🤝",
+    theorie: "Dans les années 1990, chacun dessinait ses classes à sa façon. Grady Booch, Ivar Jacobson et James Rumbaugh, surnommés « les trois amigos », réunissent leurs méthodes : c'est UML.",
+    exemple: { etapes: ["Années 1990", "Booch, Jacobson, Rumbaugh", "UML"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien d'« amigos » ont réuni leurs méthodes pour créer UML ?", 3, "")]) },
+  { id: "poo-static-un", app: "poo", serie: "poo-static", rarete: "commune", nom: "static, le bien commun", icone: "🏛️",
+    theorie: "Un attribut static existe en un seul exemplaire, pour toute la classe. On l'utilise avec le nom de la classe : Robot.Nombre.",
+    exemple: { etapes: ["static int Nombre", "Un seul exemplaire", "Robot.Nombre"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Par objet ou static ?", ["Par objet", "static"], [["Le nom", 0], ["Le nombre total créé", 1], ["La position", 0], ["Le record du jeu", 1]])]) },
+  { id: "poo-math", app: "poo", serie: "poo-static", rarete: "commune", nom: "Math, l'outil sans objet", icone: "🧮",
+    theorie: "Math.Max(3, 8) : tu n'écris jamais new Math(). Ses méthodes sont static : elles calculent avec leurs paramètres, sans aucun objet.",
+    exemple: { etapes: ["Math.Max(3, 8)", "Pas de new", "Pas de this"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut Math.Max(Math.Min(140, 100), 0) ?", 100, "")]) },
+  { id: "poo-enum", app: "poo", serie: "poo-static", rarete: "peu-commune", nom: "La liste fermée", icone: "📋",
+    theorie: "enum Etat { Veille, Marche, Panne } : seules ces trois valeurs existent. Une faute de frappe devient une erreur de compilation, au lieu d'un bogue caché.",
+    exemple: { etapes: ["enum Etat { … }", "Etat.Marche", "Rien d'autre n'existe"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi une enum plutôt qu'un texte ?", ["C'est plus coloré", "Un texte est interdit", "Les fautes de frappe sont repérées"], [2])]) },
+  { id: "poo-enum-nombre", app: "poo", serie: "poo-static", rarete: "rare", nom: "Les numéros secrets", icone: "🔢",
+    theorie: "En coulisse, les valeurs d'une enum sont des nombres : 0, 1, 2… (int)Etat.Marche donne son numéro, (Etat)2 fait le chemin inverse.",
+    exemple: { etapes: ["Veille = 0", "Marche = 1", "Panne = 2"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("enum Jour { Lu, Ma, Me, Je, Ve } : que vaut (int)Jour.Je ?", 3, "")]) },
+  { id: "poo-matricule", app: "poo", serie: "poo-static", rarete: "epique", nom: "Le distributeur de numéros", icone: "🎫",
+    theorie: "Un compteur static augmenté dans le constructeur donne un numéro unique à chaque objet, comme les tickets d'une file d'attente.",
+    exemple: { etapes: ["Nombre++", "Numero = Nombre", "Jamais deux fois le même"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Le compteur commence à 0. Quel numéro reçoit le 7e robot créé ?", 7, "")]) },
+  { id: "poo-singleton", app: "poo", serie: "poo-static", rarete: "legendaire", nom: "L'unique", icone: "👑",
+    theorie: "Un seul président, un seul arbitre : certains programmes veulent un objet unique. Une astuce célèbre, le singleton, cache le constructeur et garde l'objet dans un attribut static.",
+    exemple: { etapes: ["Constructeur privé", "Un attribut static", "Un seul objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment empêcher le reste du programme de faire new ?", ["Rendre le constructeur privé", "Supprimer la classe", "Écrire un commentaire"], [0])]) },
+  { id: "poo-list", app: "poo", serie: "poo-listes", rarete: "commune", nom: "La liste extensible", icone: "🪗",
+    theorie: "List<Robot> grandit et rétrécit, contrairement à un tableau. Add ajoute à la fin, Remove retire, Count donne la taille.",
+    exemple: { etapes: ["l.Add(x)", "l.Remove(x)", "l.Count"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste vide reçoit 5 Add, puis 2 RemoveAt(0). Que vaut Count ?", 3, "")]) },
+  { id: "poo-foreach", app: "poo", serie: "poo-listes", rarete: "commune", nom: "foreach, la visite", icone: "🚶",
+    theorie: "foreach (Robot r in liste) visite chaque objet, du premier au dernier. Idéal pour additionner, chercher ou compter. Mais défense de modifier la liste pendant la visite !",
+    exemple: { etapes: ["Du premier au dernier", "r change à chaque tour", "Ni Add ni Remove"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste contient 4 robots à 25 d'énergie. Quelle somme trouve la boucle ?", 100, "")]) },
+  { id: "poo-dernier", app: "poo", serie: "poo-listes", rarete: "peu-commune", nom: "Le dernier de la file", icone: "🐌",
+    theorie: "La première case est 0, la dernière est Count − 1. liste[liste.Count] n'existe pas : exception garantie.",
+    exemple: { etapes: ["Première : l[0]", "Dernière : l[l.Count - 1]", "l[l.Count] : exception"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste contient 12 éléments. Quelle est la position du dernier ?", 11, "")]) },
+  { id: "poo-a-rebours", app: "poo", serie: "poo-listes", rarete: "rare", nom: "Supprimer à reculons", icone: "🔙",
+    theorie: "Quand on retire un élément, les suivants avancent d'une case et la boucle en saute un. En partant de la fin, rien n'est oublié.",
+    exemple: { etapes: ["i = Count - 1", "i >= 0", "i--"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour supprimer les épaves d'une liste, on parcourt…", ["du début vers la fin avec foreach", "de la fin vers le début", "au hasard"], [1])]) },
+  { id: "poo-introuvable", app: "poo", serie: "poo-listes", rarete: "epique", nom: "Trouvé ou null", icone: "🔦",
+    theorie: "Une recherche renvoie l'objet dès qu'il est trouvé. S'il n'existe pas, return null; se place après la boucle, jamais dedans.",
+    exemple: { etapes: ["foreach… if… return", "Après la boucle", "return null;"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets la méthode Trouver dans l'ordre.", ["foreach (Robot r in liste)", "if (r.Nom == nom) return r;", "return null;"], [2, 0, 1])]) },
+  { id: "poo-files", app: "poo", serie: "poo-listes", rarete: "legendaire", nom: "Files et piles", icone: "🥞",
+    theorie: "D'autres collections existent : dans une file (Queue), le premier arrivé sort le premier, comme à la cantine. Dans une pile (Stack), c'est le dernier posé, comme des crêpes.",
+    exemple: { etapes: ["File : premier entré, premier sorti", "Pile : dernier entré, premier sorti"] },
+    defi: defiTheorie_("Classe.", [tClasser_("File ou pile ?", ["File", "Pile"], [["L'attente à la caisse", 0], ["Le bouton Annuler", 1], ["Les documents à imprimer", 0], ["Une pile d'assiettes", 1]])]) },
+  { id: "poo-a-un", app: "poo", serie: "poo-collaborer", rarete: "commune", nom: "« A un »", icone: "⚙️",
+    theorie: "Un vaisseau A UN moteur : la classe Vaisseau contient un attribut de type Moteur. Cette relation s'appelle la composition.",
+    exemple: { etapes: ["private Moteur moteur;", "« A un »", "Composition"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Phrase correcte ?", ["« A un »", "« Est un »"], [["Vaisseau, moteur", 0], ["Chat, animal", 1], ["Équipe, joueur", 0], ["Carré, figure", 1]])]) },
+  { id: "poo-cible", app: "poo", serie: "poo-collaborer", rarete: "commune", nom: "Moi contre toi", icone: "⚔️",
+    theorie: "a.Attaquer(b) : dans la méthode, this est a et cible est b. Le paramètre est une référence : c'est le vrai b qui perd de la vie, pas une copie.",
+    exemple: { etapes: ["this : a", "cible : b", "cible.Subir(…)"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("b a 100 de vie. a (force 35) attaque b deux fois. Combien reste-t-il à b ?", 30, "")]) },
+  { id: "poo-null", app: "poo", serie: "poo-collaborer", rarete: "peu-commune", nom: "null, le vide", icone: "🕳️",
+    theorie: "null veut dire « aucun objet ». Lui demander quelque chose arrête le programme : NullReferenceException. Le réflexe : if (v != null).",
+    exemple: { etapes: ["Vaisseau v = null;", "v.Nom : exception", "if (v != null)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("v vaut null. Que fait v.Decoller(); ?", ["Rien du tout", "v est créé", "Le programme s'arrête avec une exception"], [2])]) },
+  { id: "poo-dico", app: "poo", serie: "poo-collaborer", rarete: "rare", nom: "Le dictionnaire", icone: "📔",
+    theorie: "Dictionary retrouve une valeur par sa clé, sans tout parcourir : stock[\"fer\"]. Chaque clé est unique. Vérifie avec ContainsKey avant de lire.",
+    exemple: { etapes: ["Clé : \"fer\"", "Valeur : 12", "ContainsKey(\"fer\")"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("stock[\"fer\"] = 5; stock[\"fer\"] += 4; stock[\"fer\"] = 2; Que vaut stock[\"fer\"] ?", 2, "")]) },
+  { id: "poo-metier", app: "poo", serie: "poo-collaborer", rarete: "epique", nom: "Chacun son métier", icone: "🧑‍🔧",
+    theorie: "Une classe, une responsabilité. Le compte vérifie son solde, le magasin organise la vente, l'écran affiche. Une classe qui fait tout devient vite impossible à corriger.",
+    exemple: { etapes: ["Compte : le solde", "Magasin : la vente", "Écran : l'affichage"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Qui s'en occupe ?", [["Vérifier le solde", "Compte"], ["Choisir l'article", "Client"], ["Compter le stock", "Magasin"]])]) },
+  { id: "poo-milliard", app: "poo", serie: "poo-collaborer", rarete: "legendaire", nom: "L'erreur à un milliard", icone: "💸",
+    theorie: "En 1965, Tony Hoare invente la référence null, « parce que c'était facile ». En 2009, il l'appelle son erreur à un milliard de dollars, à cause de tous les plantages provoqués.",
+    exemple: { etapes: ["1965 : null", "2009 : les excuses", "Vérifie avant d'utiliser"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment Tony Hoare appelle-t-il l'invention de null ?", ["Son erreur à un milliard de dollars", "Son plus beau cadeau", "Un simple détail"], [0])]) },
+  { id: "poo-test", app: "poo", serie: "poo-tester", rarete: "commune", nom: "Le test", icone: "✅",
+    theorie: "Un test compare un résultat obtenu à un résultat attendu, décidé à l'avance. Après chaque modification, on relance tous les tests.",
+    exemple: { etapes: ["Préparer", "Exécuter", "Comparer"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets un test dans l'ordre.", ["Créer un objet", "Appeler la méthode", "Comparer avec l'attendu"], [1, 2, 0])]) },
+  { id: "poo-limites", app: "poo", serie: "poo-tester", rarete: "commune", nom: "Vivre à la limite", icone: "📍",
+    theorie: "Les bogues adorent les limites : zéro, le maximum, une liste vide, juste avant et juste après un seuil. C'est là qu'il faut tester en premier.",
+    exemple: { etapes: ["Seuil : 18", "Tester 17", "Tester 18"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Gratuit avant 12 ans : quels âges tester d'abord ?", ["5 et 6", "11 et 12", "40 et 50"], [1])]) },
+  { id: "poo-trois-erreurs", app: "poo", serie: "poo-tester", rarete: "peu-commune", nom: "Trois sortes d'erreurs", icone: "🚨",
+    theorie: "La compilation bloque le départ. L'exception arrête le voyage. L'erreur de logique, elle, ne dit rien : le résultat est faux, en silence.",
+    exemple: { etapes: ["Compilation : liste d'erreurs", "Exécution : exception", "Logique : les tests"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quelle erreur ?", ["Compilation", "Exécution", "Logique"], [["Accolade oubliée", 0], ["Objet null utilisé", 1], ["Moyenne fausse", 2]])]) },
+  { id: "poo-pas-a-pas", app: "poo", serie: "poo-tester", rarete: "rare", nom: "Le ralenti", icone: "🐢",
+    theorie: "Le pas à pas exécute une ligne à la fois et montre la mémoire. Compare avec ce que tu attends : la première valeur surprenante désigne le coupable.",
+    exemple: { etapes: ["Une ligne", "Regarder la mémoire", "Première surprise"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pendant le pas à pas, que cherche-t-on ?", ["La ligne la plus longue", "La fin du programme", "La première valeur inattendue"], [2])]) },
+  { id: "poo-refactoring", app: "poo", serie: "poo-tester", rarete: "epique", nom: "Ranger sans casser", icone: "🧺",
+    theorie: "Remanier, c'est rendre le code plus clair sans changer ce qu'il fait : supprimer les copier-coller, couper les méthodes trop longues, choisir de meilleurs noms.",
+    exemple: { etapes: ["Même comportement", "Code plus clair", "Tests relancés"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Après un remaniement réussi, le programme…", ["fait exactement la même chose", "a de nouvelles fonctions", "est écrit dans un autre langage"], [0])]) },
+  { id: "poo-papillon", app: "poo", serie: "poo-tester", rarete: "legendaire", nom: "Le premier insecte", icone: "🦋",
+    theorie: "En 1947, l'équipe du Harvard Mark II trouve un papillon de nuit coincé dans la machine et le colle dans le carnet de bord : « premier vrai cas de bug découvert ». Le mot existait déjà !",
+    exemple: { etapes: ["1947", "Harvard Mark II", "Un papillon de nuit"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("En quelle année le papillon a-t-il été collé dans le carnet ?", 1947, "")]) },
+  { id: "poo-cahier", app: "poo", serie: "poo-applications", rarete: "commune", nom: "Le cahier des charges", icone: "📜",
+    theorie: "Il dit ce que l'application doit faire, pas comment. On le lit en entier, on surligne, on pose des questions… et seulement après, on code.",
+    exemple: { etapes: ["Lire", "Surligner", "Modéliser", "Coder"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets le projet dans l'ordre.", ["Lire le cahier des charges", "Dessiner les classes", "Coder et tester", "Livrer"], [3, 1, 0, 2])]) },
+  { id: "poo-brique", app: "poo", serie: "poo-applications", rarete: "commune", nom: "Une brique à la fois", icone: "🧱",
+    theorie: "Écris une petite classe, teste-la, puis passe à la suivante. Chercher un bogue dans 20 lignes prend une minute ; dans 300 lignes, une soirée.",
+    exemple: { etapes: ["Écrire un peu", "Tester", "Recommencer"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quand faut-il tester ?", ["Seulement à la fin", "Après chaque petite étape", "Seulement si ça plante"], [1])]) },
+  { id: "poo-ecran", app: "poo", serie: "poo-applications", rarete: "peu-commune", nom: "L'écran à part", icone: "🖥️",
+    theorie: "Les classes du jeu calculent et renvoient ; une autre partie affiche. Le même jeu peut alors tourner dans une console, une fenêtre ou un téléphone.",
+    exemple: { etapes: ["Les règles", "L'affichage", "Deux parties séparées"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Règles ou affichage ?", ["Règles du jeu", "Affichage"], [["Calculer les dégâts", 0], ["Dessiner la barre de vie", 1], ["Décider du gagnant", 0], ["Écrire « Game over »", 1]])]) },
+  { id: "poo-boucle-jeu", app: "poo", serie: "poo-applications", rarete: "rare", nom: "Le cœur du jeu", icone: "💓",
+    theorie: "Presque tous les jeux battent au même rythme : lire les commandes, mettre à jour les objets, dessiner, recommencer. Souvent 60 fois par seconde.",
+    exemple: { etapes: ["Lire", "Mettre à jour", "Dessiner"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("À 60 images par seconde, combien de tours en 5 secondes ?", 300, "")]) },
+  { id: "poo-testeur", app: "poo", serie: "poo-applications", rarete: "epique", nom: "Le regard neuf", icone: "👀",
+    theorie: "Tu connais trop bien ton programme pour le casser. Donne-le à quelqu'un d'autre : il cliquera là où tu n'aurais jamais cliqué.",
+    exemple: { etapes: ["Quelqu'un d'autre", "Des gestes imprévus", "Des bogues trouvés"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui trouve le mieux les défauts de ton jeu ?", ["Toi, juste après l'avoir écrit", "Le compilateur", "Quelqu'un qui ne l'a jamais vu"], [2])]) },
+  { id: "poo-patrons", app: "poo", serie: "poo-applications", rarete: "legendaire", nom: "Le livre des recettes", icone: "👨‍🍳",
+    theorie: "En 1994, quatre auteurs décrivent 23 « patrons de conception » : des solutions éprouvées à des problèmes d'objets qui reviennent toujours. On les surnomme la bande des quatre.",
+    exemple: { etapes: ["1994", "23 patrons", "La bande des quatre"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de patrons de conception décrit ce livre ?", 23, "")]) },
+  { id: "poo-est-un", app: "poo", serie: "poo-heritage", rarete: "commune", nom: "« Est un »", icone: "🐾",
+    theorie: "Un alien EST UN animal : class Alien : Animal. La classe dérivée reçoit tout ce que contient la classe de base et ajoute ce qui lui est propre.",
+    exemple: { etapes: ["class Alien : Animal", "Tout est reçu", "Un peu plus"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Animal a 2 méthodes publiques, Alien en ajoute 3. Combien un Alien peut-il en utiliser ?", 5, "")]) },
+  { id: "poo-base", app: "poo", serie: "poo-heritage", rarete: "commune", nom: "base : le relais", icone: "🏃",
+    theorie: ": base(nom) transmet au constructeur de la classe de base ce dont il a besoin. L'objet se construit de la base vers le haut, comme une maison.",
+    exemple: { etapes: ["D'abord Animal", "Puis Alien", ": base(nom)"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("new Alien(\"Zog\") : remets dans l'ordre.", ["Appel du constructeur d'Alien", "Exécution du constructeur d'Animal", "Exécution de la suite d'Alien"], [2, 0, 1])]) },
+  { id: "poo-protected", app: "poo", serie: "poo-heritage", rarete: "peu-commune", nom: "Secret de famille", icone: "👪",
+    theorie: "protected se situe entre public et private : visible dans la classe et dans ses classes dérivées, invisible ailleurs.",
+    exemple: { etapes: ["public : tout le monde", "protected : la famille", "private : moi seul"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui voit un membre protected ?", ["La classe et ses dérivées", "Tout le monde", "Personne"], [0])]) },
+  { id: "poo-une-mere", app: "poo", serie: "poo-heritage", rarete: "rare", nom: "Une seule base", icone: "1️⃣",
+    theorie: "En C#, une classe n'a qu'une seule classe de base. Mais celle-ci peut elle-même en avoir une : cela forme une chaîne.",
+    exemple: { etapes: ["Caniche : Chien", "Chien : Animal", "Une seule à la fois"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Caniche hérite de Chien, qui hérite d'Animal. Combien de classes de base directes a Caniche ?", 1, "")]) },
+  { id: "poo-ou", app: "poo", serie: "poo-heritage", rarete: "epique", nom: "Hériter ou contenir ?", icone: "🤔",
+    theorie: "Dis la phrase à voix haute. « Une voiture EST UN moteur » ? Non : elle A UN moteur. Dans le doute, préfère contenir : c'est plus facile à changer.",
+    exemple: { etapes: ["Est un : héritage", "A un : composition", "Doute : composition"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Que choisir ?", ["Hériter", "Contenir"], [["Dragon, monstre", 0], ["Voiture, moteur", 1], ["Magicien, personnage", 0], ["Maison, porte", 1]])]) },
+  { id: "poo-object", app: "poo", serie: "poo-heritage", rarete: "legendaire", nom: "L'ancêtre de tous", icone: "🌳",
+    theorie: "En C#, toutes les classes descendent de la même : object. C'est elle qui donne ToString() à tout le monde. Même un nombre a cet ancêtre !",
+    exemple: { etapes: ["object", "ToString()", "Toutes les classes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("De quelle classe descendent toutes les classes du C# ?", ["class", "object", "Main", "Animal"], [1])]) },
+  { id: "poo-virtual", app: "poo", serie: "poo-polymorphisme", rarete: "commune", nom: "virtual et override", icone: "🔁",
+    theorie: "virtual dans la classe de base autorise à remplacer une méthode. override dans la classe dérivée la remplace. Les deux mots vont ensemble.",
+    exemple: { etapes: ["virtual : « tu peux »", "override : « je le fais »"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Qui dit quoi ?", [["virtual", "Tu peux me remplacer"], ["override", "Je remplace"], ["base.Cri()", "J'appelle la version d'origine"]])]) },
+  { id: "poo-meme-ordre", app: "poo", serie: "poo-polymorphisme", rarete: "commune", nom: "Un ordre, mille réponses", icone: "🎶",
+    theorie: "foreach (Animal a in zoo) a.Cri(); : le chat miaule, le chien aboie. Un seul appel, plusieurs comportements : c'est le polymorphisme.",
+    exemple: { etapes: ["Même appel", "Objets différents", "Réponses différentes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Animal a = new Chat(); a.Cri(); (Cri est remplacée) : quelle version s'exécute ?", ["Celle d'Animal", "Celle de Chat", "Les deux"], [1])]) },
+  { id: "poo-abstract", app: "poo", serie: "poo-polymorphisme", rarete: "peu-commune", nom: "Le plan incomplet", icone: "🧩",
+    theorie: "Une classe abstraite ne s'instancie pas : elle fixe ce que ses dérivées doivent savoir faire. Une « figure » a une aire, mais laquelle ? Au carré et au disque de répondre.",
+    exemple: { etapes: ["abstract class Figure", "new Figure() : refusé", "Carre : Figure"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que donne new Figure(), si Figure est abstraite ?", ["Une figure vide", "null", "Une erreur de compilation"], [2])]) },
+  { id: "poo-interface", app: "poo", serie: "poo-polymorphisme", rarete: "rare", nom: "Le contrat", icone: "🤝",
+    theorie: "Une interface liste des méthodes promises. Son nom commence par I. Une classe peut en respecter plusieurs, alors qu'elle n'a qu'une classe de base.",
+    exemple: { etapes: ["interface IReparable", "void Reparer();", "Plusieurs possibles"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien d'interfaces une classe peut-elle respecter ?", ["Autant qu'il en faut", "Une seule", "Aucune"], [0])]) },
+  { id: "poo-prise", app: "poo", serie: "poo-polymorphisme", rarete: "epique", nom: "La prise de courant", icone: "🔌",
+    theorie: "Une prise accepte une lampe, un chargeur ou un grille-pain : tout ce qui a la bonne fiche. Une interface fait pareil : elle accepte tout objet qui respecte le contrat, même inventé demain.",
+    exemple: { etapes: ["La prise : l'interface", "La fiche : le contrat", "L'appareil : l'objet"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Dans cette image…", [["La forme de la prise", "L'interface"], ["Le grille-pain", "Un objet qui la respecte"], ["Brancher", "Appeler une méthode"]])]) },
+  { id: "poo-liskov", app: "poo", serie: "poo-polymorphisme", rarete: "legendaire", nom: "La règle de Barbara", icone: "🏅",
+    theorie: "Barbara Liskov, prix Turing 2008, a formulé une règle célèbre : un objet d'une classe dérivée doit pouvoir remplacer un objet de la classe de base sans mauvaise surprise.",
+    exemple: { etapes: ["Barbara Liskov", "Prix Turing 2008", "Remplacer sans surprise"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Selon cette règle, un Canard qui hérite de Volatile doit…", ["avoir un autre nom", "marcher partout où un Volatile est attendu", "refuser de voler"], [1])]) }
 );
 
 
@@ -46368,7 +53849,7 @@ CARTES.push(
 // ===== Theorie.gs =====
 // Theorie.gs — Modules « Le matériel » (mat-…), « Logiciels et systèmes d'exploitation » (log-…), « Utiliser le clavier » (cla-…)
 // « Traitement de texte » (txt-…), « Présentations » (dia-…) et, pour la galaxie des 4e, « Blocs » (blo-…),
-// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…), pour la galaxie des 6e, « Réseau » (res-…) : correction côté serveur.
+// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
 // Les activités « programme » sont exécutées par AstroPython.gs (AstroCsharp.gs en C#), les activités « reseau » simulées par AstroReseau.gs.
 // Activités : QCM, associer, classer, remettre dans l'ordre, légender un schéma, nombre, configurateur, explorateur de
 // fichiers simulé, gestionnaire des tâches simulé. Le moteur (TheorieEngine.gs) est une COPIE AUTOMATIQUE de
@@ -46382,8 +53863,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "uni"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|uni)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -46428,7 +53909,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-… ou uni-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-… ou uni-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];
@@ -46457,8 +53938,10 @@ function corrigerTheorie(taches, reponses, opts) {
 
 function exigerCorrigeTheorie(ex) {
   var champs = TheorieEngine.champsSolution();
-  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse).
-  var manque = ex.taches.some(function (t) { return !t.type || (t.type !== "frappe" && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
+  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse). Les mini-jeux du
+  // réseau (bits, rj45, chemin) se corrigent par le calcul (valeur des bits, norme de câblage, plus court chemin).
+  var SANS_CORRIGE = { frappe: 1, bits: 1, rj45: 1, chemin: 1 };
+  var manque = ex.taches.some(function (t) { return !t.type || (!SANS_CORRIGE[t.type] && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
   if (manque) throw new ErreurUtilisateur("Les corrigés de cet exercice ne sont pas encore dans le classeur : préviens ton professeur (onglet « … - Corrigés » du module).");
 }
 
@@ -46534,18 +54017,19 @@ function actionTheorieEntrainementValider(req) {
   });
 }
 
-// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms) :
+// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms)
+// et missions budget du réseau (tâches « reseau » avec medailles = { or, argent } en crédits) :
 // le serveur REJOUE le programme (temps virtuel : le résultat ne dépend pas du PC) avant d'inscrire la médaille au profil
 // de l'Académie. Chaque niveau (bronze, argent, or) rapporte une seule fois ; aucun effet sur les notes.
 function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && x.type === "programme" && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {

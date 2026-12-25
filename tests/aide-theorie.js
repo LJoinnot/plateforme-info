@@ -187,6 +187,10 @@ function reponseParfaite(t, E) {
     case "raccourci": case "touche": return t.acceptes[0];
     case "document": return documentParfait(t);
     case "diaporama": return diaporamaParfait(t, E);
+    case "bits": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"), n = Number(t.n) || 8; return t.cibles.map((c, k) => (t.et && t.et[k] ? R.binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : R.valeurCible(c, n))); }
+    case "rj45": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"); return t.extremites.map((x) => R.NORMES[x].slice()); }
+    case "chemin": return require("../modules/reseau/js/moteur/astro-reseau.js").meilleurChemin(t);
+    case "tableau": return t.lignes.map((l, i) => l.map((c, j) => { const s = (t.solution[i] || [])[j]; return s === null || s === undefined || typeof c === "string" ? "" : Array.isArray(s) ? s[0] : String(s); }));
   }
   throw new Error("type inconnu " + t.type);
 }
@@ -196,6 +200,8 @@ const fichierSolutions = require("path").join(__dirname, ".solutions-programmes.
 let SOLUTIONS_PROGRAMMES = require("fs").existsSync(fichierSolutions) ? JSON.parse(require("fs").readFileSync(fichierSolutions, "utf8")) : null;
 // Programmes C# (galaxie des 5e) : idem, générateur PRIVÉ galaxie5 (tests/.solutions-csharp.json, ignoré par Git).
 const fichierCsharp = require("path").join(__dirname, ".solutions-csharp.json");
+const fichierPoo = require("path").join(__dirname, ".solutions-poo.json");
+if (require("fs").existsSync(fichierPoo)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierPoo, "utf8")));
 if (require("fs").existsSync(fichierCsharp)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierCsharp, "utf8")));
 // Réseaux (galaxie des 6e) : idem, réseaux de référence du générateur PRIVÉ galaxie6 (tests/.solutions-reseaux.json, ignoré par Git).
 const fichierReseaux = require("path").join(__dirname, ".solutions-reseaux.json");

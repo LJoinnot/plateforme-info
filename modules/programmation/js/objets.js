@@ -81,8 +81,15 @@ export class Arene {
     if (this.mission && image) { // les cristaux ramassés disparaissent
       this.vues.push(image);
       this.bilan = window.AstroCsharp.bilanArene(this.vues, this.conf);
-      for (const i of this.bilan.pris) if (!this.decor[i].hidden) { this.decor[i].hidden = true; bip(880, 70); }
+      for (const i of this.bilan.pris) if (!this.decor[i].hidden) { this.decor[i].hidden = true; if (!this.muet) bip(880, 70); }
     }
+  }
+  /** Pas à pas : remet l'arène dans l'état d'une étape donnée. */
+  rejouer(images, fini) {
+    this.vues = images.slice(0, -1); this.bilan = null; this.note.classList.remove("ok"); this.muet = true;
+    for (const d of this.decor) d.hidden = false;
+    this.montrer(images[images.length - 1]); this.muet = false;
+    if (fini) this.finir();
   }
   /** Fin du programme : mission réussie, ou ce qui manque. */
   finir() {

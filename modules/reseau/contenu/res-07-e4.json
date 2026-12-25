@@ -1,0 +1,166 @@
+{
+ "titre": "🛡️ Verrouiller le switch",
+ "enonce": "<p>Le switch a gardé ses réglages d'usine : pas de mot de passe et tous les ports ouverts. Un intrus pourrait s'y brancher ou tout reconfigurer.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Désactive les 4 ports libres de SW1 et donne-lui un mot de passe d'administration solide (au moins 8 caractères, avec des lettres et des chiffres, pas « admin »).",
+   "depart": {
+    "appareils": [
+     {
+      "id": "E1",
+      "type": "pc",
+      "nom": "Élève1",
+      "x": 10,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "E2",
+      "type": "pc",
+      "nom": "Élève2",
+      "x": 10,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 50,
+      "y": 50,
+      "cfg": {
+       "vlan": {
+        "p1": 10,
+        "p2": 10,
+        "p3": 20,
+        "p4": 20
+       }
+      },
+      "fixe": true
+     },
+     {
+      "id": "P1",
+      "type": "pc",
+      "nom": "Prof1",
+      "x": 90,
+      "y": 20,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.21",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "P2",
+      "type": "pc",
+      "nom": "Prof2",
+      "x": 90,
+      "y": 80,
+      "cfg": {
+       "mode": "statique",
+       "ip": "10.0.0.22",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "E1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "E2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "P2",
+      "b": "SW1",
+      "type": "droit"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "portsCoupes",
+     "message": "Il reste des ports libres activés.",
+     "appareil": "SW1"
+    },
+    {
+     "type": "mdpAdmin",
+     "message": "Le mot de passe d'administration est absent ou trop faible.",
+     "appareil": "SW1",
+     "min": 8
+    },
+    {
+     "type": "ping",
+     "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+     "de": "E1",
+     "vers": "10.0.0.12",
+     "garde": true
+    },
+    {
+     "type": "ping",
+     "message": "Prof1 doit joindre Prof2.",
+     "de": "P1",
+     "vers": "10.0.0.22",
+     "garde": true
+    }
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Bonne ou mauvaise pratique de cybersécurité ?",
+   "categories": [
+    "Bonne pratique",
+    "Mauvaise pratique"
+   ],
+   "elements": [
+    "Garder le mot de passe « admin » d'usine",
+    "Désactiver les ports inutilisés",
+    "Installer les mises à jour du switch",
+    "Noter le mot de passe sur le switch",
+    "Séparer les invités dans leur propre VLAN"
+   ],
+   "solution": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "points": 3
+  }
+ ]
+}

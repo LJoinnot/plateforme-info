@@ -1112,7 +1112,7 @@
       if (this.enTete) return f; // départ d'un for : même étape que son premier test
       if (m.trace) {
         vis = []; ctx.portees.forEach(function (p) { Object.keys(p.v).forEach(function (n) { vis.push(p.v[n]); }); });
-        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.noter(l, fr, vis, ctx); return f(fr); };
+        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; if (m.arene) m.photographier(); m.noter(l, fr, vis, ctx); return f(fr); };
       }
       if (m.arene) return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.photographier(); return f(fr); };
       return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; return f(fr); };
@@ -2733,7 +2733,7 @@
         l.push({ id: o.id, i: typeof ic === "string" && ic ? ic : r.icone || "🤖", x: x, y: y, v: vie === undefined ? null : Number(vie), n: typeof nom === "string" ? nom : o.c.nom });
       });
       var cl = JSON.stringify(l); if (cl === this.derniereImage) return;
-      this.derniereImage = cl; this.images.push({ o: l, ev: this.evenements.length, l: this.l });
+      this.derniereImage = cl; this.images.push({ o: l, ev: this.evenements.length, l: this.l, et: this.etapes.length }); // et : étape du pas à pas
     },
     infini: function () { throw new ErreurCs("", "Le programme tourne sans fin : il a été arrêté.", this.l, 1, 0, "Une boucle ne se termine jamais. Vérifie que la condition finit par devenir fausse (oublié i++ ?)."); },
     noter: function (l, fr, vis, ctx, fin) {

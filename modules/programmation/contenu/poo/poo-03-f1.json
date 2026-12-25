@@ -1,0 +1,57 @@
+{
+ "titre": "Formatif : la banque de Mars",
+ "enonce": "<p>Écrire des constructeurs et fabriquer des objets complets.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe Carte : attributs publics Titulaire (string), Solde (double) et Active (bool). Son constructeur Carte(string titulaire, double solde) remplit les deux premiers et active la carte.",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "// Écris ta classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ajoute un second constructeur Carte(string titulaire) : le solde vaut alors 0. Écris aussi Payer(double prix), qui renvoie true et retire le prix si le solde suffit, sinon renvoie false sans rien changer.",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "class Carte\n{\n    public string Titulaire;\n    public double Solde;\n\n    public Carte(string titulaire, double solde)\n    {\n        Titulaire = titulaire;\n        Solde = solde;\n    }\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le type de retour d'un constructeur ?",
+   "choix": [
+    "Il n'en a pas",
+    "void",
+    "Le type de la classe, écrit devant",
+    "int"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Une classe a pour seul constructeur Carte(string t, double s). Que donne new Carte() ?",
+   "choix": [
+    "Une carte vide",
+    "Une erreur de compilation",
+    "null",
+    "Une exception à l'exécution"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Dans for (int i = 0; i < 8; i++) { new Carte(\"client \" + i); }, combien de fois le constructeur est-il exécuté ?",
+   "points": 1
+  }
+ ]
+}
