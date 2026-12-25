@@ -1,0 +1,140 @@
+{
+ "titre": "L'usine à robots",
+ "enonce": "<p>Dessine le plan, puis lance la fabrication. Le bouton 📐 Diagramme montre ta classe, 👣 Pas à pas montre les objets en mémoire.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Complète la classe Robot : un attribut public Nom (string) et un attribut public Energie (int) qui vaut 100 au départ.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "La classe Robot doit avoir Nom (string) et Energie (int), publics.",
+     "nom": "Robot",
+     "membres": [
+      {
+       "g": "attribut",
+       "nom": "Nom",
+       "t": "string",
+       "acces": "public"
+      },
+      {
+       "g": "attribut",
+       "nom": "Energie",
+       "t": "int",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Un robot neuf doit avoir 100 d'énergie.",
+     "code": "Robot r = new Robot(); Console.WriteLine(r.Energie);",
+     "attendu": [
+      "100"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "class Robot\n{\n    // les attributs ici\n}\n",
+   "astuce": "public string Nom; et, pour l'énergie, ajoute = 100 avant le point-virgule.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Fabrique deux robots : a, nommé « R2 », avec 80 d'énergie, et b, nommé « Bip », avec 35. Affiche ensuite « R2 : 80 % » et « Bip : 35 % » en lisant leurs attributs.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut « R2 : 80 % » puis « Bip : 35 % ».",
+     "attendu": [
+      "R2 : 80 %",
+      "Bip : 35 %"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Fabrique deux robots avec new.",
+     "contient": "new:Robot",
+     "min": 2,
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Ton programme doit garder la classe Robot et ses attributs.",
+     "contient": "attribut",
+     "min": 2,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// fabrique a et b ici\n\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+   "astuce": "Robot a = new Robot(); puis a.Nom = …",
+   "objets": true
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Moule à gaufres ou gaufre ? Associe chaque mot à son sens.",
+   "gauche": [
+    "Classe",
+    "Objet (instance)",
+    "Instancier",
+    "Attribut"
+   ],
+   "droite": [
+    "Le moule : le plan de fabrication",
+    "Une gaufre sortie du moule",
+    "Fabriquer avec new",
+    "Une information que chaque gaufre possède"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Enquête : combien de robots existent vraiment en mémoire ?",
+   "attendu": 2,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Compte les new, pas les variables.",
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\nRobot c = a;\nRobot d = b;\nRobot e = null;</code></pre>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Impératif ou orienté objet ?",
+   "categories": [
+    "Impératif",
+    "Orienté objet"
+   ],
+   "elements": [
+    "string nom1, nom2, nom3;",
+    "robot.Avancer();",
+    "« Quelles étapes, dans quel ordre ? »",
+    "« Quels objets participent ? »",
+    "new Vaisseau()",
+    "Une suite de fonctions et de variables séparées"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "points": 3
+  }
+ ]
+}

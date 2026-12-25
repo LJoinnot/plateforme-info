@@ -1,0 +1,89 @@
+{
+ "titre": "Le marché galactique",
+ "enonce": "<p>Listes, dictionnaires et objets, tous ensemble.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Complète la classe Inventaire, qui s'appuie sur un dictionnaire. Ajouter(string nom, int n) ajoute n à la quantité (l'objet peut être nouveau). Quantite(string nom) renvoie la quantité, ou 0 si l'objet n'existe pas.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Il faut 12 fer, 1 or et 0 bois.",
+     "code": "Inventaire i = new Inventaire(); i.Ajouter(\"fer\", 5); i.Ajouter(\"or\", 1); i.Ajouter(\"fer\", 7); Console.WriteLine($\"{i.Quantite(\"fer\")} {i.Quantite(\"or\")} {i.Quantite(\"bois\")}\");",
+     "attendu": [
+      "12 1 0"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Inventaire i = new Inventaire();\ni.Ajouter(\"fer\", 5);\ni.Ajouter(\"fer\", 7);\nConsole.WriteLine(i.Quantite(\"fer\"));\n\nclass Inventaire\n{\n    private Dictionary<string, int> stock = new Dictionary<string, int>();\n\n}\n",
+   "astuce": "ContainsKey(nom) avant de lire.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Marche : Vendre(Joueur j, Article a) renvoie true si le joueur a assez de crédits ; l'article va alors dans son Sac et il paie. Sinon, rien ne change. Le joueur a déjà une méthode Payer.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Avec 100 crédits : casque (70) oui, cape (50) non, gourde (30) oui.",
+     "code": "Marche m = new Marche(); Joueur j = new Joueur(100); Console.WriteLine(m.Vendre(j, new Article(\"casque\", 70))); Console.WriteLine(m.Vendre(j, new Article(\"cape\", 50))); Console.WriteLine(m.Vendre(j, new Article(\"gourde\", 30))); Console.WriteLine($\"{j.Credits} {j.Sac.Count} {j.Sac[1].Nom}\");",
+     "attendu": [
+      "True",
+      "False",
+      "True",
+      "0 2 gourde"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Marche m = new Marche();\nJoueur j = new Joueur(100);\nConsole.WriteLine(m.Vendre(j, new Article(\"casque\", 70)));\n\nclass Article\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public Article(string nom, int prix) { Nom = nom; Prix = prix; }\n}\n\nclass Joueur\n{\n    public int Credits { get; private set; }\n    public List<Article> Sac { get; } = new List<Article>();\n    public Joueur(int credits) { Credits = credits; }\n    public bool Payer(int prix)\n    {\n        if (prix > Credits) return false;\n        Credits -= prix;\n        return true;\n    }\n}\n\nclass Marche\n{\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Liste ou dictionnaire ?",
+   "categories": [
+    "List",
+    "Dictionary"
+   ],
+   "elements": [
+    "Les étapes d'un voyage, dans l'ordre",
+    "Retrouver un élève par son matricule",
+    "La file d'attente du manège",
+    "Le prix de chaque boisson, par son nom"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "a.Attaquer(b) : dans quel ordre les choses se passent-elles ?",
+   "elements": [
+    "a appelle Subir sur b",
+    "On revient dans Attaquer, puis dans le programme principal",
+    "Le programme principal appelle Attaquer sur a",
+    "La vie de b baisse"
+   ],
+   "ordre": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

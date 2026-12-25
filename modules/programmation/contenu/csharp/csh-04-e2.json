@@ -1,0 +1,238 @@
+{
+ "titre": "Plusieurs cas et switch",
+ "enonce": "<p>Menus, tarifs et pièges classiques.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande une direction. Avec un switch : « nord » affiche « Tu avances », « sud » affiche « Tu recules », « est » et « ouest » affichent tous les deux « Tu tournes », le reste affiche « Hein ? ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "« nord » : Tu avances.",
+     "attendu": [
+      "Tu avances"
+     ],
+     "scenario": {
+      "entrees": [
+       "nord"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "« sud » : Tu recules.",
+     "attendu": [
+      "Tu recules"
+     ],
+     "scenario": {
+      "entrees": [
+       "sud"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "« est » : Tu tournes.",
+     "attendu": [
+      "Tu tournes"
+     ],
+     "scenario": {
+      "entrees": [
+       "est"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "« ouest » : Tu tournes.",
+     "attendu": [
+      "Tu tournes"
+     ],
+     "scenario": {
+      "entrees": [
+       "ouest"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Autre chose : Hein ?",
+     "attendu": [
+      "Hein ?"
+     ],
+     "scenario": {
+      "entrees": [
+       "haut"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise un switch.",
+     "contient": "switch",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 5,
+   "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n",
+   "astuce": "Deux case l'un sous l'autre partagent le même code."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Billet de musée spatial : gratuit avant 6 ans, 5 € de 6 à 17 ans, 9 € à partir de 18 ans. Demande l'âge et affiche « Prix : … € ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "À 5 ans : 0 €.",
+     "attendu": [
+      "Prix : 0 €"
+     ],
+     "scenario": {
+      "entrees": [
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 6 ans : 5 €.",
+     "attendu": [
+      "Prix : 5 €"
+     ],
+     "scenario": {
+      "entrees": [
+       "6"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 17 ans : 5 €.",
+     "attendu": [
+      "Prix : 5 €"
+     ],
+     "scenario": {
+      "entrees": [
+       "17"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 18 ans : 9 €.",
+     "attendu": [
+      "Prix : 9 €"
+     ],
+     "scenario": {
+      "entrees": [
+       "18"
+      ]
+     }
+    }
+   ],
+   "points": 4,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Déclare int prix; avant le if, remplis-la dans chaque cas, affiche-la une seule fois à la fin."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Calculatrice : demande un nombre, un opérateur (+ - * /), un second nombre (des double) et affiche le résultat. Si on divise par 0, affiche « Impossible ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "7 + 5 = 12",
+     "attendu": [
+      "12"
+     ],
+     "scenario": {
+      "entrees": [
+       "7",
+       "+",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "7 - 5 = 2",
+     "attendu": [
+      "2"
+     ],
+     "scenario": {
+      "entrees": [
+       "7",
+       "-",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "7 * 5 = 35",
+     "attendu": [
+      "35"
+     ],
+     "scenario": {
+      "entrees": [
+       "7",
+       "*",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "7 / 2 = 3,5",
+     "attendu": [
+      "3,5"
+     ],
+     "scenario": {
+      "entrees": [
+       "7",
+       "/",
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "7 / 0 : Impossible",
+     "attendu": [
+      "Impossible"
+     ],
+     "scenario": {
+      "entrees": [
+       "7",
+       "/",
+       "0"
+      ]
+     }
+    }
+   ],
+   "points": 5,
+   "depart": "double a = double.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\ndouble b = double.Parse(Console.ReadLine());\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne donne « en jeu » si vies vaut 2, « éliminé » si vies vaut 0 ?",
+   "choix": [
+    "string e = vies > 0 : \"en jeu\" ? \"éliminé\";",
+    "string e = vies > 0 ? \"en jeu\" : \"éliminé\";",
+    "string e = if vies > 0 \"en jeu\" else \"éliminé\";"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

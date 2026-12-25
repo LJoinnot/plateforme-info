@@ -149,6 +149,120 @@
     ]
    },
    "points": 5
+  },
+  {
+   "id": "c1",
+   "type": "chemin",
+   "consigne": "Météores sur Mars ! Trouve le chemin le moins coûteux de la Terre à Titan.",
+   "noeuds": [
+    {
+     "id": "TER",
+     "nom": "Terre",
+     "x": 6,
+     "y": 50
+    },
+    {
+     "id": "LUN",
+     "nom": "Lune",
+     "x": 26,
+     "y": 18
+    },
+    {
+     "id": "ORB",
+     "nom": "Orbitale",
+     "x": 26,
+     "y": 82
+    },
+    {
+     "id": "MAR",
+     "nom": "Mars",
+     "x": 50,
+     "y": 50
+    },
+    {
+     "id": "CER",
+     "nom": "Cérès",
+     "x": 72,
+     "y": 16
+    },
+    {
+     "id": "EUR",
+     "nom": "Europe",
+     "x": 72,
+     "y": 84
+    },
+    {
+     "id": "TIT",
+     "nom": "Titan",
+     "x": 94,
+     "y": 50
+    }
+   ],
+   "liens": [
+    [
+     "TER",
+     "LUN",
+     2
+    ],
+    [
+     "TER",
+     "ORB",
+     3
+    ],
+    [
+     "LUN",
+     "MAR",
+     4
+    ],
+    [
+     "ORB",
+     "MAR",
+     2
+    ],
+    [
+     "LUN",
+     "CER",
+     7
+    ],
+    [
+     "MAR",
+     "CER",
+     3
+    ],
+    [
+     "MAR",
+     "EUR",
+     4
+    ],
+    [
+     "ORB",
+     "EUR",
+     6
+    ],
+    [
+     "CER",
+     "TIT",
+     2
+    ],
+    [
+     "EUR",
+     "TIT",
+     3
+    ]
+   ],
+   "de": "TER",
+   "vers": "TIT",
+   "points": 2,
+   "pannes": [
+    [
+     "LUN",
+     "MAR"
+    ],
+    [
+     "EUR",
+     "TIT"
+    ]
+   ]
   }
  ]
 }

@@ -1,0 +1,198 @@
+{
+ "titre": "Composants et prefabs",
+ "enonce": "<p>Chaque pouvoir a son composant.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "associer",
+   "consigne": "Associe chaque composant à son rôle.",
+   "gauche": [
+    "Transform",
+    "Sprite Renderer",
+    "Collider",
+    "Rigidbody",
+    "Audio Source"
+   ],
+   "droite": [
+    "Position, rotation, taille",
+    "Dessine une image 2D",
+    "Forme solide de l'objet",
+    "Vitesse et gravité",
+    "Joue un son"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3,
+   "astuce": "Renderer veut dire « qui dessine »."
+  },
+  {
+   "id": "b",
+   "type": "scene",
+   "consigne": "Prépare une classe : fais de la Table un prefab (bouton 📦 dans l'Inspector), puis pose-en d'autres pour avoir au moins 3 tables dans la scène. Les tables sont à la même hauteur : Y = 0,5.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "t",
+      "nom": "Table",
+      "tag": "Untagged",
+      "pos": [
+       -4,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "table",
+        "couleur": "#ffffff"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {},
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "objet",
+     "message": "La Table doit exister en prefab (Project › Prefabs).",
+     "nom": "Table",
+     "prefab": true
+    },
+    {
+     "type": "composant",
+     "message": "Le prefab doit garder son Box Collider 2D.",
+     "objet": "Table",
+     "prefab": true,
+     "comp": "BoxCollider2D"
+    },
+    {
+     "type": "joue",
+     "message": "Il faut au moins 3 tables dans la scène.",
+     "scenario": {
+      "duree": 0.1,
+      "touches": []
+     },
+     "attend": [
+      {
+       "compte": "Table",
+       "min": 3
+      }
+     ]
+    }
+   ],
+   "points": 3,
+   "astuce": "Clique sur la Table, puis « En faire un prefab ». Choisis ensuite le prefab en bas de la Hierarchy et clique sur « Poser dans la scène »."
+  },
+  {
+   "id": "c",
+   "type": "qcm",
+   "consigne": "Tu changes la couleur du prefab Table. Quelles tables changent de couleur ?",
+   "choix": [
+    "Seulement la première",
+    "Toutes les tables nées de ce prefab",
+    "Aucune : il faut les refaire"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Le prefab est le moule."
+  },
+  {
+   "id": "d",
+   "type": "qcm",
+   "consigne": "En 2D, l'écran Game est vide alors que la vue Scene est correcte. La Main Camera est en Z = 0. Que faire ?",
+   "choix": [
+    "Remettre la caméra en Z = −10",
+    "Agrandir les images",
+    "Réinstaller l'éditeur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "La caméra 2D doit se trouver devant la scène."
+  }
+ ]
+}

@@ -113,6 +113,23 @@
     ]
    },
    "points": 5
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Calcule l'adresse du réseau comme un routeur : allume les bits de 77 ET 192.",
+   "cibles": [
+    "?"
+   ],
+   "n": 8,
+   "points": 2,
+   "somme": false,
+   "et": [
+    [
+     77,
+     192
+    ]
+   ]
   }
  ]
 }

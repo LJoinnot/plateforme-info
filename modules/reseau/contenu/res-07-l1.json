@@ -1,0 +1,184 @@
+{
+ "titre": "Plusieurs réseaux dans un seul switch",
+ "sections": [
+  {
+   "titre": "Le problème",
+   "html": "<p>Dans une école, les PC des élèves, des professeurs et de l'administration sont souvent branchés sur les <strong>mêmes switchs</strong>. Sans précaution, ils forment <strong>un seul réseau local</strong> : un élève peut « voir » les PC de l'administration, et chaque message de diffusion (DHCP, ARP…) dérange tout le monde.</p><p>Solution lourde : un switch et des câbles séparés par service. Solution intelligente : les <strong>VLAN</strong>.</p>"
+  },
+  {
+   "titre": "Le VLAN : un réseau local virtuel",
+   "html": "<p>Un <strong>VLAN</strong> (<em>Virtual LAN</em>) découpe un switch en plusieurs réseaux locaux séparés. On donne à chaque <strong>port</strong> un <strong>numéro de VLAN</strong> (de 1 à 4094 ; le VLAN 1 est celui par défaut) :</p><table><tr><th>Ports</th><th>VLAN</th><th>Service</th><th>Réseau IP</th></tr><tr><td>p1 à p3</td><td>10</td><td>Élèves</td><td>192.168.10.0/24</td></tr><tr><td>p4 à p6</td><td>20</td><td>Professeurs</td><td>192.168.20.0/24</td></tr><tr><td>p7</td><td>30</td><td>Administration</td><td>192.168.30.0/24</td></tr></table><p>Règle d'or : <strong>même VLAN = même réseau local</strong> ; deux VLAN différents ne se parlent <strong>pas du tout</strong>, comme s'ils étaient sur des switchs différents. Chaque VLAN est un domaine de diffusion, avec en général son propre réseau IP.</p>"
+  },
+  {
+   "titre": "Ports d'accès et ports trunk",
+   "html": "<ul><li>Un <strong>port d'accès</strong> appartient à <strong>un seul</strong> VLAN : on y branche un PC, une imprimante.</li><li>Un <strong>port trunk</strong> transporte <strong>tous les VLAN</strong> : on l'utilise entre deux switchs (ou vers un routeur). Chaque trame y reçoit une petite <strong>étiquette</strong> (norme 802.1Q, 4 octets) avec le numéro de son VLAN, pour que l'autre switch sache où la ranger.</li></ul><p>Sans trunk entre deux étages, les élèves du 1er ne joindraient pas ceux du 2e, même s'ils sont dans le même VLAN.</p>"
+  },
+  {
+   "titre": "Le commutateur administrable",
+   "html": "<p>Un switch « de base » (non administrable) se branche et fonctionne : impossible de le régler. Un <strong>commutateur administrable</strong> a une interface d'administration (page web ou console) pour :</p><ul><li>créer les <strong>VLAN</strong> et choisir le VLAN de chaque port, ou le mettre en <strong>trunk</strong> ;</li><li><strong>désactiver les ports inutilisés</strong> (personne ne s'y branche en douce) ;</li><li>changer le <strong>mot de passe d'administration</strong> d'usine (« admin » ou vide : dangereux !) ;</li><li>consulter la <strong>table de commutation</strong>, l'état des ports, sauvegarder la configuration.</li></ul><p>Bonnes pratiques de cybersécurité : un mot de passe long et unique, les ports libres coupés, les mises à jour du switch installées.</p>"
+  },
+  {
+   "titre": "Relier les VLAN entre eux",
+   "html": "<p>Pour que deux VLAN échangent quand même (les professeurs veulent imprimer sur l'imprimante des élèves), il faut passer par un <strong>routeur</strong>, puisque ce sont deux réseaux différents : une interface du routeur dans chaque VLAN, qui sert de <strong>passerelle</strong> à ce VLAN. (Dans les vraies écoles, on utilise souvent un seul câble trunk vers le routeur, avec des « sous-interfaces » : même principe.)</p>"
+  },
+  {
+   "titre": "Pourquoi c'est utile",
+   "html": "<ul><li><strong>Sécurité</strong> : les élèves n'atteignent pas les PC de l'administration.</li><li><strong>Moins de diffusion</strong> : chaque VLAN ne reçoit que ses propres messages.</li><li><strong>Souplesse</strong> : un professeur change de local ? On change le VLAN de son port, sans toucher aux câbles.</li><li><strong>Organisation</strong> : un VLAN par service, par étage ou par usage (caméras, téléphones, invités…).</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "reseau",
+  "titre": "Découper un switch en deux VLAN",
+  "depart": {
+   "appareils": [
+    {
+     "id": "E1",
+     "type": "pc",
+     "nom": "Élève1",
+     "x": 10,
+     "y": 20,
+     "cfg": {
+      "mode": "statique",
+      "ip": "10.0.0.11",
+      "masque": "255.255.255.0",
+      "passerelle": "",
+      "dns": ""
+     },
+     "fixe": true
+    },
+    {
+     "id": "E2",
+     "type": "pc",
+     "nom": "Élève2",
+     "x": 10,
+     "y": 80,
+     "cfg": {
+      "mode": "statique",
+      "ip": "10.0.0.12",
+      "masque": "255.255.255.0",
+      "passerelle": "",
+      "dns": ""
+     },
+     "fixe": true
+    },
+    {
+     "id": "SW1",
+     "type": "switch",
+     "nom": "SW1",
+     "x": 50,
+     "y": 50,
+     "cfg": {},
+     "fixe": true
+    },
+    {
+     "id": "P1",
+     "type": "pc",
+     "nom": "Prof1",
+     "x": 90,
+     "y": 20,
+     "cfg": {
+      "mode": "statique",
+      "ip": "10.0.0.21",
+      "masque": "255.255.255.0",
+      "passerelle": "",
+      "dns": ""
+     },
+     "fixe": true
+    },
+    {
+     "id": "P2",
+     "type": "pc",
+     "nom": "Prof2",
+     "x": 90,
+     "y": 80,
+     "cfg": {
+      "mode": "statique",
+      "ip": "10.0.0.22",
+      "masque": "255.255.255.0",
+      "passerelle": "",
+      "dns": ""
+     },
+     "fixe": true
+    }
+   ],
+   "cables": [
+    {
+     "a": "E1",
+     "b": "SW1",
+     "type": "droit"
+    },
+    {
+     "a": "E2",
+     "b": "SW1",
+     "type": "droit"
+    },
+    {
+     "a": "P1",
+     "b": "SW1",
+     "type": "droit"
+    },
+    {
+     "a": "P2",
+     "b": "SW1",
+     "type": "droit"
+    }
+   ]
+  },
+  "etapes": [
+   {
+    "texte": "Quatre PC sur le même switch, tous dans le réseau 10.0.0.0/24 : c'est un seul réseau local.",
+    "pause": 2600,
+    "allumer": [
+     "E1",
+     "E2",
+     "P1",
+     "P2",
+     "SW1"
+    ]
+   },
+   {
+    "texte": "Élève1 peut joindre Prof1 : pas terrible pour la sécurité.",
+    "action": "commande",
+    "de": "E1",
+    "valeur": "ping 10.0.0.21",
+    "pause": 3600
+   },
+   {
+    "texte": "On administre le switch : les ports des élèves passent dans le VLAN 10, ceux des professeurs dans le VLAN 20.",
+    "action": "configurer",
+    "id": "SW1",
+    "cfg": {
+     "vlan": {
+      "p1": 10,
+      "p2": 10,
+      "p3": 20,
+      "p4": 20
+     }
+    },
+    "allumer": [
+     "SW1"
+    ]
+   },
+   {
+    "texte": "Les étiquettes des ports montrent leur VLAN (·V10, ·V20). Élève1 essaie à nouveau de joindre Prof1…",
+    "action": "selectionner",
+    "id": "SW1",
+    "pause": 2600
+   },
+   {
+    "texte": "… échec : deux VLAN différents ne se parlent plus, comme deux switchs séparés.",
+    "action": "commande",
+    "de": "E1",
+    "valeur": "ping 10.0.0.21",
+    "pause": 4200
+   },
+   {
+    "texte": "Mais Élève1 joint toujours Élève2 : même VLAN, même réseau local.",
+    "action": "commande",
+    "de": "E1",
+    "valeur": "ping 10.0.0.12",
+    "pause": 3600
+   }
+  ]
+ }
+}

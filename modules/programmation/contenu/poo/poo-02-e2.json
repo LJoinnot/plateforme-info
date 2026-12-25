@@ -1,0 +1,231 @@
+{
+ "titre": "L'arène : la course aux cristaux",
+ "enonce": "<p>Apprends des mouvements au robot, puis enchaîne-les. Une mission peut se gagner de plusieurs façons.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Complète Droite, Gauche, Haut et Bas. Attention : Y augmente vers le BAS. Appelle-les ensuite pour ramasser les cristaux et atteindre le drapeau.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "Un des quatre mouvements va dans le mauvais sens.",
+     "code": "Robot r = new Robot(); r.X = 5; r.Y = 5; r.Droite(2); r.Haut(3); r.Gauche(1); r.Bas(1); Console.WriteLine($\"{r.X} {r.Y}\");",
+     "attendu": [
+      "6 3"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Garde un seul robot.",
+     "contient": "new:Robot",
+     "min": 1,
+     "max": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "Robot r = new Robot();\nr.Droite(3);\n// la suite du trajet ici\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n\n    public void Droite(int n) { X += n; }\n    public void Gauche(int n) { }\n    public void Bas(int n) { }\n    public void Haut(int n) { }\n}\n",
+   "astuce": "Bas : Y += n. Haut : Y -= n.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 4,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 2,
+      "y": 0,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 2,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 4,
+      "y": 0,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 5,
+      "y": 1,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 6,
+      "y": 1,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le robot doit patrouiller : Patrouille(int n) va n cases à droite, UNE case à la fois, et écrit « bip » à chaque pas. Avec une seule boucle, fais-lui ramasser toute la ligne.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "Patrouille(3) doit écrire trois fois « bip » et avancer de 3.",
+     "code": "Robot r = new Robot(); r.Patrouille(3); Console.WriteLine(r.X);",
+     "attendu": [
+      "bip",
+      "bip",
+      "bip",
+      "3"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle dans Patrouille.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "Robot r = new Robot();\nr.Patrouille(6);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y = 1;\n\n    public void Patrouille(int n)\n    {\n        // une case à la fois\n    }\n}\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 3,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 1,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 2,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 4,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 1,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 6,
+      "y": 1,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Chaque case coûte 10 d'énergie. Complète Droite et Bas : si l'énergie ne suffit pas pour TOUT le déplacement, le robot ne bouge pas. Recharger() remet l'énergie à 100. Atteins ensuite le drapeau.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "L'énergie n'est pas gérée comme demandé.",
+     "code": "Robot r = new Robot(); r.Droite(4); r.Bas(3); Console.WriteLine($\"{r.X} {r.Y} {r.Energie}\"); r.Bas(4); Console.WriteLine($\"{r.Y} {r.Energie}\"); r.Recharger(); Console.WriteLine(r.Energie);",
+     "attendu": [
+      "4 3 30",
+      "3 30",
+      "100"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Robot r = new Robot();\nr.Droite(7);\nr.Bas(4);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public int Energie = 100;\n\n    public void Droite(int n)\n    {\n        X += n;\n    }\n\n    public void Bas(int n)\n    {\n        Y += n;\n    }\n\n    public void Recharger() { }\n}\n",
+   "astuce": "La barre verte est l'attribut Energie. Au bon moment, une recharge.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 5,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 7,
+      "y": 4,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que s'affiche-t-il ?",
+   "choix": [
+    "2 puis 5",
+    "5 puis 5",
+    "7 puis 7",
+    "2 puis 7"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Droite(2);\nb.Droite(5);\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);</code></pre>"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "titre": "L'agence des architectes",
+ "enonce": "<p>Lis comme un détective : les noms, les verbes, les limites.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "« Un distributeur a un stock et une recette. Le client peut insérer une pièce et choisir une boisson. Le stock ne descend jamais sous zéro. » Classe chaque mot.",
+   "categories": [
+    "Attribut",
+    "Méthode",
+    "Contrôle"
+   ],
+   "elements": [
+    "stock",
+    "insérer une pièce",
+    "jamais sous zéro",
+    "recette",
+    "choisir une boisson"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "« La bibliothèque prête des livres. Un livre a un titre et un auteur. Un membre a un nom et peut emprunter jusqu'à trois livres. » Quelles sont les trois classes les plus évidentes ?",
+   "choix": [
+    "Titre, Auteur, Nom",
+    "Bibliotheque, Livre, Membre",
+    "Emprunter, Prêter, Rendre",
+    "Livre1, Livre2, Livre3"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis ce diagramme en C#. Les corps des méthodes : Monter et Descendre changent l'étage de 1, sans jamais sortir de 0 à etageMax.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "La classe ne correspond pas au diagramme.",
+     "nom": "Ascenseur",
+     "membres": [
+      {
+       "g": "champ",
+       "nom": "etageMax",
+       "t": "int",
+       "acces": "private"
+      },
+      {
+       "g": "attribut",
+       "nom": "Etage",
+       "t": "int",
+       "acces": "public",
+       "ecriture": "private"
+      },
+      {
+       "g": "constructeur",
+       "nom": "",
+       "params": [
+        "int"
+       ],
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "Monter",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "Descendre",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "L'ascenseur doit rester entre 0 et l'étage maximum.",
+     "code": "Ascenseur a = new Ascenseur(2); a.Descendre(); Console.WriteLine(a.Etage); a.Monter(); a.Monter(); a.Monter(); Console.WriteLine(a.Etage); a.Descendre(); Console.WriteLine(a.Etage);",
+     "attendu": [
+      "0",
+      "2",
+      "1"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "class Ascenseur\n{\n    \n}\n",
+   "astuce": "+Etage { get; private set } : une propriété lue partout, changée par la classe.",
+   "objets": true,
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i> etageMax : int</li><li class='public'><i>+</i> Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Ascenseur(etageMax : int)</li><li class='public'><i>+</i> Monter() : void</li><li class='public'><i>+</i> Descendre() : void</li></ul></div></div>"
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Lis le diagramme : que signifie chaque ligne ?",
+   "gauche": [
+    "−pv : int",
+    "+Soigner(n : int) : void",
+    "+EstKo() : bool",
+    "+Heros(nom : string)"
+   ],
+   "droite": [
+    "Un attribut privé",
+    "Une méthode publique qui ne renvoie rien",
+    "Une méthode qui répond par vrai ou faux",
+    "Le constructeur"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2,
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i> pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Soigner(n : int) : void</li><li class='public'><i>+</i> EstKo() : bool</li></ul></div></div>"
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Bon nom ou mauvais nom ? (habitudes du C#)",
+   "categories": [
+    "Conseillé",
+    "À éviter"
+   ],
+   "elements": [
+    "class Voiture",
+    "class lesVoitures",
+    "public void Demarrer()",
+    "public void truc2()",
+    "private int vitesse;",
+    "private int x1b;"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3
+  }
+ ]
+}

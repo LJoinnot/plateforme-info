@@ -1,0 +1,98 @@
+{
+ "titre": "Le vocabulaire des VLAN",
+ "enonce": "<p>Les mots des VLAN et du commutateur administrable.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Deux PC sont sur le même switch, l'un dans le VLAN 10, l'autre dans le VLAN 20. Peuvent-ils se joindre sans routeur ?",
+   "choix": [
+    "Non",
+    "Oui",
+    "Seulement en Wi-Fi"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Port d'accès ou port trunk ?",
+   "categories": [
+    "Port d'accès",
+    "Port trunk"
+   ],
+   "elements": [
+    "Le port où est branché un PC",
+    "Le lien entre deux switchs qui transportent plusieurs VLAN",
+    "Le port d'une imprimante",
+    "Un port qui ajoute une étiquette 802.1Q aux trames"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque réglage du commutateur administrable à son but.",
+   "gauche": [
+    "VLAN par port",
+    "Ports inutilisés désactivés",
+    "Mot de passe changé",
+    "Port trunk"
+   ],
+   "droite": [
+    "Séparer les services sans recâbler",
+    "Empêcher un branchement sauvage",
+    "Empêcher quelqu'un de modifier la configuration",
+    "Transporter tous les VLAN vers l'autre switch"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 3
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un professeur déménage dans un autre local, branché sur un port du VLAN des élèves. Que fait l'administrateur ?",
+   "choix": [
+    "Il change le VLAN du port dans le switch",
+    "Il tire un nouveau câble jusqu'à la salle des professeurs",
+    "Il change l'adresse MAC du PC"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Quels avantages apportent les VLAN ? (plusieurs réponses)",
+   "choix": [
+    "Plus de sécurité entre services",
+    "Moins de messages de diffusion",
+    "Changer de réseau sans recâbler",
+    "Des câbles plus courts"
+   ],
+   "bonnes": [
+    0,
+    1,
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

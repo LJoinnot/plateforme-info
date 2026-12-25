@@ -1,0 +1,67 @@
+{
+ "titre": "Des méthodes qui travaillent sur des tableaux",
+ "sections": [
+  {
+   "titre": "Donner un tableau à une méthode",
+   "html": "<pre class=\"code-lecon\"><code>static int Somme(int[] t)\n{\n    int s = 0;\n    foreach (int x in t) s += x;\n    return s;\n}\n\nint[] notes = { 12, 15, 9 };\nConsole.WriteLine(Somme(notes));    // sans crochets à l'appel !</code></pre><p>La même fonction marche pour <strong>n'importe quelle taille</strong> de tableau. Pour une grille, le type du paramètre est <code>int[,]</code>.</p>"
+  },
+  {
+   "titre": "Attention : pas de copie !",
+   "html": "<pre class=\"code-lecon\"><code>static void Vider(int[] t)\n{\n    for (int i = 0; i &lt; t.Length; i++) t[i] = 0;\n}\n\nVider(notes);     // notes est vraiment vidé</code></pre><p>Un <code>int</code> donné à une méthode est <strong>copié</strong>. Un tableau, non : la méthode reçoit l'<strong>adresse</strong> du tableau d'origine et peut modifier ses cases. Pratique, mais à savoir. De même, <code>int[] b = a;</code> ne copie rien : a et b désignent le <strong>même</strong> tableau.</p>"
+  },
+  {
+   "titre": "Renvoyer un tableau",
+   "html": "<pre class=\"code-lecon\"><code>static int[] Suite(int n)\n{\n    int[] t = new int[n];\n    for (int i = 0; i &lt; n; i++) t[i] = i + 1;\n    return t;\n}\n\nint[] cinq = Suite(5);    // 1 2 3 4 5</code></pre>"
+  },
+  {
+   "titre": "Chercher une valeur",
+   "html": "<pre class=\"code-lecon\"><code>static int Chercher(int[] t, int valeur)\n{\n    for (int i = 0; i &lt; t.Length; i++)\n    {\n        if (t[i] == valeur) return i;   // trouvé : on sort\n    }\n    return -1;                          // après la boucle : absent\n}</code></pre><p>On regarde les cases une par une : c'est la recherche <strong>linéaire</strong>. Le <code>return -1</code> se place <strong>après</strong> la boucle : tant qu'on n'a pas tout vu, on ne peut pas dire « absent ».</p>"
+  },
+  {
+   "titre": "Trier : le tri par sélection",
+   "html": "<pre class=\"code-lecon\"><code>static void Trier(int[] t)\n{\n    for (int i = 0; i &lt; t.Length - 1; i++)\n    {\n        int min = i;                      // où est le plus petit ?\n        for (int j = i + 1; j &lt; t.Length; j++)\n        {\n            if (t[j] &lt; t[min]) min = j;\n        }\n        int temp = t[i];                  // on l'échange avec la case i\n        t[i] = t[min];\n        t[min] = temp;\n    }\n}</code></pre><p>À chaque tour, on cherche le plus petit de ce qui reste et on le place devant, comme quand on range des cartes. Dans la vraie vie, <code>Array.Sort(t)</code> le fait, bien plus vite ; mais comprendre un tri, c'est comprendre comment pense un programmeur.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le tri par sélection en images",
+  "langage": "csharp",
+  "depart": "int[] t = { 8, 3, 5, 1 };\nfor (int i = 0; i < t.Length - 1; i++)\n{\n    int min = i;\n    for (int j = i + 1; j < t.Length; j++)\n    {\n        if (t[j] < t[min]) min = j;\n    }\n    int temp = t[i];\n    t[i] = t[min];\n    t[min] = temp;\n}\nConsole.WriteLine(string.Join(\" \", t));\n",
+  "etapes": [
+   {
+    "texte": "On cherche le plus petit de tout le tableau.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 2000
+   },
+   {
+    "texte": "j regarde chaque case, min retient où est le plus petit.",
+    "action": "pas",
+    "valeur": 8,
+    "pause": 1600,
+    "vitesse": 600
+   },
+   {
+    "texte": "On échange : le 1 passe devant.",
+    "action": "pas",
+    "valeur": 4,
+    "pause": 2800,
+    "vitesse": 1200
+   },
+   {
+    "texte": "On recommence avec le reste, sans toucher au 1.",
+    "action": "pas",
+    "valeur": 10,
+    "pause": 1800,
+    "vitesse": 380
+   },
+   {
+    "texte": "Dernier tour…",
+    "action": "pas",
+    "valeur": 10,
+    "pause": 3500,
+    "vitesse": 380
+   }
+  ]
+ }
+}

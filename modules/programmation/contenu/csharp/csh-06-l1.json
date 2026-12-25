@@ -1,0 +1,67 @@
+{
+ "titre": "Une rangée de cases : le tableau",
+ "sections": [
+  {
+   "titre": "Pourquoi un tableau ?",
+   "html": "<p>Pour retenir les notes de 24 élèves, on ne va pas créer 24 variables. Un <strong>tableau</strong> range plusieurs valeurs <strong>du même type</strong> dans des cases numérotées, sous un seul nom.</p><pre class=\"code-lecon\"><code>int[] notes = new int[5];                      // 5 cases, remplies de 0\nstring[] jours = { \"lun\", \"mar\", \"mer\" };       // 3 cases, déjà remplies</code></pre><p>La <strong>taille est fixée</strong> à la création : on ne peut ni ajouter ni enlever de case ensuite.</p>"
+  },
+  {
+   "titre": "Les indices commencent à 0",
+   "html": "<table class='cases-lecon'><tr><th>indice</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>notes</th><td>12</td><td>15</td><td>9</td><td>18</td><td>14</td></tr></table><pre class=\"code-lecon\"><code>notes[0] = 12;            // écrire dans la première case\nint x = notes[3];         // lire la quatrième : 18\nint n = notes.Length;     // nombre de cases : 5\nint der = notes[notes.Length - 1];   // la dernière : 14</code></pre><p>La dernière case porte le numéro <strong>Length - 1</strong>. Demander <code>notes[5]</code> arrête le programme : <code>IndexOutOfRangeException</code>.</p>"
+  },
+  {
+   "titre": "Parcourir avec for",
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; notes.Length; i++)\n{\n    Console.WriteLine($\"Note n° {i + 1} : {notes[i]}\");\n}</code></pre><p>À lire comme une phrase : « pour chaque indice i, de 0 jusqu'à la dernière case ». On écrit <code>i &lt; notes.Length</code>, jamais <code>&lt;=</code>.</p>"
+  },
+  {
+   "titre": "Parcourir avec foreach",
+   "html": "<pre class=\"code-lecon\"><code>int total = 0;\nforeach (int note in notes)\n{\n    total += note;\n}\ndouble moyenne = (double)total / notes.Length;</code></pre><table><tr><th></th><th>for</th><th>foreach</th></tr><tr><td>Lire toutes les cases</td><td>oui</td><td>oui, plus court</td></tr><tr><td>Connaître l'indice</td><td>oui</td><td>non</td></tr><tr><td>Modifier les cases</td><td>oui</td><td>non</td></tr></table>"
+  },
+  {
+   "titre": "Trouver le plus grand",
+   "html": "<pre class=\"code-lecon\"><code>int max = notes[0];               // on part de la première case\nfor (int i = 1; i &lt; notes.Length; i++)\n{\n    if (notes[i] &gt; max) max = notes[i];\n}</code></pre><p>On part de la <strong>première case</strong>, pas de 0 : avec des températures toutes négatives, 0 serait un faux maximum.</p>"
+  },
+  {
+   "titre": "Quelques outils",
+   "html": "<ul><li><code>Array.Sort(notes)</code> trie le tableau, <code>Array.Reverse(notes)</code> le retourne.</li><li><code>string.Join(\", \", notes)</code> fabrique un texte avec toutes les cases.</li><li><code>Console.WriteLine(notes)</code> n'affiche <strong>pas</strong> le contenu, seulement <code>System.Int32[]</code>.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le plus grand du tableau, case par case",
+  "langage": "csharp",
+  "depart": "int[] notes = { 12, 15, 9, 18, 14 };\nint max = notes[0];\nfor (int i = 1; i < notes.Length; i++)\n{\n    if (notes[i] > max)\n    {\n        max = notes[i];\n    }\n}\nConsole.WriteLine($\"Meilleure note : {max}\");\n",
+  "etapes": [
+   {
+    "texte": "Le tableau apparaît avec ses cases numérotées à partir de 0.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2800
+   },
+   {
+    "texte": "i avance, max garde le meilleur trouvé jusqu'ici.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 1500
+   },
+   {
+    "texte": "9 n'est pas plus grand : on ne change rien.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 1500
+   },
+   {
+    "texte": "18 est plus grand : max change.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 1800
+   },
+   {
+    "texte": "On termine le parcours.",
+    "action": "pas",
+    "valeur": 4,
+    "pause": 3200
+   }
+  ]
+ }
+}

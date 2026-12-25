@@ -1,0 +1,65 @@
+{
+ "titre": "Découper en procédures",
+ "sections": [
+  {
+   "titre": "Pourquoi découper ?",
+   "html": "<p>Un programme de 300 lignes d'un seul tenant est illisible. On le découpe en <strong>méthodes</strong> : des petits blocs qui ont un nom et font <strong>une seule chose</strong>. On les écrit une fois, on les utilise partout.</p><ul><li>Une <strong>procédure</strong> fait quelque chose (afficher, modifier) et ne renvoie rien : <code>void</code>.</li><li>Une <strong>fonction</strong> calcule et <strong>renvoie</strong> une valeur.</li></ul>"
+  },
+  {
+   "titre": "Une procédure",
+   "html": "<pre class=\"code-lecon\"><code>static void AfficherTitre()\n{\n    Console.WriteLine(\"=================\");\n    Console.WriteLine(\"  STATION AURORA \");\n    Console.WriteLine(\"=================\");\n}\n\nAfficherTitre();      // l'appel : sans lui, rien ne se passe !</code></pre><p>Déclarer une méthode ne l'exécute pas. C'est l'<strong>appel</strong>, avec ses parenthèses, qui la lance. Le nom commence par une <strong>majuscule</strong> et, souvent, par un verbe.</p>"
+  },
+  {
+   "titre": "Des paramètres",
+   "html": "<pre class=\"code-lecon\"><code>static void Saluer(string nom, int fois)\n{\n    for (int i = 0; i &lt; fois; i++)\n    {\n        Console.WriteLine($\"Bonjour {nom} !\");\n    }\n}\n\nSaluer(\"Lina\", 2);\nSaluer(\"Noah\", 1);</code></pre><p>Les <strong>paramètres</strong> sont les informations données à la méthode. À la déclaration : type <strong>et</strong> nom. À l'appel : seulement les valeurs, dans le même ordre.</p>"
+  },
+  {
+   "titre": "Dans un programme complet",
+   "html": "<p>Avec une classe, les méthodes se placent <strong>à côté</strong> de <code>Main</code>, jamais dedans ni en dehors de la classe :</p><pre class=\"code-lecon\"><code>class Program\n{\n    static void Main()\n    {\n        Bip(3);\n    }\n\n    static void Bip(int fois)\n    {\n        for (int i = 0; i &lt; fois; i++) Console.Write(\"bip \");\n    }\n}</code></pre><p>Dans un programme sans classe, on peut les écrire en haut ou en bas du fichier.</p>"
+  },
+  {
+   "titre": "Chacun ses variables",
+   "html": "<p>Une variable créée dans une méthode n'existe <strong>que dans cette méthode</strong> : c'est une variable <strong>locale</strong>. Pour qu'une méthode connaisse une valeur, on la lui donne en paramètre. Et elle reçoit une <strong>copie</strong> : changer le paramètre ne change pas la variable d'origine.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "L'aller-retour d'un appel",
+  "langage": "csharp",
+  "depart": "static void Ligne(char signe, int longueur)\n{\n    for (int i = 0; i < longueur; i++)\n    {\n        Console.Write(signe);\n    }\n    Console.WriteLine();\n}\n\nLigne('=', 3);\nConsole.WriteLine(\"Aurora\");\nLigne('-', 2);\n",
+  "etapes": [
+   {
+    "texte": "Le programme commence ici, pas à la première ligne du fichier : la méthode attend d'être appelée.",
+    "action": "pas",
+    "valeur": 0,
+    "pause": 3600
+   },
+   {
+    "texte": "Appel ! On saute dans Ligne, avec signe = '=' et longueur = 3.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   },
+   {
+    "texte": "La boucle dessine trois signes.",
+    "action": "pas",
+    "valeur": 6,
+    "pause": 1800,
+    "vitesse": 600
+   },
+   {
+    "texte": "La méthode est finie : on revient juste après l'appel.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2600
+   },
+   {
+    "texte": "Deuxième appel, autres valeurs, même code.",
+    "action": "pas",
+    "valeur": 8,
+    "pause": 3200,
+    "vitesse": 500
+   }
+  ]
+ }
+}

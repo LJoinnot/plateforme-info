@@ -1,0 +1,57 @@
+{
+ "titre": "Décider avec if",
+ "sections": [
+  {
+   "titre": "if, else if, else",
+   "html": "<pre class=\"code-lecon\"><code>int note = int.Parse(Console.ReadLine());\nif (note &gt;= 16)\n{\n    Console.WriteLine(\"Excellent !\");\n}\nelse if (note &gt;= 10)\n{\n    Console.WriteLine(\"Réussi.\");\n}\nelse\n{\n    Console.WriteLine(\"À retravailler.\");\n}</code></pre><p>La condition est entre <strong>parenthèses</strong>, le code qui en dépend entre <strong>accolades</strong>. C# teste dans l'ordre et s'arrête à la <strong>première</strong> condition vraie. <code>else</code> n'a jamais de condition.</p>"
+  },
+  {
+   "titre": "Comparer",
+   "html": "<table><tr><th>Écriture</th><th>Sens</th></tr><tr><td><code>==</code></td><td>égal à (deux signes !)</td></tr><tr><td><code>!=</code></td><td>différent de</td></tr><tr><td><code>&lt;</code> <code>&lt;=</code></td><td>plus petit, plus petit ou égal</td></tr><tr><td><code>&gt;</code> <code>&gt;=</code></td><td>plus grand, plus grand ou égal</td></tr></table><p><code>=</code> <strong>range</strong> une valeur, <code>==</code> <strong>compare</strong>. Les textes se comparent aussi avec <code>==</code> ; <code>reponse.ToLower()</code> met tout en minuscules pour accepter « Oui » et « oui ».</p>"
+  },
+  {
+   "titre": "Et, ou, non",
+   "html": "<table><tr><th>Opérateur</th><th>Vrai quand…</th><th>Exemple</th></tr><tr><td><code>&amp;&amp;</code></td><td>les deux sont vraies</td><td><code>age &gt;= 12 &amp;&amp; age &lt;= 18</code></td></tr><tr><td><code>||</code></td><td>au moins une est vraie</td><td><code>jour == \"sam\" || jour == \"dim\"</code></td></tr><tr><td><code>!</code></td><td>la condition est fausse</td><td><code>!pret</code></td></tr></table><p>Écrire <code>12 &lt;= age &lt;= 18</code> ne marche pas en C# : il faut <strong>deux</strong> comparaisons reliées par <code>&amp;&amp;</code>.</p>"
+  },
+  {
+   "titre": "Le point-virgule piège",
+   "html": "<pre class=\"code-lecon\"><code>if (vies == 0);        // ← ce ; termine le if !\n{\n    Console.WriteLine(\"Perdu\");   // toujours affiché\n}</code></pre><p>Pas de point-virgule après <code>if (…)</code>. C'est permis par le langage, donc ce n'est pas une erreur : juste un <strong>avertissement</strong>. Lis-les aussi !</p>"
+  },
+  {
+   "titre": "La portée d'une variable",
+   "html": "<p>Une variable créée entre des accolades <strong>n'existe que là</strong>. Pour s'en servir après, on la déclare <strong>avant</strong> le bloc :</p><pre class=\"code-lecon\"><code>string message;\nif (note &gt;= 10) { message = \"Réussi\"; }\nelse { message = \"Raté\"; }\nConsole.WriteLine(message);</code></pre>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Un seul chemin est suivi",
+  "langage": "csharp",
+  "depart": "Console.Write(\"Note ? \");\nint note = int.Parse(Console.ReadLine());\nif (note >= 16)\n{\n    Console.WriteLine(\"Excellent !\");\n}\nelse if (note >= 10)\n{\n    Console.WriteLine(\"Réussi.\");\n}\nelse\n{\n    Console.WriteLine(\"À retravailler.\");\n}\n",
+  "etapes": [
+   {
+    "texte": "On suit le programme pas à pas, avec la note 13.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 1800
+   },
+   {
+    "texte": "On répond 13.",
+    "action": "saisie",
+    "valeur": "13",
+    "pause": 1800
+   },
+   {
+    "texte": "13 >= 16 ? Faux : on saute le premier bloc.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 2600
+   },
+   {
+    "texte": "13 >= 10 ? Vrai : on entre ici, puis on sort de tout le if.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3500
+   }
+  ]
+ }
+}

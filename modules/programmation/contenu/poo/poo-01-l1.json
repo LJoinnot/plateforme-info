@@ -1,0 +1,73 @@
+{
+ "titre": "De l'impératif à l'objet",
+ "sections": [
+  {
+   "titre": "Le problème des tiroirs séparés",
+   "html": "<p>Tu dois gérer trois robots. Avec ce que tu connais, il faut une variable par information :</p><pre class=\"code-lecon\"><code>string nom1 = \"R2\"; int energie1 = 80;\nstring nom2 = \"Bip\"; int energie2 = 35;\nstring nom3 = \"Zed\"; int energie3 = 100;</code></pre><p>Rien ne dit que <code>nom2</code> et <code>energie2</code> parlent du même robot. Avec 50 robots et 10 informations chacun, c'est ingérable.</p>"
+  },
+  {
+   "titre": "Deux façons de programmer",
+   "html": "<table><tr><th></th><th>Programmation impérative</th><th>Programmation orientée objet</th></tr><tr><td>On pense en…</td><td>suite d'ordres</td><td>objets qui coopèrent</td></tr><tr><td>Les données</td><td>variables séparées</td><td>rangées dans les objets</td></tr><tr><td>Les actions</td><td>fonctions à côté des données</td><td>méthodes, dans l'objet</td></tr><tr><td>Question de départ</td><td>« Que faire, dans quel ordre ? »</td><td>« Qui participe, et que sait faire chacun ? »</td></tr></table><p>L'une ne remplace pas l'autre : à l'intérieur d'un objet, on écrit toujours des conditions et des boucles.</p>"
+  },
+  {
+   "titre": "La classe : le plan",
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}</code></pre><p>Une <strong>classe</strong> est un plan de fabrication. Elle décrit ce que chaque robot possède : ce sont ses <strong>attributs</strong>. Le plan n'est pas un robot : on ne peut pas s'asseoir sur le dessin d'une chaise.</p><p><code>public</code> veut dire « utilisable de partout » ; on verra bientôt quand s'en méfier. <code>= 100</code> est la valeur de départ.</p>"
+  },
+  {
+   "titre": "L'objet : fabriqué d'après le plan",
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\na.Nom = \"R2\";\na.Energie = 80;\n\nRobot b = new Robot();\nb.Nom = \"Bip\";\n\nConsole.WriteLine($\"{a.Nom} : {a.Energie} %\");   // R2 : 80 %\nConsole.WriteLine($\"{b.Nom} : {b.Energie} %\");   // Bip : 100 %</code></pre><ul><li><code>new Robot()</code> fabrique un <strong>objet</strong>, aussi appelé <strong>instance</strong> de la classe. Fabriquer s'appelle <strong>instancier</strong>.</li><li>Le <strong>point</strong> donne accès à ce qui est dans l'objet : <code>a.Energie</code>.</li><li>Chaque objet a <strong>ses propres</strong> valeurs.</li></ul><p>Dans un seul fichier, les classes se placent <strong>après</strong> le programme principal.</p>"
+  },
+  {
+   "titre": "Une variable contient une adresse",
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;          // pas de new : pas de nouveau robot !\nb.Energie = 5;\nConsole.WriteLine(a.Energie);   // 5</code></pre><p>La variable ne contient pas le robot, mais une <strong>référence</strong> : une flèche vers lui. Ici, deux flèches visent le même robot. Compte les <code>new</code> : c'est le nombre d'objets.</p><p>Sans objet au bout de la flèche, la variable vaut <code>null</code>. Lire <code>a.Nom</code> provoque alors une <code>NullReferenceException</code>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Deux flèches, un robot",
+  "langage": "csharp",
+  "depart": "Robot a = new Robot();\na.Nom = \"R2\";\nRobot b = new Robot();\nb.Nom = \"Bip\";\nRobot c = a;\nc.Energie = 20;\nConsole.WriteLine($\"{a.Nom} : {a.Energie}\");\nb = a;\nConsole.WriteLine(b.Nom);\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+  "etapes": [
+   {
+    "texte": "Le pas à pas montre la mémoire. Au départ, aucun objet.",
+    "action": "pas",
+    "valeur": 0,
+    "pause": 2800
+   },
+   {
+    "texte": "Premier new : l'objet #1 apparaît, et la variable a le vise.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3200
+   },
+   {
+    "texte": "Deuxième new : l'objet #2, avec ses propres valeurs.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 3400,
+    "vitesse": 900
+   },
+   {
+    "texte": "c = a : pas de new, donc pas d'objet #3. c vise aussi #1.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600
+   },
+   {
+    "texte": "On change l'énergie par c… et a affiche 20 : c'est le même robot.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3600,
+    "vitesse": 1200
+   },
+   {
+    "texte": "b = a : plus personne ne vise #2. C# le recycle tout seul.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 4000,
+    "vitesse": 1500
+   }
+  ],
+  "objets": true
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "titre": "Boucles imbriquées et motifs",
+ "enonce": "<p>Une boucle dans une boucle : lignes et colonnes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande la largeur, puis la hauteur, et dessine un rectangle plein avec le signe #.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 4 et 3 : trois lignes de quatre #.",
+     "attendu": [
+      "####",
+      "####",
+      "####"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "4",
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 2 et 1 : une ligne de deux #.",
+     "attendu": [
+      "##"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "2",
+       "1"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Place une boucle dans une autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Boucle extérieure : les lignes. Boucle intérieure : les colonnes."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande n et dessine un escalier de n marches avec des étoiles : 1 étoile, puis 2, puis 3…",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 4 : 1, 2, 3 puis 4 étoiles.",
+     "attendu": [
+      "*",
+      "**",
+      "***",
+      "****"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "4"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 2 : 1 puis 2 étoiles.",
+     "attendu": [
+      "*",
+      "**"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "2"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "La boucle intérieure va de 1 jusqu'à i."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Demande un entier plus grand que 1 et affiche « premier » ou « pas premier ». Un nombre premier n'a que deux diviseurs : 1 et lui-même.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "7 est premier.",
+     "attendu": [
+      "premier"
+     ],
+     "scenario": {
+      "entrees": [
+       "7"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "2 est premier.",
+     "attendu": [
+      "premier"
+     ],
+     "scenario": {
+      "entrees": [
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "9 n'est pas premier.",
+     "attendu": [
+      "pas premier"
+     ],
+     "scenario": {
+      "entrees": [
+       "9"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "91 n'est pas premier (7 × 13).",
+     "attendu": [
+      "pas premier"
+     ],
+     "scenario": {
+      "entrees": [
+       "91"
+      ]
+     }
+    }
+   ],
+   "points": 4,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Compte les i de 1 à n pour lesquels n % i vaut 0."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien d'étoiles au total ?",
+   "attendu": 24,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 4; i++)\n    for (int j = 0; j &lt; 6; j++)\n        Console.Write(\"*\");</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel appel donne un nombre au hasard de 1 à 6 ?",
+   "choix": [
+    "hasard.Next(1, 6)",
+    "hasard.Next(6)",
+    "hasard.Next(1, 7)",
+    "hasard.Next(0, 6)"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

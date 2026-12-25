@@ -1,0 +1,57 @@
+{
+ "titre": "Formatif : le centre d'analyse",
+ "enonce": "<p>Des méthodes et des tableaux.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Moyenne(int[] t) qui renvoie la moyenne (double) et CompterAuDessus(int[] t, double limite) qui renvoie combien de cases sont strictement au-dessus de la limite.",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris IndiceMin(int[] t) qui renvoie l'INDICE (pas la valeur) de la plus petite case. S'il y en a plusieurs, renvoie la première.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que contient t après l'appel ?",
+   "choix": [
+    "5, 2, 3",
+    "1, 2, 3",
+    "5",
+    "Une erreur : t est en lecture seule"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>static void Modifier(int[] x) { x[0] = 5; }\n\nint[] t = { 1, 2, 3 };\nModifier(t);</code></pre>",
+   "multiple": false
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la fonction de recherche dans l'ordre.",
+   "elements": [
+    "    return false;",
+    "    for (int i = 0; i < t.Length; i++)",
+    "}",
+    "static bool Contient(int[] t, int v) {",
+    "        if (t[i] == v) return true;"
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Après le PREMIER tour (i = 0) du tri par sélection, quelle valeur est dans t[0] ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int[] t = { 7, 4, 9, 2, 5 };</code></pre>"
+  }
+ ]
+}

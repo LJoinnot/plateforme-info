@@ -1,0 +1,45 @@
+{
+ "titre": "Formatif bonus : les cartes de personnage",
+ "enonce": "<p>Pour aller plus loin : écrire une classe dérivée.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "La classe Personnage est donnée. Écris Mage, qui en hérite : constructeur Mage(string nom, int mana) ; propriété Mana ; méthode LancerSort(), qui coûte 20 de mana et renvoie true, ou renvoie false s'il n'en reste pas assez. Un mage commence avec 60 de vie : passe cette valeur à la base.",
+   "langage": "csharp",
+   "points": 5,
+   "depart": "class Personnage\n{\n    public string Nom { get; }\n    public int Vie { get; protected set; }\n    public Personnage(string nom, int vie) { Nom = nom; Vie = vie; }\n}\n\n// Écris la classe Mage\n",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Héritage ou composition ?",
+   "categories": [
+    "Est un : héritage",
+    "A un : composition"
+   ],
+   "elements": [
+    "Pirate et Personnage",
+    "Pirate et Épée",
+    "Tablette et Écran",
+    "Carré et Figure"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Un membre protected est accessible…",
+   "choix": [
+    "partout",
+    "nulle part",
+    "seulement dans le programme principal",
+    "dans la classe et ses classes dérivées"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

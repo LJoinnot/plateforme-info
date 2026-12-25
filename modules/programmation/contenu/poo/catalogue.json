@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "poo-01",
+   "titre": "POO 1 — De l'impératif à l'objet",
+   "description": "Classe, objet, attributs, instanciation, références.",
+   "etapes": [
+    {
+     "id": "poo-01-l1",
+     "type": "lecon",
+     "titre": "De l'impératif à l'objet"
+    },
+    {
+     "id": "poo-01-e1",
+     "type": "entrainement",
+     "titre": "L'usine à robots"
+    },
+    {
+     "id": "poo-01-e2",
+     "type": "entrainement",
+     "titre": "L'arène : premiers pilotages"
+    },
+    {
+     "id": "poo-01-f1",
+     "type": "formatif",
+     "titre": "Formatif : le hangar"
+    }
+   ]
+  },
+  {
+   "id": "poo-02",
+   "titre": "POO 2 — Les méthodes",
+   "description": "Actions et réponses d'un objet, paramètres, this.",
+   "etapes": [
+    {
+     "id": "poo-02-l1",
+     "type": "lecon",
+     "titre": "Les méthodes : ce que l'objet sait faire"
+    },
+    {
+     "id": "poo-02-e1",
+     "type": "entrainement",
+     "titre": "Le tamagotchi de la station"
+    },
+    {
+     "id": "poo-02-e2",
+     "type": "entrainement",
+     "titre": "L'arène : la course aux cristaux"
+    },
+    {
+     "id": "poo-02-f1",
+     "type": "formatif",
+     "titre": "Formatif : la foreuse"
+    }
+   ]
+  },
+  {
+   "id": "poo-03",
+   "titre": "POO 3 — Les constructeurs",
+   "description": "Fabriquer des objets complets, surcharge, valeurs de départ.",
+   "etapes": [
+    {
+     "id": "poo-03-l1",
+     "type": "lecon",
+     "titre": "Le constructeur : naître complet"
+    },
+    {
+     "id": "poo-03-e1",
+     "type": "entrainement",
+     "titre": "Le chantier naval"
+    },
+    {
+     "id": "poo-03-e2",
+     "type": "entrainement",
+     "titre": "L'arène : la formation"
+    },
+    {
+     "id": "poo-03-f1",
+     "type": "formatif",
+     "titre": "Formatif : la banque de Mars"
+    }
+   ]
+  },
+  {
+   "id": "poo-04",
+   "titre": "POO 4 — Encapsulation et visibilité",
+   "description": "public, private, protected ; propriétés ; refuser une valeur.",
+   "etapes": [
+    {
+     "id": "poo-04-l1",
+     "type": "lecon",
+     "titre": "Protéger les données : l'encapsulation"
+    },
+    {
+     "id": "poo-04-e1",
+     "type": "entrainement",
+     "titre": "Braquage au coffre-fort"
+    },
+    {
+     "id": "poo-04-l2",
+     "type": "lecon",
+     "titre": "Les propriétés"
+    },
+    {
+     "id": "poo-04-e2",
+     "type": "entrainement",
+     "titre": "Boucliers et propriétés"
+    },
+    {
+     "id": "poo-04-e3",
+     "type": "entrainement",
+     "titre": "L'arène : le champ de force"
+    },
+    {
+     "id": "poo-04-f1",
+     "type": "formatif",
+     "titre": "Formatif : la serrure blindée"
+    }
+   ]
+  },
+  {
+   "id": "poo-05",
+   "titre": "POO 5 — Modéliser une classe",
+   "description": "Cahier des charges, diagramme, noms, commentaires.",
+   "etapes": [
+    {
+     "id": "poo-05-l1",
+     "type": "lecon",
+     "titre": "Modéliser : du texte à la classe"
+    },
+    {
+     "id": "poo-05-e1",
+     "type": "entrainement",
+     "titre": "L'agence des architectes"
+    },
+    {
+     "id": "poo-05-e2",
+     "type": "entrainement",
+     "titre": "Cahier des charges : le portique"
+    },
+    {
+     "id": "poo-05-f1",
+     "type": "formatif",
+     "titre": "Formatif : la commande du client"
+    }
+   ]
+  },
+  {
+   "id": "poo-06",
+   "titre": "POO 6 — static et enum",
+   "description": "Ce que toute la classe partage ; des listes de valeurs nommées.",
+   "etapes": [
+    {
+     "id": "poo-06-l1",
+     "type": "lecon",
+     "titre": "static et enum"
+    },
+    {
+     "id": "poo-06-e1",
+     "type": "entrainement",
+     "titre": "Le recensement des robots"
+    },
+    {
+     "id": "poo-06-e2",
+     "type": "entrainement",
+     "titre": "Le feu du spatioport"
+    },
+    {
+     "id": "poo-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : les cartes d'embarquement"
+    }
+   ]
+  },
+  {
+   "id": "poo-07",
+   "titre": "POO 7 — Des listes d'objets",
+   "description": "List, parcourir, chercher, calculer sur une flotte d'objets.",
+   "etapes": [
+    {
+     "id": "poo-07-l1",
+     "type": "lecon",
+     "titre": "Une flotte dans une liste"
+    },
+    {
+     "id": "poo-07-e1",
+     "type": "entrainement",
+     "titre": "Le hangar sans fin"
+    },
+    {
+     "id": "poo-07-e2",
+     "type": "entrainement",
+     "titre": "L'arène : l'invasion"
+    },
+    {
+     "id": "poo-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : la ludothèque"
+    }
+   ]
+  },
+  {
+   "id": "poo-08",
+   "titre": "POO 8 — Des objets qui collaborent",
+   "description": "Un objet dans un autre, null, dictionnaires.",
+   "etapes": [
+    {
+     "id": "poo-08-l1",
+     "type": "lecon",
+     "titre": "Des objets qui collaborent"
+    },
+    {
+     "id": "poo-08-e1",
+     "type": "entrainement",
+     "titre": "L'équipage"
+    },
+    {
+     "id": "poo-08-e2",
+     "type": "entrainement",
+     "titre": "Le marché galactique"
+    },
+    {
+     "id": "poo-08-f1",
+     "type": "formatif",
+     "titre": "Formatif : la tour de contrôle"
+    }
+   ]
+  },
+  {
+   "id": "poo-09",
+   "titre": "POO 9 — Tester, déboguer, améliorer",
+   "description": "Cas de test, pas à pas, réécriture propre.",
+   "etapes": [
+    {
+     "id": "poo-09-l1",
+     "type": "lecon",
+     "titre": "Tester, déboguer, améliorer"
+    },
+    {
+     "id": "poo-09-e1",
+     "type": "entrainement",
+     "titre": "Brigade anti-bogues"
+    },
+    {
+     "id": "poo-09-e2",
+     "type": "entrainement",
+     "titre": "Le banc d'essai"
+    },
+    {
+     "id": "poo-09-f1",
+     "type": "formatif",
+     "titre": "Formatif : la révision des 10 000 km"
+    }
+   ]
+  },
+  {
+   "id": "poo-10",
+   "titre": "POO 10 — Applications complètes",
+   "description": "Du cahier des charges au programme : jeux et outils.",
+   "etapes": [
+    {
+     "id": "poo-10-l1",
+     "type": "lecon",
+     "titre": "Du cahier des charges à l'application"
+    },
+    {
+     "id": "poo-10-e1",
+     "type": "entrainement",
+     "titre": "L'arcade : pierre, feuille, laser"
+    },
+    {
+     "id": "poo-10-e2",
+     "type": "entrainement",
+     "titre": "Projet : le donjon stellaire"
+    },
+    {
+     "id": "poo-10-f1",
+     "type": "formatif",
+     "titre": "Formatif : le distributeur de la base"
+    }
+   ]
+  },
+  {
+   "id": "poo-11",
+   "titre": "POO 11 — Bonus : l'héritage",
+   "description": "Pour aller plus loin : classe mère, base, protected.",
+   "etapes": [
+    {
+     "id": "poo-11-l1",
+     "type": "lecon",
+     "titre": "Bonus : l'héritage"
+    },
+    {
+     "id": "poo-11-e1",
+     "type": "entrainement",
+     "titre": "La famille des robots"
+    },
+    {
+     "id": "poo-11-e2",
+     "type": "entrainement",
+     "titre": "L'arène : l'évolution"
+    },
+    {
+     "id": "poo-11-f1",
+     "type": "formatif",
+     "titre": "Formatif bonus : les cartes de personnage"
+    }
+   ]
+  },
+  {
+   "id": "poo-12",
+   "titre": "POO 12 — Bonus : polymorphisme et interfaces",
+   "description": "Pour aller plus loin : virtual, override, abstract, interface.",
+   "etapes": [
+    {
+     "id": "poo-12-l1",
+     "type": "lecon",
+     "titre": "Bonus : un ordre, mille réponses"
+    },
+    {
+     "id": "poo-12-e1",
+     "type": "entrainement",
+     "titre": "Le bestiaire"
+    },
+    {
+     "id": "poo-12-e2",
+     "type": "entrainement",
+     "titre": "L'arène : la ménagerie"
+    },
+    {
+     "id": "poo-12-f1",
+     "type": "formatif",
+     "titre": "Formatif bonus : la fanfare"
+    }
+   ]
+  },
+  {
+   "id": "poo-eval",
+   "titre": "Évaluations — Programmation orientée objet",
+   "description": "Les deux sommatifs, ouverts par ton professeur.",
+   "etapes": [
+    {
+     "id": "poo-eval-s1",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 1 : la station Orbita"
+    },
+    {
+     "id": "poo-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : la clinique des robots"
+    }
+   ]
+  }
+ ]
+}

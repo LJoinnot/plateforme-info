@@ -1,0 +1,63 @@
+{
+ "titre": "Tester, déboguer, améliorer",
+ "sections": [
+  {
+   "titre": "« Ça marche chez moi »",
+   "html": "<p>Un programme qui marche une fois n'est pas un programme juste. Un <strong>test</strong> compare le résultat obtenu au résultat <strong>attendu</strong>, décidé à l'avance.</p><table><tr><th>Cas</th><th>Appel sur un compte à 50</th><th>Attendu</th></tr><tr><td>Normal</td><td><code>Retirer(20)</code></td><td>true, reste 30</td></tr><tr><td>Limite</td><td><code>Retirer(50)</code></td><td>true, reste 0</td></tr><tr><td>Juste au-delà</td><td><code>Retirer(51)</code></td><td>false, reste 50</td></tr><tr><td>Absurde</td><td><code>Retirer(-10)</code></td><td>false, reste 50</td></tr></table><p>Les bogues se cachent aux <strong>limites</strong> : zéro, le maximum, une liste vide, la première et la dernière case.</p>"
+  },
+  {
+   "titre": "Un test qui se lit tout seul",
+   "html": "<pre class=\"code-lecon\"><code>static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) &amp;&amp; c.Solde == 30);\nVerifier(\"retrait trop grand\", !c.Retirer(500) &amp;&amp; c.Solde == 30);</code></pre><p>Une ligne par test. Après chaque modification, tu relances tout : si une ligne passe au rouge, tu sais tout de suite que tu viens de casser quelque chose.</p>"
+  },
+  {
+   "titre": "Trois familles d'erreurs",
+   "html": "<table><tr><th>Erreur</th><th>Quand ?</th><th>Outil</th></tr><tr><td>De compilation</td><td>avant de démarrer</td><td>la liste d'erreurs</td></tr><tr><td>À l'exécution (exception)</td><td>pendant : tout s'arrête</td><td>le message et la ligne</td></tr><tr><td>De logique</td><td>jamais signalée !</td><td>les tests et le pas à pas</td></tr></table><p>Pour chercher une erreur de logique : prends le plus petit cas qui échoue, avance pas à pas, et arrête-toi à la <strong>première</strong> valeur qui te surprend.</p>"
+  },
+  {
+   "titre": "Améliorer sans rien changer",
+   "html": "<pre class=\"code-lecon\"><code>// avant : la même règle recopiée trois fois\nif (coque &gt; 100) coque = 100;\n\n// après : une seule méthode, un seul endroit à corriger\nprivate void Borner() { … }</code></pre><p><strong>Remanier</strong> (en anglais, <em>refactoring</em>), c'est rendre le code plus clair <strong>sans changer son comportement</strong>. Les bons signaux : du code copié-collé, une méthode de 40 lignes, un nom comme <code>x2</code>, un nombre mystère au milieu d'un calcul, un attribut public sans raison.</p>"
+  },
+  {
+   "titre": "La liste du relecteur",
+   "html": "<ul><li>Chaque attribut est-il privé, ou public pour une bonne raison ?</li><li>Le constructeur donne-t-il un objet complet ?</li><li>Chaque méthode fait-elle une seule chose ?</li><li>Les cas limites sont-ils testés ?</li><li>Quelqu'un d'autre comprendrait-il les noms ?</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "La chasse au bogue",
+  "langage": "csharp",
+  "depart": "Compte c = new Compte(50);\nConsole.WriteLine(c.Retirer(50));\nConsole.WriteLine(c.Solde);\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n    public bool Retirer(int montant)\n    {\n        if (montant < Solde)\n        {\n            Solde -= montant;\n            return true;\n        }\n        return false;\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "On retire tout : 50 sur 50. Attendu : True, puis 0.",
+    "action": "executer",
+    "pause": 3800
+   },
+   {
+    "texte": "Raté ! Le cas normal marchait, le cas limite non. Pas à pas…",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 3200,
+    "vitesse": 700
+   },
+   {
+    "texte": "montant vaut 50, Solde vaut 50, et 50 < 50 est faux.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3800
+   },
+   {
+    "texte": "Il fallait <= : un seul caractère.",
+    "action": "code",
+    "valeur": "Compte c = new Compte(50);\nConsole.WriteLine(c.Retirer(50));\nConsole.WriteLine(c.Solde);\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n    public bool Retirer(int montant)\n    {\n        if (montant <= Solde)\n        {\n            Solde -= montant;\n            return true;\n        }\n        return false;\n    }\n}\n",
+    "pause": 3200
+   },
+   {
+    "texte": "Tout est juste.",
+    "action": "executer",
+    "pause": 3000
+   }
+  ],
+  "objets": true
+ }
+}

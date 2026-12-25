@@ -1,0 +1,128 @@
+{
+ "titre": "Déclarer et afficher",
+ "enonce": "<p>Choisis le bon type, puis affiche avec un texte $\"…\".</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Crée une variable entière vies qui vaut 3, un texte pilote qui vaut « Lina » et un nombre à virgule vitesse qui vaut 7.8.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "Il faut un int nommé vies qui vaut 3.",
+     "nom": "vies",
+     "valeur": 3,
+     "typ": "int"
+    },
+    {
+     "type": "variable",
+     "message": "Il faut un string nommé pilote qui vaut « Lina ».",
+     "nom": "pilote",
+     "valeur": "Lina",
+     "typ": "string"
+    },
+    {
+     "type": "variable",
+     "message": "Il faut un double nommé vitesse qui vaut 7.8.",
+     "nom": "vitesse",
+     "valeur": 7.8,
+     "typ": "double"
+    }
+   ],
+   "points": 3,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "type nom = valeur; et un POINT pour le nombre à virgule."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Avec les variables données, affiche : « Mars est à 225 millions de km. » Utilise un texte $\"…\".",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "La phrase affichée n'est pas la bonne.",
+     "attendu": [
+      "Mars est à 225 millions de km."
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise un texte interpolé : $\"…{planete}…\".",
+     "contient": "interp",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "string planete = \"Mars\";\nint distance = 225;\n"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Le joueur gagne 50 points, perd une vie, puis double son score. Complète, puis affiche « Score : …, vies : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, score doit valoir 300 : (100 + 50) × 2.",
+     "nom": "score",
+     "valeur": 300
+    },
+    {
+     "type": "variable",
+     "message": "À la fin, vies doit valoir 2.",
+     "nom": "vies",
+     "valeur": 2
+    },
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Score : 300, vies : 2 ».",
+     "attendu": [
+      "Score : 300, vies : 2"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Affiche les variables, pas des nombres recopiés.",
+     "contient": "interp",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "int score = 100;\nint vies = 3;\n// + 50 points, une vie en moins, puis score doublé\n"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel type pour chaque valeur ?",
+   "categories": [
+    "int",
+    "double",
+    "string",
+    "bool",
+    "char"
+   ],
+   "elements": [
+    "42",
+    "\"42\"",
+    "4.2",
+    "false",
+    "'4'",
+    "\"vrai\""
+   ],
+   "solution": [
+    0,
+    2,
+    1,
+    3,
+    4,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "titre": "De l'idée au jeu",
+ "sections": [
+  {
+   "titre": "Des idées dans l'école",
+   "html": "<table><tr><th>Idée</th><th>Pistes</th><th>Ce qu'il te faut</th></tr><tr><td><strong>Avant la sonnerie</strong> : retrouver son cours dans le couloir</td><td>2D, iso, 3D</td><td>objets à ramasser, chrono</td></tr><tr><td><strong>Escape game du labo</strong> : trouver le code de l'armoire</td><td>3D, iso</td><td>zones « Appuie sur E », dialogues, clé</td></tr><tr><td><strong>Mission discrétion</strong> : sortir sans croiser le surveillant</td><td>2D, 3D</td><td>patrouille ou NavMesh</td></tr><tr><td><strong>Récré de banc en banc</strong> : parcours dans la cour</td><td>2D de côté</td><td>saut, plateformes, étoiles</td></tr><tr><td><strong>Rush à la cantine</strong> : servir les bons plateaux</td><td>iso</td><td>ramasser, déposer, chrono</td></tr><tr><td><strong>Visite de rentrée</strong> : guider un élève de 1re</td><td>3D, iso</td><td>dialogues, plusieurs scènes</td></tr></table>"
+  },
+  {
+   "titre": "La fiche d'une demi-page",
+   "html": "<p>Avant d'ouvrir l'éditeur, écris :</p><ol><li><strong>Le but</strong> en une phrase.</li><li><strong>L'obstacle</strong> : temps, surveillant, porte fermée…</li><li><strong>Les touches</strong>.</li><li><strong>Le lieu</strong> : un croquis du plan, à la main.</li><li><strong>Trois listes</strong> : indispensable, bien, si on a le temps.</li></ol><p>Construis d'abord <strong>tout</strong> l'indispensable avec des carrés de couleur. Les beaux dessins viennent après, quand le jeu est déjà amusant.</p>"
+  },
+  {
+   "titre": "Respecter les personnes",
+   "html": "<ul><li>Pas de photo, de voix ni de vrai nom d'un élève ou d'un professeur <strong>sans son accord</strong>. Invente tes personnages.</li><li>Personne ne doit être moqué dans ton jeu, même « pour rire ».</li><li>Pas d'armes ni de violence dans l'école : le surveillant te renvoie au départ, c'est bien assez.</li><li>Images, sons, modèles : libres de droits ou faits par toi, avec les auteurs dans <code>Credits.txt</code>.</li></ul>"
+  },
+  {
+   "titre": "Ta liste de survie",
+   "html": "<ul><li>☐ Tout le monde a la même version de l'éditeur.</li><li>☐ Le personnage bouge et les murs l'arrêtent.</li><li>☐ On peut gagner. On peut perdre ou recommencer.</li><li>☐ Un texte explique le but au début.</li><li>☐ Aucune ligne rouge dans la Console.</li><li>☐ Une copie datée à chaque séance.</li><li>☐ Le jeu exporté a été testé sur un autre PC.</li></ul>"
+  },
+  {
+   "titre": "Ton kit de scripts",
+   "html": "<p class=\"lien-kit\">Tous les scripts du kit sont dans un seul fichier à dézipper dans ton dossier <code>Scripts</code>.</p><table><tr><th>Piste</th><th>Scripts</th></tr><tr><td>Toutes</td><td>GameManager, Chronometre, ChangerScene, Dialogue, PorteACle</td></tr><tr><td>2D</td><td>JoueurVueDessus, JoueurPlateforme, CameraSuivi2D, Patrouille2D, Ramassable2D, ZoneInteraction2D</td></tr><tr><td>2D iso</td><td>JoueurIso, GrilleIso, plus tous ceux qui finissent par 2D</td></tr><tr><td>3D</td><td>JoueurPremierePersonne, PorteBattante, SurveillantNavMesh, Ramassable3D, ZoneInteraction3D</td></tr></table><p>N'ajoute que les scripts dont tu as besoin, et lis-les : ils sont courts et commentés.</p>"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // Plateforme-tout-en-un.gs — À COLLER TEL QUEL dans Apps Script (fichier Code.gs). Généré par tools/sync-engine.js.
-// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, Réseau) (jamais ici) :
+// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, C#, Réseau) (jamais ici) :
 // ce fichier peut donc être recollé à chaque mise à jour sans rien perdre. Les exercices ci-dessous sont des exemples publics,
 // utilisés seulement tant que l'onglet Corrigés est vide (le panneau enseignant le signale).
 
@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.9";
+var VERSION_API = "2026-12-25.11";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4156,6 +4156,13 @@ var ONGLETS = {
   SEC_SOMMATIF: "Sécurité - Sommatif",
   SEC_BROUILLONS: "Sécurité - Brouillons",
   SEC_CONNEXIONS: "Sécurité - Connexions sommatif",
+  // Galaxie des 5e : « C# » (csh-…). Programmes compilés et exécutés par AstroCsharp.gs. Même serveur (Theorie.gs), mêmes colonnes.
+  CSH_FORMATIF: "C# - Formatif",
+  CSH_PROGRESSION: "C# - Progression",
+  CSH_CORRIGES: "C# - Corrigés",
+  CSH_SOMMATIF: "C# - Sommatif",
+  CSH_BROUILLONS: "C# - Brouillons",
+  CSH_CONNEXIONS: "C# - Connexions sommatif",
   // Galaxie des 6e : « Réseau » (res-…). Simulateur AstroRéseau ; réseaux corrigés par AstroReseau.gs. Même serveur (Theorie.gs), mêmes colonnes.
   RES_FORMATIF: "Réseau - Formatif",
   RES_PROGRESSION: "Réseau - Progression",
@@ -4163,6 +4170,20 @@ var ONGLETS = {
   RES_SOMMATIF: "Réseau - Sommatif",
   RES_BROUILLONS: "Réseau - Brouillons",
   RES_CONNEXIONS: "Réseau - Connexions sommatif",
+  // Galaxie des 5e : « Unity » (uni-…), kit de survie pour le projet. Seul l'onglet Progression sert (ni formatif ni sommatif) ; les autres gardent la forme commune.
+  // Galaxie des 6e : « Programmation orientée objet » (poo-…), même moteur C# (AstroCsharp.gs) avec l'option « objets ».
+  POO_FORMATIF: "POO - Formatif",
+  POO_PROGRESSION: "POO - Progression",
+  POO_CORRIGES: "POO - Corrigés",
+  POO_SOMMATIF: "POO - Sommatif",
+  POO_BROUILLONS: "POO - Brouillons",
+  POO_CONNEXIONS: "POO - Connexions sommatif",
+  UNI_FORMATIF: "Unity - Formatif",
+  UNI_PROGRESSION: "Unity - Progression",
+  UNI_CORRIGES: "Unity - Corrigés",
+  UNI_SOMMATIF: "Unity - Sommatif",
+  UNI_BROUILLONS: "Unity - Brouillons",
+  UNI_CONNEXIONS: "Unity - Connexions sommatif",
 };
 
 var ENTETES = {};
@@ -4184,7 +4205,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "RES"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -4204,7 +4225,10 @@ var ONGLETS_MODULES = {
   mpy: { formatif: ONGLETS.MPY_FORMATIF, progression: ONGLETS.MPY_PROGRESSION, corriges: ONGLETS.MPY_CORRIGES, sommatif: ONGLETS.MPY_SOMMATIF, brouillons: ONGLETS.MPY_BROUILLONS, connexions: ONGLETS.MPY_CONNEXIONS },
   pyt: { formatif: ONGLETS.PYT_FORMATIF, progression: ONGLETS.PYT_PROGRESSION, corriges: ONGLETS.PYT_CORRIGES, sommatif: ONGLETS.PYT_SOMMATIF, brouillons: ONGLETS.PYT_BROUILLONS, connexions: ONGLETS.PYT_CONNEXIONS },
   sec: { formatif: ONGLETS.SEC_FORMATIF, progression: ONGLETS.SEC_PROGRESSION, corriges: ONGLETS.SEC_CORRIGES, sommatif: ONGLETS.SEC_SOMMATIF, brouillons: ONGLETS.SEC_BROUILLONS, connexions: ONGLETS.SEC_CONNEXIONS },
+  csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
+  poo: { formatif: ONGLETS.POO_FORMATIF, progression: ONGLETS.POO_PROGRESSION, corriges: ONGLETS.POO_CORRIGES, sommatif: ONGLETS.POO_SOMMATIF, brouillons: ONGLETS.POO_BROUILLONS, connexions: ONGLETS.POO_CONNEXIONS },
+  uni: { formatif: ONGLETS.UNI_FORMATIF, progression: ONGLETS.UNI_PROGRESSION, corriges: ONGLETS.UNI_CORRIGES, sommatif: ONGLETS.UNI_SOMMATIF, brouillons: ONGLETS.UNI_BROUILLONS, connexions: ONGLETS.UNI_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
 function moduleDe(exId) { var m = /^([a-z]+)-/.exec(String(exId || "")); return m && ONGLETS_MODULES[m[1]] ? m[1] : "calc"; }
@@ -4409,6 +4433,9 @@ ONGLETS_INDEXES[ONGLETS.PYT_FORMATIF] = "qf";
 ONGLETS_INDEXES[ONGLETS.PYT_PROGRESSION] = "qp";
 ONGLETS_INDEXES[ONGLETS.SEC_FORMATIF] = "sf";
 ONGLETS_INDEXES[ONGLETS.SEC_PROGRESSION] = "sp";
+ONGLETS_INDEXES[ONGLETS.UNI_PROGRESSION] = "up";
+ONGLETS_INDEXES[ONGLETS.POO_FORMATIF] = "of";
+ONGLETS_INDEXES[ONGLETS.POO_PROGRESSION] = "op";
 var INDEX_TTL_S = 600, LECTURE_FRAICHE = false, GENERATION_INDEX = null;
 
 function generationIndex() {
@@ -5677,7 +5704,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", uni: "Unity" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {
@@ -6314,7 +6341,7 @@ function boostersDe(code) { return lignesEleve(ONGLETS.BOOSTERS, code); } // COL
 // Album (module) d'un booster, d'après sa source : exercice web-…, bonus « bonus3j:web:… », série « serie:<id> », sinon tableur.
 function appDuBooster(source) {
   source = String(source || "");
-  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|res)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|res):/.exec(source);
+  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni):/.exec(source);
   if (a) return a[1]; // HTML et CSS (web), Le matériel (mat), Logiciels et systèmes (log)
   var m = /^serie:(.+)$/.exec(source);
   if (m) { var s = SERIES_CARTES.filter(function (x) { return x.id === m[1]; })[0]; if (s) return s.app; }
@@ -7431,11 +7458,11 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", csh: "C#", res: "Réseau", uni: "Création de jeux" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "res"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
-// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, res à celle des 6e : ils ne comptent jamais pour le parchemin des 3e.
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {
@@ -9209,12 +9236,15 @@ function projetPourCellule(projet) {
  *   touche        acceptes[] (codes de touches : « AltRight »…)       réponse : code de la touche cliquée
  *   document      depart (HTML du document de départ), verifs[]       réponse : modèle du document (voir « Document » plus bas)
  *   diaporama     depart (plan de la présentation de départ), verifs[]  réponse : modèle de la présentation (voir « Diaporama » plus bas)
- *   programme     langage ("blocs" | "makecode" | "python"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
- *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs)
+ *   programme     langage ("blocs" | "makecode" | "python" | "csharp"), depart (code ou blocs de départ), verifs[]  réponse : { code, blocs? }
+ *                 Le programme est EXÉCUTÉ par AstroPython (modules/programmation/js/moteur/astro-python.js, AstroPython.gs) ou, en C#, par AstroCsharp (astro-csharp.js, AstroCsharp.gs)
  *                 sur les scénarios des vérifications (entrées, boutons, arène du rover, espace du drone).
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
+ *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
+ *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
+ *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -9224,7 +9254,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -10079,7 +10109,7 @@ function projetPourCellule(projet) {
       }
       case "programme": {
         // Vérifs « garde » (ex. « n'utilise pas … ») : les enfreindre coûte la moitié des points gagnés.
-        var AP = root.AstroPython;
+        var AP = t.langage === "csharp" ? root.AstroCsharp : root.AstroPython;
         if (!AP) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
         var vp = AP.verifier(t, reponse, { detail: detail });
         if (vp.vide) { r.message = "Le programme est vide."; break; }
@@ -10114,7 +10144,36 @@ function projetPourCellule(projet) {
         });
         r.ok = total > 0 && bons === total && !enfreintR;
         if (enfreintR) bons = bons / 2;
+        // Mission budget : coût du matériel ajouté et des câbles → médaille (bronze, argent, or)
+        if (r.ok && t.medailles) { var mb = AR.medailleBudget(t, reponse); r.cout = mb.cout; r.medaille = mb.medaille; }
         if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vr.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "scene": {
+        // Même règle que le réseau : ce que la scène de départ remplit déjà ne rapporte rien ; le casser coûte la moitié des points gagnés.
+        var AM = root.AstroMoteur;
+        if (!AM) { r.message = "Le simulateur de jeu n'est pas chargé."; break; }
+        var vs = AM.verifier(t, reponse);
+        if (vs.vide) { r.message = "La scène est vide."; break; }
+        var s0 = AM.verifier(t, t.depart || {}), enfreintS = 0;
+        vs.resultats.forEach(function (x, k) {
+          if (x.garde || (s0.resultats[k] && s0.resultats[k].ok)) { if (!x.ok) { enfreintS++; rates.push(x.message); } return; }
+          total++;
+          if (x.ok) bons++; else rates.push(x.message);
+        });
+        r.ok = total > 0 && bons === total && !enfreintS;
+        if (enfreintS) bons = bons / 2;
+        if (!r.ok) r.message = detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vs.resultats.length + " à revoir, dont : " + rates[0];
+        break;
+      }
+      case "bits": case "rj45": case "chemin": case "tableau": {
+        // Mini-jeux du réseau (cadenas binaire, sertissage, course du paquet, tableaux) : corrigés par AstroRéseau
+        if (!root.AstroReseau) { r.message = "Le moteur du réseau n'est pas chargé."; break; }
+        var j = root.AstroReseau.noterJeu(t, reponse, detail);
+        total = j.total; bons = j.bons; rates = j.rates;
+        r.ok = total > 0 && bons === total;
+        if (t.type === "chemin" && j.cout !== undefined) r.cout = j.cout;
+        if (!r.ok) r.message = j.message || (detail ? "À revoir : " + liste(rates.slice(0, 4)) + (rates.length > 4 ? "…" : "") + "." : (total - bons) + " élément(s) sur " + total + " à revoir.");
         break;
       }
       default:
@@ -10165,12 +10224,14 @@ function projetPourCellule(projet) {
       else if (t.type === "diaporama") propres[t.id] = nettoyerDiaporama(v);
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
+      else if (t.type === "scene") propres[t.id] = root.AstroMoteur ? root.AstroMoteur.nettoyer(v) : { objets: [], scripts: {}, scenes: [] };
+      else if (t.type === "bits" || t.type === "rj45" || t.type === "chemin" || t.type === "tableau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyerJeu(t, v) : [];
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau" };
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {
@@ -12128,6 +12189,3016 @@ function projetPourCellule(projet) {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 
+// ===== AstroCsharp.gs =====
+// AstroCsharp.gs — COPIE AUTOMATIQUE de modules/programmation/js/moteur/astro-csharp.js (ne pas modifier ici : lancer node tools/sync-engine.js)
+/*
+ * astro-csharp.js — Moteur C# des planètes C# (galaxie des 5e) et POO (galaxie des 6e) : compilateur et exécution d'un sous-ensemble de C#.
+ * Écrit pour la plateforme, sans dépendance ; le même fichier tourne dans le navigateur (atelier) et dans Apps Script
+ * (AstroCsharp.gs, copie automatique : node tools/sync-engine.js).
+ *
+ *   code → découpage → analyse → vérification des TYPES (erreurs CSxxxx en français, comme un vrai compilateur) → exécution
+ *
+ * Langage : instructions de premier niveau ou class Program { static void Main() }, espaces de noms, using ;
+ * int, long, double, float, decimal, bool, char, string, var, const ; opérateurs, conversions, chaînes interpolées ;
+ * if, switch, ?:, while, do, for, foreach, break, continue, try/catch ; tableaux T[], T[,], T[][] ;
+ * méthodes (void ou avec retour, surcharge, valeurs par défaut, ref, out), fonctions locales, champs statiques ;
+ * Console, Math, Convert, Random, Array, string, char, Thread.Sleep.
+ * Pas de classes d'objets, de listes ni de LINQ (hors programme des 5e) : un message le dit clairement.
+ *
+ * Option « objets » (planète POO des 6e) : classes, attributs, propriétés, constructeurs, private / protected / public, static, readonly,
+ * enum, héritage, virtual / override / abstract, interfaces, is / as, List<T>, Dictionary<K, V>, exceptions personnelles.
+ * Section « Objets » plus bas. Pas de LINQ, de lambda, de types génériques personnels ni de struct.
+ *   .types : description des classes (diagramme de classes) ; .etapes[i].tas : objets en mémoire (pas à pas) ; .images : arène animée.
+ *
+ * Culture : français de Belgique, comme sur les PC des élèves. Dans le CODE : 3.5 ; à l'ÉCRAN et au CLAVIER : 3,5.
+ *
+ * Saisie : l'exécution est directe (sans générateurs). Quand ReadLine n'a plus de réponse, elle s'arrête ; donnerSaisie()
+ * ajoute la réponse et rejoue le programme depuis le début (même tirage de Random) : l'atelier n'affiche que la suite.
+ *
+ * Machine(code, { scenario: { entrees: [] }, interactif, trace, graine, maxPas })
+ *   .erreurs [{ code, message, ligne, col, colFin, conseil }], .avertissements, .erreur (première erreur, .texte()),
+ *   .evenements [{ t, txt, coul, fond, saisie } | { t, efface }], .attenteSaisie, .etapes (pas à pas), .lignesSortie()
+ * verifier(tache, reponse, opts) : même résultat que AstroPython.verifier ; types de vérification :
+ *   { type: "sortie", scenario?: { entrees }, attendu: [lignes], contient?, exact?, ignorerCasse? }
+ *   { type: "variable", nom, typ?, valeur?, scenario? }            variable du programme principal à la fin
+ *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
+ *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
+ *   { type: "sansErreur", scenario? }
+ *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
+ *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
+ *   { type: "refus", code, erreurs: ["CS0122"…] }                  « code » ne doit PAS compiler avec les classes de l'élève (ex. attribut privé)
+ *   { type: "arene", scenario? }                                   mission de tache.arene réussie : voir bilanArene
+ */
+(function (root) {
+  "use strict";
+
+  // =====================================================================================================
+  // Erreurs
+  // =====================================================================================================
+  function ErreurCs(code, message, ligne, col, colFin, conseil) {
+    this.code = code; this.message = message; this.ligne = ligne || 0; this.col = col || 0; this.colFin = colFin || 0; this.conseil = conseil || "";
+  }
+  ErreurCs.prototype.texte = function () {
+    return (this.ligne ? "Ligne " + this.ligne + " : " : "") + (this.code && this.code !== "ATELIER" ? this.code + " — " : "") + this.message + (this.conseil ? " 💡 " + this.conseil : "");
+  };
+  // Exception du programme de l'élève (à l'exécution)
+  function ExceptionCs(nom, message, conseil) { this.nom = nom; this.message = message; this.conseil = conseil || ""; }
+  var SUSPENS = { suspens: true };
+  var FIN_DOUCE = { finDouce: true };
+
+  function possede(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function distance(a, b) {
+    var p = []; for (var j = 0; j <= b.length; j++) p[j] = j;
+    for (var i = 1; i <= a.length; i++) { var q = [i]; for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+    return p[b.length];
+  }
+  function proche(nom, liste) {
+    var meilleur = "", score = 3;
+    liste.forEach(function (x) { var d = x.toLowerCase() === nom.toLowerCase() ? 0.5 : distance(nom, x); if (d < score && x !== nom && d < Math.max(1, nom.length * 0.5)) { score = d; meilleur = x; } });
+    return meilleur;
+  }
+  function vide() { return Object.create(null); }
+  /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
+  var REG = null;
+
+  // =====================================================================================================
+  // Découpage en jetons
+  // =====================================================================================================
+  var MOTS = vide();
+  ("abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof static string struct switch this throw true try typeof uint ulong unsafe ushort using virtual void volatile while").split(" ").forEach(function (m) { MOTS[m] = true; });
+  var OPS = ["<<=", ">>=", "??=", "=>", "==", "!=", "<=", ">=", "&&", "||", "??", "++", "--", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<", "::", "..",
+    "+", "-", "*", "/", "%", "=", "<", ">", "!", "~", "?", ":", ";", ",", ".", "(", ")", "[", "]", "{", "}", "&", "|", "^"];
+  var ECHAPPE = { n: "\n", t: "\t", r: "\r", "0": "\0", "\\": "\\", "'": "'", '"': '"', a: "\x07", b: "\b", f: "\f", v: "\v", e: "\x1b" };
+  var reId = /[A-Za-z_\u00c0-\u024f]/, reIdSuite = /[A-Za-z0-9_\u00c0-\u024f]/;
+
+  function decouper(src, ligne0, col0) {
+    var i = 0, l = ligne0 || 1, debutLigne = -(col0 || 0), jetons = [], n = src.length;
+    function err(code, msg, conseil, d) { return new ErreurCs(code, msg, l, (d === undefined ? i : d) - debutLigne + 1, i - debutLigne + 2, conseil); }
+    function echappement() { // i est sur la barre oblique inverse
+      var c = src[i + 1];
+      if (c === "u") { var h = src.substr(i + 2, 4); if (!/^[0-9a-fA-F]{4}$/.test(h)) throw err("CS1009", "Séquence d'échappement non reconnue"); i += 6; return String.fromCharCode(parseInt(h, 16)); }
+      if (c === undefined || ECHAPPE[c] === undefined) throw err("CS1009", "Séquence d'échappement non reconnue", "Pour écrire une barre oblique inverse dans un texte, double-la : \\\\.");
+      i += 2; return ECHAPPE[c];
+    }
+    function pousser(k, v, d, extra) {
+      var j = { k: k, v: v, l: l, c: d - debutLigne + 1, f: i - debutLigne + 1 };
+      if (extra) for (var x in extra) j[x] = extra[x];
+      jetons.push(j);
+    }
+    while (i < n) {
+      var c = src[i], d = i;
+      if (c === "\n") { i++; l++; debutLigne = i; continue; }
+      if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === "/" && src[i + 1] === "*") {
+        var lc = l, cc = i - debutLigne + 1; i += 2;
+        while (i < n && !(src[i] === "*" && src[i + 1] === "/")) { if (src[i] === "\n") { l++; debutLigne = i + 1; } i++; }
+        if (i >= n) throw new ErreurCs("CS1035", "Fin de fichier trouvée, '*/' attendu", lc, cc, cc + 2, "Un commentaire /* … doit se terminer par */.");
+        i += 2; continue;
+      }
+      if (c === "#" && /^\s*$/.test(src.slice(Math.max(0, debutLigne), i))) { while (i < n && src[i] !== "\n") i++; continue; } // #region…
+      if (/[“”„«»‘’]/.test(c)) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "Utilise les guillemets droits du clavier : \" pour un texte, ' pour un seul caractère.", d); }
+      // chaînes : "…", @"…", $"…", $@"…"
+      var m = /^(\$@|@\$|\$|@)?"/.exec(src.substr(i, 3));
+      if (m) {
+        var pre = m[1] || "", verb = pre.indexOf("@") >= 0, interp = pre.indexOf("$") >= 0;
+        if (src.substr(i + pre.length, 3) === '"""') throw err("ATELIER", "Les textes entre triples guillemets ne sont pas disponibles ici", "Utilise des guillemets normaux : \"…\".");
+        i += pre.length + 1;
+        var parties = [], tampon = "", ferme = false, l0 = l, deb0 = debutLigne;
+        while (i < n) {
+          var x = src[i];
+          if (x === '"') { if (verb && src[i + 1] === '"') { tampon += '"'; i += 2; continue; } ferme = true; i++; break; }
+          if (x === "\n") { if (!verb) break; tampon += "\n"; i++; l++; debutLigne = i; continue; }
+          if (x === "\\" && !verb) { tampon += echappement(); continue; }
+          if (interp && x === "{") {
+            if (src[i + 1] === "{") { tampon += "{"; i += 2; continue; }
+            if (tampon) { parties.push({ txt: tampon }); tampon = ""; }
+            var a = i + 1, prof = 0, virg = -1, deux = -1, q = a, dansCh = "";
+            for (; q < n; q++) {
+              var y = src[q];
+              if (y === "\n" && !verb) break;
+              if (dansCh) { if (y === "\\") q++; else if (y === dansCh) dansCh = ""; continue; }
+              if (y === '"' || y === "'") { if (deux >= 0) break; dansCh = y; continue; }
+              if (y === "(" || y === "[" || y === "{") prof++;
+              else if (y === ")" || y === "]") prof--;
+              else if (y === "}") { if (!prof) break; prof--; }
+              else if (y === "," && !prof && virg < 0 && deux < 0) virg = q;
+              else if (y === ":" && !prof && deux < 0) deux = q;
+            }
+            if (src[q] !== "}") throw err("CS8076", "Accolade fermante '}' manquante dans le texte interpolé", "Chaque { d'un texte $\"…\" doit avoir sa }.");
+            var finE = virg >= 0 ? virg : deux >= 0 ? deux : q, exprSrc = src.slice(a, finE);
+            if (!exprSrc.trim()) { i = q; throw err("CS1733", "Expression attendue", "Écris une variable ou un calcul entre { et }."); }
+            parties.push({ jetons: decouper(exprSrc, l, a - debutLigne), align: virg >= 0 ? src.slice(virg + 1, deux >= 0 ? deux : q).trim() : "", format: deux >= 0 ? src.slice(deux + 1, q) : "" });
+            i = q + 1; continue;
+          }
+          if (interp && x === "}") { if (src[i + 1] === "}") { tampon += "}"; i += 2; continue; } throw err("CS8086", "Une accolade '}' doit être doublée dans un texte interpolé", "Pour afficher une accolade, écris }}."); }
+          tampon += x; i++;
+        }
+        if (!ferme) throw new ErreurCs("CS1010", "Saut de ligne dans une constante : le guillemet fermant manque", l0, d - deb0 + 1, i - debutLigne + 1, "Termine ton texte par un guillemet \" sur la même ligne.");
+        if (tampon || !parties.length) parties.push({ txt: tampon });
+        if (interp) pousser("interp", null, d, { parties: parties }); else pousser("str", parties[0].txt, d);
+        continue;
+      }
+      if (c === "$" || c === "@") { i++; if (c === "@" && reId.test(src[i] || "")) continue; throw err("CS1056", "Caractère '" + c + "' inattendu", c === "$" ? "Le $ se place juste devant le guillemet : $\"…\"." : "", d); }
+      if (c === "'") {
+        i++;
+        var val = "";
+        if (src[i] === "'") { i++; throw err("CS1011", "Littéral caractère vide", "Il faut exactement un caractère entre les apostrophes ; un texte vide s'écrit \"\".", d); }
+        while (i < n && src[i] !== "'" && src[i] !== "\n") { if (src[i] === "\\") val += echappement(); else val += src[i++]; }
+        if (src[i] !== "'") throw err("CS1010", "Saut de ligne dans une constante : l'apostrophe fermante manque", "Un caractère s'écrit entre deux apostrophes : 'A'.", d);
+        i++;
+        if (val.length !== 1) throw err("CS1012", "Trop de caractères dans le littéral caractère", "Les apostrophes servent à UN caractère ('A'). Pour un texte, utilise les guillemets : \"" + val + "\".", d);
+        pousser("char", val.charCodeAt(0), d); continue;
+      }
+      if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {
+        var mm = /^0[xX]([0-9a-fA-F_]+)([lL]?)|^0[bB]([01_]+)/.exec(src.slice(i, i + 80));
+        if (mm) { i += mm[0].length; var vv = parseInt((mm[1] || mm[3]).replace(/_/g, ""), mm[1] ? 16 : 2); pousser(mm[2] ? "long" : "int", mm[2] ? BigInt(vv) : vv | 0, d); continue; }
+        mm = /^(\d[\d_]*)?(\.\d[\d_]*)?([eE][+-]?\d+)?([lLdDfFmM]?)/.exec(src.slice(i, i + 80));
+        var brut = ((mm[1] || "") + (mm[2] || "") + (mm[3] || "")).replace(/_/g, ""), suf = mm[4].toLowerCase();
+        i += mm[0].length;
+        if (reId.test(src[i] || "")) { while (reIdSuite.test(src[i] || "")) i++; throw err("CS1001", "Identificateur attendu", "Un nom ne peut pas commencer par un chiffre.", d); }
+        if (suf === "m") pousser("decimal", decDe(brut), d);
+        else if (suf === "f") pousser("float", Math.fround(Number(brut)), d);
+        else if (suf === "d" || mm[2] || mm[3]) pousser("double", Number(brut), d);
+        else {
+          var b = BigInt(brut);
+          if (suf === "l" || b > BigInt(2147483648)) { if (b > MAX_LONG) throw err("CS1021", "La constante intégrale est trop grande", "", d); pousser("long", b, d); }
+          else pousser("int", Number(b), d);
+        }
+        continue;
+      }
+      if (reId.test(c)) {
+        while (i < n && reIdSuite.test(src[i])) i++;
+        var mot = src.slice(d, i);
+        pousser(MOTS[mot] ? "mot" : "id", mot, d); continue;
+      }
+      var op = null;
+      for (var o = 0; o < OPS.length; o++) if (src.substr(i, OPS[o].length) === OPS[o]) { op = OPS[o]; break; }
+      if (!op) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "", d); }
+      i += op.length; pousser("op", op, d);
+    }
+    jetons.push({ k: "fin", v: "", l: l, c: i - debutLigne + 1, f: i - debutLigne + 1 });
+    return jetons;
+  }
+
+  // =====================================================================================================
+  // Analyse (arbre)
+  // =====================================================================================================
+  function ensemble(txt) { var o = vide(); txt.split(" ").forEach(function (x) { o[x] = 1; }); return o; }
+  var TYPES_BASE = ensemble("int long float double decimal bool char string");
+  var TYPES_ABSENTS = ensemble("byte sbyte short ushort uint ulong object");
+  var ALIAS = vide(); ALIAS.String = "string"; ALIAS.Int32 = "int"; ALIAS.Int64 = "long"; ALIAS.Double = "double"; ALIAS.Single = "float"; ALIAS.Decimal = "decimal"; ALIAS.Boolean = "bool"; ALIAS.Char = "char";
+  var TYPES_AUTRES = ensemble("Random ConsoleColor ConsoleKeyInfo Exception FormatException DivideByZeroException IndexOutOfRangeException OverflowException ArgumentException ArgumentNullException ArgumentOutOfRangeException InvalidOperationException InvalidCastException NullReferenceException KeyNotFoundException NotImplementedException");
+  var HORS_PROGRAMME = vide(); HORS_PROGRAMME.List = HORS_PROGRAMME.ArrayList = "une liste"; HORS_PROGRAMME.Dictionary = "un dictionnaire"; HORS_PROGRAMME.Stack = "une pile"; HORS_PROGRAMME.Queue = "une file"; HORS_PROGRAMME.HashSet = "un ensemble"; HORS_PROGRAMME.Tuple = "un tuple";
+  var MODIFS = ensemble("public private internal protected static readonly sealed abstract virtual override unsafe extern");
+
+  /** opts (planète POO) : { types } = noms des classes, interfaces et enum déclarés dans le programme. */
+  function Analyseur(jetons, opts) { this.t = jetons; this.p = 0; this.opts = opts || null; this.objets = !!opts; this.types = opts ? opts.types : vide(); }
+  Analyseur.prototype = {
+    j: function (k) { return this.t[Math.min(this.p + (k || 0), this.t.length - 1)]; },
+    est: function (v, k) { var x = this.j(k); return (x.k === "op" || x.k === "mot") && x.v === v; },
+    estId: function (v, k) { var x = this.j(k); return x.k === "id" && (v === undefined || x.v === v); },
+    err: function (code, msg, conseil, j) { j = j || this.j(); return new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil); },
+    prendre: function (v) { if (this.est(v)) { return this.t[this.p++]; } return null; },
+    attendre: function (v) {
+      if (this.est(v)) return this.t[this.p++];
+      var prec = this.t[Math.max(0, this.p - 1)], ici = this.j();
+      var code = { ";": "CS1002", ")": "CS1026", "}": "CS1513", "{": "CS1514" }[v] || "CS1003";
+      var conseil = { ";": "Chaque instruction se termine par un point-virgule.", ")": "Une parenthèse ouverte doit être refermée.", "}": "Chaque { doit avoir sa } : compte tes accolades.", "{": "Un bloc de code commence par une accolade {." }[v] || "";
+      if (v === ";" && ici.k === "op" && ici.v === ":") conseil = "Les deux-points ne servent qu'après case, dans ? : et dans les textes interpolés.";
+      if (v === ")" && ici.v === ";") conseil = "Il manque une parenthèse fermante avant le point-virgule.";
+      if (v === ";" && ici.v === ")") conseil = "Il y a une parenthèse fermante en trop.";
+      // Comme le vrai compilateur : l'erreur est montrée juste après le dernier mot écrit
+      throw new ErreurCs(code, "'" + v + "' attendu" + (v === ";" ? "" : "e"), prec.l, Math.max(1, prec.f - 1), prec.f + 1, conseil);
+    },
+    nom: function () {
+      var x = this.j();
+      if (x.k !== "id") throw this.err("CS1001", "Identificateur attendu", x.k === "mot" ? "« " + x.v + " » est un mot réservé de C# : choisis un autre nom." : x.k === "int" || x.k === "double" ? "Un nom ne peut pas commencer par un chiffre." : "Il manque un nom ici.");
+      this.p++; return x;
+    },
+    // --- types -------------------------------------------------------------
+    crochetsType: function (k) { // à la position k : [] ou [,] … → { txt, k }
+      var txt = "";
+      while (this.est("[", k)) { var q = k + 1, v = 0; while (this.est(",", q)) { v++; q++; } if (!this.est("]", q)) break; txt += "[" + ",".repeat(v) + "]"; k = q + 1; }
+      return { txt: txt, k: k };
+    },
+    /** Lit un type à la position courante + k sans avancer : { t, k (après) } ou null. */
+    voirType: function (k) {
+      var x = this.j(k), b = null;
+      if (x.k === "mot" && (TYPES_BASE[x.v] || TYPES_ABSENTS[x.v] || x.v === "void")) b = x.v;
+      else if (x.k === "id") {
+        if (x.v === "System" && this.est(".", k + 1)) { k += 2; x = this.j(k); if (x.k !== "id") return null; }
+        b = ALIAS[x.v] || x.v;
+        if (this.objets && GENERIQUES[x.v] && this.est("<", k + 1)) return this.voirGenerique(k);
+        if (HORS_PROGRAMME[x.v] && this.est("<", k + 1)) return { t: b, k: k + 1, hors: x };
+      } else return null;
+      k++;
+      if (this.est("?", k)) { // string? : accepté ; int? : hors programme
+        if (b === "string" && !this.est("[", k + 1)) k++;
+        else if (this.objets && x.k === "id" && this.apresPoint(k + 1)) k++; // Robot? r : référence qui peut valoir null
+        else if (x.k === "mot" && this.estId(undefined, k + 1) && (this.est("=", k + 2) || this.est(";", k + 2))) return { t: b, k: k + 1, nullable: x };
+      }
+      var cr = this.crochetsType(k);
+      k = cr.k; if (this.est("?", k) && cr.txt) k++;
+      return { t: b + cr.txt, k: k };
+    },
+    type: function () {
+      var j = this.j(), r = this.voirType(0);
+      if (!r) throw this.err("CS1031", "Type attendu", "Il faut un type ici : int, double, string, bool…");
+      this.controlerType(r, j);
+      this.p += r.k; return r.t;
+    },
+    controlerType: function (r, j) {
+      if (r.hors) throw this.err("ATELIER", "« " + r.hors.v + " » (" + HORS_PROGRAMME[r.hors.v] + ") n'est pas au programme de cette planète", "Utilise un tableau : int[] nombres = new int[10];", r.hors);
+      if (r.nullable) throw this.err("ATELIER", "Les types « " + r.t + "? » ne sont pas disponibles dans cet atelier", "Enlève le point d'interrogation.", r.nullable);
+      var b = r.t.replace(/\[.*$/, "");
+      if (this.objets && r.bases) { var self = this; r.bases.forEach(function (x) { self.controlerType({ t: x.t }, x.j); }); return; }
+      if (this.objets && (this.types[b] || b === "object")) return;
+      if (this.objets && GENERIQUES[b]) throw this.err("CS0305", "L'utilisation du type générique '" + b + "' requiert " + (b === "List" ? "un argument de type" : "deux arguments de type"), b === "List" ? "Précise ce que contient la liste : List<int>, List<Robot>…" : "Dictionary<string, int>", j);
+      if (TYPES_ABSENTS[b]) throw this.err("ATELIER", "Le type « " + b + " » n'est pas disponible dans cet atelier", "Utilise int (entiers), long (très grands entiers) ou double (nombres à virgule).", j);
+      if (!TYPES_BASE[b] && !TYPES_AUTRES[b] && b !== "var" && b !== "void") {
+        var p = proche(b, Object.keys(TYPES_BASE).concat(Object.keys(TYPES_AUTRES), "var", Object.keys(this.types)));
+        throw this.err("CS0246", "Le nom de type '" + b + "' est introuvable", !p && this.objets ? "Aucune classe ne porte ce nom : écris-la, ou vérifie l'orthographe." : p ? "Voulais-tu écrire « " + p + " » ? C# distingue les majuscules des minuscules." : "Les types de base sont int, double, bool, char et string.", j);
+      }
+    },
+    // --- programme ---------------------------------------------------------
+    programme: function () {
+      var prog = { instr: [], classes: [] };
+      while (this.est("using") && !this.est("(", 1)) {
+        this.p++; this.prendre("static");
+        this.nom(); while (this.prendre(".")) this.nom();
+        this.attendre(";");
+      }
+      this.corpsProgramme(prog, false);
+      return prog;
+    },
+    corpsProgramme: function (prog, dansEspace) {
+      while (this.j().k !== "fin" && !(dansEspace && this.est("}"))) {
+        if (this.est("namespace")) {
+          this.p++; this.nom(); while (this.prendre(".")) this.nom();
+          if (this.prendre(";")) { this.corpsProgramme(prog, false); return; }
+          this.attendre("{"); this.corpsProgramme(prog, true); this.attendre("}"); continue;
+        }
+        var k = 0; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) k++;
+        if (this.est("class", k) || this.est("struct", k) || this.est("enum", k) || this.est("interface", k)) {
+          if (this.objets && !this.est("struct", k)) { var mc = {}; for (; k > 0; k--) mc[this.t[this.p++].v] = 1; prog.classes.push(this.typeObjet(mc)); continue; }
+          if (!this.est("class", k)) throw this.err("ATELIER", "« " + this.j(k).v + " » n'est pas au programme de cette planète", "", this.j(k));
+          this.p += k; prog.classes.push(this.classe()); continue;
+        }
+        if (this.est("using")) throw this.err("CS1529", "Une clause using doit précéder tous les autres éléments", "Place les lignes using tout en haut du programme.");
+        if (this.est("}")) throw this.err("CS1022", "Définition de type ou d'espace de noms, ou fin de fichier attendue", "Il y a une accolade } de trop.");
+        if (prog.classes.length) throw this.err("CS8803", "Les instructions de premier niveau doivent précéder les déclarations de types", "Place ce code avant la classe, ou dans une méthode de la classe.");
+        prog.instr.push(this.instruction());
+      }
+    },
+    classe: function () {
+      this.attendre("class"); var n = this.nom(), c = { nom: n.v, l: n.l, j: n, methodes: [], champs: [] };
+      if (this.est(":") || this.est("<")) throw this.err("ATELIER", "L'héritage et les types génériques ne sont pas au programme de cette planète", "");
+      this.attendre("{");
+      while (!this.est("}")) {
+        if (this.j().k === "fin") this.attendre("}");
+        var mods = {}; while (this.j().k === "mot" && (MODIFS[this.j().v] || this.j().v === "const")) mods[this.t[this.p++].v] = 1;
+        if (this.estId(c.nom) && this.est("(", 1)) throw this.err("ATELIER", "Les constructeurs et les objets sont au programme des 6e", "Ici, écris des méthodes static.");
+        if (this.est("class")) throw this.err("ATELIER", "Une classe dans une classe n'est pas au programme de cette planète", "Place-la en dehors, ou n'utilise qu'une seule classe.");
+        var x = this.j();
+        if ((x.k === "mot" && /^(for|foreach|while|if|do|switch|return|try|break)$/.test(x.v)) || (x.k === "id" && (this.est(".", 1) || this.est("=", 1) || this.est("(", 1)))) throw this.err("CS1519", "Jeton '" + x.v + "' non valide dans une déclaration de membre de classe", "Une instruction doit être dans une méthode, par exemple Main. Vérifie aussi que tu n'as pas fermé une accolade trop tôt.");
+        var t = this.type(), nm = this.nom();
+        if (this.est("(")) c.methodes.push(this.finMethode(t, nm, mods));
+        else {
+          if (this.est("{") || this.est("=>")) throw this.err("ATELIER", "Les propriétés sont au programme des 6e", "");
+          for (;;) { c.champs.push({ t: t, nom: nm.v, j: nm, ini: this.prendre("=") ? this.valeurInitiale() : null, stat: !!mods["static"] || !!mods["const"], cst: !!mods["const"] }); if (!this.prendre(",")) break; nm = this.nom(); }
+          this.attendre(";");
+        }
+      }
+      this.attendre("}"); this.prendre(";");
+      return c;
+    },
+    finParams: function () { // ( … ) d'une méthode ou d'un constructeur
+      var l = [];
+      this.attendre("(");
+      if (!this.est(")")) do {
+        var mode = "";
+        if (this.est("ref") || this.est("out")) mode = this.t[this.p++].v;
+        if (this.est("params") || this.est("in") || this.est("this")) throw this.err("ATELIER", "« " + this.j().v + " » n'est pas disponible dans cet atelier", "");
+        if (this.estId() && (this.est(",", 1) || this.est(")", 1))) throw this.err("CS1001", "Identificateur attendu", "Chaque paramètre a un type ET un nom : int " + this.j().v + ".", this.j(1));
+        var pt = this.type(), pn = this.nom(), def = null;
+        if (this.prendre("=")) def = this.expr();
+        l.push({ t: pt, nom: pn.v, j: pn, mode: mode, def: def });
+      } while (this.prendre(","));
+      this.attendre(")");
+      return l;
+    },
+    finMethode: function (t, nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: t, stat: !!mods["static"], params: this.finParams(), corps: null };
+      if (this.prendre("=>")) { var e = this.expr(); m.corps = { k: "bloc", l: nm.l, corps: [t === "void" ? { k: "expr", e: e, l: e.l } : { k: "return", e: e, l: e.l, j: e.j }], fin: nm.l }; this.attendre(";"); return m; }
+      if (mods.sansCorps && this.prendre(";")) return m; // méthode abstraite ou d'interface
+      if (mods.sansCorps && this.est("{")) throw this.err("CS0500", "'" + nm.v + "(…)' ne peut pas déclarer un corps, car elle est marquée abstract", "Une méthode abstraite se termine par un point-virgule : chaque classe dérivée écrira la sienne.", nm);
+      if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Pas de point-virgule après la ligne de titre d'une méthode : le code vient juste après, entre { et }.");
+      m.corps = this.bloc();
+      return m;
+    },
+    // --- instructions --------------------------------------------------------
+    bloc: function () {
+      var o = this.attendre("{"), b = { k: "bloc", l: o.l, corps: [] };
+      while (!this.est("}")) { if (this.j().k === "fin") this.attendre("}"); b.corps.push(this.instruction()); }
+      b.fin = this.attendre("}").l;
+      return b;
+    },
+    /** Après if, while… : une déclaration seule est refusée (CS1023), un point-virgule seul est signalé. */
+    corpsDe: function (quoi) {
+      if (this.est(";")) { var v = this.t[this.p++]; return { k: "vide", l: v.l, j: v, suspect: quoi }; }
+      var s = this.instruction();
+      if (s.k === "decl" || s.k === "fonction") throw new ErreurCs("CS1023", "L'instruction incorporée ne peut pas être une déclaration", s.l, s.j.c, s.j.f, "Entoure le code avec des accolades { }.");
+      return s;
+    },
+    estDeclaration: function () {
+      var x = this.j();
+      if (x.k === "mot" && (TYPES_BASE[x.v] || TYPES_ABSENTS[x.v] || x.v === "void")) return !this.est(".", 1);
+      if (x.k !== "id") return false;
+      var r = this.voirType(0);
+      return !!r && (!!r.hors || this.j(r.k).k === "id" || (this.j(r.k).k === "mot" && r.t === "var"));
+    },
+    instruction: function () {
+      var x = this.j(), l = x.l, s, c;
+      if (this.est("{")) return this.bloc();
+      if (this.prendre(";")) return { k: "vide", l: l, j: x };
+      if (x.k === "mot") switch (x.v) {
+        case "if":
+          this.p++; this.attendre("("); c = this.expr(); this.attendre(")");
+          s = { k: "if", l: l, j: x, c: c, alors: this.corpsDe("if"), sinon: null };
+          if (this.prendre("else")) {
+            if (this.est("(")) throw this.err("CS1002", "';' attendu", "else n'a pas de condition. Pour un nouveau test, écris else if (…).");
+            s.sinon = this.corpsDe("else");
+          }
+          return s;
+        case "else": throw this.err("CS8641", "'else' ne peut pas démarrer une instruction", "Ce else n'a pas de if. Vérifie les accolades, et qu'il n'y a pas de point-virgule après if (…).");
+        case "while": this.p++; this.attendre("("); c = this.expr(); this.attendre(")"); return { k: "while", l: l, j: x, c: c, corps: this.corpsDe("while") };
+        case "do":
+          this.p++; s = { k: "do", l: l, j: x, corps: this.corpsDe("do") };
+          if (!this.est("while")) throw this.err("CS1003", "Erreur de syntaxe, 'while' attendu", "Une boucle do se termine par while (condition);");
+          s.lc = this.j().l; this.p++; this.attendre("("); s.c = this.expr(); this.attendre(")"); this.attendre(";"); return s;
+        case "for": {
+          this.p++; this.attendre("("); s = { k: "for", l: l, j: x, ini: [], c: null, inc: [] };
+          if (!this.est(";")) { if (this.estDeclaration()) s.ini.push(this.declaration()); else do { s.ini.push(this.instrExpr()); } while (this.prendre(",")); }
+          if (this.est(",")) throw this.err("CS1002", "';' attendu", "Les trois parties du for sont séparées par des points-virgules : for (int i = 0; i < 10; i++).");
+          this.attendre(";"); if (!this.est(";")) s.c = this.expr(); this.attendre(";");
+          if (!this.est(")")) do { s.inc.push(this.instrExpr()); } while (this.prendre(","));
+          this.attendre(")"); s.corps = this.corpsDe("for"); return s;
+        }
+        case "foreach": {
+          this.p++; this.attendre("("); var t = this.type(), nm = this.nom();
+          if (!this.est("in")) throw this.err("CS1515", "'in' attendu", "foreach (int n in nombres)");
+          this.p++; var it = this.expr(); this.attendre(")");
+          return { k: "foreach", l: l, t: t, nom: nm.v, j: nm, it: it, corps: this.corpsDe("foreach") };
+        }
+        case "switch": return this.switchInstr();
+        case "break": case "continue": this.p++; this.attendre(";"); return { k: x.v, l: l, j: x };
+        case "return": this.p++; s = { k: "return", l: l, j: x, e: this.est(";") ? null : this.expr() }; this.attendre(";"); return s;
+        case "const": this.p++; s = this.declaration(true); this.attendre(";"); return s;
+        case "try": return this.essai();
+        case "throw": this.p++; s = { k: "throw", l: l, j: x, e: this.est(";") ? null : this.expr() }; this.attendre(";"); return s;
+        case "static": case "public": case "private": case "internal": case "protected": {
+          var k = 0, faux = null; while (this.j(k).k === "mot" && MODIFS[this.j(k).v]) { if (this.j(k).v !== "static") faux = faux || this.j(k); k++; }
+          if (faux) throw this.err("CS0106", "Le modificateur '" + faux.v + "' n'est pas valide pour cet élément", "Hors d'une classe, écris juste : static " + (this.j(k).v || "void") + " …", faux);
+          this.p += k; var st = this.declaration(); if (st.k !== "fonction") throw this.err("CS0106", "Le modificateur 'static' n'est pas valide pour cet élément", "static se met devant une méthode, pas devant une variable d'un programme sans classe.", x);
+          st.f.stat = true; return st;
+        }
+        case "case": case "default": throw this.err("CS1003", "Erreur de syntaxe, 'switch' attendu", "« " + x.v + " » s'écrit seulement à l'intérieur d'un switch.");
+        case "goto": throw this.err("ATELIER", "goto n'est pas disponible (et c'est mieux ainsi !)", "Utilise une boucle ou une méthode.");
+        case "class": case "struct": case "enum": case "interface": throw this.err("CS1513", "'}' attendue", "Une classe ne se déclare pas à l'intérieur d'une méthode : vérifie tes accolades.");
+      }
+      if (this.estDeclaration()) { s = this.declaration(); if (s.k !== "fonction") this.attendre(";"); return s; }
+      s = this.instrExpr(); this.attendre(";"); return s;
+    },
+    valeurInitiale: function () { return this.est("{") ? this.accolades() : this.expr(); },
+    accolades: function () {
+      var o = this.attendre("{"), e = { k: "init", l: o.l, j: o, els: [] };
+      while (!this.est("}")) { e.els.push(this.valeurInitiale()); if (!this.prendre(",")) break; }
+      this.attendre("}"); return e;
+    },
+    declaration: function (cst) {
+      var j = this.j(), r = this.voirType(0);
+      if (r && !r.hors && this.j(r.k).k === "id" && this.est("(", r.k + 1)) { // méthode (fonction locale)
+        this.controlerType(r, j); this.p += r.k; var nf = this.nom();
+        return { k: "fonction", l: nf.l, j: nf, f: this.finMethode(r.t, nf, {}) };
+      }
+      var t = this.type(), d = { k: "decl", l: j.l, j: j, t: t, cst: !!cst, vars: [] };
+      if (t === "void") throw this.err("CS1547", "Le mot clé 'void' ne peut pas être utilisé dans ce contexte", "Une variable a un vrai type : int, string… void sert aux méthodes qui ne renvoient rien.", j);
+      do {
+        var n = this.nom();
+        if (this.est("[")) throw this.err("CS0650", "Déclarateur de tableau incorrect", "En C#, les crochets vont avec le type : " + t + "[] " + n.v + " = new " + t + "[5];");
+        d.vars.push({ nom: n.v, j: n, ini: this.prendre("=") ? this.valeurInitiale() : null });
+      } while (this.prendre(","));
+      return d;
+    },
+    instrExpr: function () {
+      var j = this.j(), e = this.expr();
+      if (!/^(affect|incdec|appel|nouveau)$/.test(e.k === "siNonNul" ? e.suite.k : e.k)) {
+        var conseil = e.k === "bin" && e.op === "==" ? "== compare deux valeurs. Pour ranger une valeur dans une variable, utilise un seul =." : e.k === "membre" ? "Il manque peut-être les parenthèses : " + (e.o.nom ? e.o.nom + "." : "") + e.nom + "();" : "Cette ligne calcule quelque chose mais n'en fait rien : range le résultat dans une variable ou affiche-le.";
+        throw this.err("CS0201", "Seules les expressions d'assignation, d'appel, d'incrémentation et de décrémentation peuvent être utilisées comme instruction", conseil, j);
+      }
+      return { k: "expr", l: j.l, j: j, e: e };
+    },
+    switchInstr: function () {
+      var j = this.attendre("switch"); this.attendre("("); var e = this.expr(); this.attendre(")"); this.attendre("{");
+      var s = { k: "switch", l: j.l, j: j, e: e, sections: [] };
+      while (!this.est("}")) {
+        var sec = { l: this.j().l, j: this.j(), motifs: [], defaut: false, corps: [] };
+        while (this.est("case") || this.est("default")) {
+          if (this.prendre("default")) sec.defaut = true;
+          else { this.p++; sec.motifs.push({ m: this.motif(), garde: this.estId("when") ? (this.p++, this.expr()) : null }); }
+          if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "case et default se terminent par deux-points : case 1:");
+        }
+        if (!sec.motifs.length && !sec.defaut) { if (this.j().k === "fin") this.attendre("}"); throw this.err("CS1003", "Erreur de syntaxe, 'case' attendu", "Dans un switch, tout le code est rangé derrière un case … : ou default:"); }
+        while (!this.est("case") && !this.est("default") && !this.est("}")) { if (this.j().k === "fin") this.attendre("}"); sec.corps.push(this.instruction()); }
+        s.sections.push(sec);
+      }
+      this.attendre("}"); return s;
+    },
+    motif: function () { var a = this.motifEt(); while (this.estId("or")) { this.p++; a = { k: "ou", a: a, b: this.motifEt() }; } return a; },
+    motifEt: function () { var a = this.motifSimple(); while (this.estId("and")) { this.p++; a = { k: "et", a: a, b: this.motifSimple() }; } return a; },
+    motifSimple: function () {
+      var j = this.j();
+      if (this.estId("not")) { this.p++; return { k: "non", a: this.motifSimple() }; }
+      if (this.estId("_")) { this.p++; return { k: "tout" }; }
+      if (this.est("<") || this.est(">") || this.est("<=") || this.est(">=")) { this.p++; return { k: "rel", op: j.v, e: this.binaire(8), j: j }; }
+      if (this.objets) {
+        var r = (j.k === "mot" && TYPES_BASE[j.v] && !this.est(".", 1)) || (j.k === "id" && (GENERIQUES[j.v] || this.types[j.v] || /Exception$/.test(j.v)) && !this.est(".", 1)) ? this.voirType(0) : null;
+        if (r) { this.controlerType(r, j); this.p += r.k; var mt = { k: "type", t: r.t, j: j, nom: null }; if (this.estId() && !this.estId("and") && !this.estId("or") && !this.estId("when")) { mt.jn = this.nom(); mt.nom = mt.jn.v; } return mt; }
+      }
+      return { k: "val", e: this.binaire(8), j: j };
+    },
+    essai: function () {
+      var j = this.attendre("try"), s = { k: "try", l: j.l, j: j, corps: this.bloc(), attrapes: [], fin: null };
+      while (this.est("catch")) {
+        var c = { l: this.j().l, j: this.j(), t: "Exception", nom: null }; this.p++;
+        if (this.prendre("(")) { c.j = this.j(); c.t = this.nom().v; if (c.t === "System" && this.prendre(".")) c.t = this.nom().v; if (this.estId()) { c.jn = this.nom(); c.nom = c.jn.v; } this.attendre(")"); }
+        c.corps = this.bloc(); s.attrapes.push(c);
+      }
+      if (this.prendre("finally")) s.fin = this.bloc();
+      if (!s.attrapes.length && !s.fin) throw this.err("CS1524", "catch ou finally attendu", "Un try est toujours suivi d'un bloc catch.");
+      return s;
+    },
+    // --- expressions -----------------------------------------------------------
+    expr: function () {
+      var g = this.ternaire(), x = this.j();
+      if (x.k === "op" && /^(=|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|<<=|>>=|\?\?=)$/.test(x.v)) {
+        this.p++;
+        if (x.v === "=" && (this.est("<") || this.est(">"))) throw this.err("CS1525", "Terme '" + this.j().v + "' non valide dans l'expression", "« Plus petit ou égal » s'écrit <= et « plus grand ou égal » s'écrit >=.");
+        if (this.est("{")) throw this.err("CS1525", "Terme '{' non valide dans l'expression", "La liste { … } seule ne marche qu'à la déclaration. Ici, écris : new int[] { … }.");
+        return { k: "affect", op: x.v, g: g, d: this.expr(), l: g.l, j: x };
+      }
+      if (this.est("=>")) throw this.err("ATELIER", "Les expressions lambda ( => ) ne sont pas au programme de cette planète", "« Plus grand ou égal » s'écrit >=. Pour le reste, écris une boucle ou une méthode.");
+      return g;
+    },
+    ternaire: function () {
+      var c = this.binaire(0);
+      if (this.est("?")) { var j = this.t[this.p++], a = this.expr(); if (!this.prendre(":")) throw this.err("CS1003", "Erreur de syntaxe, ':' attendu", "L'opérateur conditionnel s'écrit : condition ? siVrai : siFaux."); return { k: "cond", c: c, a: a, b: this.expr(), l: c.l, j: j }; }
+      return c;
+    },
+    NIVEAUX: [["??"], ["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">=", "is", "as"], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]],
+    binaire: function (n) {
+      if (n >= this.NIVEAUX.length) return this.unaire();
+      var g = this.binaire(n + 1), ops = this.NIVEAUX[n];
+      for (;;) {
+        var x = this.j(), op = null;
+        if (n === 8 && x.k === "op" && x.v === ">" && this.est(">", 1) && this.j(1).c === x.f) { op = ">>"; this.p++; }
+        else if ((x.k === "op" || x.k === "mot") && ops.indexOf(x.v) >= 0) op = x.v;
+        if (!op) return g;
+        this.p++;
+        if (op === "as") { if (!this.objets) throw this.err("ATELIER", "« as » sert aux objets : c'est au programme des 6e", "", x); g = { k: "as", e: g, t: this.type(), l: g.l, j: x }; continue; }
+        if (op === "is") { g = { k: "is", e: g, m: this.motif(), l: g.l, j: x }; continue; }
+        g = { k: "bin", op: op, g: g, d: this.binaire(n + 1), l: x.l, j: x };
+      }
+    },
+    unaire: function () {
+      var x = this.j();
+      if (x.k === "op" && /^(\+|-|!|~)$/.test(x.v)) {
+        this.p++;
+        if (x.v === "!" && this.est("=")) throw this.err("CS1525", "Terme '=' non valide dans l'expression", "« Différent » s'écrit !=, sans espace.");
+        return { k: "un", op: x.v, e: this.unaire(), l: x.l, j: x };
+      }
+      if (x.k === "op" && (x.v === "++" || x.v === "--")) { this.p++; return { k: "incdec", op: x.v, avant: true, e: this.unaire(), l: x.l, j: x }; }
+      if (this.est("^")) { this.p++; return { k: "depuisFin", e: this.unaire(), l: x.l, j: x }; }
+      if (this.est("(") && this.j(1).k === "mot" && (TYPES_BASE[this.j(1).v] || TYPES_ABSENTS[this.j(1).v])) {
+        var p0 = this.p; this.p++; var r = this.voirType(0);
+        if (r && this.est(")", r.k)) { var t = this.type(); this.attendre(")"); return { k: "cast", t: t, e: this.unaire(), l: x.l, j: x }; }
+        this.p = p0;
+      }
+      if (this.objets && this.est("(") && this.j(1).k === "id" && (this.types[this.j(1).v] || GENERIQUES[this.j(1).v] || /Exception$/.test(this.j(1).v))) { // (Robot)objet
+        var rc = this.voirType(1), ap = rc && rc.t && this.est(")", rc.k) ? this.j(rc.k + 1) : null;
+        if (ap && (/^(id|int|str|interp|char|double)$/.test(ap.k) || ap.v === "(" || (ap.k === "mot" && /^(this|base|new|true|false|null|int|long|double|float|decimal|bool|char|string)$/.test(ap.v)))) { this.p++; var tc = this.type(); this.attendre(")"); return { k: "cast", t: tc, e: this.unaire(), l: x.l, j: x }; }
+      }
+      return this.suffixe(this.primaire());
+    },
+    args: function (fin) {
+      var a = [];
+      if (!this.est(fin)) do {
+        var j = this.j(), mode = "", nom = "";
+        if (this.est(")") || this.est("]")) throw this.err("CS1525", "Terme '" + j.v + "' non valide dans l'expression", "Il y a une virgule de trop, ou une valeur manque.");
+        if (j.k === "id" && this.est(":", 1)) { nom = this.nom().v; this.p++; }
+        if (this.est("ref") || this.est("out")) mode = this.t[this.p++].v;
+        if (mode === "out" && this.estDeclaration()) { var t = this.type(), n = this.nom(); a.push({ mode: mode, decl: { t: t, nom: n.v, j: n }, j: j, nom: nom }); }
+        else {
+          if (!mode && fin === ")" && this.estDeclaration()) throw this.err("CS1525", "Terme '" + j.v + "' non valide dans l'expression", "À l'appel, on donne seulement les valeurs, sans leur type : " + this.j(1).v + ".");
+          a.push({ mode: mode, e: this.expr(), j: j, nom: nom });
+        }
+      } while (this.prendre(","));
+      this.attendre(fin); return a;
+    },
+    suffixe: function (e) {
+      for (;;) {
+        var x = this.j();
+        if (this.est(".")) { this.p++; var n = this.nom(); e = { k: "membre", o: e, nom: n.v, l: n.l, j: n }; }
+        else if (this.objets && this.est("?") && this.est(".", 1) && this.j(1).c === x.f) { this.p++; var tempo = { k: "tempo", pile: [], j: x }; e = { k: "siNonNul", o: e, tempo: tempo, suite: this.suffixe(tempo), l: x.l, j: x }; }
+        else if (this.est("(")) { this.p++; e = { k: "appel", f: e, args: this.args(")"), l: x.l, j: e.j || x }; }
+        else if (this.est("[")) { this.p++; if (this.est("]")) throw this.err("CS0443", "Erreur de syntaxe ; valeur attendue", "Entre les crochets, donne l'indice de la case : t[0]."); e = { k: "index", o: e, i: this.args("]"), l: x.l, j: x }; }
+        else if (this.est("++") || this.est("--")) { this.p++; e = { k: "incdec", op: x.v, avant: false, e: e, l: x.l, j: x }; }
+        else if (this.est("!") && /^[);.,]$/.test(this.j(1).v)) this.p++; // ReadLine()!
+        else if (this.est("switch") && this.est("{", 1)) e = this.switchExpr(e);
+        else return e;
+      }
+    },
+    switchExpr: function (e) {
+      var j = this.attendre("switch"); this.attendre("{"); var s = { k: "switchExpr", e: e, bras: [], l: j.l, j: j };
+      while (!this.est("}")) { var m = this.motif(), g = this.estId("when") ? (this.p++, this.expr()) : null; this.attendre("=>"); s.bras.push({ m: m, garde: g, e: this.expr() }); if (!this.prendre(",")) break; }
+      this.attendre("}"); return s;
+    },
+    primaire: function () {
+      var x = this.j();
+      switch (x.k) {
+        case "int": case "long": case "double": case "float": case "decimal": case "char": this.p++; return { k: "lit", t: x.k, v: x.v, l: x.l, j: x };
+        case "str": this.p++; return { k: "lit", t: "string", v: x.v, l: x.l, j: x };
+        case "interp":
+          this.p++; var self = this;
+          return { k: "interp", l: x.l, j: x, parties: x.parties.map(function (p) {
+            if (p.jetons === undefined) return p;
+            var a = new Analyseur(p.jetons, self.opts), e = a.expr();
+            if (a.j().k !== "fin") throw a.err("CS8361", "Un caractère est en trop dans les accolades du texte interpolé", "Entre { et }, écris une seule variable ou un seul calcul (un ? : se met entre parenthèses).");
+            return { e: e, align: p.align, format: p.format };
+          }) };
+        case "id":
+          this.p++;
+          if (this.objets && x.v === "nameof" && this.est("(")) { this.p++; var no = this.expr(); this.attendre(")"); return { k: "lit", t: "string", v: no.nom || "", l: x.l, j: x }; }
+          if (HORS_PROGRAMME[x.v] && this.est("<") && !(this.objets && GENERIQUES[x.v])) this.controlerType({ hors: x });
+          return { k: "nom", nom: x.v, l: x.l, j: x };
+        case "mot":
+          if (x.v === "true" || x.v === "false") { this.p++; return { k: "lit", t: "bool", v: x.v === "true", l: x.l, j: x }; }
+          if (x.v === "null") { this.p++; return { k: "lit", t: "null", v: null, l: x.l, j: x }; }
+          if (TYPES_BASE[x.v] && this.est(".", 1)) { this.p++; return { k: "nom", nom: x.v, l: x.l, j: x }; }
+          if (x.v === "new") return this.nouveau();
+          if (this.objets && x.v === "this") { this.p++; return { k: "this", l: x.l, j: x }; }
+          if (this.objets && x.v === "base") { this.p++; if (!this.est(".")) throw this.err("CS0175", "L'utilisation du mot clé 'base' n'est pas valide dans ce contexte", "base s'utilise avec un point : base.Methode()."); return { k: "base", l: x.l, j: x }; }
+          if (x.v === "this" || x.v === "base") throw this.err("ATELIER", "« " + x.v + " » sert aux objets : c'est au programme des 6e", "");
+          if (TYPES_BASE[x.v]) throw this.err("CS1525", "Terme '" + x.v + "' non valide dans l'expression", "Un type ne s'écrit que quand on crée la variable. Ensuite, on utilise juste son nom.");
+          break;
+        case "op":
+          if (x.v === "(") { this.p++; var e = this.expr(); if (this.est(",")) throw this.err("ATELIER", "Les tuples (a, b) ne sont pas au programme de cette planète", ""); this.attendre(")"); return { k: "paren", e: e, l: x.l, j: x }; }
+          if (x.v === "[") { this.p++; var c = { k: "init", l: x.l, j: x, els: [] }; while (!this.est("]")) { c.els.push(this.expr()); if (!this.prendre(",")) break; } this.attendre("]"); return c; }
+          if (x.v === "=") throw this.err("CS1525", "Terme '=' non valide dans l'expression", "Vérifie l'opérateur : ==, <=, >=, != s'écrivent sans espace et dans cet ordre.");
+      }
+      throw this.err("CS1525", x.k === "fin" ? "Expression attendue" : "Terme '" + (x.v || "") + "' non valide dans l'expression", x.v === ")" || x.v === ";" ? "Il manque une valeur juste avant." : "");
+    },
+    nouveau: function () {
+      var j = this.attendre("new"), e = { k: "nouveau", l: j.l, j: j, t: null, dims: null, init: null, args: null };
+      if (this.prendre("(")) { e.args = this.args(")"); if (this.objets && this.est("{")) e.contenu = this.contenuObjet(); return e; }
+      if (this.est("[")) { // new[] { … }
+        var cr = this.crochetsType(0); if (!cr.txt) throw this.err("CS1031", "Type attendu", "new int[5]"); this.p += cr.k; e.deduit = cr.txt; e.init = this.accolades(); return e;
+      }
+      var jt = this.j(), r = this.voirType(0);
+      if (!r) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "");
+      if (r.hors) this.controlerType(r, jt);
+      if (this.objets && (r.bases || this.types[r.t] || r.t === "object") && !this.est("[", r.k)) { // new Robot(…) { … }, new List<Robot> { … }
+        this.controlerType(r, jt); this.p += r.k; e.t = r.t; e.jt = jt;
+        if (estTab(r.t)) { if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "new Robot[5]"); e.init = this.accolades(); return e; }
+        if (this.prendre("(")) e.args = this.args(")");
+        else if (!this.est("{")) throw this.err("CS1526", "Une expression new exige () ou [] après le type", "new " + r.t + "()");
+        e.args = e.args || []; if (this.est("{")) e.contenu = this.contenuObjet();
+        return e;
+      }
+      var base = r.t.replace(/\[.*$/, "");
+      if (!TYPES_BASE[base] && !TYPES_AUTRES[base] && !TYPES_ABSENTS[base] && !this.objets) { var pr = proche(base, ["Random", "Exception"]); throw this.err("CS0246", "Le nom de type '" + base + "' est introuvable", pr ? "Voulais-tu écrire « " + pr + " » ?" : "Créer ses propres objets est au programme des 6e.", jt); }
+      this.controlerType({ t: base }, jt);
+      this.p += r.k;
+      if (r.t !== base) { e.t = r.t; if (!this.est("{")) throw this.err("CS1586", "La création d'un tableau doit avoir une taille ou un initialiseur de tableau", "Donne la taille : new int[5], ou les valeurs : new int[] { 1, 2, 3 }."); e.init = this.accolades(); return e; }
+      if (this.prendre("[")) {
+        e.dims = []; do { e.dims.push(this.expr()); } while (this.prendre(",")); this.attendre("]");
+        var c2 = this.crochetsType(0); this.p += c2.k;
+        e.t = base + "[" + ",".repeat(e.dims.length - 1) + "]" + c2.txt;
+        if (this.est("{")) e.init = this.accolades();
+        return e;
+      }
+      if (this.prendre("(")) { e.t = base; e.args = this.args(")"); return e; }
+      throw this.err("CS1526", "Une expression new exige () ou [] après le type", base === "Random" ? "new Random()" : "new " + base + "[5]");
+    },
+  };
+
+  // --- Objets (planète POO) : classes, interfaces, enum, listes -------------------------------------------
+  var GENERIQUES = ensemble("List Dictionary KeyValuePair");
+  function nomsTypes(jetons, types) { // classes, interfaces et enum déclarés (utilisables avant leur déclaration)
+    types = types || vide();
+    jetons.forEach(function (x, i) { if (x.k === "mot" && /^(class|interface|enum)$/.test(x.v) && jetons[i + 1] && jetons[i + 1].k === "id") types[jetons[i + 1].v] = 1; });
+    return types;
+  }
+  var AnalyseObjets = {
+    /** Après un « ? » de type (Robot? r) : le mot suivant est-il bien le nom déclaré, et pas la suite de « test ? a : b » ? */
+    apresPoint: function (k) {
+      if (this.est("[", k) || this.est(">", k) || this.est(")", k)) return this.dansMembre || this.est(">", k);
+      return this.estId(undefined, k) && (this.est("=", k + 1) || this.est(";", k + 1) || this.est(",", k + 1) || this.est(")", k + 1) || this.est("in", k + 1) || (this.dansMembre && (this.est("(", k + 1) || this.est("{", k + 1) || this.est("=>", k + 1))));
+    },
+    voirGenerique: function (k) { // List<T>, Dictionary<K, V>
+      var x = this.j(k), nb = x.v === "List" ? 1 : 2, args = [], bases = [], q = k + 2;
+      for (;;) {
+        var jt = this.j(q), r = this.voirType(q); if (!r || r.hors || r.nullable) return r && (r.hors || r.nullable) ? r : null;
+        args.push(r.t); bases = bases.concat(r.bases || [{ t: r.t, j: jt }]); q = r.k;
+        if (this.est(",", q)) { q++; continue; }
+        break;
+      }
+      if (!this.est(">", q) || args.length !== nb) return null;
+      q++; if (this.est("?", q) && this.apresPoint(q + 1)) q++;
+      var cr = this.crochetsType(q); return { t: x.v + "<" + args.join(",") + ">" + cr.txt, k: cr.k, bases: bases };
+    },
+    contenuObjet: function () { // { Nom = "R2", X = 3 } ou { a, b } ou { ["clé"] = valeur } ou { { "clé", valeur } }
+      var o = this.attendre("{"), l = []; l.j = o;
+      while (!this.est("}")) {
+        if (this.j().k === "fin") this.attendre("}");
+        if (this.estId() && this.est("=", 1)) { var n = this.nom(); this.p++; l.push({ nom: n.v, j: n, e: this.valeurInitiale() }); }
+        else if (this.est("[")) { this.p++; var c = this.expr(); this.attendre("]"); this.attendre("="); l.push({ cle: c, e: this.expr() }); }
+        else if (this.est("{")) { var a = this.accolades(); l.push({ els: a.els, j: a.j }); }
+        else l.push({ els: [this.expr()], j: this.j() });
+        if (!this.prendre(",")) break;
+      }
+      this.attendre("}"); return l;
+    },
+    typeObjet: function (mods) {
+      var g = this.t[this.p++].v, n = this.nom(), c = { genre: g, nom: n.v, l: n.l, j: n, mods: mods, bases: [], methodes: [], champs: [], props: [], ctors: [], valeurs: [] };
+      if (this.est("<")) throw this.err("ATELIER", "Écrire ses propres types génériques n'est pas au programme de cette planète", "");
+      if (this.est("(")) throw this.err("ATELIER", "Le constructeur principal « class " + c.nom + "(…) » n'est pas disponible dans cet atelier", "Écris le constructeur à l'intérieur de la classe : public " + c.nom + "(…) { … }");
+      if (this.prendre(":")) do { var jb = this.j(), rb = this.voirType(0); if (g !== "enum" && (!rb || rb.bases)) throw this.err("ATELIER", "Ce type ne peut pas servir de base ici", "Après les deux-points : le nom d'une classe ou d'une interface.", jb); this.p += rb.k; c.bases.push({ v: rb.t, j: jb }); } while (this.prendre(","));
+      if (this.est(";")) throw this.err("CS1514", "'{' attendue", "Pas de point-virgule après le nom : le contenu vient entre { et }.");
+      this.attendre("{");
+      if (g === "enum") {
+        while (!this.est("}")) { var v = this.nom(); c.valeurs.push({ nom: v.v, j: v, e: this.prendre("=") ? this.expr() : null }); if (!this.prendre(",")) break; }
+        this.attendre("}"); this.prendre(";"); return c;
+      }
+      while (!this.est("}")) { if (this.j().k === "fin") this.attendre("}"); this.membre(c); }
+      this.attendre("}"); this.prendre(";");
+      return c;
+    },
+    membre: function (c) {
+      var debut = this.j(), mods = {};
+      while (this.j().k === "mot" && (MODIFS[this.j().v] || this.j().v === "const" || (this.j().v === "new" && !this.est("(", 1)))) { var mo = this.t[this.p++]; if (mods[mo.v]) throw this.err("CS1004", "Modificateur '" + mo.v + "' en double", "", mo); mods[mo.v] = 1; }
+      var x = this.j();
+      if (this.est("class") || this.est("enum") || this.est("interface") || this.est("struct")) throw this.err("ATELIER", "Un type déclaré à l'intérieur d'une classe n'est pas disponible dans cet atelier", "Place « " + x.v + " " + (this.j(1).v || "") + " » en dehors de la classe " + c.nom + ".");
+      if (this.est("~")) throw this.err("ATELIER", "Les destructeurs ne sont pas au programme de cette planète", "La mémoire est libérée toute seule.");
+      if (x.k === "id" && this.est("(", 1)) {
+        if (x.v !== c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", proche(x.v, [c.nom]) ? "Un constructeur porte exactement le nom de la classe : " + c.nom + "." : "Écris le type avant le nom : void " + x.v + "(…). Seul le constructeur n'en a pas, et il s'appelle " + c.nom + ".");
+        if (c.genre === "interface") throw this.err("CS0526", "Les interfaces ne peuvent pas contenir de constructeurs", "");
+        this.p++; c.ctors.push(this.constructeur(x, mods)); return;
+      }
+      if ((x.k === "mot" && /^(for|foreach|while|if|do|switch|return|try|break|this|base)$/.test(x.v)) || (x.k === "id" && (this.est(".", 1) || this.est("=", 1))) || (x.k === "op" && x.v !== "[")) throw this.err("CS1519", "Jeton '" + x.v + "' non valide dans une déclaration de membre de classe", x.k === "op" ? "Vérifie les accolades et les points-virgules juste avant." : "Une instruction doit être dans une méthode ou un constructeur. Vérifie aussi que tu n'as pas fermé une accolade trop tôt.");
+      this.dansMembre = true; var jt = this.j(), t = this.type(); this.dansMembre = false;
+      if (this.est("this") || this.estId("operator")) throw this.err("ATELIER", "Les indexeurs et les opérateurs personnels ne sont pas au programme de cette planète", "");
+      if (this.est("(") && t === c.nom) throw this.err("CS1520", "La méthode doit avoir un type de retour", "", jt);
+      var nm = this.nom();
+      if (nm.v === c.nom) throw this.err("CS0542", "'" + nm.v + "' : les noms de membres ne peuvent pas être identiques à leur type englobant", this.est("(") ? "Un constructeur n'a PAS de type de retour : enlève « " + t + " »." : "Choisis un autre nom que celui de la classe.", nm);
+      if (this.est("(")) {
+        mods.sansCorps = !!mods["abstract"] || c.genre === "interface";
+        var m = this.finMethode(t, nm, mods); m.mods = mods; c.methodes.push(m); return;
+      }
+      if (t === "void") throw this.err("CS0670", "Le champ ne peut pas avoir un type void", "void est réservé aux méthodes : void " + nm.v + "().", jt);
+      if (this.est("{") || this.est("=>")) { c.props.push(this.propriete(t, nm, mods, c)); return; }
+      if (c.genre === "interface") throw this.err("CS0525", "Les interfaces ne peuvent pas contenir de champs d'instance", "Écris une propriété : " + t + " " + nm.v + " { get; }");
+      if (mods["virtual"] || mods["override"] || mods["abstract"]) throw this.err("CS0106", "Le modificateur '" + (mods["virtual"] ? "virtual" : mods["override"] ? "override" : "abstract") + "' n'est pas valide pour cet élément", "Un attribut simple ne se redéfinit pas ; une propriété ou une méthode, oui.", debut);
+      for (;;) {
+        if (this.est("[")) throw this.err("CS0650", "Déclarateur de tableau incorrect", "En C#, les crochets vont avec le type : " + t + "[] " + nm.v + ";");
+        c.champs.push({ t: t, nom: nm.v, j: nm, ini: this.prendre("=") ? this.valeurInitiale() : null, stat: !!mods["static"] || !!mods["const"], cst: !!mods["const"], ro: !!mods["readonly"], mods: mods });
+        if (!this.prendre(",")) break; nm = this.nom();
+      }
+      this.attendre(";");
+    },
+    constructeur: function (nm, mods) {
+      var m = { nom: nm.v, j: nm, l: nm.l, t: "void", mods: mods, stat: !!mods["static"], ctor: true, params: [], init: null };
+      if (mods["static"]) throw this.err("ATELIER", "Les constructeurs statiques ne sont pas au programme de cette planète", "Donne la valeur de départ directement à l'attribut static.", nm);
+      var f = this.finParams(); m.params = f;
+      if (this.prendre(":")) {
+        var q = this.j(); if (!this.est("base") && !this.est("this")) throw this.err("CS1018", "Mot clé 'this' ou 'base' attendu", ": base(…) appelle le constructeur de la classe mère.");
+        this.p++; this.attendre("("); m.init = { sorte: q.v, j: q, l: q.l, args: this.args(")") };
+      }
+      if (this.prendre("=>")) { var e = this.instrExpr(); this.attendre(";"); m.corps = { k: "bloc", l: nm.l, corps: [e], fin: nm.l }; }
+      else { if (this.est(";")) throw this.err("CS0501", "'" + nm.v + "(…)' doit déclarer un corps", "Le code du constructeur vient entre { et }."); m.corps = this.bloc(); }
+      return m;
+    },
+    propriete: function (t, nm, mods, c) {
+      var p = { t: t, nom: nm.v, j: nm, mods: mods, stat: !!mods["static"], get: null, set: null, ini: null }, abstrait = !!mods["abstract"] || c.genre === "interface";
+      if (this.prendre("=>")) { var e = this.expr(); this.attendre(";"); p.get = { j: nm, mods: {}, corps: { k: "bloc", l: nm.l, corps: [{ k: "return", e: e, l: e.l || nm.l, j: e.j }], fin: nm.l } }; return p; }
+      this.attendre("{");
+      while (!this.est("}")) {
+        var ma = {}; while (this.j().k === "mot" && MODIFS[this.j().v]) ma[this.t[this.p++].v] = 1;
+        var a = this.j();
+        if (!this.estId("get") && !this.estId("set") && !this.estId("init")) { if (a.k === "fin") this.attendre("}"); throw this.err("CS1014", "Accesseur get ou set attendu", "Une propriété s'écrit : " + t + " " + nm.v + " { get; set; }. Pour une méthode, ajoute des parenthèses après le nom."); }
+        this.p++; var ac = { j: a, mods: ma, corps: null, init: a.v === "init" }, cle = a.v === "get" ? "get" : "set";
+        if (p[cle]) throw this.err("CS1007", "Accesseur de propriété déjà défini", "", a);
+        if (this.prendre("=>")) { var ex = cle === "get" ? this.expr() : this.instrExpr(); ac.corps = { k: "bloc", l: a.l, corps: [cle === "get" ? { k: "return", e: ex, l: a.l, j: ex.j } : ex], fin: a.l }; this.attendre(";"); }
+        else if (this.est("{")) ac.corps = this.bloc();
+        else this.attendre(";");
+        p[cle] = ac;
+      }
+      this.attendre("}");
+      if (this.est("=")) { this.p++; p.ini = this.valeurInitiale(); this.attendre(";"); }
+      if (!p.get && !p.set) throw this.err("CS0548", "'" + nm.v + "' : la propriété doit avoir au moins un accesseur", "{ get; set; }", nm);
+      p.auto = !abstrait && !(p.get && p.get.corps) && !(p.set && p.set.corps); p.abstrait = abstrait;
+      if (abstrait && ((p.get && p.get.corps) || (p.set && p.set.corps))) throw this.err("CS0500", "'" + nm.v + "' ne peut pas déclarer un corps, car elle est abstraite", "", nm);
+      if (p.auto && !p.get) throw this.err("CS8051", "Les propriétés implémentées automatiquement doivent avoir des accesseurs get", "{ get; set; } ou { get; private set; }", nm);
+      if (!p.auto && !abstrait && ((p.get && !p.get.corps) || (p.set && !p.set.corps))) throw this.err("CS0501", "'" + nm.v + "." + (p.get && !p.get.corps ? "get" : "set") + "' doit déclarer un corps, car il n'est pas marqué abstract", "Si tu écris le code de get, écris aussi celui de set (et l'inverse).", (p.get && !p.get.corps ? p.get : p.set).j);
+      return p;
+    },
+  };
+  Object.keys(AnalyseObjets).forEach(function (k) { Analyseur.prototype[k] = AnalyseObjets[k]; });
+
+  function analyser(source, opts) {
+    var jetons = decouper(source); if (!opts) return new Analyseur(jetons).programme();
+    return new Analyseur(jetons, { types: nomsTypes(jetons, opts.types) }).programme();
+  }
+
+  // =====================================================================================================
+  // Valeurs : nombres, decimal, textes (culture fr-BE)
+  // =====================================================================================================
+  var MAX_LONG = BigInt("9223372036854775807"), B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B10 = BigInt(10);
+  var GROUPE = "\u202f";
+  function p10(n) { return B10 ** BigInt(n); }
+  function Dec(m, s) { this.m = m; this.s = s; } // m × 10^-s
+  function absB(b) { return b < B0 ? -b : b; }
+  function decDe(txt) {
+    var x = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(String(txt)), e = x[4] ? Number(x[4]) : 0, f = x[3] || "";
+    var m = BigInt((x[2] || "0") + f), s = f.length - e;
+    if (s < 0) { m = m * p10(-s); s = 0; }
+    return decBorner(new Dec(x[1] === "-" ? -m : m, s));
+  }
+  function decBorner(d) { while (d.s > 28 || (d.s > 0 && absB(d.m) >= p10(29))) d = decArrondi(d, d.s - 1, false); if (absB(d.m) >= p10(29)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un Decimal."); return d; }
+  function decArrondi(d, n, loin) { // n décimales ; loin de zéro ou vers le pair
+    if (d.s <= n) return d;
+    var f = p10(d.s - n), a = absB(d.m), q = a / f, r = (a % f) * B2;
+    if (r > f || (r === f && (loin || q % B2 === B1))) q += B1;
+    return new Dec(d.m < B0 ? -q : q, n);
+  }
+  function decAligner(a, b) { var s = Math.max(a.s, b.s); return [a.m * p10(s - a.s), b.m * p10(s - b.s), s]; }
+  function decOp(op, a, b) {
+    if (op === "*") return decBorner(new Dec(a.m * b.m, a.s + b.s));
+    if (op === "/" || op === "%") {
+      if (b.m === B0) throw divZero();
+      if (op === "%") { var y = decAligner(a, b); return new Dec(y[0] % y[1], y[2]); }
+      var r = decBorner(new Dec(a.m * p10(30 + b.s) / b.m, a.s + 30)), mini = Math.max(0, a.s - b.s);
+      while (r.s > mini && r.m % B10 === B0) r = new Dec(r.m / B10, r.s - 1);
+      return r;
+    }
+    var x = decAligner(a, b); return decBorner(new Dec(op === "+" ? x[0] + x[1] : x[0] - x[1], x[2]));
+  }
+  function decCmp(a, b) { var x = decAligner(a, b); return x[0] < x[1] ? -1 : x[0] > x[1] ? 1 : 0; }
+  function decTexte(d) { // point décimal
+    var a = absB(d.m).toString(); if (d.s) { while (a.length <= d.s) a = "0" + a; a = a.slice(0, -d.s) + "." + a.slice(-d.s); }
+    return (d.m < B0 ? "-" : "") + a;
+  }
+  function decNombre(d) { return Number(decTexte(d)); }
+  function divZero() { return new ExceptionCs("DivideByZeroException", "Tentative de division par zéro.", "Un entier ne se divise pas par 0 : teste le diviseur avec un if avant de calculer."); }
+
+  function virgule(s) { return s.replace(".", ","); }
+  function texteDouble(v, float) {
+    if (v !== v) return "NaN"; if (v === Infinity) return "∞"; if (v === -Infinity) return "-∞";
+    if (Object.is(v, -0)) return "-0";
+    var s = String(v), a = Math.abs(v);
+    if (float) { for (var p = 1; p <= 9; p++) { s = v.toPrecision(p); if (Math.fround(Number(s)) === v) break; } s = String(Number(s)); }
+    if (a >= (float ? 1e8 : 1e15) || (a < 1e-4 && a > 0)) { // notation E+16 de .NET
+      var x = Number(s).toExponential().split("e"), e = Number(x[1]);
+      return virgule(x[0]) + "E" + (e < 0 ? "-" : "+") + (Math.abs(e) < 10 ? "0" : "") + Math.abs(e);
+    }
+    return virgule(s);
+  }
+  var NOMS_NET = { "int": "Int32", "long": "Int64", "double": "Double", "float": "Single", "decimal": "Decimal", "bool": "Boolean", "char": "Char", "string": "String" };
+  function texteDe(t) { // t : type → fonction valeur → texte
+    switch (t) {
+      case "int": return String;
+      case "long": return function (v) { return v.toString(); };
+      case "double": return function (v) { return texteDouble(v, false); };
+      case "float": return function (v) { return texteDouble(v, true); };
+      case "decimal": return function (v) { return virgule(decTexte(v)); };
+      case "bool": return function (v) { return v ? "True" : "False"; };
+      case "char": return function (v) { return String.fromCharCode(v); };
+      case "string": case "null": case "ConsoleColor": case "erreur": case "?": return function (v) { return v === null || v === undefined ? "" : String(v); };
+      case "Exception": return function (v) { return "System." + v.nom + ": " + v.message; };
+    }
+    if (REG) { var to = texteObjet(t); if (to) return to; }
+    var crochet = t.indexOf("["), aff = "System." + (crochet > 0 ? (NOMS_NET[t.slice(0, crochet)] || t.slice(0, crochet)) + t.slice(crochet) : t);
+    return function (v) { return v === null ? "" : aff; };
+  }
+  function grouper(ent) { return ent.replace(/\B(?=(\d{3})+(?!\d))/g, GROUPE); }
+  function fixe(v, t, n) { // valeur absolue arrondie à n décimales, point décimal, sans signe
+    if (t === "decimal") { var d = decArrondi(v, n, true), s = decTexte(new Dec(absB(d.m), d.s)); if (d.s < n) s = (d.s ? s : s + ".") + "0".repeat(n - d.s); return s; }
+    if (t === "int" || t === "long") return absB(BigInt(v)).toString() + (n ? "." + "0".repeat(n) : "");
+    var a = Math.abs(v); return a < 1e21 ? a.toFixed(Math.min(n, 100)) : BigInt(a).toString() + (n ? "." + "0".repeat(n) : "");
+  }
+  function formater(v, t, f) {
+    if (!f || !numerique(t) || t === "char") return texteDe(t)(v);
+    if ((t === "double" || t === "float") && !isFinite(v)) return texteDe(t)(v);
+    var m = /^([A-Za-z])(\d{0,2})$/.exec(f), neg = t === "decimal" ? v.m < B0 : v < 0, s, n, entier = t === "int" || t === "long";
+    function signe(txt) { return (neg && /[1-9]/.test(txt) ? "-" : "") + txt; }
+    function milliers(x) { x = x.split("."); return grouper(x[0]) + (x[1] ? "," + x[1] : ""); }
+    if (m) {
+      var k = m[1].toUpperCase(); n = m[2] === "" ? -1 : Number(m[2]);
+      if (k === "F") return signe(virgule(fixe(v, t, n < 0 ? 2 : n)));
+      if (k === "N") return signe(milliers(fixe(v, t, n < 0 ? 2 : n)));
+      if (k === "C") return signe(milliers(fixe(v, t, n < 0 ? 2 : n))) + "\u00a0€";
+      if (k === "P") return signe(milliers(t === "decimal" ? fixe(decOp("*", v, decDe("100")), t, n < 0 ? 2 : n) : fixe(Number(v) * 100, "double", n < 0 ? 2 : n))) + "\u00a0%";
+      if (k === "D" && entier) { s = absB(BigInt(v)).toString(); while (s.length < n) s = "0" + s; return (neg ? "-" : "") + s; }
+      if (k === "X" && entier) { s = (t === "int" ? BigInt(v >>> 0) : BigInt.asUintN(64, v)).toString(16); while (s.length < n) s = "0" + s; return m[1] === "X" ? s.toUpperCase() : s; }
+      if (k === "G") return texteDe(t)(v);
+      if (k === "E") { var x = Number(t === "decimal" ? decNombre(v) : v).toExponential(n < 0 ? 6 : n).split("e"), e = Number(x[1]), ae = String(Math.abs(e)); while (ae.length < 3) ae = "0" + ae; return virgule(x[0]) + m[1] + (e < 0 ? "-" : "+") + ae; }
+      throw new ExceptionCs("FormatException", "Spécificateur de format non valide.", "Formats utiles : F2 (2 décimales), N2 (avec séparateur de milliers), D3 (3 chiffres), C (euros), P0 (pourcentage).");
+    }
+    // Format personnalisé : 0.00, #,##0.0, 000…
+    var pm = /^([^0#.,]*)([0#,]*)(?:\.([0#]*))?([^0#]*)$/.exec(f);
+    if (!pm) return f;
+    var ent = pm[2], dec = pm[3] || "", p100 = /%/.test(pm[1] + pm[4]);
+    s = (p100 ? (t === "decimal" ? fixe(decOp("*", v, decDe("100")), t, dec.length) : fixe(Number(v) * 100, "double", dec.length)) : fixe(v, t, dec.length)).split(".");
+    var frac = s[1] || "", gard = dec.lastIndexOf("0") + 1; while (frac.length > gard && frac[frac.length - 1] === "0") frac = frac.slice(0, -1);
+    var minE = ent.replace(/[^0]/g, "").length, e0 = s[0] === "0" && minE === 0 ? "" : s[0]; while (e0.length < minE) e0 = "0" + e0;
+    if (ent.indexOf(",") > 0) e0 = grouper(e0);
+    var corps = e0 + (frac ? "," + frac : "");
+    return (neg && /[1-9]/.test(corps) ? "-" : "") + pm[1] + corps + pm[4];
+  }
+  function lireEntier(s, t) {
+    var x = /^\s*([+-]?\d+)\s*$/.exec(s);
+    if (!x) return null;
+    var b = BigInt(x[1].replace("+", "")), max = t === "int" ? BigInt(2147483647) : MAX_LONG;
+    if (b > max || b < -max - B1) return "trop";
+    return t === "int" ? Number(b) : b;
+  }
+  function lireReel(s, t) {
+    var x = String(s).trim().replace(/[\u202f\u00a0 ](?=\d)/g, "");
+    if (!/^[+-]?(\d+(,\d*)?|,\d+)([eE][+-]?\d+)?$/.test(x) || (t === "decimal" && /e/i.test(x))) return null;
+    x = x.replace(",", ".").replace(/^\+/, "");
+    return t === "decimal" ? decDe(x) : t === "float" ? Math.fround(Number(x)) : Number(x);
+  }
+  function formatFaux(s, conseil) { return new ExceptionCs("FormatException", "Le format de la chaîne d'entrée '" + s + "' est incorrect.", conseil); }
+  function lireValeur(s, t) { // Parse : lève l'exception du vrai .NET
+    var v;
+    if (s === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null.");
+    if (t === "int" || t === "long") {
+      v = lireEntier(s, t);
+      if (v === "trop") throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un " + NOMS_NET[t] + ".");
+      if (v === null) throw formatFaux(s, /^\s*[+-]?\d+[.,]\d+\s*$/.test(s) ? "« " + s + " » est un nombre à virgule : lis-le avec double.Parse." : t + ".Parse ne comprend que des nombres entiers. Pour vérifier la saisie sans planter : " + t + ".TryParse.");
+      return v;
+    }
+    if (t === "bool") { if (/^\s*true\s*$/i.test(s)) return true; if (/^\s*false\s*$/i.test(s)) return false; throw formatFaux(s, "Un bool se tape True ou False."); }
+    if (t === "char") { if (s.length === 1) return s.charCodeAt(0); throw new ExceptionCs("FormatException", "La chaîne doit contenir exactement un caractère."); }
+    v = lireReel(s, t);
+    if (v === null) throw formatFaux(s, /^\s*[+-]?\d+\.\d+\s*$/.test(s) ? "Au clavier, sur un PC en français, on tape une VIRGULE : " + s.trim().replace(".", ",") + ". Le point ne sert que dans le code." : "Ce texte n'est pas un nombre.");
+    return v;
+  }
+
+  function Tableau(el, dims, a) { this.el = el; this.d = dims; this.a = a; }
+  function valeurDefaut(t) { return t === "int" || t === "double" || t === "float" || t === "char" ? 0 : t === "long" ? B0 : t === "decimal" ? new Dec(B0, 0) : t === "bool" ? false : t === "ConsoleColor" ? "Black" : estEnum(t) ? 0 : null; }
+  function estTab(t) { return t.charAt(t.length - 1) === "]"; }
+  function crochetDe(t) { return t.indexOf("[", t.lastIndexOf(">") + 1); } // List<int[]>[] : le crochet après le >
+  function elem(t) { var a = crochetDe(t), b = t.indexOf("]", a); return t.slice(0, a) + t.slice(b + 1); }
+  function rang(t) { var a = crochetDe(t); return t.indexOf("]", a) - a; }
+  function tabDe(t) { var a = crochetDe(t); if (a < 0) a = t.length; return t.slice(0, a) + "[]" + t.slice(a); }
+  function horsLimites(i, t, d) {
+    var n = t.d[d];
+    return new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "Indice " + i + " demandé" + (t.d.length > 1 ? (d === 0 ? " pour la ligne" : d === 1 ? " pour la colonne" : "") : "") + ", mais " + (n ? "les indices vont de 0 à " + (n - 1) : "le tableau est vide") + ".");
+  }
+  function nulRef(objet) { return new ExceptionCs("NullReferenceException", "La référence d'objet n'est pas définie à une instance d'un objet.", objet || REG ? "Ce qui est à gauche du point vaut null : aucun objet n'y est rangé. Crée-le avec new, ou teste if (x != null)." : "La variable vaut null : elle ne contient pas encore de tableau ou de texte."); }
+
+  // =====================================================================================================
+  // Types : conversions
+  // =====================================================================================================
+  var RANG_NUM = { "char": 0, "int": 1, "long": 2, "float": 3, "double": 4, "decimal": 5 };
+  function numerique(t) { return RANG_NUM[t] !== undefined; }
+  /** Coût de la conversion implicite de → vers (0 = même type), -1 = impossible. */
+  function implicite(de, vers) {
+    if (de === vers || de === "erreur" || vers === "erreur") return 0;
+    if (de === "null") return vers === "string" || estTab(vers) || vers === "Random" || (REG && estRef(vers)) ? 1 : -1;
+    if (REG) { var co = impliciteObjet(de, vers); if (co >= 0) return co; }
+    if (numerique(de) && numerique(vers)) {
+      if (vers === "char") return -1;
+      if (vers === "decimal") return de === "char" || de === "int" || de === "long" ? 6 : -1;
+      if (de === "decimal") return -1;
+      return RANG_NUM[vers] > RANG_NUM[de] ? RANG_NUM[vers] - RANG_NUM[de] : -1;
+    }
+    return -1;
+  }
+  function convertisseur(de, vers) { // conversion de valeur (implicite ou cast) ; null = rien à faire
+    if (REG && vers === "object" && !estRef(de)) return function (v) { return new Boite(de, v); };
+    if (de === vers || !numerique(de) || !numerique(vers)) return null;
+    if (vers === "decimal") {
+      if (de === "long") return function (v) { return new Dec(v, 0); };
+      if (de === "double" || de === "float") return function (v) { if (!isFinite(v)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un Decimal."); return decDe(String(Number(v.toPrecision(de === "float" ? 7 : 15)))); };
+      return function (v) { return new Dec(BigInt(v), 0); };
+    }
+    if (de === "decimal") {
+      var entiere = function (v) { return v.m / p10(v.s); };
+      if (vers === "long") return entiere;
+      if (vers === "int") return function (v) { return Number(BigInt.asIntN(32, entiere(v))); };
+      if (vers === "char") return function (v) { return Number(BigInt.asUintN(16, entiere(v))); };
+      return vers === "float" ? function (v) { return Math.fround(decNombre(v)); } : decNombre;
+    }
+    if (vers === "long") return de === "int" || de === "char" ? function (v) { return BigInt(v); } : function (v) { return isFinite(v) ? BigInt.asIntN(64, BigInt(Math.trunc(v))) : -MAX_LONG - B1; };
+    if (de === "long") {
+      if (vers === "int") return function (v) { return Number(BigInt.asIntN(32, v)); };
+      if (vers === "char") return function (v) { return Number(BigInt.asUintN(16, v)); };
+      return vers === "float" ? function (v) { return Math.fround(Number(v)); } : Number;
+    }
+    if (vers === "int") return de === "char" ? null : function (v) { return v !== v ? 0 : v >= 2147483647 ? 2147483647 : v <= -2147483648 ? -2147483648 : Math.trunc(v) | 0; };
+    if (vers === "char") return function (v) { return Math.trunc(v) & 65535; };
+    if (vers === "float") return Math.fround;
+    return null; // int, char, float → double
+  }
+
+  // =====================================================================================================
+  // Compilation : vérification des types et production de fonctions JavaScript (fermetures)
+  // =====================================================================================================
+  var NORMAL = 0, COUPE = 1, SUITE = 2, RETOUR = 3;
+  var COULEURS = ["Black", "DarkBlue", "DarkGreen", "DarkCyan", "DarkRed", "DarkMagenta", "DarkYellow", "Gray", "DarkGray", "Blue", "Green", "Cyan", "Red", "Magenta", "Yellow", "White"];
+  var CLASSES_CONNUES = ["Console", "Math", "Convert", "Array", "Random", "ConsoleColor", "Thread", "Environment", "MidpointRounding", "string", "char", "int", "long", "double", "float", "decimal", "bool", "String"];
+  var RIEN = function () { return null; };
+
+  // Variables assignées à cet endroit du programme (pour CS0165) ; « mort » = endroit jamais atteint
+  function Etat(s, mort) { this.s = s; this.mort = !!mort; }
+  function mortE() { return new Etat(new Set(), true); }
+  function copieE(e) { return new Etat(new Set(e.s), e.mort); }
+  function joindre(a, b) { if (a.mort) return copieE(b); if (b.mort) return copieE(a); var s = new Set(); a.s.forEach(function (x) { if (b.s.has(x)) s.add(x); }); return new Etat(s, false); }
+
+  function Contexte(parent, nom, retour) { this.parent = parent; this.nom = nom; this.retour = retour; this.portees = []; this.nb = 0; this.sorties = []; this.toutes = []; this.meth = null; }
+  function Portee() { this.v = vide(); this.enfants = vide(); this.m = vide(); this.futur = vide(); }
+
+  function Compilateur(m) {
+    this.m = m; this.erreurs = []; this.avert = []; this.ids = 0; this.classes = vide(); this.classe = null; this.ctx = null; this.fl = new Etat(new Set(), false);
+    this.compte = {}; this.boucles = 0; this.toutesMethodes = [];
+  }
+  Compilateur.prototype = {
+    n: function (k) { this.compte[k] = (this.compte[k] || 0) + 1; },
+    err: function (code, msg, j, conseil) {
+      j = j || { l: 0, c: 0, f: 0 };
+      if (!this.erreurs.some(function (e) { return e.ligne === j.l && e.code === code && e.message === msg; })) this.erreurs.push(new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil));
+      return { t: "erreur", f: RIEN };
+    },
+    warn: function (code, msg, j, conseil) { this.avert.push(new ErreurCs(code, msg, j.l, j.c, Math.max(j.f, j.c + 1), conseil)); },
+
+    // ---------------------------------------------------------------- programme
+    programme: function (prog) {
+      if (this.m.objets) return this.programmeObjets(prog);
+      var self = this, m = this.m, principale = null;
+      prog.classes.forEach(function (c) {
+        if (self.classes[c.nom]) self.err("CS0101", "L'espace de noms contient déjà une définition pour '" + c.nom + "'", c.j);
+        var k = self.classes[c.nom] = { nom: c.nom, methodes: vide(), champs: vide() };
+        c.champs.forEach(function (ch) {
+          if (k.champs[ch.nom]) self.err("CS0102", "Le type '" + c.nom + "' contient déjà une définition pour '" + ch.nom + "'", ch.j);
+          k.champs[ch.nom] = { nom: ch.nom, t: ch.t, stat: ch.stat, cst: undefined, estCst: ch.cst, case: m.nbChamps++, ast: ch, lu: true };
+        });
+      });
+      this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { self.declarerMethode(self.classes[c.nom].methodes, a, self.classes[c.nom]); }); });
+      Object.keys(this.classes).forEach(function (cn) {
+        self.classe = self.classes[cn];
+        Object.keys(self.classe.champs).forEach(function (n) {
+          var ch = self.classe.champs[n], d = valeurDefaut(ch.t), ini = ch.ast.ini;
+          self.ctx = new Contexte(null, cn, "void"); self.ctx.portees.push(new Portee()); self.fl = new Etat(new Set(), false);
+          var e = ini ? self.vers(self.ex(ini, ch.t), ch.t, ini) : null;
+          if (ch.estCst) { if (!e || (e.cst === undefined && e.t !== "erreur")) self.err("CS0133", "L'expression assignée à '" + n + "' doit être une constante", ch.ast.j); else ch.cst = e.cst; }
+          m.initChamps.push(function () { m.champs[ch.case] = e ? e.f({ v: [], p: null }) : d; });
+        });
+      });
+      this.classe = null; this.ctx = null;
+      if (prog.instr.length) {
+        principale = { nom: "<Main>", nomAff: "<Main>", params: [], t: "void", corps: { k: "bloc", l: 1, corps: prog.instr, fin: 0 }, stat: true };
+        this.compilerCorps(principale, null);
+      } else {
+        var mains = [], mal = null;
+        Object.keys(this.classes).forEach(function (cn) { mains = mains.concat(self.classes[cn].methodes.Main || []); });
+        if (!mains.length) {
+          prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { if (a.nom.toLowerCase() === "main") mal = a; }); });
+          this.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", mal ? mal.j : { l: 1, c: 1, f: 2 }, mal ? "Main prend une majuscule." : "Écris des instructions, ou une méthode static void Main().");
+        } else { principale = mains[0]; if (!principale.stat) this.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", principale.j, "Ajoute static devant void Main()."); }
+      }
+      m.principale = principale;
+      Object.keys(this.classes).forEach(function (cn) {
+        self.classe = self.classes[cn];
+        Object.keys(self.classe.methodes).forEach(function (n) { self.classe.methodes[n].forEach(function (x) { self.compilerCorps(x, null); }); });
+      });
+      m.methodes = this.toutesMethodes;
+    },
+    declarerMethode: function (table, a, cl) {
+      var self = this, x = { nom: a.nom, nomAff: a.nom, j: a.j, t: a.t, params: a.params, corps: a.corps, stat: a.stat, cl: cl, f: null };
+      if (a.mods) { x.mods = a.mods; x.nomAff = cl.nom + "." + a.nom; }
+      if (a.t === "var") this.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", a.j, "Une méthode annonce son vrai type de retour : int, string, bool… ou void.");
+      var l = table[a.nom] = table[a.nom] || [], vuDef = false;
+      if (l.some(function (y) { return y.params.length === x.params.length && y.params.every(function (p, i) { return p.t === x.params[i].t; }); })) this.err("CS0111", "Une méthode appelée '" + a.nom + "' avec les mêmes types de paramètres est déjà définie", a.j, "Donne un autre nom à l'une des deux.");
+      x.params.forEach(function (p) {
+        if (p.def) { vuDef = true; var e = self.ex(p.def, p.t), v = self.vers(e, p.t, p.def); if (v.t !== "erreur" && v.cst === undefined && e.t !== "null") self.err("CS1736", "La valeur par défaut du paramètre '" + p.nom + "' doit être une constante", p.j); p.valDef = v.f; }
+        else if (vuDef) self.err("CS1737", "Les paramètres facultatifs doivent apparaître après tous les paramètres obligatoires", p.j);
+        if (p.t === "var" || p.t === "void") self.err("CS0825", "Un paramètre doit avoir un vrai type", p.j, "Par exemple int " + p.nom + ".");
+      });
+      l.push(x); this.toutesMethodes.push(x);
+      if (a.nom !== "Main") { this.n("methode"); this.n("methode:" + a.nom); this.n(a.t === "void" ? "procedure" : "fonction"); if (a.params.length) this.n("methode-params"); }
+      return x;
+    },
+    signature: function (x) { return x.nom + "(" + x.params.map(function (p) { return (p.mode ? p.mode + " " : "") + p.t; }).join(", ") + ")"; },
+    compilerCorps: function (meth, ctxParent) {
+      var self = this, ancCtx = this.ctx, ancFl = this.fl, ancB = this.boucles, ctx = this.ctx = new Contexte(ctxParent, meth.nomAff, meth.t);
+      this.fl = new Etat(new Set(), false); this.boucles = 0;
+      ctx.portees.push(new Portee()); ctx.meth = meth;
+      meth.params.forEach(function (p) {
+        var v = self.declarer(p.nom, p.t, p.j); v.ref = p.mode; v.lu = true; p.v = v;
+        if (p.mode !== "out") self.fl.s.add(v.id);
+      });
+      var tete = meth.ctor ? this.teteConstructeur(meth) : null;
+      meth.f = this.enchainer(this.suite(meth.corps.corps));
+      if (!this.fl.mort) {
+        if (meth.t !== "void") this.err("CS0161", "'" + this.signature(meth) + "' : les chemins du code ne retournent pas tous une valeur", meth.j, "Cette méthode annonce " + meth.t + " : elle doit renvoyer une valeur avec return dans TOUS les cas (pense au else).");
+        meth.params.forEach(function (p) { if (p.mode === "out" && !self.fl.s.has(p.v.id)) self.err("CS0177", "Le paramètre de sortie '" + p.nom + "' doit être assigné avant que le contrôle quitte la méthode", meth.j); });
+      }
+      ctx.toutes.forEach(function (v) { if (!v.lu) self.warn(v.assigne ? "CS0219" : "CS0168", "La variable '" + v.nom + "' est " + (v.assigne ? "assignée, mais sa valeur n'est jamais utilisée" : "déclarée, mais jamais utilisée"), v.j); });
+      meth.ctx = ctx; meth.vars = ctx.toutes;
+      if (tete) { var suite = meth.f; meth.f = function (fr) { tete(fr); return suite(fr); }; }
+      this.ctx = ancCtx; this.fl = ancFl; this.boucles = ancB;
+    },
+
+    // ---------------------------------------------------------------- variables
+    declarer: function (nom, t, j) {
+      var ctx = this.ctx, p = ctx.portees, der = p[p.length - 1], i;
+      if (der.v[nom]) this.err("CS0128", "Une variable locale nommée '" + nom + "' est déjà définie dans cette étendue", j, "Pour changer sa valeur, n'écris pas son type : " + nom + " = …;");
+      else {
+        for (i = 0; i < p.length - 1; i++) if (p[i].v[nom]) { this.err("CS0136", "Une variable locale nommée '" + nom + "' ne peut pas être déclarée ici : ce nom est déjà utilisé dans une étendue englobante", j, "Choisis un autre nom, ou enlève le type pour réutiliser la variable existante."); break; }
+        if (der.enfants[nom]) this.err("CS0136", "Une variable locale nommée '" + nom + "' ne peut pas être déclarée ici : ce nom est aussi déclaré dans le bloc qui l'entoure", der.enfants[nom], "Donne des noms différents, ou déclare la variable une seule fois avant le bloc.");
+      }
+      var v = { nom: nom, t: t, etage: p.length, case: ctx.nb++, id: ++this.ids, j: j, lu: false, assigne: false };
+      der.v[nom] = v; ctx.toutes.push(v);
+      for (i = 0; i < p.length - 1; i++) if (!p[i].enfants[nom]) p[i].enfants[nom] = j;
+      return v;
+    },
+    chercher: function (nom) {
+      for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].v[nom]) return { v: c.portees[i].v[nom], prof: prof };
+      if (this.m.objets) { var mb = this.classe && this.membreDe(this.classe, nom); return mb ? { v: mb, prof: -1, membre: true } : null; }
+      if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
+      return null;
+    },
+    methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
+      for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
+      if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
+      if (this.classe && this.classe.methodes[nom]) return { l: this.classe.methodes[nom], prof: -1 };
+      return null;
+    },
+    noms: function (quoi) { // noms visibles : "v" (variables) ou "m" (méthodes)
+      var r = []; for (var c = this.ctx; c; c = c.parent) c.portees.forEach(function (p) { r = r.concat(Object.keys(p[quoi])); });
+      if (this.m.objets) return this.classe ? r.concat(this.nomsMembres(this.classe, quoi)) : r;
+      return this.classe ? r.concat(Object.keys(quoi === "v" ? this.classe.champs : this.classe.methodes)) : r;
+    },
+    /** Regarde un nom dans une autre classe : change le contexte le temps de f. */
+    dansClasse: function (cl, f) {
+      var a = this.classe, c = this.ctx, e = this.fl; this.classe = cl; this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      try { return f.call(this); } finally { this.classe = a; this.ctx = c; this.fl = e; }
+    },
+
+    // ---------------------------------------------------------------- instructions
+    pas: function (l, f) {
+      var m = this.m, ctx = this.ctx, vis = null;
+      if (this.enTete) return f; // départ d'un for : même étape que son premier test
+      if (m.trace) {
+        vis = []; ctx.portees.forEach(function (p) { Object.keys(p.v).forEach(function (n) { vis.push(p.v[n]); }); });
+        return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; if (m.arene) m.photographier(); m.noter(l, fr, vis, ctx); return f(fr); };
+      }
+      if (m.arene) return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; m.photographier(); return f(fr); };
+      return function (fr) { if (++m.pas > m.maxPas) m.infini(); m.l = l; return f(fr); };
+    },
+    entrer: function () { this.ctx.portees.push(new Portee()); },
+    sortir: function () { this.ctx.portees.pop(); },
+    suite: function (instrs) { // suite d'instructions (fonctions locales déclarées d'abord, compilées à la fin)
+      var self = this, port = this.ctx.portees[this.ctx.portees.length - 1], locales = [], averti = false, corps = [];
+      instrs.forEach(function (s) { if (s.k === "decl") s.vars.forEach(function (v) { port.futur[v.nom] = v.j; }); });
+      instrs.forEach(function (s) {
+        if (s.k !== "fonction") return;
+        if (port.m[s.f.nom]) self.err("CS0128", "Une fonction locale nommée '" + s.f.nom + "' est déjà définie dans cette étendue", s.j, "Deux méthodes ne peuvent pas porter le même nom ici. (Dans une classe, la surcharge est permise.)");
+        else locales.push(self.declarerMethode(port.m, s.f, null));
+      });
+      instrs.forEach(function (s) {
+        if (s.k === "fonction") return;
+        if (self.fl.mort && !averti && s.k !== "vide") { averti = true; self.warn("CS0162", "Code inaccessible détecté", s.j || { l: s.l, c: 1, f: 2 }, "Cette ligne ne sera jamais exécutée."); }
+        corps.push(self.instr(s));
+      });
+      locales.forEach(function (x) { self.compilerCorps(x, self.ctx); });
+      return corps;
+    },
+    enchainer: function (l) {
+      if (l.length === 1) return l[0];
+      if (l.length === 2) { var a = l[0], b = l[1]; return function (fr) { return a(fr) || b(fr); }; }
+      return function (fr) { for (var i = 0; i < l.length; i++) { var r = l[i](fr); if (r) return r; } return NORMAL; };
+    },
+    bloc: function (b) { this.entrer(); var r = this.enchainer(this.suite(b.corps)); this.sortir(); return r; },
+    corpsSeul: function (s) { // corps de if, while… (sa propre étendue)
+      if (s.k === "vide" && /^(if|while|for|foreach)$/.test(s.suspect || "")) this.warn("CS0642", "Instruction vide peut-être erronée", s.j, "Ce point-virgule termine le " + s.suspect + " tout de suite : le bloc qui suit n'en dépend plus. Enlève-le.");
+      this.entrer(); var f = this.instr(s); this.sortir(); return f;
+    },
+    condition: function (e, quoi) { // expression booléenne : { f, vrai, faux (états), cst }
+      while (e.k === "paren") e = e.e;
+      if (e.k === "un" && e.op === "!") { this.n("!"); var c = this.condition(e.e, "op!"), g = c.f; return { f: function (fr) { return !g(fr); }, vrai: c.faux, faux: c.vrai, cst: c.cst === undefined ? undefined : !c.cst }; }
+      if (e.k === "bin" && (e.op === "&&" || e.op === "||")) {
+        this.n(e.op);
+        var et = e.op === "&&", a = this.condition(e.g, "op" + e.op); this.fl = copieE(et ? a.vrai : a.faux);
+        var b = this.condition(e.d, "op" + e.op), fa = a.f, fb = b.f, cst;
+        if (a.cst === !et) cst = !et; else if (a.cst === et && b.cst !== undefined) cst = b.cst;
+        return et ? { f: function (fr) { return fa(fr) && fb(fr); }, vrai: b.vrai, faux: joindre(a.faux, b.faux), cst: cst }
+          : { f: function (fr) { return fa(fr) || fb(fr); }, vrai: joindre(a.vrai, b.vrai), faux: b.faux, cst: cst };
+      }
+      var x = this.ex(e);
+      if (x.t !== "bool" && x.t !== "erreur") {
+        var op = quoi && quoi.slice(0, 2) === "op" ? quoi.slice(2) : "";
+        if (op === "!") this.err("CS0023", "Impossible d'appliquer l'opérateur '!' à un opérande de type '" + x.t + "'", e.j, "! inverse une condition vraie ou fausse. Pense aux parenthèses : !(x > 3).");
+        else if (op) this.err("CS0019", "Impossible d'appliquer l'opérateur '" + op + "' à un opérande de type '" + x.t + "'", e.j, "De chaque côté de " + op + ", il faut une comparaison complète : x > 0 " + op + " x < 10.");
+        else this.err("CS0029", "Impossible de convertir implicitement le type '" + x.t + "' en 'bool'", e.j, e.k === "affect" ? "Pour comparer, utilise == (deux signes égal)." : "Une condition doit être vraie ou fausse : compare la valeur, par exemple avec == ou >.");
+      }
+      return { f: x.f, vrai: x.cst === false ? mortE() : copieE(this.fl), faux: x.cst === true ? mortE() : copieE(this.fl), cst: x.cst };
+    },
+    boucle: function (corps) { // compile un corps de boucle ; rend { f, coupes, suites }
+      var ctx = this.ctx, s = { coupes: [], suites: [], boucle: true };
+      ctx.sorties.push(s); this.boucles++;
+      if (this.boucles > 1) this.n("boucle-imbriquee");
+      s.f = this.corpsSeul(corps);
+      this.boucles--; ctx.sorties.pop();
+      return s;
+    },
+    joindreTous: function (etat, liste) { liste.forEach(function (c) { etat = joindre(etat, c); }); this.fl = etat; },
+    instr: function (s) {
+      var self = this, m = this.m;
+      switch (s.k) {
+        case "bloc": return this.bloc(s);
+        case "vide": return function () { return NORMAL; };
+        case "decl": return this.declaration(s);
+        case "expr": { var xf = this.ex(s.e).f; return this.pas(s.l, function (fr) { xf(fr); return NORMAL; }); }
+        case "if": {
+          this.n("if");
+          var c = this.condition(s.c), cf = c.f, tete = this.pas(s.l, function (fr) { return cf(fr); });
+          this.fl = copieE(c.vrai);
+          var a = this.corpsSeul(s.alors), fa = this.fl, b = null; this.fl = copieE(c.faux);
+          if (s.sinon) { this.n(s.sinon.k === "if" ? "else if" : "else"); b = this.corpsSeul(s.sinon); }
+          this.fl = joindre(fa, this.fl);
+          return function (fr) { return tete(fr) ? a(fr) : b ? b(fr) : NORMAL; };
+        }
+        case "while": {
+          this.n("while"); this.n("boucle");
+          var cw = this.condition(s.c), test = this.pas(s.l, cw.f); this.fl = copieE(cw.vrai);
+          var bw = this.boucle(s.corps), cb = bw.f; this.joindreTous(cw.faux, bw.coupes);
+          return function (fr) { while (test(fr)) { var r = cb(fr); if (r === COUPE) break; if (r === RETOUR) return r; } return NORMAL; };
+        }
+        case "do": {
+          this.n("do"); this.n("boucle");
+          var bd = this.boucle(s.corps), db = bd.f; this.joindreTous(this.fl, bd.suites);
+          var cd = this.condition(s.c), td = this.pas(s.lc, cd.f); this.joindreTous(cd.faux, bd.coupes);
+          return function (fr) { do { var r = db(fr); if (r === COUPE) break; if (r === RETOUR) return r; } while (td(fr)); return NORMAL; };
+        }
+        case "for": {
+          this.n("for"); this.n("boucle"); this.entrer();
+          this.enTete = true; var inis = s.ini.map(function (x) { return self.instr(x); }); this.enTete = false;
+          var co = s.c ? this.condition(s.c) : { f: function () { return true; }, vrai: copieE(this.fl), faux: mortE() }, tf = this.pas(s.l, co.f);
+          this.fl = copieE(co.vrai);
+          var bf = this.boucle(s.corps), corpsF = bf.f; this.joindreTous(this.fl, bf.suites);
+          var incs = s.inc.map(function (x) { return self.ex(x.e).f; });
+          this.joindreTous(co.faux, bf.coupes); this.sortir();
+          return function (fr) {
+            m.l = s.l; for (var k = 0; k < inis.length; k++) inis[k](fr);
+            while (tf(fr)) { var r = corpsF(fr); if (r === COUPE) break; if (r === RETOUR) return r; m.l = s.l; for (var i = 0; i < incs.length; i++) incs[i](fr); }
+            return NORMAL;
+          };
+        }
+        case "foreach": {
+          this.n("foreach"); this.n("boucle");
+          var it = this.ex(s.it), te = estTab(it.t) ? elem(it.t) : it.t === "string" ? "char" : elemSuite(it.t) || "erreur", conv = null, suivie = !!elemSuite(it.t);
+          if (te === "erreur" && it.t !== "erreur") this.err("CS1579", "L'instruction foreach ne peut pas fonctionner sur une valeur de type '" + it.t + "'", s.it.j, "foreach parcourt un tableau" + (m.objets ? ", une liste" : "") + " ou un texte. Pour compter, utilise for.");
+          this.entrer(); var avant = copieE(this.fl), v = this.declarer(s.nom, s.t === "var" ? te : s.t, s.j);
+          if (s.t !== "var" && te !== "erreur" && m.objets && !numerique(te) && te !== s.t) { var ca0 = this.castObjet(te, s.t); if (!ca0) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Cette collection contient des valeurs de type " + te + "."); else conv = ca0; }
+          else if (s.t !== "var" && te !== "erreur") { if (implicite(te, s.t) < 0 && !(numerique(te) && numerique(s.t))) this.err("CS0030", "Impossible de convertir le type '" + te + "' en '" + s.t + "'", s.j, "Les cases contiennent des valeurs de type " + te + "."); conv = convertisseur(te, s.t); }
+          v.ro = true; v.lu = true; this.fl.s.add(v.id);
+          var pose = this.pas(s.l, function () { return NORMAL; }), be = this.boucle(s.corps), ce = be.f, itf = it.f, ca = v.case;
+          this.sortir(); this.joindreTous(avant, be.coupes);
+          return function (fr) {
+            m.l = s.l; var o = itf(fr); if (o === null || o === undefined) throw nulRef();
+            if (suivie) return parcourirSuite(o, function (x) { fr.v[ca] = conv ? conv(x) : x; pose(fr); return ce(fr); }, function () { m.l = s.l; });
+            var txt = typeof o === "string", n = txt ? o.length : o.a.length;
+            for (var i = 0; i < n; i++) { var x = txt ? o.charCodeAt(i) : o.a[i]; fr.v[ca] = conv ? conv(x) : x; pose(fr); var r = ce(fr); if (r === COUPE) break; if (r === RETOUR) return r; }
+            return NORMAL;
+          };
+        }
+        case "switch": return this.switchInstr(s);
+        case "break": case "continue": {
+          var so = this.ctx.sorties, cible = null;
+          for (var i = so.length - 1; i >= 0; i--) if (s.k === "break" || so[i].boucle) { cible = so[i]; break; }
+          if (!cible) { this.err("CS0139", "Aucune boucle englobante de laquelle sortir ou continuer", s.j, s.k + " s'utilise dans une boucle" + (s.k === "break" ? " ou un switch." : ".")); return function () { return NORMAL; }; }
+          if (cible.boucle) this.n(s.k);
+          (s.k === "break" ? cible.coupes : cible.suites).push(copieE(this.fl)); this.fl = mortE();
+          var sig = s.k === "break" ? COUPE : SUITE; return this.pas(s.l, function () { return sig; });
+        }
+        case "return": {
+          var tr = this.ctx.retour, e = null; this.n("return");
+          if (s.e) {
+            var ev = this.ex(s.e, tr === "void" ? null : tr);
+            if (tr !== "void") { this.n("return-valeur"); e = this.vers(ev, tr, s.e).f; }
+            else if (this.ctx.meth.nom === "<Main>") this.err("CS8089", "Le programme principal ne renvoie pas de valeur", s.j, "return valeur; s'écrit dans une méthode.");
+            else this.err("CS0127", "Comme '" + this.signature(this.ctx.meth) + "' retourne void, un mot clé return ne doit pas être suivi d'une expression", s.j, "Remplace void par le type de la valeur renvoyée" + (ev.t !== "erreur" ? " : " + ev.t : "") + ".");
+          } else if (tr !== "void") this.err("CS0126", "Un objet d'un type convertible en '" + tr + "' est requis", s.j, "La méthode " + this.ctx.nom + " doit renvoyer une valeur de type " + tr + ".");
+          this.fl = mortE();
+          return this.pas(s.l, function (fr) { m.ret = e ? e(fr) : undefined; return RETOUR; });
+        }
+        case "try": return this.essai(s);
+        case "throw": {
+          var et = s.e ? this.ex(s.e) : null; if (et && et.t !== "Exception" && et.t !== "erreur" && implicite(et.t, "Exception") < 0) this.err("CS0155", "Le type levé doit dériver de System.Exception", s.j, "throw new Exception(\"message\");");
+          this.fl = mortE(); return this.pas(s.l, function (fr) { throw et ? et.f(fr) : m.excCourante || new ExceptionCs("Exception", ""); });
+        }
+      }
+      this.err("CS1023", "L'instruction incorporée ne peut pas être une déclaration", s.j); return function () { return NORMAL; };
+    },
+    essai: function (s) {
+      var self = this, m = this.m, avant = copieE(this.fl), corps = this.bloc(s.corps), fin = this.fl, ff = null; this.n("try");
+      var att = s.attrapes.map(function (c) {
+        self.fl = copieE(avant); self.entrer(); var v = null;
+        var perso = REG && REG.types[c.t] && implicite(c.t, "Exception") >= 0;
+        if (!perso && (!TYPES_AUTRES[c.t] || !/Exception$/.test(c.t))) self.err("CS0246", "Le nom de type '" + c.t + "' est introuvable", c.j, "Les exceptions courantes : FormatException, DivideByZeroException, IndexOutOfRangeException, ou Exception pour toutes.");
+        if (c.nom) { v = self.declarer(c.nom, perso ? c.t : "Exception", c.jn); v.lu = true; self.fl.s.add(v.id); }
+        var f = self.bloc(c.corps); self.sortir(); fin = joindre(fin, self.fl);
+        return { t: c.t, v: v, f: f };
+      });
+      this.fl = fin; if (s.fin) ff = this.bloc(s.fin);
+      return function (fr) {
+        var r = NORMAL, prof = m.prof;
+        try { r = corps(fr); } catch (e) {
+          if (!(e instanceof ExceptionCs) || e.nom === "StackOverflowException") throw e;
+          var a = att.filter(function (x) { return x.t === "Exception" || x.t === e.nom || (x.t === "ArgumentException" && /^Argument/.test(e.nom)) || (e.c && derive(e.c, x.t)); })[0];
+          if (!a) { if (ff) ff(fr); throw e; }
+          m.prof = prof; m.excCourante = e; if (a.v) fr.v[a.v.case] = e; r = a.f(fr);
+        }
+        if (ff) { var ret = m.ret, rr = ff(fr); if (rr) r = rr; else m.ret = ret; }
+        return r;
+      };
+    },
+    declaration: function (s) {
+      var self = this, m = this.m;
+      return this.enchainer(s.vars.map(function (d) {
+        var t = s.t, e = null;
+        if (t === "var") {
+          t = "erreur";
+          if (!d.ini) self.err("CS0818", "Les variables implicitement typées doivent être initialisées", d.j, "Avec var, C# devine le type grâce à la valeur : donne-la tout de suite.");
+          else if (d.ini.k === "init") self.err("CS0820", "Impossible d'initialiser une variable implicitement typée avec un initialiseur de tableau", d.j, "Écris le type : int[] " + d.nom + " = { … };");
+          else { e = self.ex(d.ini); if (e.t === "null" || e.t === "void") self.err("CS0815", "Impossible d'assigner " + e.t + " à une variable implicitement typée", d.j, e.t === "void" ? "Cette méthode ne renvoie rien : on ne peut pas ranger son résultat." : ""); else t = e.t; }
+        } else if (d.ini) e = self.vers(self.ex(d.ini, t), t, d.ini);
+        if (estTab(t)) self.n(rang(t) > 1 ? "tableau2d" : "tableau");
+        // « int x = x + 1 » : la variable n'est visible qu'après son initialisation
+        var v = self.declarer(d.nom, t, d.j); self.n("decl:" + t);
+        if (s.cst) {
+          self.n("const"); v.estCst = true;
+          if (!e) self.err("CS0145", "Un champ const requiert qu'une valeur soit fournie", d.j);
+          else if (e.cst === undefined && e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + d.nom + "' doit être une constante", d.ini.j, "La valeur d'une constante doit être connue avant l'exécution.");
+          else v.cst = e.cst;
+        }
+        if (e) { v.assigne = true; self.fl.s.add(v.id); if (m.objets && e.cst === undefined) v.lu = true; /* CS0219 : seulement pour une valeur constante */ } else self.fl.s.delete(v.id);
+        var c = v.case, ef = e && e.f;
+        return self.pas(s.l, function (fr) { fr.v[c] = ef ? ef(fr) : undefined; return NORMAL; });
+      }));
+    },
+    motif: function (p, t, deja) { // motif d'un case → fonction (valeur) → bool ; constantes déjà vues dans « deja »
+      var a, b;
+      switch (p.k) {
+        case "tout": return function () { return true; };
+        case "ou": a = this.motif(p.a, t, deja); b = this.motif(p.b, t, deja); return function (v, fr) { return a(v, fr) || b(v, fr); };
+        case "et": a = this.motif(p.a, t); b = this.motif(p.b, t); return function (v, fr) { return a(v, fr) && b(v, fr); };
+        case "non": a = this.motif(p.a, t); return function (v, fr) { return !a(v, fr); };
+        case "type": return this.motifType(p, t);
+      }
+      var e = this.ex(p.e, t), cst;
+      if (e.t === "erreur" || t === "erreur") return RIEN;
+      if (e.cst === undefined && e.t !== "null" && e.t !== "ConsoleColor") { this.err("CS0150", "Une valeur constante est attendue", p.j, "Après case, écris une valeur fixe : case 3: ou case \"oui\":"); return RIEN; }
+      if (implicite(e.t, t) < 0) { this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", p.j, "Le case doit avoir le même type que la valeur testée (" + t + ")."); return RIEN; }
+      var ev = this.vers(e, t, p.e); cst = ev.cst !== undefined ? ev.cst : ev.f({ v: [] });
+      if (p.k === "rel") { if (!numerique(t)) { this.err("CS8781", "Les motifs relationnels ne peuvent pas être utilisés pour une valeur de type '" + t + "'", p.j); return RIEN; } var cmp = comparateur(p.op, t); return function (v) { return cmp(v, cst); }; }
+      if (deja) { var cle = cst === null ? "null" : texteDe(t)(cst); if (deja[cle]) this.err("CS0152", "L'instruction switch contient plusieurs étiquettes case avec la valeur '" + cle + "'", p.j); deja[cle] = 1; }
+      if (t === "decimal") return function (v) { return decCmp(v, cst) === 0; };
+      return function (v) { return v === cst; };
+    },
+    switchInstr: function (s) {
+      var self = this, e = this.ex(s.e), ef = e.f, vus = vide(), base = copieE(this.fl), sortie = { coupes: [], suites: [] }, aDefaut = false; this.n("switch");
+      var tete = this.pas(s.l, function (fr) { return ef(fr); });
+      this.ctx.sorties.push(sortie); this.entrer();
+      var secs = s.sections.map(function (sec) {
+        self.fl = copieE(base);
+        if (sec.defaut) { aDefaut = true; self.n("default"); }
+        var ms = sec.motifs.map(function (x) { self.n("case"); var f = self.motif(x.m, e.t, x.garde ? null : vus), g = x.garde ? self.condition(x.garde).f : null; return function (v, fr) { return f(v, fr) && (!g || g(fr)); }; });
+        var corps = self.enchainer(self.suite(sec.corps));
+        if (!self.fl.mort) self.err("CS0163", "Le contrôle ne peut pas passer d'une étiquette case à une autre", sec.j, "Termine chaque case par break;");
+        return { ms: ms, corps: corps, defaut: sec.defaut };
+      });
+      this.sortir(); this.ctx.sorties.pop();
+      this.joindreTous(aDefaut ? mortE() : base, sortie.coupes);
+      var defaut = secs.filter(function (x) { return x.defaut; })[0];
+      return function (fr) {
+        var v = tete(fr), choisi = null;
+        for (var i = 0; i < secs.length && !choisi; i++) for (var k = 0; k < secs[i].ms.length; k++) if (secs[i].ms[k](v, fr)) { choisi = secs[i]; break; }
+        choisi = choisi || defaut; if (!choisi) return NORMAL;
+        var r = choisi.corps(fr); return r === COUPE ? NORMAL : r;
+      };
+    },
+
+    // ---------------------------------------------------------------- conversions d'expressions
+    /** Convertit implicitement e vers le type t, ou signale l'erreur. */
+    vers: function (e, t, node) {
+      if (e.t === t || e.t === "erreur" || t === "erreur") return e;
+      var j = node && node.j, conseil = "";
+      if (this.m.objets && (estRef(t) || estRef(e.t) || estEnum(t) || estEnum(e.t)) && implicite(e.t, t) < 0) conseil = this.conseilObjet(e.t, t);
+      if (e.t === "void") return this.err("CS0029", "Impossible de convertir implicitement le type 'void' en '" + t + "'", j, "Cette méthode ne renvoie rien (void) : elle n'a pas de résultat à utiliser.");
+      if (implicite(e.t, t) >= 0) {
+        var c = convertisseur(e.t, t), f = e.f; if (!c) return { t: t, f: f, cst: e.cst };
+        if (e.cst !== undefined) { var k = c(e.cst); return { t: t, f: function () { return k; }, cst: k }; }
+        return { t: t, f: function (fr) { return c(f(fr)); } };
+      }
+      if (numerique(e.t) && numerique(t)) {
+        if (node && node.k === "lit" && e.t === "double" && (t === "decimal" || t === "float")) return this.err("CS0664", "Un littéral de type double ne peut pas être converti implicitement en type '" + t + "'", j, "Ajoute le suffixe " + (t === "decimal" ? "m : " + node.v + "m" : "f : " + node.v + "f") + ".");
+        return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, t === "int" && (e.t === "double" || e.t === "decimal" || e.t === "float") ? "Un int n'a pas de décimales : déclare la variable en " + e.t + ", ou coupe les décimales avec (int)." : "Écris la conversion : (" + t + ").");
+      }
+      if (conseil) { /* conseil déjà trouvé */ }
+      else if (e.t === "string" && t === "char") conseil = "Un char s'écrit entre apostrophes : 'A'.";
+      else if (e.t === "string" && numerique(t)) conseil = "Console.ReadLine() et les textes ne sont pas des nombres : convertis avec " + t + ".Parse(…).";
+      else if (e.t === "string" && t === "bool") conseil = "Un bool vaut true ou false, sans guillemets.";
+      else if (t === "string" && e.t === "char") conseil = "Mets des guillemets \"…\" pour un texte, ou ajoute .ToString().";
+      else if (estTab(t) && !estTab(e.t)) conseil = "Il faut un tableau entier ici, pas une seule valeur.";
+      else if (estTab(e.t) && !estTab(t)) conseil = "C'est tout un tableau : précise la case voulue avec [ ].";
+      else if (t === "string") conseil = "Ajoute .ToString(), ou utilise un texte interpolé $\"{…}\".";
+      else if (t === "bool") conseil = "Un bool vaut true ou false.";
+      if (this.m.objets && (this.castObjet(e.t, t) || (estEnum(t) && e.t === "int") || (estEnum(e.t) && numerique(t)))) return this.err("CS0266", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'. Une conversion explicite existe (un cast est-il manquant ?)", j, conseil);
+      return this.err("CS0029", "Impossible de convertir implicitement le type '" + e.t + "' en '" + t + "'", j, conseil);
+    },
+
+    // ---------------------------------------------------------------- expressions : { t, f, cst? }
+    ex: function (e, cible) {
+      var self = this;
+      switch (e.k) {
+        case "paren": return this.ex(e.e, cible);
+        case "lit": {
+          var v = e.v; if (e.t === "int" && v === 2147483648) { var g = BigInt(v); return { t: "long", f: function () { return g; }, cst: g }; }
+          return { t: e.t, f: function () { return v; }, cst: v === null ? undefined : v };
+        }
+        case "interp": {
+          this.n("interp");
+          var ps = e.parties.map(function (p) {
+            if (p.e === undefined) return function () { return p.txt; };
+            var x = self.ex(p.e); if (x.t === "void") self.err("CS0029", "Impossible de convertir implicitement le type 'void' en 'string'", p.e.j, "Cette méthode ne renvoie rien (void).");
+            if (p.align && !/^-?\d+$/.test(p.align)) self.err("CS0150", "Une valeur constante est attendue après la virgule", p.e.j, "Après la virgule, donne une largeur : {prix,8}.");
+            if (p.format) self.n("format");
+            var fx = x.f, t = x.t, al = Number(p.align || 0), fmt = p.format, tx = texteDe(t);
+            return function (fr) { return aligner(fmt ? formater(fx(fr), t, fmt) : tx(fx(fr)), al); };
+          });
+          return { t: "string", f: function (fr) { var s = ""; for (var i = 0; i < ps.length; i++) s += ps[i](fr); return s; } };
+        }
+        case "nom": return this.exNom(e);
+        case "un": return this.exUnaire(e);
+        case "bin": return this.exBinaire(e);
+        case "cond": {
+          this.n("ternaire");
+          var c = this.condition(e.c), cf = c.f; this.fl = copieE(c.vrai); var a = this.ex(e.a, cible), ea = this.fl; this.fl = copieE(c.faux); var b = this.ex(e.b, cible); this.fl = joindre(ea, this.fl);
+          var t = a.t === "erreur" || b.t === "erreur" ? "erreur" : implicite(b.t, a.t) >= 0 ? a.t : implicite(a.t, b.t) >= 0 ? b.t : cible && implicite(a.t, cible) >= 0 && implicite(b.t, cible) >= 0 ? cible : null;
+          if (!t) return this.err("CS0173", "Impossible de déterminer le type de l'expression conditionnelle : il n'existe pas de conversion entre '" + a.t + "' et '" + b.t + "'", e.j, "Les deux valeurs (avant et après les deux-points) doivent avoir le même type.");
+          var fa = this.vers(a, t).f, fb = this.vers(b, t).f; return { t: t, f: function (fr) { return cf(fr) ? fa(fr) : fb(fr); } };
+        }
+        case "affect": return this.exAffect(e);
+        case "incdec": {
+          var lv = this.cibleDe(e.e, true); if (lv.t === "erreur") return lv; this.n(e.op);
+          if (!numerique(lv.t)) return this.err("CS0023", "Impossible d'appliquer l'opérateur '" + e.op + "' à un opérande de type '" + lv.t + "'", e.j);
+          var d = e.op === "++" ? 1 : -1, tt = lv.t, D = tt === "long" ? BigInt(d) : tt === "decimal" ? new Dec(BigInt(d), 0) : d, av = e.avant, mod = lv.modifier;
+          var plus = tt === "int" ? function (v) { return (v + d) | 0; } : tt === "char" ? function (v) { return (v + d) & 65535; } : arith("+", tt);
+          return { t: tt, f: function (fr) { return mod(fr, function (v) { return plus(v, D); }, av); } };
+        }
+        case "this": if (!this.enInstance()) return this.err(this.classe ? "CS0026" : "CS0027", "Le mot clé 'this' n'est pas valide ici", e.j, this.classe ? "this désigne l'objet en cours : une méthode static n'en a pas." : "this s'utilise à l'intérieur d'une classe."); this.n("this"); return { t: this.classe.nom, f: function (fr) { return fr.o; } };
+        case "as": case "siNonNul": case "tempo": return this.exObjet(e);
+        case "cast": {
+          var x = this.ex(e.e); if (x.t === "erreur") return x; this.n("cast"); this.n("cast:" + e.t);
+          if (this.m.objets && !(numerique(x.t) && numerique(e.t))) { var co = this.castObjet(x.t, e.t); if (co) { var xo = x.f; return { t: e.t, f: function (fr) { return co(xo(fr)); }, cst: x.cst !== undefined && (estEnum(e.t) || estEnum(x.t)) ? x.cst : undefined }; } }
+          if (!(numerique(x.t) && numerique(e.t)) && implicite(x.t, e.t) < 0) return this.err("CS0030", "Impossible de convertir le type '" + x.t + "' en '" + e.t + "'", e.j, x.t === "string" && numerique(e.t) ? "Un cast ne transforme pas un texte en nombre : utilise " + e.t + ".Parse(…)." : e.t === "string" ? "Utilise .ToString()." : "");
+          var cv = convertisseur(x.t, e.t), xf = x.f; if (!cv) return { t: e.t, f: xf, cst: x.cst };
+          return { t: e.t, f: function (fr) { return cv(xf(fr)); }, cst: x.cst === undefined ? undefined : cv(x.cst) };
+        }
+        case "nouveau": return this.exNouveau(e, cible);
+        case "init":
+          if (cible && estTab(cible)) return this.initTableau(e, cible, null);
+          if (cible && this.m.objets && /^List</.test(cible)) return this.creerSuite(cible, [], e.els.map(function (x) { return { els: [x], j: x.j }; }), e.j);
+          return this.err(cible ? "CS0622" : "CS9176", cible ? "Une liste de valeurs ne peut servir qu'à un type tableau ('" + cible + "' n'en est pas un)" : "Il n'existe pas de type cible pour cette liste de valeurs", e.j, cible && cible !== "erreur" ? "Ajoute des crochets au type : " + cible + "[]." : "");
+        case "index": { var li = this.exIndex(e); return { t: li.t, f: li.f }; }
+        case "membre": return this.exMembre(e);
+        case "appel": return this.exAppel(e);
+        case "depuisFin": return this.err("CS1525", "'^' n'est pas valide ici", e.j, "^1 (le dernier) ne s'utilise qu'entre crochets : t[^1]. Pour une puissance : Math.Pow(x, 2).");
+        case "is": { var ei = this.ex(e.e), mo = this.motif(e.m, ei.t), fe = ei.f; return { t: "bool", f: function (fr) { return !!mo(fe(fr), fr); } }; }
+        case "switchExpr": {
+          var se = this.ex(e.e), sf = se.f, base = copieE(this.fl), tr = null, ts = texteDe(se.t); this.n("switch");
+          var bras = e.bras.map(function (br) { self.fl = copieE(base); var mm = self.motif(br.m, se.t), g = br.garde ? self.condition(br.garde).f : null, y = self.ex(br.e, cible); if (!tr || implicite(tr, y.t) > 0) tr = y.t; return { m: mm, g: g, e: y, n: br.e }; });
+          this.fl = base; if (cible && bras.every(function (b) { return implicite(b.e.t, cible) >= 0; })) tr = cible;
+          bras.forEach(function (b) { b.f = self.vers(b.e, tr || "erreur", b.n).f; });
+          return { t: tr || "erreur", f: function (fr) { var v = sf(fr); for (var i = 0; i < bras.length; i++) if (bras[i].m(v, fr) && (!bras[i].g || bras[i].g(fr))) return bras[i].f(fr); throw new ExceptionCs("SwitchExpressionException", "Aucun cas du switch ne correspond à la valeur " + ts(v) + "."); } };
+        }
+      }
+      throw new Error("expression inconnue " + e.k);
+    },
+    exNom: function (e) {
+      var r = this.chercher(e.nom), m = this.m;
+      if (!r) return this.nomInconnu(e);
+      if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
+      var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
+      if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
+      if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
+      if (prof === 0) {
+        if (!this.fl.mort && !this.fl.s.has(v.id)) {
+          this.fl.s.add(v.id);
+          if (v.t !== "erreur") return this.err("CS0165", "Utilisation d'une variable locale non assignée '" + nom + "'", e.j, "Donne-lui une valeur avant de l'utiliser" + (v.assigne ? ", dans tous les cas possibles" : "") + " : par exemple " + v.t + " " + nom + " = " + (v.t === "string" ? "\"\"" : v.t === "bool" ? "false" : estTab(v.t) ? "new " + v.t.replace("[]", "[10]").replace("[,]", "[3, 3]") : "0") + ";");
+        }
+        return v.ref ? { t: v.t, f: function (fr) { return fr.v[c].lire(); } } : { t: v.t, f: function (fr) { return fr.v[c]; } };
+      }
+      return { t: v.t, f: function (fr) { for (var i = 0; i < prof; i++) fr = fr.p; var x = fr.v[c]; if (x === undefined) throw new ExceptionCs("InvalidOperationException", "La variable '" + nom + "' n'a pas encore de valeur.", "Appelle la méthode après avoir donné une valeur à " + nom + ", ou donne-la en paramètre."); return v.ref ? x.lire() : x; } };
+    },
+    nomInconnu: function (e) {
+      for (var i = this.ctx.portees.length - 1; i >= 0; i--) if (this.ctx.portees[i].futur[e.nom]) return this.err("CS0841", "Impossible d'utiliser la variable locale '" + e.nom + "' avant sa déclaration", e.j, "Déclare-la plus haut dans le programme.");
+      if (this.methodesDe(e.nom)) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + e.nom + "' en valeur", e.j, "Pour appeler la méthode, ajoute des parenthèses : " + e.nom + "().");
+      var p = proche(e.nom, this.noms("v").concat(CLASSES_CONNUES, ["true", "false"])), conseil;
+      if (this.ctx.portees.some(function (q) { return q.enfants[e.nom]; })) conseil = "Elle a été déclarée dans un bloc { } et n'existe plus ici : déclare-la avant le bloc.";
+      else if (p) conseil = "Voulais-tu écrire « " + p + " » ?" + (p.toLowerCase() === e.nom.toLowerCase() ? " C# distingue les majuscules des minuscules." : "");
+      else conseil = "Déclare la variable avant de l'utiliser, ou mets des guillemets si c'est un texte.";
+      return this.err("CS0103", "Le nom '" + e.nom + "' n'existe pas dans le contexte actuel", e.j, conseil);
+    },
+    exUnaire: function (e) {
+      if (e.op === "!") { var c = this.condition(e); this.fl = joindre(c.vrai, c.faux); return { t: "bool", f: c.f, cst: c.cst }; }
+      if (e.op === "-" && e.e.k === "lit" && e.e.t === "int" && e.e.v === 2147483648) return { t: "int", f: function () { return -2147483648; }, cst: -2147483648 };
+      var x = this.ex(e.e), t = x.t, f = x.f, g; if (t === "erreur") return x;
+      if (!numerique(t) || (e.op === "~" && t !== "int" && t !== "long" && t !== "char")) return this.err("CS0023", "Impossible d'appliquer l'opérateur '" + e.op + "' à un opérande de type '" + t + "'", e.j);
+      if (t === "char") t = "int";
+      if (e.op === "+") g = function (v) { return v; };
+      else if (e.op === "~") g = function (v) { return ~v; };
+      else g = t === "int" ? function (v) { return (-v) | 0; } : t === "decimal" ? function (v) { return new Dec(-v.m, v.s); } : function (v) { return -v; };
+      return { t: t, f: function (fr) { return g(f(fr)); }, cst: x.cst === undefined ? undefined : g(x.cst) };
+    },
+    exBinaire: function (e) {
+      var op = e.op, a, b;
+      if (op === "&&" || op === "||") { var c = this.condition(e); this.fl = joindre(c.vrai, c.faux); return { t: "bool", f: c.f, cst: c.cst }; }
+      a = this.ex(e.g);
+      if (op === "??") {
+        var av = copieE(this.fl); b = this.ex(e.d, a.t); this.fl = av;
+        if (a.t !== "erreur" && a.t !== "string" && !estTab(a.t) && !(REG && estRef(a.t))) return this.err("CS0019", "Impossible d'appliquer l'opérateur '??' à des opérandes de type '" + a.t + "' et '" + b.t + "'", e.j);
+        var a0 = a.f, b0 = this.vers(b, a.t, e.d).f; return { t: a.t, f: function (fr) { var v = a0(fr); return v === null ? b0(fr) : v; } };
+      }
+      b = this.ex(e.d); this.n("op:" + op);
+      return this.binaire(op, a, b, e.j);
+    },
+    binaire: function (op, a, b, j) {
+      var ta = a.t, tb = b.t, fa = a.f, fb = b.f, r, self = this, cmp = /^(==|!=|<|>|<=|>=)$/.test(op), csts = a.cst !== undefined && b.cst !== undefined;
+      if (ta === "erreur" || tb === "erreur") return { t: cmp ? "bool" : "erreur", f: RIEN };
+      function refus(conseil) { return self.err("CS0019", "Impossible d'appliquer l'opérateur '" + op + "' aux opérandes de type '" + ta + "' et '" + tb + "'", j, conseil); }
+      if (ta === "void" || tb === "void") return refus("Une méthode void ne renvoie rien : on ne peut pas l'utiliser dans un calcul ou un texte.");
+      if (op === "+" && (ta === "string" || tb === "string")) {
+        var sa = texteDe(ta), sb = texteDe(tb); this.n("concat");
+        return { t: "string", f: function (fr) { return sa(fa(fr)) + sb(fb(fr)); }, cst: csts ? sa(a.cst) + sb(b.cst) : undefined };
+      }
+      if (cmp) this.n("comparaison");
+      if (numerique(ta) && numerique(tb)) {
+        var t = ta === "decimal" || tb === "decimal" ? "decimal" : ta === "double" || tb === "double" ? "double" : ta === "float" || tb === "float" ? "float" : ta === "long" || tb === "long" ? "long" : "int";
+        if (t === "decimal" && /^(double|float)$/.test(ta === "decimal" ? tb : ta)) return refus("decimal et double ne se mélangent pas : ajoute m aux nombres (2.5m) ou convertis avec (decimal).");
+        if (op === "<<" || op === ">>") {
+          if (tb !== "int" || (ta !== "int" && ta !== "long")) return refus("");
+          if (ta === "int") return { t: ta, f: op === "<<" ? function (fr) { return fa(fr) << fb(fr); } : function (fr) { return fa(fr) >> fb(fr); } };
+          return { t: ta, f: function (fr) { var v = fa(fr), n = BigInt(fb(fr) & 63); return op === "<<" ? BigInt.asIntN(64, v << n) : v >> n; } };
+        }
+        if (/^[&|^]$/.test(op) && t !== "int" && t !== "long") return refus(op === "^" ? "En C#, ^ n'est pas la puissance : utilise Math.Pow(x, 2)." : "");
+        var ca = convertisseur(ta, t), cb = convertisseur(tb, t), ga = ca ? function (fr) { return ca(fa(fr)); } : fa, gb = cb ? function (fr) { return cb(fb(fr)); } : fb, g = cmp ? comparateur(op, t) : arith(op, t);
+        r = { t: cmp ? "bool" : t, f: function (fr) { return g(ga(fr), gb(fr)); } };
+        if (t === "int") { // chemins rapides
+          if (op === "+") r.f = function (fr) { return (ga(fr) + gb(fr)) | 0; }; else if (op === "-") r.f = function (fr) { return (ga(fr) - gb(fr)) | 0; };
+          else if (op === "<") r.f = function (fr) { return ga(fr) < gb(fr); }; else if (op === "==") r.f = function (fr) { return ga(fr) === gb(fr); };
+        }
+        if ((op === "/" || op === "%") && t !== "double" && t !== "float" && b.cst !== undefined && texteDe(tb)(b.cst).replace(/[0,]/g, "") === "" && tb !== "char") return this.err("CS0020", "Division par la constante zéro", j, "");
+        if (csts) { try { r.cst = g(ca ? ca(a.cst) : a.cst, cb ? cb(b.cst) : b.cst); } catch (x) { /* débordement de decimal : signalé à l'exécution */ } }
+        return r;
+      }
+      if (REG && ta === tb && cmp && estEnum(ta)) { var ge = comparateur(op, "int"); return { t: "bool", f: function (fr) { return ge(fa(fr), fb(fr)); } }; }
+      if (op === "==" || op === "!=") {
+        if (implicite(ta, tb) >= 0 || implicite(tb, ta) >= 0) {
+          var eg = op === "=="; return { t: "bool", f: eg ? function (fr) { return fa(fr) === fb(fr); } : function (fr) { return fa(fr) !== fb(fr); }, cst: csts ? (a.cst === b.cst) === eg : undefined };
+        }
+        var s = ta === "string" || tb === "string", ch = ta === "char" || tb === "char";
+        return refus(s && ch ? "Compare un char avec un char ('A') et un string avec un string (\"A\")." : s ? "Un texte ne se compare pas à un nombre : convertis-le d'abord avec int.Parse(…)." : ta === "bool" || tb === "bool" ? "Une comparaison à trois (a == b == c) s'écrit en deux : a == b && b == c." : "");
+      }
+      if (ta === "bool" && tb === "bool" && /^[&|^]$/.test(op)) return { t: "bool", f: function (fr) { var x = fa(fr), y = fb(fr); return op === "&" ? x && y : op === "|" ? x || y : x !== y; } };
+      if ((ta === "bool" || tb === "bool") && cmp) return refus("Une double comparaison comme 0 < x < 10 s'écrit en deux morceaux : 0 < x && x < 10.");
+      if (ta === "string" || tb === "string") return refus(cmp ? "< et > ne marchent pas sur les textes : utilise string.Compare(a, b), ou convertis en nombre avec int.Parse(…)." : "Un texte n'est pas un nombre : convertis-le avec int.Parse(…) ou double.Parse(…).");
+      return refus("");
+    },
+    // --- cibles d'assignation : { t, ecrire(fr, v), modifier(fr, g, avant) } ; « lit » : la valeur actuelle est lue aussi (+=, ++, ref)
+    cibleDe: function (e, lit) {
+      while (e.k === "paren") e = e.e;
+      var m = this.m;
+      if (e.k === "nom") {
+        var r = this.chercher(e.nom); if (!r) return this.nomInconnu(e);
+        if (r.membre) return this.accesImplicite(r.v, e.j, lit, true);
+        var v = r.v, c = v.case, prof = r.prof;
+        if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
+        if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
+        if (lit || (prof === -1 && !v.stat)) { var lu = this.exNom(e); if (lu.t === "erreur") return lu; }
+        v.assigne = true; if (prof === 0) this.fl.s.add(v.id);
+        if (prof === -1) return { t: v.t, ecrire: function (fr, x) { m.champs[c] = x; }, modifier: function (fr, g, avant) { var a = m.champs[c], n = g(a); m.champs[c] = n; return avant ? n : a; } };
+        var cadre = function (fr) { for (var i = 0; i < prof; i++) fr = fr.p; return fr.v; };
+        if (v.ref) return { t: v.t, ecrire: function (fr, x) { cadre(fr)[c].ecrire(x); }, modifier: function (fr, g, avant) { var o = cadre(fr)[c], a = o.lire(), n = g(a); o.ecrire(n); return avant ? n : a; } };
+        return { t: v.t, ecrire: prof === 0 ? function (fr, x) { fr.v[c] = x; } : function (fr, x) { cadre(fr)[c] = x; }, modifier: function (fr, g, avant) { var k = cadre(fr), a = k[c], n = g(a); k[c] = n; return avant ? n : a; } };
+      }
+      if (e.k === "index") { var x = this.exIndex(e); if (x.t !== "erreur" && !x.ecrire) return this.err("CS0200", "Impossible d'assigner à 'string.this[int]' : cet indexeur est en lecture seule", e.j, "On ne peut pas changer une lettre d'un texte : construis un nouveau texte."); return x; }
+      if (e.k === "membre") {
+        if (e.o.k === "nom" && e.o.nom === "Console") {
+          if (e.nom === "ForegroundColor" || e.nom === "BackgroundColor") { var avant = e.nom === "ForegroundColor"; this.n("couleur"); return { t: "ConsoleColor", ecrire: function (fr, z) { if (avant) m.coul = z; else m.fond = z; }, modifier: RIEN }; }
+          if (e.nom === "Title") return { t: "string", ecrire: RIEN, modifier: RIEN };
+          if (e.nom === "CursorVisible") return { t: "bool", ecrire: RIEN, modifier: RIEN };
+        }
+        if (e.o.k === "nom" && !this.chercher(e.o.nom) && this.classes[e.o.nom] && this.classes[e.o.nom].champs[e.nom]) return this.dansClasse(this.classes[e.o.nom], function () { return this.cibleDe({ k: "nom", nom: e.nom, j: e.j }, lit); });
+        if (this.m.objets) { var am = this.accesPoint(e, lit, true); if (am) return am; }
+        var o = this.exMembre(e); if (o.t === "erreur") return o;
+        return this.err("CS0200", "Impossible d'assigner à la propriété '" + e.nom + "' : elle est en lecture seule", e.j, e.nom === "Length" ? "La taille d'un tableau ne change pas : crée un nouveau tableau plus grand." : "");
+      }
+      this.ex(e);
+      return this.err("CS0131", "La partie gauche d'une assignation doit être une variable, une propriété ou un indexeur", e.j, "À gauche du =, il faut le nom de la variable qui reçoit la valeur ; le calcul se place à droite.");
+    },
+    typeCible: function (e) { // type attendu à droite d'une assignation (pour new() et les listes de valeurs)
+      while (e.k === "paren") e = e.e;
+      if (e.k === "nom") { var r = this.chercher(e.nom); return r ? r.v.t : null; }
+      if (e.k === "index") { var t = this.typeCible(e.o); return t && estTab(t) ? elem(t) : t && generique(t) ? generique(t).a.slice(-1)[0] : null; }
+      if (e.k === "membre" && this.m.objets) return this.typeMembre(e);
+      return null;
+    },
+    exAffect: function (e) {
+      if (e.op === "=") {
+        if (e.g.k === "nom" && e.g.nom === "_" && !this.chercher("_")) return this.ex(e.d);
+        var d = this.ex(e.d, this.typeCible(e.g)), c = this.cibleDe(e.g, false);
+        if (c.t === "erreur") return c;
+        var df = this.vers(d, c.t, e.d).f, ec = c.ecrire, prep = c.preparer;
+        if (prep) return { t: c.t, f: function (fr) { var p = prep(fr), v = df(fr); p(v); return v; } };
+        return { t: c.t, f: function (fr) { var v = df(fr); ec(fr, v); return v; } };
+      }
+      var op = e.op.slice(0, -1), g = this.cibleDe(e.g, true), dr = this.ex(e.d); if (g.t === "erreur") return g;
+      this.n(e.op);
+      if (op === "??") { var nd = this.vers(dr, g.t, e.d).f; return { t: g.t, f: function (fr) { return g.modifier(fr, function (a) { return a === null ? nd(fr) : a; }, true); } }; }
+      var pile = [], res = this.binaire(op, { t: g.t, f: function () { return pile[pile.length - 1]; } }, dr, e.j), conv = null, rf = res.f;
+      if (res.t === "erreur") return res;
+      if (res.t !== g.t) {
+        if (implicite(res.t, g.t) < 0 && !(numerique(res.t) && numerique(g.t) && implicite(dr.t, g.t) >= 0)) return this.vers(res, g.t, { j: e.j });
+        conv = convertisseur(res.t, g.t);
+      }
+      return { t: g.t, f: function (fr) { return g.modifier(fr, function (a) { pile.push(a); var x = rf(fr); pile.pop(); return conv ? conv(x) : x; }, true); } };
+    },
+    exIndex: function (e) {
+      var self = this, o = this.ex(e.o), of = o.f, n = e.i.length, m = this.m;
+      var idx = e.i.map(function (a) {
+        if (!a.e) return { f: RIEN };
+        var fin = a.e.k === "depuisFin", x = self.ex(fin ? a.e.e : a.e), f = x.f;
+        if (x.t === "long") return { f: function (fr) { return Number(f(fr)); }, fin: fin };
+        if (self.m.objets && /^Dictionary</.test(o.t)) { var tk = generique(o.t).a[0]; if (x.t !== "erreur" && implicite(x.t, tk) < 0) { self.err("CS1503", "Argument 1 : conversion impossible de '" + x.t + "' en '" + tk + "'", a.e.j, "Les clés de ce dictionnaire sont de type " + tk + "."); return { f: RIEN }; } return { f: self.vers(x, tk, a.e).f }; }
+        return { f: self.vers(x, "int", a.e).f, fin: fin };
+      });
+      if (o.t === "erreur") return o;
+      if (o.t === "string") {
+        if (n !== 1) return this.err("CS1501", "Un texte n'a qu'un seul indice", e.j);
+        var i0 = idx[0]; this.n("index-texte");
+        return { t: "char", f: function (fr) { var s = of(fr), i = i0.f(fr); if (s === null) throw nulRef(); if (i0.fin) i = s.length - i; if (i < 0 || i >= s.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du texte.", "Indice " + i + " demandé, mais " + (s.length ? "les indices vont de 0 à " + (s.length - 1) : "le texte est vide") + "."); return s.charCodeAt(i); } };
+      }
+      if (this.m.objets && generique(o.t)) return this.exIndexSuite(o, e, idx[0]);
+      if (!estTab(o.t)) return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Seuls les tableaux et les textes ont des cases numérotées.");
+      var r = rang(o.t);
+      if (r !== n) return this.err("CS0022", "Nombre d'index incorrects dans [], " + r + " attendu(s)", e.j, r === 2 ? "Ce tableau a deux dimensions : t[ligne, colonne]." : r === 1 ? "Ce tableau n'a qu'une dimension : t[i]." : "");
+      this.n("index" + r);
+      function tab(fr) { var t = of(fr); if (t === null || t === undefined) throw nulRef(); return t; }
+      function place(t, vals) { for (var q = 0, p = 0; q < r; q++) { var i = idx[q].fin ? t.d[q] - vals[q] : vals[q]; if (i < 0 || i >= t.d[q]) throw horsLimites(i, t, q); p = p * t.d[q] + i; } return p; }
+      function indices(fr) { return idx.map(function (x) { return x.f(fr); }); }
+      var a0 = idx[0].f, b0 = idx[1] && idx[1].f, loc = function (t, fr) { return place(t, indices(fr)); };
+      if (r === 1 && !idx[0].fin) loc = function (t, fr) { var i = a0(fr); if (i < 0 || i >= t.a.length) throw horsLimites(i, t, 0); return i; };
+      if (r === 2) loc = function (t, fr) { var i = a0(fr), k = b0(fr); if (i < 0 || i >= t.d[0]) throw horsLimites(i, t, 0); if (k < 0 || k >= t.d[1]) throw horsLimites(k, t, 1); return i * t.d[1] + k; };
+      return { t: elem(o.t),
+        f: function (fr) { var t = tab(fr); return t.a[loc(t, fr)]; },
+        ecrire: function (fr, v) { var t = tab(fr); t.a[loc(t, fr)] = v; },
+        preparer: function (fr) { var t = tab(fr), vals = indices(fr), l = m.l; return function (v) { m.l = l; t.a[place(t, vals)] = v; }; },
+        modifier: function (fr, g, avant) { var t = tab(fr), p = loc(t, fr), x = t.a[p], n2 = g(x); t.a[p] = n2; return avant ? n2 : x; } };
+    },
+    exNouveau: function (e, cible) {
+      var self = this, m = this.m, t = e.t;
+      if (e.deduit) {
+        var te = null; e.init.els.forEach(function (x) { var y = self.ex(x); if (y.t === "erreur") te = "erreur"; else if (!te || implicite(te, y.t) > 0) te = y.t; });
+        return this.initTableau(e.init, tabDe(te || "erreur"), null);
+      }
+      if (!t) { t = cible; if (t !== "Random" && !(this.m.objets && t && (REG.types[t] || generique(t)))) return this.err("CS8754", "Il n'existe pas de type cible pour 'new()'", e.j, "Écris le type : new Random()."); }
+      if (this.m.objets && !estTab(t) && (REG.types[t] || generique(t) || t === "object")) return this.nouvelObjet(t, e);
+      if (estTab(t)) {
+        this.n(rang(t) > 1 ? "new-tableau2d" : "new-tableau");
+        var dims = e.dims ? e.dims.map(function (x) { return self.vers(self.ex(x), "int", x); }) : null;
+        if (e.init) return this.initTableau(e.init, t, dims);
+        var el = elem(t), def = valeurDefaut(el);
+        return { t: t, f: function (fr) {
+          var n = 1, d = dims.map(function (x) { var k = x.f(fr); if (k < 0) throw new ExceptionCs("OverflowException", "L'opération arithmétique a provoqué un dépassement de capacité.", "La taille d'un tableau ne peut pas être négative (" + k + ")."); n *= k; return k; });
+          if (n > 5000000) throw new ExceptionCs("OutOfMemoryException", "Mémoire insuffisante.", "Ce tableau est bien trop grand.");
+          m.pas += n / 50; return new Tableau(el, d, new Array(n).fill(def));
+        } };
+      }
+      var args = e.args.map(function (a) { return a.e ? self.ex(a.e) : { t: "erreur", f: RIEN }; }), n0 = e.args[0] && e.args[0].e;
+      if (t === "Random") { this.n("Random"); var gr = args[0] ? this.vers(args[0], "int", n0).f : null; return { t: "Random", f: function (fr) { return m.nouveauRandom(gr ? gr(fr) : null); } }; }
+      if (/^Argument.*Exception$/.test(t) && args.length && this.m.objets) return this.exceptionArgument(t, args);
+      if (/Exception$/.test(t)) { var msg = args[0] ? this.vers(args[0], "string", n0).f : function () { return "Une exception de type '" + t + "' a été levée."; }; return { t: "Exception", f: function (fr) { return new ExceptionCs(t, msg(fr)); } }; }
+      return this.err("CS1729", "'" + t + "' ne contient pas de constructeur utilisable ici", e.j, "Pour une variable simple, écris juste la valeur : " + t + " x = …;");
+    },
+    initTableau: function (e, t, dims) {
+      var self = this, r = rang(t), el = elem(t), plats = [], forme = [];
+      (function visiter(n, niv) {
+        if (forme[niv] === undefined) forme[niv] = n.els.length;
+        else if (forme[niv] !== n.els.length) self.err("CS0847", "Un initialiseur de tableau d'une longueur de '" + forme[niv] + "' est attendu", n.j, "Toutes les lignes d'un tableau à deux dimensions ont le même nombre de colonnes.");
+        n.els.forEach(function (x) {
+          if (niv < r - 1) { if (x.k !== "init") self.err("CS0846", "Un initialiseur de tableau imbriqué est attendu", x.j, "Chaque ligne d'un tableau à deux dimensions s'écrit entre accolades : { { 1, 2 }, { 3, 4 } }."); else visiter(x, niv + 1); }
+          else if (x.k === "init" && !estTab(el)) self.err("CS0623", "Les initialiseurs de tableau imbriqués ne conviennent pas à un tableau de type '" + t + "'", x.j, "Pour un tableau à deux dimensions, le type est " + el + "[,].");
+          else plats.push(self.vers(self.ex(x, el), el, x).f);
+        });
+      })(e, 0);
+      while (forme.length < r) forme.push(0);
+      if (dims) dims.forEach(function (d, i) {
+        if (d.t === "erreur") return;
+        if (d.cst === undefined) self.err("CS0150", "Une valeur constante est attendue", e.j, "Avec une liste de valeurs, laisse les crochets vides.");
+        else if (d.cst !== forme[i]) self.err("CS0847", "Un initialiseur de tableau d'une longueur de '" + d.cst + "' est attendu", e.j, "Tu annonces " + d.cst + " case(s) mais tu donnes " + forme[i] + " valeur(s).");
+      });
+      return { t: t, f: function (fr) { return new Tableau(el, forme.slice(), plats.map(function (f) { return f(fr); })); } };
+    },
+
+    // ---------------------------------------------------------------- membres et appels
+    /** Objet à gauche du point : enlève « System. » ; rend le nom d'une classe connue ou null. */
+    classeDe: function (o) {
+      while (o.k === "membre" && o.o.k === "nom" && o.o.nom === "System") o = { k: "nom", nom: o.nom, j: o.j };
+      return o.k === "nom" && !this.chercher(o.nom) ? ALIAS[o.nom] || o.nom : null;
+    },
+    exMembre: function (e) {
+      var nom = e.nom, m = this.m;
+      if (m.objets) { var am = this.accesPoint(e, true, false); if (am) return am; }
+      var cl = this.classeDe(e.o);
+      if (cl && this.classes[cl]) {
+        if (this.classes[cl].champs[nom]) return this.dansClasse(this.classes[cl], function () { return this.exNom({ k: "nom", nom: nom, j: e.j }); });
+        return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j);
+      }
+      if (cl && STATIQUES[cl]) {
+        var s = STATIQUES[cl], props = s.props || {}, pr;
+        if (cl === "ConsoleColor") {
+          if (COULEURS.indexOf(nom) >= 0) return { t: "ConsoleColor", f: function () { return nom; } };
+          pr = proche(nom, COULEURS); return this.err("CS0117", "'ConsoleColor' ne contient pas de définition pour '" + nom + "'", e.j, pr ? "Voulais-tu écrire « " + pr + " » ?" : "Couleurs : " + COULEURS.join(", ") + ".");
+        }
+        if (possede(props, nom)) { this.n("lit:" + cl + "." + nom); var pf = props[nom][1]; return { t: props[nom][0], f: function () { return pf(m); }, cst: props[nom][2] ? pf(m) : undefined }; }
+        if (possede(s.m, nom)) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + cl + "." + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : " + cl + "." + nom + "(…).");
+        pr = proche(nom, Object.keys(s.m).concat(Object.keys(props)));
+        return this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", e.j, pr ? "Voulais-tu écrire « " + pr + " » ?" + (pr.toLowerCase() === nom.toLowerCase() ? " Les majuscules comptent." : "") : "");
+      }
+      var x = this.ex(e.o), f = x.f, t = x.t; if (t === "erreur") return x;
+      if (nom === "Length" && (t === "string" || estTab(t))) { this.n("Length"); return { t: "int", f: function (fr) { var v = f(fr); if (v === null || v === undefined) throw nulRef(); return t === "string" ? v.length : v.a.length; } }; }
+      if (nom === "Rank" && estTab(t)) return { t: "int", f: function () { return rang(t); } };
+      if (nom === "Message" && t === "Exception") return { t: "string", f: function (fr) { return f(fr).message; } };
+      if (nom === "KeyChar" && t === "ConsoleKeyInfo") return { t: "char", f: function (fr) { return f(fr).charCodeAt(0); } };
+      var meths = estTab(t) ? { GetLength: 1 } : INSTANCE[t] || {};
+      if (possede(meths, nom) || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses : ." + nom + "().");
+      return this.membreInconnu(t, nom, e.j);
+    },
+    membreInconnu: function (t, nom, j) {
+      if (REG && !estTab(t) && (REG.types[t] || generique(t))) return this.membreObjetInconnu(t, nom, j);
+      var tab = estTab(t), dispo = tab ? ["Length", "GetLength", "Rank", "Clone"] : (t === "string" ? ["Length"] : []).concat(Object.keys(INSTANCE[t] || {}), "ToString"), p = proche(nom, dispo), conseil;
+      if (/^(count|length|lenght|size|taille)$/i.test(nom) && (tab || t === "string")) conseil = "La taille s'écrit .Length.";
+      else if (tab && /^(Sum|Average|Max|Min|ToList|ToArray|Where|Select|OrderBy|Reverse|First|Last|Any|All|Distinct|Contains)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
+      else conseil = p ? "Voulais-tu écrire « " + p + " » ?" : "";
+      return this.err("CS1061", "'" + t + "' ne contient pas de définition pour '" + nom + "'", j, conseil);
+    },
+    /** Évalue les arguments : [{ t, f, cst, mode, cible, node, j, nom }] ; t = "?" : type décidé par la méthode appelée. */
+    lireArgs: function (args) {
+      var self = this;
+      return args.map(function (a) {
+        var r = { t: "?", f: RIEN, mode: a.mode, node: a.e, j: a.j, nom: a.nom };
+        if (a.decl) { // out int x, out _
+          if (a.decl.t !== "var") r.t = a.decl.t;
+          if (a.decl.nom === "_") { r.cible = { ecrire: RIEN }; return r; }
+          var v = self.declarer(a.decl.nom, r.t, a.decl.j), c = v.case; v.assigne = v.lu = true; self.fl.s.add(v.id);
+          r.aFixer = v; r.cible = { ecrire: function (fr, x) { fr.v[c] = x; }, lire: function (fr) { return fr.v[c]; } }; return r;
+        }
+        if (a.mode) {
+          if (a.e.k === "nom" && a.e.nom === "_" && !self.chercher("_")) { r.cible = { ecrire: RIEN }; return r; }
+          var ci = self.cibleDe(a.e, a.mode === "ref"); r.t = ci.t; if (ci.t === "erreur") return r;
+          if (ci.prop) { self.err("CS0206", "Une propriété ne peut pas être passée en tant que paramètre de sortie ou de référence", a.j, "Range d'abord la valeur dans une variable."); r.t = "erreur"; return r; }
+          var lec = a.e.k === "index" ? ci.f : self.ex(a.e).f; r.cible = { ecrire: ci.ecrire, lire: lec }; return r;
+        }
+        if (a.e.k === "init" || (a.e.k === "nouveau" && !a.e.t && !a.e.deduit)) { /* le type dépend de la méthode choisie */ r.differe = true; return r; }
+        var x = self.ex(a.e); r.t = x.t; r.f = x.f; r.cst = x.cst; return r;
+      });
+    },
+    exAppel: function (e) {
+      var f = e.f, nom, args;
+      while (f.k === "paren") f = f.e;
+      if (f.k === "nom") {
+        nom = f.nom; var loc = this.methodesDe(nom); args = this.lireArgs(e.args);
+        if (loc) return this.appelUtilisateur(loc.l, args, e, loc.prof);
+        if (this.chercher(nom)) return this.err("CS0149", "Nom de méthode attendu : '" + nom + "' est une variable", f.j, "Pour lire une case, utilise des crochets : " + nom + "[0].");
+        var p = proche(nom, this.noms("m"));
+        return this.err("CS0103", "Le nom '" + nom + "' n'existe pas dans le contexte actuel", f.j, possede(DEBUT_OUBLIE, nom) ? "Il manque le début : " + DEBUT_OUBLIE[nom] + "." : p ? "Voulais-tu écrire « " + p + " » ?" : "Aucune méthode ne porte ce nom : écris-la, ou vérifie l'orthographe.");
+      }
+      if (f.k !== "membre") { this.ex(f); return this.err("CS0149", "Nom de méthode attendu", e.j, "Pour multiplier, écris le signe * : 2 * (a + b)."); }
+      if (this.m.objets) { var ao = this.appelObjet(e, f); if (ao) return ao; }
+      nom = f.nom; var o = f.o, cl = this.classeDe(o);
+      if (o.k === "membre" && o.nom === "Shared" && this.classeDe(o.o) === "Random") { o = { k: "nouveau", t: "Random", args: [], j: o.j }; cl = null; }
+      args = this.lireArgs(e.args);
+      if (cl && this.classes[cl]) { var mu = this.classes[cl].methodes[nom]; return mu ? this.appelUtilisateur(mu, args, e, -1) : this.err("CS0117", "'" + cl + "' ne contient pas de définition pour '" + nom + "'", f.j); }
+      if (cl && STATIQUES[cl]) {
+        if (!possede(STATIQUES[cl].m, nom)) return this.exMembre(f);
+        this.n("appel:" + cl + "." + nom);
+        var spec = STATIQUES[cl].m[nom];
+        return typeof spec === "function" ? spec.call(this, args, f) : this.appelNatif(cl + "." + nom, spec, args, e, null);
+      }
+      if (cl && (HORS_PROGRAMME[cl] || /^(File|DateTime|Regex|Enumerable|Stopwatch|Task)$/.test(cl))) return this.err("ATELIER", "« " + cl + " » n'est pas disponible dans cet atelier", o.j);
+      var x = this.ex(o), xf = x.f, t = x.t; if (t === "erreur") return x;
+      if (t === "void") return this.err("CS0023", "Impossible d'appliquer l'opérateur '.' à un opérande de type 'void'", f.j, "Cette méthode ne renvoie rien (void).");
+      if (nom === "ToString") { this.n("appel:ToString"); var ft = args[0] ? this.vers(args[0], "string", args[0].node).f : null, tx = texteDe(t); return { t: "string", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(); return ft ? formater(y, t, ft(fr)) : tx(y); } }; }
+      if (nom === "Equals" && args.length === 1) return this.binaire("==", x, args[0], f.j);
+      if (estTab(t)) {
+        if (nom === "GetLength") {
+          this.n("GetLength"); if (args.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode 'GetLength' n'accepte " + args.length + " argument(s)", f.j, "GetLength(0) : nombre de lignes ; GetLength(1) : nombre de colonnes.");
+          var g = this.vers(args[0], "int", args[0].node).f;
+          return { t: "int", f: function (fr) { var y = xf(fr), d = g(fr); if (!y) throw nulRef(); if (d < 0 || d >= y.d.length) throw new ExceptionCs("IndexOutOfRangeException", "L'index se trouve en dehors des limites du tableau.", "GetLength(0) : lignes ; GetLength(1) : colonnes. Un tableau à une dimension n'a que GetLength(0)."); return y.d[d]; } };
+        }
+        if (nom === "Clone") return { t: t, f: function (fr) { var y = xf(fr); if (!y) throw nulRef(); return new Tableau(y.el, y.d, y.a.slice()); } };
+        return this.membreInconnu(t, nom, f.j);
+      }
+      if (!INSTANCE[t] || !possede(INSTANCE[t], nom)) return this.membreInconnu(t, nom, f.j);
+      this.n("appel:" + t + "." + nom);
+      return this.appelNatif(t + "." + nom, INSTANCE[t][nom], args, e, xf);
+    },
+    /** Choisit la surcharge parmi [{ p: [types], modes?, min?, noms? }], ou signale l'erreur et rend null. */
+    choisir: function (nomAff, cands, args, j, ctor) {
+      var meilleur = null, mc = 1e9, court = nomAff.replace(/\(.*$/, "").split(".").pop();
+      function bonNombre(c) { return args.length <= c.p.length && args.length >= (c.min === undefined ? c.p.length : c.min); }
+      cands.filter(bonNombre).forEach(function (c) {
+        for (var i = 0, cout = 0; i < args.length; i++) {
+          var a = args[i], mode = c.modes ? c.modes[i] || "" : ""; if ((a.mode || "") !== mode) return;
+          if (a.t === "?") { cout += 0.5; continue; }
+          var k = mode ? (a.t === c.p[i] || a.t === "erreur" ? 0 : -1) : implicite(a.t, c.p[i]); if (k < 0) return; cout += k;
+        }
+        if (cout < mc) { mc = cout; meilleur = c; }
+      });
+      if (meilleur || args.some(function (a) { return a.t === "erreur"; })) return meilleur;
+      var c0 = cands[0], bon = cands.filter(bonNombre)[0];
+      if (!bon) {
+        if (cands.length === 1 && args.length < c0.p.length && c0.noms) this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + c0.noms[args.length] + "' de '" + nomAff + "'", j, "Cette méthode attend " + c0.p.length + " valeur(s) : " + c0.p.map(function (t, i) { return t + " " + c0.noms[i]; }).join(", ") + ".");
+        else if (ctor) this.err("CS1729", "'" + court + "' ne contient pas de constructeur qui accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, "Constructeurs disponibles : " + cands.map(function (c) { return court + "(" + c.p.map(function (t, i) { return t + " " + c.noms[i]; }).join(", ") + ")"; }).join(" ; ") + ".");
+        else this.err("CS1501", "Aucune surcharge pour la méthode '" + court + "' n'accepte " + args.length + " argument" + (args.length > 1 ? "s" : ""), j, cands.length > 1 ? "" : c0.p.length ? "Elle attend " + c0.p.length + " valeur(s)." : "Cette méthode ne reçoit rien : laisse les parenthèses vides.");
+        return null;
+      }
+      for (var i = 0; i < args.length; i++) {
+        var mo = bon.modes ? bon.modes[i] || "" : "", a = args[i], v = bon.p[i];
+        if ((a.mode || "") !== mo) { this.err(mo ? "CS1620" : "CS1615", mo ? "L'argument " + (i + 1) + " doit être passé avec le mot clé '" + mo + "'" : "L'argument " + (i + 1) + " ne peut pas être passé avec le mot clé '" + a.mode + "'", a.j); return null; }
+        if (a.t !== "?" && (mo ? a.t !== v : implicite(a.t, v) < 0)) {
+          this.err("CS1503", "Argument " + (i + 1) + " : conversion impossible de '" + a.t + "' en '" + v + "'", a.j, a.t === "string" && numerique(v) ? "Convertis le texte avec " + v + ".Parse(…)." : a.t === "void" ? "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne." : estTab(v) && !estTab(a.t) ? "Il faut donner le tableau entier, sans crochets." : estTab(a.t) && !estTab(v) ? "Donne une seule case : " + ((a.node && a.node.nom) || "t") + "[i]." : ""); return null;
+        }
+      }
+      this.err("CS1503", "Les arguments ne conviennent à aucune version de '" + court + "'", j); return null;
+    },
+    finirArg: function (a, t) { // argument → fonction de valeur convertie au type t
+      if (a.aFixer && a.aFixer.t === "?") a.aFixer.t = t;
+      if (a.mode) return RIEN;
+      return this.vers(a.differe ? this.ex(a.node, t) : a, t, a.node).f;
+    },
+    appelNatif: function (nomAff, cands, args, e, of) {
+      var self = this, m = this.m, c = this.choisir(nomAff, cands, args, e.f.j || e.j);
+      if (!c) { args.forEach(function (a, i) { if (a.aFixer && a.aFixer.t === "?") a.aFixer.t = cands[0].p[i] || "erreur"; }); return { t: cands.every(function (x) { return x.r === cands[0].r; }) ? cands[0].r : "erreur", f: RIEN }; }
+      var fs = args.map(function (a, i) { return self.finirArg(a, c.p[i]); }), fn = c.f, der = args[args.length - 1], sortie = der && der.mode ? der.cible : null;
+      return { t: c.r, f: function (fr) {
+        var v = [], o; if (of) { o = of(fr); if (o === null || o === undefined) throw nulRef(); v.push(o); }
+        for (var i = 0; i < fs.length; i++) v.push(fs[i](fr));
+        if (sortie) v[v.length - 1] = function (x) { sortie.ecrire(fr, x); };
+        return fn.apply(m, v);
+      } };
+    },
+    /** cible (objets) : { f: fr → objet (absent = objet en cours ou static), sup: appel base.X, ctor } */
+    appelUtilisateur: function (liste, args, e, prof, cible) {
+      var self = this, m = this.m, j = e.f.j || e.j, ps = liste[0].params;
+      this.n("appel:" + liste[0].nom); this.n("appel-methode");
+      if (this.ctx.meth && liste.indexOf(this.ctx.meth) >= 0) this.n("recursion");
+      if (args.some(function (a) { return a.nom; })) { // arguments nommés : remis dans l'ordre des paramètres
+        var range = [], faux = false;
+        args.forEach(function (a, i) { if (!a.nom) { range[i] = a; return; } var k = ps.findIndex(function (p) { return p.nom === a.nom; }); if (k < 0) { faux = true; self.err("CS1739", "La méthode '" + liste[0].nom + "' n'a pas de paramètre nommé '" + a.nom + "'", a.j); } else range[k] = a; });
+        for (var q = 0; q < range.length && !faux; q++) if (!range[q]) { if (ps[q].valDef) range[q] = { t: ps[q].t, f: ps[q].valDef, mode: "" }; else { faux = true; this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + ps[q].nom + "'", j); } }
+        if (faux) return { t: "erreur", f: RIEN };
+        args = range;
+      }
+      var c = this.choisir(this.signature(liste[0]), liste.map(function (x) { return { x: x, ctor: x.ctor, p: x.params.map(function (p) { return p.t; }), modes: x.params.map(function (p) { return p.mode; }), noms: x.params.map(function (p) { return p.nom; }), min: x.params.filter(function (p) { return !p.valDef; }).length }; }), args, j, liste[0].ctor);
+      if (!c) return { t: liste.length === 1 && liste[0].t !== "void" ? liste[0].t : "erreur", f: RIEN };
+      var x = c.x, versObjet = null;
+      if (this.m.objets && x.cl) { versObjet = this.recepteur(x, j, cible); if (versObjet === false) return { t: x.t, f: RIEN }; }
+      else if (!x.stat && x.cl) this.err("CS0120", "Une référence d'objet est requise pour la méthode non statique '" + this.signature(x) + "'", j, "Ajoute le mot static devant la déclaration de " + x.nom + ".");
+      var fs = x.params.map(function (p, i) { return args[i] ? self.finirArg(args[i], p.t) : p.valDef; }), nb = fs.length, refs = x.params.map(function (p, i) { return p.mode && args[i] ? args[i].cible : null; });
+      if (versObjet) return { t: x.t, f: function (fr) {
+        var o = versObjet.f(fr), v = new Array(nb); for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
+        if (o === null || o === undefined) throw nulRef(true);
+        return m.appeler(versObjet.slot && o.c.vt[versObjet.slot] || x, v, null, o);
+      } };
+      return { t: x.t, f: function (fr) {
+        var v = new Array(nb), p = null, k; for (var i = 0; i < nb; i++) v[i] = refs[i] ? refDe(refs[i], fr) : fs[i](fr);
+        if (prof >= 0) for (p = fr, k = 0; k < prof; k++) p = p.p;
+        return m.appeler(x, v, p);
+      } };
+    },
+  };
+  function refDe(cible, fr) { return { lire: function () { return cible.lire ? cible.lire(fr) : undefined; }, ecrire: function (v) { cible.ecrire(fr, v); } }; }
+  function aligner(s, n) { return n > 0 ? s.padStart(n) : n < 0 ? s.padEnd(-n) : s; }
+  var DEBUT_OUBLIE = { WriteLine: "Console.WriteLine(…)", Write: "Console.Write(…)", ReadLine: "Console.ReadLine()", print: "Console.WriteLine(…)", printf: "Console.WriteLine(…)", input: "Console.ReadLine()", Sqrt: "Math.Sqrt(…)", Pow: "Math.Pow(…)", Parse: "int.Parse(…)", Sort: "Array.Sort(…)" };
+
+  function comparateur(op, t) {
+    if (t === "decimal") { var g = comparateur(op, "int"); return function (a, b) { return g(decCmp(a, b), 0); }; }
+    return { "==": function (a, b) { return a === b; }, "!=": function (a, b) { return a !== b; }, "<": function (a, b) { return a < b; }, ">": function (a, b) { return a > b; }, "<=": function (a, b) { return a <= b; }, ">=": function (a, b) { return a >= b; } }[op];
+  }
+  function arith(op, t) {
+    if (t === "decimal") return function (a, b) { return decOp(op, a, b); };
+    if (t === "int") return { "+": function (a, b) { return (a + b) | 0; }, "-": function (a, b) { return (a - b) | 0; }, "*": Math.imul, "/": function (a, b) { if (b === 0) throw divZero(); return (a / b) | 0; }, "%": function (a, b) { if (b === 0) throw divZero(); return (a % b) | 0; }, "&": function (a, b) { return a & b; }, "|": function (a, b) { return a | b; }, "^": function (a, b) { return a ^ b; } }[op];
+    if (t === "long") return function (a, b) { if ((op === "/" || op === "%") && b === B0) throw divZero(); return BigInt.asIntN(64, op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : op === "/" ? a / b : op === "%" ? a % b : op === "&" ? a & b : op === "|" ? a | b : a ^ b); };
+    var g = { "+": function (a, b) { return a + b; }, "-": function (a, b) { return a - b; }, "*": function (a, b) { return a * b; }, "/": function (a, b) { return a / b; }, "%": function (a, b) { return a % b; } }[op];
+    return t === "float" ? function (a, b) { return Math.fround(g(a, b)); } : g;
+  }
+
+  // =====================================================================================================
+  // Bibliothèque (Console, Math, Convert, Array, string, char, Random…)
+  // S(paramètres, retour, fonction) : dans la fonction, « this » est la machine.
+  // Une entrée peut aussi être une fonction (args, f) appelée à la compilation, avec « this » = le compilateur.
+  // =====================================================================================================
+  function S(p, r, f) { return { p: p, r: r, f: f }; }
+  function pairProche(v) { var f = Math.floor(v), d = v - f; return d < 0.5 ? f : d > 0.5 ? f + 1 : f % 2 === 0 ? f : f + 1; }
+  function arrondi(v, n, loin) { if (!isFinite(v)) return v; var p = Math.pow(10, n), x = v * p, r = loin ? (x < 0 ? -Math.floor(-x + 0.5) : Math.floor(x + 0.5)) : pairProche(x); return r / p; }
+  function decEntier(d, sens) { var u = p10(d.s), q = d.m / u; if (sens && d.m % u !== B0 && (sens > 0) === (d.m > B0)) q += BigInt(sens); return new Dec(q, 0); }
+  function comparerTextes(a, b) { return a === b ? 0 : a === null ? -1 : b === null ? 1 : Math.sign(a.localeCompare(b, "fr")); }
+  function compEl(t) { return t === "string" ? comparerTextes : t === "decimal" ? decCmp : function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }; }
+  var TYPES_CALC = ["int", "long", "float", "double", "decimal"];
+  function choixNum(sens) { return TYPES_CALC.map(function (t) { var c = compEl(t); return S([t, t], t, function (a, b) { return c(a, b) * sens >= 0 ? a : b; }); }); }
+  function d1(f) { return [S(["double"], "double", f)]; }
+  function lireS(t) { return [S(["string"], t, function (s) { return lireValeur(s, t); })]; }
+  function essayer(t) {
+    var o = S(["string", t], "bool", function (s, sortie) {
+      var v = null;
+      if (s !== null) v = t === "int" || t === "long" ? lireEntier(s, t) : t === "bool" ? (/^\s*true\s*$/i.test(s) ? true : /^\s*false\s*$/i.test(s) ? false : null) : t === "char" ? (s.length === 1 ? s.charCodeAt(0) : null) : lireReel(s, t);
+      var ok = v !== null && v !== "trop"; sortie(ok ? v : valeurDefaut(t)); return ok;
+    });
+    o.modes = ["", "out"]; return [o];
+  }
+  function ecrireConsole(fin) {
+    return function (args, f) {
+      var mac = this.m, a0 = args[0];
+      if (!args.length) return fin ? { t: "void", f: function () { mac.ecrire("\n"); } } : this.err("CS1501", "Aucune surcharge pour la méthode 'Write' n'accepte 0 argument", f.j);
+      if (args.some(function (a) { return a.t === "erreur"; })) return { t: "void", f: RIEN };
+      if (a0.t === "void" || a0.differe) return this.err("CS1503", "Argument 1 : conversion impossible de '" + (a0.differe ? "liste de valeurs" : "void") + "' en 'string'", a0.j, a0.differe ? "" : "Cette méthode ne renvoie rien (void) : appelle-la seule sur sa ligne, sans Console.WriteLine.");
+      if (args.length === 1) {
+        var t = a0.t, af = a0.f, tx = t === "char[]" ? function (v) { return v === null ? "" : String.fromCharCode.apply(null, v.a); } : texteDe(t);
+        if (elemSuite(t)) this.warn("ATELIER", "Afficher une liste entière ne montre que son type (System…)", a0.j, "Parcours la liste avec foreach, ou utilise string.Join(\", \", liste).");
+        if (REG && REG.types[t] && REG.types[t].genre === "class" && !REG.types[t].exc && !this.aToString(REG.types[t])) this.warn("ATELIER", "Afficher cet objet ne montre que le nom de sa classe (" + t + ")", a0.j, "Affiche ses propriétés, ou écris dans la classe : public override string ToString() { return …; }");
+        if (estTab(t) && t !== "char[]") this.warn("ATELIER", "Afficher un tableau entier ne montre que son type (System…)", a0.j, "Parcours le tableau avec une boucle, ou utilise string.Join(\", \", tableau).");
+        return { t: "void", f: function (fr) { mac.ecrire(tx(af(fr)) + fin); } };
+      }
+      if (a0.t !== "string") return this.err("CS1503", "Argument 1 : conversion impossible de '" + a0.t + "' en 'string'", a0.j, "En C#, on n'enchaîne pas les valeurs avec des virgules : utilise $\"…{variable}…\" ou le signe +.");
+      if (typeof a0.cst === "string" && !/\{\d/.test(a0.cst)) this.warn("ATELIER", "Les valeurs après la virgule ne seront pas affichées", args[1].j, "En C#, utilise un texte interpolé $\"…{variable}…\" ou le signe + pour assembler.");
+      var g = formatComposite(args); return { t: "void", f: function (fr) { mac.ecrire(g(fr) + fin); } };
+    };
+  }
+  function formatComposite(args) {
+    var a0 = args[0].f, reste = args.slice(1);
+    return function (fr) {
+      var vals = reste.map(function (a) { return a.f(fr); });
+      return a0(fr).replace(/\{\{|\}\}|\{(\d+)(?:,(-?\d+))?(?::([^}]*))?\}/g, function (tout, n, al, fmt) {
+        if (tout === "{{") return "{"; if (tout === "}}") return "}";
+        if (n >= vals.length) throw new ExceptionCs("FormatException", "L'index (base zéro) doit être supérieur ou égal à zéro et inférieur à la taille de la liste des arguments.", "{" + n + "} demande une valeur de plus. {0} désigne la première.");
+        return aligner(formater(vals[n], reste[n].t, fmt || ""), Number(al || 0));
+      });
+    };
+  }
+  function convertir(t) {
+    return function (args, f) {
+      if (args.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode '" + f.nom + "' n'accepte " + args.length + " argument(s)", f.j);
+      var a = args[0], de = a.t, af = a.f; if (de === "erreur" || de === t) return { t: t, f: af };
+      if (t === "string") { var tx = texteDe(de); return { t: t, f: function (fr) { return tx(af(fr)); } }; }
+      if (de === "string") return { t: t, f: function (fr) { var s = af(fr); return s === null && t !== "char" ? valeurDefaut(t) : lireValeur(s, t); } };
+      if (de === "bool" && numerique(t) && t !== "char") { var cb = convertisseur("int", t); return { t: t, f: function (fr) { var v = af(fr) ? 1 : 0; return cb ? cb(v) : v; } }; }
+      if (t === "bool" && numerique(de)) return { t: t, f: function (fr) { return Number(de === "decimal" ? decNombre(af(fr)) : af(fr)) !== 0; } };
+      if (!numerique(de) || !numerique(t)) return this.err("CS1503", "Argument 1 : conversion impossible de '" + de + "' en '" + t + "'", a.j);
+      var c = convertisseur(de, t), arrondir = (t === "int" || t === "long") && (de === "double" || de === "float" || de === "decimal"), max = t === "int" ? 2147483648 : 9223372036854775808;
+      return { t: t, f: function (fr) { // Convert.ToInt32 ARRONDIT (au pair), contrairement au cast
+        var v = af(fr);
+        if (arrondir) { v = de === "decimal" ? decArrondi(v, 0, false) : pairProche(v); var n = de === "decimal" ? decNombre(v) : v; if (!(n < max && n >= -max)) throw new ExceptionCs("OverflowException", "La valeur était trop grande ou trop petite pour un " + NOMS_NET[t] + "."); }
+        return c ? c(v) : v;
+      } };
+    };
+  }
+  /** Array.X(tableau, …) : faire(t, …autres valeurs, comparateur) ; autres : types des arguments suivants ("el" = type des cases). */
+  function surTableau(nom, retour, autres, faire) {
+    return function (args, f) {
+      var self = this, a = args[0], g = a && a.f;
+      if (args.length !== autres.length + 1) return this.err("CS1501", "Aucune surcharge pour la méthode '" + nom + "' n'accepte " + args.length + " argument(s)", f.j);
+      if (a.t === "erreur") return a;
+      if (!estTab(a.t) || (rang(a.t) !== 1 && nom !== "Clear")) return this.err("CS1503", "Argument 1 : conversion impossible de '" + a.t + "' en 'Array'", a.j, "Donne un tableau à une dimension.");
+      var el = elem(a.t), c = compEl(el), fs = autres.map(function (t, i) { return self.vers(args[i + 1], t === "el" ? el : t === "tab" ? a.t : t, args[i + 1].node).f; });
+      return { t: retour, f: function (fr) { var t = g(fr); if (!t) throw nulRef(); return faire.apply(null, [t].concat(fs.map(function (h) { return h(fr); }), [c, el])); } };
+    };
+  }
+  function assembler(separe) { // string.Join (séparateur d'abord) et string.Concat
+    return function (args, f) {
+      if (separe && args.length < 2) return this.err("CS1501", "Aucune surcharge pour la méthode 'Join' n'accepte " + args.length + " argument(s)", f.j, "string.Join(\", \", tableau)");
+      if (args.some(function (a) { return a.t === "erreur"; })) return { t: "string", f: RIEN };
+      var tx = args.map(function (a) { return texteDe(a.t); }), sep = separe ? function (fr) { return tx[0](args[0].f(fr)); } : function () { return ""; }, reste = args.slice(separe ? 1 : 0), dec = separe ? 1 : 0;
+      if (reste.length === 1 && (estTab(reste[0].t) || elemSuite(reste[0].t))) {
+        if (estTab(reste[0].t) && rang(reste[0].t) > 1) return this.err("ATELIER", "string.Join n'accepte qu'un tableau à une dimension", reste[0].j, "Pour un tableau à deux dimensions, utilise deux boucles for.");
+        var te = texteDe(elemSuite(reste[0].t) || elem(reste[0].t)), tf = reste[0].f; return { t: "string", f: function (fr) { var t = tf(fr); if (!t) throw nulRef(); return t.a.map(te).join(sep(fr)); } };
+      }
+      return { t: "string", f: function (fr) { return reste.map(function (a, i) { return tx[i + dec](a.f(fr)); }).join(sep(fr)); } };
+    };
+  }
+  function refuser(msg, conseil) { return function (args, f) { return this.err("ATELIER", msg, f.j, conseil); }; }
+  function cst(t, v) { return [t, function () { return v; }, true]; }
+  function testCar(f) { return [S(["char"], "bool", function (c) { return f(String.fromCharCode(c)); })]; }
+  function estLettre(c) { return c.toLowerCase() !== c.toUpperCase(); }
+  function estChiffre(c) { return /[0-9]/.test(c); }
+  function dansConsole(nom) { return S([], "void", function () { this[nom](); }); }
+  var STATIQUES = {
+    Console: {
+      m: { WriteLine: ecrireConsole("\n"), Write: ecrireConsole(""),
+        ReadLine: [S([], "string", function () { return this.lireLigne(); })],
+        ReadKey: [S([], "ConsoleKeyInfo", function () { return this.lireTouche(); }), S(["bool"], "ConsoleKeyInfo", function () { return this.lireTouche(); })],
+        Clear: [dansConsole("effacer")], ResetColor: [S([], "void", function () { this.coul = ""; this.fond = ""; })],
+        Beep: [S([], "void", function () { this.bip(800, 200); }), S(["int", "int"], "void", function (f, d) { this.bip(f, d); })],
+        SetCursorPosition: refuser("SetCursorPosition n'est pas disponible dans cet atelier", "Efface tout avec Console.Clear() puis redessine."),
+        Read: refuser("Console.Read n'est pas disponible dans cet atelier", "Utilise Console.ReadLine().") },
+      props: { ForegroundColor: ["ConsoleColor", function (m) { return m.coul || "Gray"; }], BackgroundColor: ["ConsoleColor", function (m) { return m.fond || "Black"; }], WindowWidth: ["int", function () { return 80; }], WindowHeight: ["int", function () { return 25; }] },
+    },
+    ConsoleColor: { m: {} },
+    Random: { m: {} },
+    MidpointRounding: { m: {}, props: { AwayFromZero: ["MidpointRounding", function () { return true; }], ToEven: ["MidpointRounding", function () { return false; }] } },
+    Environment: { m: { Exit: [S(["int"], "void", function () { throw FIN_DOUCE; })] }, props: { NewLine: ["string", function () { return "\n"; }] } },
+    Thread: { m: { Sleep: [S(["int"], "void", function (ms) { this.dormir(ms); })] } },
+    Math: {
+      m: { Sqrt: d1(Math.sqrt), Cbrt: d1(Math.cbrt), Sin: d1(Math.sin), Cos: d1(Math.cos), Tan: d1(Math.tan), Atan: d1(Math.atan), Exp: d1(Math.exp), Log10: d1(Math.log10), Log: d1(Math.log),
+        Pow: [S(["double", "double"], "double", Math.pow)], Min: choixNum(-1), Max: choixNum(1), Sign: [S(["double"], "int", Math.sign)],
+        Abs: TYPES_CALC.map(function (t) { return S([t], t, t === "decimal" ? function (v) { return new Dec(absB(v.m), v.s); } : function (v) { return v < 0 ? -v : v; }); }),
+        Floor: [S(["double"], "double", Math.floor), S(["decimal"], "decimal", function (d) { return decEntier(d, -1); })],
+        Ceiling: [S(["double"], "double", Math.ceil), S(["decimal"], "decimal", function (d) { return decEntier(d, 1); })],
+        Truncate: [S(["double"], "double", Math.trunc), S(["decimal"], "decimal", function (d) { return decEntier(d, 0); })],
+        Round: [S(["double"], "double", function (v) { return arrondi(v, 0, false); }), S(["double", "int"], "double", function (v, n) { return arrondi(v, n, false); }), S(["double", "MidpointRounding"], "double", function (v, l) { return arrondi(v, 0, l); }), S(["double", "int", "MidpointRounding"], "double", arrondi),
+          S(["decimal"], "decimal", function (d) { return decArrondi(d, 0, false); }), S(["decimal", "int"], "decimal", function (d, n) { return decArrondi(d, n, false); }), S(["decimal", "int", "MidpointRounding"], "decimal", decArrondi)] },
+      props: { PI: cst("double", Math.PI), E: cst("double", Math.E) },
+    },
+    Convert: { m: { ToInt32: convertir("int"), ToInt64: convertir("long"), ToDouble: convertir("double"), ToSingle: convertir("float"), ToDecimal: convertir("decimal"), ToString: convertir("string"), ToChar: convertir("char"), ToBoolean: convertir("bool") } },
+    int: { m: { Parse: lireS("int"), TryParse: essayer("int") }, props: { MaxValue: cst("int", 2147483647), MinValue: cst("int", -2147483648) } },
+    long: { m: { Parse: lireS("long"), TryParse: essayer("long") }, props: { MaxValue: cst("long", MAX_LONG), MinValue: cst("long", -MAX_LONG - B1) } },
+    double: { m: { Parse: lireS("double"), TryParse: essayer("double"), IsNaN: [S(["double"], "bool", function (v) { return v !== v; })] }, props: { MaxValue: cst("double", Number.MAX_VALUE), MinValue: cst("double", -Number.MAX_VALUE), NaN: cst("double", NaN), PositiveInfinity: cst("double", Infinity), NegativeInfinity: cst("double", -Infinity) } },
+    float: { m: { Parse: lireS("float"), TryParse: essayer("float") }, props: { MaxValue: cst("float", 3.4028234663852886e38) } },
+    decimal: { m: { Parse: lireS("decimal"), TryParse: essayer("decimal") } },
+    bool: { m: { Parse: lireS("bool"), TryParse: essayer("bool") } },
+    char: {
+      m: { Parse: lireS("char"), TryParse: essayer("char"), IsDigit: testCar(estChiffre), IsNumber: testCar(estChiffre), IsLetter: testCar(estLettre), IsLetterOrDigit: testCar(function (c) { return estChiffre(c) || estLettre(c); }),
+        IsUpper: testCar(function (c) { return c !== c.toLowerCase(); }), IsLower: testCar(function (c) { return c !== c.toUpperCase(); }), IsWhiteSpace: testCar(function (c) { return /\s/.test(c); }), IsPunctuation: testCar(function (c) { return /[!-#%-*,-/:;?@[-\]_{}«»…’]/.test(c); }),
+        ToUpper: [S(["char"], "char", function (c) { var u = String.fromCharCode(c).toUpperCase(); return u.length === 1 ? u.charCodeAt(0) : c; })], ToLower: [S(["char"], "char", function (c) { return String.fromCharCode(c).toLowerCase().charCodeAt(0); })] },
+    },
+    string: {
+      m: { IsNullOrEmpty: [S(["string"], "bool", function (s) { return !s; })], IsNullOrWhiteSpace: [S(["string"], "bool", function (s) { return !s || !s.trim(); })],
+        Compare: [S(["string", "string"], "int", comparerTextes), S(["string", "string", "bool"], "int", function (a, b, c) { return c ? comparerTextes(a && a.toLowerCase(), b && b.toLowerCase()) : comparerTextes(a, b); })],
+        Join: assembler(true), Concat: assembler(false),
+        Format: function (args, f) { if (!args.length || args[0].t !== "string") return this.err("CS1503", "Le premier argument de string.Format doit être un texte", f.j); return { t: "string", f: formatComposite(args) }; } },
+      props: { Empty: cst("string", "") },
+    },
+    Array: {
+      m: { Sort: surTableau("Sort", "void", [], function (t, c) { t.a.sort(c); }), Reverse: surTableau("Reverse", "void", [], function (t) { t.a.reverse(); }),
+        IndexOf: surTableau("IndexOf", "int", ["el"], function (t, x, c, el) { return t.a.findIndex(function (y) { return el === "decimal" ? decCmp(x, y) === 0 : y === x; }); }),
+        Fill: surTableau("Fill", "void", ["el"], function (t, x) { t.a.fill(x); }), Clear: surTableau("Clear", "void", [], function (t, c, el) { t.a.fill(valeurDefaut(el)); }),
+        Copy: surTableau("Copy", "void", ["tab", "int"], function (s, d, n) { if (!d) throw nulRef(); if (n > s.a.length || n > d.a.length) throw new ExceptionCs("ArgumentException", "Le tableau source ou de destination n'est pas assez long."); for (var i = 0; i < n; i++) d.a[i] = s.a[i]; }),
+        Resize: refuser("Array.Resize n'est pas disponible dans cet atelier", "Crée un tableau plus grand et recopie les cases avec une boucle.") },
+    },
+  };
+  function borne(s, d, n) { if (d < 0 || n < 0 || d + n > s.length) throw new ExceptionCs("ArgumentOutOfRangeException", "L'index et la longueur doivent faire référence à un emplacement situé dans la chaîne.", "Le texte a " + s.length + " caractère(s)" + (s.length ? " (indices 0 à " + (s.length - 1) + ")" : "") + "."); }
+  function texteOuCar(r, f) { return [S(["string"], r, f), S(["char"], r, function (s, c) { return f(s, String.fromCharCode(c)); })]; }
+  function tabTextes(a) { return new Tableau("string", [a.length], a); }
+  function complete(f) { return [S(["int"], "string", function (s, n) { return s[f](n); }), S(["int", "char"], "string", function (s, n, c) { return s[f](n, String.fromCharCode(c)); })]; }
+  function txt(f) { return [S([], "string", f)]; }
+  var INSTANCE = {
+    string: {
+      ToUpper: txt(function (s) { return s.toUpperCase(); }), ToLower: txt(function (s) { return s.toLowerCase(); }), Trim: txt(function (s) { return s.trim(); }), TrimStart: txt(function (s) { return s.replace(/^\s+/, ""); }), TrimEnd: txt(function (s) { return s.replace(/\s+$/, ""); }),
+      Substring: [S(["int"], "string", function (s, d) { borne(s, d, 0); return s.slice(d); }), S(["int", "int"], "string", function (s, d, n) { borne(s, d, n); return s.substr(d, n); })],
+      Remove: [S(["int"], "string", function (s, d) { borne(s, d, 0); return s.slice(0, d); }), S(["int", "int"], "string", function (s, d, n) { borne(s, d, n); return s.slice(0, d) + s.slice(d + n); })],
+      Insert: [S(["int", "string"], "string", function (s, d, x) { borne(s, d, 0); return s.slice(0, d) + x + s.slice(d); })],
+      IndexOf: texteOuCar("int", function (s, x) { return s.indexOf(x); }), LastIndexOf: texteOuCar("int", function (s, x) { return s.lastIndexOf(x); }),
+      Contains: texteOuCar("bool", function (s, x) { return s.indexOf(x) >= 0; }), StartsWith: texteOuCar("bool", function (s, x) { return s.slice(0, x.length) === x; }), EndsWith: texteOuCar("bool", function (s, x) { return x === "" || s.slice(-x.length) === x; }),
+      Replace: [S(["string", "string"], "string", function (s, a, b) { return s.split(a).join(b || ""); }), S(["char", "char"], "string", function (s, a, b) { return s.split(String.fromCharCode(a)).join(String.fromCharCode(b)); })],
+      PadLeft: complete("padStart"), PadRight: complete("padEnd"),
+      Split: [S([], "string[]", function (s) { return tabTextes(s.split(/\s/)); })].concat(texteOuCar("string[]", function (s, x) { return tabTextes(s.split(x)); })),
+      ToCharArray: [S([], "char[]", function (s) { return new Tableau("char", [s.length], s.split("").map(function (c) { return c.charCodeAt(0); })); })],
+    },
+    Random: {
+      Next: [S([], "int", function (r) { return Math.floor(r.tirer() * 2147483647); }), S(["int"], "int", function (r, n) { if (n < 0) throw new ExceptionCs("ArgumentOutOfRangeException", "'maxValue' doit être supérieur à zéro."); return Math.floor(r.tirer() * n); }),
+        S(["int", "int"], "int", function (r, a, b) { if (a > b) throw new ExceptionCs("ArgumentOutOfRangeException", "'minValue' ne peut pas être supérieur à maxValue.", "Next(min, max) : le plus petit d'abord."); return a + Math.floor(r.tirer() * (b - a)); })],
+      NextDouble: [S([], "double", function (r) { return r.tirer(); })],
+    },
+  };
+  TYPES_CALC.concat("char", "string").forEach(function (t) { INSTANCE[t] = INSTANCE[t] || {}; INSTANCE[t].CompareTo = [S([t], "int", compEl(t))]; });
+
+  // =====================================================================================================
+  // Objets (planète POO) : types, mémoire et compilation des classes
+  // =====================================================================================================
+  function Objet() { this.c = null; this.id = 0; this.v = []; }        // c : classe, id : numéro (#1, #2…), v : valeurs des attributs
+  function Suite(t, a) { this.t = t; this.a = a; this.ver = 0; this.id = 0; }  // List<T>
+  function Dico(t) { this.t = t; this.m = new Map(); this.ver = 0; this.id = 0; } // Dictionary<K, V>
+  function Paire(k, v) { this.k = k; this.v2 = v; }
+  function Boite(t, v) { this.t = t; this.v = v; }                      // valeur simple rangée dans un object
+  function estEnum(t) { return !!(REG && REG.types[t] && REG.types[t].genre === "enum"); }
+  function generique(t) { // "Dictionary<string,int>" → { g: "Dictionary", a: ["string", "int"] }
+    var m = /^(List|Dictionary|KeyValuePair)<(.*)>$/.exec(t || ""); if (!m) return null;
+    for (var a = [], prof = 0, d = 0, i = 0, x = m[2]; i <= x.length; i++) { var c = x[i]; if (c === "<") prof++; else if (c === ">") prof--; if (i === x.length || (c === "," && !prof && !/\[,*$/.test(x.slice(0, i)))) { a.push(x.slice(d, i)); d = i + 1; } }
+    return { g: m[1], a: a };
+  }
+  function elemSuite(t) { var g = generique(t); return !g || g.g === "KeyValuePair" ? null : g.g === "List" ? g.a[0] : "KeyValuePair<" + g.a.join(",") + ">"; }
+  function estRef(t) { return t === "string" || t === "object" || t === "Exception" || t === "Random" || t === "null" || estTab(t) || /^(List|Dictionary)</.test(t) || !!(REG && REG.types[t] && REG.types[t].genre !== "enum"); }
+  /** La classe k descend-elle du type nommé t (classe, interface ou exception) ? */
+  function derive(k, t) {
+    for (var c = k; c; c = c.parent) { if (c.nom === t || (c.exc && (c.exc === t || t === "Exception"))) return true; if (c.ifaces.some(function (i) { return derive(i, t); })) return true; }
+    return false;
+  }
+  function impliciteObjet(de, vers) {
+    if (vers === "object") return de === "void" ? -1 : 9;
+    var k = REG.types[de]; if (!k || k.genre === "enum") return -1;
+    for (var c = k, n = 0; c; c = c.parent, n++) { if (c.nom === vers) return n; if (c.exc === vers || (c.exc && vers === "Exception")) return n + 1; }
+    return derive(k, vers) ? 5 : -1;
+  }
+  function estInstance(v, t) {
+    if (v === null || v === undefined) return false;
+    if (t === "object") return true;
+    if (v instanceof Boite) return v.t === t;
+    if (typeof v === "string") return t === "string";
+    if (v instanceof Suite || v instanceof Dico) return v.t === t;
+    if (v instanceof ExceptionCs && !v.c) return t === "Exception" || v.nom === t;
+    return v.c ? derive(v.c, t) : v instanceof Tableau;
+  }
+  function nomDeValeur(v) { return v.c ? v.c.nom : v instanceof Boite ? v.t : typeof v === "string" ? "string" : v.t || v.nom || "object"; }
+  function parcourirSuite(o, corps, avancer) { // foreach sur une liste ou un dictionnaire : interdit de les modifier pendant le parcours
+    var ver = o.ver, l = o instanceof Dico ? Array.from(o.m).map(function (x) { return new Paire(x[0], x[1]); }) : o.a;
+    for (var i = 0; ; i++) {
+      if (o.ver !== ver) { avancer(); throw new ExceptionCs("InvalidOperationException", "La collection a été modifiée ; l'opération d'énumération peut ne pas s'exécuter.", "On ne peut ni ajouter ni enlever pendant un foreach. Utilise une boucle for (à l'envers pour enlever)."); }
+      if (i >= l.length) return NORMAL;
+      var r = corps(l[i]); if (r === COUPE) return NORMAL; if (r === RETOUR) return r;
+    }
+  }
+  function nomNet(t) { var k = NOMS_NET[t]; return k ? "System." + k : t; }
+  function texteObjet(t) { // affichage d'une valeur de type t (ToString)
+    var k = REG.types[t], g = generique(t), m = REG.m;
+    if (k && k.genre === "enum") return function (v) { return possede(k.noms, v) ? k.noms[v] : String(v); };
+    if (g && g.g === "KeyValuePair") { var a = texteDe(g.a[0]), b = texteDe(g.a[1]); return function (v) { return "[" + a(v.k) + ", " + b(v.v2) + "]"; }; }
+    if (g) { var n = "System.Collections.Generic." + g.g + "`" + g.a.length + "[" + g.a.map(nomNet).join(",") + "]"; return function (v) { return v === null ? "" : n; }; }
+    if (t === "Type") return function (v) { return v.nom; };
+    if (t === "object" || k) return function (v) { return m.texteDeValeur(v); };
+    return null;
+  }
+
+  var RACINE = { "ToString()": ["TS", "string"], "Equals(object)": ["EQ", "bool"], "GetHashCode()": ["GH", "int"] }; // ce que tout objet reçoit de la classe object
+  function cle(x) { return x.nom + "(" + x.params.map(function (p) { return p.t; }).join(",") + ")"; }
+  function acces(mods, defaut) { return mods["public"] ? "public" : mods["protected"] ? "protected" : mods["private"] ? "private" : mods["internal"] ? "public" : defaut; }
+
+  var CompilerObjets = {
+    programmeObjets: function (prog) {
+      var self = this, m = this.m, liste = [], T = REG.types;
+      prog.classes.forEach(function (c) {
+        if (T[c.nom]) { self.err("CS0101", "L'espace de noms '<global namespace>' contient déjà une définition pour '" + c.nom + "'", c.j, "Deux classes ne peuvent pas porter le même nom."); return; }
+        var k = T[c.nom] = { nom: c.nom, genre: c.genre, ast: c, j: c.j, parent: null, exc: "", ifaces: [], abs: !!c.mods["abstract"], sealed: !!c.mods["sealed"], stat: !!c.mods["static"], champs: vide(), props: vide(), methodes: vide(), ctors: [], nb: 0, defauts: [], inits: [], vt: vide(), attributs: [], valeurs: vide(), noms: vide() };
+        self.n(c.genre); self.n(c.genre + ":" + c.nom); if (k.abs) self.n("classe-abstraite"); if (k.stat) self.n("classe-static"); liste.push(k);
+      });
+      this.classes = T; this.ctx = new Contexte(null, "", "void"); this.ctx.portees.push(new Portee());
+      liste.forEach(function (k) { if (k.genre === "enum") self.valeursEnum(k); });
+      liste.forEach(function (k) { if (k.genre !== "enum") self.bases(k); });
+      liste.forEach(function (k) { for (var c = k.parent, n = 0; c; c = c.parent) if (c === k || ++n > 50) { self.err("CS0146", "Dépendance circulaire de classe de base impliquant '" + k.nom + "'", k.j, "Une classe ne peut pas être sa propre ancêtre."); k.parent = null; break; } });
+      var faits = vide(), ordre = [];
+      (function visiter(l) { l.forEach(function (k) { if (faits[k.nom]) return; faits[k.nom] = 1; visiter(k.ifaces); if (k.parent) visiter([k.parent]); ordre.push(k); }); })(liste.filter(function (k) { return k.genre !== "enum"; }));
+      ordre.forEach(function (k) { self.membres(k); });
+      ordre.forEach(function (k) { self.tableVirtuelle(k); });
+      // constantes d'abord : elles servent dans tout le reste
+      function champsDe(f) { ordre.forEach(function (k) { self.classe = k; k.attributs.forEach(function (ch) { if (f(ch)) self.valeurDepart(k, ch); }); }); }
+      champsDe(function (ch) { return ch.estCst; }); champsDe(function (ch) { return !ch.estCst; });
+      this.classe = null; this.ctx = null;
+      m.types = liste; m.ordre = ordre;
+      this.pointEntree(prog, liste);
+      ordre.forEach(function (k) {
+        self.classe = k;
+        k.ctors.forEach(function (x) { self.compilerCorps(x, null); });
+        Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x && x.corps) self.compilerCorps(x, null); }); });
+        Object.keys(k.methodes).forEach(function (n) { k.methodes[n].forEach(function (x) { if (x.corps) self.compilerCorps(x, null); }); });
+      });
+      m.methodes = this.toutesMethodes;
+    },
+    pointEntree: function (prog, liste) {
+      var self = this, m = this.m, mains = [], mal = null;
+      if (prog.instr.length) {
+        m.principale = { nom: "<Main>", nomAff: "<Main>", params: [], t: "void", corps: { k: "bloc", l: 1, corps: prog.instr, fin: 0 }, stat: true };
+        this.compilerCorps(m.principale, null); return;
+      }
+      liste.forEach(function (k) { mains = mains.concat(k.methodes.Main || []); });
+      if (mains.length && mains[0].stat) { m.principale = mains[0]; return; }
+      prog.classes.forEach(function (c) { c.methodes.forEach(function (a) { if (a.nom.toLowerCase() === "main") mal = a; }); });
+      m.principale = null;
+      self.err("CS5001", "Le programme ne contient pas de méthode 'Main' statique appropriée pour un point d'entrée", mal ? mal.j : { l: 1, c: 1, f: 2 }, mal ? (mal.nom === "Main" ? "Ajoute static devant void Main()." : "Main prend une majuscule.") : "Tes classes sont des plans : écris au-dessus d'elles le programme principal qui crée les objets.");
+    },
+    valeursEnum: function (k) {
+      var self = this, suiv = 0;
+      k.ast.valeurs.forEach(function (v) {
+        if (possede(k.valeurs, v.nom) || k.valeurs[v.nom] !== undefined) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + v.nom + "'", v.j);
+        if (v.e) { var e = self.vers(self.ex(v.e, "int"), "int", v.e); if (e.cst === undefined) { if (e.t !== "erreur") self.err("CS0133", "L'expression assignée à '" + v.nom + "' doit être une constante", v.j); } else suiv = e.cst; }
+        k.valeurs[v.nom] = suiv; if (k.noms[suiv] === undefined) k.noms[suiv] = v.nom; suiv++;
+      });
+      k.noms = Object.assign({}, k.noms);
+    },
+    bases: function (k) {
+      var self = this, T = REG.types;
+      k.ast.bases.forEach(function (b, i) {
+        var p = T[b.v];
+        if (!p && /Exception$/.test(b.v) && TYPES_AUTRES[b.v] && k.genre === "class") { k.exc = b.v; self.n("heritage"); self.n("exception-perso"); return; }
+        if (!p && b.v === "object") return;
+        if (!p) {
+          if (/^(IComparable|IDisposable|IEnumerable|ICloneable|IEquatable)$/.test(b.v)) { self.err("ATELIER", "L'interface « " + b.v + " » n'est pas disponible dans cet atelier", b.j, "Écris ta propre interface."); return; }
+          var pr = proche(b.v, Object.keys(T)); self.err("CS0246", "Le nom de type ou d'espace de noms '" + b.v + "' est introuvable", b.j, pr ? "Voulais-tu écrire « " + pr + " » ?" : "Après les deux-points, on met le nom de la classe mère."); return;
+        }
+        if (p.genre === "enum") { self.err("CS0527", "Le type '" + b.v + "' ne peut pas servir de base", b.j, "Une énumération n'est pas une classe."); return; }
+        if (p.genre === "interface") { k.ifaces.push(p); self.n("implemente"); self.n("implemente:" + p.nom); return; }
+        if (k.genre === "interface") { self.err("CS0527", "Le type '" + b.v + "' dans la liste des interfaces n'est pas une interface", b.j); return; }
+        if (k.parent || k.exc) { self.err("CS1721", "La classe '" + k.nom + "' ne peut pas avoir plusieurs classes de base : '" + (k.parent ? k.parent.nom : k.exc) + "' et '" + b.v + "'", b.j, "En C#, une classe a UNE seule classe mère, mais elle peut avoir plusieurs interfaces."); return; }
+        if (i > 0) self.err("CS1722", "La classe de base '" + b.v + "' doit précéder toutes les interfaces", b.j, "La classe mère s'écrit en premier.");
+        if (p.stat) { self.err("CS0709", "'" + k.nom + "' : impossible de dériver de la classe static '" + b.v + "'", b.j); return; }
+        if (p.sealed) { self.err("CS0509", "'" + k.nom + "' : impossible de dériver du type sealed '" + b.v + "'", b.j, "sealed interdit l'héritage."); return; }
+        k.parent = p; self.n("heritage"); self.n("herite:" + p.nom);
+      });
+    },
+    /** Déclare les attributs, propriétés, méthodes et constructeurs d'une classe. */
+    membres: function (k) {
+      var self = this, m = this.m, c = k.ast, defaut = k.genre === "interface" ? "public" : "private", P = k.parent;
+      this.classe = k; if (P) { k.nb = P.nb; k.defauts = P.defauts.slice(); k.exc = k.exc || P.exc; }
+      function libre(n, j, methode) {
+        if (k.champs[n] || k.props[n] || (!methode && k.methodes[n])) self.err("CS0102", "Le type '" + k.nom + "' contient déjà une définition pour '" + n + "'", j, "Chaque membre a son propre nom. (nom et Nom sont deux noms différents.)");
+      }
+      function place(ch) { if (ch.stat) { ch.case = m.nbChamps++; } else { if (k.stat) self.err("CS0708", "'" + ch.nom + "' : impossible de déclarer des membres d'instance dans une classe static", ch.j, "Ajoute static, ou enlève static devant class."); ch.case = k.nb++; k.defauts[ch.case] = valeurDefaut(ch.t); } k.attributs.push(ch); }
+      function typeOk(t, j) { if (t === "var") self.err("CS0825", "Le mot clé contextuel 'var' ne peut apparaître que dans une déclaration de variable locale", j, "Un attribut annonce son vrai type : int, string…"); }
+      c.champs.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var ch = { genre: "champ", nom: a.nom, t: a.t, stat: a.stat, estCst: a.cst, cst: undefined, ro: a.ro, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true }; k.champs[a.nom] = ch; place(ch);
+        self.n("attribut"); self.n("attribut-" + ch.acces); if (a.stat && !a.cst) self.n("static-attribut"); if (a.ro) self.n("readonly"); if (a.cst) self.n("const");
+        if (P && !a.mods["new"]) { var h = self.membreDe(P, a.nom); if (h && h.acces !== "private") self.warn("CS0108", "'" + k.nom + "." + a.nom + "' masque le membre hérité '" + h.cl.nom + "." + a.nom + "'", a.j, "La classe mère a déjà « " + a.nom + " » : enlève cette ligne et utilise celui dont tu hérites."); }
+      });
+      c.props.forEach(function (a) {
+        libre(a.nom, a.j); typeOk(a.t, a.j); if (a.t === "var") a.t = "erreur";
+        var p = { genre: "prop", nom: a.nom, t: a.t, stat: a.stat, auto: a.auto, acces: acces(a.mods, defaut), cl: k, ast: a, j: a.j, lu: true, get: null, set: null, mods: a.mods };
+        k.props[a.nom] = p; if (p.auto) place(p); else if (a.ini) self.err("CS8050", "Seules les propriétés implémentées automatiquement peuvent avoir des initialiseurs", a.j);
+        self.n("propriete"); self.n("propriete:" + a.nom); self.n(p.auto ? "propriete-auto" : "propriete-code");
+        function acc(o, nom, params, t) { if (!o) return null; return { nom: nom + a.nom, nomAff: k.nom + "." + a.nom + " (" + nom.slice(0, 3) + ")", j: o.j, t: t, params: params, corps: o.corps, stat: a.stat, cl: k, mods: a.mods, acces: acces(o.mods, p.acces), propre: o.mods["private"] || o.mods["protected"], f: null, init: o.init, prop: p }; }
+        p.get = acc(a.get, "get_", [], a.t); p.set = acc(a.set, "set_", [{ t: a.t, nom: "value", j: a.set && a.set.j, mode: "" }], "void");
+        if (p.auto) {
+          var i = p.case, st = p.stat; // accesseurs automatiques
+          p.get.f = st ? function () { m.ret = m.champs[i]; return RETOUR; } : function (fr) { m.ret = fr.o.v[i]; return RETOUR; };
+          if (p.set) p.set.f = st ? function (fr) { m.champs[i] = fr.v[0]; return NORMAL; } : function (fr) { fr.o.v[i] = fr.v[0]; return NORMAL; };
+        }
+        if (p.set && p.set.acces === "private" && p.acces !== "private") self.n("set-prive");
+      });
+      c.methodes.forEach(function (a) {
+        libre(a.nom, a.j, true); if (k.stat && !a.stat) self.err("CS0708", "'" + a.nom + "' : impossible de déclarer des membres d'instance dans une classe static", a.j, "Ajoute static devant la méthode.");
+        var x = self.declarerMethode(k.methodes, a, k); x.acces = acces(a.mods, defaut);
+        if (a.nom !== "Main") { self.n("methode-" + (a.stat ? "static" : "objet")); self.n("methode-" + x.acces); }
+      });
+      if (k.genre === "interface") return;
+      c.ctors.forEach(function (a) {
+        if (k.stat) self.err("CS0710", "Les classes static ne peuvent pas avoir de constructeurs d'instance", a.j);
+        var t = vide(); t[a.nom] = k.ctors; var n0 = self.toutesMethodes.length, x = self.declarerMethode(t, a, k); self.toutesMethodes.length = n0;
+        x.ctor = true; x.init = a.init; x.acces = acces(a.mods, "private"); x.nomAff = "constructeur " + k.nom;
+        self.n("constructeur"); if (a.params.length) self.n("constructeur-params"); if (a.init) self.n("constructeur-" + a.init.sorte);
+      });
+      if (!k.ctors.length && !k.stat) k.ctors.push({ nom: k.nom, nomAff: "constructeur " + k.nom, j: k.j, t: "void", params: [], corps: { k: "bloc", l: k.j.l, corps: [], fin: k.j.l }, ctor: true, auto: true, init: null, acces: k.abs ? "protected" : "public", cl: k, mods: {} });
+    },
+    /** virtual, override, abstract, interfaces : quelle version d'une méthode chaque classe utilise-t-elle ? */
+    tableVirtuelle: function (k) {
+      var self = this, P = k.parent, tout = [];
+      Object.keys(k.methodes).forEach(function (n) { tout = tout.concat(k.methodes[n]); });
+      Object.keys(k.props).forEach(function (n) { [k.props[n].get, k.props[n].set].forEach(function (x) { if (x) tout.push(x); }); });
+      if (P) for (var s in P.vt) k.vt[s] = P.vt[s];
+      function cherche(x) { for (var c = P; c; c = c.parent) { var y = /^[gs]et_/.test(x.nom) && x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0]; if (y) return y; } return null; }
+      tout.forEach(function (x) {
+        var mo = x.mods || {}, nom = x.prop ? x.prop.nom : self.signature(x), b = cherche(x), r = !x.prop && RACINE[cle(x)], quoi = x.prop ? "propriété" : "méthode", conseil;
+        x.virt = !!(mo["virtual"] || mo["override"] || mo["abstract"] || k.genre === "interface"); x.abs = !!mo["abstract"] || k.genre === "interface"; x.id = x.id || "v" + (++self.ids);
+        if (mo["virtual"]) self.n("virtual"); if (mo["override"]) self.n("override"); if (mo["abstract"]) self.n("abstract");
+        if (k.genre === "interface") { x.slot = "I" + x.id; return; }
+        if (mo["abstract"] && !k.abs) self.err("CS0513", "'" + k.nom + "." + nom + "' est abstraite, mais elle est contenue dans la classe non abstraite '" + k.nom + "'", x.j, "Écris abstract class " + k.nom + ".");
+        if (x.virt && x.acces === "private") self.err("CS0621", "'" + k.nom + "." + nom + "' : les membres virtuels ou abstraits ne peuvent pas être privés", x.j, "Mets public (ou protected) devant " + (mo["override"] ? "override" : mo["virtual"] ? "virtual" : "abstract") + ".");
+        if (mo["override"]) {
+          if (!b && !r) {
+            var noms = P ? self.nomsMembres(P, x.prop ? "v" : "m") : [], pr = proche(x.prop ? x.prop.nom : x.nom, noms.concat("ToString"));
+            conseil = !P && !k.exc ? "La classe " + k.nom + " n'a pas de classe mère : ajoute « : ClasseMere », ou enlève override." : pr ? "Voulais-tu écrire « " + pr + " » ?" : "La classe mère n'a pas cette " + quoi + " : vérifie le nom et les paramètres.";
+            self.err("CS0115", "'" + k.nom + "." + nom + "' : aucune " + quoi + " appropriée n'a été trouvée pour la substitution", x.j, conseil); return;
+          }
+          if (b) {
+            if (!b.virt) { self.err("CS0506", "'" + k.nom + "." + nom + "' : impossible de substituer le membre hérité '" + b.cl.nom + "." + nom + "', car il n'est pas marqué virtual, abstract ou override", x.j, "Ajoute virtual dans la classe " + b.cl.nom + "."); return; }
+            if (b.mods["sealed"]) self.err("CS0239", "'" + k.nom + "." + nom + "' : impossible de substituer un membre sealed", x.j);
+            if (b.t !== x.t) self.err(x.prop ? "CS1715" : "CS0508", "'" + k.nom + "." + nom + "' : le type doit être '" + b.t + "' pour correspondre au membre substitué", x.j, "Garde exactement la même première ligne que dans " + b.cl.nom + ".");
+            if (b.acces !== x.acces) self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (" + b.acces + ") du membre hérité", x.j, "Écris " + b.acces + " override.");
+            x.slot = b.slot; x.base = b;
+          } else { x.slot = r[0]; if (x.t !== r[1]) self.err("CS0508", "'" + k.nom + "." + nom + "' : le type de retour doit être '" + r[1] + "'", x.j, "public override string ToString()"); if (x.acces !== "public") self.err("CS0507", "'" + k.nom + "." + nom + "' : impossible de modifier les modificateurs d'accès (public) du membre hérité", x.j, "Écris public override."); }
+          k.vt[x.slot] = x; return;
+        }
+        if (x.virt) { x.slot = x.id; k.vt[x.slot] = x; }
+        if ((b && b.acces !== "private") || (r && !x.stat)) {
+          if (mo["new"]) return;
+          var bv = r ? true : b.virt, bn = b ? b.cl.nom : "object";
+          self.warn(bv ? "CS0114" : "CS0108", "'" + k.nom + "." + nom + "' masque le membre hérité '" + bn + "." + nom + "'" + (bv ? ". Pour substituer ce membre, ajoutez le mot clé override" : ""), x.j, bv ? "Ajoute override : sinon, ta version sera ignorée quand l'objet est vu comme un " + bn + "." : "Pour remplacer la méthode de " + bn + ", mets virtual dans " + bn + " et override ici.");
+        }
+      });
+      // tout ce qui est abstrait doit être écrit dans une classe normale
+      if (k.genre === "class" && !k.abs) for (var q in k.vt) if (k.vt[q].abs && k.vt[q].cl !== k) { var a = k.vt[q]; this.err("CS0534", "'" + k.nom + "' n'implémente pas le membre abstrait hérité '" + a.cl.nom + "." + (a.prop ? a.prop.nom + "." + a.nom.slice(0, 3) : this.signature(a)) + "'", k.j, "Écris dans " + k.nom + " : public override " + (a.prop ? a.t + " " + a.prop.nom : a.t + " " + this.signature(a)) + " …"); }
+      if (k.genre !== "class") return;
+      var vues = [];
+      (function voir(l) { l.forEach(function (i) { if (vues.indexOf(i) < 0) { vues.push(i); voir(i.ifaces); } }); })((function () { for (var l = [], c = k; c; c = c.parent) l = l.concat(c.ifaces); return l; })());
+      vues.forEach(function (i) {
+        var att = []; Object.keys(i.methodes).forEach(function (n) { att = att.concat(i.methodes[n]); }); Object.keys(i.props).forEach(function (n) { [i.props[n].get, i.props[n].set].forEach(function (x) { if (x) att.push(x); }); });
+        att.forEach(function (x) {
+          var y = null, nom = x.prop ? x.prop.nom : self.signature(x);
+          for (var c = k; c && !y; c = c.parent) y = x.prop ? (c.props[x.prop.nom] || {})[x.nom.slice(0, 3)] : (c.methodes[x.nom] || []).filter(function (z) { return cle(z) === cle(x); })[0];
+          if (!y) self.err("CS0535", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "'", k.j, "Une classe qui signe le contrat " + i.nom + " doit écrire : public " + (x.prop ? x.prop.t : x.t) + " " + nom + (x.prop ? " { get; }" : "") + ".");
+          else if (y.acces !== "public") self.err("CS0737", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : il n'est pas public", k.j, "Ajoute public devant " + (x.prop ? x.prop.nom : x.nom) + ".");
+          else if (y.t !== x.t) self.err("CS0738", "'" + k.nom + "' n'implémente pas le membre d'interface '" + i.nom + "." + nom + "' : le type de retour devrait être '" + x.t + "'", k.j);
+          else { k.vt[x.slot] = y; if (y.slot && k.vt[y.slot]) k.vt[x.slot] = k.vt[y.slot]; }
+        });
+      });
+    },
+    valeurDepart: function (k, ch) { // = valeur, à la déclaration d'un attribut ou d'une propriété
+      var m = this.m, ini = ch.ast.ini, e = null, d = valeurDefaut(ch.t), i = ch.case;
+      this.ctx = new Contexte(null, k.nom, "void"); this.ctx.portees.push(new Portee()); this.fl = new Etat(new Set(), false); this.enDepart = true;
+      if (ini) e = this.vers(this.ex(ini, ch.t), ch.t, ini);
+      this.enDepart = false;
+      if (ch.estCst) { if (!e) this.err("CS0145", "Un champ const requiert qu'une valeur soit fournie", ch.j); else if (e.cst === undefined) { if (e.t !== "erreur") this.err("CS0133", "L'expression assignée à '" + ch.nom + "' doit être une constante", ini.j); } else ch.cst = e.cst; }
+      if (ch.stat) m.initChamps.push(function () { m.champs[i] = d; });
+      if (ch.stat && e) m.initStat.push(function () { m.champs[i] = e.f({ v: [], p: null, o: null }); });
+      if (!ch.stat && e) k.inits.push(function (o) { o.v[i] = e.f({ v: [], p: null, o: null }); });
+    },
+    /** Début d'un constructeur : valeurs de départ, puis constructeur de la classe mère (ou : this(…)). */
+    teteConstructeur: function (x) {
+      var self = this, m = this.m, k = x.cl, ini = x.init, appel = null, P = k.parent;
+      this.enTeteCtor = true;
+      if (ini) {
+        var args = this.lireArgs(ini.args);
+        if (ini.sorte === "base" && !P) {
+          if (k.exc) { var fa = args[0] ? this.vers(args[0], "string", args[0].node).f : null; appel = function (fr) { if (fa) fr.o.message = fa(fr); }; }
+          else if (args.length) this.err("CS1729", "'object' ne contient pas de constructeur qui accepte " + args.length + " argument(s)", ini.j, "La classe " + k.nom + " n'a pas de classe mère : enlève : base(…).");
+        } else {
+          var cible = ini.sorte === "this" ? k : P, liste = ini.sorte === "this" ? k.ctors.filter(function (y) { return y !== x; }) : P.ctors;
+          if (!liste.length) this.err("CS0516", "Le constructeur '" + k.nom + "' ne peut pas s'appeler lui-même", ini.j);
+          else { var a = this.appelUtilisateur(liste, args, { f: { j: ini.j }, j: ini.j }, -1, { f: function (fr) { return fr.o; }, ctor: true, interne: true }); appel = a.f; void cible; }
+        }
+      } else if (P) {
+        var sans = P.ctors.filter(function (y) { return y.params.every(function (p) { return p.def; }); })[0];
+        if (!sans) { var y0 = P.ctors[0]; this.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis '" + y0.params[0].nom + "' de '" + this.signature(y0) + "'", x.j, "La classe mère " + P.nom + " a besoin de valeurs : " + (x.auto ? "écris un constructeur dans " + k.nom + " qui les transmet avec : base(…)." : "ajoute : base(" + y0.params.map(function (p) { return p.nom; }).join(", ") + ") après les parenthèses.")); }
+        else { if (sans.acces === "private") this.err("CS0122", "'" + self.signature(sans) + "' est inaccessible en raison de son niveau de protection", x.j); appel = function (fr) { m.appeler(sans, sans.params.map(function (p) { return p.valDef(fr); }), null, fr.o); }; }
+      }
+      this.enTeteCtor = false;
+      var inits = ini && ini.sorte === "this" ? [] : k.inits;
+      return function (fr) { for (var i = 0; i < inits.length; i++) inits[i](fr.o); if (appel) appel(fr); };
+    },
+
+    // ---------------------------------------------------------------- recherche des membres
+    enInstance: function () { if (this.enDepart || this.enTeteCtor) return false; for (var c = this.ctx; c; c = c.parent) if (c.meth && c.meth.cl) return !c.meth.stat; return false; },
+    parAutrui: function (mb, base) { return mb.acces === "protected" && !!base && !!base.t && !base.soi && this.classe !== mb.cl && !!this.classe && !!REG.types[base.t] && !derive(REG.types[base.t], this.classe.nom); },
+    enConstructeurDe: function (k) { return !!(this.ctx && this.ctx.meth && this.ctx.meth.ctor && this.ctx.meth.cl === k); },
+    membreDe: function (k, nom) {
+      for (var c = k; c; c = c.parent) { if (c.champs[nom]) return c.champs[nom]; if (c.props[nom]) return c.props[nom]; if (c.genre === "interface") for (var i = 0; i < c.ifaces.length; i++) { var r = this.membreDe(c.ifaces[i], nom); if (r) return r; } }
+      return null;
+    },
+    methodesK: function (k, nom) { // les plus proches d'abord ; une méthode redéfinie n'est comptée qu'une fois
+      var l = [], vus = vide();
+      (function voir(c) { for (; c; c = c.parent) { (c.methodes[nom] || []).forEach(function (x) { if (!vus[cle(x)]) { vus[cle(x)] = 1; l.push(x); } }); if (c.genre === "interface") c.ifaces.forEach(voir); } })(k);
+      return l;
+    },
+    nomsMembres: function (k, quoi) { var r = []; for (var c = k; c; c = c.parent) r = r.concat(quoi === "m" ? Object.keys(c.methodes) : Object.keys(c.champs).concat(Object.keys(c.props))); return r; },
+    aToString: function (k) { if (k.genre === "interface" || k.abs) return true; for (var c = k; c; c = c.parent) if ((c.methodes.ToString || []).some(function (x) { return !x.params.length; })) return true; return Object.keys(REG.types).some(function (n) { var d = REG.types[n]; return d !== k && d.genre === "class" && derive(d, k.nom) && (d.methodes.ToString || []).length; }); },
+    accesOk: function (cl, a) { return a === "public" || this.classe === cl || (a === "protected" && !!this.classe && derive(this.classe, cl.nom)); },
+    refusAcces: function (cl, nom, a, j) {
+      return this.err("CS0122", "'" + cl.nom + "." + nom + "' est inaccessible en raison de son niveau de protection", j, a === "protected" ? "protected : seules la classe " + cl.nom + " et ses classes dérivées y ont accès." : "« " + nom + " » est privé (private, ou aucun mot devant) : seul le code de la classe " + cl.nom + " y a accès. Passe par une méthode ou une propriété publique.");
+    },
+    sansObjet: function (cl, nom, j, methode) {
+      if (this.enDepart || this.enTeteCtor) return this.err(this.enDepart ? "CS0236" : "CS0120", this.enDepart ? "Un initialiseur de champ ne peut pas faire référence au membre non statique '" + cl.nom + "." + nom + "'" : "Une référence d'objet est requise pour le membre non statique '" + cl.nom + "." + nom + "'", j, "L'objet n'est pas encore construit à cet endroit : fais ce calcul dans le constructeur.");
+      return this.err("CS0120", "Une référence d'objet est requise pour " + (methode ? "la méthode non statique" : "la propriété ou le champ non statique") + " '" + cl.nom + "." + nom + "'", j, this.classe ? "Une méthode static n'a pas d'objet en cours. Enlève static, ou crée un objet : " + cl.nom + " x = new …" : cl.nom + " est le plan, pas un objet. Crée d'abord un objet avec new, puis écris nomDeLObjet." + nom + ".");
+    },
+    /** Quel objet reçoit l'appel ? null : méthode static ; false : erreur déjà signalée. */
+    recepteur: function (x, j, cible) {
+      if (!this.accesOk(x.cl, x.acces) && !(cible && cible.interne && x.acces !== "private")) { this.refusAcces(x.cl, x.nom + (x.ctor ? "(…)" : ""), x.acces, j); return false; }
+      if (x.ctor) return { f: cible.f, slot: null };
+      if (this.parAutrui(x, cible)) { this.err("CS1540", "Impossible d'accéder au membre protégé '" + x.cl.nom + "." + x.nom + "' par l'intermédiaire d'un qualificateur de type '" + cible.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME."); return false; }
+      if (x.stat) { if (cible && cible.f && !cible.sup) { this.err("CS0176", "Le membre '" + x.cl.nom + "." + x.nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", j, "Une méthode static s'appelle sur la classe : " + x.cl.nom + "." + x.nom + "(…)."); return false; } return null; }
+      if (cible && cible.type) { this.sansObjet(x.cl, x.nom, j, true); return false; }
+      if (!cible || !cible.f) { if (!this.enInstance()) { this.sansObjet(x.cl, x.nom, j, true); return false; } return { f: function (fr) { return fr.o; }, slot: x.slot }; }
+      if (cible.sup && x.abs) { this.err("CS0205", "Impossible d'appeler un membre de base abstrait : '" + x.cl.nom + "." + this.signature(x) + "'", j, "La classe mère n'a pas écrit de code pour cette méthode."); return false; }
+      return { f: cible.f, slot: cible.sup ? null : x.slot };
+    },
+    accesImplicite: function (mb, j, lit, ecrit) {
+      if (mb.stat) return this.acceder(mb, null, j, lit, ecrit);
+      if (!this.enInstance()) return this.sansObjet(mb.cl, mb.nom, j);
+      return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true }, j, lit, ecrit);
+    },
+    /** Attribut ou propriété : { t, f, ecrire, modifier, preparer } ; base = { f, soi, sup, init } ou null (static). */
+    acceder: function (mb, base, j, lit, ecrit) {
+      var m = this.m, i = mb.case, st = mb.stat, of = base && base.f, plein = mb.cl.nom + "." + mb.nom, soi = !base || base.soi, dansCtor = soi && this.enConstructeurDe(mb.cl) && !st, get, set;
+      if (!this.accesOk(mb.cl, mb.acces)) return this.refusAcces(mb.cl, mb.nom, mb.acces, j);
+      if (this.parAutrui(mb, base)) return this.err("CS1540", "Impossible d'accéder au membre protégé '" + plein + "' par l'intermédiaire d'un qualificateur de type '" + base.t + "'", j, "protected : une classe dérivée utilise ce membre sur ELLE-MÊME, pas sur un autre " + base.t + ".");
+      this.n(ecrit ? "ecrit:" + mb.nom : "lit:" + mb.nom);
+      if (mb.estCst) { if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + mb.nom + "' est une constante", j, "Une constante ne change jamais."); var k = mb.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: mb.t, f: function () { return k; }, cst: k }; }
+      function obj(fr) { var o = of(fr); if (o === null || o === undefined) throw nulRef(true); return o; }
+      if (mb.genre === "champ") {
+        if (ecrit && mb.ro && !dansCtor) return this.err(st ? "CS0198" : "CS0191", "Un champ readonly ne peut pas être assigné (sauf dans un constructeur ou un initialiseur)", j, "readonly : « " + mb.nom + " » reçoit sa valeur à la construction, puis ne change plus.");
+        get = function (o) { return o.v[i]; }; set = function (o, v) { o.v[i] = v; };
+        if (st) { get = function () { return m.champs[i]; }; set = function (o, v) { m.champs[i] = v; }; }
+      } else {
+        if (lit && !mb.get) return this.err("CS0154", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car il lui manque l'accesseur get", j, "Cette propriété s'écrit mais ne se lit pas.");
+        if (lit && !this.accesOk(mb.cl, mb.get.acces)) return this.err("CS0271", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur get n'est pas accessible", j);
+        if (ecrit && !mb.set && !(mb.auto && (dansCtor || (st && !this.ctx.meth)))) return this.err("CS0200", "Impossible d'assigner à la propriété ou à l'indexeur '" + plein + "' : il est en lecture seule", j, "Cette propriété n'a pas de set : sa valeur se décide dans la classe" + (mb.auto ? ", dans le constructeur" : "") + ".");
+        if (ecrit && mb.set && mb.set.init && !dansCtor && !(base && base.init)) return this.err("CS8852", "La propriété init-only '" + plein + "' peut uniquement être assignée dans un initialiseur d'objet ou un constructeur", j, "init : la valeur se donne à la création, puis ne change plus.");
+        if (ecrit && mb.set && !this.accesOk(mb.cl, mb.set.acces)) return this.err("CS0272", "Impossible d'utiliser la propriété '" + plein + "' dans ce contexte, car l'accesseur set n'est pas accessible", j, "Le set est " + mb.set.acces + " : de l'extérieur, on lit " + mb.nom + " mais on ne le change pas. Utilise une méthode de la classe.");
+        var direct = mb.auto && !(mb.get && mb.get.virt), slotG = base && !base.sup && mb.get && mb.get.slot, slotS = base && !base.sup && mb.set && mb.set.slot, xg = mb.get, xs = mb.set;
+        if (ecrit && !mb.set) { set = function (o, v) { o.v[i] = v; }; }
+        else if (direct) set = st ? function (o, v) { m.champs[i] = v; } : function (o, v) { o.v[i] = v; };
+        else set = function (o, v) { m.appeler(slotS && o.c.vt[slotS] || xs, [v], null, o); };
+        if (direct) get = st ? function () { return m.champs[i]; } : function (o) { return o.v[i]; };
+        else get = function (o) { return m.appeler(slotG && o.c.vt[slotG] || xg, [], null, o); };
+        if (soi && !mb.auto && this.ctx && this.ctx.meth && this.ctx.meth.prop === mb && (this.ctx.meth === mb.get ? lit : ecrit)) this.warn("ATELIER", "La propriété " + mb.nom + " s'utilise elle-même : elle tournerait en rond sans fin", j, "Range la valeur dans un attribut privé, par exemple " + mb.nom.charAt(0).toLowerCase() + mb.nom.slice(1) + " (en minuscule).");
+      }
+      if (st) return { t: mb.t, f: function () { return get(null); }, ecrire: function (fr, v) { set(null, v); }, modifier: function (fr, g, avant) { var a = get(null), n = g(a); set(null, n); return avant ? n : a; } };
+      return { t: mb.t, prop: mb.genre === "prop", f: function (fr) { return get(obj(fr)); }, ecrire: function (fr, v) { set(obj(fr), v); },
+        preparer: function (fr) { var o = of(fr), l = m.l; return function (v) { m.l = l; if (o === null || o === undefined) throw nulRef(true); set(o, v); }; },
+        modifier: function (fr, g, avant) { var o = obj(fr), a = get(o), n = g(a); set(o, n); return avant ? n : a; } };
+    },
+    /** Type à gauche d'un point : { k } si c'est le NOM d'un type (Robot.Nombre), sinon null. Gère « Etat Etat » (propriété qui porte le nom de son type). */
+    nomDeType: function (o, membre) {
+      if (o.k !== "nom" || !REG.types[o.nom]) return null;
+      var k = REG.types[o.nom], r = this.chercher(o.nom); if (!r) return k;
+      if (r.v.t !== o.nom) return null;
+      return k.genre === "enum" ? (k.valeurs[membre] !== undefined ? k : null) : ((this.membreDe(k, membre) || {}).stat || this.methodesK(k, membre).some(function (x) { return x.stat; }) ? k : null);
+    },
+    /** x.Membre avec des objets ; null : pas concerné (Console, tableaux, textes…). */
+    accesPoint: function (e, lit, ecrit) {
+      var nom = e.nom, k, mb, p;
+      if (e.o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", e.o.j);
+        this.n("base"); k = this.classe.parent; mb = k && this.membreDe(k, nom);
+        if (!mb) return this.classe.exc && nom === "Message" ? { t: "string", f: function (fr) { return fr.o.message; } } : this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", e.j);
+        return this.acceder(mb, { f: function (fr) { return fr.o; }, soi: true, sup: true }, e.j, lit, ecrit);
+      }
+      k = this.nomDeType(e.o, nom);
+      if (k) {
+        if (k.genre === "enum") {
+          if (k.valeurs[nom] === undefined) { p = proche(nom, Object.keys(k.valeurs)); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, (p ? "Voulais-tu écrire « " + p + " » ? " : "") + "Valeurs possibles : " + Object.keys(k.valeurs).join(", ") + "."); }
+          if (ecrit) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable, une propriété ou un indexeur", e.j);
+          var v = k.valeurs[nom]; this.n("enum-valeur"); return { t: k.nom, f: function () { return v; }, cst: v };
+        }
+        mb = this.membreDe(k, nom);
+        if (!mb) { if (this.methodesK(k, nom).length) return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : " + nom + "()."); p = proche(nom, this.nomsMembres(k, "v")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", e.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        if (!mb.stat) return this.accesOk(mb.cl, mb.acces) ? this.sansObjet(k, nom, e.j) : this.refusAcces(mb.cl, nom, mb.acces, e.j);
+        this.n("static-lu"); return this.acceder(mb, null, e.j, lit, ecrit);
+      }
+      if (this.classeDe(e.o)) return null;
+      var x = this.ex(e.o), f = x.f, t = x.t, g = generique(t); if (t === "erreur") return x;
+      k = REG.types[t];
+      if (k && k.genre !== "enum") {
+        mb = this.membreDe(k, nom);
+        if (mb && mb.stat) return this.err("CS0176", "Le membre '" + mb.cl.nom + "." + nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", e.j, "« " + nom + " » est static : il appartient à la classe. Écris " + mb.cl.nom + "." + nom + ".");
+        if (mb) return this.acceder(mb, { f: f, t: t, soi: e.o.k === "this" }, e.j, lit, ecrit);
+        if (k.exc && nom === "Message") return { t: "string", f: function (fr) { var o = f(fr); if (!o) throw nulRef(true); return o.message; } };
+        if (this.methodesK(k, nom).length || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : ." + nom + "().");
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (g) {
+        var lire = { "List.Count": ["int", function (o) { return o.a.length; }], "Dictionary.Count": ["int", function (o) { return o.m.size; }], "Dictionary.Keys": ["List<" + g.a[0] + ">", function (o) { return new Suite("List<" + g.a[0] + ">", Array.from(o.m.keys())); }], "Dictionary.Values": ["List<" + g.a[1] + ">", function (o) { return new Suite("List<" + g.a[1] + ">", Array.from(o.m.values())); }], "KeyValuePair.Key": [g.a[0], function (o) { return o.k; }], "KeyValuePair.Value": [g.a[1], function (o) { return o.v2; }] }[g.g + "." + nom];
+        if (lire) { if (ecrit) return this.err("CS0200", "Impossible d'assigner à la propriété '" + g.g + "." + nom + "' : elle est en lecture seule", e.j, "La taille change toute seule avec Add et Remove."); this.n(nom); return { t: lire[0], f: function (fr) { var o = f(fr); if (o === null || o === undefined) throw nulRef(true); return lire[1](o); } }; }
+        return this.membreObjetInconnu(t, nom, e.j);
+      }
+      if (t === "Type" && nom === "Name") return { t: "string", f: function (fr) { return f(fr).nom; } };
+      if (t === "object" || k) return this.membreObjetInconnu(t, nom, e.j);
+      return null;
+    },
+    typeMembre: function (e) { // type d'un membre, sans rien signaler ni compter
+      var err = this.erreurs, av = this.avert, co = this.compte, fl = copieE(this.fl), r; this.erreurs = []; this.avert = []; this.compte = {};
+      try { r = this.accesPoint(e, false, false); } finally { this.erreurs = err; this.avert = av; this.compte = co; this.fl = fl; }
+      return r && r.t !== "erreur" ? r.t : null;
+    },
+    membreObjetInconnu: function (t, nom, j) {
+      var k = REG.types[t], g = generique(t), dispo, conseil = "", self = this;
+      if (g) {
+        dispo = (g.g === "KeyValuePair" ? ["Key", "Value"] : ["Count"]).concat(g.g === "Dictionary" ? ["Keys", "Values"] : [], Object.keys(this.methodesSuite(t)));
+        if (/^(length|size|taille|count)$/i.test(nom)) conseil = "Le nombre d'éléments d'une liste s'écrit .Count (et .Length pour un tableau).";
+        else if (/^(Sum|Average|Max|Min|Where|Select|OrderBy|OrderByDescending|First|FirstOrDefault|Last|Any|All|Distinct|ToList|Find|FindAll|Exists|ForEach)$/.test(nom)) conseil = "Cet outil tout fait n'est pas disponible ici : écris la boucle toi-même, c'est tout l'intérêt !";
+      } else if (k) {
+        dispo = this.nomsMembres(k, "v").concat(this.nomsMembres(k, "m"), "ToString");
+        Object.keys(REG.types).some(function (n) { var d = REG.types[n]; if (d !== k && d.genre === "class" && derive(d, t) && (self.membreDe(d, nom) || self.methodesK(d, nom).length)) { conseil = "« " + nom + " » existe dans " + n + ", mais la variable est de type " + t + " : teste avec if (x is " + n + " y), ou place le membre dans " + t + "."; return true; } return false; });
+      } else dispo = ["ToString"];
+      var p = proche(nom, dispo); if (!conseil) conseil = p ? "Voulais-tu écrire « " + p + " » ?" + (p.toLowerCase() === nom.toLowerCase() ? " C# distingue les majuscules des minuscules." : "") : k ? "La classe " + t + " n'a pas ce membre : ajoute-le, ou vérifie son nom." : "";
+      return this.err("CS1061", "'" + t + "' ne contient pas de définition pour '" + nom + "'", j, conseil);
+    },
+    /** Appel x.Methode(…) avec des objets ; null : pas concerné. */
+    appelObjet: function (e, f) {
+      var nom = f.nom, o = f.o, k, l, self = this, m = this.m, args;
+      if (o.k === "base") {
+        if (!this.enInstance() || !this.classe) return this.err("CS1511", "Le mot clé 'base' n'est pas valide dans une méthode static", o.j);
+        this.n("base"); k = this.classe.parent; l = k ? this.methodesK(k, nom) : []; args = this.lireArgs(e.args);
+        if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: function (fr) { return fr.o; }, sup: true });
+        if (nom === "ToString" && !args.length) return { t: "string", f: function (fr) { return fr.o.c.nom; } };
+        return this.err("CS0117", "'" + (k ? k.nom : "object") + "' ne contient pas de définition pour '" + nom + "'", f.j);
+      }
+      k = this.nomDeType(o, nom);
+      if (k) {
+        l = this.methodesK(k, nom); args = this.lireArgs(e.args);
+        if (!l.length) { var p = proche(nom, this.nomsMembres(k, "m")); return this.err("CS0117", "'" + k.nom + "' ne contient pas de définition pour '" + nom + "'", f.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); }
+        this.n("appel-static"); return this.appelUtilisateur(l, args, e, -1, { type: true });
+      }
+      if (this.classeDe(o)) return null;
+      var err0 = this.erreurs.length, x = this.ex(o), xf = x.f, t = x.t, g = generique(t); if (t === "erreur") { if (this.erreurs.length === err0) return x; this.lireArgs(e.args); return x; }
+      k = REG.types[t];
+      if (!k && !g && t !== "object" && t !== "Type") { if (nom === "GetType") return this.typeReel(xf, t); return null; }
+      args = this.lireArgs(e.args);
+      if (nom === "GetType" && !args.length) return this.typeReel(xf, t);
+      if (g) {
+        var ms = this.methodesSuite(t);
+        if (possede(ms, nom)) { this.n("appel:" + g.g + "." + nom); if (typeof ms[nom] === "function") return ms[nom].call(this, args, f); return this.appelNatif(t + "." + nom, ms[nom], args, e, xf); }
+        if (nom !== "ToString") return this.membreObjetInconnu(t, nom, f.j);
+      }
+      l = k && k.genre !== "enum" ? this.methodesK(k, nom) : [];
+      if (l.length) return this.appelUtilisateur(l, args, e, -1, { f: xf, t: t, soi: o.k === "this" });
+      if (nom === "ToString" && !args.length) { this.n("appel:ToString"); var tx = texteDe(t); return { t: "string", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return tx(y); } }; }
+      if (nom === "Equals" && args.length === 1) { var b = this.vers(args[0], estRef(t) ? "object" : t, args[0].node).f; return { t: "bool", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return m.egaux(y, b(fr)); } }; }
+      if (nom === "GetHashCode" && !args.length) return { t: "int", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return y.c && y.c.vt.GH ? m.appeler(y.c.vt.GH, [], null, y) : (y.id || 1) * 7919; } };
+      var mb = k && this.membreDe(k, nom);
+      if (mb) return this.err("CS1955", "Membre '" + mb.cl.nom + "." + nom + "' qui ne peut pas être appelé et utilisé comme une méthode", f.j, "« " + nom + " » est un" + (mb.genre === "prop" ? "e propriété" : " attribut") + " : enlève les parenthèses.");
+      void self; return this.membreObjetInconnu(t, nom, f.j);
+    },
+    typeReel: function (xf, t) { this.n("GetType"); return { t: "Type", f: function (fr) { var y = xf(fr); if (y === null) throw nulRef(true); return { nom: estRef(t) ? nomDeValeur(y) : NOMS_NET[t] || t }; } }; },
+    exObjet: function (e) {
+      var self = this;
+      if (e.k === "tempo") { var pile = e.pile; return { t: e.t || "erreur", f: function () { return pile[pile.length - 1]; } }; }
+      if (e.k === "as") {
+        var a = this.ex(e.e), t = e.t, af = a.f; this.n("as"); if (a.t === "erreur") return a;
+        if (!estRef(t)) return this.err("CS0077", "L'opérateur as doit être utilisé avec un type référence ('" + t + "' est un type valeur)", e.j, "Pour les nombres, utilise un cast : (" + t + ")x.");
+        if (!this.castObjet(a.t, t) && a.t !== t && a.t !== "null") return this.err("CS0039", "Impossible de convertir le type '" + a.t + "' en '" + t + "'", e.j, "Ces deux types n'ont aucun lien d'héritage.");
+        return { t: t, f: function (fr) { var v = af(fr); return estInstance(v, t) ? v : null; } };
+      }
+      var o = this.ex(e.o), of = o.f; if (o.t === "erreur") return o; // x?.Suite
+      if (!estRef(o.t)) return this.err("CS0023", "Impossible d'appliquer l'opérateur '?' à un opérande de type '" + o.t + "'", e.j, "Seule une référence peut valoir null.");
+      e.tempo.t = o.t; this.n("?."); var s = this.ex(e.suite), sf = s.f, p2 = e.tempo.pile; void self;
+      if (s.t !== "void" && s.t !== "erreur" && !estRef(s.t)) return this.err("ATELIER", "« ?. » suivi d'une valeur de type " + s.t + " n'est pas disponible dans cet atelier", e.j, "Teste d'abord : if (x != null).");
+      return { t: s.t, f: function (fr) { var v = of(fr); if (v === null) return null; p2.push(v); try { return sf(fr); } finally { p2.pop(); } } };
+    },
+    // ---------------------------------------------------------------- conversions entre types d'objets
+    /** Cast de → vers : fonction de conversion, ou null s'il est impossible. */
+    castObjet: function (de, vers) {
+      if (de === vers) return function (v) { return v; };
+      if ((estEnum(de) && /^(int|long)$/.test(vers)) || (estEnum(vers) && de === "int")) return vers === "long" ? function (v) { return BigInt(v); } : function (v) { return v; };
+      if (implicite(de, vers) >= 0 && !numerique(de)) { var c = convertisseur(de, vers); return c || function (v) { return v; }; }
+      if (de === "object" && !estRef(vers)) return function (v) { if (v === null) throw nulRef(true); if (!estInstance(v, vers)) throw mauvaisCast(v, vers); return v.v; };
+      var a = REG.types[de], b = REG.types[vers], ok = de === "object" || (de === "Exception" && b && b.exc) || (a && b && a.genre !== "enum" && b.genre !== "enum" && (derive(b, de) || (a.genre === "interface" && !b.sealed) || (b.genre === "interface" && !a.sealed)));
+      return ok ? function (v) { if (v !== null && !estInstance(v, vers)) throw mauvaisCast(v, vers); return v; } : null;
+    },
+    conseilObjet: function (de, vers) {
+      var a = REG.types[de], b = REG.types[vers];
+      if (a && b && derive(b, de)) return "Tout " + vers + " est un " + de + ", mais un " + de + " n'est pas toujours un " + vers + " : teste avec if (x is " + vers + " y).";
+      if (b && b.genre === "enum") return "Écris la valeur avec son type : " + vers + "." + Object.keys(b.valeurs)[0] + ".";
+      if (a && /^List</.test(vers)) return "Il faut toute une liste. Pour y ranger un seul objet : liste.Add(objet).";
+      if (/^List</.test(de) && b) return "C'est toute une liste : précise l'élément avec [ ] ou parcours-la avec foreach.";
+      if (b && de === "string") return "Un " + vers + " est un objet : crée-le avec new " + vers + "(…).";
+      if (a && vers === "string") return "Un objet n'est pas un texte : utilise une de ses propriétés, ou .ToString().";
+      if (a && a.genre === "class" && numerique(vers)) return "C'est tout un objet : choisis une de ses propriétés avec un point.";
+      return "";
+    },
+    motifType: function (p, t) {
+      var ty = p.t, self = this, v = null, c; this.n("is"); this.n("is:" + ty);
+      if (t !== "erreur" && t !== ty && !this.castObjet(t, ty) && implicite(t, ty) < 0) this.err("CS8121", "Une expression de type '" + t + "' ne peut pas être gérée par un modèle de type '" + ty + "'", p.j, "Un " + t + " ne sera jamais un " + ty + " : ces types n'ont aucun lien.");
+      if (p.nom) { v = self.declarer(p.nom, ty, p.jn); v.lu = v.assigne = true; this.fl.s.add(v.id); c = v.case; }
+      var valeur = !estRef(ty), boite = t === "object";
+      return function (x, fr) { var ok = estRef(t) ? estInstance(x, ty) : t === ty; if (ok && v) fr.v[c] = valeur && boite ? x.v : x; return ok; };
+    },
+    // ---------------------------------------------------------------- création
+    nouvelObjet: function (t, e) {
+      var self = this, m = this.m, k = REG.types[t], g = generique(t), j = e.jt || e.j;
+      if (k) {
+        if (k.genre === "enum") return this.err("CS1729", "Une énumération ne se crée pas avec new", j, "Écris directement " + t + "." + Object.keys(k.valeurs)[0] + ".");
+        if (k.genre === "interface" || k.abs) return this.err("CS0144", "Impossible de créer une instance du type abstrait ou de l'interface '" + t + "'", j, k.genre === "interface" ? "Une interface est un contrat : crée un objet d'une classe qui le respecte." : "Une classe abstraite sert seulement de base : crée un objet d'une de ses classes dérivées.");
+        if (k.stat) return this.err("CS0712", "Impossible de créer une instance de la classe static '" + t + "'", j, "Utilise directement " + t + ".Membre.");
+        this.n("new"); this.n("new:" + t);
+        var pile = [], a = this.appelUtilisateur(k.ctors, this.lireArgs(e.args), { f: { j: j }, j: j }, -1, { f: function () { return pile[pile.length - 1]; }, ctor: true }), af = a.f;
+        var cree = function (fr) { var o = m.creer(k); pile.push(o); try { af(fr); } finally { pile.pop(); } if (!e.contenu) o.nait = false; return o; };
+        return e.contenu ? this.remplir(t, cree, e.contenu) : { t: t, f: cree };
+      }
+      if (t === "object") return { t: t, f: function () { return m.numeroter(new Objet()); } };
+      this.n("new:" + g.g); if (g.g === "KeyValuePair") return this.err("ATELIER", "On lit les KeyValuePair, on ne les crée pas ici", j);
+      return this.creerSuite(t, this.lireArgs(e.args), e.contenu || [], j);
+    },
+    remplir: function (t, cree, contenu) { // new Robot { Nom = "R2", Vie = 3 }
+      var self = this, k = REG.types[t], pile = [], base = { f: function () { return pile[pile.length - 1]; }, init: true }; this.n("initialiseur");
+      var poses = contenu.map(function (c) {
+        if (!c.nom) { self.err("CS0747", "Déclarateur de membre d'initialiseur non valide", c.j || contenu.j, "Entre les accolades : Propriete = valeur, séparées par des virgules."); return RIEN; }
+        var mb = self.membreDe(k, c.nom); if (!mb) { var p = proche(c.nom, self.nomsMembres(k, "v")); self.err("CS0117", "'" + t + "' ne contient pas de définition pour '" + c.nom + "'", c.j, p ? "Voulais-tu écrire « " + p + " » ?" : ""); return RIEN; }
+        var x = self.acceder(mb, base, c.j, false, true); if (x.t === "erreur") return RIEN;
+        var v = self.vers(self.ex(c.e, x.t), x.t, c.e).f; return function (fr) { x.ecrire(fr, v(fr)); };
+      });
+      return { t: t, f: function (fr) { var o = cree(fr); pile.push(o); try { poses.forEach(function (p) { p(fr); }); } finally { pile.pop(); } o.nait = false; return o; } };
+    },
+    creerSuite: function (t, args, contenu, j) { // new List<int> { 1, 2 }, new Dictionary<string, int> { ["a"] = 1 }
+      var self = this, m = this.m, g = generique(t), T = g.a[0], src = null;
+      if (args.length > 1) return this.err("CS1729", "'" + t + "' ne contient pas de constructeur qui accepte " + args.length + " arguments", j);
+      if (args.length && args[0].t !== "int" && args[0].t !== "erreur") { if (g.g === "List" && (args[0].t === t || args[0].t === tabDe(T))) src = args[0].f; else return this.err("CS1503", "Argument 1 : conversion impossible de '" + args[0].t + "' en 'int'", args[0].j, "new " + t + "() crée une liste vide."); }
+      var elems = contenu.map(function (c) {
+        if (g.g === "List") {
+          if (!c.els || c.els.length !== 1) { self.err("CS1501", "Aucune surcharge pour la méthode 'Add' n'accepte " + (c.els ? c.els.length : 2) + " arguments", c.j || j, "Sépare les éléments par des virgules : { a, b, c }."); return null; }
+          return { v: self.vers(self.ex(c.els[0], T), T, c.els[0]).f };
+        }
+        var kv = c.cle ? [c.cle, c.e] : c.els || []; if (kv.length !== 2) { self.err("CS7036", "Aucun argument spécifié ne correspond au paramètre requis 'value'", c.j || j, "Chaque ligne a une clé et une valeur : { \"clé\", valeur }."); return null; }
+        return { k: self.vers(self.ex(kv[0], T), T, kv[0]).f, v: self.vers(self.ex(kv[1], g.a[1]), g.a[1], kv[1]).f, remplace: !!c.cle };
+      }).filter(function (x) { return x; });
+      return { t: t, f: function (fr) {
+        var o = m.numeroter(g.g === "List" ? new Suite(t, src ? src(fr).a.slice() : []) : new Dico(t));
+        elems.forEach(function (x) { if (g.g === "List") o.a.push(x.v(fr)); else { var c = x.k(fr); if (!x.remplace && o.m.has(c)) throw cleDouble(c, T); o.m.set(c, x.v(fr)); } });
+        return o;
+      } };
+    },
+    exceptionArgument: function (t, args) {
+      var seul = /^Argument(Null|OutOfRange)/.test(t), fs = args.map(function (a) { return this.vers(a, "string", a.node).f; }, this), par = seul ? fs[0] : fs[1], msg = seul ? fs[1] : fs[0], defaut = /Null/.test(t) ? "La valeur ne peut pas être null." : "L'argument spécifié n'était pas dans les limites de la plage des valeurs valides.";
+      return { t: "Exception", f: function (fr) { return new ExceptionCs(t, (msg ? msg(fr) : defaut) + (par ? " (Paramètre '" + par(fr) + "')" : "")); } };
+    },
+    exIndexSuite: function (o, e, idx) {
+      var m = this.m, of = o.f, g = generique(o.t), nf = idx.f, fin = idx.fin, K = texteDe(g.a[0]);
+      if (e.i.length !== 1) return this.err("CS1501", "Aucune surcharge pour la méthode 'this' n'accepte " + e.i.length + " arguments", e.j);
+      function suite(fr) { var s = of(fr); if (s === null || s === undefined) throw nulRef(true); return s; }
+      if (g.g === "KeyValuePair") return this.err("CS0021", "Impossible d'appliquer l'indexation avec [] à une expression de type '" + o.t + "'", e.j, "Utilise .Key et .Value.");
+      if (g.g === "Dictionary") {
+        this.n("index-dico"); var lireD = function (s, k) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (!s.m.has(k)) throw new ExceptionCs("KeyNotFoundException", "La clé donnée '" + K(k) + "' n'était pas présente dans le dictionnaire.", "Teste d'abord avec ContainsKey."); return s.m.get(k); };
+        return { t: g.a[1], f: function (fr) { return lireD(suite(fr), nf(fr)); }, ecrire: function (fr, v) { var s = suite(fr), k = nf(fr); if (!s.m.has(k)) s.ver++; s.m.set(k, v); },
+          preparer: function (fr) { var s = suite(fr), k = nf(fr); return function (v) { if (!s.m.has(k)) s.ver++; s.m.set(k, v); }; }, modifier: function (fr, f, avant) { var s = suite(fr), k = nf(fr), a = lireD(s, k), n = f(a); s.m.set(k, n); return avant ? n : a; } };
+      }
+      this.n("index-liste");
+      function place(s, i) { if (fin) i = s.a.length - i; if (i < 0 || i >= s.a.length) throw horsListe(i, s.a.length); return i; }
+      return { t: g.a[0], f: function (fr) { var s = suite(fr); return s.a[place(s, nf(fr))]; }, ecrire: function (fr, v) { var s = suite(fr), i = place(s, nf(fr)); s.a[i] = v; s.ver++; },
+        preparer: function (fr) { var s = suite(fr), i = nf(fr), l = m.l; return function (v) { m.l = l; s.a[place(s, i)] = v; s.ver++; }; }, modifier: function (fr, f, avant) { var s = suite(fr), i = place(s, nf(fr)), a = s.a[i], n = f(a); s.a[i] = n; s.ver++; return avant ? n : a; } };
+    },
+    methodesSuite: function (t) {
+      if (REG.suites[t]) return REG.suites[t];
+      var g = generique(t), T = g.a[0], V = g.a[1], m = this.m, r = {};
+      function trouver(o, x) { return o.a.findIndex(function (y) { return m.egaux(y, x, T); }); }
+      if (g.g === "List") {
+        r = {
+          Add: [S([T], "void", function (o, x) { o.a.push(x); o.ver++; if (o.a.length > 200000) throw new ExceptionCs("OutOfMemoryException", "Mémoire insuffisante.", "Cette liste grandit sans fin : vérifie ta boucle."); })],
+          AddRange: [S([t], "void", function (o, x) { if (!x) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null."); o.a = o.a.concat(x.a); o.ver++; }), S([tabDe(T)], "void", function (o, x) { o.a = o.a.concat(x.a); o.ver++; })],
+          Insert: [S(["int", T], "void", function (o, i, x) { if (i < 0 || i > o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 0, x); o.ver++; })],
+          Remove: [S([T], "bool", function (o, x) { var i = trouver(o, x); if (i < 0) return false; o.a.splice(i, 1); o.ver++; return true; })],
+          RemoveAt: [S(["int"], "void", function (o, i) { if (i < 0 || i >= o.a.length) throw horsListe(i, o.a.length); o.a.splice(i, 1); o.ver++; })],
+          Clear: [S([], "void", function (o) { o.a = []; o.ver++; })], Contains: [S([T], "bool", function (o, x) { return trouver(o, x) >= 0; })], IndexOf: [S([T], "int", trouver)],
+          Reverse: [S([], "void", function (o) { o.a.reverse(); o.ver++; })], ToArray: [S([], tabDe(T), function (o) { return new Tableau(T, [o.a.length], o.a.slice()); })],
+          Sort: function (args, f) { return this.err("ATELIER", "Sort ne sait pas comparer deux objets « " + T + " »", f.j, "Écris toi-même le tri, en comparant une propriété."); },
+        };
+        if (numerique(T) || T === "string" || estEnum(T)) r.Sort = [S([], "void", function (o) { o.a.sort(compEl(T)); o.ver++; })];
+      } else if (g.g === "Dictionary") {
+        r = {
+          Add: [S([T, V], "void", function (o, k, v) { if (k === null) throw new ExceptionCs("ArgumentNullException", "La valeur ne peut pas être null. (Paramètre 'key')"); if (o.m.has(k)) throw cleDouble(k, T); o.m.set(k, v); o.ver++; })],
+          ContainsKey: [S([T], "bool", function (o, k) { return o.m.has(k); })], ContainsValue: [S([V], "bool", function (o, v) { return Array.from(o.m.values()).some(function (y) { return m.egaux(y, v, V); }); })],
+          Remove: [S([T], "bool", function (o, k) { return o.m.delete(k); })], Clear: [S([], "void", function (o) { o.m.clear(); o.ver++; })],
+          TryGetValue: [S([T, V], "bool", function (o, k, sortie) { var ok = o.m.has(k); sortie(ok ? o.m.get(k) : valeurDefaut(V)); return ok; })],
+        };
+        r.TryGetValue[0].modes = ["", "out"];
+      }
+      return (REG.suites[t] = r);
+    },
+  };
+  Object.keys(CompilerObjets).forEach(function (k) { Compilateur.prototype[k] = CompilerObjets[k]; });
+  function mauvaisCast(v, vers) { return new ExceptionCs("InvalidCastException", "Impossible d'effectuer un cast d'un objet de type '" + nomDeValeur(v) + "' en type '" + vers + "'.", "Vérifie le vrai type avant : if (x is " + vers + " y) { … }"); }
+  function horsListe(i, n) { return new ExceptionCs("ArgumentOutOfRangeException", "L'index était hors limites. Il ne doit pas être négatif et doit être inférieur à la taille de la collection. (Paramètre 'index')", "Indice " + i + " demandé, mais " + (n ? "les indices vont de 0 à " + (n - 1) : "la liste est vide") + "."); }
+  function cleDouble(k, T) { return new ExceptionCs("ArgumentException", "Un élément avec la même clé a déjà été ajouté. Clé : " + texteDe(T)(k), "Chaque clé est unique. Pour remplacer la valeur : dico[clé] = valeur;"); }
+
+  // =====================================================================================================
+  // Machine
+  // =====================================================================================================
+  var MAX_SORTIE = 60000, MAX_TEMPS = 180000, MAX_PROF = 2500, MAX_ETAPES = 3000;
+  function Machine(code, options) {
+    options = options || {};
+    this.scenario = options.scenario || {}; this.entrees = (this.scenario.entrees || []).map(String);
+    this.interactif = !!options.interactif; this.trace = !!options.trace; this.maxPas = options.maxPas || 5000000;
+    this.graine0 = options.graine || this.scenario.graine || 20261; this.nbChamps = 0;
+    this.erreurs = []; this.avertissements = []; this.erreur = null; this.compte = {}; this.methodes = []; this.principale = null; this.initChamps = []; this.initStat = [];
+    this.objets = !!options.objets; this.arene = options.arene || null; this.types = []; this.ordre = [];
+    REG = this.reg = this.objets ? { types: vide(), m: this, suites: vide() } : null;
+    this.remettre();
+    try {
+      var c = new Compilateur(this), arbre;
+      if (options.test === undefined) arbre = analyser(String(code), this.objets ? {} : null);
+      else { // le programme principal est remplacé par un test ; les classes et les méthodes de l'élève restent
+        var noms = nomsTypes(decouper(String(options.test)), nomsTypes(decouper(String(code)))), essai = analyser(String(options.test), { types: noms });
+        arbre = analyser(String(code), { types: noms });
+        arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
+      }
+      if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
+      c.programme(arbre); this.compte = c.compte;
+      this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
+    } catch (e) { if (!(e instanceof ErreurCs)) throw e; this.erreurs = [e]; }
+    if (this.erreurs.length) this.erreur = this.erreurs[0];
+  }
+  Machine.prototype = {
+    remettre: function () {
+      this.pas = 0; this.l = 0; this.prof = 0; this.t = 0; this.champs = []; this.evenements = []; this.lue = 0; this.coul = ""; this.fond = ""; this.nbRandom = 0;
+      this.nbObj = 0; this.crees = []; this.pile = []; this.images = []; this.derniereImage = "";
+      this.termine = false; this.attenteSaisie = null; this.etapes = []; this.traceCoupee = false; this.ret = undefined; this.cadre = null; this.invites = {}; this.lignesSaisies = {}; this.sortie = "";
+    },
+    /** Exécute le programme depuis le début, jusqu'à la fin, une erreur ou une saisie manquante. */
+    executer: function () {
+      if (this.erreurs.length || this.vide) return this;
+      this.remettre(); this.erreur = null;
+      var self = this;
+      this.garder(function () {
+        self.initChamps.forEach(function (f) { f(); }); self.initStat.forEach(function (f) { f(); });
+        self.appeler(self.principale, self.principale.params.map(function () { return tabTextes([]); }), null);
+      });
+      if (this.arene) this.photographier();
+      if (this.trace && this.termine && this.cadre) this.noter(0, this.cadre, this.principale.vars.filter(function (v) { return v.etage === 1; }), this.principale.ctx, true);
+      return this;
+    },
+    garder: function (f) {
+      REG = this.reg;
+      try { f(); this.termine = true; } catch (e) {
+        if (e === SUSPENS) return;
+        if (e === FIN_DOUCE) { this.termine = true; return; }
+        if (e instanceof RangeError) e = pileePleine();
+        if (e instanceof ExceptionCs) { this.erreur = new ErreurCs("", "Exception non gérée. " + (e.c ? "" : "System.") + e.nom + " : " + e.message, this.l, 1, 0, e.conseil); return; }
+        if (e instanceof ErreurCs) { this.erreur = e; return; }
+        throw e;
+      }
+    },
+    appeler: function (x, args, parent, o) {
+      if (++this.prof > MAX_PROF) throw pileePleine();
+      var fr = { v: args, p: parent, o: o || (parent ? parent.o : null) }, l = this.l; if (x === this.principale) this.cadre = fr;
+      if (this.trace) { this.pile.length = this.prof; this.pile[this.prof] = { fr: fr, x: x }; }
+      this.ret = undefined; x.f(fr); this.prof--; this.l = l; return this.ret;
+    },
+    // --- objets
+    numeroter: function (o) { o.id = ++this.nbObj; return o; },
+    creer: function (k) {
+      var o = k.exc ? new ExceptionCs(k.nom, "Une exception de type '" + k.nom + "' a été levée.") : new Objet();
+      o.c = k; o.v = k.defauts.slice(); this.numeroter(o); o.nait = true; if (this.arene && this.crees.length < 200) this.crees.push(o); return o;
+    },
+    texteDeValeur: function (v) { // ToString() du vrai type de l'objet
+      if (v === null || v === undefined) return "";
+      if (v instanceof Boite) return texteDe(v.t)(v.v);
+      if (typeof v === "string") return v;
+      if (v instanceof Suite || v instanceof Dico) return texteDe(v.t)(v);
+      if (v instanceof Tableau) return "System." + (NOMS_NET[v.el] || v.el) + "[]";
+      if (v.c && v.c.vt.TS) { var r = this.appeler(v.c.vt.TS, [], null, v); return r === null ? "" : r; }
+      return v.c ? v.c.nom + (v.c.exc ? ": " + v.message : "") : v instanceof ExceptionCs ? "System." + v.nom + ": " + v.message : "System.Object";
+    },
+    egaux: function (a, b, t) {
+      if (t === "decimal") return decCmp(a, b) === 0;
+      if (a instanceof Boite && b instanceof Boite) return a.t === b.t && memes(a.v, b.v, a.t);
+      if (a && a.c && a.c.vt.EQ && b !== null) return this.appeler(a.c.vt.EQ, [b], null, a);
+      return a === b;
+    },
+    /** Tous les objets encore reliés au programme (variables, attributs static), pour le pas à pas. */
+    memoire: function () {
+      var vus = [], file = [], self = this;
+      function voir(v) { if (v === null || v === undefined || typeof v !== "object") return; if (v instanceof Boite || v instanceof Paire) { voir(v.v2); return; } if (v instanceof Tableau) { if (estRef(v.el) && v.el !== "string") v.a.forEach(voir); return; } if (!v.id || vus.indexOf(v) >= 0 || vus.length >= 40) return; vus.push(v); file.push(v); }
+      for (var i = 1; i <= this.prof && i < this.pile.length; i++) { var c = this.pile[i]; if (c.x.vars) c.x.vars.forEach(function (z) { var v = c.fr.v[z.case]; if (z.ref && v) { try { v = v.lire(); } catch (e) { v = null; } } voir(v); }); voir(c.fr.o); }
+      if (this.prof < 1 && this.cadre) this.principale.vars.forEach(function (z) { voir(self.cadre.v[z.case]); });
+      this.ordre.forEach(function (k) { k.attributs.forEach(function (a) { if (a.stat && !a.estCst) voir(self.champs[a.case]); }); });
+      while (file.length) { var o = file.shift(); if (o instanceof Suite) o.a.forEach(voir); else if (o instanceof Dico) o.m.forEach(voir); else if (o.v) o.v.forEach(voir); }
+      return vus.sort(function (a, b) { return a.id - b.id; }).map(function (o) {
+        if (o instanceof Suite) { var T = generique(o.t).a[0]; return { id: o.id, c: o.t, liste: o.a.slice(0, 30).map(function (x) { return apercu(x, T); }), n: o.a.length }; }
+        if (o instanceof Dico) { var g = generique(o.t); return { id: o.id, c: o.t, champs: Array.from(o.m).slice(0, 30).map(function (x) { return [cellule(apercu(x[0], g.a[0])), apercu(x[1], g.a[1]), ""]; }) }; }
+        var ch = []; for (var k = o.c; k; k = k.parent) ch = k.attributs.filter(function (a) { return !a.stat; }).map(function (a) { return [a.nom, apercu(o.v[a.case], a.t), a.acces]; }).concat(ch);
+        return { id: o.id, c: o.c ? o.c.nom : "object", champs: ch };
+      });
+    },
+    statiques: function () { var self = this, r = []; this.ordre.forEach(function (k) { var l = k.attributs.filter(function (a) { return a.stat && !a.estCst; }); if (l.length) r.push({ c: k.nom, champs: l.map(function (a) { return [a.nom, apercu(self.champs[a.case], a.t), a.acces]; }) }); }); return r; },
+    /** Arène : photo des objets placés sur la grille, à chaque instruction qui les a changés. */
+    photographier: function () {
+      if (this.images.length >= 600) return;
+      var A = this.arene, l = [];
+      this.crees.forEach(function (o) {
+        if (o.nait) return; // constructeur pas encore terminé
+        for (var k = o.c, r = null; k && !r; k = k.parent) r = possede(A.roles, k.nom) ? A.roles[k.nom] : null; if (!r) return;
+        function lire(nom) { for (var c = o.c; c; c = c.parent) { var a = nom && (c.champs[nom] || c.props[nom]); if (a && !a.stat && a.case !== undefined) return o.v[a.case]; } return undefined; }
+        function lireAussi(nom) { var v = lire(nom); return v === undefined && nom ? lire(nom[0].toLowerCase() + nom.slice(1)) : v; } // propriété écrite sur un attribut privé : X et x
+        var x = Number(lireAussi(r.x || "X")), y = Number(lireAussi(r.y || "Y")); if (x !== x || y !== y) return;
+        var ic = lireAussi(r.symbole), vie = lireAussi(r.vie), nom = lireAussi(r.nom);
+        l.push({ id: o.id, i: typeof ic === "string" && ic ? ic : r.icone || "🤖", x: x, y: y, v: vie === undefined ? null : Number(vie), n: typeof nom === "string" ? nom : o.c.nom });
+      });
+      var cl = JSON.stringify(l); if (cl === this.derniereImage) return;
+      this.derniereImage = cl; this.images.push({ o: l, ev: this.evenements.length, l: this.l, et: this.etapes.length }); // et : étape du pas à pas
+    },
+    infini: function () { throw new ErreurCs("", "Le programme tourne sans fin : il a été arrêté.", this.l, 1, 0, "Une boucle ne se termine jamais. Vérifie que la condition finit par devenir fausse (oublié i++ ?)."); },
+    noter: function (l, fr, vis, ctx, fin) {
+      if (this.etapes.length >= MAX_ETAPES) { this.traceCoupee = true; return; }
+      var vars = [];
+      for (var i = 0; i < vis.length; i++) { var v = vis[i], x = fr.v[v.case]; if (v.ref && x) x = x.lire(); if (x !== undefined && v.t !== "erreur") vars.push({ nom: v.nom, t: v.t, v: apercu(x, v.t) }); }
+      if (this.objets && fr.o && !fin) vars.unshift({ nom: "this", t: fr.o.c.nom, v: { ref: fr.o.id, c: fr.o.c.nom } });
+      this.etapes.push({ tas: this.objets ? this.memoire() : null, stat: this.objets ? this.statiques() : null, l: l, ou: ctx.nom === "<Main>" ? "programme principal" : ctx.nom, prof: this.prof, vars: vars, ev: this.evenements.length, fin: !!fin });
+    },
+    // --- console
+    ecrire: function (s) {
+      s = String(s).replace(/\0/g, " ").replace(/\r\n?/g, "\n"); if (!s) return;
+      if (this.t > MAX_TEMPS) throw FIN_DOUCE;
+      if (this.sortie.length > MAX_SORTIE) this.infini();
+      this.sortie += s;
+      var d = this.evenements[this.evenements.length - 1];
+      if (!this.trace && d && d.txt !== undefined && !d.saisie && d.t === this.t && d.coul === this.coul && d.fond === this.fond && d.txt.length < 2000) d.txt += s;
+      else this.evenements.push({ t: this.t, txt: s, coul: this.coul, fond: this.fond });
+    },
+    effacer: function () { this.evenements.push({ t: this.t, efface: true }); },
+    bip: function (f, d) { this.evenements.push({ t: this.t, son: f, duree: d }); this.dormir(d); },
+    dormir: function (ms) { this.t += Math.max(0, ms); this.pas += 20; if (this.t > MAX_TEMPS) throw FIN_DOUCE; },
+    lireLigne: function () {
+      if (this.lue >= this.entrees.length) { this.attenteSaisie = { type: "ligne" }; throw SUSPENS; }
+      var s = this.entrees[this.lue++], ls = this.sortie.split("\n"), n = ls.length - 1;
+      this.lignesSaisies[n] = true; if (ls[n] === "" && n > 0 && !this.lignesSaisies[n - 1]) this.invites[n - 1] = true; // la question posée avec WriteLine
+      this.evenements.push({ t: this.t, txt: s + "\n", saisie: true }); this.sortie += s + "\n"; return s;
+    },
+    lireTouche: function () {
+      if (!this.interactif) return "\r";
+      if (this.lue >= this.entrees.length) { this.attenteSaisie = { type: "touche" }; throw SUSPENS; }
+      return this.entrees[this.lue++] || "\r";
+    },
+    donnerSaisie: function (s) { this.entrees.push(String(s)); return this.executer(); },
+    lignesSortie: function () { var l = this.sortie.split("\n"); if (l[l.length - 1] === "") l.pop(); return l; },
+    nouveauRandom: function (graine) {
+      var h = (graine === null ? this.graine0 + 7919 * ++this.nbRandom : Math.imul(graine, 26544357) + 101) >>> 0;
+      return { tirer: function () { h = (h + 0x6d2b79f5) >>> 0; var z = Math.imul(h ^ (h >>> 15), h | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; } };
+    },
+  };
+  function pileePleine() { return new ExceptionCs("StackOverflowException", "Dépassement de la pile.", "Une méthode s'appelle elle-même sans jamais s'arrêter."); }
+  function cellule(x) { return typeof x === "string" ? x : x.ref ? "→ #" + x.ref : "{ " + x.c.join(", ") + " }"; }
+  /** Valeur montrée par le pas à pas : texte, ou { d: dimensions, c: cases } pour un tableau. */
+  function apercu(v, t) {
+    if (v === null || v === undefined) return "null";
+    if (REG) {
+      if (estEnum(t)) return t + "." + texteDe(t)(v);
+      if (v instanceof Boite) return apercu(v.v, v.t);
+      if (v instanceof Paire) return texteDe(t)(v);
+      if (v.id) return { ref: v.id, c: v.c ? v.c.nom : v.t };
+      if (typeof v === "string") return "\"" + v + "\"";
+      if (t === "Random") return "(générateur)";
+      if (v instanceof ExceptionCs) return v.nom;
+    }
+    if (estTab(t)) { var el = elem(t); return { d: v.d, c: v.a.slice(0, 200).map(function (y) { var x = apercu(y, el); return cellule(x); }) }; }
+    if (t === "string") return "\"" + v + "\"";
+    if (t === "char") return v === 0 ? "'\\0'" : "'" + String.fromCharCode(v) + "'";
+    if (t === "bool") return v ? "true" : "false";
+    return texteDe(t)(v);
+  }
+
+  // =====================================================================================================
+  // Vérification d'une réponse
+  // =====================================================================================================
+  function executer(code, options) { return new Machine(code, options).executer(); }
+  function depuisJson(v, t) {
+    if (v === null || v === undefined) return null;
+    if (estTab(t)) {
+      var el = elem(t), r = rang(t), d = [], a = [];
+      if (!Array.isArray(v)) return null;
+      (function parcourir(x, n) { d[n] = x.length; x.forEach(function (y) { if (n < r - 1) parcourir(y, n + 1); else a.push(depuisJson(y, el)); }); })(v, 0);
+      while (d.length < r) d.push(0); return new Tableau(el, d, a);
+    }
+    if (t === "char") return typeof v === "string" ? v.charCodeAt(0) : v;
+    if (t === "long") return BigInt(v); if (t === "decimal") return decDe(String(v)); if (t === "float") return Math.fround(v);
+    return v;
+  }
+  function memes(a, b, t) {
+    if (a === null || b === null || a === undefined) return a === b;
+    if (estTab(t)) { var el = elem(t); return a.d.join() === b.d.join() && a.a.every(function (x, i) { return memes(x, b.a[i], el); }); }
+    if (t === "decimal") return decCmp(a, b) === 0;
+    if (t === "double" || t === "float") return Math.abs(a - b) <= (t === "float" ? 1e-5 : 1e-9) * Math.max(1, Math.abs(b)) || (a !== a && b !== b);
+    return a === b;
+  }
+  /** Le type convient-il à la valeur JSON attendue ? (nombre, texte, booléen, tableau) */
+  function typeConvient(t, v) {
+    if (v === null) return true;
+    if (Array.isArray(v)) return estTab(t) && (!v.length || typeConvient(rang(t) === 2 ? t.replace("[,]", "[]") : elem(t), v[0]));
+    if (typeof v === "boolean") return t === "bool";
+    if (typeof v === "string") return t === "string" || (t === "char" && v.length === 1);
+    return numerique(t) && t !== "char" && (/^(double|float|decimal)$/.test(t) || v === Math.floor(v));
+  }
+  function egalJson(val, t, att) { return val !== undefined && typeConvient(t, att) && memes(val, depuisJson(att, t), t); }
+  function litteral(v, t) {
+    if (v === undefined) return "rien";
+    var x = apercu(v, t); if (typeof x === "string") return x; if (x.ref) return "un objet " + x.c;
+    if (x.d.length !== 2) return "{ " + x.c.join(", ") + " }";
+    for (var l = [], i = 0; i < x.d[0]; i++) l.push("{ " + x.c.slice(i * x.d[1], (i + 1) * x.d[1]).join(", ") + " }");
+    return "{ " + l.join(", ") + " }";
+  }
+  function normLigne(s, casse) { var t = String(s).replace(/\s+/g, " ").trim(); return casse ? t.toLowerCase() : t; }
+  /** Les lignes attendues sont les dernières affichées ; les lignes de saisie, les questions posées juste avant une saisie et les lignes vides sont ignorées. */
+  function sortieCorrespond(m, v) {
+    var lignes = m.lignesSortie().map(function (l) { return normLigne(l, v.ignorerCasse); }), att = (v.attendu || []).map(function (l) { return normLigne(l, v.ignorerCasse); }).filter(function (l) { return l; });
+    if (v.contient) return att.every(function (a) { return lignes.some(function (l) { return l.indexOf(a) >= 0; }); });
+    function ignorable(i) { return m.lignesSaisies[i] || m.invites[i] || lignes[i] === ""; }
+    var j = att.length - 1, i = lignes.length - 1;
+    for (; i >= 0 && j >= 0; i--) { if (!m.lignesSaisies[i] && lignes[i] === att[j]) j--; else if (!ignorable(i)) return false; }
+    if (j >= 0) return false;
+    if (v.exact || !att.length) for (; i >= 0; i--) if (!ignorable(i)) return false;
+    return true;
+  }
+  function verifier(tache, reponse, opts) {
+    opts = opts || {};
+    var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
+    var maxPas = opts.maxPas || 2000000, objets = !!(tache.objets || opts.objets), prem = new Machine(code, { maxPas: maxPas, objets: objets });
+    if (prem.vide) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
+    // Une classe demandée seule se corrige sans programme principal
+    if (objets && prem.erreurs.length === 1 && prem.erreur.code === "CS5001") prem = new Machine(code, { maxPas: maxPas, objets: true, test: ";" });
+    if (prem.erreurs.length) { var n = prem.erreurs.length; return { ok: false, resultats: [], erreur: prem.erreur.texte(), message: "Le programme ne compile pas (" + n + " erreur" + (n > 1 ? "s" : "") + "). " + prem.erreur.texte() }; }
+    var cache = {}, struct = prem.compte;
+    function lancer(sc) { var k = JSON.stringify(sc || {}); if (!cache[k]) cache[k] = executer(code, { scenario: sc || {}, maxPas: maxPas, objets: objets }); return cache[k]; }
+    var resultats = (tache.verifs || []).map(function (v) {
+      var ok = false, detail = "", m;
+      if (v.type === "structure") { var nb = struct[v.contient] || 0; ok = nb >= (v.min === undefined ? (v.max === undefined ? 1 : 0) : v.min) && (v.max === undefined || nb <= v.max); }
+      else if (v.type === "fonction") { var r = verifierFonction(v, function () { return executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: objets }); }, prem, opts); ok = r.ok; detail = r.detail; }
+      else if (v.type === "classe") { REG = prem.reg; detail = verifierClasse(v, prem); ok = !detail; }
+      else if (v.type === "refus") {
+        m = new Machine(code, { test: v.code, objets: true }); ok = m.erreurs.some(function (e) { return (v.erreurs || ["CS0122"]).indexOf(e.code) >= 0; });
+        if (!ok) detail = m.erreurs.length ? m.erreurs[0].message : opts.detail ? "ce code devrait être refusé par le compilateur : " + v.code.split("\n").pop().trim() : "";
+      }
+      else if (v.type === "test") {
+        m = new Machine(code, { test: v.code, objets: true, scenario: v.scenario || {}, maxPas: maxPas });
+        if (m.erreurs.length) detail = "ta classe ne s'utilise pas comme demandé : " + m.erreurs[0].message + (opts.detail && m.erreurs[0].conseil ? " 💡 " + m.erreurs[0].conseil : "");
+        else {
+          m.executer();
+          if (m.erreur) detail = "pendant le test : " + m.erreur.message;
+          else if (m.attenteSaisie) detail = "ta classe attend une réponse au clavier : elle doit utiliser ses paramètres, pas ReadLine";
+          else { ok = sortieCorrespond(m, { attendu: v.attendu, exact: true }); if (!ok && opts.detail) detail = "le test affiche : " + (m.lignesSortie().filter(function (l) { return l.trim(); }).slice(0, 8).join(" / ") || "(rien)") + ", on attend : " + (v.attendu || []).join(" / "); }
+        }
+      }
+      else if (v.type === "arene") {
+        m = executer(code, { scenario: v.scenario || {}, maxPas: maxPas, objets: true, arene: tache.arene });
+        detail = m.erreur ? m.erreur.texte() : m.attenteSaisie ? "le programme attend une réponse au clavier" : bilanArene(m.images, tache.arene).manque; ok = !detail;
+      }
+      else {
+        m = lancer(v.scenario);
+        if (m.erreur) detail = m.erreur.texte();
+        else if (m.attenteSaisie) detail = "le programme attend encore une réponse au clavier : il pose trop de questions, ou une boucle ne s'arrête pas";
+        else if (v.type === "sansErreur") ok = true;
+        else if (v.type === "sortie") {
+          ok = sortieCorrespond(m, v);
+          if (!ok && opts.detail) detail = "le programme affiche : " + (m.lignesSortie().filter(function (l, i) { return !m.lignesSaisies[i] && l.trim(); }).slice(-6).join(" / ") || "(rien)");
+        } else if (v.type === "variable") {
+          var va = m.principale.vars.filter(function (x) { return x.nom === v.nom; }).pop(), val = va && m.cadre ? (va.estCst ? va.cst : m.cadre.v[va.case]) : undefined;
+          if (!va) { var pr = proche(v.nom, m.principale.vars.map(function (x) { return x.nom; })); detail = "il n'y a pas de variable « " + v.nom + " »" + (pr ? " (tu as écrit « " + pr + " »)" : ""); }
+          else if (v.typ && va.t !== v.typ) detail = "« " + v.nom + " » est de type " + va.t;
+          else if (v.valeur === undefined) ok = val !== undefined;
+          else { ok = egalJson(val, va.t, v.valeur); if (!ok && opts.detail) detail = val === undefined ? "« " + v.nom + " » n'a pas de valeur" : "« " + v.nom + " » vaut " + litteral(val, va.t); }
+        }
+      }
+      return { ok: ok, message: v.message || "Une vérification n'est pas réussie.", detail: detail, garde: !!v.garde };
+    });
+    var rates = resultats.filter(function (r) { return !r.ok; });
+    var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
+    return { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+  }
+  /**
+   * Bilan d'une mission dans l'arène. Le décor porte un rôle : { x, y, i, r: "mur" (interdit) | "cristal" (à ramasser) | "but" (à occuper à la fin) }.
+   * Un déplacement en ligne droite passe par toutes les cases intermédiaires. Rend { pris: [indices des cristaux, dans l'ordre], manque }.
+   */
+  function bilanArene(images, arene) {
+    var decor = arene.decor || [], l = arene.largeur || 10, h = arene.hauteur || 6, pris = [], manque = "", avant = {}, fin = images.length ? images[images.length - 1].o : [];
+    function passer(o, x, y) {
+      if (!manque && (x < 0 || y < 0 || x >= l || y >= h)) manque = o.n + " sort de l'arène (" + x + " ; " + y + ")";
+      decor.forEach(function (d, i) { if (d.x !== x || d.y !== y) return; if (d.r === "mur" && !manque) manque = o.n + " percute " + d.i + " en (" + x + " ; " + y + ")"; if (d.r === "cristal" && pris.indexOf(i) < 0) pris.push(i); });
+    }
+    images.forEach(function (im) {
+      im.o.forEach(function (o) {
+        var a = avant[o.id] || o, n = Math.max(Math.abs(o.x - a.x), Math.abs(o.y - a.y)), droit = o.x === a.x || o.y === a.y;
+        for (var i = droit && n ? 1 : n; i <= n; i++) passer(o, n && droit ? a.x + (o.x - a.x) / n * i : o.x, n && droit ? a.y + (o.y - a.y) / n * i : o.y);
+        avant[o.id] = o;
+      });
+    });
+    var reste = decor.filter(function (d, i) { return d.r === "cristal" && pris.indexOf(i) < 0; });
+    if (!manque && reste.length) manque = "il reste " + reste.length + " objet" + (reste.length > 1 ? "s" : "") + " à ramasser " + reste[0].i;
+    decor.forEach(function (d) { if (!manque && d.r === "but" && !fin.some(function (o) { return o.x === d.x && o.y === d.y; })) manque = "personne n'est sur " + d.i + " en (" + d.x + " ; " + d.y + ") à la fin"; });
+    return { pris: pris, manque: manque };
+  }
+  var ACCES = { "public": "public", "private": "privé (private)", "protected": "protected" };
+  /** Compare une classe de l'élève à la description attendue ; rend "" si tout convient, sinon ce qui manque. */
+  function verifierClasse(v, m) {
+    var k = m.reg.types[v.nom], d = "", noms = Object.keys(m.reg.types), p;
+    if (!k) { p = proche(v.nom, noms); return "il n'y a pas de " + (v.genre === "interface" ? "interface" : v.genre === "enum" ? "enum" : "classe") + " « " + v.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); }
+    if (k.genre !== (v.genre || "class")) return "« " + v.nom + " » doit être une " + (v.genre || "class");
+    if (v.abstraite !== undefined && k.abs !== v.abstraite) return "la classe " + v.nom + (v.abstraite ? " doit être abstraite" : " ne doit pas être abstraite");
+    if (v.parent !== undefined && (k.parent ? k.parent.nom : k.exc || "") !== v.parent) return v.parent ? v.nom + " doit hériter de " + v.parent : v.nom + " ne doit pas avoir de classe mère";
+    (v.interfaces || []).forEach(function (i) { if (!d && !derive(k, i)) d = v.nom + " doit respecter l'interface " + i; });
+    (v.valeurs || []).forEach(function (n) { if (!d && k.valeurs[n] === undefined) d = "il manque la valeur « " + n + " » dans " + v.nom; });
+    (v.membres || []).forEach(function (a) {
+      if (d) return;
+      var x, ps = a.params && a.params.join(", ");
+      if (a.g === "constructeur") {
+        x = k.ctors.filter(function (c) { return !c.auto && (!a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps); })[0];
+        if (!x) { d = k.ctors[0] && !k.ctors[0].auto ? "il faut un constructeur " + v.nom + "(" + ps + ")" : "il manque le constructeur de " + v.nom + (a.params ? " (" + ps + ")" : ""); return; }
+      } else if (a.g === "methode") {
+        var l = k.methodes[a.nom] || []; x = l.filter(function (c) { return !a.params || c.params.map(function (q) { return q.t; }).join(", ") === ps; })[0];
+        if (!x) { p = proche(a.nom, Object.keys(k.methodes)); d = l.length ? "les paramètres de " + a.nom + " ne conviennent pas : (" + ps + ") attendu" : "il manque la méthode « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+      } else {
+        x = a.g === "champ" ? k.champs[a.nom] : a.g === "propriete" ? k.props[a.nom] : k.champs[a.nom] || k.props[a.nom];
+        if (!x) { p = proche(a.nom, Object.keys(k.champs).concat(Object.keys(k.props))); d = a.g === "propriete" && k.champs[a.nom] ? "« " + a.nom + " » doit être une propriété (avec { get; … })" : a.g === "champ" && k.props[a.nom] ? "« " + a.nom + " » doit être un simple attribut, pas une propriété" : "il manque " + (a.g === "propriete" ? "la propriété" : "l'attribut") + " « " + a.nom + " »" + (p ? " (tu as écrit « " + p + " »)" : ""); return; }
+        if (a.ecriture && !d) { var w = x.genre === "champ" ? x.acces : x.set ? x.set.acces : "aucune"; if (w !== a.ecriture) { d = "« " + a.nom + " » : " + (a.ecriture === "aucune" ? "il ne faut pas de set" : a.ecriture === "private" ? "le set doit être privé (private set)" : "il faut un set public"); return; } }
+      }
+      var nom = a.g === "constructeur" ? "le constructeur" : "« " + a.nom + " »";
+      if (a.t && x.t !== a.t) d = nom + " doit être de type " + a.t + " (il est de type " + x.t + ")";
+      else if (a.acces && x.acces !== a.acces) d = nom + " doit être " + ACCES[a.acces];
+      else if (a.stat !== undefined && !!x.stat !== a.stat) d = nom + (a.stat ? " doit être static" : " ne doit pas être static");
+    });
+    return d;
+  }
+  function verifierFonction(v, lancer, prem, opts) {
+    var memeNom = prem.methodes.filter(function (x) { return x.nom === v.nom; }), detail = "";
+    if (!memeNom.length) { var p = proche(v.nom, prem.methodes.map(function (x) { return x.nom; })); return { ok: false, detail: "la méthode « " + v.nom + " » n'existe pas" + (p ? " (tu as écrit « " + p + " » : chaque lettre compte)" : "") }; }
+    var idx = prem.methodes.findIndex(function (x) { return x.nom === v.nom && (!v.params || x.params.map(function (p) { return p.t; }).join() === v.params.join()); });
+    if (idx < 0) return { ok: false, detail: "les paramètres de « " + v.nom + " » ne conviennent pas" + (opts.detail ? " : il faut (" + v.params.join(", ") + ")" : "") };
+    if (v.retour && prem.methodes[idx].t !== v.retour) return { ok: false, detail: "« " + v.nom + " » est de type " + prem.methodes[idx].t + (opts.detail ? ", il faut " + v.retour : "") };
+    function lignes(l) { return l.map(function (x) { return normLigne(x); }).filter(function (x) { return x; }).join("\n"); }
+    var m = lancer(); // le programme principal tourne d'abord (champs, variables utilisées par la méthode)
+    var x = m.methodes[idx], ps = x.params, cadre = m.cadre || { v: [], p: null };
+    var ok = (v.appels || []).every(function (a) {
+      var args = a.args || [], bon = true;
+      if (args.length !== ps.length) { detail = "« " + v.nom + " » a " + ps.length + " paramètre(s)" + (opts.detail ? ", il en faut " + args.length : ""); return false; }
+      if (!args.every(function (y, i) { return typeConvient(ps[i].t, y) || (typeof y === "number" && numerique(ps[i].t)); })) { detail = "les paramètres de « " + v.nom + " » n'ont pas le bon type"; return false; }
+      var vals = args.map(function (y, i) { return depuisJson(y, ps[i].t); }), res, appel = v.nom + "(" + vals.map(function (y, i) { return ps[i].mode === "out" ? "out …" : litteral(y, ps[i].t); }).join(", ") + ")";
+      m.pas = 0; m.prof = 0; m.erreur = null; m.sortie = ""; m.t = 0; m.lignesSaisies = {}; m.invites = {}; m.attenteSaisie = null; m.entrees = (a.entrees || []).map(String); m.lue = 0;
+      m.garder(function () { res = m.appeler(x, vals.map(function (y, i) { return ps[i].mode ? { lire: function () { return vals[i]; }, ecrire: function (z) { vals[i] = z; } } : y; }), x.cl ? null : cadre); });
+      if (m.erreur) { detail = "l'appel " + appel + " s'arrête : " + m.erreur.message; return false; }
+      if (m.attenteSaisie) { detail = "l'appel " + appel + " attend une réponse au clavier : la méthode doit utiliser ses paramètres, pas ReadLine"; return false; }
+      if (a.retour !== undefined) {
+        bon = x.t !== "void" && egalJson(res, x.t, a.retour);
+        if (!bon) detail = x.t === "void" ? "« " + v.nom + " » est void : elle ne renvoie rien" : appel + " renvoie " + litteral(res, x.t) + (opts.detail && typeConvient(x.t, a.retour) ? " au lieu de " + litteral(depuisJson(a.retour, x.t), x.t) : "");
+      }
+      if (bon && a.sortie) { bon = lignes(m.lignesSortie()) === lignes(a.sortie); if (!bon) detail = appel + " affiche : " + (m.lignesSortie().slice(0, 6).join(" / ") || "(rien)"); }
+      if (bon && a.apres) bon = Object.keys(a.apres).every(function (i) { var o = egalJson(vals[i], ps[i].t, a.apres[i]); if (!o) detail = "après l'appel " + appel + ", « " + ps[i].nom + " » contient " + litteral(vals[i], ps[i].t); return o; });
+      return bon;
+    });
+    return { ok: ok, detail: detail };
+  }
+
+  /** Diagramme de classes d'un programme compilé avec l'option « objets ». */
+  function diagramme(m) {
+    REG = m.reg;
+    return (m.types || []).map(function (k) {
+      if (k.genre === "enum") return { nom: k.nom, genre: "enum", valeurs: Object.keys(k.valeurs), attributs: [], methodes: [], liens: [] };
+      var ms = []; k.ctors.forEach(function (x) { if (!x.auto) ms.push(x); }); Object.keys(k.methodes).forEach(function (n) { ms = ms.concat(k.methodes[n]); });
+      var liens = []; k.attributs.forEach(function (a) { var t = a.t.replace(/\[.*$/, ""), g = generique(a.t), n = g ? g.a[g.a.length - 1] : t; if (REG.types[n] && REG.types[n].genre !== "enum" && n !== k.nom) liens.push({ vers: n, nom: a.nom, plusieurs: !!g || estTab(a.t) }); });
+      return { nom: k.nom, genre: k.genre, abs: k.abs, stat: k.stat, parent: k.parent ? k.parent.nom : k.exc, ifaces: k.ifaces.map(function (i) { return i.nom; }), liens: liens,
+        attributs: Object.keys(k.champs).map(function (n) { return k.champs[n]; }).concat(Object.keys(k.props).map(function (n) { return k.props[n]; })).map(function (a) { return { nom: a.nom, t: a.t, acces: a.acces, stat: a.stat, prop: a.genre === "prop", lecture: a.genre === "prop" && (!a.set || a.set.acces === "private") }; }),
+        methodes: ms.map(function (x) { return { nom: x.nom, ctor: !!x.ctor, t: x.t, params: x.params.map(function (p) { return p.nom + " : " + p.t; }), acces: x.acces, stat: x.stat, abs: !!x.abs, virt: !!(x.mods && (x.mods["virtual"] || x.mods["override"])) }; }) };
+    });
+  }
+
+  var AstroCsharp = {
+    Machine: Machine, bilanArene: bilanArene, diagramme: diagramme, executer: executer, verifier: verifier,
+    structure: function (code, options) { return new Machine(code, options).compte; },
+    COULEURS: COULEURS,
+  };
+  root.AstroCsharp = AstroCsharp;
+  if (typeof module !== "undefined" && module.exports) module.exports = AstroCsharp;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
 // ===== AstroReseau.gs =====
 // AstroReseau.gs — COPIE AUTOMATIQUE de modules/reseau/js/moteur/astro-reseau.js (ne pas modifier ici : lancer node tools/sync-engine.js)
 /*
@@ -12157,7 +15228,10 @@ function projetPourCellule(projet) {
  *
  * Activité « reseau » : { depart: réseau de départ, palette: [types ajoutables], verifs: [vérification] }   réponse : réseau
  *   vérification : { type, message, garde? } ; types : ping, joignables, appareils, relie, etoile, cablesCorrects, ipDans,
- *   config, ipUniques, dhcp, nomResolu, maille, liensActifs.
+ *   config, ipUniques, dhcp, nomResolu, maille, liensActifs, portsCoupes, mdpAdmin, vlanPort, exclue.
+ *   Mission budget : medailles { or, argent } = coûts maximum (crédits) du matériel ajouté et des câbles (au mètre).
+ *
+ * Mini-jeux corrigés ici aussi (bits, rj45, chemin, tableau) : voir noterJeu.
  */
 (function (root) {
   "use strict";
@@ -12216,6 +15290,7 @@ function projetPourCellule(projet) {
     c = c && typeof c === "object" ? c : {};
     if (HOTES[type]) {
       var h = { mode: c.mode === "dhcp" ? "dhcp" : "statique", ip: texte(c.ip, 20), masque: texte(c.masque, 20), passerelle: texte(c.passerelle, 20), dns: texte(c.dns, 20) };
+      if (c.carte === "off") h.carte = "off"; // carte réseau désactivée (panne classique)
       if (type === "serveur") {
         if (c.dhcp && typeof c.dhcp === "object") h.dhcp = nettoyerDhcp(c.dhcp);
         h.annuaire = tableau(c.annuaire).slice(0, 20).map(function (e) { return { nom: texte(e && e.nom, 60).toLowerCase().trim(), ip: texte(e && e.ip, 20) }; }).filter(function (e) { return e.nom; });
@@ -12232,9 +15307,44 @@ function projetPourCellule(projet) {
       if (c.dhcp && typeof c.dhcp === "object") r.dhcp = nettoyerDhcp(c.dhcp);
       return r;
     }
+    if (type === "switch") {
+      // Commutateur administrable : VLAN de chaque port (1 par défaut) ou « trunk » (transporte tous les VLAN),
+      // ports désactivés, mot de passe d'administration, noms des VLAN.
+      var sw = {};
+      if (c.vlan && typeof c.vlan === "object") {
+        var v = {};
+        PORTS["switch"].forEach(function (p) {
+          var x = c.vlan[p];
+          if (x === "trunk") v[p] = "trunk";
+          else if (x !== undefined && x !== null && x !== "") { var n = Math.floor(Number(x)); if (n >= 1 && n <= 4094 && n !== 1) v[p] = n; }
+        });
+        if (Object.keys(v).length) sw.vlan = v;
+      }
+      var coupes = tableau(c.coupes).filter(function (p, k, a) { return PORTS["switch"].indexOf(p) >= 0 && a.indexOf(p) === k; });
+      if (coupes.length) sw.coupes = coupes;
+      if (c.mdp) sw.mdp = texte(c.mdp, 40);
+      if (c.nomsVlan && typeof c.nomsVlan === "object") {
+        var nv = {};
+        Object.keys(c.nomsVlan).slice(0, 10).forEach(function (k) { var n = Math.floor(Number(k)); if (n >= 1 && n <= 4094) nv[n] = texte(c.nomsVlan[k], 20); });
+        if (Object.keys(nv).length) sw.nomsVlan = nv;
+      }
+      return sw;
+    }
     return {};
   }
-  function nettoyerDhcp(d) { return { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) }; }
+  function nettoyerDhcp(d) {
+    var x = { debut: texte(d.debut, 20), fin: texte(d.fin, 20), masque: texte(d.masque, 20), passerelle: texte(d.passerelle, 20), dns: texte(d.dns, 20) };
+    // Exclusions : adresses de l'étendue que le serveur ne distribue jamais (serveurs, imprimantes à adresse fixe) : « 192.168.1.10 » ou « 192.168.1.10-192.168.1.20 »
+    var ex = tableau(d.exclusions).slice(0, 6).map(function (e) { return texte(e, 40).replace(/\s+/g, ""); }).filter(Boolean);
+    if (ex.length) x.exclusions = ex;
+    return x;
+  }
+  function exclu(d, n) {
+    return tableau(d.exclusions).some(function (e) {
+      var morceaux = String(e).split("-"), a = ipVersNombre(morceaux[0]), b = morceaux[1] ? ipVersNombre(morceaux[1]) : a;
+      return a !== null && b !== null && n >= a && n <= b;
+    });
+  }
 
   /** Réseau propre (taille bornée, ports choisis, câbles impossibles retirés). */
   function nettoyer(etat) {
@@ -12280,6 +15390,8 @@ function projetPourCellule(projet) {
   function cableCorrect(r, c) {
     var A = trouverAppareil(r, c.a), B = trouverAppareil(r, c.b);
     if (!A || !B) return { ok: false, raison: "appareil manquant" };
+    var coupe = portCoupe(A, c.pa) ? [A, c.pa] : portCoupe(B, c.pb) ? [B, c.pb] : null;
+    if (coupe) return { ok: false, raison: "le port " + coupe[1] + " de " + coupe[0].nom + " est désactivé" };
     if (c.type === "wifi") return { ok: true };
     if (c.type === "fibre") {
       var eq = function (t) { return t === "switch" || t === "routeur"; };
@@ -12297,18 +15409,92 @@ function projetPourCellule(projet) {
     return null;
   }
 
-  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » reliée → numéro de segment. */
+  function portCoupe(a, p) { return !!a && a.type === "switch" && tableau(a.cfg && a.cfg.coupes).indexOf(p) >= 0; }
+  /** VLAN d'un port de switch : un nombre (1 par défaut) ou « trunk ». */
+  function vlanDe(a, p) { var v = a && a.type === "switch" && a.cfg && a.cfg.vlan ? a.cfg.vlan[p] : undefined; return v === "trunk" ? "trunk" : v ? Number(v) : 1; }
+  function vlansDu(r) {
+    var vs = { 1: 1 };
+    r.appareils.forEach(function (a) { if (a.type === "switch" && a.cfg.vlan) Object.keys(a.cfg.vlan).forEach(function (p) { if (a.cfg.vlan[p] !== "trunk") vs[a.cfg.vlan[p]] = 1; }); });
+    return Object.keys(vs).map(Number);
+  }
+  /**
+   * Graphe de niveau 2 : nœuds « id:port » (et, pour un switch, « id:v10 » = le VLAN 10 dans ce switch, « id:p8#10 » = le
+   * VLAN 10 sur un port trunk). Arêtes : câbles en état de marche + liaisons internes des switchs, hubs et points d'accès.
+   */
+  function grapheNiveau2(r, sauf) {
+    var aretes = [], vlans = null, parId = {};
+    r.appareils.forEach(function (a) { parId[a.id] = a; });
+    function lier(x, y) { aretes.push([x, y]); }
+    function trunk(id, p) { var a = parId[id]; return a && a.type === "switch" && vlanDe(a, p) === "trunk"; }
+    r.appareils.forEach(function (a) {
+      if (!NIVEAU2[a.type] || a.id === sauf) return;
+      var ps = PORTS[a.type];
+      if (a.type === "switch") {
+        vlans = vlans || vlansDu(r);
+        ps.forEach(function (p) {
+          if (portCoupe(a, p)) return;
+          var v = vlanDe(a, p);
+          if (v === "trunk") vlans.forEach(function (x) { lier(a.id + ":" + p + "#" + x, a.id + ":v" + x); });
+          else lier(a.id + ":" + p, a.id + ":v" + v);
+        });
+      } else for (var i = 1; i < ps.length; i++) lier(a.id + ":" + ps[i], a.id + ":" + ps[0]);
+    });
+    r.cables.forEach(function (c) {
+      if (!cableCorrect(r, c).ok) return;
+      var ta = trunk(c.a, c.pa), tb = trunk(c.b, c.pb);
+      if (ta && tb) { vlans = vlans || vlansDu(r); vlans.forEach(function (x) { lier(c.a + ":" + c.pa + "#" + x, c.b + ":" + c.pb + "#" + x); }); }
+      else if (ta) lier(c.a + ":" + c.pa + "#1", c.b + ":" + c.pb);
+      else if (tb) lier(c.a + ":" + c.pa, c.b + ":" + c.pb + "#1");
+      else lier(c.a + ":" + c.pa, c.b + ":" + c.pb);
+    });
+    return aretes;
+  }
+  /** Segments de niveau 2 (domaines de diffusion) : chaque interface « id:port » → numéro de segment (les VLAN séparent). */
   function segments(r) {
     var parent = {};
-    function cle(id, p) { return id + ":" + p; }
-    function racine(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    function racine(x) { if (!(x in parent)) parent[x] = x; while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
     function unir(x, y) { parent[racine(x)] = racine(y); }
-    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { parent[cle(a.id, p)] = cle(a.id, p); }); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 1; i < ps.length; i++) unir(cle(a.id, ps[i]), cle(a.id, ps[0])); } });
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) unir(cle(c.a, c.pa), cle(c.b, c.pb)); });
+    r.appareils.forEach(function (a) { PORTS[a.type].forEach(function (p) { racine(a.id + ":" + p); }); });
+    grapheNiveau2(r).forEach(function (e) { unir(e[0], e[1]); });
     var seg = {};
     Object.keys(parent).forEach(function (k) { seg[k] = racine(k); });
     return seg;
+  }
+  /** Table de commutation d'un switch (une fois que chaque appareil a parlé) : [{ appareil, mac, port, vlan }]. */
+  function tableCommutation(r, swId) {
+    var S = trouverAppareil(r, swId);
+    if (!S || S.type !== "switch") return [];
+    var voisins = {};
+    grapheNiveau2(r, S.id).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
+    var lignes = [], connus = {};
+    var hotes = {};
+    interfaces(r).forEach(function (i) { hotes[i.appareil + ":" + i.port] = i; });
+    var relies = portsRelies(r);
+    PORTS["switch"].forEach(function (p) {
+      var c = relies[S.id + ":" + p];
+      if (!c || portCoupe(S, p)) return;
+      var v = vlanDe(S, p);
+      var autre = c.a === S.id && c.pa === p ? c.b + ":" + c.pb : c.a + ":" + c.pa;
+      var departs = v === "trunk" ? vlansDu(r).map(function (x) { return { cle: grapheTrunkCote(r, c, S.id, x), vlan: x }; }) : [{ cle: autre, vlan: v }];
+      departs.forEach(function (d) {
+        var vu = {}, file = [d.cle];
+        vu[d.cle] = 1;
+        while (file.length) {
+          var x = file.shift();
+          if (hotes[x] && !connus[x]) {
+            connus[x] = 1;
+            lignes.push({ appareil: x.split(":")[0], mac: adresseMac(x.split(":")[0]), port: p, vlan: d.vlan });
+          }
+          (voisins[x] || []).forEach(function (y) { if (!vu[y] && y.split(":")[0] !== S.id) { vu[y] = 1; file.push(y); } });
+        }
+      });
+    });
+    return lignes.sort(function (a, b) { return PORTS["switch"].indexOf(a.port) - PORTS["switch"].indexOf(b.port) || (a.appareil < b.appareil ? -1 : 1); });
+  }
+  function grapheTrunkCote(r, c, swId, v) {
+    var autreId = c.a === swId ? c.b : c.a, autrePort = c.a === swId ? c.pb : c.pa;
+    var A = trouverAppareil(r, autreId);
+    return A && A.type === "switch" && vlanDe(A, autrePort) === "trunk" ? autreId + ":" + autrePort + "#" + v : v === 1 ? autreId + ":" + autrePort : "-";
   }
   function portsRelies(r) {
     var p = {};
@@ -12325,7 +15511,7 @@ function projetPourCellule(projet) {
       if (HOTES[a.type]) {
         var port = a.type === "portable" ? (relies[a.id + ":wifi0"] ? "wifi0" : "eth0") : "eth0";
         var c = a.cfg;
-        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port], seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
+        var i = { appareil: a.id, port: port, relie: !!relies[a.id + ":" + port] && c.carte !== "off", carteOff: c.carte === "off", seg: seg[a.id + ":" + port], ip: null, bits: null, passerelle: null, dns: null };
         if (c.mode === "dhcp") hotesDhcp.push(i);
         else { i.ip = ipVersNombre(c.ip); i.bits = bitsMasque(c.masque); i.passerelle = ipVersNombre(c.passerelle); i.dns = ipVersNombre(c.dns); if (i.ip === null || i.bits === null) i.ip = null; }
         res.push(i);
@@ -12347,13 +15533,13 @@ function projetPourCellule(projet) {
       var debut = ipVersNombre(d.debut), fin = ipVersNombre(d.fin), b = bitsMasque(d.masque);
       if (debut === null || fin === null || b === null || fin < debut) return;
       var segs = res.filter(function (i) { return i.appareil === a.id && i.ip !== null && i.relie && (a.type !== "routeur" || memeReseau(i.ip, debut, i.bits)); }).map(function (i) { return i.seg; });
-      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id });
+      if (segs.length) fournisseurs.push({ seg: segs[0], debut: debut, fin: fin, bits: b, passerelle: ipVersNombre(d.passerelle), dns: ipVersNombre(d.dns), suivant: debut, par: a.id, d: d });
     });
     hotesDhcp.sort(function (x, y) { return x.appareil < y.appareil ? -1 : 1; });
     hotesDhcp.forEach(function (i) {
       var f = i.relie ? fournisseurs.filter(function (x) { return x.seg === i.seg; })[0] : null;
       if (f) {
-        while (f.suivant <= f.fin && res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; })) f.suivant++;
+        while (f.suivant <= f.fin && (exclu(f.d, f.suivant) || res.some(function (j) { return j.ip === f.suivant && j.seg === f.seg; }))) f.suivant++;
         if (f.suivant <= f.fin) { i.ip = f.suivant++; i.bits = f.bits; i.passerelle = f.passerelle; i.dns = f.dns; i.dhcp = f.par; return; }
       }
       // Pas de serveur DHCP joignable : adresse automatique privée (169.254.x.y), comme un vrai ordinateur
@@ -12371,9 +15557,7 @@ function projetPourCellule(projet) {
   function cheminNiveau2(r, deId, dePort, versId, versPort) {
     var depart = deId + ":" + dePort, but = versId + ":" + versPort;
     var voisins = {};
-    function lier(x, y) { (voisins[x] = voisins[x] || []).push(y); (voisins[y] = voisins[y] || []).push(x); }
-    r.cables.forEach(function (c) { if (cableCorrect(r, c).ok) lier(c.a + ":" + c.pa, c.b + ":" + c.pb); });
-    r.appareils.forEach(function (a) { if (NIVEAU2[a.type]) { var ps = PORTS[a.type]; for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) lier(a.id + ":" + ps[i], a.id + ":" + ps[j]); } });
+    grapheNiveau2(r).forEach(function (e) { (voisins[e[0]] = voisins[e[0]] || []).push(e[1]); (voisins[e[1]] = voisins[e[1]] || []).push(e[0]); });
     var prec = {}, file = [depart];
     prec[depart] = null;
     while (file.length) {
@@ -12521,7 +15705,7 @@ function projetPourCellule(projet) {
     var r = propre(etat), a = trouverAppareil(r, id), i = a && interfaceHote(r, a.id);
     if (!a || !HOTES[a.type]) return { lignes: ["Commande disponible sur un PC, un portable ou un serveur."] };
     var l = ["Configuration IP", "", "Carte " + (i.port === "wifi0" ? "réseau sans fil Wi-Fi" : "Ethernet") + " :"];
-    if (!i.relie) { l.push("  Statut du média. . . . : Média déconnecté"); return { lignes: l }; }
+    if (!i.relie) { l.push("  Statut du média. . . . : " + (i.carteOff ? "Carte réseau désactivée" : "Média déconnecté")); return { lignes: l }; }
     if (tout) l.push("  DHCP activé. . . . . . : " + (a.cfg.mode === "dhcp" ? "Oui" : "Non"));
     if (i.ip === null) { l.push("  (aucune adresse IP valide)"); return { lignes: l }; }
     l.push("  Adresse IPv4 . . . . . : " + nombreVersIp(i.ip) + (i.apipa ? " (adresse automatique, aucun serveur DHCP trouvé)" : ""));
@@ -12620,9 +15804,152 @@ function projetPourCellule(projet) {
         return its.filter(function (z) { return z.ip !== null; }).every(function (z) { var k = z.ip; if (vues[k]) return false; vues[k] = 1; return true; });
       }
       case "dhcp": A = trouverAppareil(r, v.appareil); i = A && interfaceHote(r, A.id); return !!i && !!i.dhcp;
+      case "portsCoupes": { // ports libres du switch désactivés (sécurité : personne ne s'y branche en douce)
+        A = trouverAppareil(r, v.appareil);
+        if (!A || A.type !== "switch") return false;
+        var utilises = {};
+        r.cables.forEach(function (c) { if (c.a === A.id) utilises[c.pa] = 1; if (c.b === A.id) utilises[c.pb] = 1; });
+        return PORTS["switch"].every(function (p) { return utilises[p] || portCoupe(A, p); });
+      }
+      case "mdpAdmin": { A = trouverAppareil(r, v.appareil); var m = A && A.cfg && A.cfg.mdp || ""; return m.length >= (v.min || 8) && /[0-9]/.test(m) && /[a-zA-Z]/.test(m) && !/^(admin|password|motdepasse|123)/i.test(m); }
+      case "vlanPort": { A = trouverAppareil(r, v.appareil); return !!A && A.type === "switch" && String(vlanDe(A, v.port)) === String(v.vlan); }
+      case "exclue": { // l'adresse ne sera jamais distribuée par le serveur DHCP
+        A = trouverAppareil(r, v.appareil); var dd = A && A.cfg && A.cfg.dhcp, nn = ipVersNombre(v.ip);
+        if (!dd || nn === null) return false;
+        var de = ipVersNombre(dd.debut), fi = ipVersNombre(dd.fin);
+        return de === null || fi === null || nn < de || nn > fi || exclu(dd, nn);
+      }
       case "nomResolu": A = trouverAppareil(r, v.de); i = A && interfaceHote(r, A.id); return !!i && i.ip !== null && resoudre(r, i, v.nom).ok;
     }
     return false;
+  }
+
+
+  // ================================================================================== budget et médailles
+  // Mission budget : le matériel ajouté coûte des crédits, les câbles se paient au mètre (le plan fait 50 m de large).
+  // Placer un switch au bon endroit fait donc baisser la facture : médaille d'or, d'argent ou de bronze.
+  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150 };
+  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0 };
+  function longueur(r, c) {
+    var a = trouverAppareil(r, c.a), b = trouverAppareil(r, c.b);
+    if (!a || !b) return 0;
+    var dx = (a.x - b.x) * 0.5, dy = (a.y - b.y) * 0.28;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function factureDe(etat) {
+    var r = propre(etat), cout = 0;
+    r.appareils.forEach(function (a) { cout += PRIX[a.type] || 0; });
+    r.cables.forEach(function (c) { cout += Math.ceil(longueur(r, c)) * (PRIX_METRE[c.type] || 0); });
+    return cout;
+  }
+  /** Coût de ce que l'élève a ajouté ou tiré (en crédits) par rapport au réseau de départ. */
+  function cout(t, etat) { return Math.max(0, factureDe(etat) - factureDe(t.depart || {})); }
+  /** Médaille d'une mission budget réussie : t.medailles = { or: coût maxi, argent: coût maxi } ; sinon bronze. */
+  function medailleBudget(t, etat) {
+    var c = cout(t, etat), m = t.medailles || {};
+    return { cout: c, medaille: c <= m.or ? "or" : c <= m.argent ? "argent" : "bronze" };
+  }
+
+  // ================================================================================== mini-jeux du réseau
+  // bits    : { cibles: [172, "/26", …], n: 8, et: [[a, b]] }   réponse : ["10101100", …] (une serrure par cible ; « et » : a ET b)
+  // rj45    : { extremites: ["T568B", "T568A"] }          réponse : [[8 couleurs], [8 couleurs]]
+  // chemin  : { noeuds: [{ id, nom, x, y }], liens: [[a, b, coût]], de, vers, pannes: [[a, b]] }   réponse : [ids]
+  // tableau : { colonnes, lignes: [[cellule]], solution: [[réponses]] } ; cellule : texte fixe, null (à écrire)
+  //           ou { choix: [...] } (liste) ; réponse : [[textes]]
+  var COULEURS = { bo: "blanc-orange", o: "orange", bv: "blanc-vert", b: "bleu", bb: "blanc-bleu", v: "vert", bm: "blanc-marron", m: "marron" };
+  var NORMES = { T568B: ["bo", "o", "bv", "b", "bb", "v", "bm", "m"], T568A: ["bv", "v", "bo", "b", "bb", "o", "bm", "m"] };
+  function valeurCible(c, n) {
+    if (typeof c === "string" && c.charAt(0) === "/") { var k = Number(c.slice(1)), s = ""; for (var i = 0; i < n; i++) s += i < k ? "1" : "0"; return s; }
+    return binaire(Number(c), n);
+  }
+  function plusCourt(t, chemin) {
+    // Dijkstra sur le graphe (liens en panne retirés) : coût du meilleur chemin de t.de à t.vers
+    var enPanne = function (a, b) { return tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); };
+    var dist = {}, fait = {}, prec = {};
+    tableau(t.noeuds).forEach(function (n) { dist[n.id] = Infinity; });
+    dist[t.de] = 0;
+    for (;;) {
+      var u = null;
+      Object.keys(dist).forEach(function (k) { if (!fait[k] && dist[k] < Infinity && (u === null || dist[k] < dist[u])) u = k; });
+      if (u === null) break;
+      fait[u] = true;
+      tableau(t.liens).forEach(function (l) {
+        if (enPanne(l[0], l[1])) return;
+        var w = l[0] === u ? l[1] : l[1] === u ? l[0] : null;
+        if (w !== null && dist[u] + (Number(l[2]) || 1) < dist[w]) { dist[w] = dist[u] + (Number(l[2]) || 1); prec[w] = u; }
+      });
+    }
+    if (chemin) { var c = [], k = t.vers; if (dist[k] === Infinity) return []; while (k !== undefined) { c.unshift(k); k = prec[k]; } return c; }
+    return dist[t.vers];
+  }
+  function lienEntre(t, a, b) {
+    var enPanne = tableau(t.pannes).some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); });
+    if (enPanne) return null;
+    return tableau(t.liens).filter(function (l) { return (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a); })[0] || null;
+  }
+  /** Coût d'un chemin (ou un message s'il n'est pas valable). */
+  function evaluerChemin(t, chemin) {
+    var c = tableau(chemin);
+    if (!c.length) return { erreur: "Tu n'as encore choisi aucun chemin." };
+    if (c[0] !== t.de) return { erreur: "Le chemin doit partir de " + nomNoeud(t, t.de) + "." };
+    var total = 0;
+    for (var k = 1; k < c.length; k++) {
+      if (c.indexOf(c[k]) !== k) return { erreur: "Le paquet repasse par " + nomNoeud(t, c[k]) + " : il tourne en rond." };
+      var l = lienEntre(t, c[k - 1], c[k]);
+      if (!l) return { erreur: "Pas de liaison en état de marche entre " + nomNoeud(t, c[k - 1]) + " et " + nomNoeud(t, c[k]) + "." };
+      total += Number(l[2]) || 1;
+    }
+    if (c[c.length - 1] !== t.vers) return { erreur: "Le chemin n'arrive pas encore à " + nomNoeud(t, t.vers) + "." };
+    return { cout: total };
+  }
+  function nomNoeud(t, id) { var n = tableau(t.noeuds).filter(function (x) { return x.id === id; })[0]; return n ? n.nom || n.id : String(id); }
+  function normaliserCase(v) { return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, "").replace(/[’']/g, "'").replace(/,/g, "."); }
+
+  /** Correction d'un mini-jeu : { total, bons, rates: [textes], message? }. */
+  function noterJeu(t, rep, detail) {
+    var out = { total: 0, bons: 0, rates: [] };
+    if (t.type === "bits") {
+      var n = Number(t.n) || 8;
+      tableau(t.cibles).forEach(function (c, k) {
+        out.total++;
+        var donne = String(tableau(rep)[k] == null ? "" : tableau(rep)[k]);
+        var attendu = t.et && t.et[k] ? binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : valeurCible(c, n);
+        if (donne === attendu) out.bons++; else out.rates.push("serrure " + (k + 1) + (detail ? " (" + c + ")" : ""));
+      });
+    } else if (t.type === "rj45") {
+      tableau(t.extremites).forEach(function (norme, k) {
+        var attendu = NORMES[norme] || [], donne = tableau(tableau(rep)[k]), faux = 0;
+        attendu.forEach(function (x, b) { out.total++; if (donne[b] === x) out.bons++; else faux++; });
+        if (faux) out.rates.push((tableau(t.extremites).length > 1 ? "prise " + (k + 1) + " : " : "") + faux + " fil" + (faux > 1 ? "s" : "") + " mal placé" + (faux > 1 ? "s" : ""));
+      });
+    } else if (t.type === "chemin") {
+      var e = evaluerChemin(t, rep), best = plusCourt(t);
+      out.total = 2;
+      if (e.erreur) { out.message = e.erreur; out.rates.push(e.erreur); }
+      else if (e.cout > best) { out.bons = 1; out.message = "Ton chemin arrive bien, mais il coûte " + e.cout + " : il existe un chemin plus court" + (detail ? " (coût " + best + ")" : "") + "."; out.rates.push(out.message); }
+      else out.bons = 2;
+      out.cout = e.cout;
+    } else if (t.type === "tableau") {
+      var sol = tableau(t.solution);
+      tableau(t.lignes).forEach(function (ligne, i) {
+        tableau(ligne).forEach(function (cel, j) {
+          var s = tableau(sol[i])[j];
+          if (s === null || s === undefined || (typeof cel === "string")) return;
+          out.total++;
+          var donne = normaliserCase(tableau(tableau(rep)[i])[j]);
+          var ok = !!donne && (tableau(s).length ? tableau(s) : [s]).some(function (x) { return normaliserCase(x) === donne; });
+          if (ok) out.bons++; else out.rates.push((t.lignes[i][0] && typeof t.lignes[i][0] === "string" ? "« " + t.lignes[i][0] + " »" : "ligne " + (i + 1)) + ", " + (tableau(t.colonnes)[j] || "colonne " + (j + 1)));
+        });
+      });
+    }
+    return out;
+  }
+  function nettoyerJeu(t, v) {
+    if (t.type === "chemin") return tableau(v).slice(0, 40).map(function (x) { return texte(x, 20); });
+    if (t.type === "rj45") return tableau(v).slice(0, 2).map(function (x) { return tableau(x).slice(0, 8).map(function (c) { return COULEURS[c] ? c : null; }); });
+    if (t.type === "bits") return tableau(v).slice(0, 12).map(function (x) { return String(x == null ? "" : x).replace(/[^01]/g, "").slice(0, 32); });
+    if (t.type === "tableau") return tableau(v).slice(0, 30).map(function (l) { return tableau(l).slice(0, 10).map(function (x) { return texte(x, 60); }); });
+    return null;
   }
 
   /** Correction d'une activité « reseau » : { vide, resultats: [{ ok, garde, message }] } */
@@ -12645,10 +15972,1168 @@ function projetPourCellule(projet) {
     resoudreNom: function (etat, id, nom) { var r = propre(etat), i = interfaceHote(r, id); return i ? resoudre(r, i, nom) : { ok: false }; },
     ipVersNombre: ipVersNombre, nombreVersIp: nombreVersIp, bitsMasque: bitsMasque, masqueTexte: masqueTexte, reseauDe: reseauDe, diffusionDe: diffusionDe,
     nbHotes: nbHotes, lireCidr: lireCidr, classePrivee: classePrivee, binaire: binaire, ipBinaire: ipBinaire,
+    tableCommutation: function (etat, id) { return tableCommutation(propre(etat), id); }, vlanDe: vlanDe,
+    cout: cout, facture: factureDe, medailleBudget: medailleBudget, PRIX: PRIX, PRIX_METRE: PRIX_METRE, longueur: function (etat, c) { return longueur(propre(etat), c); },
+    noterJeu: noterJeu, nettoyerJeu: nettoyerJeu, plusCourt: plusCourt, meilleurChemin: function (t) { return plusCourt(t, true); }, evaluerChemin: evaluerChemin, valeurCible: valeurCible, COULEURS: COULEURS, NORMES: NORMES,
     PORTS: PORTS, NOMS_TYPES: NOMS_TYPES, NOMS_CABLES: NOMS_CABLES, HOTES: HOTES, liste: liste,
   };
   root.AstroReseau = AstroReseau;
   if (typeof module !== "undefined" && module.exports) module.exports = AstroReseau;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+// ===== AstroMoteur.gs =====
+// AstroMoteur.gs — COPIE AUTOMATIQUE de modules/unity/js/moteur/astro-moteur.js (ne pas modifier ici : lancer node tools/sync-engine.js)
+/*
+ * astro-moteur.js — AstroStudio (galaxie des 5e, planète « Unity ») : petit moteur de jeu simulé et interpréteur C# pour
+ * les scripts d'objets de jeu (MonoBehaviour). Sert au bouton Play de l'atelier et à la correction des activités « scene ».
+ *
+ * Ce fichier est PARTAGÉ entre :
+ *   - le site (chargé par <script src="modules/unity/js/moteur/astro-moteur.js">) ;
+ *   - Google Apps Script (copie identique dans apps-script/theorie/AstroMoteur.gs, par tools/sync-engine.js).
+ * Il ne doit donc utiliser ni DOM, ni modules ES, ni API propre au navigateur. Le temps est VIRTUEL (aucune attente).
+ *
+ * Projet : { objets: [objet], scripts: { Nom: "code C#" }, scenes: ["Couloir", …] (liste des scènes du jeu) }
+ *   objet : { id, nom, tag, actif, prefab (true = rangé dans le projet, pas dans la scène), parent (id), pos: [x,y,z],
+ *             rot: [x,y,z] (degrés), ech: [x,y,z], comps: [composant] }
+ *   composant : { t: type, …réglages } ; un script : { t: "Script", nom, champs: { vitesse: 5, porte: "@idObjet" } }
+ *
+ * Fidèle au vrai moteur sur les pièges utiles : 2D et 3D ne se touchent pas ; un déclencheur a besoin d'un Rigidbody (ou d'un
+ * CharacterController) ; Update dépend des images par seconde ; l'Inspector gagne sur la valeur écrite dans le code ;
+ * transform.position.x ne se modifie pas seul ; une référence oubliée donne NullReferenceException.
+ * Simplifié : collisions entre boîtes droites (les rotations ne tournent pas les boîtes), un sous-ensemble du C#.
+ *
+ * Activité « scene » : { vue: "2d" | "3d" | "iso", depart: projet, verifs: [vérification] }   réponse : projet
+ *   vérification : { type, message, garde? } ; types : objet, composant, regle, champ, scene, code, joue, fps (voir verifier).
+ */
+(function (root) {
+  "use strict";
+
+  // =========================================================================================== erreurs
+  function Erreur(message, ligne, script, code) { this.message = message; this.ligne = ligne || 0; this.script = script || ""; this.code = code || ""; }
+  Erreur.prototype.texte = function () { return (this.script ? this.script + ".cs" + (this.ligne ? " (ligne " + this.ligne + ")" : "") + " : " : "") + (this.code ? this.code + " — " : "") + this.message; };
+
+  // =========================================================================================== vecteurs
+  function V2(x, y) { this.x = x; this.y = y; }
+  function V3(x, y, z) { this.x = x; this.y = y; this.z = z || 0; }
+  function Quat(e) { this.e = e; } // rotation, gardée en angles (degrés)
+  function Couleur(r, v, b, a) { this.r = r; this.g = v; this.b = b; this.a = a === undefined ? 1 : a; }
+  var estV = function (v) { return v instanceof V2 || v instanceof V3; };
+  function memeSorte(m, x, y, z) { return m instanceof V2 ? new V2(x, y) : new V3(x, y, z); }
+  function vAdd(a, b, s) { s = s === undefined ? 1 : s; var tri = a instanceof V3 || b instanceof V3; return tri ? new V3(a.x + s * b.x, a.y + s * b.y, (a.z || 0) + s * (b.z || 0)) : new V2(a.x + s * b.x, a.y + s * b.y); }
+  function vMul(a, k) { return memeSorte(a, a.x * k, a.y * k, (a.z || 0) * k); }
+  function vLong(a) { return Math.sqrt(a.x * a.x + a.y * a.y + (a.z || 0) * (a.z || 0)); }
+  function vNorm(a) { var l = vLong(a); return l < 1e-5 ? vMul(a, 0) : vMul(a, 1 / l); }
+  function vLerp(a, b, t) { t = Math.max(0, Math.min(1, t)); return vAdd(a, vAdd(b, a, -1), t); }
+  function vVers(a, b, d) { var e = vAdd(b, a, -1), l = vLong(e); return l <= d || l < 1e-9 ? memeSorte(a, b.x, b.y, b.z || 0) : vAdd(a, e, d / l); }
+  var enV3 = function (v) { return new V3(v.x, v.y, v.z || 0); };
+  var RAD = Math.PI / 180;
+  // Rotation « à la main gauche » : z, puis x, puis y
+  function tourner(v, e) {
+    var c, s, x = v.x, y = v.y, z = v.z || 0, t;
+    c = Math.cos(e.z * RAD); s = Math.sin(e.z * RAD); t = x * c - y * s; y = x * s + y * c; x = t;
+    c = Math.cos(e.x * RAD); s = Math.sin(e.x * RAD); t = y * c - z * s; z = y * s + z * c; y = t;
+    c = Math.cos(e.y * RAD); s = Math.sin(e.y * RAD); t = x * c + z * s; z = -x * s + z * c; x = t;
+    return new V3(x, y, z);
+  }
+  function detourner(v, e) {
+    var c, s, x = v.x, y = v.y, z = v.z || 0, t;
+    c = Math.cos(e.y * RAD); s = -Math.sin(e.y * RAD); t = x * c + z * s; z = -x * s + z * c; x = t;
+    c = Math.cos(e.x * RAD); s = -Math.sin(e.x * RAD); t = y * c - z * s; z = y * s + z * c; y = t;
+    c = Math.cos(e.z * RAD); s = -Math.sin(e.z * RAD); t = x * c - y * s; y = x * s + y * c; x = t;
+    return new V3(x, y, z);
+  }
+  function arrondi(n) { return Math.abs(n) < 1e-9 ? 0 : Number(n.toPrecision(7)); }
+  function enTexte(v) {
+    if (v === null || v === undefined) return "";
+    if (typeof v === "boolean") return v ? "True" : "False";
+    if (typeof v === "number") return Number.isFinite(v) ? String(arrondi(v)) : (v !== v ? "NaN" : v > 0 ? "Infinity" : "-Infinity");
+    if (v instanceof V2) return "(" + v.x.toFixed(2) + ", " + v.y.toFixed(2) + ")";
+    if (v instanceof V3) return "(" + v.x.toFixed(2) + ", " + v.y.toFixed(2) + ", " + v.z.toFixed(2) + ")";
+    if (v && v.$classe) return v.objet.nom + " (" + v.$classe + ")";
+    if (v && v.$type) return v.$type === "GameObject" ? v.nom + " (GameObject)" : (v.objet ? v.objet.nom + " (" + v.$type + ")" : v.$type);
+    return String(v);
+  }
+
+  // =========================================================================================== lexique
+  var MOTS = Object.create(null); ("using class public private protected internal static readonly const void int float double bool string var new return if else for foreach while do in break continue true false null this base override virtual abstract sealed namespace yield out ref is as typeof nameof switch case default try catch struct enum interface get set partial async await throw").split(" ").forEach(function (m) { MOTS[m] = 1; });
+  var OPS = ["??=", "=>", "==", "!=", "<=", ">=", "&&", "||", "++", "--", "+=", "-=", "*=", "/=", "%=", "??", "?."];
+  function decouper(src, script) {
+    var i = 0, l = 1, out = [], n = src.length, m;
+    var jeton = function (k, v, x) { out.push(Object.assign({ k: k, v: v, l: l }, x || {})); };
+    while (i < n) {
+      var c = src[i];
+      if (c === "\n") { l++; i++; continue; }
+      if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
+      if (src.substr(i, 2) === "//") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (src.substr(i, 2) === "/*") { var f = src.indexOf("*/", i + 2); if (f < 0) throw new Erreur("Commentaire /* jamais fermé : ajoute */.", l, script, "CS1035"); l += src.slice(i, f).split("\n").length - 1; i = f + 2; continue; }
+      if (c === "#") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === '"' || (c === "$" && src[i + 1] === '"')) {
+        var interp = c === "$", parts = [], s = "", l0 = l;
+        i += interp ? 2 : 1;
+        for (;;) {
+          if (i >= n || src[i] === "\n") throw new Erreur("Texte jamais fermé : il manque un guillemet \" à la fin.", l0, script, "CS1010");
+          if (src[i] === '"') { i++; break; }
+          if (src[i] === "\\") { var e = src[i + 1]; s += e === "n" ? "\n" : e === "t" ? "\t" : e; i += 2; continue; }
+          if (interp && src[i] === "{" && src[i + 1] === "{") { s += "{"; i += 2; continue; }
+          if (interp && src[i] === "}" && src[i + 1] === "}") { s += "}"; i += 2; continue; }
+          if (interp && src[i] === "{") {
+            var p = 1, j = i + 1, enTxt = false;
+            while (j < n && p > 0 && src[j] !== "\n") { if (src[j] === '"') enTxt = !enTxt; else if (!enTxt && src[j] === "{") p++; else if (!enTxt && src[j] === "}") p--; j++; }
+            if (p > 0) throw new Erreur("Il manque une accolade } dans le texte $\"…\".", l, script, "CS8076");
+            parts.push(s); s = "";
+            var dedans = src.slice(i + 1, j - 1), fm = /^(.*[^?:]):([A-Za-z]\d*|[0#.]+)$/.exec(dedans);
+            parts.push({ src: fm ? fm[1] : dedans, fmt: fm ? fm[2] : "" });
+            i = j; continue;
+          }
+          s += src[i++];
+        }
+        if (interp) { parts.push(s); jeton("interp", parts); } else jeton("str", s);
+        continue;
+      }
+      if (c === "'") { m = /^'(\\.|[^\\'])'/.exec(src.slice(i, i + 5)); if (!m) throw new Erreur("Un texte s'écrit entre guillemets doubles \"…\" ; '…' est réservé à UN seul caractère.", l, script, "CS1012"); jeton("str", m[1].replace("\\", ""), { car: 1 }); i += m[0].length; continue; }
+      m = /^(\d+\.\d+|\.\d+|\d+)([fFdDmM])?/.exec(src.slice(i, i + 40));
+      if (m) { var suff = (m[2] || "").toLowerCase(); jeton("num", parseFloat(m[1]), { t: suff === "f" ? "float" : m[1].indexOf(".") >= 0 || suff ? "double" : "int" }); i += m[0].length; continue; }
+      m = /^[A-Za-z_\u00c0-\u024f][\w\u00c0-\u024f]*/.exec(src.slice(i, i + 80));
+      if (m) { jeton(MOTS[m[0]] ? "mot" : "id", m[0]); i += m[0].length; continue; }
+      var op = null; for (var o = 0; o < OPS.length; o++) if (src.substr(i, OPS[o].length) === OPS[o]) { op = OPS[o]; break; }
+      if (!op) { if ("{}()[];,.<>+-*/%=!?:&|^~".indexOf(c) < 0) throw new Erreur("Caractère inattendu « " + c + " ».", l, script, "CS1056"); op = c; }
+      jeton("op", op); i += op.length;
+    }
+    out.push({ k: "fin", v: "", l: l });
+    return out;
+  }
+
+  // =========================================================================================== grammaire
+  var PRIMITIFS = { __proto__: null, int: 1, float: 1, double: 1, bool: 1, string: 1, "var": 1, "void": 1 };
+  function Analyse(src, script) { this.script = script; this.j = decouper(src, script); this.p = 0; }
+  Analyse.prototype = {
+    ici: function () { return this.j[this.p]; },
+    suite: function (d) { return this.j[Math.min(this.p + d, this.j.length - 1)]; },
+    est: function (v) { var x = this.ici(); return x.v === v && (x.k === "op" || x.k === "mot"); },
+    pris: function (v) { if (this.est(v)) { this.p++; return true; } return false; },
+    err: function (m, code, l) { throw new Erreur(m, l || this.ici().l, this.script, code); },
+    ligneAvant: function () { return this.p ? this.j[this.p - 1].l : 1; },
+    attendre: function (v) {
+      if (this.pris(v)) return;
+      var vu = this.ici().k === "fin" ? "la fin du fichier" : "« " + (typeof this.ici().v === "string" ? this.ici().v : "…") + " »";
+      if (v === ";") this.err("Il manque un point-virgule « ; » à la fin de l'instruction.", "CS1002", this.ligneAvant());
+      if (v === "}") this.err("Il manque une accolade fermante « } ».", "CS1513", this.ligneAvant());
+      if (v === ")") this.err("Il manque une parenthèse fermante « ) ».", "CS1026", this.ligneAvant());
+      if (v === "{") this.err("Il manque une accolade ouvrante « { » (vu : " + vu + ").", "CS1514");
+      this.err("« " + v + " » attendu, mais vu : " + vu + ".", "CS1003");
+    },
+    nom: function (quoi) { var x = this.ici(); if (x.k !== "id") this.err((quoi || "Un nom") + " est attendu ici, pas « " + (typeof x.v === "string" ? x.v : "…") + " ».", "CS1001"); this.p++; return x.v; },
+    // Type : renvoie son texte ou null (et revient en arrière)
+    type: function () {
+      var p0 = this.p, x = this.ici(), t;
+      if (x.k === "id" || (x.k === "mot" && PRIMITIFS[x.v])) { t = x.v; this.p++; } else return null;
+      while (this.est(".") && this.suite(1).k === "id" && t !== "var") { this.p++; t = this.ici().v; this.p++; } // UnityEngine.UI.Image → Image
+      if (this.est("<")) {
+        this.p++; var a = this.type();
+        if (a === null) { this.p = p0; return null; }
+        while (this.pris(",")) { var b = this.type(); if (b === null) { this.p = p0; return null; } a += "," + b; }
+        if (!this.pris(">")) { this.p = p0; return null; }
+        t += "<" + a + ">";
+      }
+      while (this.est("[") && this.suite(1).v === "]") { this.p += 2; t += "[]"; }
+      return t;
+    },
+    fichier: function () {
+      var classes = [];
+      while (this.pris("using")) { if (this.ici().k !== "id") this.err("Écris le nom de la bibliothèque après using.", "CS1001"); while (!this.est(";") && this.ici().k !== "fin" && (this.ici().k === "id" || this.est(".") || this.est("="))) this.p++; this.attendre(";"); }
+      while (this.ici().k !== "fin") {
+        this.attributs();
+        while (["public", "private", "internal", "abstract", "sealed", "static", "partial"].indexOf(this.ici().v) >= 0 && this.ici().k === "mot") this.p++;
+        if (this.est("}")) this.err("Il y a une accolade « } » de trop.", "CS1022");
+        if (this.ici().v === "enum" || this.ici().v === "struct" || this.ici().v === "namespace" || this.ici().v === "interface") this.err("« " + this.ici().v + " » n'est pas pris en charge par le simulateur.", "");
+        if (!this.pris("class")) this.err("Une classe est attendue : public class NomDuScript : MonoBehaviour", "CS0116");
+        var c = { nom: this.nom("Le nom de la classe"), base: null, champs: [], methodes: Object.create(null), l: this.ligneAvant() };
+        if (this.pris(":")) { c.base = this.type(); while (this.pris(",")) this.type(); }
+        this.attendre("{");
+        while (!this.est("}")) { if (this.ici().k === "fin") this.attendre("}"); this.membre(c); }
+        this.p++;
+        classes.push(c);
+      }
+      return classes;
+    },
+    attributs: function () {
+      var serialise = false;
+      while (this.est("[")) { var p = 0; do { if (this.est("[")) p++; if (this.est("]")) p--; if (this.ici().v === "SerializeField") serialise = true; if (this.ici().k === "fin") this.attendre("]"); this.p++; } while (p > 0); }
+      return serialise;
+    },
+    membre: function (c) {
+      var serialise = this.attributs(), pub = false, stat = false, l = this.ici().l;
+      while (this.ici().k === "mot" && ["public", "private", "protected", "internal", "static", "readonly", "const", "override", "virtual"].indexOf(this.ici().v) >= 0) { if (this.ici().v === "public") pub = true; if (this.ici().v === "static" || this.ici().v === "const") stat = true; this.p++; }
+      var t = this.type();
+      if (t === null) this.err("Une variable ou une fonction est attendue ici, pas « " + (typeof this.ici().v === "string" ? this.ici().v : "…") + " ». Vérifie les accolades : les instructions se placent DANS une fonction.", "CS1519");
+      if (this.est("(")) this.err("Il manque le type de retour devant « " + t + " » (void si la fonction ne renvoie rien).", "CS1520");
+      if (this.ici().k !== "id") this.err("Instruction mal placée après « " + t + " » : elle doit être dans une fonction.", "CS1519");
+      var nom = this.nom("Le nom");
+      if (this.est("(")) {
+        this.p++; var ps = [];
+        while (!this.est(")")) { var pt = this.type(); if (pt === null) this.err("Le type du paramètre est attendu.", "CS1001"); var pp = { t: pt, nom: this.nom("Le nom du paramètre") }; if (this.pris("=")) pp.def = this.expr(); ps.push(pp); if (!this.pris(",")) break; }
+        this.attendre(")");
+        if (c.methodes[nom]) this.err("La fonction « " + nom + " » existe déjà dans cette classe.", "CS0111", l);
+        var corps;
+        if (this.pris("=>")) { var e = this.expr(); this.attendre(";"); corps = { k: "bloc", c: [t === "void" ? { k: "expr", e: e, l: l } : { k: "ret", e: e, l: l }], l: l }; }
+        else corps = this.bloc();
+        c.methodes[nom] = { nom: nom, ret: t, params: ps, corps: corps, l: l, stat: stat, pub: pub };
+        return;
+      }
+      if (this.est("{") || this.est("=>")) { // propriété automatique : public static GameManager Instance { get; private set; }
+        if (this.pris("=>")) { c.champs.push({ t: t, nom: nom, pub: pub, stat: stat, calc: this.expr(), l: l, prop: true }); this.attendre(";"); return; }
+        this.p++; while (!this.est("}")) { if (this.ici().k === "fin") this.attendre("}"); if (this.est("{") || this.est("=>")) this.err("Seules les propriétés simples { get; set; } sont prises en charge par le simulateur.", ""); this.p++; } this.p++;
+        var pi = this.pris("=") ? this.expr() : null; if (pi) this.attendre(";");
+        c.champs.push({ t: t, nom: nom, pub: pub, stat: stat, init: pi, l: l, prop: true }); return;
+      }
+      for (;;) {
+        var ch = { t: t, nom: nom, pub: pub, ser: serialise, stat: stat, l: l, init: null };
+        if (this.pris("=")) ch.init = this.est("{") ? this.listeInit(t) : this.expr();
+        c.champs.push(ch);
+        if (!this.pris(",")) break; nom = this.nom("Le nom de la variable");
+      }
+      this.attendre(";");
+    },
+    listeInit: function (t) { var l = this.ici().l, el = []; this.attendre("{"); while (!this.est("}")) { el.push(this.est("{") ? this.listeInit("") : this.expr()); if (!this.pris(",")) break; } this.attendre("}"); return { k: "liste", el: el, t: t, l: l }; },
+    bloc: function () { var l = this.ici().l, c = []; this.attendre("{"); while (!this.est("}")) { if (this.ici().k === "fin") this.attendre("}"); c.push(this.instr()); } this.p++; return { k: "bloc", c: c, l: l }; },
+    declaration: function () { // Type nom [= …]
+      var p0 = this.p, l = this.ici().l, t = this.type();
+      if (t !== null && this.ici().k === "id" && ["=", ";", ",", "in", ")"].indexOf(this.suite(1).v) >= 0) {
+        var ds = [];
+        do { var d = { nom: this.nom(), init: null }; if (this.pris("=")) d.init = this.est("{") ? this.listeInit(t) : this.expr(); ds.push(d); } while (this.pris(","));
+        return { k: "decl", t: t, ds: ds, l: l };
+      }
+      if (t !== null && t !== "void" && this.ici().k === "id" && this.j[this.p - 1].k !== "op") { // « float vitesse 5; »
+        this.err("Après « " + t + " " + this.ici().v + " », il faut « = valeur; » ou « ; ».", "CS1002");
+      }
+      this.p = p0; return null;
+    },
+    instr: function () {
+      var x = this.ici(), l = x.l, e, d;
+      if (this.est("{")) return this.bloc();
+      if (this.pris(";")) return { k: "bloc", c: [], l: l };
+      if (x.k === "mot") {
+        if (this.pris("if")) { this.attendre("("); e = this.expr(); this.attendre(")"); if (this.est(";")) this.err("Point-virgule en trop après if (…) : il coupe la condition de son bloc.", "CS0642"); var a = this.instr(), s = this.pris("else") ? this.instr() : null; return { k: "if", e: e, a: a, s: s, l: l }; }
+        if (this.pris("while")) { this.attendre("("); e = this.expr(); this.attendre(")"); return { k: "while", e: e, c: this.instr(), l: l }; }
+        if (this.pris("for")) {
+          this.attendre("("); var i = null, pas = [];
+          if (!this.est(";")) i = this.declaration() || { k: "expr", e: this.expr(), l: l };
+          this.attendre(";"); e = this.est(";") ? null : this.expr(); this.attendre(";");
+          while (!this.est(")")) { pas.push(this.expr()); if (!this.pris(",")) break; }
+          this.attendre(")"); return { k: "for", i: i, e: e, pas: pas, c: this.instr(), l: l };
+        }
+        if (this.pris("foreach")) { this.attendre("("); var t = this.type(), nm = this.nom("Le nom de la variable"); this.attendre("in"); e = this.expr(); this.attendre(")"); return { k: "foreach", t: t, nom: nm, e: e, c: this.instr(), l: l }; }
+        if (this.pris("return")) { e = this.est(";") ? null : this.expr(); this.attendre(";"); return { k: "ret", e: e, l: l }; }
+        if (this.pris("yield")) { if (this.pris("break")) { this.attendre(";"); return { k: "ret", e: null, l: l, y: 1 }; } this.attendre("return"); e = this.expr(); this.attendre(";"); return { k: "yield", e: e, l: l }; }
+        if (this.pris("break")) { this.attendre(";"); return { k: "break", l: l }; }
+        if (this.pris("continue")) { this.attendre(";"); return { k: "continue", l: l }; }
+        if (["switch", "do", "try", "throw"].indexOf(x.v) >= 0) this.err("« " + x.v + " » n'est pas pris en charge par le simulateur (il l'est dans le vrai logiciel).", "");
+        if (x.v === "else") this.err("« else » sans « if » : vérifie les accolades et les points-virgules juste avant.", "CS1525");
+        if (x.v === "public" || x.v === "private") this.err("« " + x.v + " » dans une fonction : il manque sans doute une accolade « } » plus haut.", "CS1513");
+      }
+      d = this.declaration(); if (d) { this.attendre(";"); return d; }
+      if (x.k === "mot" && x.v === "void") this.err("Une fonction ne se place pas dans une autre : il manque sans doute une accolade « } » plus haut.", "CS1513");
+      e = this.expr();
+      if (["asg", "call", "post", "pre", "new"].indexOf(e.k) < 0) { if (!this.est(";")) this.attendre(";"); this.err("Cette ligne ne fait rien : il manque « = … » ou des parenthèses ( ) pour appeler la fonction.", "CS0201", l); }
+      this.attendre(";");
+      return { k: "expr", e: e, l: l };
+    },
+    expr: function () {
+      var g = this.tern(), x = this.ici();
+      if (x.k === "op" && ["=", "+=", "-=", "*=", "/=", "%="].indexOf(x.v) >= 0) {
+        this.p++; if (["id", "mem", "idx"].indexOf(g.k) < 0) this.err("On ne peut rien ranger à gauche de « " + x.v + " ».", "CS0131", x.l);
+        return { k: "asg", op: x.v, g: g, d: this.expr(), l: x.l };
+      }
+      return g;
+    },
+    tern: function () { var c = this.bin(0); if (this.est("?")) { var l = this.ici().l; this.p++; var a = this.expr(); this.attendre(":"); return { k: "cond", c: c, a: a, b: this.expr(), l: l }; } return c; },
+    bin: function (n) {
+      var NIV = [["||"], ["&&"], ["==", "!="], ["<", ">", "<=", ">="], ["+", "-"], ["*", "/", "%"]];
+      if (n === NIV.length) return this.unaire();
+      var g = this.bin(n + 1);
+      while (this.ici().k === "op" && NIV[n].indexOf(this.ici().v) >= 0) { var o = this.ici(); this.p++; g = { k: "bin", op: o.v, a: g, b: this.bin(n + 1), l: o.l }; }
+      if (this.ici().k === "op" && (this.ici().v === "&" || this.ici().v === "|")) this.err("Écris " + this.ici().v + this.ici().v + " (deux signes) pour « " + (this.ici().v === "&" ? "et" : "ou") + " ».", "");
+      return g;
+    },
+    unaire: function () {
+      var x = this.ici();
+      if (x.k === "op" && (x.v === "!" || x.v === "-" || x.v === "+")) { this.p++; return { k: "un", op: x.v, e: this.unaire(), l: x.l }; }
+      if (x.k === "op" && (x.v === "++" || x.v === "--")) { this.p++; return { k: "pre", op: x.v, e: this.unaire(), l: x.l }; }
+      if (this.est("(") && this.suite(1).k === "mot" && PRIMITIFS[this.suite(1).v] && this.suite(2).v === ")") { var t = this.suite(1).v; this.p += 3; return { k: "cast", t: t, e: this.unaire(), l: x.l }; }
+      return this.post(this.atome());
+    },
+    atome: function () {
+      var x = this.ici(), l = x.l, self = this;
+      this.p++;
+      if (x.k === "num") return { k: "num", v: x.v, t: x.t, l: l };
+      if (x.k === "str") return { k: "str", v: x.v, l: l };
+      if (x.k === "interp") return { k: "interp", l: l, p: x.v.map(function (y) { if (typeof y === "string") return y; var s = new Analyse(y.src, self.script); s.j.forEach(function (z) { z.l = l; }); var e = s.expr(); if (s.ici().k !== "fin") s.err("Expression incorrecte entre { } dans le texte.", "", l); return { e: e, fmt: y.fmt }; }) };
+      if (x.k === "id") return { k: "id", v: x.v, l: l };
+      if (x.k === "op" && x.v === "(") { var e = this.expr(); this.attendre(")"); return { k: "par", e: e, l: l }; }
+      if (x.k === "mot") {
+        if (x.v === "true" || x.v === "false") return { k: "bool", v: x.v === "true", l: l };
+        if (x.v === "null") return { k: "null", l: l };
+        if (x.v === "this") return { k: "this", l: l };
+        if (x.v === "string" || x.v === "int" || x.v === "float") return { k: "id", v: x.v, l: l };
+        if (x.v === "nameof") { this.attendre("("); var ne = this.expr(); this.attendre(")"); return { k: "str", v: ne.k === "mem" ? ne.n : ne.v, l: l, nomde: ne }; }
+        if (x.v === "new") {
+          var t0 = this.ici();
+          if (this.est("[")) { this.p++; this.attendre("]"); return Object.assign(this.listeInit("?[]"), { k: "liste" }); }
+          if (t0.k !== "id" && !PRIMITIFS[t0.v] && !this.est("(")) this.err("Un type est attendu après new.", "CS1526");
+          var t = this.est("(") ? "" : t0.v; if (t) this.p++;
+          if (this.est("<")) { this.p--; t = this.type(); }
+          if (this.est("[")) {
+            this.p++; if (this.pris("]")) return this.listeInit(t + "[]");
+            var dims = [this.expr()]; while (this.pris(",")) dims.push(this.expr());
+            this.attendre("]"); if (dims.length > 1) this.err("Les tableaux à deux dimensions ne sont pas pris en charge par ce simulateur : vois la planète C#.", "");
+            return { k: "nvtab", t: t, n: dims[0], l: l };
+          }
+          var args = []; if (this.pris("(")) args = this.args(); else if (!this.est("{")) this.err("Il manque les parenthèses ( ) après new " + t + ".", "CS1526");
+          var init = this.est("{") ? this.listeInit(t) : null;
+          return { k: "new", t: t, args: args, init: init, l: l };
+        }
+      }
+      this.p--;
+      this.err(x.k === "fin" ? "Le code s'arrête trop tôt." : "« " + (typeof x.v === "string" ? x.v : "…") + " » n'a pas sa place ici.", "CS1525");
+    },
+    args: function () {
+      var a = [];
+      while (!this.est(")")) {
+        if (this.pris("out")) { var l = this.ici().l, t = this.type(); if (this.ici().k === "id") a.push({ k: "out", t: t, nom: this.nom(), l: l }); else a.push({ k: "out", nom: t, l: l }); }
+        else { if (this.ici().k === "id" && this.suite(1).v === ":" ) this.p += 2; a.push(this.expr()); }
+        if (!this.pris(",")) break;
+      }
+      this.attendre(")"); return a;
+    },
+    post: function (e) {
+      for (;;) {
+        var l = this.ici().l;
+        if (this.est(".") || this.est("?.")) {
+          var sur = this.est("?."); this.p++; if (this.ici().k !== "id") this.err("Il manque un nom après le point.", "CS1001", l);
+          e = { k: "mem", o: e, n: this.nom(), l: l, sur: sur };
+          if (this.est("<")) { var p0 = this.p; this.p++; var t = this.type(); if (t !== null && this.est(">") && this.suite(1).v === "(") { this.p++; e.gen = t; } else this.p = p0; }
+        } else if (this.est("<") && e.k === "id") { // GetComponent<Type>()
+          var p1 = this.p; this.p++; var g = this.type(); if (g !== null && this.est(">") && this.suite(1).v === "(") { this.p++; e.gen = g; } else { this.p = p1; return e; }
+        } else if (this.est("(")) { this.p++; e = { k: "call", f: e, args: this.args(), l: l }; }
+        else if (this.est("[")) { this.p++; var i = this.expr(); this.attendre("]"); e = { k: "idx", o: e, i: i, l: l }; }
+        else if (this.est("++") || this.est("--")) { e = { k: "post", op: this.ici().v, e: e, l: l }; this.p++; }
+        else return e;
+      }
+    },
+  };
+
+  // =========================================================================================== types connus
+  // props : « nom:type » ; « ! » après le type = lecture seule. m : fonctions « nom:type:min-max » (nombre d'arguments).
+  var TYPES = Object.create(null);
+  function type(nom, parent, props, m, statProps, statM) {
+    var lire = function (s) { var o = {}; (s || "").split(" ").forEach(function (x) { if (!x) return; var p = x.split(":"), r = /!$/.test(p[1]); o[p[0]] = { t: p[1].replace("!", ""), ro: r, a: p[2] ? p[2].split("-").map(Number) : null }; }); return o; };
+    TYPES[nom] = { nom: nom, parent: parent, p: lire(props), m: lire(m), sp: lire(statProps), sm: lire(statM) };
+  }
+  type("object", null, "", "ToString:string:0-1 Equals:bool:1-1");
+  type("string", "object", "Length:int!", "ToUpper:string:0-0 ToLower:string:0-0 Contains:bool:1-1 StartsWith:bool:1-1 EndsWith:bool:1-1 Trim:string:0-0 Replace:string:2-2", "Empty:string", "IsNullOrEmpty:bool:1-1");
+  type("int", "object", "", "", "MaxValue:int! MinValue:int!", "Parse:int:1-1");
+  type("float", "object", "", "", "MaxValue:float!", "Parse:float:1-1"); type("double", "object"); type("bool", "object");
+  type("Vector2", "object", "x:float y:float magnitude:float! sqrMagnitude:float! normalized:Vector2!", "Normalize:void:0-0 Set:void:2-2", "zero:Vector2! one:Vector2! up:Vector2! down:Vector2! left:Vector2! right:Vector2!", "Distance:float:2-2 Lerp:Vector2:3-3 MoveTowards:Vector2:3-3 Dot:float:2-2 ClampMagnitude:Vector2:2-2 Angle:float:2-2");
+  type("Vector3", "object", "x:float y:float z:float magnitude:float! sqrMagnitude:float! normalized:Vector3!", "Normalize:void:0-0 Set:void:3-3", "zero:Vector3! one:Vector3! up:Vector3! down:Vector3! left:Vector3! right:Vector3! forward:Vector3! back:Vector3!", "Distance:float:2-2 Lerp:Vector3:3-3 MoveTowards:Vector3:3-3 Dot:float:2-2 ClampMagnitude:Vector3:2-2 Angle:float:2-2");
+  type("Quaternion", "object", "eulerAngles:Vector3!", "", "identity:Quaternion!", "Euler:Quaternion:1-3");
+  type("Color", "object", "r:float g:float b:float a:float", "", "red:Color! green:Color! blue:Color! yellow:Color! white:Color! black:Color! gray:Color! grey:Color! cyan:Color! magenta:Color! clear:Color!");
+  type("Object", "object", "name:string", "", "", "Destroy:void:1-2 Instantiate:?:1-4 FindFirstObjectByType:?:0-0 FindAnyObjectByType:?:0-0 DontDestroyOnLoad:void:1-1");
+  type("GameObject", "Object", "transform:Transform! tag:string activeSelf:bool! activeInHierarchy:bool! gameObject:GameObject! layer:int", "SetActive:void:1-1 CompareTag:bool:1-1 GetComponent:?:0-0 TryGetComponent:bool:1-1 AddComponent:?:0-0 GetComponentInChildren:?:0-0 GetComponentInParent:?:0-0", "", "Find:GameObject:1-1 FindWithTag:GameObject:1-1 FindGameObjectWithTag:GameObject:1-1 FindGameObjectsWithTag:GameObject[]:1-1");
+  type("Component", "Object", "transform:Transform! gameObject:GameObject! tag:string", "CompareTag:bool:1-1 GetComponent:?:0-0 TryGetComponent:bool:1-1 GetComponentInChildren:?:0-0 GetComponentInParent:?:0-0");
+  type("Transform", "Component", "position:Vector3 localPosition:Vector3 eulerAngles:Vector3 localEulerAngles:Vector3 localScale:Vector3 rotation:Quaternion localRotation:Quaternion forward:Vector3! right:Vector3! up:Vector3! parent:Transform childCount:int!", "Translate:void:1-4 Rotate:void:1-4 SetParent:void:1-2 GetChild:Transform:1-1 LookAt:void:1-1 TransformDirection:Vector3:1-1");
+  type("Behaviour", "Component", "enabled:bool");
+  type("MonoBehaviour", "Behaviour", "", "StartCoroutine:Coroutine:1-1 StopAllCoroutines:void:0-0 StopCoroutine:void:1-1 Invoke:void:2-2 InvokeRepeating:void:3-3 CancelInvoke:void:0-1 print:void:1-1");
+  type("Rigidbody", "Component", "linearVelocity:Vector3 velocity:Vector3 useGravity:bool isKinematic:bool mass:float position:Vector3 linearDamping:float freezeRotation:bool", "AddForce:void:1-2 MovePosition:void:1-1");
+  type("Rigidbody2D", "Component", "linearVelocity:Vector2 velocity:Vector2 linearVelocityX:float linearVelocityY:float gravityScale:float mass:float position:Vector2 linearDamping:float freezeRotation:bool", "AddForce:void:1-2 MovePosition:void:1-1");
+  type("Collider", "Component", "isTrigger:bool enabled:bool"); type("BoxCollider", "Collider", "size:Vector3 center:Vector3"); type("SphereCollider", "Collider"); type("CapsuleCollider", "Collider");
+  type("Collider2D", "Behaviour", "isTrigger:bool"); type("BoxCollider2D", "Collider2D", "size:Vector2 offset:Vector2"); type("CircleCollider2D", "Collider2D"); type("CapsuleCollider2D", "Collider2D");
+  type("CharacterController", "Collider", "isGrounded:bool! height:float velocity:Vector3!", "Move:void:1-1 SimpleMove:bool:1-1");
+  type("Collision", "object", "gameObject:GameObject! transform:Transform! collider:Collider!"); type("Collision2D", "object", "gameObject:GameObject! transform:Transform! collider:Collider2D!");
+  type("Renderer", "Component", "enabled:bool material:Material"); type("SpriteRenderer", "Renderer", "color:Color flipX:bool flipY:bool sortingOrder:int"); type("MeshRenderer", "Renderer"); type("Material", "Object", "color:Color");
+  type("AudioClip", "Object"); type("AudioSource", "Behaviour", "volume:float loop:bool isPlaying:bool! clip:AudioClip", "Play:void:0-0 Stop:void:0-0 PlayOneShot:void:1-2");
+  type("Animator", "Behaviour", "", "SetBool:void:2-2 SetFloat:void:2-4 SetInteger:void:2-2 SetTrigger:void:1-1");
+  type("TMP_Text", "Behaviour", "text:string color:Color fontSize:float"); type("TextMeshProUGUI", "TMP_Text"); type("Text", "TMP_Text");
+  type("Camera", "Behaviour", "orthographicSize:float", "", "main:Camera!"); type("Light", "Behaviour", "intensity:float color:Color");
+  type("Sprite", "Object"); type("Coroutine", "object"); type("IEnumerator", "object"); type("WaitForSeconds", "object");
+  type("Debug", null, "", "", "", "Log:void:1-2 LogWarning:void:1-2 LogError:void:1-2");
+  type("Time", null, "", "", "deltaTime:float! fixedDeltaTime:float! time:float! timeScale:float unscaledDeltaTime:float! frameCount:int!");
+  type("Mathf", null, "", "", "PI:float! Infinity:float! Deg2Rad:float! Rad2Deg:float!", "Abs:=:1-1 Min:=:2-2 Max:=:2-2 Clamp:=:3-3 Clamp01:float:1-1 Sin:float:1-1 Cos:float:1-1 Sqrt:float:1-1 Pow:float:2-2 Round:float:1-1 RoundToInt:int:1-1 Floor:float:1-1 FloorToInt:int:1-1 Ceil:float:1-1 CeilToInt:int:1-1 Lerp:float:3-3 MoveTowards:float:3-3 Sign:float:1-1 PingPong:float:2-2 Atan2:float:2-2");
+  type("Random", null, "", "", "value:float!", "Range:=:2-2");
+  type("Application", null, "", "", "", "Quit:void:0-0");
+  type("SceneManager", null, "", "", "", "LoadScene:void:1-1 GetActiveScene:Scene:0-0"); type("Scene", "object", "name:string! buildIndex:int!");
+  type("InputSystem", null, "", "", "actions:InputActionAsset!"); type("InputActionAsset", "object", "", "FindAction:InputAction:1-2");
+  type("InputAction", "object", "", "ReadValue:?:0-0 IsPressed:bool:0-0 WasPressedThisFrame:bool:0-0 WasReleasedThisFrame:bool:0-0 WasPerformedThisFrame:bool:0-0 Enable:void:0-0");
+  type("Keyboard", "object", "eKey:KeyControl! spaceKey:KeyControl! escapeKey:KeyControl! leftShiftKey:KeyControl! wKey:KeyControl! aKey:KeyControl! sKey:KeyControl! dKey:KeyControl! upArrowKey:KeyControl! downArrowKey:KeyControl! leftArrowKey:KeyControl! rightArrowKey:KeyControl!", "", "current:Keyboard!");
+  type("KeyControl", "object", "isPressed:bool! wasPressedThisFrame:bool! wasReleasedThisFrame:bool!");
+  type("Input", null, "", "", "", "GetAxis:float:1-1 GetAxisRaw:float:1-1 GetKey:bool:1-1 GetKeyDown:bool:1-1 GetButton:bool:1-1 GetButtonDown:bool:1-1");
+  var ENUMS = { ForceMode: ["Force", "Impulse", "VelocityChange", "Acceleration"], ForceMode2D: ["Force", "Impulse"], KeyCode: ["E", "Space", "W", "A", "S", "D", "Escape", "LeftShift", "UpArrow", "DownArrow", "LeftArrow", "RightArrow"], Space: ["World", "Self"], CursorLockMode: ["Locked", "None", "Confined"] };
+  Object.keys(ENUMS).forEach(function (e) { type(e, "object", "", "", ENUMS[e].map(function (x) { return x + ":" + e + "!"; }).join(" ")); });
+  type("Cursor", null, "", "", "lockState:CursorLockMode visible:bool");
+  // Fonctions appelées par le moteur
+  var MESSAGES = { __proto__: null, Awake: "", Start: "", Update: "", FixedUpdate: "", LateUpdate: "", OnEnable: "", OnDisable: "", OnDestroy: "", OnTriggerEnter: "Collider", OnTriggerStay: "Collider", OnTriggerExit: "Collider", OnTriggerEnter2D: "Collider2D", OnTriggerStay2D: "Collider2D", OnTriggerExit2D: "Collider2D", OnCollisionEnter: "Collision", OnCollisionStay: "Collision", OnCollisionExit: "Collision", OnCollisionEnter2D: "Collision2D", OnCollisionStay2D: "Collision2D", OnCollisionExit2D: "Collision2D" };
+
+  // =========================================================================================== vérification des types
+  function chercher(t, quoi, n) { for (var x = TYPES[t]; x; x = TYPES[x.parent]) if (Object.prototype.hasOwnProperty.call(x[quoi], n)) return x[quoi][n]; return null; }
+  function descend(classes, t, de) { if (classes && classes[t]) { if (t === de) return true; t = classes[t].base; } for (var x = TYPES[t]; x; x = TYPES[x.parent]) if (x.nom === de) return true; return false; }
+  function proche(nom, liste) { var bas = nom.toLowerCase(); for (var i = 0; i < liste.length; i++) if (liste[i].toLowerCase() === bas) return liste[i]; for (i = 0; i < liste.length; i++) if (distance(liste[i].toLowerCase(), bas) <= (nom.length > 5 ? 2 : 1)) return liste[i]; return null; }
+  function distance(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; var d = []; for (var i = 0; i <= a.length; i++) { d[i] = [i]; for (var j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length]; }
+  function noms(t, qs) { var o = []; for (var x = TYPES[t]; x; x = TYPES[x.parent]) qs.forEach(function (q) { o = o.concat(Object.keys(x[q])); }); return o; }
+
+  function Verif(classes, avert) { this.classes = classes; this.avert = avert; }
+  Verif.prototype = {
+    err: function (m, code, l) { throw new Erreur(m, l, this.c.nom, code); },
+    typeExiste: function (t, l) {
+      t = String(t); if (t === "var" || t === "void" || t === "?") return;
+      if (/\[\]$/.test(t)) return this.typeExiste(t.slice(0, -2), l);
+      var g = /^(\w+)<(.+)>$/.exec(t);
+      if (g) { if (g[1] !== "List") this.err("« " + g[1] + "<…> » n'est pas pris en charge par le simulateur (utilise List<…> ou un tableau).", "CS0246", l); return this.typeExiste(g[2], l); }
+      if (TYPES[t] || this.classes[t]) return;
+      var p = proche(t, Object.keys(TYPES).concat(Object.keys(this.classes)));
+      this.err("Le type « " + t + " » n'existe pas" + (p ? ". Voulais-tu écrire « " + p + " » ? (majuscules et minuscules comptent)" : " (ou le simulateur ne le connaît pas)."), "CS0246", l);
+    },
+    va: function (de, vers, l, expr) { // conversion automatique permise ?
+      if (de === vers || de === "?" || vers === "?" || vers === "object" || vers === "var" || de === undefined) return;
+      if (de === "null") { if (["int", "float", "double", "bool", "Vector2", "Vector3", "Color", "Quaternion"].indexOf(vers) >= 0) this.err("null ne peut pas aller dans une variable « " + vers + " ».", "CS0037", l); return; }
+      if (vers === "float" && de === "int" || vers === "double" && (de === "int" || de === "float")) return;
+      if ((vers === "Vector2" && de === "Vector3") || (vers === "Vector3" && de === "Vector2")) return;
+      if (de === "?[]" && /\[\]$/.test(vers)) return;
+      if (vers === "float" && de === "double") this.err("Un nombre à virgule pour un float s'écrit avec un f à la fin : 2.5f.", "CS0664", l);
+      if (vers === "int" && (de === "float" || de === "double")) this.err("Un nombre à virgule (float) n'entre pas dans un entier (int). Change le type en float, ou convertis : (int)valeur.", "CS0266", l);
+      if (descend(this.classes, de, vers)) return;
+      this.err("Impossible de convertir « " + de + " » en « " + vers + " »." + (vers === "bool" && expr && expr.k === "asg" ? " Pour comparer, écris == et pas =." : vers === "string" ? " Ajoute .ToString() ou utilise un texte $\"…\"." : de === "string" ? " Les guillemets donnent un texte." : de === "GameObject" && TYPES[vers] ? " Utilise GetComponent<" + vers + ">()." : ""), "CS0029", l);
+    },
+    script: function (c) {
+      var self = this; this.c = c;
+      if (c.base && c.base !== "MonoBehaviour" && !this.classes[c.base]) this.err("« " + c.base + " » : un script d'objet hérite de MonoBehaviour.", "CS0246", c.l);
+      var vus = Object.create(null);
+      c.champs.forEach(function (ch) {
+        if (vus[ch.nom]) self.err("La variable « " + ch.nom + " » est déclarée deux fois.", "CS0102", ch.l); vus[ch.nom] = 1;
+        if (ch.t === "var") self.err("« var » n'est permis que dans une fonction : écris le vrai type.", "CS0825", ch.l);
+        if (ch.t === "void") self.err("Une variable ne peut pas être de type void.", "CS0670", ch.l);
+        self.typeExiste(ch.t, ch.l); self.portees = [{}]; self.m = { ret: ch.t, stat: false, nom: "" };
+        if (ch.init) self.va(self.t(ch.init, ch.t), ch.t, ch.l, ch.init);
+        if (ch.calc) self.va(self.t(ch.calc, ch.t), ch.t, ch.l, ch.calc);
+      });
+      Object.keys(c.methodes).forEach(function (n) {
+        var m = c.methodes[n], par = m.params;
+        if (m.ret !== "void") self.typeExiste(m.ret, m.l);
+        var bon = proche(n, Object.keys(MESSAGES));
+        if (bon && bon !== n && bon.toLowerCase() === n.toLowerCase()) self.avert.push(new Erreur("« " + n + " » ne sera jamais appelée : le moteur cherche « " + bon + " » (majuscules comprises).", m.l, c.nom));
+        else if (MESSAGES[n] !== undefined && par.length && MESSAGES[n] !== par[0].t) { if (MESSAGES[n]) self.avert.push(new Erreur("« " + n + " » reçoit un paramètre de type « " + MESSAGES[n] + " », pas « " + par[0].t + " ».", m.l, c.nom)); }
+        self.m = m; self.portees = [{}]; self.boucle = 0;
+        par.forEach(function (p) { self.typeExiste(p.t, m.l); self.portees[0][p.nom] = p.t; if (p.def) self.t(p.def, p.t); });
+        self.aRendu = false;
+        self.i(m.corps);
+        if (m.ret !== "void" && m.ret !== "IEnumerator" && !self.aRendu) self.err("La fonction « " + n + " » doit renvoyer une valeur « " + m.ret + " » : il manque return.", "CS0161", m.l);
+      });
+    },
+    declarer: function (nom, t, l) { for (var i = 0; i < this.portees.length; i++) if (Object.prototype.hasOwnProperty.call(this.portees[i], nom)) this.err("La variable « " + nom + " » existe déjà dans cette fonction.", "CS0128", l); this.portees[this.portees.length - 1][nom] = t; },
+    cond: function (e, l) { var t = this.t(e); this.va(t, "bool", l, e); },
+    i: function (s) {
+      var self = this;
+      switch (s.k) {
+        case "bloc": this.portees.push({}); s.c.forEach(function (x) { self.i(x); }); this.portees.pop(); return;
+        case "decl": s.ds.forEach(function (d) {
+          self.typeExiste(s.t, s.l); if (s.t === "void") self.err("Une variable ne peut pas être de type void.", "CS0670", s.l);
+          if (s.t === "var" && !d.init) self.err("Avec var, donne tout de suite une valeur.", "CS0818", s.l);
+          var t = s.t; if (d.init) { var ti = self.t(d.init, s.t === "var" ? null : s.t); if (t === "var") t = ti; else self.va(ti, t, s.l, d.init); if (ti === "void") self.err("Cette fonction ne renvoie rien (void) : impossible de ranger son résultat.", "CS0815", s.l); }
+          d.type = t; self.declarer(d.nom, t, s.l); }); return;
+        case "expr": this.t(s.e); return;
+        case "if": this.cond(s.e, s.l); this.corps(s.a); if (s.s) this.corps(s.s); return;
+        case "while": this.cond(s.e, s.l); this.boucle++; this.corps(s.c); this.boucle--; return;
+        case "for": this.portees.push({}); if (s.i) this.i(s.i); if (s.e) this.cond(s.e, s.l); s.pas.forEach(function (x) { self.t(x); }); this.boucle++; this.corps(s.c); this.boucle--; this.portees.pop(); return;
+        case "foreach": { var te = this.t(s.e), el = element(te); if (!el && te !== "?") this.err("foreach parcourt un tableau ou une liste, pas « " + te + " ».", "CS1579", s.l); if (s.t !== "var") { this.typeExiste(s.t, s.l); if (el) this.va(el, s.t, s.l); } this.portees.push({}); this.declarer(s.nom, s.t === "var" ? el || "?" : s.t, s.l); this.boucle++; this.corps(s.c); this.boucle--; this.portees.pop(); return; }
+        case "ret": if (s.y) return; this.aRendu = true;
+          if (this.m.ret === "IEnumerator") this.err("Dans une coroutine, on écrit yield return.", "CS1622", s.l);
+          if (this.m.ret === "void") { if (s.e) this.err("« " + this.m.nom + " » est void : return ne peut rien renvoyer.", "CS0127", s.l); return; }
+          if (!s.e) this.err("return doit être suivi d'une valeur « " + this.m.ret + " ».", "CS0126", s.l);
+          this.va(this.t(s.e, this.m.ret), this.m.ret, s.l, s.e); return;
+        case "yield": if (this.m.ret !== "IEnumerator") this.err("yield return demande une fonction de type IEnumerator.", "CS1624", s.l); this.t(s.e); this.m.co = true; return;
+        case "break": case "continue": if (!this.boucle) this.err("« " + s.k + " » ne s'emploie que dans une boucle.", "CS0139", s.l); return;
+      }
+    },
+    corps: function (s) { this.portees.push({}); this.i(s); this.portees.pop(); },
+    local: function (n) { for (var i = this.portees.length - 1; i >= 0; i--) if (Object.prototype.hasOwnProperty.call(this.portees[i], n)) return this.portees[i][n]; return undefined; },
+    champ: function (cl, n) { var c = this.classes[cl]; return c ? c.champs.filter(function (x) { return x.nom === n; })[0] : null; },
+    // Type d'une expression ; annote l'arbre (où chercher chaque nom, division entière…)
+    t: function (e, voulu) { var r = this.t0(e, voulu); e.ty = r; return r; },
+    t0: function (e, voulu) {
+      var self = this, a, b, m, t;
+      switch (e.k) {
+        case "num": return e.t; case "bool": return "bool"; case "null": return "null"; case "this": return this.c.nom; case "par": return this.t(e.e, voulu);
+        case "str": if (e.nomde) this.nomExiste(e.nomde); return "string";
+        case "interp": e.p.forEach(function (x) { if (typeof x !== "string") self.t(x.e); }); return "string";
+        case "id": return this.ident(e);
+        case "mem": return this.membre(e, false);
+        case "idx": { var to = this.t(e.o), el = element(to); this.va(this.t(e.i), "int", e.l); if (to === "string") return "string"; if (!el && to !== "?") this.err("« " + to + " » n'est ni un tableau ni une liste : les crochets [ ] ne marchent pas.", "CS0021", e.l); return el || "?"; }
+        case "un": a = this.t(e.e); if (e.op === "!") { this.va(a, "bool", e.l); return "bool"; } if (["int", "float", "double", "Vector2", "Vector3", "?"].indexOf(a) < 0) this.err("« " + e.op + " » ne s'applique pas à « " + a + " ».", "CS0023", e.l); return a;
+        case "pre": case "post": a = this.t(e.e); if (["int", "float", "double", "?"].indexOf(a) < 0) this.err("« " + e.op + " » ne s'applique pas à « " + a + " ».", "CS0023", e.l); this.gauche(e.e, e.l); return a;
+        case "cast": a = this.t(e.e); if (e.t === "string" || a === "string") this.err("Conversion impossible : utilise .ToString() ou " + e.t + ".Parse(…).", "CS0030", e.l); return e.t;
+        case "cond": this.cond(e.c, e.l); a = this.t(e.a, voulu); b = this.t(e.b, voulu); return a === "null" ? b : a === "int" && (b === "float" || b === "double") ? b : a;
+        case "bin": return this.binaire(e);
+        case "asg": {
+          a = this.t(e.g); this.gauche(e.g, e.l);
+          if (e.op === "=") { b = this.t(e.d, a); if (b === "void") this.err("Cette fonction ne renvoie rien (void) : impossible de ranger son résultat.", "CS0029", e.l); this.va(b, a, e.l, e.d); return a; }
+          b = this.t(e.d); var op = { k: "bin", op: e.op[0], l: e.l, a: e.g, b: e.d }; t = this.operation(op, a, b); e.entier = op.entier; if (!(a === "float" && t === "double" && b === "double")) this.va(t, a, e.l); else this.err("Un nombre à virgule pour un float s'écrit avec un f à la fin : 2.5f.", "CS0664", e.l); return a;
+        }
+        case "call": return this.appel(e);
+        case "nvtab": this.typeExiste(e.t, e.l); this.va(this.t(e.n), "int", e.l); return e.t + "[]";
+        case "liste": { var tl = e.t === "?[]" || !e.t ? voulu || "?[]" : e.t, elt = element(tl); e.el.forEach(function (x) { var tx = self.t(x, elt); if (elt) self.va(tx, elt, e.l, x); }); return tl; }
+        case "new": {
+          var tn = e.t || voulu; if (!tn) this.err("Un type est attendu après new.", "CS8754", e.l); e.t = tn; this.typeExiste(tn, e.l);
+          var ta = e.args.map(function (x) { return self.t(x); });
+          var LIM = { __proto__: null, Vector2: [0, 2], Vector3: [2, 3], Color: [3, 4], WaitForSeconds: [1, 1] };
+          if (LIM[tn]) { if (ta.length < LIM[tn][0] && ta.length || ta.length > LIM[tn][1]) this.err(tn + " attend " + LIM[tn][1] + " valeur(s) entre parenthèses.", "CS1729", e.l); ta.forEach(function (x, k) { self.va(x, "float", e.l, e.args[k]); }); }
+          else if (/^List</.test(tn)) { if (e.init) { e.init.t = tn; this.t(e.init, tn); } }
+          else if (this.classes[tn] || descend(this.classes, tn, "Component")) this.err("On ne crée pas un composant avec new : ajoute-le à un objet (Add Component) ou utilise Instantiate.", "", e.l);
+          else if (!LIM[tn]) this.err("« new " + tn + "(…) » n'est pas pris en charge par le simulateur.", "", e.l);
+          return tn;
+        }
+        case "out": { if (e.t) { this.typeExiste(e.t, e.l); } return e.t || this.local(e.nom) || "?"; }
+      }
+      return "?";
+    },
+    nomExiste: function (e) { if (e.k === "id" && this.c.methodes[e.v]) return; this.t(e); },
+    gauche: function (g, l) { // la case de gauche accepte-t-elle une valeur ?
+      if (g.k === "par") return this.gauche(g.e, l);
+      if (g.ro) this.err("« " + (g.n || g.v) + " » se lit mais ne se modifie pas.", "CS0200", l);
+      if (g.k === "mem" && ["x", "y", "z", "r", "g", "b", "a"].indexOf(g.n) >= 0 && ["Vector2", "Vector3", "Color"].indexOf(g.o.ty) >= 0 && (g.o.k === "mem" && g.o.prop || g.o.k === "id" && g.o.prop || g.o.k === "call"))
+        this.err("On ne peut pas modifier « " + (g.o.n || g.o.v || "") + "." + g.n + " » tout seul. Change le vecteur entier : " + (g.o.n || "position") + " = new " + g.o.ty + "(…).", "CS1612", l);
+    },
+    ident: function (e) {
+      var n = e.v, t = this.local(n); if (t !== undefined) { e.ou = "local"; return t; }
+      var ch = this.champ(this.c.nom, n);
+      if (ch) { e.ou = ch.stat ? "statique" : ch.calc ? "calcul" : "champ"; if (ch.calc) { e.ro = true; e.prop = true; } e.cl = this.c.nom; if (this.m.stat && !ch.stat) this.err("Une fonction static ne voit pas la variable « " + n + " » de l'objet.", "CS0120", e.l); return ch.t; }
+      var p = chercher("MonoBehaviour", "p", n); if (p) { e.ou = "herite"; e.ro = p.ro; e.prop = true; return p.t; }
+      if (TYPES[n] || this.classes[n]) { e.ou = "type"; return "type:" + n; }
+      if (this.c.methodes[n] || chercher("MonoBehaviour", "m", n)) this.err("« " + n + " » est une fonction : ajoute des parenthèses ( ).", "CS0428", e.l);
+      var cand = this.c.champs.map(function (x) { return x.nom; }).concat(Object.keys(TYPES), Object.keys(this.classes), noms("MonoBehaviour", ["p"])); this.portees.forEach(function (x) { cand = cand.concat(Object.keys(x)); });
+      var pr = proche(n, cand);
+      this.err("Le nom « " + n + " » n'existe pas ici." + (pr ? " Voulais-tu écrire « " + pr + " » ?" : " As-tu déclaré la variable ? Un texte se met entre guillemets."), "CS0103", e.l);
+    },
+    membre: function (e, appel) {
+      var o = this.t(e.o), stat = /^type:/.test(o), t = stat ? o.slice(5) : o, r;
+      if (o === "?" ) return "?";
+      if (o === "void") this.err("Rien à lire après une fonction void.", "CS0023", e.l);
+      if (this.classes[t]) {
+        var c = this.classes[t], ch = this.champ(t, e.n), m = c.methodes[e.n];
+        if (ch) { if (!ch.pub && t !== this.c.nom) this.err("« " + t + "." + e.n + " » est privé : mets public devant pour l'utiliser depuis un autre script.", "CS0122", e.l); if (stat !== !!ch.stat) this.err(stat ? "« " + e.n + " » appartient à un objet : il faut une référence vers cet objet, pas le nom de la classe." : "« " + e.n + " » est static : écris " + t + "." + e.n + ".", stat ? "CS0120" : "CS0176", e.l); e.ou = ch.stat ? "statique" : ch.calc ? "calculde" : "champde"; e.cl = t; if (ch.calc) { e.ro = true; e.prop = true; } return ch.t; }
+        if (m) { if (!appel) this.err("« " + e.n + " » est une fonction : ajoute des parenthèses ( ).", "CS0428", e.l); if (!m.pub && t !== this.c.nom) this.err("La fonction « " + e.n + " » est privée : écris public devant pour l'appeler depuis un autre script.", "CS0122", e.l); if (stat && !m.stat) this.err("« " + e.n + " » appartient à un objet : il faut une référence vers cet objet, pas le nom de la classe.", "CS0120", e.l); e.ou = "methode"; e.cl = t; return m; }
+        t = "MonoBehaviour";
+      }
+      var tab = element(t);
+      if (tab) {
+        if (/\[\]$/.test(t)) { if (e.n === "Length" && !appel) { e.ro = true; return "int"; } if (e.n === "Count") this.err("Un tableau a une longueur : .Length (Count est pour les listes).", "CS1061", e.l); }
+        else { if (e.n === "Count" && !appel) { e.ro = true; return "int"; } if (e.n === "Length") this.err("Une liste se compte avec .Count (Length est pour les tableaux).", "CS1061", e.l); var LM = { __proto__: null, Add: ["void", 1, tab], Remove: ["bool", 1, tab], Contains: ["bool", 1, tab], RemoveAt: ["void", 1, "int"], Clear: ["void", 0] }[e.n]; if (LM && appel) { e.ou = "liste"; return { ret: LM[0], arg: LM[2], min: LM[1], max: LM[1] }; } }
+        this.err("« " + e.n + " » n'existe pas pour « " + t + " ».", "CS1061", e.l);
+      }
+      if (e.n === "velocity" && /^Rigidbody/.test(t)) this.avertir("« velocity » est l'ancien nom : écris linearVelocity (version 6 du moteur).", e.l, "CS0618");
+      r = chercher(t, stat ? (appel ? "sm" : "sp") : (appel ? "m" : "p"), e.n);
+      if (r) { e.ro = r.ro; e.prop = !stat || t === "Time"; if (!appel) return r.t; e.ou = stat ? "hoteStatique" : "hote"; e.cl = t; return { ret: r.t, min: r.a[0], max: r.a[1], hote: true }; }
+      if (chercher(t, stat ? (appel ? "sp" : "sm") : (appel ? "p" : "m"), e.n)) this.err(appel ? "« " + e.n + " » n'est pas une fonction : enlève les parenthèses." : "« " + e.n + " » est une fonction : ajoute des parenthèses ( ).", appel ? "CS1955" : "CS0428", e.l);
+      if (stat && (chercher(t, "p", e.n) || chercher(t, "m", e.n))) this.err("« " + t + "." + e.n + " » : il faut un objet précis, pas le nom du type. Pour cet objet-ci : " + (t === "Transform" ? "transform" : t === "GameObject" ? "gameObject" : "GetComponent<" + t + ">()") + "." + e.n + ".", "CS0120", e.l);
+      var pr = proche(e.n, noms(t, stat ? ["sp", "sm"] : ["p", "m"]));
+      this.err("« " + t + " » ne contient pas « " + e.n + " »" + (pr ? ". Voulais-tu écrire « " + pr + " » ?" : " (ou le simulateur ne le connaît pas)."), stat ? "CS0117" : "CS1061", e.l);
+    },
+    avertir: function (m, l, code) { this.avert.push(new Erreur(m, l, this.c.nom, code)); },
+    appel: function (e) {
+      var self = this, f = e.f, m, n = f.k === "id" ? f.v : f.n, ta;
+      if (f.k === "id") {
+        if (this.c.methodes[n]) { m = this.c.methodes[n]; f.ou = "methode"; f.cl = this.c.nom; if (this.m.stat && !m.stat) this.err("Une fonction static ne peut pas appeler « " + n + " » de l'objet.", "CS0120", e.l); }
+        else {
+          var h = chercher("MonoBehaviour", "m", n) || chercher("Object", "sm", n);
+          if (!h) { var pr = proche(n, Object.keys(this.c.methodes).concat(noms("MonoBehaviour", ["m"]), ["Destroy", "Instantiate"])); this.err("La fonction « " + n + " » n'existe pas" + (pr ? ". Voulais-tu écrire « " + pr + " » ?" : n === "Log" ? " : écris Debug.Log(…)." : " dans ce script."), "CS0103", e.l); }
+          m = { ret: h.t, min: h.a[0], max: h.a[1], hote: true }; f.ou = chercher("MonoBehaviour", "m", n) ? "soi" : "objetStatique";
+        }
+      } else if (f.k === "mem") m = this.membre(f, true);
+      else this.err("Ceci n'est pas une fonction.", "CS0149", e.l);
+      if (m === "?") { e.args.forEach(function (x) { self.t(x); }); return "?"; }
+      if (f.gen) this.typeExiste(f.gen, e.l);
+      if (m.params) { // fonction de l'élève
+        var min = m.params.filter(function (p) { return !p.def; }).length;
+        if (e.args.length < min || e.args.length > m.params.length) this.err("« " + n + " » attend " + m.params.length + " argument(s), tu en donnes " + e.args.length + ".", "CS1501", e.l);
+        e.args.forEach(function (x, k) { self.va(self.t(x, m.params[k].t), m.params[k].t, e.l, x); });
+        return m.ret;
+      }
+      ta = e.args.map(function (x) { return self.t(x); });
+      if (ta.length < m.min || ta.length > m.max) this.err("« " + n + " » attend " + (m.min === m.max ? m.min : "de " + m.min + " à " + m.max) + " argument(s), tu en donnes " + ta.length + ".", "CS1501", e.l);
+      if (m.arg) this.va(ta[0], m.arg, e.l, e.args[0]);
+      var out = e.args[0] && e.args[0].k === "out" ? e.args[0] : null;
+      if (n === "TryGetComponent") { if (!out) this.err("TryGetComponent s'écrit : TryGetComponent(out Type nom).", "CS1620", e.l); e.outT = out.t || this.local(out.nom); if (out.t) this.declarer(out.nom, out.t, e.l); return "bool"; }
+      if (/^(GetComponent|AddComponent|GetComponentIn|FindFirst|FindAny|ReadValue)/.test(n)) {
+        if (!f.gen) this.err("Précise le type entre chevrons : " + n + "<" + (n === "ReadValue" ? "Vector2" : "Rigidbody2D") + ">().", "CS0411", e.l);
+        if (n !== "ReadValue" && !descend(this.classes, f.gen, "Component")) this.err("« " + f.gen + " » n'est pas un composant.", "CS0311", e.l);
+        return f.gen;
+      }
+      if (n === "Instantiate") { if (ta[0] === "null" ) this.err("Instantiate a besoin d'un modèle (prefab).", "", e.l); return ta[0]; }
+      var ATT = { __proto__: null, Log: null, SetActive: ["bool"], CompareTag: ["string"], LoadScene: ta[0] === "int" ? ["int"] : ["string"], FindAction: ["string"], MovePosition: [f.cl === "Rigidbody2D" ? "Vector2" : "Vector3"], AddForce: [f.cl === "Rigidbody2D" ? "Vector2" : "Vector3", f.cl === "Rigidbody2D" ? "ForceMode2D" : "ForceMode"], Move: ["Vector3"], SetParent: ["Transform"], Distance: [f.cl, f.cl], MoveTowards: f.cl === "Mathf" ? ["float", "float", "float"] : [f.cl, f.cl, "float"], Lerp: f.cl === "Mathf" ? ["float", "float", "float"] : [f.cl, f.cl, "float"], Invoke: ["string", "float"], StartCoroutine: ["IEnumerator"], FindWithTag: ["string"], Find: ["string"], Destroy: ["Object", "float"], SetBool: ["string", "bool"], SetFloat: ["string", "float"], SetTrigger: ["string"], WaitForSeconds: ["float"] }[n];
+      if (ATT) ta.forEach(function (x, k) { if (ATT[k]) self.va(x, ATT[k], e.l, e.args[k]); });
+      if (n === "Destroy" && ta[0] === "Transform") this.err("On détruit l'objet entier : Destroy(gameObject).", "", e.l);
+      if (n === "Translate" || n === "Rotate" || n === "Euler") { if (ta.length === 1 || ta.length === 2) { if (n !== "Rotate" || ta.length === 1) this.va(ta[0], "Vector3", e.l); } else ta.slice(0, 3).forEach(function (x, k) { self.va(x, "float", e.l, e.args[k]); }); }
+      if (m.ret === "=") { // Mathf et Random.Range : entier si tout est entier
+        ta.forEach(function (x, k) { if (x !== "int") self.va(x, "float", e.l, e.args[k]); });
+        var ent = ta.every(function (x) { return x === "int"; }); e.entier = ent; return ent ? "int" : "float";
+      }
+      return m.ret;
+    },
+    binaire: function (e) {
+      var a = this.t(e.a), b = this.t(e.b), num = { int: 1, float: 1, double: 1, "?": 1 };
+      if (e.op === "&&" || e.op === "||") { this.va(a, "bool", e.l, e.a); this.va(b, "bool", e.l, e.b); return "bool"; }
+      if (e.op === "==" || e.op === "!=") {
+        if (!(num[a] && num[b]) && a !== b && a !== "null" && b !== "null" && a !== "?" && b !== "?" && !descend(this.classes, a, b) && !descend(this.classes, b, a) && !(/^Vector/.test(a) && /^Vector/.test(b))) this.err("Impossible de comparer « " + a + " » et « " + b + " ».", "CS0019", e.l);
+        return "bool";
+      }
+      if (["<", ">", "<=", ">="].indexOf(e.op) >= 0) { if (!num[a] || !num[b]) this.err("« " + e.op + " » compare des nombres, pas « " + a + " » et « " + b + " ».", "CS0019", e.l); return "bool"; }
+      return this.operation(e, a, b);
+    },
+    operation: function (e, a, b) {
+      var num = { int: 1, float: 1, double: 1 };
+      if (e.op === "+" && (a === "string" || b === "string")) { e.texte = true; return "string"; }
+      if (a === "?" || b === "?") return a === "?" ? b : a;
+      if (num[a] && num[b]) { e.entier = a === "int" && b === "int"; return a === "double" || b === "double" ? "double" : a === "float" || b === "float" ? "float" : "int"; }
+      if (estTV(a) && estTV(b) && (e.op === "+" || e.op === "-")) { if (a !== b) this.err("Vector2 et Vector3 mélangés avec « " + e.op + " » : le C# ne sait pas lequel choisir. Convertis d'abord : (Vector3)v ou new Vector3(v.x, v.y, 0f).", "CS0034", e.l); return a; }
+      if (e.op === "*" && estTV(a) && num[b] || (e.op === "/" && estTV(a) && num[b])) { if (b === "double") this.err("Un nombre à virgule s'écrit avec un f : 2.5f.", "CS0019", e.l); return a; }
+      if (e.op === "*" && estTV(b) && num[a]) { if (a === "double") this.err("Un nombre à virgule s'écrit avec un f : 2.5f.", "CS0019", e.l); return b; }
+      this.err("« " + e.op + " » ne s'applique pas à « " + a + " » et « " + b + " ».", "CS0019", e.l);
+    },
+  };
+  function estTV(t) { return t === "Vector2" || t === "Vector3"; }
+  function element(t) { t = String(t); if (/\[\]$/.test(t)) return t.slice(0, -2); var m = /^List<(.+)>$/.exec(t); return m ? m[1] : null; }
+
+  /** Compile tous les scripts : { classes, erreurs: [Erreur], avertissements: [Erreur] } (une erreur par script au plus). */
+  function compiler(scripts) {
+    var classes = Object.create(null), erreurs = [], avert = [], ok = [];
+    Object.keys(scripts || {}).forEach(function (nom) {
+      try {
+        var src = String(scripts[nom] || "").slice(0, 20000), cs = new Analyse(src, nom).fichier();
+        if (!cs.length) throw new Erreur("Le script est vide : il faut une classe « public class " + nom + " : MonoBehaviour ».", 1, nom);
+        if (!cs.some(function (c) { return c.nom === nom; })) throw new Erreur("Le fichier s'appelle " + nom + ".cs mais la classe s'appelle « " + cs[0].nom + " » : les deux noms doivent être identiques.", cs[0].l, nom);
+        cs.forEach(function (c) { if (classes[c.nom]) throw new Erreur("La classe « " + c.nom + " » existe déjà dans un autre script.", c.l, nom, "CS0101"); classes[c.nom] = c; ok.push(c); });
+        var principale = cs.filter(function (c) { return c.nom === nom; })[0];
+        if (!principale.base) avert.push(new Erreur("« " + nom + " » n'hérite pas de MonoBehaviour : impossible de le poser sur un objet.", principale.l, nom));
+      } catch (e) { erreurs.push(e instanceof Erreur ? e : new Erreur("Script illisible pour le simulateur.", 1, nom)); }
+    });
+    if (!erreurs.length) ok.forEach(function (c) { try { new Verif(classes, avert).script(c); } catch (e) { erreurs.push(e instanceof Erreur ? e : new Erreur("Script trop compliqué pour le simulateur.", c.l, c.nom)); } });
+    return { classes: classes, erreurs: erreurs, avertissements: avert };
+  }
+  /** Variables réglables dans l'Inspector : [{ nom, t, def }] */
+  function champsInspector(compil, nom) {
+    var c = compil.classes[nom]; if (!c) return [];
+    return c.champs.filter(function (x) { return (x.pub || x.ser) && !x.stat && !x.prop; }).map(function (x) {
+      var i = x.init, neg = i && i.k === "un" && i.op === "-", v = neg ? i.e : i;
+      return { nom: x.nom, t: x.t, def: v && ["num", "str", "bool"].indexOf(v.k) >= 0 ? (neg ? -v.v : v.v) : ({ int: 0, float: 0, double: 0, bool: false, string: "" })[x.t] };
+    });
+  }
+
+  // =========================================================================================== exécution
+  var RUPTURE = { b: 1 }, SUIVANT = { c: 1 };
+  function Retour(v) { this.v = v; }
+  function defaut(t) { return t === "int" || t === "float" || t === "double" ? 0 : t === "bool" ? false : t === "Vector2" ? new V2(0, 0) : t === "Vector3" ? new V3(0, 0, 0) : t === "Color" ? new Couleur(0, 0, 0, 0) : t === "Quaternion" ? new Quat(new V3(0, 0, 0)) : null; }
+  function convertir(v, t) { if (t === "Vector2" && v instanceof V3) return new V2(v.x, v.y); if (t === "Vector3" && v instanceof V2) return new V3(v.x, v.y, 0); return v; }
+
+  function Machine(projet, opts) {
+    opts = opts || {};
+    this.projet = propre(projet); this.opts = opts; this.vue = opts.vue || "2d";
+    this.fps = opts.fps || 50; this.temps = 0; this.image = 0; this.echelleTemps = 1; this.reserve = 0;
+    this.console = []; this.touches = {}; this.avant = {}; this.regard = [0, 0]; this.sceneChargee = null; this.erreurFatale = null; this.sons = 0; this.alea = opts.graine || 12345;
+    this.objets = []; this.prefabs = {}; this.statiques = {}; this.differes = []; this.contacts = {}; this.pas = 0; this.nb = 0; this.dt = 1 / this.fps;
+    var c = this.compil = compiler(this.projet.scripts), self = this;
+    if (c.erreurs.length) { this.erreurFatale = c.erreurs[0]; c.erreurs.forEach(function (e) { self.dire("erreur", e.texte()); }); return; }
+    c.avertissements.forEach(function (e) { self.dire("alerte", e.texte()); });
+    Object.keys(c.classes).forEach(function (n) { var s = self.statiques[n] = {}; c.classes[n].champs.forEach(function (ch) { if (ch.stat) s[ch.nom] = ch.init ? null : defaut(ch.t); }); });
+    var parId = {};
+    this.projet.objets.forEach(function (o) { if (o.prefab) self.prefabs[o.id] = o; else { parId[o.id] = self.fabriquer(o); } });
+    this.projet.objets.forEach(function (o) { if (!o.prefab && o.parent && parId[o.parent] && o.parent !== o.id) { parId[o.id].parent = parId[o.parent]; parId[o.parent].enfants.push(parId[o.id]); } });
+    this.parId = parId;
+    this.objets.forEach(function (o) { self.brancher(o); });
+    this.proteger(function () { Object.keys(c.classes).forEach(function (n) { c.classes[n].champs.forEach(function (ch) { if (ch.stat && ch.init) self.statiques[n][ch.nom] = convertir(self.ev(ch.init, { moi: null, loc: [{}], cl: n }), ch.t); }); }); });
+    this.reveiller(this.objets.slice());
+  }
+  Machine.prototype = {
+    dire: function (genre, texte) { if (this.console.length < 400) this.console.push({ genre: genre, texte: String(texte).slice(0, 400), t: this.temps }); else this.trop = true; },
+    fabriquer: function (def) {
+      var self = this, o = { $type: "GameObject", id: def.id, nom: def.nom, tag: def.tag || "Untagged", actif: def.actif !== false, pos: new V3(def.pos[0], def.pos[1], def.pos[2]), rot: new V3(def.rot[0], def.rot[1], def.rot[2]), ech: new V3(def.ech[0], def.ech[1], def.ech[2]), parent: null, enfants: [], comps: [], def: def, vivant: true };
+      o.transform = { $type: "Transform", objet: o };
+      def.comps.forEach(function (d) { self.composer(o, d); });
+      this.objets.push(o); return o;
+    },
+    composer: function (o, d) {
+      var c = Object.assign({}, d, { $type: d.t === "Script" ? d.nom : d.t, objet: o, active: d.active !== false });
+      if (d.t === "Script") { c.$classe = d.nom; c.v = {}; c.co = []; if (!this.compil.classes[d.nom]) { this.dire("alerte", "Le script « " + d.nom + " » posé sur « " + o.nom + " » est introuvable (Missing Script)."); return null; } }
+      if (/^Rigidbody/.test(d.t)) { c.vel = new V3(0, 0, 0); c.force = new V3(0, 0, 0); if (c.masse === undefined) c.masse = 1; }
+      if (d.t === "Animator") c.params = {};
+      o.comps.push(c); return c;
+    },
+    brancher: function (o) { // valeurs de l'Inspector et valeurs de départ des variables
+      var self = this;
+      o.comps.forEach(function (c) {
+        if (!c.$classe) return;
+        self.proteger(function () {
+          var cl = self.compil.classes[c.$classe];
+          cl.champs.forEach(function (ch) {
+            if (ch.stat || ch.calc) return;
+            var v = ch.init ? self.copie(self.ev(ch.init, { moi: c, loc: [{}], cl: cl.nom })) : (ch.pub || ch.ser) && ch.t === "string" ? "" : (ch.pub || ch.ser) && element(ch.t) ? [] : defaut(ch.t);
+            if ((ch.pub || ch.ser) && !ch.prop && c.champs && Object.prototype.hasOwnProperty.call(c.champs, ch.nom)) v = self.valeurInspector(c.champs[ch.nom], ch.t);
+            c.v[ch.nom] = convertir(v, ch.t);
+          });
+        }, c);
+      });
+    },
+    valeurInspector: function (v, t) {
+      var self = this;
+      if (Array.isArray(v) && element(t)) return v.map(function (x) { return self.valeurInspector(x, element(t)); });
+      if (Array.isArray(v) && estTV(t)) return t === "Vector2" ? new V2(nb(v[0]), nb(v[1])) : new V3(nb(v[0]), nb(v[1]), nb(v[2]));
+      if (typeof v === "string" && v[0] === "@") {
+        var id = v.slice(1), o = this.parId && this.parId[id];
+        if (!o && this.prefabs[id]) { o = this.modeles && this.modeles[id]; if (!o) { var n = this.objets.length; o = this.fabriquer(this.prefabs[id]); this.objets.length = n; o.modele = true; (this.modeles = this.modeles || {})[id] = o; } }
+        if (!o) return null;
+        return t === "GameObject" ? o : t === "Transform" ? o.transform : this.trouverComp(o, t);
+      }
+      if (t === "int") return Math.trunc(nb(v)); if (t === "float" || t === "double") return nb(v); if (t === "bool") return !!v; if (t === "string") return String(v == null ? "" : v);
+      if (t === "AudioClip" || t === "Sprite" || t === "Material") return v ? { $type: t, nom: String(v) } : null;
+      return defaut(t);
+    },
+    reveiller: function (os) {
+      var self = this, scripts = [];
+      os.forEach(function (o) { o.comps.forEach(function (c) { if (c.$classe) scripts.push(c); }); });
+      scripts.forEach(function (c) { if (self.actif(c.objet)) { c.eveille = true; self.message(c, "Awake"); } });
+    },
+    actif: function (o) { for (var x = o; x; x = x.parent) if (!x.actif || !x.vivant) return false; return true; },
+    copie: function (v) { return v; },
+    // ----- positions
+    monde: function (o) { if (!o.parent) return o.pos; var p = o.parent, w = this.monde(p), e = this.rotMonde(p), s = this.echMonde(p); return vAdd(w, tourner(new V3(o.pos.x * s.x, o.pos.y * s.y, o.pos.z * s.z), e)); },
+    rotMonde: function (o) { return o.parent ? vAdd(this.rotMonde(o.parent), o.rot) : o.rot; },
+    echMonde: function (o) { if (!o.parent) return o.ech; var s = this.echMonde(o.parent); return new V3(s.x * o.ech.x, s.y * o.ech.y, s.z * o.ech.z); },
+    placer: function (o, v) { v = enV3(v); if (!o.parent) { o.pos = v; return; } var p = o.parent, s = this.echMonde(p), l = detourner(vAdd(v, this.monde(p), -1), this.rotMonde(p)); o.pos = new V3(l.x / (s.x || 1), l.y / (s.y || 1), l.z / (s.z || 1)); },
+    trouverComp: function (o, t) { var cl = this.compil.classes; if (t === "Transform") return o.transform; for (var i = 0; i < o.comps.length; i++) if (descend(cl, o.comps[i].$type, t)) return o.comps[i]; return null; },
+    // ----- appels protégés : une erreur arrête la fonction en cours, pas le jeu (comme dans le vrai moteur)
+    proteger: function (f, c) {
+      this.pas = 0;
+      try { return f(); } catch (e) {
+        if (!(e instanceof Erreur)) { if (e instanceof RangeError) e = new Erreur("Une fonction s'appelle elle-même sans fin (StackOverflow).", 0, c && c.$classe); else e = new Erreur("Cette instruction dépasse les capacités du simulateur.", 0, c && c.$classe); }
+        if (!e.script && c) e.script = c.$classe;
+        this.nbErreurs = (this.nbErreurs || 0) + 1; if (!this.derniereErreur) this.derniereErreur = e;
+        this.dire("erreur", e.texte());
+        if (e.fatale) this.erreurFatale = e;
+        return undefined;
+      }
+    },
+    message: function (c, nom, args) {
+      var m = this.compil.classes[c.$classe].methodes[nom], self = this; if (!m || this.erreurFatale) return;
+      this.proteger(function () { var a = m.params.length ? (args || [null]) : []; if (m.ret === "IEnumerator") self.lancerCo(c, self.generateur(c, c.$classe, m, a)); else self.fonction(c, c.$classe, m, a); }, c);
+    },
+    generateur: function (moi, cl, m, args) {
+      var loc = {}, self = this, i;
+      m.params.forEach(function (p, k) { loc[p.nom] = convertir(k < args.length ? args[k] : self.ev(p.def, { moi: moi, loc: [{}], cl: cl }), p.t); });
+      return this.exec(m.corps, { moi: moi, loc: [loc], cl: cl });
+    },
+    fonction: function (moi, cl, m, args) {
+      this.prof = (this.prof || 0) + 1; if (this.prof > 150) { this.prof = 0; throw new Erreur("La fonction « " + m.nom + " » s'appelle elle-même sans fin (StackOverflow).", m.l, cl); }
+      var r = this.generateur(moi, cl, m, args).next().value; this.prof = Math.max(0, this.prof - 1);
+      if (r instanceof Retour) return convertir(r.v, m.ret);
+      if (m.ret !== "void") throw new Erreur("La fonction « " + m.nom + " » se termine sans return.", m.l, cl, "CS0161");
+      return undefined;
+    },
+    lancerCo: function (c, g) { var co = { $type: "Coroutine", g: g, fin: false, quand: 0 }; c.co.push(co); this.avancerCo(c, co); return co; },
+    avancerCo: function (c, co) {
+      var self = this; this.proteger(function () {
+        var r = co.g.next(); if (r.done) { co.fin = true; return; }
+        var v = r.value; co.quand = v && v.$attente !== undefined ? self.temps + v.$attente : 0; co.apres = v && v.$type === "Coroutine" ? v : null; co.image = self.image;
+      }, c);
+    },
+    // ----- instructions (générateur : « yield » suspend une coroutine)
+    exec: function* (s, x) {
+      if (++this.pas > 60000) { var e0 = new Erreur("Boucle sans fin : dans le vrai éditeur, tout se figerait. Vérifie la condition de la boucle.", s.l, x.cl); e0.fatale = true; throw e0; }
+      var r, i;
+      switch (s.k) {
+        case "bloc": x.loc.push({}); for (i = 0; i < s.c.length; i++) { r = yield* this.exec(s.c[i], x); if (r) { x.loc.pop(); return r; } } x.loc.pop(); return;
+        case "decl": for (i = 0; i < s.ds.length; i++) x.loc[x.loc.length - 1][s.ds[i].nom] = s.ds[i].init ? convertir(this.ev(s.ds[i].init, x), s.ds[i].type) : defaut(s.t); return;
+        case "expr": this.ev(s.e, x); return;
+        case "if": if (this.ev(s.e, x)) return yield* this.exec(s.a, x); if (s.s) return yield* this.exec(s.s, x); return;
+        case "while": while (this.ev(s.e, x)) { this.tour(s, x); r = yield* this.exec(s.c, x); if (r === RUPTURE) return; if (r && r !== SUIVANT) return r; } return;
+        case "for": x.loc.push({}); if (s.i) yield* this.exec(s.i, x); while (!s.e || this.ev(s.e, x)) { this.tour(s, x); r = yield* this.exec(s.c, x); if (r === RUPTURE) break; if (r && r !== SUIVANT) { x.loc.pop(); return r; } for (i = 0; i < s.pas.length; i++) this.ev(s.pas[i], x); } x.loc.pop(); return;
+        case "foreach": { var l = this.ev(s.e, x); this.nul(l, s, x); l = l.slice(); for (i = 0; i < l.length; i++) { var p = {}; p[s.nom] = l[i]; x.loc.push(p); r = yield* this.exec(s.c, x); x.loc.pop(); if (r === RUPTURE) return; if (r && r !== SUIVANT) return r; } return; }
+        case "ret": return new Retour(s.e ? this.ev(s.e, x) : undefined);
+        case "yield": { var v = this.ev(s.e, x); yield v; this.pas = 0; return; }
+        case "break": return RUPTURE; case "continue": return SUIVANT;
+      }
+    },
+    tour: function (s, x) { if (++this.pas > 60000) { var e = new Erreur("Boucle sans fin : dans le vrai éditeur, tout se figerait. Vérifie la condition de la boucle.", s.l, x.cl); e.fatale = true; throw e; } },
+    nul: function (v, e, x, quoi) {
+      if (v === null || v === undefined) throw new Erreur("NullReferenceException : " + (quoi ? "« " + quoi + " » est vide (null)" : "tu utilises quelque chose de vide (null)") + ". As-tu rempli la case dans l'Inspector, ou ce composant est-il bien sur l'objet ?", e.l, x.cl);
+      if (v.objet && !v.objet.vivant || v.$type === "GameObject" && !v.vivant) throw new Erreur("MissingReferenceException : « " + (quoi || "cet objet") + " » a été détruit, mais le script veut encore l'utiliser.", e.l, x.cl);
+      return v;
+    },
+    portee: function (x, n) { for (var i = x.loc.length - 1; i >= 0; i--) if (Object.prototype.hasOwnProperty.call(x.loc[i], n)) return x.loc[i]; return null; },
+    champCalc: function (moi, cl, n) { var ch = this.compil.classes[cl].champs.filter(function (c) { return c.nom === n; })[0]; return this.ev(ch.calc, { moi: moi, loc: [{}], cl: cl }); },
+    ev: function (e, x) {
+      var a, b, self = this;
+      if (++this.pas > 400000) { var er = new Erreur("Trop de calculs en une seule image : boucle sans fin ?", e.l, x.cl); er.fatale = true; throw er; }
+      switch (e.k) {
+        case "num": case "str": case "bool": return e.v; case "null": return null; case "this": return x.moi; case "par": return this.ev(e.e, x);
+        case "interp": return e.p.map(function (p) { if (typeof p === "string") return p; return self.formater(self.ev(p.e, x), p.fmt); }).join("");
+        case "id": if (e.ou === "local") return this.portee(x, e.v)[e.v]; if (e.ou === "champ") return x.moi.v[e.v]; if (e.ou === "statique") return this.statiques[e.cl][e.v]; if (e.ou === "calcul") return this.champCalc(x.moi, x.cl, e.v); if (e.ou === "herite") return this.lire(x.moi, e.v, e, x); return { $stat: e.v };
+        case "mem": {
+          if (e.ou === "statique") return this.statiques[e.cl][e.n];
+          if (/^type:/.test(e.o.ty || "")) return this.lireStatique(e.o.v, e.n, e, x);
+          a = this.ev(e.o, x); if (e.sur && a === null) return null; this.nul(a, e, x, nomDe(e.o));
+          if (e.ou === "champde") return a.v[e.n]; if (e.ou === "calculde") return this.champCalc(a, e.cl, e.n);
+          return this.lire(a, e.n, e, x);
+        }
+        case "idx": a = this.nul(this.ev(e.o, x), e, x, nomDe(e.o)); b = this.ev(e.i, x); if (b < 0 || b >= a.length) throw new Erreur("IndexOutOfRangeException : case " + b + " demandée, mais les cases vont de 0 à " + (a.length - 1) + ".", e.l, x.cl); return a[b];
+        case "un": a = this.ev(e.e, x); return e.op === "!" ? !a : e.op === "-" ? (estV(a) ? vMul(a, -1) : -a) : a;
+        case "pre": case "post": a = this.ev(e.e, x); b = a + (e.op === "++" ? 1 : -1); this.ranger(e.e, b, x); return e.k === "pre" ? b : a;
+        case "cast": a = this.ev(e.e, x); return e.t === "int" ? Math.trunc(a) : a;
+        case "cond": return this.ev(e.c, x) ? this.ev(e.a, x) : this.ev(e.b, x);
+        case "bin": if (e.op === "&&") return this.ev(e.a, x) && this.ev(e.b, x); if (e.op === "||") return this.ev(e.a, x) || this.ev(e.b, x); return this.calcul(e, this.ev(e.a, x), this.ev(e.b, x), x);
+        case "asg": b = this.ev(e.d, x); if (e.op !== "=") b = this.calcul({ op: e.op[0], entier: e.entier, l: e.l, texte: e.g.ty === "string" }, this.ev(e.g, x), b, x); b = convertir(b, e.g.ty); this.ranger(e.g, b, x); return b;
+        case "nvtab": { a = this.ev(e.n, x); if (a < 0 || a > 10000) throw new Erreur("Taille de tableau incorrecte : " + a + ".", e.l, x.cl); var t = []; for (var i = 0; i < a; i++) t.push(defaut(e.t)); return t; }
+        case "liste": return e.el.map(function (y) { return self.ev(y, x); });
+        case "new": { var v = e.args.map(function (y) { return self.ev(y, x); }); if (e.t === "Vector2") return new V2(v[0] || 0, v[1] || 0); if (e.t === "Vector3") return new V3(v[0] || 0, v[1] || 0, v[2] || 0); if (e.t === "Color") return new Couleur(v[0], v[1], v[2], v[3]); if (e.t === "WaitForSeconds") return { $type: "WaitForSeconds", $attente: v[0] }; return e.init ? this.ev(e.init, x) : []; }
+        case "call": return this.appeler(e, x);
+      }
+      throw new Erreur("Expression non prise en charge.", e.l, x.cl);
+    },
+    formater: function (v, f) { var m; if (f && typeof v === "number") { if ((m = /^[FfNn](\d*)$/.exec(f))) return v.toFixed(m[1] === "" ? 2 : Number(m[1])); if ((m = /^[Dd](\d+)$/.exec(f))) return String(Math.trunc(v)).padStart(Number(m[1]), "0"); if ((m = /^(0+|#)(?:\.([0#]+))?$/.exec(f))) return v.toFixed(m[2] ? m[2].length : 0).padStart(m[1].length + (m[2] ? m[2].length + 1 : 0), "0"); } return enTexte(v); },
+    calcul: function (e, a, b, x) {
+      if (e.texte) return enTexte(a) + enTexte(b);
+      switch (e.op) {
+        case "+": return estV(a) ? vAdd(a, b) : a + b; case "-": return estV(a) ? vAdd(a, b, -1) : a - b;
+        case "*": return estV(a) ? vMul(a, b) : estV(b) ? vMul(b, a) : a * b;
+        case "/": if (e.entier) { if (b === 0) throw new Erreur("DivideByZeroException : division par zéro.", e.l, x.cl); return Math.trunc(a / b); } return estV(a) ? vMul(a, 1 / b) : a / b;
+        case "%": return a % b;
+        case "==": return this.egal(a, b); case "!=": return !this.egal(a, b);
+        case "<": return a < b; case ">": return a > b; case "<=": return a <= b; case ">=": return a >= b;
+      }
+    },
+    egal: function (a, b) {
+      var mort = function (v) { return v === undefined || v === null || (v.$type === "GameObject" && !v.vivant) || (v.objet && !v.objet.vivant) ? null : v; };
+      a = mort(a); b = mort(b);
+      if (estV(a) && estV(b)) return vLong(vAdd(a, b, -1)) < 1e-5;
+      if (a instanceof Couleur && b instanceof Couleur) return a.r === b.r && a.g === b.g && a.b === b.b && a.a === b.a;
+      return a === b;
+    },
+    ranger: function (g, v, x) {
+      if (g.k === "par") return this.ranger(g.e, v, x);
+      if (g.k === "id") { if (g.ou === "local") this.portee(x, g.v)[g.v] = v; else if (g.ou === "champ") x.moi.v[g.v] = v; else if (g.ou === "statique") this.statiques[g.cl][g.v] = v; else this.ecrire(x.moi, g.v, v, g, x); return; }
+      if (g.k === "idx") { var t = this.nul(this.ev(g.o, x), g, x, nomDe(g.o)), i = this.ev(g.i, x); if (i < 0 || i >= t.length) throw new Erreur("IndexOutOfRangeException : case " + i + " demandée, mais les cases vont de 0 à " + (t.length - 1) + ".", g.l, x.cl); t[i] = v; return; }
+      if (g.ou === "statique") { this.statiques[g.cl][g.n] = v; return; }
+      if (/^type:/.test(g.o.ty || "")) { if (g.o.v === "Time" && g.n === "timeScale") this.echelleTemps = Math.max(0, v); return; }
+      var o = this.nul(this.ev(g.o, x), g, x, nomDe(g.o));
+      if (g.ou === "champde") { o.v[g.n] = v; return; }
+      if (estV(o) || o instanceof Couleur) { var c = o instanceof Couleur ? new Couleur(o.r, o.g, o.b, o.a) : memeSorte(o, o.x, o.y, o.z); c[g.n] = v; this.ranger(g.o, c, x); return; }
+      this.ecrire(o, g.n, v, g, x);
+    },
+    // ----- propriétés des objets du moteur
+    lire: function (o, n, e, x) {
+      if (typeof o === "string") return n === "Length" ? o.length : null;
+      if (Array.isArray(o)) return n === "Length" || n === "Count" ? o.length : null;
+      if (estV(o)) { if (n === "x" || n === "y" || n === "z") return o[n] || 0; if (n === "magnitude") return vLong(o); if (n === "sqrMagnitude") return Math.pow(vLong(o), 2); if (n === "normalized") return vNorm(o); }
+      if (o instanceof Couleur) return o[n]; if (o instanceof Quat) return o.e;
+      var ob = o.$type === "GameObject" ? o : o.objet;
+      switch (n) { case "gameObject": return ob; case "transform": return ob && ob.transform; case "name": return ob ? ob.nom : o.nom || ""; case "tag": return ob.tag; case "activeSelf": return ob.actif; case "activeInHierarchy": return this.actif(ob); case "layer": return 0; case "enabled": return o.active; }
+      switch (o.$type) {
+        case "Transform": switch (n) {
+          case "position": return enV3(this.monde(ob)); case "localPosition": return ob.pos; case "eulerAngles": return tours(this.rotMonde(ob)); case "localEulerAngles": return tours(ob.rot); case "localScale": return ob.ech; case "rotation": return new Quat(this.rotMonde(ob)); case "localRotation": return new Quat(ob.rot);
+          case "forward": return tourner(new V3(0, 0, 1), this.rotMonde(ob)); case "right": return tourner(new V3(1, 0, 0), this.rotMonde(ob)); case "up": return tourner(new V3(0, 1, 0), this.rotMonde(ob)); case "parent": return ob.parent ? ob.parent.transform : null; case "childCount": return ob.enfants.length; } break;
+        case "Rigidbody": case "Rigidbody2D": { var d2 = o.$type === "Rigidbody2D", w; switch (n) { case "linearVelocity": case "velocity": return d2 ? new V2(o.vel.x, o.vel.y) : o.vel; case "linearVelocityX": return o.vel.x; case "linearVelocityY": return o.vel.y; case "position": w = this.monde(ob); return d2 ? new V2(w.x, w.y) : w; case "gravityScale": return o.gravite === undefined ? 1 : o.gravite; case "useGravity": return o.gravite !== false; case "isKinematic": return !!o.cinematique; case "mass": return o.masse; case "linearDamping": return o.frein || 0; case "freezeRotation": return true; } break; }
+        case "CharacterController": if (n === "isGrounded") return !!o.auSol; if (n === "height") return 2; if (n === "velocity") return o.vitesse || new V3(0, 0, 0); break;
+        case "KeyControl": return n === "isPressed" ? !!this.touches[o.touche] : n === "wasPressedThisFrame" ? !!this.touches[o.touche] && !this.avant[o.touche] : !this.touches[o.touche] && !!this.avant[o.touche];
+        case "Keyboard": return { $type: "KeyControl", touche: { eKey: "e", spaceKey: "espace", escapeKey: "echap", leftShiftKey: "maj", wKey: "haut", upArrowKey: "haut", sKey: "bas", downArrowKey: "bas", aKey: "gauche", leftArrowKey: "gauche", dKey: "droite", rightArrowKey: "droite" }[n] };
+        case "Collision": case "Collision2D": return o.collider;
+        case "Scene": return n === "name" ? (this.projet.scenes[0] || "Scene") : 0;
+        case "Material": if (n === "color") return hexCouleur(o.rendu.couleur); break;
+      }
+      if (n === "isTrigger") return !!o.declencheur; if (n === "size") return new V3((o.taille || [1, 1, 1])[0], (o.taille || [1, 1, 1])[1], (o.taille || [1, 1, 1])[2] || 1); if (n === "offset" || n === "center") return new V3(0, 0, 0);
+      if (n === "color") return hexCouleur(o.couleur || "#ffffff"); if (n === "flipX") return !!o.miroir; if (n === "flipY") return !!o.miroirY; if (n === "sortingOrder") return o.ordre || 0; if (n === "material") return { $type: "Material", rendu: o, nom: "Material" };
+      if (n === "text") return o.texte || ""; if (n === "fontSize") return o.corps || 36; if (n === "volume") return o.volume === undefined ? 1 : o.volume; if (n === "loop") return !!o.boucle; if (n === "isPlaying") return !!o.joue; if (n === "clip") return o.son ? { $type: "AudioClip", nom: o.son } : null; if (n === "orthographicSize") return o.taille || 5; if (n === "intensity") return o.intensite || 1;
+      throw new Erreur("« " + n + " » n'est pas pris en charge ici par le simulateur.", e && e.l, x && x.cl);
+    },
+    ecrire: function (o, n, v, e, x) {
+      var ob = o.$type === "GameObject" ? o : o.objet;
+      if (n === "name") { ob.nom = String(v); return; } if (n === "tag") { ob.tag = String(v); return; } if (n === "enabled") { o.active = !!v; return; }
+      if (o.$type === "Transform") switch (n) {
+        case "position": this.placer(ob, v); return; case "localPosition": ob.pos = enV3(v); return; case "localScale": ob.ech = enV3(v); return;
+        case "eulerAngles": ob.rot = ob.parent ? vAdd(enV3(v), this.rotMonde(ob.parent), -1) : enV3(v); return; case "localEulerAngles": ob.rot = enV3(v); return; case "rotation": ob.rot = ob.parent ? vAdd(v.e, this.rotMonde(ob.parent), -1) : v.e; return; case "localRotation": ob.rot = v.e; return; case "parent": this.adopter(ob, v); return; }
+      if (/^Rigidbody/.test(o.$type)) switch (n) { case "linearVelocity": case "velocity": o.vel = enV3(v); return; case "linearVelocityX": o.vel = new V3(v, o.vel.y, 0); return; case "linearVelocityY": o.vel = new V3(o.vel.x, v, 0); return; case "position": this.placer(ob, o.$type === "Rigidbody2D" ? new V3(v.x, v.y, this.monde(ob).z) : v); return; case "gravityScale": o.gravite = v; return; case "useGravity": o.gravite = !!v; return; case "isKinematic": o.cinematique = !!v; return; case "mass": o.masse = v; return; case "linearDamping": o.frein = v; return; case "freezeRotation": return; }
+      if (o.$type === "Material") { o.rendu.couleur = couleurHex(v); o.rendu.alpha = v.a; return; }
+      var CLE = { isTrigger: "declencheur", flipX: "miroir", flipY: "miroirY", sortingOrder: "ordre", text: "texte", fontSize: "corps", volume: "volume", loop: "boucle", orthographicSize: "taille", intensity: "intensite" }[n];
+      if (n === "color") { o.couleur = couleurHex(v); o.alpha = v.a; return; } if (n === "text") { o.texte = enTexte(v); return; } if (n === "clip") { o.son = v ? v.nom : null; return; } if (n === "size") { o.taille = [v.x, v.y, v.z || 1]; return; }
+      if (CLE) { o[CLE] = v; return; }
+      throw new Erreur("« " + n + " » ne se modifie pas dans le simulateur.", e && e.l, x && x.cl);
+    },
+    lireStatique: function (t, n) {
+      var D = { zero: [0, 0, 0], one: [1, 1, 1], up: [0, 1, 0], down: [0, -1, 0], left: [-1, 0, 0], right: [1, 0, 0], forward: [0, 0, 1], back: [0, 0, -1] };
+      switch (t) {
+        case "Vector2": return new V2(D[n][0], D[n][1]); case "Vector3": return new V3(D[n][0], D[n][1], D[n][2]); case "Quaternion": return new Quat(new V3(0, 0, 0));
+        case "Color": { var c = { red: [1, 0, 0], green: [0, 1, 0], blue: [0, 0, 1], yellow: [1, 0.92, 0.016], white: [1, 1, 1], black: [0, 0, 0], gray: [0.5, 0.5, 0.5], grey: [0.5, 0.5, 0.5], cyan: [0, 1, 1], magenta: [1, 0, 1], clear: [0, 0, 0, 0] }[n]; return new Couleur(c[0], c[1], c[2], c[3]); }
+        case "Time": return n === "deltaTime" ? (this.enFixe ? 0.02 : this.dt * this.echelleTemps) : n === "fixedDeltaTime" ? 0.02 : n === "time" ? this.temps : n === "timeScale" ? this.echelleTemps : n === "frameCount" ? this.image : this.dt;
+        case "Mathf": return n === "PI" ? Math.PI : n === "Infinity" ? Infinity : n === "Deg2Rad" ? RAD : 1 / RAD; case "Random": return this.hasard(); case "int": return n === "MaxValue" ? 2147483647 : -2147483648; case "float": return 3.402823e38; case "string": return "";
+        case "InputSystem": return { $type: "InputActionAsset" }; case "Keyboard": return { $type: "Keyboard" }; case "Cursor": return n === "visible" ? true : "None";
+        case "Camera": { var o = this.objets.filter(function (z) { return z.vivant && z.comps.some(function (c) { return c.$type === "Camera"; }); })[0]; return o ? this.trouverComp(o, "Camera") : null; }
+      }
+      return n; // énumérations : ForceMode.Impulse → "Impulse"
+    },
+    hasard: function () { this.alea = (this.alea * 1103515245 + 12345) % 2147483648; return this.alea / 2147483648; },
+    adopter: function (ob, tr) { var w = this.monde(ob); if (ob.parent) ob.parent.enfants.splice(ob.parent.enfants.indexOf(ob), 1); ob.parent = tr ? tr.objet : null; if (ob.parent) ob.parent.enfants.push(ob); this.placer(ob, w); },
+    // ----- fonctions
+    appeler: function (e, x) {
+      var f = e.f, n = f.k === "id" ? f.v : f.n, self = this, m, o, val = function () { return e.args.map(function (y) { return y.k === "out" ? null : self.ev(y, x); }); };
+      if (f.ou === "methode") {
+        m = this.compil.classes[f.cl].methodes[n]; o = f.k === "id" ? x.moi : m.stat ? null : this.ev(f.o, x);
+        if (!m.stat) { if (f.sur && o === null) return null; this.nul(o, e, x, f.k === "id" ? "this" : nomDe(f.o)); }
+        var a0 = val(); if (m.ret === "IEnumerator") return { $type: "IEnumerator", g: this.generateur(o, f.cl, m, a0), nom: n };
+        return this.fonction(o, f.cl, m, a0);
+      }
+      if (f.ou === "hoteStatique" || f.ou === "objetStatique") return this.statique(f.ou === "objetStatique" ? "Object" : f.cl, n, val(), e, x);
+      o = f.k === "id" ? x.moi : this.ev(f.o, x); if (f.sur && o === null) return null; this.nul(o, e, x, f.k === "id" ? "this" : nomDe(f.o));
+      var a = val(), ob = o.$type === "GameObject" ? o : o.objet, d2, mn;
+      if (n === "ToString") return this.formater(o, a[0]); if (n === "Equals") return this.egal(o, a[0]);
+      if (typeof o === "string") { switch (n) { case "ToUpper": return o.toUpperCase(); case "ToLower": return o.toLowerCase(); case "Contains": return o.indexOf(a[0]) >= 0; case "StartsWith": return o.indexOf(a[0]) === 0; case "EndsWith": return o.slice(-a[0].length) === a[0] || !a[0]; case "Trim": return o.trim(); case "Replace": return o.split(a[0]).join(a[1]); } }
+      if (Array.isArray(o)) { switch (n) { case "Add": if (o.length > 10000) { var et = new Erreur("La liste grandit sans fin.", e.l, x.cl); et.fatale = true; throw et; } o.push(a[0]); return; case "Clear": o.length = 0; return; case "Contains": return o.some(function (y) { return self.egal(y, a[0]); }); case "RemoveAt": if (a[0] < 0 || a[0] >= o.length) throw new Erreur("ArgumentOutOfRangeException : pas de case " + a[0] + " dans la liste.", e.l, x.cl); o.splice(a[0], 1); return; case "Remove": for (var i = 0; i < o.length; i++) if (this.egal(o[i], a[0])) { o.splice(i, 1); return true; } return false; } }
+      if (estV(o)) { mn = n === "Normalize" ? vNorm(o) : memeSorte(o, a[0], a[1], a[2]); this.ranger(f.o, mn, x); return; }
+      switch (n) {
+        case "CompareTag": return ob.tag === a[0]; case "SetActive": ob.actif = !!a[0]; if (a[0]) this.reveiller([ob].filter(function (y) { return y.comps.some(function (c) { return c.$classe && !c.eveille; }); })); return;
+        case "GetComponent": return this.trouverComp(ob, f.gen); case "TryGetComponent": { var c = this.trouverComp(ob, e.outT), out = e.args[0], p = this.portee(x, out.nom); (p || x.loc[x.loc.length - 1])[out.nom] = c; return !!c; }
+        case "GetComponentInChildren": { var file = [ob]; while (file.length) { var y = file.shift(), r = this.trouverComp(y, f.gen); if (r) return r; file = file.concat(y.enfants); } return null; }
+        case "GetComponentInParent": for (var q = ob; q; q = q.parent) { var rr = this.trouverComp(q, f.gen); if (rr) return rr; } return null;
+        case "AddComponent": { var nc = this.composer(ob, this.compil.classes[f.gen] ? { t: "Script", nom: f.gen } : { t: f.gen }); if (nc && nc.$classe) { nc.champs = {}; this.brancher(ob); nc.eveille = true; this.message(nc, "Awake"); } return nc; }
+        case "StartCoroutine": this.nul(a[0], e, x); return this.lancerCo(o, a[0].g); case "StopAllCoroutines": o.co = []; return; case "StopCoroutine": o.co = o.co.filter(function (z) { return z !== a[0]; }); return;
+        case "Invoke": case "InvokeRepeating": if (!this.compil.classes[o.$classe].methodes[a[0]]) this.dire("alerte", "Invoke : la fonction « " + a[0] + " » n'existe pas dans « " + o.$classe + " »."); else this.differes.push({ t: this.temps + a[1], c: o, nom: a[0], rep: n === "Invoke" ? 0 : Math.max(0.01, a[2]) }); return; case "CancelInvoke": this.differes = this.differes.filter(function (z) { return z.c !== o || (a.length && z.nom !== a[0]); }); return;
+        case "print": this.dire("log", enTexte(a[0])); return;
+        case "SetParent": this.adopter(ob, a[0]); return; case "GetChild": if (!ob.enfants[a[0]]) throw new Erreur("Cet objet n'a pas d'enfant n° " + a[0] + ".", e.l, x.cl); return ob.enfants[a[0]].transform;
+        case "TransformDirection": return tourner(a[0], this.rotMonde(ob));
+        case "Translate": case "Rotate": { var seul = estV(a[0]), d = seul ? enV3(a[0]) : new V3(a[0], a[1], a[2]), esp = seul ? a[1] : a[3]; if (n === "Rotate" && seul && typeof a[1] === "number") { d = vMul(d, a[1]); esp = a[2]; } if (n === "Rotate") { ob.rot = vAdd(ob.rot, d); return; } if (esp !== "World") d = tourner(d, this.rotMonde(ob)); this.placer(ob, vAdd(this.monde(ob), d)); return; }
+        case "LookAt": { var c0 = a[0].objet ? this.monde(a[0].objet) : a[0], v = vAdd(c0, this.monde(ob), -1); if (vLong(v) > 1e-4) ob.rot = new V3(-Math.atan2(v.y, Math.hypot(v.x, v.z)) / RAD, Math.atan2(v.x, v.z) / RAD, 0); return; }
+        case "AddForce": d2 = enV3(a[0]); if (a[1] === "Impulse") o.vel = vAdd(o.vel, d2, 1 / o.masse); else if (a[1] === "VelocityChange") o.vel = vAdd(o.vel, d2); else o.force = vAdd(o.force, d2, a[1] === "Acceleration" ? o.masse : 1); return;
+        case "MovePosition": o.cible = o.$type === "Rigidbody2D" ? new V3(a[0].x, a[0].y, this.monde(ob).z) : a[0]; return;
+        case "Move": this.marcher(o, a[0]); return; case "SimpleMove": this.marcher(o, new V3(a[0].x * this.dt, -9.81 * this.dt, a[0].z * this.dt)); return !!o.auSol;
+        case "Play": o.joue = true; this.sons++; this.dire("son", "♪ Son joué par « " + ob.nom + " »" + (o.son ? " : " + o.son : "")); return; case "PlayOneShot": this.nul(a[0], e, x, "le clip audio"); this.sons++; this.dire("son", "♪ Son : " + a[0].nom); return; case "Stop": o.joue = false; return;
+        case "SetBool": case "SetFloat": case "SetInteger": o.params[a[0]] = a[1]; return; case "SetTrigger": o.params[a[0]] = true; return;
+        case "FindAction": { var A = { Move: 1, Look: 1, Jump: 1, Interact: 1, Sprint: 1, Attack: 1, Crouch: 1 }, nomA = String(a[0]).replace(/^Player\//, ""); return A[nomA] ? { $type: "InputAction", nom: nomA } : null; }
+        case "Enable": return;
+        case "ReadValue": { var T = this.touches; if (o.nom === "Move" || o.nom === "Look") { if (f.gen !== "Vector2") throw new Erreur("InvalidOperationException : l'action « " + o.nom + " » donne un Vector2 : ReadValue<Vector2>().", e.l, x.cl); if (o.nom === "Look") return new V2(this.regard[0], this.regard[1]); var mv = new V2((T.droite ? 1 : 0) - (T.gauche ? 1 : 0), (T.haut ? 1 : 0) - (T.bas ? 1 : 0)); return vLong(mv) > 1 ? vNorm(mv) : mv; } return T[TOUCHE[o.nom]] ? 1 : 0; }
+        case "IsPressed": return o.nom === "Move" ? !!(this.touches.haut || this.touches.bas || this.touches.gauche || this.touches.droite) : !!this.touches[TOUCHE[o.nom]]; case "WasPressedThisFrame": case "WasPerformedThisFrame": return !!this.touches[TOUCHE[o.nom]] && !this.avant[TOUCHE[o.nom]]; case "WasReleasedThisFrame": return !this.touches[TOUCHE[o.nom]] && !!this.avant[TOUCHE[o.nom]];
+      }
+      throw new Erreur("« " + n + " » n'est pas pris en charge par le simulateur.", e.l, x.cl);
+    },
+    statique: function (t, n, a, e, x) {
+      var self = this, vivants = function () { return self.objets.filter(function (o) { return o.vivant && self.actif(o); }); }, o;
+      if (t === "Debug") { this.dire(n === "Log" ? "log" : n === "LogWarning" ? "alerte" : "erreur", a[0] === null ? "Null" : enTexte(a[0])); return; }
+      if (t === "Input") throw new Erreur("InvalidOperationException : la classe Input est l'ancien système. Utilise InputSystem.actions.FindAction(\"Move\") (nouveau système).", e.l, x.cl);
+      if (t === "Vector2" || t === "Vector3") { a = a.map(function (v) { return estV(v) ? convertir(v, t) : v; }); switch (n) { case "Distance": return vLong(vAdd(a[0], a[1], -1)); case "Lerp": return vLerp(a[0], a[1], a[2]); case "MoveTowards": return vVers(a[0], a[1], a[2]); case "Dot": return a[0].x * a[1].x + a[0].y * a[1].y + (a[0].z || 0) * (a[1].z || 0); case "ClampMagnitude": return vLong(a[0]) > a[1] ? vMul(vNorm(a[0]), a[1]) : a[0]; case "Angle": { var na = vNorm(a[0]), nz = vNorm(a[1]); return Math.acos(Math.max(-1, Math.min(1, na.x * nz.x + na.y * nz.y + (na.z || 0) * (nz.z || 0)))) / RAD; } } }
+      if (t === "Quaternion") return new Quat(estV(a[0]) ? enV3(a[0]) : new V3(a[0], a[1], a[2]));
+      if (t === "Random") { return e.entier ? a[0] + Math.floor(this.hasard() * Math.max(0, a[1] - a[0])) : a[0] + this.hasard() * (a[1] - a[0]); }
+      if (t === "Mathf") switch (n) { case "Abs": return Math.abs(a[0]); case "Min": return Math.min(a[0], a[1]); case "Max": return Math.max(a[0], a[1]); case "Clamp": return Math.max(a[1], Math.min(a[2], a[0])); case "Clamp01": return Math.max(0, Math.min(1, a[0])); case "Sin": return Math.sin(a[0]); case "Cos": return Math.cos(a[0]); case "Sqrt": return Math.sqrt(a[0]); case "Pow": return Math.pow(a[0], a[1]); case "Round": case "RoundToInt": { var fl = Math.floor(a[0]), dd = a[0] - fl; return dd > 0.5 || (dd === 0.5 && fl % 2) ? fl + 1 : fl; } case "Floor": case "FloorToInt": return Math.floor(a[0]); case "Ceil": case "CeilToInt": return Math.ceil(a[0]); case "Lerp": return a[0] + (a[1] - a[0]) * Math.max(0, Math.min(1, a[2])); case "MoveTowards": return Math.abs(a[1] - a[0]) <= a[2] ? a[1] : a[0] + Math.sign(a[1] - a[0]) * a[2]; case "Sign": return a[0] < 0 ? -1 : 1; case "PingPong": { var tt = ((a[0] % (2 * a[1])) + 2 * a[1]) % (2 * a[1]); return a[1] - Math.abs(tt - a[1]); } case "Atan2": return Math.atan2(a[0], a[1]); }
+      if (t === "SceneManager") { if (n === "GetActiveScene") return { $type: "Scene" }; var s = typeof a[0] === "number" ? this.projet.scenes[a[0]] : this.projet.scenes.filter(function (z) { return z === a[0]; })[0]; if (!s) throw new Erreur("La scène « " + a[0] + " » ne peut pas être chargée : elle n'est pas dans la Scene List du jeu (File > Build Profiles).", e.l, x.cl); this.sceneChargee = s; this.dire("scene", "Scène chargée : " + s); return; }
+      if (t === "Application") { this.dire("log", "(Application.Quit ne fait rien dans l'éditeur, seulement dans le jeu exporté.)"); return; }
+      if (t === "GameObject") { if (n === "Find") return vivants().filter(function (z) { return z.nom === a[0]; })[0] || null; o = vivants().filter(function (z) { return z.tag === a[0]; }); return n === "FindGameObjectsWithTag" ? o : o[0] || null; }
+      if (t === "int" || t === "float") { var v = Number(String(a[0]).replace(",", ".")); if (!String(a[0]).trim() || v !== v || (t === "int" && v % 1)) throw new Erreur("FormatException : « " + a[0] + " » n'est pas un nombre.", e.l, x.cl); return v; }
+      if (t === "string") return !a[0];
+      if (n === "Destroy") { o = a[0]; this.nul(o, e, x, nomDe(e.args[0])); if (a[1]) { this.differes.push({ t: this.temps + a[1], detruire: o, c: null }); return; } this.aDetruire = (this.aDetruire || []).concat(o); return; }
+      if (n === "Instantiate") { this.nul(a[0], e, x, nomDe(e.args[0])); if (++this.nb > 300) { var et = new Erreur("Plus de 300 objets créés : le jeu ralentirait beaucoup. Crée-les avec un minuteur, pas à chaque image.", e.l, x.cl); et.fatale = true; throw et; } var src = a[0].$type === "GameObject" ? a[0] : a[0].objet; o = this.cloner(src, null); if (estV(a[1])) o.pos = enV3(a[1]); else if (a[1] && a[1].$type === "Transform") this.adopter(o, a[1]); if (a[2] instanceof Quat) o.rot = a[2].e; this.brancher(o); this.reveiller([o]); return a[0].$type === "GameObject" ? o : a[0].$type === "Transform" ? o.transform : this.trouverComp(o, a[0].$type); }
+      if (/^Find(First|Any)/.test(n)) { var vs = vivants(); for (var i = 0; i < vs.length; i++) { o = this.trouverComp(vs[i], e.f.gen); if (o) return o; } return null; }
+      if (n === "DontDestroyOnLoad") return;
+      throw new Erreur("« " + t + "." + n + " » n'est pas pris en charge par le simulateur.", e.l, x.cl);
+    },
+    cloner: function (src, parent) {
+      var d = Object.assign({}, src.def, { id: src.def.id + "#" + this.nb, nom: src.nom.replace(/\(Clone\)$/, "") + "(Clone)", actif: true }), o = this.fabriquer(d), self = this;
+      if (!src.modele) { o.pos = src.pos; o.rot = src.rot; o.ech = src.ech; }
+      if (parent) { o.parent = parent; parent.enfants.push(o); }
+      return o;
+    },
+    supprimer: function (x) { var self = this; if (x.$type !== "GameObject") { x.objet.comps = x.objet.comps.filter(function (c) { return c !== x; }); return; } x.comps.forEach(function (c) { if (c.$classe && x.vivant) self.message(c, "OnDestroy"); }); x.enfants.forEach(function (y) { self.supprimer(y); }); x.vivant = false; },
+
+    // ----- physique : boîtes droites
+    boite: function (o, c) {
+      var p = this.monde(o), s = this.echMonde(o), t = c.taille || [1, 1, 1], r = this.rotMonde(o), d2 = /2D$/.test(c.$type), dec = c.decalage || [0, 0, 0];
+      var l = [Math.abs(s.x * t[0]) / 2, Math.abs(s.y * t[1]) / 2, Math.abs(s.z * (t[2] === undefined ? 1 : t[2])) / 2];
+      if (c.$type === "CapsuleCollider" || c.$type === "CharacterController") l[1] = Math.abs(s.y);
+      var q = Math.abs(Math.round((d2 ? r.z : r.y) / 90)) % 2; if (q) l = d2 ? [l[1], l[0], l[2]] : [l[2], l[1], l[0]];
+      var ce = [p.x + dec[0] * s.x, p.y + dec[1] * s.y, d2 ? 0 : p.z + (dec[2] || 0) * s.z]; if (d2) l[2] = 1;
+      return { min: [ce[0] - l[0], ce[1] - l[1], ce[2] - l[2]], max: [ce[0] + l[0], ce[1] + l[1], ce[2] + l[2]] };
+    },
+    colliders: function () { var l = [], self = this; this.objets.forEach(function (o) { if (o.vivant && self.actif(o)) o.comps.forEach(function (c) { if (/Collider|CharacterController/.test(c.$type) && c.active) l.push({ o: o, c: c, d2: /2D$/.test(c.$type) }); }); }); return l; },
+    corps: function (o) { for (var x = o; x; x = x.parent) for (var i = 0; i < x.comps.length; i++) if (/^Rigidbody|^CharacterController$/.test(x.comps[i].$type)) return x.comps[i]; return null; },
+    parent: function (a, b) { for (var x = b; x; x = x.parent) if (x === a) return true; for (x = a; x; x = x.parent) if (x === b) return true; return false; },
+    /** Déplace un corps axe par axe et l'arrête contre les obstacles ; renvoie les objets touchés. */
+    glisser: function (o, dep, d2, tous) {
+      var self = this, touches = [], miens = tous.filter(function (x) { return x.d2 === d2 && !x.c.declencheur && (x.o === o || self.parent(o, x.o)) && self.corps(x.o) === self.corps(o); }), autres = tous.filter(function (x) { return x.d2 === d2 && !x.c.declencheur && !self.parent(o, x.o); });
+      var bloque = [0, 0, 0];
+      (d2 ? [0, 1] : [0, 2, 1]).forEach(function (k) {
+        var axe = ["x", "y", "z"][k], reste = dep[k], cran = 0.2;
+        do {
+          var pas = Math.abs(reste) > cran ? Math.sign(reste) * cran : reste; reste -= pas;
+          var p = self.monde(o), q = new V3(p.x, p.y, p.z); q[axe] += pas; self.placer(o, q);
+          miens.forEach(function (m) { autres.forEach(function (z) {
+            var a = self.boite(m.o, m.c), b = self.boite(z.o, z.c), i, e = 1e-4; for (i = 0; i < (d2 ? 2 : 3); i++) if (a.max[i] <= b.min[i] + e || a.min[i] >= b.max[i] - e) return;
+            var av = a.max[k] - b.min[k], ar = b.max[k] - a.min[k], c;
+            if (pas > 0 || (pas === 0 && av < ar)) c = -av; else c = ar;
+            if (Math.abs(c) > Math.abs(pas) + 0.35) return; // déjà dedans depuis un autre axe : un autre axe règle le cas
+            var w = self.monde(o), n = new V3(w.x, w.y, w.z); n[axe] += c; self.placer(o, n); bloque[k] = Math.sign(-c) || 1; if (touches.indexOf(z) < 0) touches.push(z); reste = 0;
+          }); });
+        } while (Math.abs(reste) > 1e-9);
+      });
+      return { touches: touches, bloque: bloque };
+    },
+    marcher: function (cc, v) {
+      var o = cc.objet, p = this.monde(o), tous = this.colliders(), r = this.glisser(o, [v.x, v.y, v.z || 0], false, tous), q = this.monde(o);
+      cc.auSol = r.bloque[1] < 0; cc.vitesse = vMul(vAdd(q, p, -1), 1 / Math.max(this.dt, 1e-4));
+    },
+    physique: function () {
+      var h = 0.02, self = this, tous = this.colliders(), touchesDe = [];
+      this.objets.forEach(function (o) {
+        if (!o.vivant || !self.actif(o)) return;
+        o.comps.forEach(function (c) {
+          var d2 = c.$type === "Rigidbody2D"; if (!d2 && c.$type !== "Rigidbody") return;
+          if (c.cinematique) { if (c.cible) { self.placer(o, c.cible); c.cible = null; } else if (vLong(c.vel)) self.placer(o, vAdd(self.monde(o), c.vel, h)); return; }
+          var g = d2 ? -9.81 * (c.gravite === undefined ? 1 : c.gravite) : c.gravite === false ? 0 : -9.81;
+          c.vel = vAdd(c.vel, new V3(c.force.x / c.masse, c.force.y / c.masse + g, c.force.z / c.masse), h); c.force = new V3(0, 0, 0);
+          if (c.frein) c.vel = vMul(c.vel, Math.max(0, 1 - c.frein * h));
+          var dep = vMul(c.vel, h); if (c.cible) { dep = vAdd(c.cible, self.monde(o), -1); c.cible = null; }
+          var r = self.glisser(o, [dep.x, dep.y, d2 ? 0 : dep.z], d2, tous);
+          var v = new V3(c.vel.x, c.vel.y, c.vel.z); if (r.bloque[0] * v.x > 0) v.x = 0; if (r.bloque[1] * v.y > 0) v.y = 0; if (r.bloque[2] * v.z > 0) v.z = 0; c.vel = v;
+          r.touches.forEach(function (z) { touchesDe.push([o, z.o, d2]); });
+        });
+      });
+      // Contacts : déclencheurs (au moins un corps) et collisions
+      var vus = {}, evt = function (genre, a, b, d2, autreA, autreB) { var cle = genre + a.id + "|" + b.id, nom = (vus[cle] ? null : self.contacts[cle] ? "Stay" : "Enter"); if (!nom) return; vus[cle] = [genre, a, b, d2, autreA, autreB]; self.prevenir(genre, nom, a, b, d2, autreA, autreB); };
+      for (var i = 0; i < tous.length; i++) for (var j = i + 1; j < tous.length; j++) {
+        var A = tous[i], B = tous[j]; if (A.d2 !== B.d2 || (!A.c.declencheur && !B.c.declencheur) || A.o === B.o || !A.o.vivant || !B.o.vivant) continue;
+        var ca = this.corps(A.o), cb = this.corps(B.o); if (!ca && !cb || ca === cb) continue;
+        var bonCorps = function (c) { return c && (A.d2 ? c.$type === "Rigidbody2D" : c.$type !== "Rigidbody2D"); }; if (!bonCorps(ca) && !bonCorps(cb)) continue;
+        var a = this.boite(A.o, A.c), b = this.boite(B.o, B.c), ok = true; for (var k = 0; k < (A.d2 ? 2 : 3); k++) if (a.max[k] <= b.min[k] || a.min[k] >= b.max[k]) ok = false;
+        if (ok) evt("Trigger", A.o, B.o, A.d2, A.c, B.c);
+      }
+      touchesDe.forEach(function (x) { var cle1 = "Collision" + x[1].id + "|" + x[0].id; if (!vus[cle1]) evt("Collision", x[0], x[1], x[2]); });
+      Object.keys(this.contacts).forEach(function (cle) { if (!vus[cle]) { var c = self.contacts[cle]; if (c[1].vivant && c[2].vivant) self.prevenir(c[0], "Exit", c[1], c[2], c[3], c[4], c[5]); } });
+      this.contacts = vus;
+    },
+    prevenir: function (genre, quand, a, b, d2, ca, cb) {
+      var self = this, nom = "On" + genre + quand + (d2 ? "2D" : "");
+      [[a, b, cb], [b, a, ca]].forEach(function (x) {
+        var cible = x[0], corps = self.corps(cible), autre = x[2] || self.trouverComp(x[1], d2 ? "Collider2D" : "Collider"), arg = genre === "Trigger" ? autre : { $type: d2 ? "Collision2D" : "Collision", objet: x[1], collider: autre };
+        var hotes = [cible]; if (corps && corps.objet !== cible) hotes.push(corps.objet);
+        hotes.forEach(function (h) { h.comps.slice().forEach(function (c) { if (c.$classe && h.vivant && c.active) self.message(c, nom, [arg]); }); });
+      });
+      this.nettoyer();
+    },
+    nettoyer: function () { var self = this, l = this.aDetruire || []; this.aDetruire = []; l.forEach(function (x) { self.supprimer(x); }); },
+    pourScripts: function (f) { var self = this; this.objets.slice().forEach(function (o) { if (!o.vivant || !self.actif(o)) return; o.comps.slice().forEach(function (c) { if (c.$classe && c.active && o.vivant) f(c); }); }); },
+
+    /** Une image du jeu (dt en secondes). */
+    avancer: function (dt) {
+      if (this.erreurFatale || this.sceneChargee) return false;
+      var self = this; this.dt = dt; this.image++; var d = dt * this.echelleTemps; this.temps += d;
+      this.pourScripts(function (c) { if (!c.eveille) { c.eveille = true; self.message(c, "Awake"); } });
+      this.pourScripts(function (c) { if (!c.demarre) { c.demarre = true; self.message(c, "Start"); } });
+      this.reserve += d; var n = 0;
+      while (this.reserve >= 0.02 - 1e-9 && n++ < 25) { this.reserve -= 0.02; this.enFixe = true; this.pourScripts(function (c) { self.message(c, "FixedUpdate"); }); this.enFixe = false; this.physique(); }
+      this.pourScripts(function (c) { self.message(c, "Update"); });
+      var dus = this.differes.filter(function (z) { return z.t <= self.temps + 1e-9; }); this.differes = this.differes.filter(function (z) { return z.t > self.temps + 1e-9; });
+      dus.forEach(function (z) { if (z.detruire) { self.supprimer(z.detruire); return; } if (!z.c.objet.vivant) return; self.message(z.c, z.nom); if (z.rep) self.differes.push(Object.assign({}, z, { t: z.t + z.rep })); });
+      this.pourScripts(function (c) { c.co.slice().forEach(function (co) { if (co.fin || co.image === self.image) return; if (co.quand > self.temps + 1e-9 || (co.apres && !co.apres.fin)) return; self.avancerCo(c, co); }); c.co = c.co.filter(function (z) { return !z.fin; }); });
+      this.pourScripts(function (c) { self.message(c, "LateUpdate"); });
+      this.nettoyer();
+      this.avant = Object.assign({}, this.touches);
+      return !this.erreurFatale;
+    },
+    /** Joue un scénario : { duree, fps, touches: [{ t, de, a }] } */
+    scenario: function (s) {
+      var fps = s.fps || 50, n = Math.min(3000, Math.round((s.duree || 2) * fps)), T = 0;
+      for (var i = 0; i < n; i++) { var tt = {}; (s.touches || []).forEach(function (x) { if (T >= x.de - 1e-9 && T < x.a - 1e-9) tt[x.t] = true; }); this.touches = tt; if (!this.avancer(1 / fps)) break; T += 1 / fps; }
+      return this;
+    },
+    trouver: function (nom) { return this.objets.filter(function (o) { return o.nom === nom; })[0] || null; },
+  };
+  var TOUCHE = { Jump: "espace", Interact: "e", Sprint: "maj", Attack: "clic", Crouch: "c" };
+  function nomDe(e) { return e.k === "id" ? e.v : e.k === "mem" ? e.n : e.k === "call" ? (e.f.v || e.f.n) + (e.f.gen ? "<" + e.f.gen + ">" : "") + "()" : e.k === "par" ? nomDe(e.e) : ""; }
+  function tours(v) { var f = function (a) { a = a % 360; return a < 0 ? a + 360 : a; }; return new V3(f(v.x), f(v.y), f(v.z)); }
+  function hexCouleur(h) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h || "#ffffff") || [0, "ff", "ff", "ff"]; return new Couleur(parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255, 1); }
+  function couleurHex(c) { return "#" + [c.r, c.g, c.b].map(function (x) { return ("0" + Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16)).slice(-2); }).join(""); }
+  function nb(v) { v = Number(v); return Number.isFinite(v) ? Math.max(-1e6, Math.min(1e6, v)) : 0; }
+
+  // =========================================================================================== projet : nettoyage
+  var COMPOSANTS = ["SpriteRenderer", "MeshRenderer", "BoxCollider2D", "CircleCollider2D", "CapsuleCollider2D", "Rigidbody2D", "BoxCollider", "SphereCollider", "CapsuleCollider", "Rigidbody", "CharacterController", "AudioSource", "Animator", "TextMeshProUGUI", "Camera", "Light", "Script"];
+  function trio(v, d) { v = Array.isArray(v) ? v : d; return [0, 1, 2].map(function (i) { return v[i] === undefined ? d[i] : nb(v[i]); }); }
+  /** Copie sûre d'un projet envoyé par un élève (tailles limitées, champs connus seulement). */
+  function propre(p) {
+    p = p && typeof p === "object" ? p : {};
+    var txt = function (v, n) { return String(v == null ? "" : v).slice(0, n || 60); }, scripts = {}, ids = {};
+    Object.keys(p.scripts && typeof p.scripts === "object" ? p.scripts : {}).slice(0, 12).forEach(function (k) { if (/^[A-Za-z_]\w{0,39}$/.test(k) && k !== "__proto__" && k !== "constructor") scripts[k] = String(p.scripts[k] || "").slice(0, 8000); });
+    var objets = (Array.isArray(p.objets) ? p.objets : []).slice(0, 80).filter(function (o) { return o && typeof o === "object" && o.id && !ids[o.id] && (ids[o.id] = 1); }).map(function (o) {
+      var r = { id: txt(o.id, 30), nom: txt(o.nom, 40), tag: txt(o.tag || "Untagged", 30), pos: trio(o.pos, [0, 0, 0]), rot: trio(o.rot, [0, 0, 0]), ech: trio(o.ech, [1, 1, 1]), comps: [] };
+      if (o.actif === false) r.actif = false; if (o.prefab) r.prefab = true; if (o.parent) r.parent = txt(o.parent, 30); if (o.fixe) r.fixe = true;
+      (Array.isArray(o.comps) ? o.comps : []).slice(0, 12).forEach(function (c) {
+        if (!c || COMPOSANTS.indexOf(c.t) < 0) return;
+        var d = { t: c.t };
+        Object.keys(c).slice(0, 20).forEach(function (k) { if (!/^[a-zA-Z]{1,20}$/.test(k) || ["t", "champs", "objet", "v", "co", "constructor", "prototype"].indexOf(k) >= 0) return; var v = c[k]; if (typeof v === "number") d[k] = nb(v); else if (typeof v === "boolean") d[k] = v; else if (typeof v === "string") d[k] = txt(v, 300); else if (Array.isArray(v)) d[k] = v.slice(0, 3).map(nb); });
+        if (c.t === "Script") { d.nom = txt(c.nom, 40); d.champs = {}; Object.keys(c.champs && typeof c.champs === "object" ? c.champs : {}).slice(0, 20).forEach(function (k) { if (!/^[A-Za-z_\u00c0-\u024f][\w\u00c0-\u024f]{0,39}$/.test(k) || k === "__proto__" || k === "constructor") return; var v = c.champs[k], s = function (x) { return typeof x === "number" ? nb(x) : typeof x === "boolean" ? x : txt(x, 300); }; d.champs[k] = Array.isArray(v) ? v.slice(0, 20).map(s) : s(v); }); }
+        r.comps.push(d);
+      });
+      return r;
+    });
+    return { objets: objets, scripts: scripts, scenes: (Array.isArray(p.scenes) ? p.scenes : []).slice(0, 10).map(function (s) { return txt(s, 40); }) };
+  }
+
+  // =========================================================================================== correction
+  // Types de vérification :
+  //   objet      nom, [prefab: true], [absent: true], [parent: nom]
+  //   composant  objet, comp (« Script:Nom » pour un script), [absent]
+  //   regle      objet, prop, val | min | max | valeurs ; prop : tag, nom, parent, x, y, z, echx, echy, echz, roty, rotz, ou « Composant.réglage »
+  //   champ      objet, script, champ, val | min | max | vers (nom de l'objet relié)
+  //   scene      nom (dans la Scene List)
+  //   code       script, contient (expression régulière), [sans: true]
+  //   joue       scenario, attend: [{ objet, prop: x|y|z|actif|texte|roty|param:Nom|couleur, val|min|max|contient } | { objet, detruit: true|false }
+  //              | { console: "texte", [n], [absent] } | { scene: "Nom" } | { compte: "début du nom", min, max } | { son: true }], [erreurs: true = erreurs admises]
+  //   fps        scenario, objet, prop : même résultat à 25 et à 100 images par seconde (et l'objet a bougé)
+  function dans(v, x) { if (x.valeurs) return x.valeurs.indexOf(v) >= 0; if (x.val !== undefined) return typeof x.val === "number" ? Math.abs(Number(v) - x.val) <= (x.tol === undefined ? 0.011 : x.tol) : v === x.val; if (x.contient !== undefined) return String(v).toLowerCase().indexOf(String(x.contient).toLowerCase()) >= 0; if (x.min !== undefined && !(Number(v) >= x.min)) return false; if (x.max !== undefined && !(Number(v) <= x.max)) return false; return true; }
+  var trouverObjet = function (p, nom, prefab) { return p.objets.filter(function (o) { return o.nom.trim().toLowerCase() === String(nom).toLowerCase() && (prefab === undefined || !!o.prefab === !!prefab); })[0] || null; };
+  var compDe = function (o, t) { var s = /^Script:(.+)$/.exec(t); return o && o.comps.filter(function (c) { return s ? c.t === "Script" && c.nom === s[1] : c.t === t || (t === "Collider2D" || t === "Collider") && new RegExp("^(Box|Circle|Capsule|Sphere)" + t + "$").test(c.t); })[0] || null; };
+  var DEFAUTS = { gravite: 1, declencheur: false, cinematique: false, ordre: 0, masse: 1, miroir: false };
+  function propDe(p, o, prop) {
+    var A = { x: ["pos", 0], y: ["pos", 1], z: ["pos", 2], echx: ["ech", 0], echy: ["ech", 1], echz: ["ech", 2], rotx: ["rot", 0], roty: ["rot", 1], rotz: ["rot", 2] }[prop]; if (A) return o[A[0]][A[1]];
+    if (prop === "tag" || prop === "nom") return o[prop]; if (prop === "actif") return o.actif !== false; if (prop === "parent") { var q = p.objets.filter(function (z) { return z.id === o.parent; })[0]; return q ? q.nom : ""; }
+    var m = /^(.+)\.(\w+)$/.exec(prop), c = m && compDe(o, m[1]); if (!c) return undefined; var v = c[m[2]]; if (m[2] === "gravite" && c.t === "Rigidbody") return v !== false; return v === undefined ? DEFAUTS[m[2]] : v;
+  }
+  function etatDe(m, o, prop) {
+    var w = m.monde(o); if (prop === "x" || prop === "y" || prop === "z") return w[prop]; if (prop === "actif") return m.actif(o); if (prop === "roty") return m.rotMonde(o).y; if (prop === "rotz") return m.rotMonde(o).z; if (prop === "tag") return o.tag;
+    if (prop === "echx" || prop === "echy") return o.ech[prop.slice(3)]; if (prop === "texte") { var t = m.trouverComp(o, "TMP_Text"); return t ? t.texte || "" : ""; } if (prop === "couleur") { var r = m.trouverComp(o, "Renderer"); return r ? r.couleur : ""; } if (prop === "miroir") { var s = m.trouverComp(o, "SpriteRenderer"); return !!(s && s.miroir); }
+    if (/^param:/.test(prop)) { var a = m.trouverComp(o, "Animator"); return a ? a.params[prop.slice(6)] : undefined; }
+  }
+  function verifier(t, projet) {
+    var p = propre(projet), compil = compiler(p.scripts), jeux = {};
+    var jouer = function (sc, fps) { var cle = JSON.stringify([sc, fps]); if (!jeux[cle]) { var m = new Machine(p, { vue: t.vue }); jeux[cle] = m.erreurFatale ? m : m.scenario(fps ? Object.assign({}, sc, { fps: fps }) : sc); } return jeux[cle]; };
+    var une = function (v) {
+      var o, c, m, x;
+      switch (v.type) {
+        case "objet": o = trouverObjet(p, v.nom, v.prefab === undefined ? false : v.prefab); if (v.absent) return !o; return !!o && (!v.parent || propDe(p, o, "parent") === v.parent);
+        case "composant": o = trouverObjet(p, v.objet, v.prefab); return !!o && !!compDe(o, v.comp) !== !!v.absent;
+        case "regle": o = trouverObjet(p, v.objet, v.prefab); if (!o) return false; x = propDe(p, o, v.prop); return x !== undefined && dans(x, v);
+        case "champ": o = trouverObjet(p, v.objet, v.prefab); c = compDe(o, "Script:" + v.script); if (!c) return false; x = c.champs[v.champ]; if (x === undefined) { var d = champsInspector(compil, v.script).filter(function (z) { return z.nom === v.champ; })[0]; x = d && d.def; } if (v.vers) { var q = p.objets.filter(function (z) { return "@" + z.id === x; })[0]; return !!q && q.nom === v.vers; } return x !== undefined && dans(x, v);
+        case "scene": return p.scenes.indexOf(v.nom) >= 0;
+        case "code": { var src = (p.scripts[v.script] || "").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " "); if (!src || compil.erreurs.length) return false; return new RegExp(v.contient).test(src) === !v.sans; }
+        case "joue": m = jouer(v.scenario || { duree: 1 }); if (m.compil.erreurs.length) return { msg: m.compil.erreurs[0].texte() }; if (m.nbErreurs && !v.erreurs) return { msg: m.derniereErreur.texte() };
+          return (v.attend || []).every(function (a) {
+            if (a.console !== undefined) { var n = m.console.filter(function (l) { return l.texte.toLowerCase().indexOf(a.console.toLowerCase()) >= 0; }).length; return a.absent ? n === 0 : a.n !== undefined ? n === a.n : n > 0; }
+            if (a.scene !== undefined) return m.sceneChargee === (a.scene || null); if (a.son) return m.sons > 0;
+            if (a.compte !== undefined) { var k = m.objets.filter(function (z) { return z.vivant && z.nom.indexOf(a.compte) === 0; }).length; return dans(k, a); }
+            var ob = m.trouver(a.objet); if (!ob) return false; if (a.detruit !== undefined) return !ob.vivant === a.detruit; if (!ob.vivant && a.prop !== "actif") return false; return dans(etatDe(m, ob, a.prop), a);
+          });
+        case "fps": { var l = jouer(v.scenario, 25), r = jouer(v.scenario, 100); if (l.compil.erreurs.length) return { msg: l.compil.erreurs[0].texte() }; if (l.nbErreurs) return { msg: l.derniereErreur.texte() }; var a = l.trouver(v.objet), b = r.trouver(v.objet), z = trouverObjet(p, v.objet, false); if (!a || !b || !z) return false; var va = etatDe(l, a, v.prop), vb = etatDe(r, b, v.prop), v0 = propDe(p, z, v.prop); return Math.abs(va - v0) > 0.3 && Math.abs(va - vb) <= Math.max(0.15, Math.abs(va - v0) * 0.08); }
+      }
+      return false;
+    };
+    return { vide: !p.objets.length && !Object.keys(p.scripts).length, resultats: (t.verifs || []).map(function (v) { var r = une(v), ok = r === true; return { ok: ok, message: v.message + (r && r.msg ? " " + r.msg : ""), garde: !!v.garde }; }) };
+  }
+
+  var AstroMoteur = {
+    compiler: compiler, champsInspector: champsInspector, Machine: Machine, verifier: verifier, propre: propre, nettoyer: propre, Erreur: Erreur, COMPOSANTS: COMPOSANTS, TYPES: TYPES, MESSAGES: MESSAGES,
+    herite: function (compil, t, de) { return descend(compil ? compil.classes : {}, t, de); }, element: element,
+  };
+  root.AstroMoteur = AstroMoteur;
+  if (typeof module !== "undefined" && module.exports) module.exports = AstroMoteur;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 
@@ -28858,6 +33343,5189 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-01-e1": {
+  "titre": "Afficher dans la console",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La console doit afficher exactement ces deux lignes.",
+      "attendu": [
+       "Bonjour, équipage !",
+       "Décollage dans 3 minutes."
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 3... 2... 1... » sur une ligne, puis « Zéro ! ».",
+      "attendu": [
+       "3... 2... 1...",
+       "Zéro !"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise trois fois Console.Write.",
+      "contient": "appel:Console.Write",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut deux lignes : « Alerte », puis « Tout va bien ».",
+      "attendu": [
+       "Alerte",
+       "Tout va bien"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Change la couleur deux fois : rouge, puis vert.",
+      "contient": "couleur",
+      "min": 2
+     },
+     {
+      "type": "structure",
+      "message": "Termine par Console.ResetColor();",
+      "contient": "appel:Console.ResetColor",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "2",
+     "3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");\nConsole.WriteLine(\"D\");</code></pre>"
+   }
+  ]
+ },
+ "csh-01-e2": {
+  "titre": "Chasse aux erreurs",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Sas fermé » puis « Pression normale ».",
+      "attendu": [
+       "Sas fermé",
+       "Pression normale"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Sas fermé\")\nconsole.WriteLine(\"Pression normale\");\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les trois lignes demandées.",
+      "attendu": [
+       "Cap sur Mars",
+       "Vitesse : 28000 km/h",
+       "Fin"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Cap sur Mars);\nConsole.Writeline(\"Vitesse : 28000 km/h\");\nConsole.WriteLine(\"Fin\";\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Main a démarré ».",
+      "attendu": [
+       "Main a démarré"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Affiche ici : Main a démarré\n    }\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS1002",
+     "CS0103",
+     "CS1010",
+     "CS1513"
+    ],
+    "droite": [
+     "Point-virgule manquant",
+     "Nom inconnu",
+     "Guillemet non fermé",
+     "Accolade } manquante"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "Celle qui a le message le plus long"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-01-e3": {
+  "titre": "Compilé ou interprété ?",
+  "module": "csh-01",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilateur",
+     "Interpréteur"
+    ],
+    "elements": [
+     "Traduit tout le programme avant de le lancer",
+     "Exécute les instructions au fur et à mesure",
+     "Refuse de démarrer s'il reste une erreur de type",
+     "Peut afficher le début avant de tomber sur une faute"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Le moteur d'exécution le traduit pour le processeur",
+     "Le code source est écrit",
+     "Le programme s'exécute",
+     "Le compilateur vérifie tout",
+     "Le code intermédiaire est produit"
+    ],
+    "ordre": [
+     1,
+     3,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Une, puis une erreur",
+     "Aucune : il ne compile pas",
+     "Deux",
+     "Trois"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(troi);</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut Un, Deux, Trois, un par ligne.",
+      "attendu": [
+       "Un",
+       "Deux",
+       "Trois"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(Trois);\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "source code",
+     "compiler",
+     "debugging",
+     "runtime",
+     "IDE"
+    ],
+    "droite": [
+     "code source",
+     "compilateur",
+     "recherche des erreurs",
+     "moteur d'exécution",
+     "environnement de développement"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e1": {
+  "titre": "Déclarer et afficher",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Il faut un int nommé vies qui vaut 3.",
+      "nom": "vies",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un string nommé pilote qui vaut « Lina ».",
+      "nom": "pilote",
+      "valeur": "Lina",
+      "typ": "string"
+     },
+     {
+      "type": "variable",
+      "message": "Il faut un double nommé vitesse qui vaut 7.8.",
+      "nom": "vitesse",
+      "valeur": 7.8,
+      "typ": "double"
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La phrase affichée n'est pas la bonne.",
+      "attendu": [
+       "Mars est à 225 millions de km."
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un texte interpolé : $\"…{planete}…\".",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string planete = \"Mars\";\nint distance = 225;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, score doit valoir 300 : (100 + 50) × 2.",
+      "nom": "score",
+      "valeur": 300
+     },
+     {
+      "type": "variable",
+      "message": "À la fin, vies doit valoir 2.",
+      "nom": "vies",
+      "valeur": 2
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Score : 300, vies : 2 ».",
+      "attendu": [
+       "Score : 300, vies : 2"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Affiche les variables, pas des nombres recopiés.",
+      "contient": "interp",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int score = 100;\nint vies = 3;\n// + 50 points, une vie en moins, puis score doublé\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "int",
+     "double",
+     "string",
+     "bool",
+     "char"
+    ],
+    "elements": [
+     "42",
+     "\"42\"",
+     "4.2",
+     "false",
+     "'4'",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     3,
+     4,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-02-e2": {
+  "titre": "Calculer sans se tromper",
+  "module": "csh-02",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 3,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int a = 17 / 5;</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int b = 17 % 5;</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "heures doit valoir 3.",
+      "nom": "heures",
+      "valeur": 3,
+      "typ": "int"
+     },
+     {
+      "type": "variable",
+      "message": "reste doit valoir 20.",
+      "nom": "reste",
+      "valeur": 20,
+      "typ": "int"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 3 h 20 min ».",
+      "attendu": [
+       "3 h 20 min"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise % pour trouver les minutes restantes.",
+      "contient": "op:%",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int duree = 200;\nint heures = 0;\nint reste = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Moyenne : 14,5 ».",
+      "attendu": [
+       "Moyenne : 14,5"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "int a = 14;\nint b = 15;\ndouble moyenne = (a + b) / 2;\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 145,20 € ».",
+      "attendu": [
+       "Total : 145,20 €"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Déclare le taux de TVA avec const.",
+      "contient": "const",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Choisis 2 décimales avec :F2.",
+      "contient": "format",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "double prix = 120;\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "10",
+     "9,99",
+     "Une erreur",
+     "9"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-03-e1": {
+  "titre": "Lire et répondre",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « Lina », il faut « Bienvenue à bord, Lina ! ».",
+      "attendu": [
+       "Bienvenue à bord, Lina !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec « Noah », il faut « Bienvenue à bord, Noah ! ».",
+      "attendu": [
+       "Bienvenue à bord, Noah !"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noah"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut « 180 secondes ».",
+      "attendu": [
+       "180 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 10, il faut « 600 secondes ».",
+      "attendu": [
+       "600 secondes"
+      ],
+      "scenario": {
+       "entrees": [
+        "10"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 14, il faut « Dans 5 ans : 19 ».",
+      "attendu": [
+       "Dans 5 ans : 19"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 16, il faut « Dans 5 ans : 21 ».",
+      "attendu": [
+       "Dans 5 ans : 21"
+      ],
+      "scenario": {
+       "entrees": [
+        "16"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "Console.Write(\"Âge ? \");\nint age = Console.ReadLine();\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "9",
+     "45",
+     "4 + 5",
+     "Une exception"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>string a = Console.ReadLine();\nstring b = Console.ReadLine();\nConsole.WriteLine(a + b);</code></pre>"
+   }
+  ]
+ },
+ "csh-03-e2": {
+  "titre": "Petits calculateurs",
+  "module": "csh-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3,5 et 2,5, il faut « Surface : 8,75 m² ».",
+      "attendu": [
+       "Surface : 8,75 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "3,5",
+        "2,5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3, il faut « Surface : 12,00 m² ».",
+      "attendu": [
+       "Surface : 12,00 m²"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « 20 °C = 68 °F ».",
+      "attendu": [
+       "20 °C = 68 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec -5, il faut « -5 °C = 23 °F ».",
+      "attendu": [
+       "-5 °C = 23 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "-5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 36,5, il faut « 36,5 °C = 97,7 °F ».",
+      "attendu": [
+       "36,5 °C = 97,7 °F"
+      ],
+      "scenario": {
+       "entrees": [
+        "36,5"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 7530, il faut « 2 h 5 min 30 s ».",
+      "attendu": [
+       "2 h 5 min 30 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "7530"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 61, il faut « 0 h 1 min 1 s ».",
+      "attendu": [
+       "0 h 1 min 1 s"
+      ],
+      "scenario": {
+       "entrees": [
+        "61"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À la compilation",
+     "Pendant l'exécution"
+    ],
+    "elements": [
+     "Point-virgule oublié",
+     "On tape « abc » pour int.Parse",
+     "int x = \"5\";",
+     "Nom de variable mal écrit",
+     "Division par une variable qui vaut 0"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e1": {
+  "titre": "if et else",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "8 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "8"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 est impair.",
+      "attendu": [
+       "impair"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "0 est pair.",
+      "attendu": [
+       "pair"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 90, il faut « Danger ».",
+      "attendu": [
+       "Danger"
+      ],
+      "scenario": {
+       "entrees": [
+        "90"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 89, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "89"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 60, il faut « Chaud ».",
+      "attendu": [
+       "Chaud"
+      ],
+      "scenario": {
+       "entrees": [
+        "60"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 59, il faut « Normal ».",
+      "attendu": [
+       "Normal"
+      ],
+      "scenario": {
+       "entrees": [
+        "59"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 12 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 65 ans, on embarque.",
+      "attendu": [
+       "Embarquement"
+      ],
+      "scenario": {
+       "entrees": [
+        "65"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 70 ans, c'est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "70"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "int age = int.Parse(Console.ReadLine());\nif (12 <= age <= 65);\n{\n    Console.WriteLine(\"Embarquement\");\n}\nelse\n{\n    Console.WriteLine(\"Refusé\");\n}\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Vrai",
+     "Faux"
+    ],
+    "elements": [
+     "x < y && y < 10",
+     "x > y || y == 8",
+     "!(x == 5)",
+     "x != 5 || y < 0",
+     "x >= 5 && x <= 5"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-04-e2": {
+  "titre": "Plusieurs cas et switch",
+  "module": "csh-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "« nord » : Tu avances.",
+      "attendu": [
+       "Tu avances"
+      ],
+      "scenario": {
+       "entrees": [
+        "nord"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« sud » : Tu recules.",
+      "attendu": [
+       "Tu recules"
+      ],
+      "scenario": {
+       "entrees": [
+        "sud"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« est » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "est"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "« ouest » : Tu tournes.",
+      "attendu": [
+       "Tu tournes"
+      ],
+      "scenario": {
+       "entrees": [
+        "ouest"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Autre chose : Hein ?",
+      "attendu": [
+       "Hein ?"
+      ],
+      "scenario": {
+       "entrees": [
+        "haut"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise un switch.",
+      "contient": "switch",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 5,
+    "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 5 ans : 0 €.",
+      "attendu": [
+       "Prix : 0 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 6 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "6"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 17 ans : 5 €.",
+      "attendu": [
+       "Prix : 5 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 18 ans : 9 €.",
+      "attendu": [
+       "Prix : 9 €"
+      ],
+      "scenario": {
+       "entrees": [
+        "18"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 + 5 = 12",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "+",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 - 5 = 2",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "-",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 * 5 = 35",
+      "attendu": [
+       "35"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "*",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 2 = 3,5",
+      "attendu": [
+       "3,5"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "7 / 0 : Impossible",
+      "attendu": [
+       "Impossible"
+      ],
+      "scenario": {
+       "entrees": [
+        "7",
+        "/",
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 5,
+    "depart": "double a = double.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\ndouble b = double.Parse(Console.ReadLine());\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "string e = vies > 0 : \"en jeu\" ? \"éliminé\";",
+     "string e = vies > 0 ? \"en jeu\" : \"éliminé\";",
+     "string e = if vies > 0 \"en jeu\" else \"éliminé\";"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e1": {
+  "titre": "Tant que…",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 3, 2, 1, Décollage !",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0, il faut seulement « Décollage ! ».",
+      "attendu": [
+       "Décollage !"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 1111, 2222 puis 1234, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1111",
+        "2222",
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1234 du premier coup, la porte doit s'ouvrir.",
+      "attendu": [
+       "Porte ouverte"
+      ],
+      "scenario": {
+       "entrees": [
+        "1234"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10, 20, 30, 0 : 3 caisses et 60 kg.",
+      "attendu": [
+       "Caisses : 3",
+       "Total : 60 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "20",
+        "30",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : 0 caisse et 0 kg.",
+      "attendu": [
+       "Caisses : 0",
+       "Total : 0 kg"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il affiche 0 à 4",
+     "Il ne s'arrête jamais",
+     "Il affiche 0 à 5",
+     "Il n'affiche rien"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int i = 0;\nwhile (i &lt; 5)\n{\n    Console.WriteLine(i);\n}</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e2": {
+  "titre": "Compter avec for",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La table de 7 n'est pas correcte.",
+      "attendu": [
+       "7 x 1 = 7",
+       "7 x 2 = 14",
+       "7 x 3 = 21",
+       "7 x 4 = 28",
+       "7 x 5 = 35",
+       "7 x 6 = 42",
+       "7 x 7 = 49",
+       "7 x 8 = 56",
+       "7 x 9 = 63",
+       "7 x 10 = 70"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "La table de 12 n'est pas correcte.",
+      "attendu": [
+       "12 x 1 = 12",
+       "12 x 2 = 24",
+       "12 x 3 = 36",
+       "12 x 4 = 48",
+       "12 x 5 = 60",
+       "12 x 6 = 72",
+       "12 x 7 = 84",
+       "12 x 8 = 96",
+       "12 x 9 = 108",
+       "12 x 10 = 120"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 100, la somme est 5050.",
+      "attendu": [
+       "Somme : 5050"
+      ],
+      "scenario": {
+       "entrees": [
+        "100"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 3, la somme est 6.",
+      "attendu": [
+       "Somme : 6"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut 0, 5, 10, 15, 20.",
+      "attendu": [
+       "0",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for (int i = 0, i < 20, i += 5)\n{\n    Console.WriteLine(i);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 8,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 2; i &lt; 10; i++)</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 10; i &gt;= 0; i -= 2)</code></pre>"
+   }
+  ]
+ },
+ "csh-05-e3": {
+  "titre": "Boucles imbriquées et motifs",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 et 3 : trois lignes de quatre #.",
+      "attendu": [
+       "####",
+       "####",
+       "####"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4",
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 et 1 : une ligne de deux #.",
+      "attendu": [
+       "##"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2",
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Place une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 4 : 1, 2, 3 puis 4 étoiles.",
+      "attendu": [
+       "*",
+       "**",
+       "***",
+       "****"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "4"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2 : 1 puis 2 étoiles.",
+      "attendu": [
+       "*",
+       "**"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "7 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "7"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "2 est premier.",
+      "attendu": [
+       "premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "9 n'est pas premier.",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "91 n'est pas premier (7 × 13).",
+      "attendu": [
+       "pas premier"
+      ],
+      "scenario": {
+       "entrees": [
+        "91"
+       ]
+      }
+     }
+    ],
+    "points": 4,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 24,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 4; i++)\n    for (int j = 0; j &lt; 6; j++)\n        Console.Write(\"*\");</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "hasard.Next(1, 6)",
+     "hasard.Next(6)",
+     "hasard.Next(1, 7)",
+     "hasard.Next(0, 6)"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-05-e4": {
+  "titre": "De l'algorithme au code",
+  "module": "csh-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 30, 50, 80 puis 0 : Trop bas, Correct, Correct, Fin du contrôle.",
+      "attendu": [
+       "Trop bas",
+       "Correct",
+       "Correct",
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "30",
+        "50",
+        "80",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 0 tout de suite : seulement « Fin du contrôle ».",
+      "attendu": [
+       "Fin du contrôle"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "TANT QUE se traduit par une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>DÉBUT\n    LIRE n\n    TANT QUE n ≠ 0\n        SI n &lt; 50 ALORS\n            AFFICHER \"Trop bas\"\n        SINON\n            AFFICHER \"Correct\"\n        FIN SI\n        LIRE n\n    FIN TANT QUE\n    AFFICHER \"Fin du contrôle\"\nFIN</code></pre>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, il faut 1, puis 1 2, puis 1 2 3.",
+      "attendu": [
+       "1 ",
+       "1 2 ",
+       "1 2 3 "
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 1, il faut seulement 1.",
+      "attendu": [
+       "1 "
+      ],
+      "scenario": {
+       "entrees": [
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Un POUR dans un POUR : une boucle dans une autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n",
+    "html": "<pre class=\"code-lecon\"><code>LIRE n\nPOUR i DE 1 À n\n    POUR j DE 1 À i\n        AFFICHER j suivi d'un espace, sans aller à la ligne\n    FIN POUR\n    ALLER À LA LIGNE\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "LIRE la note suivante",
+     "nb ← 0 puis LIRE note",
+     "AFFICHER nb",
+     "SI note ≥ 10 ALORS nb ← nb + 1",
+     "FIN TANT QUE",
+     "TANT QUE note ≠ -1"
+    ],
+    "ordre": [
+     1,
+     5,
+     3,
+     0,
+     4,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>s ← 0\nPOUR i DE 1 À 6\n    SI i &gt; 3 ET i ≠ 5 ALORS\n        s ← s + i\n    FIN SI\nFIN POUR</code></pre>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "do { … } while (n == 7);",
+     "while (n == 7) { … }",
+     "do { … } while (n != 7);",
+     "for (n = 7) { … }"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>RÉPÉTER\n    …\nJUSQU'À n = 7</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 3, -1, 0, -8, 5 : deux fois « Gel », puis « Jours de gel : 2 ».",
+      "attendu": [
+       "Gel",
+       "Gel",
+       "Jours de gel : 2"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "3",
+        "-1",
+        "0",
+        "-8",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq températures positives : « Jours de gel : 0 ».",
+      "attendu": [
+       "Jours de gel : 0"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Lis les 5 températures avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Mon algorithme :\n// \n// \n\n// Ma traduction :\n"
+   }
+  ]
+ },
+ "csh-06-e1": {
+  "titre": "Créer, lire, écrire",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "bouees doit être un int[] avec 4, 8, 15, 16, 23.",
+      "nom": "bouees",
+      "valeur": [
+       4,
+       8,
+       15,
+       16,
+       23
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 4 puis 23.",
+      "attendu": [
+       "4",
+       "23"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Lis les cases avec des crochets.",
+      "contient": "index1",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, equipage doit contenir Lina, Sam, Inès.",
+      "nom": "equipage",
+      "valeur": [
+       "Lina",
+       "Sam",
+       "Inès"
+      ],
+      "typ": "string[]"
+     },
+     {
+      "type": "structure",
+      "message": "Crée le tableau avec new string[3].",
+      "contient": "new-tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut les quatre planètes, une par ligne.",
+      "attendu": [
+       "Mercure",
+       "Vénus",
+       "Terre",
+       "Mars"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde .Length dans la condition.",
+      "contient": "Length",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "string[] planetes = { \"Mercure\", \"Vénus\", \"Terre\", \"Mars\" };\nfor (int i = 1; i <= planetes.Length; i++)\n{\n    Console.WriteLine(planetes[i]);\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30, 40 };</code></pre>"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 11,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e2": {
+  "titre": "Parcourir un tableau",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "total n'a pas la bonne valeur.",
+      "nom": "total",
+      "valeur": 100
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Total : 100 ».",
+      "attendu": [
+       "Total : 100"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] caisses = { 12, 30, 7, 51 };\nint total = 0;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, 15, 9, 18, 14, la moyenne est 13,6.",
+      "attendu": [
+       "Moyenne : 13,6"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "15",
+        "9",
+        "18",
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec cinq fois 10, la moyenne est 10,0.",
+      "attendu": [
+       "Moyenne : 10,0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Range les notes dans un tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle pour lire les notes.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Minimum : -12 ».",
+      "attendu": [
+       "Minimum : -12"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Compare les cases avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] temperatures = { -3, -12, -7, -1 };\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "        max = t[i];",
+     "int max = t[0];",
+     "Console.WriteLine(max);",
+     "    if (t[i] > max)",
+     "for (int i = 1; i < t.Length; i++)"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-06-e3": {
+  "titre": "Chercher, compter, transformer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « À recharger : 3 ».",
+      "attendu": [
+       "À recharger : 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Parcours le tableau avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] batteries = { 80, 15, 42, 9, 100, 20, 3 };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Inès est à l'indice 2.",
+      "attendu": [
+       "Cabine 2"
+      ],
+      "scenario": {
+       "entrees": [
+        "Inès"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Lina est à l'indice 0.",
+      "attendu": [
+       "Cabine 0"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Zoé n'est pas dans le tableau.",
+      "attendu": [
+       "Inconnu"
+      ],
+      "scenario": {
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Cherche avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "string[] noms = { \"Lina\", \"Noah\", \"Inès\", \"Sam\" };\nint position = -1;   // -1 : pas encore trouvé\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, prix doit contenir 15, 22, 40.",
+      "nom": "prix",
+      "valeur": [
+       15,
+       22,
+       40
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « 15 - 22 - 40 ».",
+      "attendu": [
+       "15 - 22 - 40"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Modifie les cases avec une boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] prix = { 5, 12, 30 };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "inverse doit contenir 9, 5, 1, 7.",
+      "nom": "inverse",
+      "valeur": [
+       9,
+       5,
+       1,
+       7
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Reverse, cette fois !",
+      "contient": "appel:Array.Reverse",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] codes = { 7, 1, 5, 9 };\nint[] inverse = new int[codes.Length];\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "foreach",
+     "Les deux conviennent",
+     "for"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "csh-06-e4": {
+  "titre": "Insérer et supprimer",
+  "module": "csh-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 7, 8, 9, 12, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       7,
+       8,
+       9,
+       12,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 5.",
+      "nom": "nb",
+      "valeur": 5
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0, 0 };\nint nb = 4;\nint pos = 2;\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, file doit contenir 4, 9, 12, 0, 0.",
+      "nom": "file",
+      "valeur": [
+       4,
+       9,
+       12,
+       0,
+       0
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "variable",
+      "message": "nb doit valoir 3.",
+      "nom": "nb",
+      "valeur": 3
+     },
+     {
+      "type": "structure",
+      "message": "Décale les cases avec une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int[] file = { 4, 7, 9, 12, 0 };\nint nb = 4;\nint pos = 1;\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "À la fin, t doit contenir 1, 4, 7, 9.",
+      "nom": "t",
+      "valeur": [
+       1,
+       4,
+       7,
+       9
+      ],
+      "typ": "int[]"
+     },
+     {
+      "type": "structure",
+      "message": "Garde une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] t = { 4, 7, 9, 0 };\nfor (int i = 1; i < 4; i++)\n{\n    t[i] = t[i - 1];\n}\nt[0] = 1;\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 25, il faut 10 20 25 30.",
+      "attendu": [
+       "10 20 25 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "25"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 5, il faut 5 10 20 30.",
+      "attendu": [
+       "5 10 20 30"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 99, il faut 10 20 30 99.",
+      "attendu": [
+       "10 20 30 99"
+      ],
+      "scenario": {
+       "entrees": [
+        "99"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : trouve la place, puis décale.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "int[] scores = { 10, 20, 30, 0, 0 };\nint nb = 3;\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 50,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "De la fin vers le début",
+     "Du début vers la fin"
+    ],
+    "elements": [
+     "Insérer une valeur au milieu",
+     "Supprimer une valeur au milieu",
+     "Insérer au tout début",
+     "Supprimer la première case"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-07-e1": {
+  "titre": "Créer et afficher une grille",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "La grille doit faire 3 × 4, avec 7 en haut à gauche et 9 en bas à droite.",
+      "nom": "grille",
+      "valeur": [
+       [
+        7,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        9
+       ]
+      ],
+      "typ": "int[,]"
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut trois lignes : #..#, #..# et ####.",
+      "attendu": [
+       "#..#",
+       "#..#",
+       "####"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] plan = { { '#', '.', '.', '#' },\n                 { '#', '.', '.', '#' },\n                 { '#', '#', '#', '#' } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "variable",
+      "message": "Au moins une case n'a pas la bonne valeur.",
+      "nom": "table",
+      "valeur": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+       ],
+       [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+       ],
+       [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+       ]
+      ],
+      "typ": "int[,]"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] table = new int[4, 6];\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "t.GetLength(0)",
+     "t.GetLength(1)",
+     "t.Length",
+     "dernière case"
+    ],
+    "droite": [
+     "3",
+     "5",
+     "15",
+     "t[2, 4]"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int[,] t = new int[3, 5];</code></pre>"
+   }
+  ]
+ },
+ "csh-07-e2": {
+  "titre": "Lignes, colonnes, recherches",
+  "module": "csh-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Les totaux sont 24, 15 et 30.",
+      "attendu": [
+       "Équipe 1 : 24",
+       "Équipe 2 : 15",
+       "Équipe 3 : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] points = { { 8, 6, 10 }, { 5, 5, 5 }, { 9, 12, 9 } };\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il y a 5 places libres.",
+      "attendu": [
+       "Places libres : 5"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] places = { { 1, 0, 1, 1 }, { 0, 0, 1, 1 }, { 1, 1, 0, 0 } };\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher « Trésor : ligne 1, colonne 3 ».",
+      "attendu": [
+       "Trésor : ligne 1, colonne 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise deux boucles, l'une dans l'autre.",
+      "contient": "boucle-imbriquee",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Teste chaque case avec un if.",
+      "contient": "if",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "char[,] carte = { { '.', '.', '~', '.' },\n                  { '.', '~', '.', 'T' },\n                  { '~', '.', '.', '.' } };\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "La diagonale donne 2 + 5 + 8 = 15.",
+      "attendu": [
+       "Diagonale : 15"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[,] carre = { { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } };\n"
+   }
+  ]
+ },
+ "csh-08-e1": {
+  "titre": "Écrire des procédures",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Decollage() doit afficher 3, 2, 1, Partez !",
+      "nom": "Decollage",
+      "params": [],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [],
+        "sortie": [
+         "3",
+         "2",
+         "1",
+         "Partez !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Appelle Decollage deux fois.",
+      "contient": "appel:Decollage",
+      "min": 2
+     }
+    ],
+    "points": 2,
+    "depart": "static void Decollage()\n{\n    // affiche 3, 2, 1, Partez !\n}\n\n// appelle la procédure deux fois\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Saluer(\"Inès\") doit afficher « Bonjour, Inès ! ».",
+      "nom": "Saluer",
+      "params": [
+       "string"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "Inès"
+        ],
+        "sortie": [
+         "Bonjour, Inès !"
+        ]
+       },
+       {
+        "args": [
+         "Sam"
+        ],
+        "sortie": [
+         "Bonjour, Sam !"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit saluer Lina, puis Noah.",
+      "attendu": [
+       "Bonjour, Lina !",
+       "Bonjour, Noah !"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ligne('=', 5) doit afficher =====",
+      "nom": "Ligne",
+      "params": [
+       "char",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         "=",
+         5
+        ],
+        "sortie": [
+         "====="
+        ]
+       },
+       {
+        "args": [
+         "-",
+         3
+        ],
+        "sortie": [
+         "---"
+        ]
+       },
+       {
+        "args": [
+         "*",
+         1
+        ],
+        "sortie": [
+         "*"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "void",
+     "Saluer",
+     "string",
+     "nom"
+    ],
+    "droite": [
+     "Ne renvoie rien",
+     "Le nom de la méthode",
+     "Le type du paramètre",
+     "Le nom du paramètre"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "5",
+     "6",
+     "0",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
+   }
+  ]
+ },
+ "csh-08-e2": {
+  "titre": "Écrire des fonctions",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Double(4) doit renvoyer 8.",
+      "nom": "Double",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         4
+        ],
+        "retour": 8
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         -3
+        ],
+        "retour": -6
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "La fonction renvoie avec return, sans rien afficher.",
+      "contient": "appel:Console.WriteLine",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Double(int n)\n{\n    // renvoie le double de n\n    return 0;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Moyenne(12, 15) doit renvoyer 13,5.",
+      "nom": "Moyenne",
+      "params": [
+       "double",
+       "double"
+      ],
+      "retour": "double",
+      "appels": [
+       {
+        "args": [
+         12,
+         15
+        ],
+        "retour": 13.5
+       },
+       {
+        "args": [
+         -2,
+         2
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         10,
+         10
+        ],
+        "retour": 10
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstMajeur doit renvoyer true à partir de 18 ans.",
+      "nom": "EstMajeur",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         18
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         17
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         42
+        ],
+        "retour": true
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Max3 doit renvoyer le plus grand des trois, même avec des nombres négatifs.",
+      "nom": "Max3",
+      "params": [
+       "int",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         1,
+         5,
+         2
+        ],
+        "retour": 5
+       },
+       {
+        "args": [
+         9,
+         5,
+         2
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         1,
+         5,
+         7
+        ],
+        "retour": 7
+       },
+       {
+        "args": [
+         -4,
+         -9,
+         -2
+        ],
+        "retour": -2
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p5",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Etat doit renvoyer Critique, Moyen ou Bon selon le niveau.",
+      "nom": "Etat",
+      "params": [
+       "int"
+      ],
+      "retour": "string",
+      "appels": [
+       {
+        "args": [
+         19
+        ],
+        "retour": "Critique"
+       },
+       {
+        "args": [
+         20
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         59
+        ],
+        "retour": "Moyen"
+       },
+       {
+        "args": [
+         60
+        ],
+        "retour": "Bon"
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static string Etat(int niveau)\n{\n    if (niveau < 20) return \"Critique\";\n    if (niveau < 60) return \"Moyen\";\n}\n"
+   }
+  ]
+ },
+ "csh-08-e3": {
+  "titre": "Assembler ses méthodes",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Factorielle(5) doit renvoyer 120, Factorielle(0) doit renvoyer 1.",
+      "nom": "Factorielle",
+      "params": [
+       "int"
+      ],
+      "retour": "long",
+      "appels": [
+       {
+        "args": [
+         5
+        ],
+        "retour": 120
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         15
+        ],
+        "retour": 1307674368000
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstPremier se trompe sur un des nombres 1, 2, 9 ou 97.",
+      "nom": "EstPremier",
+      "params": [
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         2
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         9
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         97
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "De 1 à 10, il y a 4 nombres premiers ; de 1 à 100, il y en a 25.",
+      "nom": "CompterPremiers",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         10
+        ],
+        "retour": 4
+       },
+       {
+        "args": [
+         100
+        ],
+        "retour": 25
+       },
+       {
+        "args": [
+         1
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "CompterPremiers doit utiliser EstPremier.",
+      "contient": "appel:EstPremier",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec « abc », « 1,5 » puis 15, il faut « Âge : 15 ».",
+      "attendu": [
+       "Âge : 15"
+      ],
+      "scenario": {
+       "entrees": [
+        "abc",
+        "1,5",
+        "15"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 40, il faut « Âge : 40 ».",
+      "attendu": [
+       "Âge : 40"
+      ],
+      "scenario": {
+       "entrees": [
+        "40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La fonction doit s'appeler DemanderEntier.",
+      "contient": "methode:DemanderEntier",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Echanger(ref x, ref y), les deux valeurs doivent être échangées.",
+      "nom": "Echanger",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         1,
+         2
+        ],
+        "apres": {
+         "0": 2,
+         "1": 1
+        }
+       },
+       {
+        "args": [
+         7,
+         -7
+        ],
+        "apres": {
+         "0": -7,
+         "1": 7
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static void Echanger(ref int a, ref int b)\n{\n    a = b;\n    b = a;\n}\n\nint x = 1, y = 2;\nEchanger(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");\n"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Procédure (void)",
+     "Fonction"
+    ],
+    "elements": [
+     "AfficherMenu",
+     "CalculerTVA",
+     "EstVide",
+     "DessinerCadre",
+     "Maximum"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-09-e1": {
+  "titre": "Fonctions sur un tableau",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Somme doit marcher pour toutes les tailles, même un tableau vide.",
+      "nom": "Somme",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          10
+         ]
+        ],
+        "retour": 10
+       },
+       {
+        "args": [
+         []
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          -5,
+          5,
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Somme(int[] t)\n{\n    int s = 0;\n    // parcours le tableau\n    return s;\n}\n\nint[] essai = { 1, 2, 3 };\nConsole.WriteLine(Somme(essai));\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Maximum doit aussi marcher avec des nombres tous négatifs.",
+      "nom": "Maximum",
+      "params": [
+       "int[]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          9,
+          2
+         ]
+        ],
+        "retour": 9
+       },
+       {
+        "args": [
+         [
+          -8,
+          -3,
+          -5
+         ]
+        ],
+        "retour": -3
+       },
+       {
+        "args": [
+         [
+          7
+         ]
+        ],
+        "retour": 7
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans trier le tableau.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Chercher doit renvoyer le bon indice, ou -1.",
+      "nom": "Chercher",
+      "params": [
+       "string[]",
+       "string"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Sam"
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah",
+          "Sam"
+         ],
+         "Lina"
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          "Lina",
+          "Noah"
+         ],
+         "Zoé"
+        ],
+        "retour": -1
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int Chercher(string[] noms, string nom)\n{\n    for (int i = 0; i < noms.Length; i++)\n    {\n        if (noms[i] == nom) return i;\n        else return -1;\n    }\n    return -1;\n}\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Doubler(t), chaque case doit être doublée.",
+      "nom": "Doubler",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          3
+         ]
+        ],
+        "apres": {
+         "0": [
+          2,
+          4,
+          6
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          0,
+          -4
+         ]
+        ],
+        "apres": {
+         "0": [
+          0,
+          -8
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "1",
+     "0",
+     "Une erreur",
+     "99"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);</code></pre>"
+   }
+  ]
+ },
+ "csh-09-e2": {
+  "titre": "Trier et explorer des grilles",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "EstTrie se trompe sur un des tableaux testés.",
+      "nom": "EstTrie",
+      "params": [
+       "int[]"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2,
+          2,
+          9
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          1,
+          3,
+          2
+         ]
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          5
+         ]
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          9,
+          1
+         ]
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Après Trier(t), le tableau doit être dans l'ordre croissant.",
+      "nom": "Trier",
+      "params": [
+       "int[]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          8,
+          3,
+          5,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          3,
+          5,
+          8
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          2,
+          2,
+          1
+         ]
+        ],
+        "apres": {
+         "0": [
+          1,
+          2,
+          2
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          -1,
+          7,
+          -9,
+          0,
+          4
+         ]
+        ],
+        "apres": {
+         "0": [
+          -9,
+          -1,
+          0,
+          4,
+          7
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Sans Array.Sort : écris l'échange toi-même.",
+      "contient": "appel:Array.Sort",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static void Trier(int[] t)\n{\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < t.Length; j++)\n        {\n            if (t[j] < t[min]) min = j;\n        }\n        // échange t[i] et t[min] ici\n    }\n}\n\nint[] essai = { 8, 3, 5, 1 };\nTrier(essai);\nConsole.WriteLine(string.Join(\" \", essai));\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Compter ne trouve pas le bon nombre.",
+      "nom": "Compter",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "#",
+           ".",
+           "#"
+          ],
+          [
+           ".",
+           "#",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "a",
+           "b"
+          ],
+          [
+           "c",
+           "d"
+          ],
+          [
+           "a",
+           "a"
+          ]
+         ],
+         "a"
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           ".",
+           "."
+          ]
+         ],
+         "#"
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "SommeLigne doit additionner uniquement la ligne demandée.",
+      "nom": "SommeLigne",
+      "params": [
+       "int[,]",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         0
+        ],
+        "retour": 6
+       },
+       {
+        "args": [
+         [
+          [
+           1,
+           2,
+           3
+          ],
+          [
+           4,
+           5,
+           6
+          ]
+         ],
+         1
+        ],
+        "retour": 15
+       },
+       {
+        "args": [
+         [
+          [
+           7
+          ],
+          [
+           8
+          ],
+          [
+           9
+          ]
+         ],
+         2
+        ],
+        "retour": 9
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Une seule boucle suffit.",
+      "contient": "boucle-imbriquee",
+      "min": 0,
+      "max": 0,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-09-e3": {
+  "titre": "Une boîte à outils pour tableaux",
+  "module": "csh-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Ajouter([1, 2], 9) doit renvoyer 1, 2, 9. Pense au tableau vide.",
+      "nom": "Ajouter",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          1,
+          2
+         ],
+         9
+        ],
+        "retour": [
+         1,
+         2,
+         9
+        ]
+       },
+       {
+        "args": [
+         [],
+         5
+        ],
+        "retour": [
+         5
+        ]
+       },
+       {
+        "args": [
+         [
+          7
+         ],
+         7
+        ],
+        "retour": [
+         7,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "static int[] Ajouter(int[] t, int valeur)\n{\n    int[] r = new int[t.Length + 1];\n    // recopie t, puis place la valeur\n    return r;\n}\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Inserer doit marcher au milieu, au début et à la fin.",
+      "nom": "Inserer",
+      "params": [
+       "int[]",
+       "int",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1,
+         5
+        ],
+        "retour": [
+         4,
+         5,
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         0,
+         1
+        ],
+        "retour": [
+         1,
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2,
+         8
+        ],
+        "retour": [
+         4,
+         7,
+         8
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Supprimer doit marcher au milieu, au début et à la fin.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         1
+        ],
+        "retour": [
+         4,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         0
+        ],
+        "retour": [
+         7,
+         9
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7,
+          9
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Si pos n'existe pas, le tableau est renvoyé sans changement.",
+      "nom": "Supprimer",
+      "params": [
+       "int[]",
+       "int"
+      ],
+      "retour": "int[]",
+      "appels": [
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         2
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       },
+       {
+        "args": [
+         [
+          4,
+          7
+         ],
+         -1
+        ],
+        "retour": [
+         4,
+         7
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "4",
+     "0",
+     "Une erreur",
+     "3"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static int[] Ajouter(int[] t, int v)\n{\n    int[] r = new int[t.Length + 1];\n    for (int i = 0; i &lt; t.Length; i++) r[i] = t[i];\n    r[t.Length] = v;\n    return r;\n}\n\nint[] t = { 1, 2, 3 };\nAjouter(t, 4);</code></pre>"
+   }
+  ]
+ },
+ "csh-10-e1": {
+  "titre": "Mini-projet : le morpion",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Jouer doit poser le signe sur une case libre, et refuser une case déjà prise.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         1,
+         0,
+         "X"
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           " ",
+           " "
+          ],
+          [
+           "X",
+           " "
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         0,
+         "X"
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           "O",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Jouer doit renvoyer false si la case est hors de la grille.",
+      "nom": "Jouer",
+      "params": [
+       "char[,]",
+       "int",
+       "int",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         2,
+         0,
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " "
+          ]
+         ],
+         0,
+         -1,
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les lignes et les colonnes.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ],
+          [
+           "O",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           "X",
+           "O",
+           " "
+          ],
+          [
+           " ",
+           "O",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne doit reconnaître les deux diagonales.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "X",
+           "O"
+          ],
+          [
+           " ",
+           " ",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": true
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           " ",
+           "O"
+          ],
+          [
+           " ",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           " ",
+           "X"
+          ]
+         ],
+         "O"
+        ],
+        "retour": true
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "AGagne ne doit pas annoncer une victoire qui n'existe pas.",
+      "nom": "AGagne",
+      "params": [
+       "char[,]",
+       "char"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "O"
+          ],
+          [
+           "O",
+           "O",
+           "X"
+          ],
+          [
+           "X",
+           "O",
+           "X"
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           "X",
+           "X",
+           "X"
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "O"
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ],
+          [
+           " ",
+           " ",
+           " "
+          ]
+         ],
+         "X"
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Il faut par exemple X|O|X, sans barre au bout de la ligne.",
+      "nom": "Afficher",
+      "params": [
+       "char[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "X",
+           "O",
+           "X"
+          ],
+          [
+           "O",
+           "X",
+           "O"
+          ],
+          [
+           "X",
+           "X",
+           "O"
+          ]
+         ]
+        ],
+        "sortie": [
+         "X|O|X",
+         "O|X|O",
+         "X|X|O"
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           "O",
+           "X"
+          ]
+         ]
+        ],
+        "sortie": [
+         "O|X"
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   }
+  ]
+ },
+ "csh-10-e2": {
+  "titre": "Mini-projet : le champ de mines",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Mine doit renvoyer 1 ou 0, sans exception hors de la grille.",
+      "nom": "Mine",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 1
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           "."
+          ],
+          [
+           ".",
+           "."
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Voisines ne trouve pas le bon nombre de mines autour d'une des cases testées.",
+      "nom": "Voisines",
+      "params": [
+       "char[,]",
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         1,
+         1
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": 2
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         0,
+         0
+        ],
+        "retour": 0
+       },
+       {
+        "args": [
+         [
+          [
+           "*",
+           ".",
+           "*"
+          ],
+          [
+           ".",
+           ".",
+           "."
+          ],
+          [
+           "*",
+           ".",
+           "."
+          ]
+         ],
+         2,
+         2
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction Mine.",
+      "contient": "appel:Mine",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "static int Mine(char[,] g, int l, int c)\n{\n    if (l < 0 || c < 0 || l >= g.GetLength(0) || c >= g.GetLength(1)) return 0;\n    return g[l, c] == '*' ? 1 : 0;\n}\n\n// écris Voisines ici\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec les tirs (0,0), (2,2) puis (1,2), il faut deux ratés, puis « Touché ! Coups : 3 ».",
+      "attendu": [
+       "Dans l'eau",
+       "Dans l'eau",
+       "Touché ! Coups : 3"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "0",
+        "2",
+        "2",
+        "1",
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec le tir (1,2), il faut « Touché ! Coups : 1 ».",
+      "attendu": [
+       "Touché ! Coups : 1"
+      ],
+      "scenario": {
+       "entrees": [
+        "1",
+        "2"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "char[,] mer = { { '.', '.', '.' },\n                { '.', '.', 'N' },\n                { '.', '.', '.' } };\nint coups = 0;\n"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire et tester chaque méthode",
+     "Faire tester par quelqu'un d'autre",
+     "Décrire ce que le joueur voit et tape",
+     "Assembler dans la boucle de jeu",
+     "Choisir les données (grille, scores)"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "csh-10-e3": {
+  "titre": "Projet : le réfectoire de la station",
+  "module": "csh-10",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Donnée",
+     "Action (méthode)",
+     "Règle à vérifier",
+     "Hors du code"
+    ],
+    "elements": [
+     "3 tables de 4 places",
+     "Afficher le plan",
+     "Refuser une place déjà prise",
+     "Livraison vendredi",
+     "Compter les places libres",
+     "Refuser une place inexistante"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     1,
+     2
+    ],
+    "points": 2,
+    "html": "<div class='note-lecon'><p><strong>Cahier des charges : le réfectoire de la station</strong></p><p>La station compte 3 tables de 4 places. Le responsable veut un programme qui affiche le plan des places, qui installe une personne à une place choisie et qui indique combien de places restent libres. Une place déjà prise doit être refusée, une place inexistante aussi. Le plan utilise « . » pour une place libre et « X » pour une place occupée. Livraison : vendredi.</p></div>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "bool[,] places = new bool[3, 4];",
+     "int places = 12;",
+     "string places = \"3 x 4\";",
+     "bool places = false;"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Libres ne renvoie pas le bon nombre.",
+      "nom": "Libres",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        ],
+        "retour": 3
+       },
+       {
+        "args": [
+         [
+          [
+           true,
+           true,
+           true
+          ]
+         ]
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Le plan affiché n'est pas correct.",
+      "nom": "Afficher",
+      "params": [
+       "bool[,]"
+      ],
+      "retour": "void",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true,
+           false
+          ],
+          [
+           true,
+           true,
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         ".X.",
+         "XX."
+        ]
+       },
+       {
+        "args": [
+         [
+          [
+           false
+          ]
+         ]
+        ],
+        "sortie": [
+         "."
+        ]
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "// Écris ton programme ici\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Installer doit accepter une place libre et refuser une place prise.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": true,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           true,
+           false
+          ]
+         ]
+        }
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         1
+        ],
+        "retour": false,
+        "apres": {
+         "0": [
+          [
+           false,
+           true
+          ],
+          [
+           false,
+           false
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "fonction",
+      "message": "Installer doit renvoyer false pour une place inexistante, sans exception.",
+      "nom": "Installer",
+      "params": [
+       "bool[,]",
+       "int",
+       "int"
+      ],
+      "retour": "bool",
+      "appels": [
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         1,
+         0
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         0,
+         2
+        ],
+        "retour": false
+       },
+       {
+        "args": [
+         [
+          [
+           false,
+           false
+          ]
+         ],
+         -1,
+         0
+        ],
+        "retour": false
+       }
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Cas normal",
+     "Cas limite",
+     "Cas d'erreur"
+    ],
+    "elements": [
+     "Installer à la table 1, place 2, libre",
+     "Installer à la dernière place de la dernière table",
+     "Installer à la table 12",
+     "Compter les places quand tout est occupé"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "L'affichage doit rester Midi : 75 %, Soir : 50 %, Nuit : 25 %.",
+      "attendu": [
+       "Midi : 75 %",
+       "Soir : 50 %",
+       "Nuit : 25 %"
+      ],
+      "exact": true
+     },
+     {
+      "type": "fonction",
+      "message": "Pourcentage(9, 12) doit renvoyer 75.",
+      "nom": "Pourcentage",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         9,
+         12
+        ],
+        "retour": 75
+       },
+       {
+        "args": [
+         1,
+         3
+        ],
+        "retour": 33
+       },
+       {
+        "args": [
+         0,
+         12
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise ta fonction pour les trois lignes.",
+      "contient": "appel:Pourcentage",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
+   }
+  ]
+ },
  "res-01-e1": {
   "titre": "Le vocabulaire du réseau",
   "module": "res-01",
@@ -29137,6 +38805,132 @@ var THEORIE_ENTRAINEMENTS = {
      }
     ],
     "points": 3
+   }
+  ]
+ },
+ "res-01-e3": {
+  "titre": "💰 Mission budget : la salle de classe",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 12,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 12,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 62,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.13",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC4",
+       "type": "pc",
+       "nom": "PC4",
+       "x": 62,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.14",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 90,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.50",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "etoile",
+      "message": "Chaque appareil doit avoir son câble vers le même switch.",
+      "min": 5
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un câble est rouge : mauvais type."
+     },
+     {
+      "type": "joignables",
+      "message": "Tous les appareils ne se joignent pas."
+     }
+    ],
+    "points": 3,
+    "palette": [
+     "switch"
+    ],
+    "medailles": {
+     "or": 148,
+     "argent": 188
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les câbles sont plus courts",
+     "Le switch consomme moins",
+     "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
    }
   ]
  },
@@ -29480,6 +39274,254 @@ var THEORIE_ENTRAINEMENTS = {
      "Arbre (étoile étendue)",
      "Bus",
      "Anneau"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-02-e4": {
+  "titre": "☄️ La pluie de météores",
+  "module": "res-02",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "TER",
+      "nom": "Terre",
+      "x": 6,
+      "y": 50
+     },
+     {
+      "id": "LUN",
+      "nom": "Lune",
+      "x": 26,
+      "y": 18
+     },
+     {
+      "id": "ORB",
+      "nom": "Orbitale",
+      "x": 26,
+      "y": 82
+     },
+     {
+      "id": "MAR",
+      "nom": "Mars",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "CER",
+      "nom": "Cérès",
+      "x": 72,
+      "y": 16
+     },
+     {
+      "id": "EUR",
+      "nom": "Europe",
+      "x": 72,
+      "y": 84
+     },
+     {
+      "id": "TIT",
+      "nom": "Titan",
+      "x": 94,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "TER",
+      "LUN",
+      2
+     ],
+     [
+      "TER",
+      "ORB",
+      3
+     ],
+     [
+      "LUN",
+      "MAR",
+      4
+     ],
+     [
+      "ORB",
+      "MAR",
+      2
+     ],
+     [
+      "LUN",
+      "CER",
+      7
+     ],
+     [
+      "MAR",
+      "CER",
+      3
+     ],
+     [
+      "MAR",
+      "EUR",
+      4
+     ],
+     [
+      "ORB",
+      "EUR",
+      6
+     ],
+     [
+      "CER",
+      "TIT",
+      2
+     ],
+     [
+      "EUR",
+      "TIT",
+      3
+     ]
+    ],
+    "de": "TER",
+    "vers": "TIT",
+    "points": 2,
+    "pannes": [
+     [
+      "MAR",
+      "CER"
+     ],
+     [
+      "ORB",
+      "MAR"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Parce que le réseau est maillé : il existe d'autres chemins",
+     "Parce que les relais sont en étoile",
+     "Parce que le message est en UDP"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le réseau est coupé en deux",
+     "Les données prennent un autre chemin",
+     "Rien du tout"
     ],
     "bonnes": [
      0
@@ -29925,6 +39967,217 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-03-e4": {
+  "titre": "🔒 Le cadenas binaire",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     5,
+     64,
+     129,
+     255,
+     172
+    ],
+    "n": 8,
+    "points": 3
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     200,
+     99,
+     30
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "/26"
+    ],
+    "n": 32,
+    "points": 2
+   }
+  ]
+ },
+ "res-03-e5": {
+  "titre": "Le ET logique et l'étendue des adresses",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "a",
+     "b",
+     "a ET b"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "0",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "0",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ],
+     [
+      "1",
+      "1",
+      {
+       "choix": [
+        "0",
+        "1"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1"
+     ]
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "et": [
+     [
+      200,
+      240
+     ],
+     [
+      77,
+      192
+     ],
+     [
+      173,
+      224
+     ]
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse et masque",
+     "Adresse du réseau",
+     "Première utilisable",
+     "Dernière utilisable",
+     "Diffusion",
+     "Nb d'hôtes"
+    ],
+    "lignes": [
+     [
+      "192.168.5.77 /26",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "10.4.200.9 /24",
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "172.16.45.130 /25",
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "192.168.5.64",
+      "192.168.5.65",
+      "192.168.5.126",
+      "192.168.5.127",
+      "62"
+     ],
+     [
+      null,
+      "10.4.200.0",
+      "10.4.200.1",
+      "10.4.200.254",
+      "10.4.200.255",
+      "254"
+     ],
+     [
+      null,
+      "172.16.45.128",
+      "172.16.45.129",
+      "172.16.45.254",
+      "172.16.45.255",
+      "126"
+     ]
+    ],
+    "points": 6
+   }
+  ]
+ },
  "res-04-e1": {
   "titre": "Les couches dans l'ordre",
   "module": "res-04",
@@ -30131,6 +40384,233 @@ var THEORIE_ENTRAINEMENTS = {
      0
     ],
     "points": 1
+   }
+  ]
+ },
+ "res-04-e3": {
+  "titre": "Le passeport des protocoles",
+  "module": "res-04",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Protocole",
+     "Couche TCP/IP",
+     "Port",
+     "TCP ou UDP"
+    ],
+    "lignes": [
+     [
+      "HTTPS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "DNS",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SSH",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "HTTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ],
+     [
+      "SMTP",
+      {
+       "choix": [
+        "Application",
+        "Transport",
+        "Internet",
+        "Accès réseau"
+       ]
+      },
+      null,
+      {
+       "choix": [
+        "TCP",
+        "UDP"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Application",
+      "443",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "53",
+      "UDP"
+     ],
+     [
+      null,
+      "Application",
+      "22",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      "80",
+      "TCP"
+     ],
+     [
+      null,
+      "Application",
+      [
+       "25",
+       "587"
+      ],
+      "TCP"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "t2",
+    "type": "tableau",
+    "colonnes": [
+     "Équipement",
+     "Couche OSI"
+    ],
+    "lignes": [
+     [
+      "Hub",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Switch",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Routeur",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Carte réseau",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ],
+     [
+      "Câble",
+      {
+       "choix": [
+        "1 Physique",
+        "2 Liaison",
+        "3 Réseau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "1 Physique"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "3 Réseau"
+     ],
+     [
+      null,
+      "2 Liaison"
+     ],
+     [
+      null,
+      "1 Physique"
+     ]
+    ],
+    "points": 3
    }
   ]
  },
@@ -30506,6 +40986,243 @@ var THEORIE_ENTRAINEMENTS = {
      "2,4 GHz",
      "5 GHz",
      "6 GHz"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e4": {
+  "titre": "🔧 L'atelier de sertissage",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "rj45",
+    "extremites": [
+     "T568B"
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "rj45",
+    "extremites": [
+     "T568B",
+     "T568A"
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un câble droit",
+     "Un câble croisé",
+     "Une fibre"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-05-e5": {
+  "titre": "📒 Le switch apprend",
+  "module": "res-05",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Trame",
+     "Destination déjà connue ?",
+     "Envoyée vers",
+     "Ce que le switch apprend"
+    ],
+    "lignes": [
+     [
+      "1. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "2. B → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "3. A → B",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "4. C → A",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ],
+     [
+      "5. A → C",
+      {
+       "choix": [
+        "Oui",
+        "Non"
+       ]
+      },
+      {
+       "choix": [
+        "p1",
+        "p2",
+        "p3",
+        "tous les ports sauf celui d'arrivée"
+       ]
+      },
+      {
+       "choix": [
+        "A → p1",
+        "B → p2",
+        "C → p3",
+        "rien de nouveau"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "Non",
+      "tous les ports sauf celui d'arrivée",
+      "A → p1"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "B → p2"
+     ],
+     [
+      null,
+      "Oui",
+      "p2",
+      "rien de nouveau"
+     ],
+     [
+      null,
+      "Oui",
+      "p1",
+      "C → p3"
+     ],
+     [
+      null,
+      "Oui",
+      "p3",
+      "rien de nouveau"
+     ]
+    ],
+    "points": 7
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À envoyer chaque trame seulement sur le port du destinataire",
+     "À donner des adresses IP",
+     "À traduire les noms en adresses"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Non : il répète tout sur tous ses ports",
+     "Oui, comme le switch"
     ],
     "bonnes": [
      0
@@ -31251,6 +41968,14450 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 2
+   }
+  ]
+ },
+ "res-06-e4": {
+  "titre": "🏁 La course du paquet",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "chemin",
+    "noeuds": [
+     {
+      "id": "PC",
+      "nom": "Ton PC",
+      "x": 5,
+      "y": 50
+     },
+     {
+      "id": "R1",
+      "nom": "R1",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "R2",
+      "nom": "R2",
+      "x": 22,
+      "y": 80
+     },
+     {
+      "id": "R3",
+      "nom": "R3",
+      "x": 42,
+      "y": 50
+     },
+     {
+      "id": "R4",
+      "nom": "R4",
+      "x": 60,
+      "y": 15
+     },
+     {
+      "id": "R5",
+      "nom": "R5",
+      "x": 60,
+      "y": 85
+     },
+     {
+      "id": "R6",
+      "nom": "R6",
+      "x": 78,
+      "y": 45
+     },
+     {
+      "id": "WEB",
+      "nom": "Serveur",
+      "x": 95,
+      "y": 50
+     }
+    ],
+    "liens": [
+     [
+      "PC",
+      "R1",
+      1
+     ],
+     [
+      "PC",
+      "R2",
+      1
+     ],
+     [
+      "R1",
+      "R3",
+      5
+     ],
+     [
+      "R2",
+      "R3",
+      2
+     ],
+     [
+      "R1",
+      "R4",
+      3
+     ],
+     [
+      "R3",
+      "R4",
+      2
+     ],
+     [
+      "R3",
+      "R5",
+      6
+     ],
+     [
+      "R2",
+      "R5",
+      9
+     ],
+     [
+      "R4",
+      "R6",
+      4
+     ],
+     [
+      "R5",
+      "R6",
+      1
+     ],
+     [
+      "R6",
+      "WEB",
+      1
+     ],
+     [
+      "R4",
+      "WEB",
+      8
+     ]
+    ],
+    "de": "PC",
+    "vers": "WEB",
+    "points": 2,
+    "pannes": [
+     [
+      "R4",
+      "R6"
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "son coût : le routeur préfère la plus petite",
+     "le nombre de PC du réseau",
+     "l'adresse MAC du routeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-06-e5": {
+  "titre": "Le nouveau venu (DHCP, exclusions, carte réseau)",
+  "module": "res-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 10,
+       "y": 18,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 10,
+       "y": 50,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC3",
+       "type": "pc",
+       "nom": "PC3",
+       "x": 10,
+       "y": 84,
+       "cfg": {
+        "mode": "dhcp",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": "",
+        "carte": "off"
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 42,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "SRV",
+       "type": "serveur",
+       "nom": "SRV",
+       "x": 76,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.2",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": "192.168.1.2",
+        "dhcp": {
+         "debut": "192.168.1.100",
+         "fin": "192.168.1.150",
+         "masque": "255.255.255.0",
+         "passerelle": "192.168.1.1",
+         "dns": "192.168.1.2"
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "IMP",
+       "type": "serveur",
+       "nom": "IMP",
+       "x": 76,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.100",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "NOUV",
+       "type": "pc",
+       "nom": "NOUV",
+       "x": 76,
+       "y": 84,
+       "cfg": {
+        "mode": "statique",
+        "ip": "",
+        "masque": "",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC3",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SRV",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "IMP",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "exclue",
+      "message": "Le serveur DHCP peut encore distribuer 192.168.1.100.",
+      "appareil": "SRV",
+      "ip": "192.168.1.100"
+     },
+     {
+      "type": "ipUniques",
+      "message": "Il reste un conflit d'adresses."
+     },
+     {
+      "type": "ping",
+      "message": "PC3 ne joint toujours pas le serveur.",
+      "de": "PC3",
+      "vers": "192.168.1.2"
+     },
+     {
+      "type": "ipDans",
+      "message": "NOUV n'a pas d'adresse du réseau 192.168.1.0/24.",
+      "appareil": "NOUV",
+      "reseau": "192.168.1.0/24"
+     },
+     {
+      "type": "ping",
+      "message": "NOUV ne joint pas l'imprimante.",
+      "de": "NOUV",
+      "vers": "192.168.1.100"
+     },
+     {
+      "type": "config",
+      "message": "Ne change pas l'adresse de l'imprimante.",
+      "appareil": "IMP",
+      "champ": "ip",
+      "valeur": "192.168.1.100",
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour que le serveur ne la donne pas à un autre appareil (conflit)",
+     "Pour que l'imprimante aille plus vite",
+     "Pour cacher l'imprimante"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e1": {
+  "titre": "Le vocabulaire des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non",
+     "Oui",
+     "Seulement en Wi-Fi"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Port d'accès",
+     "Port trunk"
+    ],
+    "elements": [
+     "Le port où est branché un PC",
+     "Le lien entre deux switchs qui transportent plusieurs VLAN",
+     "Le port d'une imprimante",
+     "Un port qui ajoute une étiquette 802.1Q aux trames"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "VLAN par port",
+     "Ports inutilisés désactivés",
+     "Mot de passe changé",
+     "Port trunk"
+    ],
+    "droite": [
+     "Séparer les services sans recâbler",
+     "Empêcher un branchement sauvage",
+     "Empêcher quelqu'un de modifier la configuration",
+     "Transporter tous les VLAN vers l'autre switch"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Il change le VLAN du port dans le switch",
+     "Il tire un nouveau câble jusqu'à la salle des professeurs",
+     "Il change l'adresse MAC du PC"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Plus de sécurité entre services",
+     "Moins de messages de diffusion",
+     "Changer de réseau sans recâbler",
+     "Des câbles plus courts"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e2": {
+  "titre": "Élèves d'un côté, professeurs de l'autre",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève1 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p1",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port d'Élève2 n'est pas dans le VLAN 10.",
+      "appareil": "SW1",
+      "port": "p2",
+      "vlan": 10
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof1 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p3",
+      "vlan": 20
+     },
+     {
+      "type": "vlanPort",
+      "message": "Le port de Prof2 n'est pas dans le VLAN 20.",
+      "appareil": "SW1",
+      "port": "p4",
+      "vlan": 20
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 joint encore Prof1 : les VLAN ne sont pas séparés.",
+      "de": "E1",
+      "vers": "10.0.0.21",
+      "ok": false
+     },
+     {
+      "type": "ping",
+      "message": "Élève1 doit toujours joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit toujours joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "res-07-e3": {
+  "titre": "Deux étages, un trunk",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 8,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 32,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW2",
+       "type": "switch",
+       "nom": "SW2",
+       "x": 68,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 92,
+       "y": 18,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 92,
+       "y": 82,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW2",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW2",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Élève1 ne joint pas Élève2 (VLAN 10 d'un étage à l'autre).",
+      "de": "E1",
+      "vers": "192.168.10.12"
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas Prof2 (VLAN 20 d'un étage à l'autre).",
+      "de": "P1",
+      "vers": "192.168.20.12"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : mauvais type de câble."
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour transporter les trames des VLAN 10 ET 20",
+     "Pour aller plus vite",
+     "Parce que c'est un câble croisé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e4": {
+  "titre": "🛡️ Verrouiller le switch",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 10,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.11",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 10,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.12",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 50,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20,
+         "p4": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 90,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.21",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "P2",
+       "type": "pc",
+       "nom": "Prof2",
+       "x": 90,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "10.0.0.22",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P2",
+       "b": "SW1",
+       "type": "droit"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "portsCoupes",
+      "message": "Il reste des ports libres activés.",
+      "appareil": "SW1"
+     },
+     {
+      "type": "mdpAdmin",
+      "message": "Le mot de passe d'administration est absent ou trop faible.",
+      "appareil": "SW1",
+      "min": 8
+     },
+     {
+      "type": "ping",
+      "message": "Ne coupe pas les ports utilisés : Élève1 doit joindre Élève2.",
+      "de": "E1",
+      "vers": "10.0.0.12",
+      "garde": true
+     },
+     {
+      "type": "ping",
+      "message": "Prof1 doit joindre Prof2.",
+      "de": "P1",
+      "vers": "10.0.0.22",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bonne pratique",
+     "Mauvaise pratique"
+    ],
+    "elements": [
+     "Garder le mot de passe « admin » d'usine",
+     "Désactiver les ports inutilisés",
+     "Installer les mises à jour du switch",
+     "Noter le mot de passe sur le switch",
+     "Séparer les invités dans leur propre VLAN"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "res-07-e5": {
+  "titre": "Le plan des VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Service",
+     "VLAN",
+     "Adresse du réseau",
+     "Passerelle",
+     "Étendue DHCP (première)"
+    ],
+    "lignes": [
+     [
+      "Élèves",
+      "10",
+      null,
+      null,
+      "192.168.10.100"
+     ],
+     [
+      "Professeurs",
+      "20",
+      null,
+      null,
+      "192.168.20.100"
+     ],
+     [
+      "Administration",
+      "30",
+      null,
+      null,
+      null
+     ],
+     [
+      "Invités",
+      null,
+      "192.168.99.0",
+      null,
+      "192.168.99.100"
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "192.168.10.0",
+      "192.168.10.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.20.0",
+      "192.168.20.1",
+      null
+     ],
+     [
+      null,
+      null,
+      "192.168.30.0",
+      "192.168.30.1",
+      "192.168.30.100"
+     ],
+     [
+      null,
+      "99",
+      null,
+      "192.168.99.1",
+      null
+     ]
+    ],
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+     "Il joint les élèves",
+     "Tout fonctionne"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-07-e6": {
+  "titre": "⭐ Défi : relier les VLAN",
+  "module": "res-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "E1",
+       "type": "pc",
+       "nom": "Élève1",
+       "x": 8,
+       "y": 20,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "E2",
+       "type": "pc",
+       "nom": "Élève2",
+       "x": 8,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.10.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.10.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "vlan": {
+         "p1": 10,
+         "p2": 10,
+         "p3": 20
+        }
+       },
+       "fixe": true
+      },
+      {
+       "id": "P1",
+       "type": "pc",
+       "nom": "Prof1",
+       "x": 92,
+       "y": 80,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.20.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.20.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 70,
+       "y": 18,
+       "cfg": {
+        "interfaces": {},
+        "routes": []
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "E1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "E2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "P1",
+       "b": "SW1",
+       "pb": "p3"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "Prof1 ne joint pas encore Élève1.",
+      "de": "P1",
+      "vers": "192.168.10.11"
+     },
+     {
+      "type": "ping",
+      "message": "Élève2 ne joint pas Prof1.",
+      "de": "E2",
+      "vers": "192.168.20.11"
+     },
+     {
+      "type": "config",
+      "message": "La passerelle des élèves doit rester 192.168.10.1.",
+      "appareil": "E1",
+      "champ": "passerelle",
+      "valeur": "192.168.10.1",
+      "garde": true
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e1": {
+  "titre": "L'usine à robots",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Robot doit avoir Nom (string) et Energie (int), publics.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Energie",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un robot neuf doit avoir 100 d'énergie.",
+      "code": "Robot r = new Robot(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Robot\n{\n    // les attributs ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « R2 : 80 % » puis « Bip : 35 % ».",
+      "attendu": [
+       "R2 : 80 %",
+       "Bip : 35 %"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Fabrique deux robots avec new.",
+      "contient": "new:Robot",
+      "min": 2,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Ton programme doit garder la classe Robot et ses attributs.",
+      "contient": "attribut",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// fabrique a et b ici\n\n\nclass Robot\n{\n    public string Nom;\n    public int Energie = 100;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Classe",
+     "Objet (instance)",
+     "Instancier",
+     "Attribut"
+    ],
+    "droite": [
+     "Le moule : le plan de fabrication",
+     "Une gaufre sortie du moule",
+     "Fabriquer avec new",
+     "Une information que chaque gaufre possède"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\nRobot c = a;\nRobot d = b;\nRobot e = null;</code></pre>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Impératif",
+     "Orienté objet"
+    ],
+    "elements": [
+     "string nom1, nom2, nom3;",
+     "robot.Avancer();",
+     "« Quelles étapes, dans quel ordre ? »",
+     "« Quels objets participent ? »",
+     "new Vaisseau()",
+     "Une suite de fonctions et de variables séparées"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-01-e2": {
+  "titre": "L'arène : premiers pilotages",
+  "module": "poo-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.Nom = \"R2\";\n// change X et Y\n\n\nclass Robot\n{\n    public string Nom = \"?\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot : celui de la mission.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot r = new Robot();\nr.X = 3;      // il glisse jusqu'à la colonne 3\n// à toi : descends, puis va à droite…\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois objets, donc trois new.",
+      "contient": "new:Robot",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot();\na.X = 1;\na.Y = 1;\n// il manque deux robots\n\n\nclass Robot\n{\n    public string Nom = \"robot\";\n    public int X;\n    public int Y;\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un programme ne peut avoir qu'un robot",
+     "b = a ne fabrique rien : a et b visent le même robot",
+     "Il faut écrire X avant Y",
+     "b n'a pas de nom"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = a;\na.X = 2;\nb.X = 5;</code></pre>"
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "instance"
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-02-e1": {
+  "titre": "Le tamagotchi de la station",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il manque la méthode publique Manger(), sans paramètre.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Manger",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après deux repas, l'énergie doit passer de 50 à 70.",
+      "code": "Alien a = new Alien(); a.Manger(); a.Manger(); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "70"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Alien z = new Alien();\nz.Nom = \"Zog\";\nz.Manger();\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public string Nom;\n    public int Energie = 50;\n\n    // la méthode Manger ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 d'énergie, 20 minutes de jeu doivent laisser 10.",
+      "code": "Alien a = new Alien(); a.Jouer(20); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "10"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "30 minutes coûtent 60 : l'alien doit refuser et garder 50.",
+      "code": "Alien a = new Alien(); a.Jouer(30); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "Trop fatigué !",
+       "50"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "25 minutes coûtent exactement 50 : c'est encore possible.",
+      "code": "Alien a = new Alien(); a.Jouer(25); Console.WriteLine(a.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Alien z = new Alien();\nz.Jouer(10);\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Jouer ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Humeur() doit renvoyer un string.",
+      "nom": "Alien",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Humeur",
+        "params": [],
+        "t": "string",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 60 d'énergie, il faut « heureux ».",
+      "code": "Alien a = new Alien(); a.Energie = 60; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "heureux"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 59 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 59; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 20 d'énergie, il faut « grognon ».",
+      "code": "Alien a = new Alien(); a.Energie = 20; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "grognon"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec 5 d'énergie, il faut « endormi ».",
+      "code": "Alien a = new Alien(); a.Energie = 5; Console.WriteLine(a.Humeur());",
+      "attendu": [
+       "endormi"
+      ]
+     }
+    ],
+    "points": 5,
+    "depart": "Alien z = new Alien();\nConsole.WriteLine(z.Humeur());\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Humeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Après Renommer(\"Zog\"), le nom doit être Zog.",
+      "code": "Alien a = new Alien(); a.Renommer(\"Zog\"); Console.WriteLine(a.Nom);",
+      "attendu": [
+       "Zog"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde le paramètre Nom et utilise this.",
+      "contient": "this",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Alien z = new Alien();\nz.Renommer(\"Zog\");\nConsole.WriteLine(z.Nom);\n\nclass Alien\n{\n    public string Nom = \"sans nom\";\n\n    public void Renommer(string Nom)\n    {\n        Nom = Nom;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "z.Energie",
+     "z.Manger();",
+     "string h = z.Humeur();",
+     "this.Energie"
+    ],
+    "droite": [
+     "Lit un attribut",
+     "Demande une action",
+     "Pose une question et garde la réponse",
+     "L'énergie de l'objet lui-même"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-02-e2": {
+  "titre": "L'arène : la course aux cristaux",
+  "module": "poo-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Un des quatre mouvements va dans le mauvais sens.",
+      "code": "Robot r = new Robot(); r.X = 5; r.Y = 5; r.Droite(2); r.Haut(3); r.Gauche(1); r.Bas(1); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "6 3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul robot.",
+      "contient": "new:Robot",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(3);\n// la suite du trajet ici\n\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n\n    public void Droite(int n) { X += n; }\n    public void Gauche(int n) { }\n    public void Bas(int n) { }\n    public void Haut(int n) { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Patrouille(3) doit écrire trois fois « bip » et avancer de 3.",
+      "code": "Robot r = new Robot(); r.Patrouille(3); Console.WriteLine(r.X);",
+      "attendu": [
+       "bip",
+       "bip",
+       "bip",
+       "3"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle dans Patrouille.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Patrouille(6);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y = 1;\n\n    public void Patrouille(int n)\n    {\n        // une case à la fois\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "L'énergie n'est pas gérée comme demandé.",
+      "code": "Robot r = new Robot(); r.Droite(4); r.Bas(3); Console.WriteLine($\"{r.X} {r.Y} {r.Energie}\"); r.Bas(4); Console.WriteLine($\"{r.Y} {r.Energie}\"); r.Recharger(); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "4 3 30",
+       "3 30",
+       "100"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Droite(7);\nr.Bas(4);\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public int Energie = 100;\n\n    public void Droite(int n)\n    {\n        X += n;\n    }\n\n    public void Bas(int n)\n    {\n        Y += n;\n    }\n\n    public void Recharger() { }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2 puis 5",
+     "5 puis 5",
+     "7 puis 7",
+     "2 puis 7"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Droite(2);\nb.Droite(5);\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e1": {
+  "titre": "Le chantier naval",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Vaisseau(string, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Vaisseau(\"Titan\", 900) doit donner le nom Titan et la coque 900.",
+      "code": "Vaisseau v = new Vaisseau(\"Titan\", 900); Console.WriteLine($\"{v.Nom} {v.Coque}\");",
+      "attendu": [
+       "Titan 900"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau v = new Vaisseau(\"Aurora\", 500);\nConsole.WriteLine($\"{v.Nom} : coque {v.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    // le constructeur ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur public Bouclier(int).",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "new Bouclier(40) doit donner une force de 40.",
+      "code": "Bouclier b = new Bouclier(40); Console.WriteLine(b.Force);",
+      "attendu": [
+       "40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Bouclier b = new Bouclier(40);\nConsole.WriteLine(b.Force);\n\nclass Bouclier\n{\n    public int Force;\n\n    public void bouclier(int force)\n    {\n        force = Force;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Les deux constructeurs doivent marcher.",
+      "code": "Drone a = new Drone(\"Zip\"); Drone b = new Drone(\"Zap\", 30); Console.WriteLine($\"{a.Nom} {a.Batterie} {b.Nom} {b.Batterie}\");",
+      "attendu": [
+       "Zip 100 Zap 30"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le second constructeur doit appeler le premier avec : this(…).",
+      "contient": "constructeur-this",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Drone\n{\n    public string Nom;\n    public int Batterie;\n\n    public Drone(string nom, int batterie)\n    {\n        Nom = nom;\n        Batterie = batterie;\n    }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Valable",
+     "Refusé ou inutile"
+    ],
+    "elements": [
+     "public Robot() { }",
+     "public void Robot() { }",
+     "public Robot(string nom) { Nom = nom; }",
+     "public robot(int x) { X = x; }",
+     "public Robot(int x, int y) { X = x; Y = y; }"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "new Capsule(3)",
+     "new Capsule(0)",
+     "Aucune",
+     "new Capsule()"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Capsule\n{\n    public int Places;\n    public Capsule(int places)\n    {\n        Places = places;\n    }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-03-e2": {
+  "titre": "L'arène : la formation",
+  "module": "poo-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Il faut un constructeur Vaisseau(string, int, int).",
+      "nom": "Vaisseau",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int",
+         "int"
+        ],
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut trois vaisseaux.",
+      "contient": "new:Vaisseau",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Vaisseau a = new Vaisseau(\"Alpha\", 1, 2);\n// Bravo et Charlie\n\n\nclass Vaisseau\n{\n    public string Nom;\n    public int X;\n    public int Y;\n\n    // le constructeur ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 7,
+     "hauteur": 4,
+     "roles": {
+      "Vaisseau": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 1,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Mine une seule fois, dans une boucle.",
+      "contient": "new:Mine",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// ta boucle ici\n\n\nclass Mine\n{\n    public int X;\n    public int Y;\n    public Mine(int x, int y)\n    {\n        X = x;\n        Y = y;\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 6,
+     "roles": {
+      "Mine": {
+       "icone": "💣"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "i": "⭕",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "i": "⭕",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "Il faut une sonde en x = 0, une en x = 4 et une en x = 6."
+     },
+     {
+      "type": "test",
+      "message": "new Sonde(8) doit donner X = 8, Y = 4 et Code = S-8.",
+      "code": "Sonde s = new Sonde(8); Console.WriteLine($\"{s.X} {s.Y} {s.Code}\");",
+      "attendu": [
+       "8 4 S-8"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Sonde a = new Sonde(0);\nSonde b = new Sonde(4);\nSonde c = new Sonde(6);\n\nclass Sonde\n{\n    public int X;\n    public int Y;\n    public string Code;\n\n    public Sonde(int x)\n    {\n        // calcule les trois attributs\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Sonde": {
+       "icone": "🛰️",
+       "nom": "Code"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 0,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Les attributs sont remplis",
+     "Un objet vide est créé en mémoire",
+     "La variable reçoit la référence",
+     "Le constructeur reçoit les valeurs"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e1": {
+  "titre": "Braquage au coffre-fort",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Cambriolage réussi : credits est encore accessible de l'extérieur !",
+      "code": "Coffre c = new Coffre(); c.credits = 999999;",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Il faut credits (privé), Deposer(int) et GetCredits().",
+      "nom": "Coffre",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "credits",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "methode",
+        "nom": "Deposer",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "GetCredits",
+        "params": [],
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après Deposer(50) et Deposer(-900), il doit rester 550.",
+      "code": "Coffre c = new Coffre(); c.Deposer(50); c.Deposer(-900); Console.WriteLine(c.GetCredits());",
+      "attendu": [
+       "550"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre();\nc.Deposer(50);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    public int credits = 500;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "refus",
+      "message": "Le code secret ne doit pas être lisible de l'extérieur : l'attribut code doit exister et être privé.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.code);",
+      "erreurs": [
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Un mauvais essai puis le bon code : il faut False, puis True.",
+      "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.Ouvrir(\"0000\")); Console.WriteLine(c.Ouvrir(\"1234\"));",
+      "attendu": [
+       "False",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Après 3 essais ratés, le coffre doit rester bloqué.",
+      "code": "Coffre c = new Coffre(\"77\"); c.Ouvrir(\"1\"); c.Ouvrir(\"2\"); c.Ouvrir(\"3\"); Console.WriteLine(c.Ouvrir(\"77\"));",
+      "attendu": [
+       "False"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Coffre c = new Coffre(\"1234\");\nConsole.WriteLine(c.Ouvrir(\"0000\"));\nConsole.WriteLine(c.Ouvrir(\"1234\"));\n\nclass Coffre\n{\n    private string code;\n    private int rates = 0;\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "public",
+     "private"
+    ],
+    "elements": [
+     "ChoisirBoisson()",
+     "l'argent dans la caisse",
+     "InsererPiece()",
+     "OuvrirLaTrappe() : méthode d'aide",
+     "le nombre de canettes restantes",
+     "AnnulerAchat()"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "public",
+     "private",
+     "protected",
+     "(rien d'écrit)"
+    ],
+    "droite": [
+     "Tout le monde",
+     "Seulement la classe elle-même",
+     "La classe et celles qui en dérivent",
+     "Privé, par défaut, pour un membre de classe"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "c.Monter();",
+     "new Cabine();",
+     "c.niveau = 3;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Cabine\n{\n    int niveau = 0;\n    public void Monter() { niveau++; }\n}\n\nCabine c = new Cabine();</code></pre>"
+   }
+  ]
+ },
+ "poo-04-e2": {
+  "titre": "Boucliers et propriétés",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Les trois propriétés n'ont pas la bonne forme.",
+      "nom": "Joueur",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Pseudo",
+        "t": "string",
+        "ecriture": "public"
+       },
+       {
+        "g": "propriete",
+        "nom": "Score",
+        "t": "int",
+        "ecriture": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Id",
+        "t": "int",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Un tricheur a pu écrire dans Score !",
+      "code": "Joueur j = new Joueur(1); j.Score = 9999;",
+      "erreurs": [
+       "CS0272",
+       "CS0200",
+       "CS0122"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le joueur n'a pas les bonnes valeurs après deux Marquer.",
+      "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
+      "attendu": [
+       "7 Nova 42"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "Joueur j = new Joueur(7);\nj.Pseudo = \"Nova\";\nj.Marquer(30);\nConsole.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");\n\nclass Joueur\n{\n    public int Id;\n    public string Pseudo;\n    public int Score;\n\n    public Joueur(int id)\n    {\n        Id = id;\n    }\n\n    public void Marquer(int points)\n    {\n        Score += points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'attribut privé energie et la propriété Energie.",
+      "nom": "Bouclier",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "energie",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 60 doit donner 60.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 60; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "60"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = 250 doit donner 100.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = 250; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "100"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Energie = -5 doit donner 0.",
+      "code": "Bouclier b = new Bouclier(); b.Energie = -5; Console.WriteLine(b.Energie);",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "Bouclier b = new Bouclier();\nb.Energie = 250;\nConsole.WriteLine(b.Energie);\n\nclass Bouclier\n{\n    private int energie = 50;\n\n    // la propriété Energie ici (tape propfull)\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Surface et EstCarre doivent être des propriétés sans set.",
+      "nom": "Rectangle",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Surface",
+        "t": "double",
+        "ecriture": "aucune"
+       },
+       {
+        "g": "propriete",
+        "nom": "EstCarre",
+        "t": "bool",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Surface et EstCarre doivent suivre les changements de taille.",
+      "code": "Rectangle r = new Rectangle(); r.Largeur = 3; r.Hauteur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\"); r.Largeur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\");",
+      "attendu": [
+       "7,5 False",
+       "6,25 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Rectangle\n{\n    public double Largeur { get; set; }\n    public double Hauteur { get; set; }\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le tir de trop doit lancer InvalidOperationException, sans changer le nombre de torpilles.",
+      "code": "Canon c = new Canon(1); c.Tirer(); try { c.Tirer(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); } Console.WriteLine(c.Torpilles);",
+      "attendu": [
+       "Plus de torpilles",
+       "0"
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme principal doit afficher le message de l'exception.",
+      "attendu": [
+       "Plus de torpilles"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise try et catch.",
+      "contient": "try",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Canon c = new Canon(2);\nfor (int i = 0; i < 3; i++) c.Tirer();\n\nclass Canon\n{\n    public int Torpilles { get; private set; }\n\n    public Canon(int torpilles)\n    {\n        Torpilles = torpilles;\n    }\n\n    public void Tirer()\n    {\n        Torpilles--;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "{ get; set; }",
+     "{ get; private set; }",
+     "{ get; }",
+     "=> Largeur * Hauteur"
+    ],
+    "droite": [
+     "Libre : lire et écrire",
+     "Le score : lu partout, changé par la classe",
+     "Le numéro de série, fixé à la naissance",
+     "Une valeur calculée"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-04-e3": {
+  "titre": "L'arène : le champ de force",
+  "module": "poo-04",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "X doit rester entre 0 et 7, Y entre 0 et 4.",
+      "code": "Robot r = new Robot(); r.X = 50; r.Y = 50; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = -3; r.Y = -3; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = 5; r.Y = 2; Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "7 4",
+       "0 0",
+       "5 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.X += 20;\nr.Y += 20;\nr.X -= 50;\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    private int x;\n    private int y;\n\n    public int X\n    {\n        get { return x; }\n        set { x = value; }\n    }\n\n    public int Y\n    {\n        get { return y; }\n        set { y = value; }\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 7,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 0,
+       "y": 4,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot commence à 75 : Subir(30) puis Subir(90) doit donner 45, puis 0.",
+      "code": "Robot r = new Robot(\"A\", 0); r.Subir(30); Console.WriteLine(r.Energie); r.Subir(90); Console.WriteLine(r.Energie);",
+      "attendu": [
+       "45",
+       "0"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Energie doit être une propriété avec private set.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "propriete",
+        "nom": "Energie",
+        "t": "int",
+        "ecriture": "private"
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le duel n'a pas la bonne fin.",
+      "attendu": [
+       "Bip gagne avec 25 %"
+      ],
+      "contient": true
+     }
+    ],
+    "points": 3,
+    "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": []
+    }
+   }
+  ]
+ },
+ "poo-05-e1": {
+  "titre": "L'agence des architectes",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Attribut",
+     "Méthode",
+     "Contrôle"
+    ],
+    "elements": [
+     "stock",
+     "insérer une pièce",
+     "jamais sous zéro",
+     "recette",
+     "choisir une boisson"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Titre, Auteur, Nom",
+     "Bibliotheque, Livre, Membre",
+     "Emprunter, Prêter, Rendre",
+     "Livre1, Livre2, Livre3"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au diagramme.",
+      "nom": "Ascenseur",
+      "membres": [
+       {
+        "g": "champ",
+        "nom": "etageMax",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "attribut",
+        "nom": "Etage",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Monter",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Descendre",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "L'ascenseur doit rester entre 0 et l'étage maximum.",
+      "code": "Ascenseur a = new Ascenseur(2); a.Descendre(); Console.WriteLine(a.Etage); a.Monter(); a.Monter(); a.Monter(); Console.WriteLine(a.Etage); a.Descendre(); Console.WriteLine(a.Etage);",
+      "attendu": [
+       "0",
+       "2",
+       "1"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Ascenseur\n{\n    \n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Ascenseur</b></div><ul class='uml-etage'><li class='private'><i>−</i> etageMax : int</li><li class='public'><i>+</i> Etage : int { get; private set; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Ascenseur(etageMax : int)</li><li class='public'><i>+</i> Monter() : void</li><li class='public'><i>+</i> Descendre() : void</li></ul></div></div>"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "−pv : int",
+     "+Soigner(n : int) : void",
+     "+EstKo() : bool",
+     "+Heros(nom : string)"
+    ],
+    "droite": [
+     "Un attribut privé",
+     "Une méthode publique qui ne renvoie rien",
+     "Une méthode qui répond par vrai ou faux",
+     "Le constructeur"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='private'><i>−</i> pv : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Soigner(n : int) : void</li><li class='public'><i>+</i> EstKo() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Conseillé",
+     "À éviter"
+    ],
+    "elements": [
+     "class Voiture",
+     "class lesVoitures",
+     "public void Demarrer()",
+     "public void truc2()",
+     "private int vitesse;",
+     "private int x1b;"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-05-e2": {
+  "titre": "Cahier des charges : le portique",
+  "module": "poo-05",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe Portique ne suit pas le cahier des charges.",
+      "nom": "Portique",
+      "membres": [
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string",
+         "int"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Passer",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Reinitialiser",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Passages",
+        "t": "int",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "Passages ne doit pas être modifiable de l'extérieur.",
+      "code": "Portique p = new Portique(\"A\", 2); p.Passages = 50;",
+      "erreurs": [
+       "CS0200",
+       "CS0272"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec une limite de 2, le comptage n'est pas correct.",
+      "code": "Portique p = new Portique(\"Hall\", 2); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passages); p.Reinitialiser(); Console.WriteLine(p.Passages); Console.WriteLine(p.Passer());",
+      "attendu": [
+       "True",
+       "True",
+       "False",
+       "2",
+       "0",
+       "True"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "// D'abord, imagine le diagramme. Puis écris la classe.\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans abonnement : 4 h coûtent 20 €, 10 h coûtent 40 €.",
+      "code": "Parking p = new Parking(); Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(10));",
+      "attendu": [
+       "20",
+       "40"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un abonnement : 4 h coûtent 17 €, 0 h coûte 0 €.",
+      "code": "Parking p = new Parking(); p.EstAbonne = true; Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(0));",
+      "attendu": [
+       "17",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Parking\n{\n    public bool EstAbonne { get; set; }\n\n    public double Facture(int heures)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire la classe",
+     "Lire le cahier des charges",
+     "Tester chaque méthode",
+     "Dessiner le diagramme",
+     "Repérer les classes, attributs et méthodes"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "// on ajoute 1 à i",
+     "// ceci est une méthode",
+     "// Coûte 2 % par km : limite donnée par le constructeur du drone",
+     "// variable"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-06-e1": {
+  "titre": "Le recensement des robots",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Une par objet",
+     "static : une pour la classe"
+    ],
+    "elements": [
+     "Le nom du robot",
+     "Le nombre total de robots fabriqués",
+     "La vie maximale autorisée pour tous",
+     "L'énergie restante",
+     "Le record du jeu",
+     "La position"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Nombre doit être static et public ; Numero ne doit pas être static.",
+      "nom": "Robot",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nombre",
+        "t": "int",
+        "stat": true,
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Numero",
+        "t": "int",
+        "stat": false,
+        "acces": "public",
+        "ecriture": "aucune"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Trois robots doivent avoir les numéros 1, 2 et 3.",
+      "code": "Robot a = new Robot(); Robot b = new Robot(); Robot c = new Robot(); Console.WriteLine($\"{a.Numero} {b.Numero} {c.Numero} {Robot.Nombre}\");",
+      "attendu": [
+       "1 2 3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot a = new Robot();\nRobot b = new Robot();\nConsole.WriteLine($\"{a.Numero} {b.Numero} {Robot.Nombre}\");\n\nclass Robot\n{\n    \n    public Robot()\n    {\n        \n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Borner doit être une méthode static publique.",
+      "nom": "Outils",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Borner",
+        "params": [
+         "int",
+         "int",
+         "int"
+        ],
+        "t": "int",
+        "acces": "public",
+        "stat": true
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Borner(150, 0, 100) doit donner 100, Borner(-8, 0, 100) doit donner 0.",
+      "code": "Console.WriteLine(Outils.Borner(150, 0, 100)); Console.WriteLine(Outils.Borner(-8, 0, 100)); Console.WriteLine(Outils.Borner(42, 0, 100));",
+      "attendu": [
+       "100",
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Console.WriteLine(Outils.Borner(150, 0, 100));\n\nstatic class Outils\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il manque un point-virgule",
+     "static est interdit dans une classe",
+     "Une méthode static n'a pas d'objet : quelle énergie ?",
+     "Energie doit être un double"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public int Energie = 100;\n    public static void Afficher()\n    {\n        Console.WriteLine(Energie);\n    }\n}</code></pre>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 30,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Jeu a = new Jeu();\nJeu b = new Jeu();\na.Marquer(10);\nb.Marquer(20);\nConsole.WriteLine(Jeu.Total);\n\nclass Jeu\n{\n    public static int Total = 0;\n    public void Marquer(int n) { Total += n; }\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-06-e2": {
+  "titre": "Le feu du spatioport",
+  "module": "poo-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut une enum Couleur avec Vert, Orange et Rouge.",
+      "nom": "Couleur",
+      "genre": "enum",
+      "valeurs": [
+       "Vert",
+       "Orange",
+       "Rouge"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Le feu doit passer par Rouge, Vert, Orange, puis recommencer.",
+      "code": "Feu f = new Feu(); for (int i = 0; i < 5; i++) { Console.Write(f.Couleur + \" \"); f.Suivant(); }",
+      "attendu": [
+       "Rouge Vert Orange Rouge Vert"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Feu f = new Feu();\nfor (int i = 0; i < 4; i++)\n{\n    Console.WriteLine(f.Couleur);\n    f.Suivant();\n}\n\n// l'énumération et la classe ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Une des quatre directions n'est pas bonne.",
+      "code": "Robot r = new Robot(); r.X = 3; r.Y = 3; r.Cap = Direction.Nord; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Ouest; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Sud; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Est; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\");",
+      "attendu": [
+       "3 2",
+       "2 2",
+       "2 3",
+       "3 3"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Robot r = new Robot();\nr.Avancer();\n// la suite du pilotage\n\n\nenum Direction { Nord, Est, Sud, Ouest }\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public Direction Cap = Direction.Est;\n\n    public void Avancer()\n    {\n        // un switch sur Cap\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 5,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Energie"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "2",
+     "Niveau.Haut",
+     "\"Haut\"",
+     "Haut"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Une faute de frappe est repérée par le compilateur",
+     "Elle s'affiche en couleur",
+     "Un texte ne peut pas être comparé",
+     "Elle accepte n'importe quelle valeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-07-e1": {
+  "titre": "Le hangar sans fin",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « 2 objets : corde, carte ».",
+      "attendu": [
+       "2 objets : corde, carte"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise Add.",
+      "contient": "appel:List.Add",
+      "min": 3,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre d'objets doit venir de Count.",
+      "contient": "Count",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "// Écris ton programme ici\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Une soute vide pèse 0 ; avec 12 et 30, il faut 42.",
+      "code": "List<Caisse> s = new List<Caisse>(); Console.WriteLine(Soute.Masse(s)); s.Add(new Caisse(12)); s.Add(new Caisse(30)); Console.WriteLine(Soute.Masse(s));",
+      "attendu": [
+       "0",
+       "42"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "List<Caisse> soute = new List<Caisse> { new Caisse(12), new Caisse(30) };\nConsole.WriteLine(Soute.Masse(soute));\n\nclass Caisse\n{\n    public int Kilos { get; }\n    public Caisse(int kilos) { Kilos = kilos; }\n}\n\nstatic class Soute\n{\n    public static int Masse(List<Caisse> soute)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec A (10), B (90) et C (40) : le plus rapide est B, C va à 40, Z n'existe pas.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"A\", 10)); f.Ajouter(new Vaisseau(\"B\", 90)); f.Ajouter(new Vaisseau(\"C\", 40)); Console.WriteLine(f.PlusRapide().Nom); Console.WriteLine(f.Trouver(\"C\").Vitesse); Console.WriteLine(f.Trouver(\"Z\") == null);",
+      "attendu": [
+       "B",
+       "40",
+       "True"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Avec un seul vaisseau à l'arrêt, c'est lui le plus rapide.",
+      "code": "Flotte f = new Flotte(); f.Ajouter(new Vaisseau(\"Seul\", 0)); Console.WriteLine(f.PlusRapide().Nom);",
+      "attendu": [
+       "Seul"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Flotte f = new Flotte();\nf.Ajouter(new Vaisseau(\"Aurora\", 40));\nf.Ajouter(new Vaisseau(\"Puce\", 90));\nConsole.WriteLine(f.PlusRapide().Nom);\n\nclass Vaisseau\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Vaisseau(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n}\n\nclass Flotte\n{\n    private List<Vaisseau> vaisseaux = new List<Vaisseau>();\n\n    // Ajouter, Trouver et PlusRapide ici\n}\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "l.Add(x)",
+     "l.RemoveAt(0)",
+     "l.Count",
+     "l[l.Count - 1]",
+     "l.Clear()"
+    ],
+    "droite": [
+     "Ajoute à la fin",
+     "Retire le premier",
+     "Le nombre d'éléments",
+     "Le dernier élément",
+     "Vide la liste"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>List&lt;Jeton&gt; l = new List&lt;Jeton&gt;();\nJeton j = new Jeton();\nl.Add(j);\nl.Add(j);\nl[0].Valeur = 5;\nConsole.WriteLine(l[1].Valeur);\n\nclass Jeton { public int Valeur; }</code></pre>"
+   }
+  ]
+ },
+ "poo-07-e2": {
+  "titre": "L'arène : l'invasion",
+  "module": "poo-07",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Utilise foreach pour les faire descendre.",
+      "contient": "foreach",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Écris new Alien une seule fois, dans une boucle.",
+      "contient": "new:Alien",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> armada = new List<Alien>();\n\n\nclass Alien\n{\n    public int X { get; private set; }\n    public int Y { get; private set; }\n    public Alien(int x, int y) { X = x; Y = y; }\n    public void Descendre(int n) { Y += n; }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Alien": {
+       "icone": "👾"
+      }
+     },
+     "decor": [
+      {
+       "x": 0,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 8,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Après le tir, il doit rester 2 aliens.",
+      "attendu": [
+       "Restants : 2"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Deux épaves côte à côte : l'une des deux a échappé au nettoyage.",
+      "code": "List<Alien> l = new List<Alien> { new Alien(0, 0), new Alien(1, 0), new Alien(2, 9), new Alien(3, 0) }; Regles.NettoyerEpaves(l); Console.WriteLine($\"{l.Count} {l[0].X}\");",
+      "attendu": [
+       "1 2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "List<Alien> l = new List<Alien> { new Alien(1, 100), new Alien(3, 40), new Alien(4, 20), new Alien(6, 70) };\nforeach (Alien a in l) a.Toucher(40);\nRegles.NettoyerEpaves(l);\n// affiche le nombre de survivants\n\n\nclass Alien\n{\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Vie { get; private set; }\n    public Alien(int x, int vie) { X = x; Vie = vie; }\n    public void Toucher(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nstatic class Regles\n{\n    public static void NettoyerEpaves(List<Alien> l)\n    {\n        // de la fin vers le début\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Remove n'existe pas",
+     "Il faut écrire l.Count()",
+     "Rien : ce code est correct",
+     "On modifie la liste pendant qu'un foreach la parcourt"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>foreach (Alien a in l)\n{\n    if (a.Vie == 0) l.Remove(a);\n}</code></pre>"
+   }
+  ]
+ },
+ "poo-08-e1": {
+  "titre": "L'équipage",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 50 litres : un voyage de 300 km est possible (il reste 20), le deuxième non.",
+      "code": "Reservoir r = new Reservoir(50); Vaisseau v = new Vaisseau(r); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres); Console.WriteLine(v.Voyager(300)); Console.WriteLine(r.Litres);",
+      "attendu": [
+       "True",
+       "20",
+       "False",
+       "20"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Le réservoir du vaisseau doit être privé.",
+      "contient": "attribut-private",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau(new Reservoir(50));\nConsole.WriteLine(v.Voyager(300));\n\nclass Reservoir\n{\n    public int Litres { get; private set; }\n    public Reservoir(int litres) { Litres = litres; }\n    public bool Consommer(int n)\n    {\n        if (n > Litres) return false;\n        Litres -= n;\n        return true;\n    }\n}\n\nclass Vaisseau\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Un robot détruit ne doit plus attaquer ; chacun utilise sa propre Force.",
+      "code": "Robot a = new Robot(\"A\", 60); Robot b = new Robot(\"B\", 25); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\"); a.Attaquer(b); b.Attaquer(a); Console.WriteLine($\"{a.Vie} {b.Vie}\");",
+      "attendu": [
+       "75 40",
+       "75 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Robot a = new Robot(\"Zed\", 60);\nRobot b = new Robot(\"Bip\", 25);\na.Attaquer(b);\nb.Attaquer(a);\na.Attaquer(b);\nConsole.WriteLine($\"{a.Nom} {a.Vie}, {b.Nom} {b.Vie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Force { get; }\n    public int Vie { get; private set; } = 100;\n    public int X { get; }\n    public int Y { get; } = 1;\n    public Robot(string nom, int force) { Nom = nom; Force = force; X = force / 10; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n\n    // Attaquer ici\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 3,
+     "roles": {
+      "Robot": {
+       "icone": "🤖",
+       "nom": "Nom",
+       "vie": "Vie"
+      }
+     },
+     "decor": []
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Sans pilote, puis avec Zoé, les deux messages doivent être corrects.",
+      "code": "Vaisseau v = new Vaisseau(); v.Saluer(); v.Pilote = new Pilote(\"Zoé\"); v.Saluer();",
+      "attendu": [
+       "Vaisseau sans pilote",
+       "Commandant de bord : Zoé"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Vaisseau v = new Vaisseau();\nv.Saluer();\n\nclass Pilote\n{\n    public string Nom { get; }\n    public Pilote(string nom) { Nom = nom; }\n}\n\nclass Vaisseau\n{\n    public Pilote Pilote { get; set; }\n\n    public void Saluer()\n    {\n        Console.WriteLine($\"Commandant de bord : {Pilote.Nom}\");\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, « a un » ou « a des »",
+     "Non"
+    ],
+    "elements": [
+     "Vaisseau et Moteur",
+     "Classe d'école et Élève",
+     "Chat et Animal",
+     "Commande et Article",
+     "Pizza et Nourriture"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le nombre 0",
+     "Un texte vide",
+     "Aucun objet au bout de la référence",
+     "Une erreur de compilation"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-08-e2": {
+  "titre": "Le marché galactique",
+  "module": "poo-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Il faut 12 fer, 1 or et 0 bois.",
+      "code": "Inventaire i = new Inventaire(); i.Ajouter(\"fer\", 5); i.Ajouter(\"or\", 1); i.Ajouter(\"fer\", 7); Console.WriteLine($\"{i.Quantite(\"fer\")} {i.Quantite(\"or\")} {i.Quantite(\"bois\")}\");",
+      "attendu": [
+       "12 1 0"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Inventaire i = new Inventaire();\ni.Ajouter(\"fer\", 5);\ni.Ajouter(\"fer\", 7);\nConsole.WriteLine(i.Quantite(\"fer\"));\n\nclass Inventaire\n{\n    private Dictionary<string, int> stock = new Dictionary<string, int>();\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 100 crédits : casque (70) oui, cape (50) non, gourde (30) oui.",
+      "code": "Marche m = new Marche(); Joueur j = new Joueur(100); Console.WriteLine(m.Vendre(j, new Article(\"casque\", 70))); Console.WriteLine(m.Vendre(j, new Article(\"cape\", 50))); Console.WriteLine(m.Vendre(j, new Article(\"gourde\", 30))); Console.WriteLine($\"{j.Credits} {j.Sac.Count} {j.Sac[1].Nom}\");",
+      "attendu": [
+       "True",
+       "False",
+       "True",
+       "0 2 gourde"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Marche m = new Marche();\nJoueur j = new Joueur(100);\nConsole.WriteLine(m.Vendre(j, new Article(\"casque\", 70)));\n\nclass Article\n{\n    public string Nom { get; }\n    public int Prix { get; }\n    public Article(string nom, int prix) { Nom = nom; Prix = prix; }\n}\n\nclass Joueur\n{\n    public int Credits { get; private set; }\n    public List<Article> Sac { get; } = new List<Article>();\n    public Joueur(int credits) { Credits = credits; }\n    public bool Payer(int prix)\n    {\n        if (prix > Credits) return false;\n        Credits -= prix;\n        return true;\n    }\n}\n\nclass Marche\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "List",
+     "Dictionary"
+    ],
+    "elements": [
+     "Les étapes d'un voyage, dans l'ordre",
+     "Retrouver un élève par son matricule",
+     "La file d'attente du manège",
+     "Le prix de chaque boisson, par son nom"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "a appelle Subir sur b",
+     "On revient dans Attaquer, puis dans le programme principal",
+     "Le programme principal appelle Attaquer sur a",
+     "La vie de b baisse"
+    ],
+    "ordre": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-09-e1": {
+  "titre": "Brigade anti-bogues",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Deux bonus doivent donner 20 points.",
+      "code": "Score s = new Score(); s.Bonus(); s.Bonus(); Console.WriteLine(s.Points);",
+      "attendu": [
+       "20"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Score s = new Score();\ns.Bonus();\ns.Bonus();\nConsole.WriteLine(s.Points);\n\nclass Score\n{\n    public int Points { get; private set; }\n\n    public void Bonus()\n    {\n        int Points = 0;\n        Points += 10;\n        this.Points = Points;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut « Salon 10, cuisine 50 ».",
+      "attendu": [
+       "Salon 10, cuisine 50"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux objets.",
+      "contient": "new:Enceinte",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "Enceinte salon = new Enceinte();\nEnceinte cuisine = salon;\nsalon.Volume = 10;\nConsole.WriteLine($\"Salon {salon.Volume}, cuisine {cuisine.Volume}\");\n\nclass Enceinte\n{\n    public int Volume { get; set; } = 50;\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Avec 20 et 31 ans, la moyenne est 25,5.",
+      "code": "Equipage e = new Equipage(); e.Ajouter(20); e.Ajouter(31); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "25,5"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Sans membre, la moyenne doit être 0.",
+      "code": "Equipage e = new Equipage(); Console.WriteLine(e.Moyenne());",
+      "attendu": [
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Equipage e = new Equipage();\ne.Ajouter(20);\ne.Ajouter(31);\nConsole.WriteLine(e.Moyenne());\n\nclass Equipage\n{\n    private List<int> ages;\n\n    public void Ajouter(int age)\n    {\n        ages.Add(age);\n    }\n\n    public double Moyenne()\n    {\n        int total = 0;\n        foreach (int a in ages) total += a;\n        return total / ages.Count;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Compilation",
+     "Exécution",
+     "Logique"
+    ],
+    "elements": [
+     "Il manque un point-virgule",
+     "NullReferenceException",
+     "La moyenne affichée est fausse",
+     "c.code est privé (CS0122)",
+     "Le dernier élève est toujours oublié"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "poo-09-e2": {
+  "titre": "Le banc d'essai",
+  "module": "poo-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "5",
+     "6",
+     "18",
+     "-3"
+    ],
+    "droite": [
+     "0 €",
+     "5 €",
+     "9 €",
+     "refusé"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "7, 8, 9 et 10",
+     "5, 6, 17 et 18",
+     "30, 40, 50 et 60",
+     "Un seul : 12"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Écris au moins quatre appels à Verifier.",
+      "contient": "appel:Verifier",
+      "min": 4
+     },
+     {
+      "type": "test",
+      "message": "Un retrait négatif augmente encore le solde, ou le retrait complet est refusé.",
+      "code": "Compte c = new Compte(50); Console.WriteLine(c.Retirer(-10)); Console.WriteLine(c.Solde); Console.WriteLine(c.Retirer(50)); Console.WriteLine(c.Solde);",
+      "attendu": [
+       "False",
+       "50",
+       "True",
+       "0"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "static void Verifier(string nom, bool ok)\n{\n    Console.WriteLine((ok ? \"✅ \" : \"❌ \") + nom);\n}\n\nCompte c = new Compte(50);\nVerifier(\"retrait normal\", c.Retirer(20) && c.Solde == 30);\n// tes tests ici\n\n\nclass Compte\n{\n    public int Solde { get; private set; }\n    public Compte(int solde) { Solde = solde; }\n\n    public bool Retirer(int montant)\n    {\n        if (montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Le comportement a changé : compare avec la version de départ.",
+      "code": "Jauge j = new Jauge(); j.Soigner(30); Console.WriteLine(j.Niveau); j.Soigner(500); Console.WriteLine(j.Niveau); j.Blesser(40); Console.WriteLine(j.Niveau); j.Blesser(999); Console.WriteLine(j.Niveau); j.Fixer(-4); Console.WriteLine(j.Niveau); j.Fixer(70); Console.WriteLine(j.Niveau);",
+      "attendu": [
+       "80",
+       "100",
+       "60",
+       "0",
+       "0",
+       "70"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Math.Min ne doit être écrit qu'une seule fois.",
+      "contient": "appel:Math.Min",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 2,
+    "depart": "class Jauge\n{\n    private int niveau = 50;\n    public int Niveau { get { return niveau; } }\n\n    public void Soigner(int n)\n    {\n        niveau += n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Blesser(int n)\n    {\n        niveau -= n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n\n    public void Fixer(int n)\n    {\n        niveau = n;\n        niveau = Math.Max(0, Math.Min(100, niveau));\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Avancer pas à pas et comparer avec l'attendu",
+     "Relancer TOUS les tests",
+     "Reproduire le problème avec le plus petit cas",
+     "Corriger",
+     "Trouver la première valeur fausse"
+    ],
+    "ordre": [
+     2,
+     0,
+     4,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-10-e1": {
+  "titre": "L'arcade : pierre, feuille, laser",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "Égalité, ou victoire du premier joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Feuille)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Pierre));",
+      "attendu": [
+       "0",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Victoire du second joueur : un cas est faux.",
+      "code": "Console.WriteLine(Arbitre.Gagnant(Coup.Laser, Coup.Pierre)); Console.WriteLine(Arbitre.Gagnant(Coup.Feuille, Coup.Laser)); Console.WriteLine(Arbitre.Gagnant(Coup.Pierre, Coup.Feuille));",
+      "attendu": [
+       "2",
+       "2",
+       "2"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "enum Coup { Pierre, Feuille, Laser }\n\nstatic class Arbitre\n{\n    public static int Gagnant(Coup a, Coup b)\n    {\n        return 0;\n    }\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "En 3 manches, la partie s'arrête à 2 points gagnants.",
+      "code": "Partie p = new Partie(3); p.Marquer(1); Console.WriteLine(p.EstFinie()); p.Marquer(2); p.Marquer(1); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\"); p.Marquer(2); Console.WriteLine(p.Score());",
+      "attendu": [
+       "False",
+       "2 - 1 True",
+       "2 - 1"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "En 5 manches, il faut 3 points.",
+      "code": "Partie p = new Partie(5); p.Marquer(2); p.Marquer(2); Console.WriteLine(p.EstFinie()); p.Marquer(2); Console.WriteLine($\"{p.Score()} {p.EstFinie()}\");",
+      "attendu": [
+       "False",
+       "0 - 3 True"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "class Partie\n{\n\n}\n",
+    "objets": true
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 0-2, 1-1 puis 1-0, le joueur 1 doit gagner 2 - 0 (une égalité au milieu).",
+      "attendu": [
+       "1 - 0",
+       "1 - 0",
+       "2 - 0",
+       "Joueur 1 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "0",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 2-0, 2-1 puis 0-1, le joueur 2 doit gagner 2 à 1.",
+      "attendu": [
+       "0 - 1",
+       "1 - 1",
+       "1 - 2",
+       "Joueur 2 gagne !"
+      ],
+      "scenario": {
+       "entrees": [
+        "2",
+        "0",
+        "2",
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "// Lis un coup : Coup x = (Coup)int.Parse(Console.ReadLine());\n\n\nenum Coup { Pierre, Feuille, Laser }\n\n// reprends tes classes Arbitre et Partie ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour pouvoir servir aussi dans un jeu à fenêtres",
+     "Parce qu'une méthode static ne peut pas afficher",
+     "Pour aller plus vite",
+     "Parce que Console est privé"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "poo-10-e2": {
+  "titre": "Projet : le donjon stellaire",
+  "module": "poo-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "La classe ne correspond pas au plan.",
+      "nom": "Heros",
+      "membres": [
+       {
+        "g": "attribut",
+        "nom": "Nom",
+        "t": "string",
+        "acces": "public"
+       },
+       {
+        "g": "attribut",
+        "nom": "Vie",
+        "t": "int",
+        "acces": "public",
+        "ecriture": "private"
+       },
+       {
+        "g": "champ",
+        "nom": "potions",
+        "t": "int",
+        "acces": "private"
+       },
+       {
+        "g": "constructeur",
+        "nom": "",
+        "params": [
+         "string"
+        ],
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "Subir",
+        "params": [
+         "int"
+        ],
+        "t": "void",
+        "acces": "public"
+       },
+       {
+        "g": "methode",
+        "nom": "BoirePotion",
+        "params": [],
+        "t": "bool",
+        "acces": "public"
+       }
+      ]
+     },
+     {
+      "type": "test",
+      "message": "La vie doit rester entre 0 et 100, et une potion rend 30.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(50); Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie); h.BoirePotion(); Console.WriteLine(h.Vie); h.Subir(500); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "80",
+       "100",
+       "0"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Il n'y a que trois potions.",
+      "code": "Heros h = new Heros(\"Nova\"); h.Subir(99); for (int i = 0; i < 4; i++) Console.WriteLine(h.BoirePotion()); Console.WriteLine(h.Vie);",
+      "attendu": [
+       "True",
+       "True",
+       "True",
+       "False",
+       "91"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Heros\n{\n\n}\n",
+    "objets": true,
+    "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Heros</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li><li class='public'><i>+</i> Vie : int { get; private set; }</li><li class='private'><i>−</i> potions : int</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Heros(nom : string)</li><li class='public'><i>+</i> Subir(degats : int) : void</li><li class='public'><i>+</i> BoirePotion() : bool</li></ul></div></div>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "test",
+      "message": "Viser doit marcher dans les quatre directions.",
+      "code": "Heros h = new Heros(); h.Viser(4, 2); Console.WriteLine($\"{h.X} {h.Y}\"); h.Viser(1, 0); Console.WriteLine($\"{h.X} {h.Y}\");",
+      "attendu": [
+       "4 2",
+       "1 0"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while dans Viser.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Heros h = new Heros();\nh.Viser(2, 0);\n// la suite du trajet\n\n\nclass Heros\n{\n    public string Nom = \"Nova\";\n    public int X { get; private set; }\n    public int Y { get; private set; }\n\n    public void Viser(int x, int y)\n    {\n        while (X < x) X++;\n        // il manque trois directions\n    }\n}\n",
+    "objets": true,
+    "arene": {
+     "largeur": 9,
+     "hauteur": 5,
+     "roles": {
+      "Heros": {
+       "icone": "🧑‍🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 4,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 6,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 3,
+       "i": "🔥",
+       "r": "mur"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 1,
+       "i": "🪙",
+       "r": "cristal"
+      },
+      {
+       "x": 8,
+       "y": 4,
+       "i": "🚪",
+       "r": "but"
+      }
+     ],
+     "rythme": 130
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "test",
+      "message": "L'ordre d'un tour, ou le choix des monstres vivants, n'est pas correct.",
+      "code": "Jeu j = new Jeu(); j.Monstres.Add(new Monstre(40, 5)); j.Monstres.Add(new Monstre(60, 10)); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[0].Vie} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine($\"{j.VieHeros} {j.Monstres[1].Vie}\"); j.Tour(); Console.WriteLine(j.VieHeros);",
+      "attendu": [
+       "85 0 60",
+       "75 20",
+       "65 0",
+       "65"
+      ]
+     }
+    ],
+    "points": 1,
+    "depart": "Jeu j = new Jeu();\nj.Monstres.Add(new Monstre(40, 5));\nj.Monstres.Add(new Monstre(60, 10));\nfor (int t = 1; t <= 3; t++)\n{\n    j.Tour();\n    Console.WriteLine($\"Tour {t} : {j.VieHeros} PV\");\n}\n\nclass Monstre\n{\n    public int Vie { get; private set; }\n    public int Force { get; }\n    public Monstre(int vie, int force) { Vie = vie; Force = force; }\n    public void Subir(int d) { Vie = Math.Max(0, Vie - d); }\n}\n\nclass Jeu\n{\n    public int VieHeros { get; private set; } = 100;\n    public List<Monstre> Monstres { get; } = new List<Monstre>();\n\n    public void Tour()\n    {\n        // les monstres attaquent, puis le héros\n    }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e1": {
+  "titre": "La famille des robots",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Foreur doit hériter de Robot et avoir Forer().",
+      "nom": "Foreur",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Forer",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "test",
+      "message": "Après deux forages, il doit rester 40 d'énergie.",
+      "code": "Foreur f = new Foreur(\"Dig\"); f.Forer(); f.Forer(); Console.WriteLine($\"{f.Nom} {f.Energie}\");",
+      "attendu": [
+       "Dig 40"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "Foreur f = new Foreur(\"Dig\");\nf.Forer();\nConsole.WriteLine($\"{f.Nom} {f.Energie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Energie { get; protected set; } = 100;\n    public Robot(string nom) { Nom = nom; }\n}\n\n// class Foreur ici\n",
+    "objets": true
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Héritage (est un)",
+     "Composition (a un)"
+    ],
+    "elements": [
+     "Voiture et Véhicule",
+     "Voiture et Volant",
+     "Dragon et Monstre",
+     "École et Local",
+     "Triangle et Figure",
+     "Joueur et Inventaire"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Moto doit hériter de Vehicule.",
+      "nom": "Moto",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "classe",
+      "message": "Bus doit hériter de Vehicule.",
+      "nom": "Bus",
+      "parent": "Vehicule"
+     },
+     {
+      "type": "test",
+      "message": "Les deux véhicules doivent garder le même comportement.",
+      "code": "Moto m = new Moto(\"Zip\", 90); Bus b = new Bus(\"Léo\", 50, 80); Console.WriteLine(m.Decrire()); Console.WriteLine(b.Decrire()); Console.WriteLine($\"{m.Cabrer()} {b.Places}\");",
+      "attendu": [
+       "Zip : 90 km/h",
+       "Léo : 50 km/h",
+       "Wheeling ! 80"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "class Moto\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Moto(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n    public string Cabrer() { return \"Wheeling !\"; }\n}\n\nclass Bus\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public int Places { get; }\n    public Bus(string nom, int vitesse, int places) { Nom = nom; Vitesse = vitesse; Places = places; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n}\n",
+    "objets": true
+   }
+  ]
+ },
+ "poo-11-e2": {
+  "titre": "L'arène : l'évolution",
+  "module": "poo-11",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "classe",
+      "message": "Fusee doit hériter de Robot et avoir Bondir().",
+      "nom": "Fusee",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Bondir",
+        "params": [],
+        "t": "void",
+        "acces": "public"
+       }
+      ],
+      "parent": "Robot"
+     },
+     {
+      "type": "structure",
+      "message": "Une seule fusée.",
+      "contient": "new:Fusee",
+      "min": 1,
+      "max": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "Fusee f = new Fusee();\nf.Bondir();\n\n\nclass Robot\n{\n    public string Nom = \"F1\";\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public void Droite() { X++; }\n    public void Bas() { Y++; }\n}\n\n// class Fusee ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Robot": {
+       "icone": "🚀",
+       "nom": "Nom"
+      }
+     },
+     "decor": [
+      {
+       "x": 2,
+       "y": 0,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "i": "💎",
+       "r": "cristal"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "i": "☄️",
+       "r": "mur"
+      },
+      {
+       "x": 7,
+       "y": 2,
+       "i": "🏁",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "f.Forer();",
+     "f.Parler();",
+     "f.energie = 5;",
+     "Aucune"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;\n    public void Parler() { Console.WriteLine(\"Bip\"); }\n}\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}\n\nForeur f = new Foreur();</code></pre>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Terminé",
+     "Animal",
+     "Alien"
+    ],
+    "ordre": [
+     1,
+     2,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>new Alien();\nConsole.WriteLine(\"Terminé\");\n\nclass Animal { public Animal() { Console.WriteLine(\"Animal\"); } }\nclass Alien : Animal { public Alien() { Console.WriteLine(\"Alien\"); } }</code></pre>"
+   }
+  ]
+ },
+ "poo-12-e1": {
+  "titre": "Le bestiaire",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Baleine doit hériter d'Animal.",
+      "nom": "Baleine",
+      "parent": "Animal"
+     },
+     {
+      "type": "classe",
+      "message": "Perroquet doit hériter d'Animal.",
+      "nom": "Perroquet",
+      "parent": "Animal"
+     },
+     {
+      "type": "test",
+      "message": "Chaque animal doit pousser son propre cri, même rangé dans une List<Animal>.",
+      "code": "List<Animal> l = new List<Animal> { new Perroquet(), new Animal(), new Baleine() }; foreach (Animal a in l) Console.WriteLine(a.Cri());",
+      "attendu": [
+       "Coco",
+       "...",
+       "Ouuuh"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise override.",
+      "contient": "override",
+      "min": 2,
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "List<Animal> zoo = new List<Animal> { new Baleine(), new Perroquet() };\nforeach (Animal a in zoo) Console.WriteLine(a.Cri());\n\nclass Animal\n{\n    public virtual string Cri() { return \"...\"; }\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Figure doit être abstraite.",
+      "nom": "Figure",
+      "abstraite": true
+     },
+     {
+      "type": "test",
+      "message": "Un rectangle 3 × 2 a une aire de 6, un disque de rayon 1 une aire de 3,14.",
+      "code": "List<Figure> l = new List<Figure> { new Rectangle(3, 2), new Disque(1) }; foreach (Figure f in l) Console.WriteLine($\"{f.Aire():F2}\");",
+      "attendu": [
+       "6,00",
+       "3,14"
+      ]
+     },
+     {
+      "type": "refus",
+      "message": "On ne doit pas pouvoir créer une figure tout court.",
+      "code": "Figure f = new Figure();",
+      "erreurs": [
+       "CS0144"
+      ]
+     }
+    ],
+    "points": 3,
+    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "objets": true
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "virtual",
+     "override",
+     "abstract",
+     "interface",
+     "is"
+    ],
+    "droite": [
+     "« Tu peux me remplacer »",
+     "« Je remplace »",
+     "« Tu dois m'écrire »",
+     "Un contrat à respecter",
+     "Teste le vrai type"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "poo-12-e2": {
+  "titre": "L'arène : la ménagerie",
+  "module": "poo-12",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "arene",
+      "message": "La mission n'est pas accomplie."
+     },
+     {
+      "type": "structure",
+      "message": "Chaque classe remplace Bouger avec override.",
+      "contient": "override",
+      "min": 3,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "List<Alien> l = new List<Alien> { new Marcheur(0, 0), new Plongeur(5, 0), new Fonceur(0, 2) };\nfor (int t = 0; t < 3; t++)\n{\n    foreach (Alien a in l) a.Bouger();\n}\n\nabstract class Alien\n{\n    public int X { get; protected set; }\n    public int Y { get; protected set; }\n    public string Icone { get; protected set; } = \"👾\";\n    public Alien(int x, int y) { X = x; Y = y; }\n    public abstract void Bouger();\n}\n\n// Marcheur, Plongeur et Fonceur ici\n",
+    "objets": true,
+    "arene": {
+     "largeur": 8,
+     "hauteur": 4,
+     "roles": {
+      "Alien": {
+       "icone": "👾",
+       "symbole": "Icone"
+      }
+     },
+     "decor": [
+      {
+       "x": 3,
+       "y": 0,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "i": "🎯",
+       "r": "but"
+      },
+      {
+       "x": 6,
+       "y": 2,
+       "i": "🎯",
+       "r": "but"
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "classe",
+      "message": "Il faut l'interface ICibler.",
+      "nom": "ICibler",
+      "genre": "interface"
+     },
+     {
+      "type": "classe",
+      "message": "Drone doit respecter ICibler.",
+      "nom": "Drone",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "classe",
+      "message": "Tourelle doit respecter ICibler.",
+      "nom": "Tourelle",
+      "interfaces": [
+       "ICibler"
+      ]
+     },
+     {
+      "type": "test",
+      "message": "Toucher ne répond pas correctement.",
+      "code": "List<ICibler> l = new List<ICibler> { new Drone(2, 3), new Tourelle(4) }; foreach (ICibler c in l) Console.WriteLine($\"{c.Toucher(2, 3)} {c.Toucher(4, 0)} {c.Toucher(2, 0)}\");",
+      "attendu": [
+       "True False False",
+       "False True False"
+      ]
+     }
+    ],
+    "points": 4,
+    "depart": "interface ICibler\n{\n\n}\n\n// Drone(int x, int y) et Tourelle(int x) ici\n",
+    "objets": true
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Bip",
+     "...",
+     "Rien",
+     "Une erreur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>Animal a = new Robochat();\nConsole.WriteLine(a.Cri());\n\nclass Animal { public virtual string Cri() { return \"...\"; } }\nclass Robochat : Animal { public override string Cri() { return \"Bip\"; } }</code></pre>"
+   }
+  ]
+ },
+ "uni-01-e1": {
+  "titre": "Choisir sa piste",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "2D (à plat)",
+     "2D isométrique",
+     "3D"
+    ],
+    "elements": [
+     "Sauter de banc en banc, vu de côté",
+     "Visiter la bibliothèque à la première personne",
+     "Organiser la cantine, vue de trois quarts en images",
+     "Entrer dans une salle et regarder sous les tables",
+     "Un couloir vu exactement d'en haut",
+     "Poser des meubles sur des cases en losange"
+    ],
+    "solution": [
+     0,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Chacun garde la sienne, ça ne change rien",
+     "Tout le monde installe exactement la même version",
+     "On envoie le projet en photo"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Universal 3D",
+     "Un modèle spécial « isométrique »",
+     "Universal 2D"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Dans un dossier du disque de l'ordinateur",
+     "Dans un dossier synchronisé avec le cloud",
+     "Directement sur une vieille clé USB"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur New project",
+     "Créer les dossiers Scenes, Scripts, Images…",
+     "Installer Unity Hub",
+     "Choisir le modèle 2D ou 3D",
+     "Ajouter une version LTS de l'éditeur"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-01-e2": {
+  "titre": "Premiers pas dans l'éditeur",
+  "module": "uni-01",
+  "taches": [
+   {
+    "id": "a",
+    "type": "etiqueter",
+    "schema": "medias/editeur-muet.svg",
+    "zones": [
+     {
+      "id": "h",
+      "x": 10,
+      "y": 40
+     },
+     {
+      "id": "s",
+      "x": 47,
+      "y": 32
+     },
+     {
+      "id": "i",
+      "x": 86,
+      "y": 14.5
+     },
+     {
+      "id": "p",
+      "x": 21,
+      "y": 91
+     },
+     {
+      "id": "c",
+      "x": 62,
+      "y": 90
+     }
+    ],
+    "etiquettes": [
+     "Hierarchy",
+     "Scene",
+     "Inspector",
+     "Project",
+     "Console"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Les réglages sont enregistrés",
+     "Les réglages sont perdus",
+     "L'éditeur demande quoi faire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "GameObject",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "L'objet doit s'appeler Joueur.",
+      "nom": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit porter le tag Player.",
+      "objet": "Joueur",
+      "prop": "tag",
+      "val": "Player"
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit être en X = −4.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Joueur doit rester posé sur le sol (Y = 0,5).",
+      "objet": "Joueur",
+      "prop": "y",
+      "val": 0.5
+     }
+    ],
+    "points": 4
+   }
+  ]
+ },
+ "uni-02-e1": {
+  "titre": "Meubler le couloir",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.4,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Il faut un objet vide nommé Casiers.",
+      "nom": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 1 doit être un enfant de Casiers.",
+      "nom": "Casier 1",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 2 doit être un enfant de Casiers.",
+      "nom": "Casier 2",
+      "parent": "Casiers"
+     },
+     {
+      "type": "objet",
+      "message": "Casier 3 doit être un enfant de Casiers.",
+      "nom": "Casier 3",
+      "parent": "Casiers"
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en X = 5.",
+      "objet": "Porte",
+      "prop": "x",
+      "val": 5
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit être en Y = 1.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Porte doit avoir Scale Y = 2.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2
+     },
+     {
+      "type": "regle",
+      "message": "Ne déplace pas le Joueur.",
+      "objet": "Joueur",
+      "prop": "x",
+      "val": -5,
+      "garde": true
+     }
+    ],
+    "points": 7
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Ils restent sur place",
+     "Ils se déplacent aussi de 3",
+     "Ils disparaissent"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "uni-02-e2": {
+  "titre": "Composants et prefabs",
+  "module": "uni-02",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "Transform",
+     "Sprite Renderer",
+     "Collider",
+     "Rigidbody",
+     "Audio Source"
+    ],
+    "droite": [
+     "Position, rotation, taille",
+     "Dessine une image 2D",
+     "Forme solide de l'objet",
+     "Vitesse et gravité",
+     "Joue un son"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Table",
+       "tag": "Untagged",
+       "pos": [
+        -4,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "La Table doit exister en prefab (Project › Prefabs).",
+      "nom": "Table",
+      "prefab": true
+     },
+     {
+      "type": "composant",
+      "message": "Le prefab doit garder son Box Collider 2D.",
+      "objet": "Table",
+      "prefab": true,
+      "comp": "BoxCollider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Il faut au moins 3 tables dans la scène.",
+      "scenario": {
+       "duree": 0.1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "compte": "Table",
+        "min": 3
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Seulement la première",
+     "Toutes les tables nées de ce prefab",
+     "Aucune : il faut les refaire"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Remettre la caméra en Z = −10",
+     "Agrandir les images",
+     "Réinstaller l'éditeur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e1": {
+  "titre": "Le script qui ne compile pas",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "ordonner",
+    "elements": [
+     "Update",
+     "Awake",
+     "LateUpdate",
+     "Start"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "b",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "h",
+       "nom": "HautParleur",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bulle",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Accueil": "using UnityEngine;\n\npublic class Accueil : MonoBehaviour\n{\n    [SerializeField] private float volume = 0.5;\n\n    void start()\n    {\n        Debug.log(\"Bienvenue à l'école !\");\n        Debug.Log($\"Volume : {volume}\")\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "composant",
+      "message": "Pose le script Accueil sur HautParleur (Add Component).",
+      "objet": "HautParleur",
+      "comp": "Script:Accueil"
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Bienvenue à l'école ! ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Bienvenue à l'école !",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La Console doit afficher « Volume : … ».",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Volume : "
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le script est cassé",
+     "L'Inspector affiche toujours 4, et c'est lui qui gagne",
+     "Il faut redémarrer l'ordinateur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Rien, c'est pareil",
+     "Donner exactement le même nom aux deux",
+     "Effacer la classe"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-03-e2": {
+  "titre": "Le chariot du concierge",
+  "module": "uni-03",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Chariot",
+       "tag": "Untagged",
+       "pos": [
+        -6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "table",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "Script",
+         "nom": "Chariot",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        6,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Chariot": "using UnityEngine;\n\npublic class Chariot : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 0.04f;\n\n    void Update()\n    {\n        transform.Translate(Vector3.right * vitesse);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "fps",
+      "message": "Le chariot doit avancer pareil à 25 et à 100 images par seconde.",
+      "scenario": {
+       "duree": 2
+      },
+      "objet": "Chariot",
+      "prop": "x"
+     },
+     {
+      "type": "joue",
+      "message": "En 2 secondes, le chariot doit avancer de 6 unités.",
+      "scenario": {
+       "duree": 2,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Chariot",
+        "prop": "x",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit rester réglable dans l'Inspector et valoir 3.",
+      "objet": "Chariot",
+      "script": "Chariot",
+      "champ": "vitesse",
+      "val": 3
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 20,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 6,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "L'objet monte à 2",
+     "Une erreur : on change le vecteur entier avec new Vector3(…)",
+     "L'objet tourne"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e1": {
+  "titre": "Le mur traversé",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Rigidbody2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m",
+       "nom": "Mur",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "joue",
+      "message": "Sans toucher au clavier, le Joueur doit rester sur place (regarde Gravity Scale).",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": -0.1,
+        "max": 0.1
+       }
+      ]
+     },
+     {
+      "type": "composant",
+      "message": "Le Joueur a besoin d'un collider 2D.",
+      "objet": "Joueur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "composant",
+      "message": "Le Mur a besoin d'un collider 2D.",
+      "objet": "Mur",
+      "comp": "Collider2D"
+     },
+     {
+      "type": "joue",
+      "message": "Le Mur doit arrêter le Joueur.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 0.7
+       }
+      ]
+     },
+     {
+      "type": "regle",
+      "message": "Le Mur ne doit pas bouger.",
+      "objet": "Mur",
+      "prop": "x",
+      "val": 1,
+      "garde": true
+     }
+    ],
+    "points": 4
+   },
+   {
+    "id": "b",
+    "type": "classer",
+    "categories": [
+     "Solide",
+     "Zone fantôme"
+    ],
+    "elements": [
+     "Un mur",
+     "Une clé à ramasser",
+     "La zone « Appuie sur E » devant un casier",
+     "Un banc",
+     "La ligne d'arrivée",
+     "Une porte fermée"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La clé est ramassée",
+     "Rien du tout",
+     "Une erreur rouge s'affiche"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-04-e2": {
+  "titre": "La clé et la porte",
+  "module": "uni-04",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "SacADos": "using UnityEngine;\n\npublic class SacADos : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Si l'autre objet porte le tag \"Cle\" :\n        //   - détruis-le\n        //   - cache la porte\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le collider de la Cle doit être un déclencheur (Is Trigger).",
+      "objet": "Cle",
+      "prop": "BoxCollider2D.declencheur",
+      "val": true
+     },
+     {
+      "type": "regle",
+      "message": "La Cle doit porter le tag Cle.",
+      "objet": "Cle",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Sur le Joueur, la case Porte de SacADos doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "SacADos",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la clé, elle doit disparaître.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Avec la clé, le Joueur doit pouvoir passer la porte.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 2.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé (on passe à côté), la porte doit rester fermée.",
+      "scenario": {
+       "duree": 5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.42
+        },
+        {
+         "t": "droite",
+         "de": 0.45,
+         "a": 1.6
+        },
+        {
+         "t": "bas",
+         "de": 1.65,
+         "a": 2.05
+        },
+        {
+         "t": "droite",
+         "de": 2.1,
+         "a": 5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "max": 1.2
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "IsPressed()",
+     "WasPressedThisFrame()",
+     "ReadValue<Vector2>()"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "InputSystem.actions.FindAction(\"Move\") puis ReadValue<Vector2>().x",
+     "Input.GetAxis(\"Move\")",
+     "transform.position.x"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e1": {
+  "titre": "Vue de dessus : le couloir",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mh",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mb",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "c",
+       "nom": "Casiers",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.5,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "casier",
+         "couleur": "#60a5fa"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        // 1. Lis la direction demandée (un Vector2)\n        // 2. Donne au Rigidbody une vitesse : direction * vitesse\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur a besoin d'un Rigidbody 2D avec Gravity Scale = 0.",
+      "objet": "Joueur",
+      "prop": "Rigidbody2D.gravite",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : le Joueur doit avancer vers la droite.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1,
+        "max": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : le Joueur doit monter.",
+      "scenario": {
+       "duree": 1,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand on lâche tout, le Joueur doit s'arrêter.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -3,
+        "max": -2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les murs doivent arrêter le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 2,
+        "max": 2.6
+       }
+      ]
+     },
+     {
+      "type": "champ",
+      "message": "Vitesse doit valoir 5.",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "val": 5
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Filter Mode : Point (no filter)",
+     "Order in Layer",
+     "Gravity Scale"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "nombre",
+    "attendu": 32,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Donner au joueur un Order in Layer plus grand que celui du sol",
+     "Déplacer le joueur vers le haut",
+     "Supprimer le sol"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e2": {
+  "titre": "Vue de côté : les bancs",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        2,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b0",
+       "nom": "Banc 1",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b1",
+       "nom": "Banc 2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D"
+        },
+        {
+         "t": "Script",
+         "nom": "Saut",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Saut": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Saut : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n    [SerializeField] private float forceSaut = 7f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n    private InputAction sauter;\n    private int solsTouches = 0;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n        sauter = InputSystem.actions.FindAction(\"Jump\");\n    }\n\n    void Update()\n    {\n        float x = bouger.ReadValue<Vector2>().x;\n        rb.linearVelocity = new Vector2(x * vitesse, 0f);\n\n        if (solsTouches > 0 && sauter.WasPressedThisFrame())\n        {\n            // Garde la vitesse horizontale et mets forceSaut en vertical\n        }\n    }\n\n    void OnCollisionEnter2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches++;\n    }\n\n    void OnCollisionExit2D(Collision2D choc)\n    {\n        if (choc.gameObject.CompareTag(\"Sol\")) solsTouches--;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Sol doit porter le tag Sol.",
+      "objet": "Sol",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 1 doit porter le tag Sol.",
+      "objet": "Banc 1",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "regle",
+      "message": "Banc 2 doit porter le tag Sol.",
+      "objet": "Banc 2",
+      "prop": "tag",
+      "val": "Sol"
+     },
+     {
+      "type": "joue",
+      "message": "Espace : l'élève doit décoller.",
+      "scenario": {
+       "duree": 1.1,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.5
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après le saut, il doit retomber sur le sol.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.4,
+        "max": 0.7
+       },
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -5.2,
+        "max": -4.8
+       },
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Espace deux fois de suite : pas de second saut en plein air.",
+      "scenario": {
+       "duree": 1.3,
+       "touches": [
+        {
+         "t": "espace",
+         "de": 0.3,
+         "a": 0.4
+        },
+        {
+         "t": "espace",
+         "de": 0.8,
+         "a": 0.9
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "max": 3.2
+       }
+      ],
+      "garde": true
+     },
+     {
+      "type": "joue",
+      "message": "Depuis le sol, il doit pouvoir monter sur Banc 1.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.95
+        },
+        {
+         "t": "espace",
+         "de": 0.4,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 1.6,
+        "max": 2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour jouer un son",
+     "Pour ne pas sauter en plein vol",
+     "Pour aller plus vite"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-05-e3": {
+  "titre": "La caméra et le surveillant",
+  "module": "uni-05",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -5,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        24,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sv",
+       "nom": "Surveillant",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "gardien",
+         "couleur": "#334155"
+        },
+        {
+         "t": "Script",
+         "nom": "Patrouille2D",
+         "champs": {
+          "points": [],
+          "vitesse": 3
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pa",
+       "nom": "PointA",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      },
+      {
+       "id": "pb",
+       "nom": "PointB",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "CameraSuivi": "using UnityEngine;\n\npublic class CameraSuivi : MonoBehaviour\n{\n    [SerializeField] private Transform cible;\n\n    void LateUpdate()\n    {\n        // La caméra se place sur la cible… mais garde son propre z\n        transform.position = cible.position;\n    }\n}\n",
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Patrouille2D": "using UnityEngine;\n\n// PISTES 2D et ISO : un surveillant va d'un point à l'autre, sans fin.\n// Crée des objets vides (PointA, PointB…) et glisse-les dans la liste Points.\npublic class Patrouille2D : MonoBehaviour\n{\n    [SerializeField] private Transform[] points;\n    [SerializeField] private float vitesse = 2f;\n\n    private int numero = 0;\n\n    void Update()\n    {\n        if (points.Length == 0) return;\n\n        Vector3 but = points[numero].position;\n        transform.position = Vector3.MoveTowards(transform.position, but, vitesse * Time.deltaTime);\n\n        if (Vector3.Distance(transform.position, but) < 0.05f)\n        {\n            numero++;\n            if (numero >= points.Length) numero = 0;\n        }\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Cible de CameraSuivi doit être reliée au Joueur.",
+      "objet": "Main Camera",
+      "script": "CameraSuivi",
+      "champ": "cible",
+      "vers": "Joueur"
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit suivre le Joueur.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "La caméra doit garder z = −10.",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Main Camera",
+        "prop": "z",
+        "val": -10
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "min": 0
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le Surveillant doit aller jusqu'à PointB…",
+      "scenario": {
+       "duree": 1.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "min": 3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "… puis revenir vers PointA.",
+      "scenario": {
+       "duree": 2.4,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Surveillant",
+        "prop": "x",
+        "max": 1.5
+       },
+       {
+        "objet": "PointB",
+        "prop": "x",
+        "val": 4
+       },
+       {
+        "objet": "Main Camera",
+        "prop": "x",
+        "max": -4.5
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle bouge après le joueur",
+     "Pour aller moins vite",
+     "Parce que Update est réservé au joueur"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e1": {
+  "titre": "Une classe à la bonne taille",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        0.2,
+        9
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        3.2,
+        1.6,
+        -4
+       ],
+       "rot": [
+        8,
+        -25,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        4.5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        8,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        10,
+        4.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        9,
+        21,
+        0.1
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.6,
+        4.36
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        3.6,
+        1.3,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "bu",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.4,
+        2.8
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1.6,
+        0.8,
+        0.7
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#a16207"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 0,9 de large.",
+      "objet": "Porte",
+      "prop": "echx",
+      "val": 0.9
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit faire 2,1 de haut.",
+      "objet": "Porte",
+      "prop": "echy",
+      "val": 2.1
+     },
+     {
+      "type": "regle",
+      "message": "La Porte doit toucher le sol : son centre est à la moitié de sa hauteur.",
+      "objet": "Porte",
+      "prop": "y",
+      "val": 1.05
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un cube nommé Mur gauche.",
+      "nom": "Mur gauche"
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en X = −4.",
+      "objet": "Mur gauche",
+      "prop": "x",
+      "val": -4
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit être en Y = 1,5.",
+      "objet": "Mur gauche",
+      "prop": "y",
+      "val": 1.5
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 3 de haut.",
+      "objet": "Mur gauche",
+      "prop": "echy",
+      "val": 3
+     },
+     {
+      "type": "regle",
+      "message": "Mur gauche doit faire 9 de long (Scale Z).",
+      "objet": "Mur gauche",
+      "prop": "echz",
+      "val": 9
+     },
+     {
+      "type": "composant",
+      "message": "Le Bureau a besoin d'un collider (3D, pas 2D !).",
+      "objet": "Bureau",
+      "comp": "Collider"
+     }
+    ],
+    "points": 9
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 0.9,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le modèle est cassé",
+     "Son Material ne correspond pas au projet",
+     "Il manque un Rigidbody"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e2": {
+  "titre": "À la première personne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "me",
+       "nom": "Mur est",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        10
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mn",
+       "nom": "Mur nord",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        5
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tb",
+       "nom": "Tableau",
+       "tag": "Untagged",
+       "pos": [
+        4.85,
+        1.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.08,
+        1.3,
+        3.6
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#14532d"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        90,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        -3,
+        6,
+        -8
+       ],
+       "rot": [
+        35,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = Vector3.right * touches.x + Vector3.forward * touches.y;\n\n        // Le corps tombe : ajoute la gravité à chute\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "objet",
+      "message": "Main Camera doit être un enfant du Joueur.",
+      "nom": "Main Camera",
+      "parent": "Joueur"
+     },
+     {
+      "type": "regle",
+      "message": "La caméra doit être à 0,6 au-dessus du centre du Joueur (Y = 0,6).",
+      "objet": "Main Camera",
+      "prop": "y",
+      "val": 0.6
+     },
+     {
+      "type": "regle",
+      "message": "Rotation X de la caméra : 0.",
+      "objet": "Main Camera",
+      "prop": "rotx",
+      "val": 0
+     },
+     {
+      "type": "joue",
+      "message": "Sans rien toucher, le Joueur doit tomber et se poser sur le sol.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.9,
+        "max": 1.1
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit avancer vers l'est (x augmente), là où il regarde.",
+      "scenario": {
+       "duree": 1.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1
+       },
+       {
+        "objet": "Joueur",
+        "prop": "z",
+        "min": -0.3,
+        "max": 0.3
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Le mur est doit l'arrêter.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 4,
+        "max": 4.6
+       }
+      ]
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Aucune",
+     "transform.forward suit la rotation de l'objet, Vector3.forward est toujours le même axe du monde",
+     "Vector3.forward est plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-06-e3": {
+  "titre": "La porte qui tourne",
+  "module": "uni-06",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        10,
+        0.2,
+        12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -2.7,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        2.8,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        4.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -4
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController"
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "Gonds",
+       "tag": "Untagged",
+       "pos": [
+        -0.45,
+        0,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "BoxCollider",
+         "taille": [
+          4,
+          2,
+          4
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0.45,
+        1.05,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.9,
+        2.1,
+        0.08
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "parent": "g",
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Gonds": "using UnityEngine;\n\npublic class Gonds : MonoBehaviour\n{\n    [SerializeField] private float angleOuvert = 90f;\n    [SerializeField] private float degresParSeconde = 180f;\n\n    private bool ouverte = false;\n    private float angle = 0f;\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Le joueur arrive : ouvre la porte\n    }\n\n    void OnTriggerExit(Collider autre)\n    {\n        // Le joueur s'en va : ferme la porte\n    }\n\n    void Update()\n    {\n        float but = ouverte ? angleOuvert : 0f;\n        angle = Mathf.MoveTowards(angle, but, degresParSeconde * Time.deltaTime);\n        transform.localRotation = Quaternion.Euler(0f, angle, 0f);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Box Collider de Gonds doit être un déclencheur.",
+      "objet": "Gonds",
+      "prop": "BoxCollider.declencheur",
+      "val": true
+     },
+     {
+      "type": "composant",
+      "message": "Le script Gonds doit être posé sur l'objet Gonds.",
+      "objet": "Gonds",
+      "comp": "Script:Gonds"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur approche, la porte doit s'ouvrir (90°).",
+      "scenario": {
+       "duree": 2,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 85
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Quand il s'éloigne, elle doit se refermer (après s'être ouverte).",
+      "scenario": {
+       "duree": 2.3,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 1.1
+        },
+        {
+         "t": "bas",
+         "de": 1.8,
+         "a": 2.3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Gonds",
+        "prop": "roty",
+        "min": 1,
+        "max": 80
+       }
+      ]
+     },
+     {
+      "type": "code",
+      "message": "Vérifie le tag Player dans le script.",
+      "script": "Gonds",
+      "contient": "CompareTag\\s*\\(\\s*\"Player\""
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Pour qu'elle tourne autour de son bord et pas de son centre",
+     "Pour qu'elle soit plus jolie",
+     "Pour que le joueur la voie"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "OnTriggerEnter2D(Collider2D autre)",
+     "OnTriggerEnter(Collider autre)",
+     "OnTriggerEnter3D(Collider3D autre)"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e1": {
+  "titre": "Poser sur la bonne case",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "nombre",
+    "attendu": 1,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 1.5,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.3,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.2
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "b",
+       "nom": "Bureau",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#a16207"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {},
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son X.",
+      "objet": "Bureau",
+      "prop": "x",
+      "val": 1
+     },
+     {
+      "type": "regle",
+      "message": "Le Bureau doit être sur la case (3, 1) : vérifie son Y.",
+      "objet": "Bureau",
+      "prop": "y",
+      "val": 1
+     },
+     {
+      "type": "objet",
+      "message": "Il faut un bloc nommé Armoire.",
+      "nom": "Armoire"
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son X.",
+      "objet": "Armoire",
+      "prop": "x",
+      "val": -1.5
+     },
+     {
+      "type": "regle",
+      "message": "L'Armoire doit être sur la case (1, 4) : vérifie son Y.",
+      "objet": "Armoire",
+      "prop": "y",
+      "val": 1.25
+     },
+     {
+      "type": "composant",
+      "message": "L'Armoire doit avoir un Box Collider 2D.",
+      "objet": "Armoire",
+      "comp": "BoxCollider2D"
+     }
+    ],
+    "points": 6
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "64",
+     "128",
+     "32"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-07-e2": {
+  "titre": "Marcher sur les losanges",
+  "module": "uni-07",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        1.55,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.4
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_5",
+       "nom": "Tuile 0,5",
+       "tag": "Untagged",
+       "pos": [
+        -2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_5",
+       "nom": "Tuile 1,5",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_5",
+       "nom": "Tuile 2,5",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_5",
+       "nom": "Tuile 3,5",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_5",
+       "nom": "Tuile 4,5",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_5",
+       "nom": "Tuile 5,5",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Casier 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Casier 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k3",
+       "nom": "Casier 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#3b82f6"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8",
+         "ordre": -20
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = t;\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "regle",
+      "message": "Le Joueur doit avoir le même Order in Layer que les meubles : 0.",
+      "objet": "Joueur",
+      "prop": "SpriteRenderer.ordre",
+      "val": 0
+     },
+     {
+      "type": "composant",
+      "message": "Le script JoueurIso doit être posé sur le Joueur.",
+      "objet": "Joueur",
+      "comp": "Script:JoueurIso"
+     },
+     {
+      "type": "joue",
+      "message": "Flèche droite : il doit aller vers la droite ET monter deux fois moins vite.",
+      "scenario": {
+       "duree": 0.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -0.05,
+        "max": 0.05,
+        "tol": 0.05
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.95,
+        "max": 1.05
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Flèche haut : il doit aller vers la gauche ET monter.",
+      "scenario": {
+       "duree": 0.25,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.25
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": -1.55,
+        "max": -1.45
+       },
+       {
+        "objet": "Joueur",
+        "prop": "y",
+        "min": 0.7,
+        "max": 0.8
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Les Casiers doivent l'arrêter.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Joueur",
+        "prop": "x",
+        "min": 0.3,
+        "max": 1.2
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Transparency Sort Axis : 0 ; 1 ; 0",
+     "Gravity Scale",
+     "Pixels Per Unit"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Sur tout le dessin",
+     "Seulement aux pieds",
+     "Sur la tête"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e1": {
+  "titre": "Trois livres à retrouver",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Cartable",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l1",
+       "nom": "Livre 1",
+       "tag": "Livre",
+       "pos": [
+        -2.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l2",
+       "nom": "Livre 2",
+       "tag": "Livre",
+       "pos": [
+        0.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "l3",
+       "nom": "Livre 3",
+       "tag": "Livre",
+       "pos": [
+        3.5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "livre",
+         "couleur": "#f87171"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Livres : 0 / 3",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Bravo, cartable complet !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Cartable": "using UnityEngine;\nusing TMPro;\n\npublic class Cartable : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 3;\n\n    private int livres = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Livres : {livres} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Livre\")) return;\n\n        // 1. Détruis le livre touché\n        // 2. Ajoute 1 à livres\n        // 3. Mets à jour texteScore\n        // 4. Si livres vaut total, montre panneauVictoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Texte Score doit être reliée à TexteScore.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "texteScore",
+      "vers": "TexteScore"
+     },
+     {
+      "type": "champ",
+      "message": "La case Panneau Victoire doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Cartable",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Après un livre, le texte doit afficher « Livres : 1 / 3 ».",
+      "scenario": {
+       "duree": 0.85,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 0.85
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 1 / 3"
+       },
+       {
+        "compte": "Livre ",
+        "min": 2,
+        "max": 2
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après deux livres, pas encore de victoire.",
+      "scenario": {
+       "duree": 1.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 1.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Livres : 2 / 3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après trois livres, le panneau Victoire doit apparaître.",
+      "scenario": {
+       "duree": 2.6,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 2.6
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       },
+       {
+        "compte": "Livre ",
+        "max": 0
+       }
+      ]
+     }
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Time.timeScale est resté à 0",
+     "Le PC est trop lent",
+     "Le Canvas bloque les touches"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "une erreur de Scale à corriger",
+     "normal : il est mesuré en pixels d'écran",
+     "un bug de l'éditeur"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e2": {
+  "titre": "Du couloir à la cour",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte cour",
+       "tag": "Untagged",
+       "pos": [
+        4,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#16a34a"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sortie": "using UnityEngine;\nusing UnityEngine.SceneManagement;\n\npublic class Sortie : MonoBehaviour\n{\n    [SerializeField] private string sceneSuivante = \"Couloir\";\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (autre.CompareTag(\"Player\"))\n        {\n            // Charge la scène suivante\n        }\n    }\n}\n"
+     },
+     "scenes": [
+      "Couloir"
+     ]
+    },
+    "verifs": [
+     {
+      "type": "scene",
+      "message": "La scène Cour doit être dans la liste des scènes du jeu.",
+      "nom": "Cour"
+     },
+     {
+      "type": "champ",
+      "message": "Scene Suivante doit valoir Cour dans l'Inspector.",
+      "objet": "Porte cour",
+      "script": "Sortie",
+      "champ": "sceneSuivante",
+      "val": "Cour"
+     },
+     {
+      "type": "joue",
+      "message": "Quand le Joueur touche la porte, la scène Cour doit se charger.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "scene": "Cour"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans toucher la porte, on reste dans le couloir.",
+      "scenario": {
+       "duree": 1,
+       "touches": []
+      },
+      "attend": [
+       {
+        "scene": ""
+       }
+      ],
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "scenesProjet": [
+     "Menu",
+     "Couloir",
+     "Cour"
+    ]
+   },
+   {
+    "id": "b",
+    "type": "qcm",
+    "choix": [
+     "Il reste à 2",
+     "Il est perdu : l'objet et ses variables sont détruits",
+     "Il double"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-08-e3": {
+  "titre": "Avant la sonnerie",
+  "module": "uni-08",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 3
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#64748b",
+         "ordre": -10
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "tc",
+       "nom": "TexteChrono",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "g",
+       "nom": "GameManager",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Script",
+         "nom": "Sonnerie",
+         "champs": {
+          "texte": "@tc"
+         }
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Sonnerie": "using UnityEngine;\nusing TMPro;\n\npublic class Sonnerie : MonoBehaviour\n{\n    [SerializeField] private float secondes = 60f;\n    [SerializeField] private TMP_Text texte;\n\n    private float reste;\n    private bool fini = false;\n\n    void Start()\n    {\n        reste = secondes;\n    }\n\n    void Update()\n    {\n        if (fini) return;\n\n        reste -= 1f;\n        if (reste <= 0f)\n        {\n            reste = 0f;\n            Debug.Log(\"Ça sonne !\");\n        }\n        texte.text = Mathf.CeilToInt(reste).ToString();\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Secondes doit valoir 5.",
+      "objet": "GameManager",
+      "script": "Sonnerie",
+      "champ": "secondes",
+      "val": 5
+     },
+     {
+      "type": "joue",
+      "message": "Après 2,5 secondes, le texte doit afficher 3.",
+      "scenario": {
+       "duree": 2.5,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "3"
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Après 7 secondes, « Ça sonne ! » doit être affiché une seule fois.",
+      "scenario": {
+       "duree": 7,
+       "touches": []
+      },
+      "attend": [
+       {
+        "console": "Ça sonne",
+        "n": 1
+       },
+       {
+        "objet": "TexteChrono",
+        "prop": "texte",
+        "val": "0"
+       }
+      ]
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "associer",
+    "gauche": [
+     "Afficher un texte",
+     "Changer de lieu",
+     "Jouer un bruitage",
+     "Figer le jeu"
+    ],
+    "droite": [
+     "TMP_Text",
+     "SceneManager.LoadScene",
+     "PlayOneShot",
+     "Time.timeScale = 0f"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "uni-09-e1": {
+  "titre": "Traducteur d'erreurs",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "associer",
+    "gauche": [
+     "CS1002: ; expected",
+     "CS1513: } expected",
+     "CS0103: The name 'vitese' does not exist",
+     "UnassignedReferenceException",
+     "InvalidOperationException … UnityEngine.Input"
+    ],
+    "droite": [
+     "Point-virgule oublié",
+     "Accolade pas refermée",
+     "Faute de frappe dans un nom",
+     "Case vide dans l'Inspector",
+     "Ancien système de touches"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 5
+   },
+   {
+    "id": "b",
+    "type": "nombre",
+    "attendu": 23,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "La dernière",
+     "La première",
+     "On efface tout et on recommence"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "Réécrire tout le script",
+     "Mettre un Debug.Log dans la fonction pour voir si elle est appelée",
+     "Changer de PC"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-09-e2": {
+  "titre": "Le jeu en panne",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {
+          "vitesse": 0
+         }
+        },
+        {
+         "t": "Script",
+         "nom": "Sac",
+         "champs": {
+          "texteScore": "@ts"
+         }
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k1",
+       "nom": "Cle 1",
+       "tag": "Cle",
+       "pos": [
+        -2,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k2",
+       "nom": "Cle 2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D",
+         "declencheur": true
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "ts",
+       "nom": "TexteScore",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "?",
+         "couleur": "#ffffff"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "pv",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -2.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "Toutes les clés !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Sac": "using UnityEngine;\nusing TMPro;\n\npublic class Sac : MonoBehaviour\n{\n    [SerializeField] private TMP_Text texteScore;\n    [SerializeField] private GameObject panneauVictoire;\n    [SerializeField] private int total = 2;\n\n    private int Cles = 0;\n\n    void Start()\n    {\n        panneauVictoire.SetActive(false);\n        texteScore.text = $\"Clés : {cles} / {total}\";\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        if (!autre.CompareTag(\"Cle\")) return;\n\n        Destroy(autre.gameObject);\n        cles++\n        texteScore.text = $\"Clés : {cles} / {total}\";\n        if (cles == total) panneauVictoire.SetActive(true);\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "Le Joueur a besoin d'une vitesse supérieure à 0 (entre 3 et 6).",
+      "objet": "Joueur",
+      "script": "Joueur",
+      "champ": "vitesse",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "type": "regle",
+      "message": "Cle 2 n'est pas reconnue : regarde son tag.",
+      "objet": "Cle 2",
+      "prop": "tag",
+      "val": "Cle"
+     },
+     {
+      "type": "champ",
+      "message": "Une case de Sac est restée vide.",
+      "objet": "Joueur",
+      "script": "Sac",
+      "champ": "panneauVictoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "En allant à droite, on doit gagner avec 2 clés sur 2.",
+      "scenario": {
+       "duree": 3,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 3
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "TexteScore",
+        "prop": "texte",
+        "val": "Clés : 2 / 2"
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, le panneau Victoire doit être caché.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-09-e3": {
+  "titre": "Avant de rendre",
+  "module": "uni-09",
+  "taches": [
+   {
+    "id": "a",
+    "type": "classer",
+    "categories": [
+     "À garder",
+     "Inutile"
+    ],
+    "elements": [
+     "Assets",
+     "Library",
+     "ProjectSettings",
+     "Temp",
+     "Packages",
+     "Logs"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "b",
+    "type": "ordonner",
+    "elements": [
+     "Cliquer sur Build",
+     "Vérifier la liste des scènes",
+     "Tester le jeu sur un autre PC",
+     "Ouvrir File > Build Profiles",
+     "Choisir la plateforme"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c",
+    "type": "qcm",
+    "choix": [
+     "Le jeu démarre",
+     "Le jeu ne démarre pas : il manque les autres fichiers du dossier",
+     "Le jeu démarre sans le son"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "d",
+    "type": "qcm",
+    "choix": [
+     "La veille de la remise",
+     "Dès la deuxième semaine, même si le jeu est presque vide",
+     "Jamais, le professeur s'en charge"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "e",
+    "type": "qcm",
+    "choix": [
+     "Rien, l'éditeur mélange tout seul",
+     "Un conflit : le travail de l'un des deux est perdu",
+     "Un jeu deux fois plus rapide"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "uni-10-e1": {
+  "titre": "Premier niveau en 2D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "2d",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 4.5
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "sol",
+       "nom": "Carrelage",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        14,
+        7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol",
+         "couleur": "#475569",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D"
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "Joueur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -5,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Mur haut",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Mur bas",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        -2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "mur",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "porte",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        5,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -3,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4.5,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e2": {
+  "titre": "Premier niveau en 3D",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "3d",
+    "depart": {
+     "objets": [
+      {
+       "id": "sol",
+       "nom": "Sol",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        -0.1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        6,
+        0.2,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "mg",
+       "nom": "Mur gauche",
+       "tag": "Untagged",
+       "pos": [
+        -3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "md",
+       "nom": "Mur droit",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.2,
+        3,
+        16
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#e2e8f0"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison gauche",
+       "tag": "Untagged",
+       "pos": [
+        -1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m2",
+       "nom": "Cloison droite",
+       "tag": "Untagged",
+       "pos": [
+        1.75,
+        1.5,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        2.5,
+        3,
+        0.2
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#cbd5e1"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.05,
+        1
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2.1,
+        0.12
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        0,
+        1,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "CharacterController",
+         "rayon": 0.35
+        },
+        {
+         "t": "Script",
+         "nom": "Marcheur",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0,
+        0.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera"
+        }
+       ],
+       "parent": "j",
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        0.9,
+        -6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.35,
+        0.35,
+        0.35
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#facc15"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        6
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        2,
+        0.3
+       ],
+       "comps": [
+        {
+         "t": "MeshRenderer",
+         "couleur": "#22c55e"
+        },
+        {
+         "t": "BoxCollider"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "Marcheur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Marcheur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n\n    private CharacterController corps;\n    private InputAction bouger;\n    private float chute = 0f;\n\n    void Awake()\n    {\n        corps = GetComponent<CharacterController>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 touches = bouger.ReadValue<Vector2>();\n        Vector3 pas = transform.right * touches.x + transform.forward * touches.y;\n\n        if (corps.isGrounded && chute < 0f) chute = -2f;\n        chute += -9.81f * Time.deltaTime;\n\n        corps.Move((pas * vitesse + Vector3.up * chute) * Time.deltaTime);\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter(Collider autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "gauche",
+         "de": 0,
+         "a": 0.7
+        },
+        {
+         "t": "droite",
+         "de": 0.8,
+         "a": 1.5
+        },
+        {
+         "t": "haut",
+         "de": 1.6,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 6.5,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 6.5
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
+   }
+  ]
+ },
+ "uni-10-e3": {
+  "titre": "Premier niveau en 2D isométrique",
+  "module": "uni-10",
+  "taches": [
+   {
+    "id": "a",
+    "type": "scene",
+    "vue": "iso",
+    "depart": {
+     "objets": [
+      {
+       "id": "cam",
+       "nom": "Main Camera",
+       "tag": "MainCamera",
+       "pos": [
+        0.5,
+        1.6,
+        -10
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "Camera",
+         "taille": 2.6
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_0",
+       "nom": "Tuile 0,0",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_1",
+       "nom": "Tuile 0,1",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_2",
+       "nom": "Tuile 0,2",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_3",
+       "nom": "Tuile 0,3",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t0_4",
+       "nom": "Tuile 0,4",
+       "tag": "Untagged",
+       "pos": [
+        -2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_0",
+       "nom": "Tuile 1,0",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_1",
+       "nom": "Tuile 1,1",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_2",
+       "nom": "Tuile 1,2",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_3",
+       "nom": "Tuile 1,3",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t1_4",
+       "nom": "Tuile 1,4",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_0",
+       "nom": "Tuile 2,0",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        0.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_1",
+       "nom": "Tuile 2,1",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_2",
+       "nom": "Tuile 2,2",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_3",
+       "nom": "Tuile 2,3",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t2_4",
+       "nom": "Tuile 2,4",
+       "tag": "Untagged",
+       "pos": [
+        -1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_0",
+       "nom": "Tuile 3,0",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_1",
+       "nom": "Tuile 3,1",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_2",
+       "nom": "Tuile 3,2",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_3",
+       "nom": "Tuile 3,3",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t3_4",
+       "nom": "Tuile 3,4",
+       "tag": "Untagged",
+       "pos": [
+        -0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_0",
+       "nom": "Tuile 4,0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_1",
+       "nom": "Tuile 4,1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_2",
+       "nom": "Tuile 4,2",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_3",
+       "nom": "Tuile 4,3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t4_4",
+       "nom": "Tuile 4,4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_0",
+       "nom": "Tuile 5,0",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_1",
+       "nom": "Tuile 5,1",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_2",
+       "nom": "Tuile 5,2",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_3",
+       "nom": "Tuile 5,3",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t5_4",
+       "nom": "Tuile 5,4",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_0",
+       "nom": "Tuile 6,0",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_1",
+       "nom": "Tuile 6,1",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_2",
+       "nom": "Tuile 6,2",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_3",
+       "nom": "Tuile 6,3",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t6_4",
+       "nom": "Tuile 6,4",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_0",
+       "nom": "Tuile 7,0",
+       "tag": "Untagged",
+       "pos": [
+        3.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_1",
+       "nom": "Tuile 7,1",
+       "tag": "Untagged",
+       "pos": [
+        3,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_2",
+       "nom": "Tuile 7,2",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_3",
+       "nom": "Tuile 7,3",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        2.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#7c8ba1",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "t7_4",
+       "nom": "Tuile 7,4",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        2.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "sol-iso",
+         "couleur": "#64748b",
+         "ordre": -10
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m0",
+       "nom": "Cloison 0",
+       "tag": "Untagged",
+       "pos": [
+        2,
+        1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m1",
+       "nom": "Cloison 1",
+       "tag": "Untagged",
+       "pos": [
+        1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m3",
+       "nom": "Cloison 3",
+       "tag": "Untagged",
+       "pos": [
+        0.5,
+        1.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "m4",
+       "nom": "Cloison 4",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        2,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#94a3b8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.5,
+          0.5,
+          1
+         ]
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "p",
+       "nom": "Porte",
+       "tag": "Untagged",
+       "pos": [
+        1,
+        1.5,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        0.5,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "bloc-iso",
+         "couleur": "#b45309"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "k",
+       "nom": "Cle",
+       "tag": "Untagged",
+       "pos": [
+        -1.5,
+        1.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.6,
+        0.6,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "cle",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "s",
+       "nom": "Sortie",
+       "tag": "Untagged",
+       "pos": [
+        2.5,
+        2.25,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.7,
+        0.7,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "etoile",
+         "couleur": "#ffffff"
+        },
+        {
+         "t": "BoxCollider2D"
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "j",
+       "nom": "Joueur",
+       "tag": "Player",
+       "pos": [
+        -0.5,
+        0.75,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        0.8,
+        0.9,
+        1
+       ],
+       "comps": [
+        {
+         "t": "SpriteRenderer",
+         "sprite": "eleve",
+         "couleur": "#38bdf8"
+        },
+        {
+         "t": "BoxCollider2D",
+         "taille": [
+          0.4,
+          0.2,
+          1
+         ]
+        },
+        {
+         "t": "Rigidbody2D",
+         "gravite": 0
+        },
+        {
+         "t": "Script",
+         "nom": "JoueurIso",
+         "champs": {}
+        },
+        {
+         "t": "Script",
+         "nom": "Mission",
+         "champs": {}
+        }
+       ],
+       "fixe": true
+      },
+      {
+       "id": "v",
+       "nom": "Victoire",
+       "tag": "Untagged",
+       "pos": [
+        0,
+        3.6,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ],
+       "ech": [
+        1,
+        1,
+        1
+       ],
+       "comps": [
+        {
+         "t": "TextMeshProUGUI",
+         "texte": "À l'heure en classe !",
+         "couleur": "#facc15"
+        }
+       ],
+       "fixe": true
+      }
+     ],
+     "scripts": {
+      "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = new Vector2(t.x - t.y, (t.x + t.y) * 0.5f);\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n",
+      "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+     },
+     "scenes": []
+    },
+    "verifs": [
+     {
+      "type": "champ",
+      "message": "La case Porte de Mission doit être reliée à la Porte.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "porte",
+      "vers": "Porte"
+     },
+     {
+      "type": "champ",
+      "message": "La case Victoire de Mission doit être reliée à Victoire.",
+      "objet": "Joueur",
+      "script": "Mission",
+      "champ": "victoire",
+      "vers": "Victoire"
+     },
+     {
+      "type": "joue",
+      "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+      "scenario": {
+       "duree": 0.3,
+       "touches": []
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Porte",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "haut",
+         "de": 0,
+         "a": 0.5
+        },
+        {
+         "t": "bas",
+         "de": 0.6,
+         "a": 1.1
+        },
+        {
+         "t": "droite",
+         "de": 1.2,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Cle",
+        "detruit": true
+       },
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": true
+       }
+      ]
+     },
+     {
+      "type": "joue",
+      "message": "Sans la clé, la porte doit rester fermée et solide.",
+      "scenario": {
+       "duree": 4,
+       "touches": [
+        {
+         "t": "droite",
+         "de": 0,
+         "a": 4
+        }
+       ]
+      },
+      "attend": [
+       {
+        "objet": "Victoire",
+        "prop": "actif",
+        "val": false
+       },
+       {
+        "objet": "Cle",
+        "detruit": false
+       }
+      ]
+     }
+    ],
+    "points": 5
    }
   ]
  }
@@ -32665,6 +57826,295 @@ CARTES.push(
 );
 
 
+// ===== CartesCsharp.gs =====
+/**
+ * CartesCsharp.gs — Album de la planète « C# » de la galaxie des 5e (csh).
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la galaxie des 5e.
+ */
+MODULES_TOUJOURS_OUVERTS.push("csh-01");
+
+SERIES_CARTES.push(
+  {"id": "csh-console", "app": "csh", "module": "csh-01", "nom": "Premiers pas", "icone": "🖥️", "legendaire": "csh-diese"},
+  {"id": "csh-types", "app": "csh", "module": "csh-02", "nom": "Variables et types", "icone": "📦", "legendaire": "csh-ariane"},
+  {"id": "csh-clavier", "app": "csh", "module": "csh-03", "nom": "Lire au clavier", "icone": "⌨️", "legendaire": "csh-orbiter"},
+  {"id": "csh-choix", "app": "csh", "module": "csh-04", "nom": "Conditions", "icone": "🔀", "legendaire": "csh-boole"},
+  {"id": "csh-boucles", "app": "csh", "module": "csh-05", "nom": "Boucles", "icone": "🔁", "legendaire": "csh-turing"},
+  {"id": "csh-tableaux", "app": "csh", "module": "csh-06", "nom": "Tableaux", "icone": "🗃️", "legendaire": "csh-zero"},
+  {"id": "csh-grilles", "app": "csh", "module": "csh-07", "nom": "Deux dimensions", "icone": "🔲", "legendaire": "csh-oxo"},
+  {"id": "csh-methodes", "app": "csh", "module": "csh-08", "nom": "Procédures et fonctions", "icone": "🧰", "legendaire": "csh-wheeler"},
+  {"id": "csh-algos", "app": "csh", "module": "csh-09", "nom": "Méthodes et tableaux", "icone": "🧠", "legendaire": "csh-hoare"},
+  {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"},
+  {"id": "csh-methode", "app": "csh", "module": "csh-10", "nom": "Méthode de travail", "icone": "📐", "legendaire": "csh-lovelace"}
+);
+CARTES.push(
+  { id: "csh-writeline", app: "csh", serie: "csh-console", rarete: "commune", nom: "WriteLine et Write", icone: "🖨️",
+    theorie: "Console.WriteLine écrit puis passe à la ligne. Console.Write écrit et reste sur place : pratique pour poser une question.",
+    exemple: { etapes: ["WriteLine : à la ligne", "Write : on reste", "WriteLine() : ligne vide"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Write(\"A\"); Write(\"B\"); WriteLine(\"C\"); WriteLine(\"D\"); : combien de lignes ?", 2, "")]) },
+  { id: "csh-point-virgule", app: "csh", serie: "csh-console", rarete: "commune", nom: "Le point-virgule", icone: "✋",
+    theorie: "En C#, chaque instruction se termine par un point-virgule. L'oublier donne l'erreur CS1002, la plus célèbre de toutes. Mais jamais après if (…) ou for (…) !",
+    exemple: { etapes: ["Fin d'instruction : ;", "Oubli : CS1002", "Pas après if (…)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle ligne est complète ?", ["int x = 5", "int x = 5;", "int x = 5:"], [1])]) },
+  { id: "csh-casse", app: "csh", serie: "csh-console", rarete: "peu-commune", nom: "Majuscule ou minuscule", icone: "🔠",
+    theorie: "Pour C#, Console et console sont deux noms différents. Une majuscule oubliée donne souvent CS0103 : « ce nom n'existe pas ».",
+    exemple: { etapes: ["Console ≠ console", "WriteLine ≠ Writeline", "Erreur CS0103"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Laquelle est correcte ?", ["console.WriteLine", "Console.Writeline", "Console.WriteLine"], [2])]) },
+  { id: "csh-compilateur", app: "csh", serie: "csh-console", rarete: "rare", nom: "Le compilateur", icone: "⚙️",
+    theorie: "Il lit tout le code source, vérifie les règles et traduit le programme pour la machine. S'il trouve une erreur, rien ne démarre.",
+    exemple: { etapes: ["Code source", "Vérification", "Traduction", "Exécution"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Écrire le code", "Compiler", "Exécuter"], [2, 0, 1])]) },
+  { id: "csh-main", app: "csh", serie: "csh-console", rarete: "epique", nom: "Main, la porte d'entrée", icone: "🚪",
+    theorie: "Dans un programme rangé dans une classe, l'exécution commence toujours par la méthode Main. Pas de Main, pas de départ : erreur CS5001.",
+    exemple: { etapes: ["class Program", "static void Main()", "Tout commence ici"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle méthode est exécutée en premier ?", ["Start", "Main", "Begin", "Program"], [1])]) },
+  { id: "csh-diese", app: "csh", serie: "csh-console", rarete: "legendaire", nom: "Le do dièse", icone: "🎼",
+    theorie: "C# est un nom de musique : C est la note do en anglais, et le dièse la monte d'un demi-ton. L'idée : le langage C, un cran au-dessus. Le signe rappelle aussi quatre + assemblés.",
+    exemple: { etapes: ["C = do", "# = dièse", "Un cran au-dessus du C"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("En musique, C# désigne…", ["do dièse", "ré bémol majeur", "la mineur"], [0])]) },
+  { id: "csh-int", app: "csh", serie: "csh-types", rarete: "commune", nom: "int, l'entier", icone: "🔢",
+    theorie: "int contient un nombre entier entre environ -2,1 et +2,1 milliards. Il occupe 32 bits en mémoire. Au-delà, on prend un long.",
+    exemple: { etapes: ["32 bits", "± 2,1 milliards", "Plus grand : long"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de bits occupe un int ?", 32, "bits")]) },
+  { id: "csh-double", app: "csh", serie: "csh-types", rarete: "commune", nom: "double, la virgule", icone: "➗",
+    theorie: "double contient un nombre à virgule. Dans le code, on écrit 3.5 avec un point ; à l'écran d'un PC en français, on lit 3,5.",
+    exemple: { etapes: ["Code : 3.5", "Écran : 3,5", "Environ 15 chiffres exacts"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment écrit-on trois et demi dans le code ?", ["3,5", "3.5", "\"3.5\""], [1])]) },
+  { id: "csh-string-char", app: "csh", serie: "csh-types", rarete: "peu-commune", nom: "string ou char ?", icone: "🔤",
+    theorie: "Guillemets doubles pour un texte (string), apostrophes pour UN caractère (char). \"A\" et 'A' n'ont pas le même type.",
+    exemple: { etapes: ["\"Mars\" : string", "'M' : char", "'Mars' : erreur"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quel type ?", ["string", "char"], [["\"A\"", 0], ["'A'", 1], ["\"\"", 0], ["'7'", 1]])]) },
+  { id: "csh-division", app: "csh", serie: "csh-types", rarete: "rare", nom: "La division piégée", icone: "🪤",
+    theorie: "En C#, 7 / 2 donne 3 : un entier divisé par un entier donne un entier. Pour obtenir 3,5, il faut au moins un double : 7 / 2.0.",
+    exemple: { etapes: ["7 / 2 = 3", "7 / 2.0 = 3,5", "7 % 2 = 1"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut 19 / 4 en C# ?", 4, "")]) },
+  { id: "csh-interpolation", app: "csh", serie: "csh-types", rarete: "epique", nom: "Le dollar magique", icone: "💲",
+    theorie: "Un $ devant le guillemet permet de glisser des variables entre accolades : $\"Vies : {vies}\". Et {prix:F2} affiche deux décimales.",
+    exemple: { etapes: ["$\"Vies : {vies}\"", "{prix:F2}", "{a + b}"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Avec vies = 3, qu'affiche $\"Vies : {vies}\" ?", ["Vies : {vies}", "Vies : vies", "Vies : 3"], [2])]) },
+  { id: "csh-ariane", app: "csh", serie: "csh-types", rarete: "legendaire", nom: "La fusée et le type", icone: "🚀",
+    theorie: "Le 4 juin 1996, la première Ariane 5 est détruite moins d'une minute après le décollage : un nombre à virgule trop grand avait été converti en un entier trop petit pour lui.",
+    exemple: { etapes: ["1996", "Conversion ratée", "Choisir le bon type !"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'est-ce qui a perdu la première Ariane 5 ?", ["Une conversion de nombre ratée", "Une panne d'essence", "Un orage"], [0])]) },
+  { id: "csh-readline", app: "csh", serie: "csh-clavier", rarete: "commune", nom: "ReadLine", icone: "📥",
+    theorie: "Console.ReadLine() attend la touche Entrée et renvoie ce qui a été tapé. C'est TOUJOURS un texte, même si on a tapé 42.",
+    exemple: { etapes: ["Le programme attend", "Entrée", "Un string arrive"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("On tape 42. Que renvoie Console.ReadLine() ?", ["le nombre 42", "le texte \"42\"", "une erreur"], [1])]) },
+  { id: "csh-parse", app: "csh", serie: "csh-clavier", rarete: "commune", nom: "Parse", icone: "🔄",
+    theorie: "int.Parse(\"42\") transforme le texte \"42\" en nombre 42. Il existe aussi double.Parse et bool.Parse.",
+    exemple: { etapes: ["\"42\" → 42", "int.Parse", "double.Parse"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut int.Parse(\"4\") + int.Parse(\"5\") ?", 9, "")]) },
+  { id: "csh-virgule", app: "csh", serie: "csh-clavier", rarete: "peu-commune", nom: "Point ou virgule ?", icone: "🔀",
+    theorie: "Dans le code : un point (2.5). Au clavier d'un PC en français : une virgule (2,5). Le même nombre, deux écritures.",
+    exemple: { etapes: ["Code : 2.5", "Clavier : 2,5", "Écran : 2,5"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Point ou virgule ?", ["Point", "Virgule"], [["Dans le code C#", 0], ["Tapé au clavier en français", 1], ["Affiché à l'écran en français", 1]])]) },
+  { id: "csh-tryparse", app: "csh", serie: "csh-clavier", rarete: "rare", nom: "TryParse, le prudent", icone: "🛡️",
+    theorie: "int.TryParse essaie de convertir et répond true ou false, sans jamais arrêter le programme. Le nombre arrive dans la variable marquée out.",
+    exemple: { etapes: ["true : c'est un nombre", "false : raté", "Aucune exception"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que renvoie int.TryParse(\"abc\", out int n) ?", ["0", "\"abc\"", "false", "une exception"], [2])]) },
+  { id: "csh-exception", app: "csh", serie: "csh-clavier", rarete: "epique", nom: "L'exception", icone: "💥",
+    theorie: "Une erreur qui survient PENDANT l'exécution : conversion impossible, division par zéro, case inexistante. Sans try … catch, elle arrête le programme.",
+    exemple: { etapes: ["FormatException", "DivideByZeroException", "try … catch"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Erreur de compilation ou exception ?", ["Compilation", "Exception"], [["Point-virgule oublié", 0], ["int.Parse(\"abc\")", 1], ["int x = \"5\";", 0]])]) },
+  { id: "csh-orbiter", app: "csh", serie: "csh-clavier", rarete: "legendaire", nom: "La sonde et les unités", icone: "🛰️",
+    theorie: "En 1999, la sonde Mars Climate Orbiter est perdue : un logiciel donnait des valeurs en unités anglo-saxonnes, un autre les lisait en unités métriques. Vérifie toujours ce qui entre !",
+    exemple: { etapes: ["1999", "Deux unités mélangées", "Vérifier les entrées"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi la sonde a-t-elle été perdue ?", ["Une météorite l'a touchée", "Sa batterie était vide", "Deux programmes n'utilisaient pas les mêmes unités"], [2])]) },
+  { id: "csh-if", app: "csh", serie: "csh-choix", rarete: "commune", nom: "if … else", icone: "🚦",
+    theorie: "if exécute son bloc si la condition est vraie, else s'occupe de l'autre cas. La condition va entre parenthèses, le code entre accolades.",
+    exemple: { etapes: ["if (condition)", "{ vrai }", "else { faux }"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("x = 5. if (x > 5) affiche A, else affiche B. Que voit-on ?", ["B", "A", "A et B"], [0])]) },
+  { id: "csh-egal", app: "csh", serie: "csh-choix", rarete: "commune", nom: "= ou == ?", icone: "⚖️",
+    theorie: "Un seul = range une valeur dans une variable. Deux == comparent deux valeurs et répondent true ou false.",
+    exemple: { etapes: ["= : ranger", "== : comparer", "!= : différent"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Ranger ou comparer ?", ["Ranger", "Comparer"], [["vies = 3;", 0], ["if (vies == 0)", 1], ["score = score + 1;", 0], ["while (n != 0)", 1]])]) },
+  { id: "csh-et-ou", app: "csh", serie: "csh-choix", rarete: "peu-commune", nom: "&& et ||", icone: "🔗",
+    theorie: "&& (et) : les deux conditions doivent être vraies. || (ou) : une seule suffit. Avec &&, si la première est fausse, C# ne regarde même pas la seconde.",
+    exemple: { etapes: ["&& : les deux", "|| : au moins une", "! : l'inverse"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que vaut (3 > 2) && (1 > 4) ?", ["true", "false"], [1])]) },
+  { id: "csh-switch", app: "csh", serie: "csh-choix", rarete: "rare", nom: "switch, l'aiguilleur", icone: "🛤️",
+    theorie: "switch compare une variable à une liste de valeurs précises. Chaque case se termine par break, et default attrape tout le reste.",
+    exemple: { etapes: ["case 1: … break;", "case 2: … break;", "default: … break;"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que fait default ?", ["Il recommence le switch", "Il s'occupe de toutes les autres valeurs", "Il arrête le programme"], [1])]) },
+  { id: "csh-ternaire", app: "csh", serie: "csh-choix", rarete: "epique", nom: "Le raccourci ? :", icone: "🪄",
+    theorie: "condition ? siVrai : siFaux choisit entre deux valeurs, en une seule ligne : string etat = vies > 0 ? \"en jeu\" : \"éliminé\";",
+    exemple: { etapes: ["condition ?", "valeur si vrai", ": valeur si faux"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut 8 > 3 ? 10 : 20 ?", 10, "")]) },
+  { id: "csh-boole", app: "csh", serie: "csh-choix", rarete: "legendaire", nom: "Monsieur Boole", icone: "🎩",
+    theorie: "En 1854, le mathématicien George Boole montre qu'on peut calculer avec le vrai et le faux comme avec des nombres. Le type bool porte son nom, et tous les processeurs l'utilisent.",
+    exemple: { etapes: ["George Boole", "1854", "bool : true ou false"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("D'où vient le nom du type bool ?", ["Du mot anglais pour « balle »", "D'un robot", "Du mathématicien George Boole"], [2])]) },
+  { id: "csh-while", app: "csh", serie: "csh-boucles", rarete: "commune", nom: "while, tant que", icone: "🔄",
+    theorie: "while teste sa condition AVANT chaque tour. Si elle est fausse dès le départ, le bloc n'est jamais exécuté.",
+    exemple: { etapes: ["Tester", "Exécuter", "Recommencer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("int n = 3; while (n > 0) { n--; } : combien de tours ?", 3, "tours")]) },
+  { id: "csh-for", app: "csh", serie: "csh-boucles", rarete: "commune", nom: "for, le compteur", icone: "🧮",
+    theorie: "Trois parties séparées par des points-virgules : le départ, la condition, le pas. for (int i = 0; i < 10; i++) fait exactement 10 tours.",
+    exemple: { etapes: ["int i = 0", "i < 10", "i++"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de tours : for (int i = 0; i < 25; i++) ?", 25, "tours")]) },
+  { id: "csh-do", app: "csh", serie: "csh-boucles", rarete: "peu-commune", nom: "do … while", icone: "↩️",
+    theorie: "Le test est à la fin : le bloc est exécuté au moins une fois. Idéal pour redemander un mot de passe.",
+    exemple: { etapes: ["Faire", "Tester à la fin", "Au moins une fois"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien de fois, au minimum, un do … while exécute-t-il son bloc ?", ["1 fois", "0 fois", "2 fois"], [0])]) },
+  { id: "csh-imbriquee", app: "csh", serie: "csh-boucles", rarete: "rare", nom: "La boucle dans la boucle", icone: "🪆",
+    theorie: "Pour chaque tour de la grande boucle, la petite fait TOUS ses tours. 4 lignes de 6 colonnes : 24 tours au total.",
+    exemple: { etapes: ["Extérieure : lignes", "Intérieure : colonnes", "4 × 6 = 24"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("5 tours dehors, 7 tours dedans : combien de tours au total pour la boucle intérieure ?", 35, "tours")]) },
+  { id: "csh-random", app: "csh", serie: "csh-boucles", rarete: "epique", nom: "Next et sa borne", icone: "🎲",
+    theorie: "hasard.Next(1, 7) donne un nombre de 1 à 6 : la borne du haut n'est JAMAIS comprise. C'est le piège numéro un des dés.",
+    exemple: { etapes: ["Next(1, 7) : 1 à 6", "Next(10) : 0 à 9", "Borne du haut exclue"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel appel simule un dé à 20 faces ?", ["Next(1, 20)", "Next(1, 21)", "Next(20)"], [1])]) },
+  { id: "csh-turing", app: "csh", serie: "csh-boucles", rarete: "legendaire", nom: "La question de Turing", icone: "♾️",
+    theorie: "En 1936, Alan Turing prouve qu'aucun programme ne pourra jamais dire, pour TOUS les programmes, s'ils vont s'arrêter ou tourner sans fin. Une limite absolue de l'informatique.",
+    exemple: { etapes: ["1936", "Le problème de l'arrêt", "Impossible à résoudre"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'a prouvé Alan Turing en 1936 ?", ["Toutes les boucles finissent par s'arrêter", "Les ordinateurs ne font jamais d'erreur", "Aucun programme ne peut toujours prédire si un autre s'arrêtera"], [2])]) },
+  { id: "csh-tableau", app: "csh", serie: "csh-tableaux", rarete: "commune", nom: "Le tableau", icone: "📚",
+    theorie: "Plusieurs valeurs du même type, dans des cases numérotées, sous un seul nom : int[] notes = new int[5]; Sa taille est fixée à la création.",
+    exemple: { etapes: ["Un seul type", "Un seul nom", "Taille fixe"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que crée new int[5] ?", ["5 cases qui valent 0", "Une case qui vaut 5", "5 cases qui valent 5"], [0])]) },
+  { id: "csh-indice", app: "csh", serie: "csh-tableaux", rarete: "commune", nom: "L'indice", icone: "🔖",
+    theorie: "Le numéro d'une case. La première porte le 0, la dernière Length - 1. Un tableau de 10 cases va donc de 0 à 9.",
+    exemple: { etapes: ["Première : 0", "Dernière : Length - 1"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Quel est l'indice de la dernière case d'un tableau de 30 cases ?", 29, "")]) },
+  { id: "csh-foreach", app: "csh", serie: "csh-tableaux", rarete: "peu-commune", nom: "foreach", icone: "🚶",
+    theorie: "foreach (int n in notes) visite toutes les cases, sans indice. Parfait pour lire ; impossible pour modifier les cases.",
+    exemple: { etapes: ["Visite tout", "Pas d'indice", "Lecture seule"] },
+    defi: defiTheorie_("Classe.", [tClasser_("foreach suffit-il ?", ["Oui", "Non, il faut for"], [["Additionner les cases", 0], ["Doubler chaque case", 1], ["Afficher les cases", 0], ["Donner la position du maximum", 1]])]) },
+  { id: "csh-maximum", app: "csh", serie: "csh-tableaux", rarete: "rare", nom: "Le champion provisoire", icone: "🏆",
+    theorie: "Pour trouver le maximum, on suppose que la première case est la plus grande, puis chaque case plus grande prend sa place.",
+    exemple: { etapes: ["max = t[0]", "Comparer chaque case", "Remplacer si plus grand"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Partir de la première case", "Comparer avec la case suivante", "Remplacer si elle est plus grande", "Afficher le résultat après la boucle"], [2, 0, 3, 1])]) },
+  { id: "csh-hors-limites", app: "csh", serie: "csh-tableaux", rarete: "epique", nom: "Hors limites", icone: "🧱",
+    theorie: "Lire une case qui n'existe pas arrête le programme : IndexOutOfRangeException. Le coupable est presque toujours un <= à la place d'un < dans le for.",
+    exemple: { etapes: ["i < t.Length : juste", "i <= t.Length : trop loin", "IndexOutOfRangeException"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("t a 4 cases. Quelle lecture provoque une exception ?", ["t[0]", "t[4]", "t[3]"], [1])]) },
+  { id: "csh-zero", app: "csh", serie: "csh-tableaux", rarete: "legendaire", nom: "Pourquoi zéro ?", icone: "0️⃣",
+    theorie: "L'indice est une distance depuis le début : la première case est à 0 pas du départ. En 1982, l'informaticien Edsger Dijkstra écrit une note célèbre pour défendre ce choix.",
+    exemple: { etapes: ["Indice = distance", "Première case : 0 pas", "Dijkstra, 1982"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi la première case porte-t-elle le numéro 0 ?", ["Elle est toujours vide", "Par erreur", "Elle est à 0 pas du début"], [2])]) },
+  { id: "csh-grille", app: "csh", serie: "csh-grilles", rarete: "commune", nom: "La grille", icone: "🗺️",
+    theorie: "int[,] t = new int[3, 4]; crée 3 lignes et 4 colonnes. La virgule entre les crochets annonce deux dimensions.",
+    exemple: { etapes: ["int[,]", "3 lignes, 4 colonnes", "12 cases"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de cases dans new int[6, 7] ?", 42, "cases")]) },
+  { id: "csh-ligne-colonne", app: "csh", serie: "csh-grilles", rarete: "commune", nom: "[ligne, colonne]", icone: "📍",
+    theorie: "Toujours la ligne d'abord, puis la colonne. t[0, 2] est donc sur la première ligne, troisième colonne.",
+    exemple: { etapes: ["t[ligne, colonne]", "Les deux partent de 0"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Dans une grille 3 × 3, associe.", [["t[0, 0]", "Coin en haut à gauche"], ["t[0, 2]", "Coin en haut à droite"], ["t[2, 0]", "Coin en bas à gauche"], ["t[1, 1]", "Centre"]])]) },
+  { id: "csh-getlength", app: "csh", serie: "csh-grilles", rarete: "peu-commune", nom: "GetLength", icone: "📐",
+    theorie: "GetLength(0) donne le nombre de lignes, GetLength(1) le nombre de colonnes. Length, lui, compte TOUTES les cases.",
+    exemple: { etapes: ["GetLength(0) : lignes", "GetLength(1) : colonnes", "Length : tout"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("t = new int[4, 9]. Que donne t.GetLength(1) ?", 9, "")]) },
+  { id: "csh-parcours", app: "csh", serie: "csh-grilles", rarete: "rare", nom: "Le parcours complet", icone: "🧭",
+    theorie: "Deux boucles : la première choisit la ligne, la seconde visite toutes ses colonnes. On lit la grille comme un livre, de gauche à droite et de haut en bas.",
+    exemple: { etapes: ["for … ligne", "for … colonne", "Comme un livre"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre une grille 2 × 2 est-elle visitée ?", ["[0, 0]", "[0, 1]", "[1, 0]", "[1, 1]"], [2, 0, 3, 1])]) },
+  { id: "csh-diagonale", app: "csh", serie: "csh-grilles", rarete: "epique", nom: "La diagonale", icone: "📉",
+    theorie: "Dans une grille carrée, les cases [i, i] forment la diagonale : ligne et colonne avancent ensemble. Une seule boucle suffit !",
+    exemple: { etapes: ["[0, 0] [1, 1] [2, 2]", "Une seule boucle"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de cases sur la diagonale d'une grille 8 × 8 ?", 8, "cases")]) },
+  { id: "csh-oxo", app: "csh", serie: "csh-grilles", rarete: "legendaire", nom: "Le morpion de 1952", icone: "⭕",
+    theorie: "En 1952, à l'université de Cambridge, Alexander Douglas programme un morpion affiché en points lumineux sur un écran. C'est l'un des tout premiers jeux vidéo… et c'est une grille !",
+    exemple: { etapes: ["1952", "Un écran de points", "Une grille de 3 × 3"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel jeu Alexander Douglas a-t-il programmé en 1952 ?", ["Un morpion", "Un labyrinthe", "Un jeu de tennis"], [0])]) },
+  { id: "csh-procedure", app: "csh", serie: "csh-methodes", rarete: "commune", nom: "La procédure", icone: "📣",
+    theorie: "Une méthode void fait quelque chose sans rien renvoyer : afficher un menu, dessiner un cadre, vider un tableau.",
+    exemple: { etapes: ["void", "Elle agit", "Rien à récupérer"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que signifie void ?", ["La méthode est vide", "La méthode ne renvoie rien", "La méthode est privée"], [1])]) },
+  { id: "csh-fonction", app: "csh", serie: "csh-methodes", rarete: "commune", nom: "La fonction", icone: "🎁",
+    theorie: "Elle calcule et renvoie une valeur avec return. On annonce le type du résultat devant son nom : static int Carre(int x).",
+    exemple: { etapes: ["int, string, bool…", "return valeur;", "int a = Carre(5);"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Procédure ou fonction ?", ["Procédure", "Fonction"], [["static void Bip()", 0], ["static int Somme(int a, int b)", 1], ["static bool EstPair(int n)", 1]])]) },
+  { id: "csh-parametre", app: "csh", serie: "csh-methodes", rarete: "peu-commune", nom: "Le paramètre", icone: "📨",
+    theorie: "Une information donnée à la méthode à chaque appel. À la déclaration : type et nom. À l'appel : seulement la valeur, dans le bon ordre.",
+    exemple: { etapes: ["Déclaration : int fois", "Appel : Bip(3)", "L'ordre compte"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Avec static void Bip(int fois), quel appel est correct ?", ["Bip(int 3);", "Bip();", "Bip(\"3\");", "Bip(3);"], [3])]) },
+  { id: "csh-portee", app: "csh", serie: "csh-methodes", rarete: "rare", nom: "La portée", icone: "🔭",
+    theorie: "Une variable n'existe que dans les accolades où elle est née. Deux méthodes peuvent avoir chacune leur variable i : elles ne se connaissent pas.",
+    exemple: { etapes: ["Née dans { }", "Disparaît après }", "Variable locale"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Une variable créée dans une méthode est visible…", ["dans tout le programme", "dans toutes les méthodes void", "seulement dans cette méthode"], [2])]) },
+  { id: "csh-ref-out", app: "csh", serie: "csh-methodes", rarete: "epique", nom: "ref et out", icone: "🔁",
+    theorie: "Normalement, une méthode reçoit une copie des nombres. Avec ref, elle travaille sur la vraie variable ; avec out, elle peut donner un résultat en plus.",
+    exemple: { etapes: ["Copie par défaut", "ref : l'originale", "out : résultat en plus"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["sans mot-clé", "Une copie"], ["ref", "La vraie variable"], ["out", "Un résultat en plus"]])]) },
+  { id: "csh-wheeler", app: "csh", serie: "csh-methodes", rarete: "legendaire", nom: "La première bibliothèque", icone: "📖",
+    theorie: "Vers 1950, à Cambridge, David Wheeler et ses collègues rangent des morceaux de programme réutilisables sur des rubans perforés, dans une armoire. Les ancêtres de tes méthodes !",
+    exemple: { etapes: ["Vers 1950", "Rubans perforés", "Écrire une fois, réutiliser"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où étaient rangées les premières « méthodes » réutilisables ?", ["Sur des rubans perforés", "Sur des cartes mémoire", "Dans un nuage"], [0])]) },
+  { id: "csh-tab-param", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Un tableau en paramètre", icone: "📦",
+    theorie: "static int Somme(int[] t) accepte un tableau de n'importe quelle taille. À l'appel, on donne juste son nom, sans crochets : Somme(notes).",
+    exemple: { etapes: ["int[] t", "Toutes les tailles", "Somme(notes)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment appeler Somme avec le tableau notes ?", ["Somme(notes[])", "Somme(notes)", "Somme(int[] notes)"], [1])]) },
+  { id: "csh-reference", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Même tableau, deux noms", icone: "👯",
+    theorie: "int[] b = a; ne copie pas le tableau : a et b désignent les mêmes cases. Changer b[0] change aussi a[0] !",
+    exemple: { etapes: ["b = a", "Mêmes cases", "Pas une copie"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("a = { 1, 2 }; b = a; b[0] = 9; Que vaut a[0] ?", 9, "")]) },
+  { id: "csh-recherche", app: "csh", serie: "csh-algos", rarete: "peu-commune", nom: "La recherche linéaire", icone: "🔍",
+    theorie: "On regarde les cases une par une. Trouvé : on renvoie l'indice. Tout vu sans rien trouver : on renvoie -1.",
+    exemple: { etapes: ["Case par case", "Trouvé : l'indice", "Absent : -1"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où se place le return -1 ?", ["Dans le else, dans la boucle", "Avant la boucle", "Après la boucle"], [2])]) },
+  { id: "csh-tri", app: "csh", serie: "csh-algos", rarete: "rare", nom: "Le tri par sélection", icone: "🃏",
+    theorie: "On cherche le plus petit de ce qui reste, on le met devant, et on recommence : comme quand on range ses cartes en main.",
+    exemple: { etapes: ["Chercher le plus petit", "L'échanger", "Recommencer plus loin"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Trie { 3, 1, 2 } par sélection : remets les étapes dans l'ordre.", ["3 1 2", "1 3 2", "1 2 3"], [1, 2, 0])]) },
+  { id: "csh-dichotomie", app: "csh", serie: "csh-algos", rarete: "epique", nom: "Couper en deux", icone: "✂️",
+    theorie: "Dans un tableau TRIÉ, on regarde au milieu et on élimine la moitié à chaque coup. 1000 cases ? 10 coups suffisent, au lieu de 1000.",
+    exemple: { etapes: ["Tableau trié", "Regarder au milieu", "Moitié éliminée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle condition faut-il pour chercher en coupant en deux ?", ["Le tableau doit être trié", "Le tableau doit être court", "Le tableau doit contenir des textes"], [0])]) },
+  { id: "csh-hoare", app: "csh", serie: "csh-algos", rarete: "legendaire", nom: "Le tri rapide", icone: "⚡",
+    theorie: "En 1959, Tony Hoare étudie à Moscou et doit trier des mots russes pour les traduire. Il invente le tri rapide : 60 ans plus tard, on l'utilise encore partout.",
+    exemple: { etapes: ["1959", "Trier pour traduire", "Toujours utilisé"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi Tony Hoare a-t-il inventé le tri rapide ?", ["Pour gagner un concours d'échecs", "Pour trier des mots à traduire", "Pour classer des photos"], [1])]) },
+  { id: "csh-decouper", app: "csh", serie: "csh-projets", rarete: "commune", nom: "Découper", icone: "🧩",
+    theorie: "Un gros problème devient facile quand on le coupe en petits. Une méthode = une tâche = un nom clair.",
+    exemple: { etapes: ["Un problème", "Des morceaux", "Une méthode chacun"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est le meilleur nom de méthode ?", ["Truc2", "Methode1", "AfficherGrille"], [2])]) },
+  { id: "csh-boucle-jeu", app: "csh", serie: "csh-projets", rarete: "commune", nom: "La boucle de jeu", icone: "🎮",
+    theorie: "Presque tous les jeux tournent ainsi : afficher, lire l'action du joueur, calculer la suite, recommencer. Les jeux en 3D le font 60 fois par seconde.",
+    exemple: { etapes: ["Afficher", "Lire", "Calculer", "Recommencer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("60 images par seconde pendant 5 secondes : combien d'images ?", 300, "images")]) },
+  { id: "csh-valider", app: "csh", serie: "csh-projets", rarete: "peu-commune", nom: "Ne jamais faire confiance", icone: "🕵️",
+    theorie: "Le joueur tapera n'importe quoi. Est-ce un nombre ? La case existe-t-elle ? Est-elle libre ? On vérifie dans cet ordre.",
+    exemple: { etapes: ["Un nombre ?", "Dans la grille ?", "Libre ?"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre vérifier un coup au morpion ?", ["Est-ce un nombre ?", "La case existe-t-elle ?", "La case est-elle libre ?"], [2, 0, 1])]) },
+  { id: "csh-pas-a-pas", app: "csh", serie: "csh-projets", rarete: "rare", nom: "Le pas à pas", icone: "👣",
+    theorie: "Le programme avance ligne par ligne et montre chaque variable. C'est le meilleur outil pour trouver une erreur de logique.",
+    exemple: { etapes: ["Une ligne à la fois", "Les variables visibles", "L'erreur saute aux yeux"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le programme compile mais le score est faux. Quel outil ?", ["Le pas à pas", "La liste d'erreurs", "Le bouton Arrêter"], [0])]) },
+  { id: "csh-voisines", app: "csh", serie: "csh-projets", rarete: "epique", nom: "Les huit voisines", icone: "💣",
+    theorie: "Dans un démineur, chaque case a jusqu'à 8 voisines : deux petites boucles, de -1 à +1, les visitent toutes. Attention aux bords !",
+    exemple: { etapes: ["-1, 0, +1", "3 × 3 - 1 = 8", "Un coin n'en a que 3"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de voisines a une case dans un coin de la grille ?", 3, "")]) },
+  { id: "csh-hamilton", app: "csh", serie: "csh-projets", rarete: "legendaire", nom: "Le code de la Lune", icone: "🌙",
+    theorie: "En 1969, l'ordinateur d'Apollo 11 est surchargé juste avant de se poser sur la Lune. Le logiciel de l'équipe de Margaret Hamilton garde les tâches vitales et abandonne le reste : mission sauvée.",
+    exemple: { etapes: ["1969", "Margaret Hamilton", "Priorité au vital"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui dirigeait l'équipe du logiciel de vol d'Apollo ?", ["Neil Armstrong", "Margaret Hamilton", "Ada Lovelace"], [1])]) },
+  { id: "csh-pseudo-code", app: "csh", serie: "csh-methode", rarete: "commune", nom: "Le pseudo-code", icone: "📝",
+    theorie: "Un algorithme écrit en français bien rangé : LIRE, SI, TANT QUE, AFFICHER. On cherche la solution d'abord, les points-virgules ensuite.",
+    exemple: { etapes: ["LIRE n", "SI … ALORS …", "Puis on traduit"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe chaque ligne à sa traduction.", [["AFFICHER n", "Console.WriteLine(n);"], ["n ← 5", "n = 5;"], ["TANT QUE n > 0", "while (n > 0)"]])]) },
+  { id: "csh-interprete", app: "csh", serie: "csh-methode", rarete: "commune", nom: "Compilé ou interprété", icone: "🗣️",
+    theorie: "Le compilateur traduit tout le livre avant l'impression. L'interpréteur traduit la conférence en direct. C# est compilé, Python est interprété.",
+    exemple: { etapes: ["Compilé : tout, avant", "Interprété : au fur et à mesure"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Compilé ou interprété ?", ["Compilé", "Interprété"], [["C#", 0], ["Python", 1], ["Tout est traduit avant le départ", 0], ["Traduit pendant l'exécution", 1]])]) },
+  { id: "csh-cahier-charges", app: "csh", serie: "csh-methode", rarete: "peu-commune", nom: "Le cahier des charges", icone: "📋",
+    theorie: "Il dit ce que le client veut, pas comment le faire. Les noms donnent les données, les verbes donnent les méthodes, les « doit » donnent les tests.",
+    exemple: { etapes: ["Noms : données", "Verbes : méthodes", "Règles : if et tests"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Donnée ou méthode ?", ["Donnée", "Méthode"], [["Le plan des sièges", 0], ["Réserver un siège", 1], ["Le nombre de tables", 0], ["Afficher le plan", 1]])]) },
+  { id: "csh-decalage", app: "csh", serie: "csh-methode", rarete: "rare", nom: "Le grand décalage", icone: "🚃",
+    theorie: "Insérer dans un tableau : pousser les cases vers la droite en partant de la FIN. Supprimer : les ramener vers la gauche en partant du trou.",
+    exemple: { etapes: ["Insérer : de la fin", "Supprimer : du trou", "nb++ ou nb--"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("nb = 20. On insère à l'indice 15. Combien de cases décaler ?", 5, "cases")]) },
+  { id: "csh-jeu-tests", app: "csh", serie: "csh-methode", rarete: "epique", nom: "Le jeu de tests", icone: "🧪",
+    theorie: "Trois familles : le cas normal, le cas limite (zéro, dernière case, tableau vide) et le cas d'erreur. Les bugs adorent les bords.",
+    exemple: { etapes: ["Normal", "Limite", "Erreur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour « majeur à partir de 18 ans », quel âge faut-il absolument tester ?", ["18", "35", "50"], [0])]) },
+  { id: "csh-lovelace", app: "csh", serie: "csh-methode", rarete: "legendaire", nom: "Un siècle d'avance", icone: "👩‍💻",
+    theorie: "En 1843, Ada Lovelace publie, étape par étape, la façon de calculer des nombres de Bernoulli avec la machine analytique de Charles Babbage. La machine ne sera jamais terminée : l'algorithme est né avant l'ordinateur.",
+    exemple: { etapes: ["1843", "Un algorithme publié", "Avant l'ordinateur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'a publié Ada Lovelace en 1843 ?", ["Le premier jeu vidéo", "Le premier langage compilé", "Un algorithme pour une machine jamais terminée"], [2])]) }
+);
+
+
 // ===== CartesReseau.gs =====
 /**
  * CartesReseau.gs — Album de la planète « Réseau » de la galaxie des 6e (res).
@@ -32677,7 +58127,9 @@ SERIES_CARTES.push(
   {"id": "res-bases", "app": "res", "module": "res-01", "nom": "Les bases du réseau", "icone": "🌐", "legendaire": "res-arpanet"},
   {"id": "res-topologies", "app": "res", "module": "res-02", "nom": "Topologies et supports", "icone": "🕸️", "legendaire": "res-cables-sous-marins"},
   {"id": "res-adresses", "app": "res", "module": "res-03", "nom": "Bits et adresses", "icone": "🔢", "legendaire": "res-ipv4-epuise"},
-  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"}
+  {"id": "res-services", "app": "res", "module": "res-06", "nom": "Protocoles et services", "icone": "📡", "legendaire": "res-web"},
+  {"id": "res-commutation", "app": "res", "module": "res-05", "nom": "Câbles et commutation", "icone": "🔌", "legendaire": "res-ethernet"},
+  {"id": "res-vlan", "app": "res", "module": "res-07", "nom": "VLAN et administration", "icone": "🧩", "legendaire": "res-8021q"}
 );
 CARTES.push(
   { id: "res-lan", app: "res", serie: "res-bases", rarete: "commune", nom: "Le réseau local", icone: "🏠",
@@ -32775,15 +58227,616 @@ CARTES.push(
   { id: "res-web", app: "res", serie: "res-services", rarete: "legendaire", nom: "La naissance du Web", icone: "🕸️",
     theorie: "En 1989, au laboratoire européen de physique près de Genève, Tim Berners-Lee propose le Web : des pages reliées par des liens, avec HTTP et HTML. Le premier site ouvre en 1991.",
     exemple: { etapes: ["1989 : l'idée", "HTTP + HTML", "1991 : le premier site"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) }
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) },
+  { id: "res-carte-reseau", app: "res", serie: "res-commutation", rarete: "commune", nom: "La carte réseau", icone: "🪪",
+    theorie: "La carte réseau relie l'appareil au réseau. Elle a une adresse MAC gravée en usine et des réglages IP : adresse, masque, passerelle, DNS. Désactivée par erreur ? « Média déconnecté ».",
+    exemple: { etapes: ["Adresse MAC", "IP, masque, passerelle, DNS", "Activée ou désactivée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où lire l'adresse MAC et les réglages IP d'un PC ?", ["ipconfig /all", "ping", "tracert"], [0])]) },
+  { id: "res-t568b", app: "res", serie: "res-commutation", rarete: "commune", nom: "La norme T568B", icone: "🌈",
+    theorie: "Dans une prise RJ45 en T568B : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron. Les deux bouts pareils : câble droit.",
+    exemple: { etapes: ["8 fils, 4 paires", "T568B aux deux bouts", "= câble droit"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets les 4 premiers fils de la norme T568B dans l'ordre.", ["blanc-orange", "orange", "blanc-vert", "bleu"], [2, 0, 3, 1])]) },
+  { id: "res-cable-croise", app: "res", serie: "res-commutation", rarete: "peu-commune", nom: "Le câble croisé", icone: "✖️",
+    theorie: "Un bout en T568B, l'autre en T568A : les paires orange et verte sont croisées. Il relie deux appareils de la même famille : PC ↔ PC, switch ↔ switch.",
+    exemple: { etapes: ["T568B ↔ T568A", "Même famille", "PC ↔ PC, switch ↔ switch"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Droit ou croisé ?", ["Droit", "Croisé"], [["PC ↔ switch", 0], ["Switch ↔ switch", 1], ["PC ↔ PC", 1]])]) },
+  { id: "res-table-mac", app: "res", serie: "res-commutation", rarete: "rare", nom: "La table de commutation", icone: "📒",
+    theorie: "Le switch apprend l'adresse MAC de chaque expéditeur et le port où elle se trouve. Destinataire connu : un seul port. Inconnu : tous les ports sauf celui d'arrivée.",
+    exemple: { etapes: ["Il apprend l'expéditeur", "Il cherche le destinataire", "Inconnu : inondation"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le destinataire n'est pas encore dans la table. Le switch envoie la trame…", ["sur tous les ports sauf celui d'arrivée", "nulle part", "seulement au routeur"], [0])]) },
+  { id: "res-boole", app: "res", serie: "res-commutation", rarete: "epique", nom: "Le ET logique", icone: "🧮",
+    theorie: "Algèbre de Boole : 1 ET 1 = 1, sinon 0. Adresse IP ET masque = adresse du réseau. Exemple : 77 ET 192 = 64, donc 192.168.5.77/26 est dans le réseau 192.168.5.64.",
+    exemple: { etapes: ["1 ET 1 = 1", "Sinon 0", "IP ET masque = réseau"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien vaut 200 ET 240 ?", 192, "")]) },
+  { id: "res-ethernet", app: "res", serie: "res-commutation", rarete: "legendaire", nom: "La naissance d'Ethernet", icone: "⚡",
+    theorie: "Le 22 mai 1973, en Californie, Robert Metcalfe décrit dans une note un réseau local par câble : Ethernet. Cinquante ans plus tard, presque tous les réseaux câblés l'utilisent encore.",
+    exemple: { etapes: ["1973", "Une simple note", "Toujours là aujourd'hui"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("En quelle année Ethernet a-t-il été décrit pour la première fois ?", ["1973", "1995", "2007"], [0])]) },
+  { id: "res-vlan-def", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le VLAN", icone: "🧩",
+    theorie: "Un VLAN découpe un switch en plusieurs réseaux locaux séparés. Même numéro de VLAN = même réseau ; deux VLAN différents ne se parlent pas sans routeur.",
+    exemple: { etapes: ["Un numéro par port", "Même VLAN = même réseau", "Sinon : routeur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Deux PC sur le même switch, VLAN 10 et VLAN 20 : se joignent-ils sans routeur ?", ["Non", "Oui"], [0])]) },
+  { id: "res-trunk", app: "res", serie: "res-vlan", rarete: "commune", nom: "Le port trunk", icone: "🚇",
+    theorie: "Un port trunk transporte tous les VLAN d'un switch à l'autre. Chaque trame y porte une étiquette de 4 octets avec le numéro de son VLAN.",
+    exemple: { etapes: ["Entre deux switchs", "Tous les VLAN", "Étiquette 802.1Q"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Port d'accès ou trunk ?", ["Accès", "Trunk"], [["Le port d'un PC", 0], ["Le lien entre deux étages", 1], ["Le port d'une imprimante", 0]])]) },
+  { id: "res-admin", app: "res", serie: "res-vlan", rarete: "peu-commune", nom: "Le commutateur administrable", icone: "🛠️",
+    theorie: "Il se règle par une page web ou une console : VLAN des ports, trunk, ports coupés, mot de passe, table de commutation. Un switch de base, lui, ne se règle pas.",
+    exemple: { etapes: ["VLAN et trunk", "Ports coupés", "Mot de passe"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["VLAN par port", "Séparer les services"], ["Port coupé", "Bloquer un branchement sauvage"], ["Mot de passe", "Protéger la configuration"]])]) },
+  { id: "res-ports-coupes", app: "res", serie: "res-vlan", rarete: "rare", nom: "Les ports coupés", icone: "🚫",
+    theorie: "Un port libre et actif, c'est une porte ouverte : n'importe qui peut y brancher un PC. On désactive les ports inutilisés dans l'administration du switch.",
+    exemple: { etapes: ["Port libre = porte ouverte", "On le désactive", "On le réactive au besoin"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faire des ports inutilisés d'un switch administrable ?", ["Les désactiver", "Les mettre en trunk", "Rien"], [0])]) },
+  { id: "res-vlan-routeur", app: "res", serie: "res-vlan", rarete: "epique", nom: "Relier les VLAN", icone: "🔁",
+    theorie: "Deux VLAN = deux réseaux IP. Pour qu'ils échangent, il faut un routeur avec une interface dans chaque VLAN : c'est la passerelle de ce VLAN.",
+    exemple: { etapes: ["Deux VLAN, deux réseaux", "Un routeur", "Une interface par VLAN"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel équipement permet à deux VLAN de communiquer ?", ["Un routeur", "Un hub", "Un câble croisé"], [0])]) },
+  { id: "res-8021q", app: "res", serie: "res-vlan", rarete: "legendaire", nom: "La norme des VLAN", icone: "📜",
+    theorie: "En 1998, les ingénieurs des réseaux adoptent la norme 802.1Q : une étiquette de 4 octets dans chaque trame, avec un numéro de VLAN de 1 à 4094. Les switchs de toutes les marques se comprennent enfin.",
+    exemple: { etapes: ["1998", "Étiquette de 4 octets", "VLAN 1 à 4094"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de numéros de VLAN utilisables va de 1 à 4094 ?", 4094, "")]) }
+);
+
+
+// ===== CartesPoo.gs =====
+/**
+ * CartesPoo.gs — Album de la planète « Programmation orientée objet » de la galaxie des 6e (poo).
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la galaxie des 6e.
+ */
+MODULES_TOUJOURS_OUVERTS.push("poo-01");
+
+SERIES_CARTES.push(
+  {"id": "poo-objets", "app": "poo", "module": "poo-01", "nom": "Classes et objets", "icone": "🧱", "legendaire": "poo-simula"},
+  {"id": "poo-methodes", "app": "poo", "module": "poo-02", "nom": "Les méthodes", "icone": "⚡", "legendaire": "poo-smalltalk"},
+  {"id": "poo-constructeurs", "app": "poo", "module": "poo-03", "nom": "Les constructeurs", "icone": "🏗️", "legendaire": "poo-mars"},
+  {"id": "poo-encapsulation", "app": "poo", "module": "poo-04", "nom": "Encapsulation", "icone": "🔐", "legendaire": "poo-iceberg"},
+  {"id": "poo-modeliser", "app": "poo", "module": "poo-05", "nom": "Modéliser", "icone": "📐", "legendaire": "poo-amis-uml"},
+  {"id": "poo-static", "app": "poo", "module": "poo-06", "nom": "static et enum", "icone": "🌐", "legendaire": "poo-singleton"},
+  {"id": "poo-listes", "app": "poo", "module": "poo-07", "nom": "Listes d'objets", "icone": "📚", "legendaire": "poo-files"},
+  {"id": "poo-collaborer", "app": "poo", "module": "poo-08", "nom": "Objets qui collaborent", "icone": "🤖", "legendaire": "poo-milliard"},
+  {"id": "poo-tester", "app": "poo", "module": "poo-09", "nom": "Tester et améliorer", "icone": "🧪", "legendaire": "poo-papillon"},
+  {"id": "poo-applications", "app": "poo", "module": "poo-10", "nom": "Applications complètes", "icone": "🎮", "legendaire": "poo-patrons"},
+  {"id": "poo-heritage", "app": "poo", "module": "poo-11", "nom": "Bonus : héritage", "icone": "🧬", "legendaire": "poo-object"},
+  {"id": "poo-polymorphisme", "app": "poo", "module": "poo-12", "nom": "Bonus : polymorphisme", "icone": "🎭", "legendaire": "poo-liskov"}
+);
+CARTES.push(
+  { id: "poo-moule", app: "poo", serie: "poo-objets", rarete: "commune", nom: "La classe, le moule", icone: "🧇",
+    theorie: "Une classe est un plan de fabrication : elle décrit ce que chaque objet possède et sait faire. Le moule n'est pas une gaufre : la classe n'est pas un objet.",
+    exemple: { etapes: ["class Robot { … }", "Un seul plan", "Autant d'objets qu'on veut"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Une classe, c'est…", ["un objet terminé", "un plan de fabrication", "une variable"], [1])]) },
+  { id: "poo-new", app: "poo", serie: "poo-objets", rarete: "commune", nom: "new, la fabrique", icone: "🏭",
+    theorie: "new Robot() construit un objet en mémoire. Cela s'appelle instancier, et l'objet est une instance de la classe. Pas de new, pas d'objet !",
+    exemple: { etapes: ["Robot r = new Robot();", "Instancier", "1 new = 1 objet"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Dans un programme, new Robot() est exécuté 4 fois et suivi de 2 affectations b = a. Combien de robots ?", 4, "")]) },
+  { id: "poo-attribut", app: "poo", serie: "poo-objets", rarete: "peu-commune", nom: "L'attribut", icone: "🏷️",
+    theorie: "Un attribut est une information rangée dans l'objet : nom, énergie, position. Chaque objet a ses propres valeurs. On y accède avec un point : r.Energie.",
+    exemple: { etapes: ["public int Energie = 100;", "r.Energie", "Une valeur par objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment lire l'énergie du robot r ?", ["Energie(r)", "r.Energie", "r->Energie", "Robot.r"], [1])]) },
+  { id: "poo-reference", app: "poo", serie: "poo-objets", rarete: "rare", nom: "La flèche", icone: "🏹",
+    theorie: "Une variable d'objet contient une référence : une flèche vers l'objet. Après b = a, deux flèches visent le même robot. Changer l'un, c'est changer l'autre !",
+    exemple: { etapes: ["a → #1", "b = a", "b → #1 aussi"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("a.Vie vaut 10. On écrit b = a; puis b.Vie = 3;. Que vaut a.Vie ?", 3, "")]) },
+  { id: "poo-recyclage", app: "poo", serie: "poo-objets", rarete: "epique", nom: "Le recycleur", icone: "♻️",
+    theorie: "Quand plus aucune variable ne vise un objet, C# libère sa mémoire tout seul. Ce service s'appelle le ramasse-miettes (garbage collector).",
+    exemple: { etapes: ["Plus de référence", "Objet perdu", "Mémoire récupérée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quand un objet est-il recyclé ?", ["Au bout de 10 secondes", "Quand on l'affiche", "Quand plus rien ne le référence", "Jamais"], [2])]) },
+  { id: "poo-simula", app: "poo", serie: "poo-objets", rarete: "legendaire", nom: "Le premier objet", icone: "🚢",
+    theorie: "Dans les années 1960, en Norvège, Ole-Johan Dahl et Kristen Nygaard créent Simula pour simuler des systèmes réels, comme des ports et leurs navires. Les classes et les objets sont nés là.",
+    exemple: { etapes: ["Norvège, années 1960", "Simula", "Dahl et Nygaard"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour quoi le langage Simula a-t-il été créé ?", ["Faire des sites web", "Composer de la musique", "Simuler des systèmes réels"], [2])]) },
+  { id: "poo-action", app: "poo", serie: "poo-methodes", rarete: "commune", nom: "La méthode", icone: "🎬",
+    theorie: "Une méthode est une action de l'objet, écrite dans sa classe. On l'appelle sur un objet précis : a.Avancer(3) fait bouger a, et personne d'autre.",
+    exemple: { etapes: ["public void Avancer(int n)", "a.Avancer(3);", "Seul a bouge"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("a.Avancer(3); Qui avance ?", ["L'objet a seulement", "Tous les robots", "La classe Robot"], [0])]) },
+  { id: "poo-this", app: "poo", serie: "poo-methodes", rarete: "commune", nom: "this : moi", icone: "🪞",
+    theorie: "Dans une méthode, this désigne l'objet qui a reçu l'appel. Il sert surtout quand un paramètre porte le même nom qu'un attribut : this.nom = nom;",
+    exemple: { etapes: ["this = cet objet-ci", "this.nom : l'attribut", "nom : le paramètre"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("this.vie = vie; Que désigne le vie de droite ?", ["L'attribut", "Le paramètre", "La classe"], [1])]) },
+  { id: "poo-repondre", app: "poo", serie: "poo-methodes", rarete: "peu-commune", nom: "Agir ou répondre", icone: "💬",
+    theorie: "Une méthode void agit. Une méthode avec un type renvoie une réponse avec return : bool EstVide(), string Decrire(). L'objet connaît déjà ses propres données.",
+    exemple: { etapes: ["void : une action", "bool, int… : une réponse", "return"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Action ou réponse ?", ["Action (void)", "Réponse (return)"], [["Recharger()", 0], ["EstDetruit()", 1], ["Avancer(3)", 0], ["CalculerPrix()", 1]])]) },
+  { id: "poo-regle", app: "poo", serie: "poo-methodes", rarete: "rare", nom: "Une règle, un seul endroit", icone: "📏",
+    theorie: "« Avancer coûte de l'énergie » : écrite dans la méthode, la règle s'applique à tous les robots, partout, toujours. Changer la règle ? Une seule ligne à modifier.",
+    exemple: { etapes: ["Règle dans la méthode", "Impossible à oublier", "Une ligne à changer"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Avancer(n) coûte 4 par case. Un robot à 50 avance de 6 cases. Combien lui reste-t-il ?", 26, "")]) },
+  { id: "poo-chaine", app: "poo", serie: "poo-methodes", rarete: "epique", nom: "L'effet domino", icone: "🁫",
+    theorie: "Une méthode peut en appeler d'autres du même objet, sans écrire this : Patrouiller() appelle Avancer(), puis Tourner(). De petites méthodes simples s'assemblent en grandes missions.",
+    exemple: { etapes: ["Patrouiller()", "→ Avancer()", "→ Tourner()"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Patrouiller() appelle Avancer(), puis Tourner(). Remets dans l'ordre.", ["Début de Patrouiller", "Avancer", "Tourner", "Fin de Patrouiller"], [2, 0, 3, 1])]) },
+  { id: "poo-smalltalk", app: "poo", serie: "poo-methodes", rarete: "legendaire", nom: "Des messages", icone: "✉️",
+    theorie: "Dans les années 1970, l'équipe d'Alan Kay crée Smalltalk. Son idée : un programme est une société d'objets qui s'envoient des messages. Appeler une méthode, c'est envoyer un message.",
+    exemple: { etapes: ["Années 1970", "Alan Kay", "Objets + messages"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour Alan Kay, les objets…", ["se copient sans fin", "vivent dans des tableaux", "s'envoient des messages"], [2])]) },
+  { id: "poo-ctor", app: "poo", serie: "poo-constructeurs", rarete: "commune", nom: "Le constructeur", icone: "👷",
+    theorie: "Il prépare l'objet à sa naissance. Il porte exactement le nom de la classe et n'a aucun type de retour, même pas void. new l'appelle automatiquement.",
+    exemple: { etapes: ["public Robot(string nom)", "Même nom que la classe", "Pas de type de retour"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est un constructeur de la classe Robot ?", ["public Robot(string n)", "public void Robot(string n)", "public robot(string n)"], [0])]) },
+  { id: "poo-complet", app: "poo", serie: "poo-constructeurs", rarete: "commune", nom: "Naître complet", icone: "👶",
+    theorie: "Un constructeur avec paramètres oblige à donner les informations importantes : impossible de fabriquer un vaisseau sans nom. Oublier un argument donne l'erreur CS7036.",
+    exemple: { etapes: ["new Vaisseau(\"Aurora\")", "new Vaisseau() : refusé", "CS7036"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le seul constructeur est Vaisseau(string nom). Que donne new Vaisseau() ?", ["Un vaisseau sans nom", "Une erreur de compilation", "null"], [1])]) },
+  { id: "poo-defaut", app: "poo", serie: "poo-constructeurs", rarete: "peu-commune", nom: "Le cadeau qui disparaît", icone: "🎁",
+    theorie: "Une classe sans constructeur en reçoit un, vide et gratuit. Dès que tu écris le tien, le gratuit disparaît. Pour garder les deux façons de créer, écris les deux.",
+    exemple: { etapes: ["Aucun écrit : un gratuit", "Un écrit : plus de gratuit"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une classe contient 2 constructeurs écrits par toi. De combien de façons peut-on créer un objet ?", 2, "")]) },
+  { id: "poo-surcharge", app: "poo", serie: "poo-constructeurs", rarete: "rare", nom: "Plusieurs portes d'entrée", icone: "🚪",
+    theorie: "Une classe peut avoir plusieurs constructeurs, si leurs paramètres diffèrent. : this(…) permet à l'un d'appeler l'autre, pour ne rien recopier.",
+    exemple: { etapes: ["Robot(string, int)", "Robot(string)", ": this(nom, 100)"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quel constructeur est choisi ?", [["new Robot(\"Zed\")", "Robot(string)"], ["new Robot(\"Zed\", 5)", "Robot(string, int)"], ["new Robot()", "Robot()"]])]) },
+  { id: "poo-zero", app: "poo", serie: "poo-constructeurs", rarete: "epique", nom: "Les valeurs fantômes", icone: "👻",
+    theorie: "Un attribut oublié ne contient pas n'importe quoi : un nombre vaut 0, un bool vaut false, un texte ou un objet vaut null. C'est propre, mais souvent faux !",
+    exemple: { etapes: ["int : 0", "bool : false", "string : null"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quelle valeur reçoit un attribut oublié ?", [["int", "0"], ["bool", "false"], ["string", "null"]])]) },
+  { id: "poo-mars", app: "poo", serie: "poo-constructeurs", rarete: "legendaire", nom: "Le bon plan de Mars", icone: "🛰️",
+    theorie: "En 1999, une sonde se perd près de Mars : un logiciel donnait des mesures en unités anglaises, l'autre attendait des unités métriques. Un objet Mesure avec son unité aurait évité la confusion.",
+    exemple: { etapes: ["1999, Mars", "Deux unités mélangées", "Donnée + unité = objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi cette sonde a-t-elle été perdue ?", ["Elle a été heurtée", "Il manquait un point-virgule", "Deux logiciels utilisaient des unités différentes"], [2])]) },
+  { id: "poo-private", app: "poo", serie: "poo-encapsulation", rarete: "commune", nom: "private, le verrou", icone: "🔒",
+    theorie: "Un membre privé n'est utilisable que dans sa classe. De l'extérieur, le compilateur refuse : CS0122. Sans mot de visibilité, un membre de classe est privé.",
+    exemple: { etapes: ["private int credits;", "Dehors : CS0122", "Par défaut : privé"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Accessible au programme principal ?", ["Oui", "Non"], [["public int Score;", 0], ["private int code;", 1], ["string cle;", 1], ["public void Tirer()", 0]])]) },
+  { id: "poo-guichet", app: "poo", serie: "poo-encapsulation", rarete: "commune", nom: "Le guichet", icone: "🏦",
+    theorie: "Les données sont au coffre, les méthodes publiques au guichet : elles vérifient avant d'agir. Personne ne met −9000 crédits sur un compte.",
+    exemple: { etapes: ["Donnée privée", "Méthode publique", "Contrôle au passage"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Un compte à 80 refuse les retraits trop grands. On retire 50, puis 40. Que reste-t-il ?", 30, "")]) },
+  { id: "poo-propriete", app: "poo", serie: "poo-encapsulation", rarete: "peu-commune", nom: "La propriété", icone: "🚦",
+    theorie: "Elle s'utilise comme un attribut, mais get et set sont du code. { get; private set; } : tout le monde lit, seule la classe écrit. Parfait pour un score.",
+    exemple: { etapes: ["{ get; set; }", "{ get; private set; }", "{ get; }"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quel besoin ?", [["{ get; set; }", "Lire et écrire partout"], ["{ get; private set; }", "Lire partout, écrire dans la classe"], ["{ get; }", "Fixé à la création"]])]) },
+  { id: "poo-value", app: "poo", serie: "poo-encapsulation", rarete: "rare", nom: "value, le candidat", icone: "🎟️",
+    theorie: "Dans set, value est la valeur proposée. On peut la limiter, la corriger ou la refuser avant de la ranger : la vie reste entre 0 et 100, quoi qu'il arrive.",
+    exemple: { etapes: ["v.Vie = 250;", "value = 250", "rangé : 100"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Le set limite Vie entre 0 et 100. On écrit v.Vie = 80; puis v.Vie += 35;. Que vaut v.Vie ?", 100, "")]) },
+  { id: "poo-throw", app: "poo", serie: "poo-encapsulation", rarete: "epique", nom: "Refuser franchement", icone: "🧨",
+    theorie: "throw lance une exception : la méthode s'arrête et prévient. Celui qui l'utilise peut l'attraper avec try et catch. Mieux vaut une alarme qu'une erreur silencieuse.",
+    exemple: { etapes: ["throw new …Exception", "try { … }", "catch { … }"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Un retrait impossible est attrapé. Remets dans l'ordre.", ["Entrer dans try", "La méthode lance l'exception", "Exécuter catch"], [1, 2, 0])]) },
+  { id: "poo-iceberg", app: "poo", serie: "poo-encapsulation", rarete: "legendaire", nom: "L'iceberg", icone: "🧊",
+    theorie: "Un bon objet montre peu et cache beaucoup, comme un iceberg. L'informaticien David Parnas défend cette idée dès 1972 : cacher ce qui risque de changer.",
+    exemple: { etapes: ["Visible : quelques méthodes", "Caché : le mécanisme", "Parnas, 1972"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faut-il cacher en priorité ?", ["Ce qui risque de changer", "Le nom de la classe", "Tout, sans exception"], [0])]) },
+  { id: "poo-noms-verbes", app: "poo", serie: "poo-modeliser", rarete: "commune", nom: "Noms et verbes", icone: "🔎",
+    theorie: "Dans un cahier des charges, un nom important devient une classe, un nom qui décrit devient un attribut, un verbe devient une méthode.",
+    exemple: { etapes: ["Nom : classe ou attribut", "Verbe : méthode", "« Jamais » : contrôle"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Attribut ou méthode ?", ["Attribut", "Méthode"], [["batterie", 0], ["décoller", 1], ["numéro", 0], ["livrer un colis", 1]])]) },
+  { id: "poo-uml", app: "poo", serie: "poo-modeliser", rarete: "commune", nom: "Les trois étages", icone: "🏢",
+    theorie: "Un diagramme de classe a trois étages : le nom, les attributs, les méthodes. + veut dire public, − privé, # protected. Le type s'écrit après les deux points.",
+    exemple: { etapes: ["Nom", "Attributs", "Méthodes"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Que veut dire chaque signe ?", [["+", "public"], ["−", "private"], ["#", "protected"]])]) },
+  { id: "poo-nommer", app: "poo", serie: "poo-modeliser", rarete: "peu-commune", nom: "Bien nommer", icone: "✍️",
+    theorie: "Une classe : un nom au singulier avec une majuscule (Drone). Une méthode : un verbe avec une majuscule (Decoller). Un attribut privé : une minuscule (batterie).",
+    exemple: { etapes: ["class Drone", "void Decoller()", "int batterie"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel nom convient à une classe ?", ["lesNavettes", "faireNavette", "n1", "Navette"], [3])]) },
+  { id: "poo-abstraction", app: "poo", serie: "poo-modeliser", rarete: "rare", nom: "Oublier exprès", icone: "🧹",
+    theorie: "Modéliser, c'est choisir. La couleur des cheveux d'un élève ne sert à rien dans un programme de notes : on l'oublie. Cette simplification s'appelle l'abstraction.",
+    exemple: { etapes: ["Le monde réel", "Ce qui est utile", "Le modèle"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour une application de prêt de livres, quel attribut de Livre est inutile ?", ["Le poids du papier", "Le titre", "L'auteur", "Est-il emprunté ?"], [0])]) },
+  { id: "poo-commentaire", app: "poo", serie: "poo-modeliser", rarete: "epique", nom: "Le mode d'emploi", icone: "📖",
+    theorie: "/// au-dessus d'une méthode crée sa documentation : à quoi elle sert, ses paramètres, ses limites. L'éditeur l'affiche à ceux qui l'utilisent.",
+    exemple: { etapes: ["/// <summary>", "/// <param>", "/// <returns>"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un bon commentaire explique…", ["chaque point-virgule", "le pourquoi et les limites", "ce que tout le monde voit déjà"], [1])]) },
+  { id: "poo-amis-uml", app: "poo", serie: "poo-modeliser", rarete: "legendaire", nom: "Les trois amis", icone: "🤝",
+    theorie: "Dans les années 1990, chacun dessinait ses classes à sa façon. Grady Booch, Ivar Jacobson et James Rumbaugh, surnommés « les trois amigos », réunissent leurs méthodes : c'est UML.",
+    exemple: { etapes: ["Années 1990", "Booch, Jacobson, Rumbaugh", "UML"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien d'« amigos » ont réuni leurs méthodes pour créer UML ?", 3, "")]) },
+  { id: "poo-static-un", app: "poo", serie: "poo-static", rarete: "commune", nom: "static, le bien commun", icone: "🏛️",
+    theorie: "Un attribut static existe en un seul exemplaire, pour toute la classe. On l'utilise avec le nom de la classe : Robot.Nombre.",
+    exemple: { etapes: ["static int Nombre", "Un seul exemplaire", "Robot.Nombre"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Par objet ou static ?", ["Par objet", "static"], [["Le nom", 0], ["Le nombre total créé", 1], ["La position", 0], ["Le record du jeu", 1]])]) },
+  { id: "poo-math", app: "poo", serie: "poo-static", rarete: "commune", nom: "Math, l'outil sans objet", icone: "🧮",
+    theorie: "Math.Max(3, 8) : tu n'écris jamais new Math(). Ses méthodes sont static : elles calculent avec leurs paramètres, sans aucun objet.",
+    exemple: { etapes: ["Math.Max(3, 8)", "Pas de new", "Pas de this"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Que vaut Math.Max(Math.Min(140, 100), 0) ?", 100, "")]) },
+  { id: "poo-enum", app: "poo", serie: "poo-static", rarete: "peu-commune", nom: "La liste fermée", icone: "📋",
+    theorie: "enum Etat { Veille, Marche, Panne } : seules ces trois valeurs existent. Une faute de frappe devient une erreur de compilation, au lieu d'un bogue caché.",
+    exemple: { etapes: ["enum Etat { … }", "Etat.Marche", "Rien d'autre n'existe"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi une enum plutôt qu'un texte ?", ["C'est plus coloré", "Un texte est interdit", "Les fautes de frappe sont repérées"], [2])]) },
+  { id: "poo-enum-nombre", app: "poo", serie: "poo-static", rarete: "rare", nom: "Les numéros secrets", icone: "🔢",
+    theorie: "En coulisse, les valeurs d'une enum sont des nombres : 0, 1, 2… (int)Etat.Marche donne son numéro, (Etat)2 fait le chemin inverse.",
+    exemple: { etapes: ["Veille = 0", "Marche = 1", "Panne = 2"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("enum Jour { Lu, Ma, Me, Je, Ve } : que vaut (int)Jour.Je ?", 3, "")]) },
+  { id: "poo-matricule", app: "poo", serie: "poo-static", rarete: "epique", nom: "Le distributeur de numéros", icone: "🎫",
+    theorie: "Un compteur static augmenté dans le constructeur donne un numéro unique à chaque objet, comme les tickets d'une file d'attente.",
+    exemple: { etapes: ["Nombre++", "Numero = Nombre", "Jamais deux fois le même"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Le compteur commence à 0. Quel numéro reçoit le 7e robot créé ?", 7, "")]) },
+  { id: "poo-singleton", app: "poo", serie: "poo-static", rarete: "legendaire", nom: "L'unique", icone: "👑",
+    theorie: "Un seul président, un seul arbitre : certains programmes veulent un objet unique. Une astuce célèbre, le singleton, cache le constructeur et garde l'objet dans un attribut static.",
+    exemple: { etapes: ["Constructeur privé", "Un attribut static", "Un seul objet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment empêcher le reste du programme de faire new ?", ["Rendre le constructeur privé", "Supprimer la classe", "Écrire un commentaire"], [0])]) },
+  { id: "poo-list", app: "poo", serie: "poo-listes", rarete: "commune", nom: "La liste extensible", icone: "🪗",
+    theorie: "List<Robot> grandit et rétrécit, contrairement à un tableau. Add ajoute à la fin, Remove retire, Count donne la taille.",
+    exemple: { etapes: ["l.Add(x)", "l.Remove(x)", "l.Count"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste vide reçoit 5 Add, puis 2 RemoveAt(0). Que vaut Count ?", 3, "")]) },
+  { id: "poo-foreach", app: "poo", serie: "poo-listes", rarete: "commune", nom: "foreach, la visite", icone: "🚶",
+    theorie: "foreach (Robot r in liste) visite chaque objet, du premier au dernier. Idéal pour additionner, chercher ou compter. Mais défense de modifier la liste pendant la visite !",
+    exemple: { etapes: ["Du premier au dernier", "r change à chaque tour", "Ni Add ni Remove"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste contient 4 robots à 25 d'énergie. Quelle somme trouve la boucle ?", 100, "")]) },
+  { id: "poo-dernier", app: "poo", serie: "poo-listes", rarete: "peu-commune", nom: "Le dernier de la file", icone: "🐌",
+    theorie: "La première case est 0, la dernière est Count − 1. liste[liste.Count] n'existe pas : exception garantie.",
+    exemple: { etapes: ["Première : l[0]", "Dernière : l[l.Count - 1]", "l[l.Count] : exception"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une liste contient 12 éléments. Quelle est la position du dernier ?", 11, "")]) },
+  { id: "poo-a-rebours", app: "poo", serie: "poo-listes", rarete: "rare", nom: "Supprimer à reculons", icone: "🔙",
+    theorie: "Quand on retire un élément, les suivants avancent d'une case et la boucle en saute un. En partant de la fin, rien n'est oublié.",
+    exemple: { etapes: ["i = Count - 1", "i >= 0", "i--"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour supprimer les épaves d'une liste, on parcourt…", ["du début vers la fin avec foreach", "de la fin vers le début", "au hasard"], [1])]) },
+  { id: "poo-introuvable", app: "poo", serie: "poo-listes", rarete: "epique", nom: "Trouvé ou null", icone: "🔦",
+    theorie: "Une recherche renvoie l'objet dès qu'il est trouvé. S'il n'existe pas, return null; se place après la boucle, jamais dedans.",
+    exemple: { etapes: ["foreach… if… return", "Après la boucle", "return null;"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets la méthode Trouver dans l'ordre.", ["foreach (Robot r in liste)", "if (r.Nom == nom) return r;", "return null;"], [2, 0, 1])]) },
+  { id: "poo-files", app: "poo", serie: "poo-listes", rarete: "legendaire", nom: "Files et piles", icone: "🥞",
+    theorie: "D'autres collections existent : dans une file (Queue), le premier arrivé sort le premier, comme à la cantine. Dans une pile (Stack), c'est le dernier posé, comme des crêpes.",
+    exemple: { etapes: ["File : premier entré, premier sorti", "Pile : dernier entré, premier sorti"] },
+    defi: defiTheorie_("Classe.", [tClasser_("File ou pile ?", ["File", "Pile"], [["L'attente à la caisse", 0], ["Le bouton Annuler", 1], ["Les documents à imprimer", 0], ["Une pile d'assiettes", 1]])]) },
+  { id: "poo-a-un", app: "poo", serie: "poo-collaborer", rarete: "commune", nom: "« A un »", icone: "⚙️",
+    theorie: "Un vaisseau A UN moteur : la classe Vaisseau contient un attribut de type Moteur. Cette relation s'appelle la composition.",
+    exemple: { etapes: ["private Moteur moteur;", "« A un »", "Composition"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Phrase correcte ?", ["« A un »", "« Est un »"], [["Vaisseau, moteur", 0], ["Chat, animal", 1], ["Équipe, joueur", 0], ["Carré, figure", 1]])]) },
+  { id: "poo-cible", app: "poo", serie: "poo-collaborer", rarete: "commune", nom: "Moi contre toi", icone: "⚔️",
+    theorie: "a.Attaquer(b) : dans la méthode, this est a et cible est b. Le paramètre est une référence : c'est le vrai b qui perd de la vie, pas une copie.",
+    exemple: { etapes: ["this : a", "cible : b", "cible.Subir(…)"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("b a 100 de vie. a (force 35) attaque b deux fois. Combien reste-t-il à b ?", 30, "")]) },
+  { id: "poo-null", app: "poo", serie: "poo-collaborer", rarete: "peu-commune", nom: "null, le vide", icone: "🕳️",
+    theorie: "null veut dire « aucun objet ». Lui demander quelque chose arrête le programme : NullReferenceException. Le réflexe : if (v != null).",
+    exemple: { etapes: ["Vaisseau v = null;", "v.Nom : exception", "if (v != null)"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("v vaut null. Que fait v.Decoller(); ?", ["Rien du tout", "v est créé", "Le programme s'arrête avec une exception"], [2])]) },
+  { id: "poo-dico", app: "poo", serie: "poo-collaborer", rarete: "rare", nom: "Le dictionnaire", icone: "📔",
+    theorie: "Dictionary retrouve une valeur par sa clé, sans tout parcourir : stock[\"fer\"]. Chaque clé est unique. Vérifie avec ContainsKey avant de lire.",
+    exemple: { etapes: ["Clé : \"fer\"", "Valeur : 12", "ContainsKey(\"fer\")"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("stock[\"fer\"] = 5; stock[\"fer\"] += 4; stock[\"fer\"] = 2; Que vaut stock[\"fer\"] ?", 2, "")]) },
+  { id: "poo-metier", app: "poo", serie: "poo-collaborer", rarete: "epique", nom: "Chacun son métier", icone: "🧑‍🔧",
+    theorie: "Une classe, une responsabilité. Le compte vérifie son solde, le magasin organise la vente, l'écran affiche. Une classe qui fait tout devient vite impossible à corriger.",
+    exemple: { etapes: ["Compte : le solde", "Magasin : la vente", "Écran : l'affichage"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Qui s'en occupe ?", [["Vérifier le solde", "Compte"], ["Choisir l'article", "Client"], ["Compter le stock", "Magasin"]])]) },
+  { id: "poo-milliard", app: "poo", serie: "poo-collaborer", rarete: "legendaire", nom: "L'erreur à un milliard", icone: "💸",
+    theorie: "En 1965, Tony Hoare invente la référence null, « parce que c'était facile ». En 2009, il l'appelle son erreur à un milliard de dollars, à cause de tous les plantages provoqués.",
+    exemple: { etapes: ["1965 : null", "2009 : les excuses", "Vérifie avant d'utiliser"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment Tony Hoare appelle-t-il l'invention de null ?", ["Son erreur à un milliard de dollars", "Son plus beau cadeau", "Un simple détail"], [0])]) },
+  { id: "poo-test", app: "poo", serie: "poo-tester", rarete: "commune", nom: "Le test", icone: "✅",
+    theorie: "Un test compare un résultat obtenu à un résultat attendu, décidé à l'avance. Après chaque modification, on relance tous les tests.",
+    exemple: { etapes: ["Préparer", "Exécuter", "Comparer"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets un test dans l'ordre.", ["Créer un objet", "Appeler la méthode", "Comparer avec l'attendu"], [1, 2, 0])]) },
+  { id: "poo-limites", app: "poo", serie: "poo-tester", rarete: "commune", nom: "Vivre à la limite", icone: "📍",
+    theorie: "Les bogues adorent les limites : zéro, le maximum, une liste vide, juste avant et juste après un seuil. C'est là qu'il faut tester en premier.",
+    exemple: { etapes: ["Seuil : 18", "Tester 17", "Tester 18"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Gratuit avant 12 ans : quels âges tester d'abord ?", ["5 et 6", "11 et 12", "40 et 50"], [1])]) },
+  { id: "poo-trois-erreurs", app: "poo", serie: "poo-tester", rarete: "peu-commune", nom: "Trois sortes d'erreurs", icone: "🚨",
+    theorie: "La compilation bloque le départ. L'exception arrête le voyage. L'erreur de logique, elle, ne dit rien : le résultat est faux, en silence.",
+    exemple: { etapes: ["Compilation : liste d'erreurs", "Exécution : exception", "Logique : les tests"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quelle erreur ?", ["Compilation", "Exécution", "Logique"], [["Accolade oubliée", 0], ["Objet null utilisé", 1], ["Moyenne fausse", 2]])]) },
+  { id: "poo-pas-a-pas", app: "poo", serie: "poo-tester", rarete: "rare", nom: "Le ralenti", icone: "🐢",
+    theorie: "Le pas à pas exécute une ligne à la fois et montre la mémoire. Compare avec ce que tu attends : la première valeur surprenante désigne le coupable.",
+    exemple: { etapes: ["Une ligne", "Regarder la mémoire", "Première surprise"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pendant le pas à pas, que cherche-t-on ?", ["La ligne la plus longue", "La fin du programme", "La première valeur inattendue"], [2])]) },
+  { id: "poo-refactoring", app: "poo", serie: "poo-tester", rarete: "epique", nom: "Ranger sans casser", icone: "🧺",
+    theorie: "Remanier, c'est rendre le code plus clair sans changer ce qu'il fait : supprimer les copier-coller, couper les méthodes trop longues, choisir de meilleurs noms.",
+    exemple: { etapes: ["Même comportement", "Code plus clair", "Tests relancés"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Après un remaniement réussi, le programme…", ["fait exactement la même chose", "a de nouvelles fonctions", "est écrit dans un autre langage"], [0])]) },
+  { id: "poo-papillon", app: "poo", serie: "poo-tester", rarete: "legendaire", nom: "Le premier insecte", icone: "🦋",
+    theorie: "En 1947, l'équipe du Harvard Mark II trouve un papillon de nuit coincé dans la machine et le colle dans le carnet de bord : « premier vrai cas de bug découvert ». Le mot existait déjà !",
+    exemple: { etapes: ["1947", "Harvard Mark II", "Un papillon de nuit"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("En quelle année le papillon a-t-il été collé dans le carnet ?", 1947, "")]) },
+  { id: "poo-cahier", app: "poo", serie: "poo-applications", rarete: "commune", nom: "Le cahier des charges", icone: "📜",
+    theorie: "Il dit ce que l'application doit faire, pas comment. On le lit en entier, on surligne, on pose des questions… et seulement après, on code.",
+    exemple: { etapes: ["Lire", "Surligner", "Modéliser", "Coder"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets le projet dans l'ordre.", ["Lire le cahier des charges", "Dessiner les classes", "Coder et tester", "Livrer"], [3, 1, 0, 2])]) },
+  { id: "poo-brique", app: "poo", serie: "poo-applications", rarete: "commune", nom: "Une brique à la fois", icone: "🧱",
+    theorie: "Écris une petite classe, teste-la, puis passe à la suivante. Chercher un bogue dans 20 lignes prend une minute ; dans 300 lignes, une soirée.",
+    exemple: { etapes: ["Écrire un peu", "Tester", "Recommencer"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quand faut-il tester ?", ["Seulement à la fin", "Après chaque petite étape", "Seulement si ça plante"], [1])]) },
+  { id: "poo-ecran", app: "poo", serie: "poo-applications", rarete: "peu-commune", nom: "L'écran à part", icone: "🖥️",
+    theorie: "Les classes du jeu calculent et renvoient ; une autre partie affiche. Le même jeu peut alors tourner dans une console, une fenêtre ou un téléphone.",
+    exemple: { etapes: ["Les règles", "L'affichage", "Deux parties séparées"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Règles ou affichage ?", ["Règles du jeu", "Affichage"], [["Calculer les dégâts", 0], ["Dessiner la barre de vie", 1], ["Décider du gagnant", 0], ["Écrire « Game over »", 1]])]) },
+  { id: "poo-boucle-jeu", app: "poo", serie: "poo-applications", rarete: "rare", nom: "Le cœur du jeu", icone: "💓",
+    theorie: "Presque tous les jeux battent au même rythme : lire les commandes, mettre à jour les objets, dessiner, recommencer. Souvent 60 fois par seconde.",
+    exemple: { etapes: ["Lire", "Mettre à jour", "Dessiner"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("À 60 images par seconde, combien de tours en 5 secondes ?", 300, "")]) },
+  { id: "poo-testeur", app: "poo", serie: "poo-applications", rarete: "epique", nom: "Le regard neuf", icone: "👀",
+    theorie: "Tu connais trop bien ton programme pour le casser. Donne-le à quelqu'un d'autre : il cliquera là où tu n'aurais jamais cliqué.",
+    exemple: { etapes: ["Quelqu'un d'autre", "Des gestes imprévus", "Des bogues trouvés"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui trouve le mieux les défauts de ton jeu ?", ["Toi, juste après l'avoir écrit", "Le compilateur", "Quelqu'un qui ne l'a jamais vu"], [2])]) },
+  { id: "poo-patrons", app: "poo", serie: "poo-applications", rarete: "legendaire", nom: "Le livre des recettes", icone: "👨‍🍳",
+    theorie: "En 1994, quatre auteurs décrivent 23 « patrons de conception » : des solutions éprouvées à des problèmes d'objets qui reviennent toujours. On les surnomme la bande des quatre.",
+    exemple: { etapes: ["1994", "23 patrons", "La bande des quatre"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de patrons de conception décrit ce livre ?", 23, "")]) },
+  { id: "poo-est-un", app: "poo", serie: "poo-heritage", rarete: "commune", nom: "« Est un »", icone: "🐾",
+    theorie: "Un alien EST UN animal : class Alien : Animal. La classe dérivée reçoit tout ce que contient la classe de base et ajoute ce qui lui est propre.",
+    exemple: { etapes: ["class Alien : Animal", "Tout est reçu", "Un peu plus"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Animal a 2 méthodes publiques, Alien en ajoute 3. Combien un Alien peut-il en utiliser ?", 5, "")]) },
+  { id: "poo-base", app: "poo", serie: "poo-heritage", rarete: "commune", nom: "base : le relais", icone: "🏃",
+    theorie: ": base(nom) transmet au constructeur de la classe de base ce dont il a besoin. L'objet se construit de la base vers le haut, comme une maison.",
+    exemple: { etapes: ["D'abord Animal", "Puis Alien", ": base(nom)"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("new Alien(\"Zog\") : remets dans l'ordre.", ["Appel du constructeur d'Alien", "Exécution du constructeur d'Animal", "Exécution de la suite d'Alien"], [2, 0, 1])]) },
+  { id: "poo-protected", app: "poo", serie: "poo-heritage", rarete: "peu-commune", nom: "Secret de famille", icone: "👪",
+    theorie: "protected se situe entre public et private : visible dans la classe et dans ses classes dérivées, invisible ailleurs.",
+    exemple: { etapes: ["public : tout le monde", "protected : la famille", "private : moi seul"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qui voit un membre protected ?", ["La classe et ses dérivées", "Tout le monde", "Personne"], [0])]) },
+  { id: "poo-une-mere", app: "poo", serie: "poo-heritage", rarete: "rare", nom: "Une seule base", icone: "1️⃣",
+    theorie: "En C#, une classe n'a qu'une seule classe de base. Mais celle-ci peut elle-même en avoir une : cela forme une chaîne.",
+    exemple: { etapes: ["Caniche : Chien", "Chien : Animal", "Une seule à la fois"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Caniche hérite de Chien, qui hérite d'Animal. Combien de classes de base directes a Caniche ?", 1, "")]) },
+  { id: "poo-ou", app: "poo", serie: "poo-heritage", rarete: "epique", nom: "Hériter ou contenir ?", icone: "🤔",
+    theorie: "Dis la phrase à voix haute. « Une voiture EST UN moteur » ? Non : elle A UN moteur. Dans le doute, préfère contenir : c'est plus facile à changer.",
+    exemple: { etapes: ["Est un : héritage", "A un : composition", "Doute : composition"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Que choisir ?", ["Hériter", "Contenir"], [["Dragon, monstre", 0], ["Voiture, moteur", 1], ["Magicien, personnage", 0], ["Maison, porte", 1]])]) },
+  { id: "poo-object", app: "poo", serie: "poo-heritage", rarete: "legendaire", nom: "L'ancêtre de tous", icone: "🌳",
+    theorie: "En C#, toutes les classes descendent de la même : object. C'est elle qui donne ToString() à tout le monde. Même un nombre a cet ancêtre !",
+    exemple: { etapes: ["object", "ToString()", "Toutes les classes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("De quelle classe descendent toutes les classes du C# ?", ["class", "object", "Main", "Animal"], [1])]) },
+  { id: "poo-virtual", app: "poo", serie: "poo-polymorphisme", rarete: "commune", nom: "virtual et override", icone: "🔁",
+    theorie: "virtual dans la classe de base autorise à remplacer une méthode. override dans la classe dérivée la remplace. Les deux mots vont ensemble.",
+    exemple: { etapes: ["virtual : « tu peux »", "override : « je le fais »"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Qui dit quoi ?", [["virtual", "Tu peux me remplacer"], ["override", "Je remplace"], ["base.Cri()", "J'appelle la version d'origine"]])]) },
+  { id: "poo-meme-ordre", app: "poo", serie: "poo-polymorphisme", rarete: "commune", nom: "Un ordre, mille réponses", icone: "🎶",
+    theorie: "foreach (Animal a in zoo) a.Cri(); : le chat miaule, le chien aboie. Un seul appel, plusieurs comportements : c'est le polymorphisme.",
+    exemple: { etapes: ["Même appel", "Objets différents", "Réponses différentes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Animal a = new Chat(); a.Cri(); (Cri est remplacée) : quelle version s'exécute ?", ["Celle d'Animal", "Celle de Chat", "Les deux"], [1])]) },
+  { id: "poo-abstract", app: "poo", serie: "poo-polymorphisme", rarete: "peu-commune", nom: "Le plan incomplet", icone: "🧩",
+    theorie: "Une classe abstraite ne s'instancie pas : elle fixe ce que ses dérivées doivent savoir faire. Une « figure » a une aire, mais laquelle ? Au carré et au disque de répondre.",
+    exemple: { etapes: ["abstract class Figure", "new Figure() : refusé", "Carre : Figure"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que donne new Figure(), si Figure est abstraite ?", ["Une figure vide", "null", "Une erreur de compilation"], [2])]) },
+  { id: "poo-interface", app: "poo", serie: "poo-polymorphisme", rarete: "rare", nom: "Le contrat", icone: "🤝",
+    theorie: "Une interface liste des méthodes promises. Son nom commence par I. Une classe peut en respecter plusieurs, alors qu'elle n'a qu'une classe de base.",
+    exemple: { etapes: ["interface IReparable", "void Reparer();", "Plusieurs possibles"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien d'interfaces une classe peut-elle respecter ?", ["Autant qu'il en faut", "Une seule", "Aucune"], [0])]) },
+  { id: "poo-prise", app: "poo", serie: "poo-polymorphisme", rarete: "epique", nom: "La prise de courant", icone: "🔌",
+    theorie: "Une prise accepte une lampe, un chargeur ou un grille-pain : tout ce qui a la bonne fiche. Une interface fait pareil : elle accepte tout objet qui respecte le contrat, même inventé demain.",
+    exemple: { etapes: ["La prise : l'interface", "La fiche : le contrat", "L'appareil : l'objet"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Dans cette image…", [["La forme de la prise", "L'interface"], ["Le grille-pain", "Un objet qui la respecte"], ["Brancher", "Appeler une méthode"]])]) },
+  { id: "poo-liskov", app: "poo", serie: "poo-polymorphisme", rarete: "legendaire", nom: "La règle de Barbara", icone: "🏅",
+    theorie: "Barbara Liskov, prix Turing 2008, a formulé une règle célèbre : un objet d'une classe dérivée doit pouvoir remplacer un objet de la classe de base sans mauvaise surprise.",
+    exemple: { etapes: ["Barbara Liskov", "Prix Turing 2008", "Remplacer sans surprise"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Selon cette règle, un Canard qui hérite de Volatile doit…", ["avoir un autre nom", "marcher partout où un Volatile est attendu", "refuser de voler"], [1])]) }
+);
+
+
+// ===== CartesUnity.gs =====
+/**
+ * CartesUnity.gs — Album de la planète « Unity » de la galaxie des 5e (uni).
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la planète Unity.
+ */
+MODULES_TOUJOURS_OUVERTS.push("uni-01");
+
+SERIES_CARTES.push(
+  {"id": "uni-depart", "app": "uni", "module": "uni-01", "nom": "Prêt au décollage", "icone": "🚀", "legendaire": "uni-premier-jeu"},
+  {"id": "uni-objets", "app": "uni", "module": "uni-02", "nom": "Objets et composants", "icone": "🧱", "legendaire": "uni-compo"},
+  {"id": "uni-scripts", "app": "uni", "module": "uni-03", "nom": "Scripts en C#", "icone": "📜", "legendaire": "uni-csharp"},
+  {"id": "uni-physique", "app": "uni", "module": "uni-04", "nom": "Physique et touches", "icone": "🧲", "legendaire": "uni-newton"},
+  {"id": "uni-deux-d", "app": "uni", "module": "uni-05", "nom": "Kit 2D", "icone": "🖼️", "legendaire": "uni-moustache"},
+  {"id": "uni-trois-d", "app": "uni", "module": "uni-06", "nom": "Kit 3D", "icone": "🏫", "legendaire": "uni-theiere"},
+  {"id": "uni-iso", "app": "uni", "module": "uni-07", "nom": "Kit isométrique", "icone": "🔷", "legendaire": "uni-farish"},
+  {"id": "uni-vrai-jeu", "app": "uni", "module": "uni-08", "nom": "Un vrai jeu", "icone": "🏆", "legendaire": "uni-oeuf"},
+  {"id": "uni-livraison", "app": "uni", "module": "uni-09", "nom": "Dépannage et livraison", "icone": "🧰", "legendaire": "uni-mite"}
+);
+CARTES.push(
+  { id: "uni-pistes", app: "uni", serie: "uni-depart", rarete: "commune", nom: "2D, iso ou 3D", icone: "🛤️",
+    theorie: "En 2D, tout est image à plat. En isométrique aussi, mais vu de trois quarts. En 3D, la caméra tourne autour de vrais volumes.",
+    exemple: { etapes: ["2D : images à plat", "Iso : images en losange", "3D : volumes"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quelle piste ?", ["2D", "3D"], [["Sauter de banc en banc, de côté", 0], ["Regarder sous une table", 1], ["Un couloir vu d'en haut", 0]])]) },
+  { id: "uni-fenetres", app: "uni", serie: "uni-depart", rarete: "commune", nom: "Les fenêtres", icone: "🪟",
+    theorie: "Hierarchy : les objets de la scène. Inspector : les réglages de l'objet choisi. Project : les fichiers. Console : les messages.",
+    exemple: { etapes: ["Hierarchy : les objets", "Inspector : les réglages", "Project : les fichiers"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["Hierarchy", "Les objets de la scène"], ["Inspector", "Les réglages"], ["Console", "Les erreurs"]])]) },
+  { id: "uni-version", app: "uni", serie: "uni-depart", rarete: "peu-commune", nom: "La même version", icone: "🧩",
+    theorie: "Toute l'équipe utilise exactement la même version de l'éditeur. Ouvrir un projet dans une version plus récente le convertit, souvent sans retour.",
+    exemple: { etapes: ["Une version LTS", "La même pour tous", "Pas de retour en arrière"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Ton équipe doit avoir…", ["la même version", "chacun sa version"], [0])]) },
+  { id: "uni-play", app: "uni", serie: "uni-depart", rarete: "rare", nom: "Le piège de Play", icone: "▶️",
+    theorie: "Tout ce que tu règles pendant que le jeu tourne est perdu quand tu l'arrêtes. Colore l'éditeur pendant Play pour t'en souvenir.",
+    exemple: { etapes: ["Play : on teste", "Stop : on règle", "Playmode tint"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Les réglages faits pendant Play sont…", ["perdus", "gardés"], [0])]) },
+  { id: "uni-meta", app: "uni", serie: "uni-depart", rarete: "epique", nom: "Les jumeaux .meta", icone: "👯",
+    theorie: "Chaque fichier a un jumeau .meta qui garde ses réglages et ses liens. Renomme toujours tes fichiers dans l'éditeur, jamais dans l'explorateur.",
+    exemple: { etapes: ["Un fichier, un .meta", "Il garde les liens", "Renommer dans l'éditeur"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où renommer un script ?", ["Dans la fenêtre Project", "Dans l'explorateur de fichiers"], [0])]) },
+  { id: "uni-premier-jeu", app: "uni", serie: "uni-depart", rarete: "legendaire", nom: "Tennis sur oscilloscope", icone: "🎾",
+    theorie: "En octobre 1958, un physicien américain, William Higinbotham, montre un jeu de tennis sur un oscilloscope, à la journée portes ouvertes de son laboratoire. Les visiteurs font la file !",
+    exemple: { etapes: ["1958", "Un oscilloscope", "Portes ouvertes d'un labo"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel sport imitait ce jeu de 1958 ?", ["Le tennis", "Le football", "Le golf"], [0])]) },
+  { id: "uni-gameobject", app: "uni", serie: "uni-objets", rarete: "commune", nom: "Le GameObject", icone: "📦",
+    theorie: "Tout ce qui est dans la scène est un GameObject. Seul, c'est une boîte vide : ce sont ses composants qui lui donnent des pouvoirs.",
+    exemple: { etapes: ["Une boîte vide", "+ des composants", "= un objet du jeu"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Qu'est-ce qui donne ses pouvoirs à un objet ?", ["Ses composants", "Son nom"], [0])]) },
+  { id: "uni-transform", app: "uni", serie: "uni-objets", rarete: "commune", nom: "Le Transform", icone: "📐",
+    theorie: "Position, Rotation, Scale : où, dans quel sens, quelle taille. Tous les objets en ont un, et on ne peut pas l'enlever.",
+    exemple: { etapes: ["Position", "Rotation", "Scale"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["Position", "Où ?"], ["Rotation", "Dans quel sens ?"], ["Scale", "Quelle taille ?"]])]) },
+  { id: "uni-parent", app: "uni", serie: "uni-objets", rarete: "peu-commune", nom: "Parent et enfant", icone: "👪",
+    theorie: "Un enfant suit son parent partout. Sa position s'additionne à celle du parent.",
+    exemple: { etapes: ["L'enfant suit", "Les positions s'ajoutent"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Parent en X = 5, enfant en X = 3. X de l'enfant dans la scène ?", 8, "")]) },
+  { id: "uni-prefab", app: "uni", serie: "uni-objets", rarete: "rare", nom: "Le prefab", icone: "🏭",
+    theorie: "Un prefab est un moule : on fabrique une chaise, on en pose trente. Si on change le moule, toutes les chaises changent.",
+    exemple: { etapes: ["Un moule", "Des copies liées", "Un changement pour toutes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Tu modifies le prefab Chaise. Combien des 30 chaises changent ?", ["Toutes", "Une seule", "Aucune"], [0])]) },
+  { id: "uni-camera", app: "uni", serie: "uni-objets", rarete: "epique", nom: "La caméra à −10", icone: "🎥",
+    theorie: "En 2D, la caméra reste à z = −10, devant la scène posée à z = 0. À z = 0, elle est dans le décor et ne voit plus rien.",
+    exemple: { etapes: ["Scène : z = 0", "Caméra : z = −10"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Quel z pour la caméra d'un projet 2D neuf ?", -10, "")]) },
+  { id: "uni-compo", app: "uni", serie: "uni-objets", rarete: "legendaire", nom: "Assembler, pas hériter", icone: "🧬",
+    theorie: "Une porte, un élève et un ballon n'ont rien en commun, sauf un morceau : « je suis solide ». Au lieu d'une grande famille d'objets, on assemble des petits composants.",
+    exemple: { etapes: ["Petits morceaux", "Réutilisables", "On assemble"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour rendre une table solide, on…", ["ajoute un collider", "crée une nouvelle sorte de table"], [0])]) },
+  { id: "uni-start", app: "uni", serie: "uni-scripts", rarete: "commune", nom: "Start et Update", icone: "🔁",
+    theorie: "Start est appelée une fois, au début. Update est appelée à chaque image. Le nom doit être écrit exactement, avec sa majuscule.",
+    exemple: { etapes: ["Start : une fois", "Update : à chaque image"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Où l'écrire ?", ["Start", "Update"], [["Mettre le score à 0", 0], ["Lire les touches", 1], ["Faire avancer le chariot", 1]])]) },
+  { id: "uni-log", app: "uni", serie: "uni-scripts", rarete: "commune", nom: "La lampe de poche", icone: "🔦",
+    theorie: "Debug.Log écrit dans la Console. C'est la meilleure façon de savoir si ton code passe par là et ce que vaut une variable.",
+    exemple: { etapes: ["Debug.Log(\"ici\");", "Regarde la Console"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où s'affiche Debug.Log ?", ["Dans la Console", "Sur l'écran du joueur"], [0])]) },
+  { id: "uni-inspector", app: "uni", serie: "uni-scripts", rarete: "peu-commune", nom: "L'Inspector gagne", icone: "🎛️",
+    theorie: "Avec [SerializeField], une variable apparaît dans l'Inspector. Ensuite, c'est la valeur de l'Inspector qui compte, pas celle du code.",
+    exemple: { etapes: ["[SerializeField]", "Une case à remplir", "L'Inspector gagne"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Code : vitesse = 8f. Inspector : 4. Quelle vitesse dans le jeu ?", 4, "")]) },
+  { id: "uni-deltatime", app: "uni", serie: "uni-scripts", rarete: "rare", nom: "Time.deltaTime", icone: "⏱️",
+    theorie: "Le temps écoulé depuis l'image d'avant, en secondes. On multiplie par lui pour aller à la même vitesse sur un vieux PC et sur un PC de compétition.",
+    exemple: { etapes: ["Vitesse par seconde", "× Time.deltaTime", "Pareil sur tous les PC"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Vitesse 3, multipliée par deltaTime. Distance en 5 secondes ?", 15, "")]) },
+  { id: "uni-ordre", app: "uni", serie: "uni-scripts", rarete: "epique", nom: "L'ordre des appels", icone: "🥇",
+    theorie: "Awake, puis Start, puis Update, puis LateUpdate. On prépare ses propres composants dans Awake et la caméra suit dans LateUpdate.",
+    exemple: { etapes: ["Awake", "Start", "Update", "LateUpdate"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Awake", "Start", "Update", "LateUpdate"], [2, 0, 3, 1])]) },
+  { id: "uni-csharp", app: "uni", serie: "uni-scripts", rarete: "legendaire", nom: "Le nom du C#", icone: "🎼",
+    theorie: "En musique anglaise, « C sharp » est un do dièse : un demi-ton au-dessus du do. Le langage, né vers 2000, se voulait un cran au-dessus du langage C.",
+    exemple: { etapes: ["C sharp = do dièse", "Né vers 2000", "Un cran au-dessus du C"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("« C sharp » veut dire en musique…", ["do dièse", "fa bémol", "silence"], [0])]) },
+  { id: "uni-collider", app: "uni", serie: "uni-physique", rarete: "commune", nom: "Le collider", icone: "🟩",
+    theorie: "La forme solide d'un objet, en vert dans l'atelier, invisible dans le jeu. Un mur fixe n'a besoin que de ça.",
+    exemple: { etapes: ["Une forme simple", "Invisible en jeu", "Solide"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que faut-il au minimum pour qu'un mur arrête le joueur ?", ["Un collider", "Un script", "Un son"], [0])]) },
+  { id: "uni-rigidbody", app: "uni", serie: "uni-physique", rarete: "commune", nom: "Le Rigidbody", icone: "🎳",
+    theorie: "Il donne une vitesse et un poids. Vu de dessus ou en isométrique, mets Gravity Scale à 0, sinon l'élève tombe vers le bas de l'écran.",
+    exemple: { etapes: ["Vitesse et poids", "Vue de dessus : gravité 0"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Quel Gravity Scale pour un jeu vu de dessus ?", 0, "")]) },
+  { id: "uni-trigger", app: "uni", serie: "uni-physique", rarete: "peu-commune", nom: "La zone fantôme", icone: "👻",
+    theorie: "Is Trigger : on traverse l'objet, mais le script est prévenu. Parfait pour une clé, une zone d'action ou la ligne d'arrivée.",
+    exemple: { etapes: ["Is Trigger coché", "On traverse", "Le script est prévenu"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Solide ou fantôme ?", ["Solide", "Fantôme"], [["Un mur", 0], ["Une clé", 1], ["La ligne d'arrivée", 1]])]) },
+  { id: "uni-2d3d", app: "uni", serie: "uni-physique", rarete: "rare", nom: "Deux mondes", icone: "🌓",
+    theorie: "Les moteurs physiques 2D et 3D ne se parlent pas. Un Box Collider et un Box Collider 2D passent l'un à travers l'autre, sans aucune erreur.",
+    exemple: { etapes: ["Tout en 2D", "ou tout en 3D", "Jamais les deux"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un collider 2D rencontre un collider 3D :", ["il ne se passe rien", "ils se cognent"], [0])]) },
+  { id: "uni-actions", app: "uni", serie: "uni-physique", rarete: "epique", nom: "Des actions, pas des touches", icone: "🎮",
+    theorie: "On lit l'action Move, pas la touche Z. Le même code marche au clavier AZERTY, QWERTY et à la manette.",
+    exemple: { etapes: ["Move", "Jump", "Interact"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["Move", "Se déplacer"], ["Jump", "Sauter"], ["Interact", "Ouvrir une porte"]])]) },
+  { id: "uni-newton", app: "uni", serie: "uni-physique", rarete: "legendaire", nom: "9,81", icone: "🍎",
+    theorie: "Sur Terre, la vitesse de chute augmente de 9,81 mètres par seconde, chaque seconde. Le moteur de jeu utilise cette valeur par défaut, comme si ta scène était sur Terre.",
+    exemple: { etapes: ["9,81 m/s²", "Vers le bas", "Comme sur Terre"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Vitesse de chute après 2 secondes, sans frottement, en m/s ?", 19.62, "m/s")]) },
+  { id: "uni-ppu", app: "uni", serie: "uni-deux-d", rarete: "commune", nom: "Pixels par unité", icone: "🔍",
+    theorie: "Combien de pixels font 1 unité. Avec des tuiles de 32 pixels, on met 32 : une tuile = une case. La même valeur pour toutes les images.",
+    exemple: { etapes: ["Tuile de 32 px", "PPU = 32", "1 tuile = 1 unité"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Tuiles de 16 pixels : quel PPU pour 1 tuile = 1 unité ?", 16, "")]) },
+  { id: "uni-point", app: "uni", serie: "uni-deux-d", rarete: "commune", nom: "Des pixels nets", icone: "🟦",
+    theorie: "Pixel art flou ? Filter Mode : Point, et Compression : None. Puis Apply.",
+    exemple: { etapes: ["Filter Mode : Point", "Compression : None", "Apply"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel Filter Mode pour du pixel art ?", ["Point", "Bilinear", "Trilinear"], [0])]) },
+  { id: "uni-ordre-affichage", app: "uni", serie: "uni-deux-d", rarete: "peu-commune", nom: "Qui passe devant ?", icone: "🃏",
+    theorie: "Order in Layer : le plus grand nombre est dessiné devant.",
+    exemple: { etapes: ["Sol : −10", "Mur : 0", "Joueur : 5"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Du fond vers l'avant :", ["Sol (−10)", "Mur (0)", "Joueur (5)"], [2, 0, 1])]) },
+  { id: "uni-tilemap", app: "uni", serie: "uni-deux-d", rarete: "rare", nom: "La Tilemap", icone: "🧱",
+    theorie: "Une grille où l'on peint des tuiles au pinceau. Une Tilemap pour le sol, une autre pour les murs avec un Tilemap Collider 2D.",
+    exemple: { etapes: ["Une palette", "Un pinceau", "Murs : collider"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Sur quelle Tilemap mettre le collider ?", ["Les murs", "Le sol"], [0])]) },
+  { id: "uni-saut", app: "uni", serie: "uni-deux-d", rarete: "epique", nom: "Un saut honnête", icone: "🦘",
+    theorie: "On ne saute que si l'on touche le sol, et on garde la vitesse verticale pendant la marche. Sinon : vol libre ou chute au ralenti.",
+    exemple: { etapes: ["Touche le sol ?", "Garder la vitesse en y", "Un appui = un saut"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi vérifier que le joueur touche le sol ?", ["Pour ne pas sauter dans le vide", "Pour courir plus vite"], [0])]) },
+  { id: "uni-moustache", app: "uni", serie: "uni-deux-d", rarete: "legendaire", nom: "Pourquoi une moustache ?", icone: "👨",
+    theorie: "En 1981, les personnages des bornes d'arcade tiennent en quelques pixels. Une moustache évite de dessiner une bouche, une casquette évite de dessiner des cheveux.",
+    exemple: { etapes: ["1981", "Quelques pixels", "Moins à dessiner"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("À quoi servait la moustache ?", ["À éviter de dessiner une bouche", "À faire plus vieux"], [0])]) },
+  { id: "uni-metre", app: "uni", serie: "uni-trois-d", rarete: "commune", nom: "1 unité = 1 mètre", icone: "📏",
+    theorie: "En 3D, une unité vaut un mètre. Une porte fait environ 2,1 de haut et 0,9 de large. Mesure ta vraie classe !",
+    exemple: { etapes: ["Porte : 0,9 × 2,1", "Élève : 1,7", "Plafond : 3"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Hauteur réaliste d'une porte ?", ["2,1", "21", "0,21"], [0])]) },
+  { id: "uni-centre", app: "uni", serie: "uni-trois-d", rarete: "commune", nom: "Posé au sol", icone: "⚖️",
+    theorie: "La position d'un cube est son centre. Pour le poser sur un sol en y = 0, on met y = la moitié de sa hauteur.",
+    exemple: { etapes: ["Position = centre", "y = hauteur ÷ 2"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Un mur de 3 de haut posé au sol : quel y ?", 1.5, "")]) },
+  { id: "uni-rose", app: "uni", serie: "uni-trois-d", rarete: "peu-commune", nom: "Tout est rose !", icone: "🌸",
+    theorie: "Un objet rose vif a perdu son matériau : l'ordinateur ne sait pas comment le dessiner. Il faut le convertir ou en refaire un.",
+    exemple: { etapes: ["Rose = matériau perdu", "Convertir", "ou refaire"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un modèle rose vif a un problème de…", ["matériau", "collider", "son"], [0])]) },
+  { id: "uni-devant", app: "uni", serie: "uni-trois-d", rarete: "rare", nom: "Devant moi", icone: "🧭",
+    theorie: "transform.forward est « devant » pour l'objet : il change quand l'objet tourne. Vector3.forward est toujours le même axe du monde, comme le nord.",
+    exemple: { etapes: ["transform : pour moi", "Vector3 : pour le monde"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pour marcher là où l'on regarde :", ["transform.forward", "Vector3.forward"], [0])]) },
+  { id: "uni-gonds", app: "uni", serie: "uni-trois-d", rarete: "epique", nom: "Les gonds", icone: "🚪",
+    theorie: "Un cube tourne autour de son centre. Pour une porte, on place un objet vide sur les gonds et on met la porte en enfant, décalée d'une demi-largeur.",
+    exemple: { etapes: ["Objet vide aux gonds", "Porte en enfant", "On tourne les gonds"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Porte de 0,9 de large : de combien la décaler ?", 0.45, "")]) },
+  { id: "uni-theiere", app: "uni", serie: "uni-trois-d", rarete: "legendaire", nom: "La théière 3D", icone: "🫖",
+    theorie: "En 1975, Martin Newell cherche un objet à dessiner en 3D. Sa femme Sandra propose leur théière. Elle devient l'objet le plus célèbre de l'image de synthèse.",
+    exemple: { etapes: ["1975", "Université de l'Utah", "Martin et Sandra Newell"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel objet du quotidien est devenu la star de la 3D ?", ["Une théière", "Une chaise", "Une lampe"], [0])]) },
+  { id: "uni-losange", app: "uni", serie: "uni-iso", rarete: "commune", nom: "Le losange 2 pour 1", icone: "🔷",
+    theorie: "Une case isométrique est un losange deux fois plus large que haut. Taille de cellule : x = 1, y = 0,5.",
+    exemple: { etapes: ["64 × 32 pixels", "Cellule : 1 × 0,5"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Un losange fait 128 pixels de large. Sa hauteur ?", 64, "pixels")]) },
+  { id: "uni-iso-x", app: "uni", serie: "uni-iso", rarete: "commune", nom: "De la case au x", icone: "↔️",
+    theorie: "x = (colonne − ligne) × 0,5. Une colonne de plus pousse vers la droite, une ligne de plus vers la gauche.",
+    exemple: { etapes: ["Colonne : vers la droite", "Ligne : vers la gauche"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("x de la case colonne 5, ligne 1 ?", 2, "")]) },
+  { id: "uni-iso-y", app: "uni", serie: "uni-iso", rarete: "peu-commune", nom: "De la case au y", icone: "↕️",
+    theorie: "y = (colonne + ligne) × 0,25. Avancer d'une colonne ou d'une ligne fait toujours monter un peu.",
+    exemple: { etapes: ["(colonne + ligne)", "× 0,25"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("y de la case colonne 5, ligne 3 ?", 2, "")]) },
+  { id: "uni-tri", app: "uni", serie: "uni-iso", rarete: "rare", nom: "Devant ou derrière", icone: "🎭",
+    theorie: "Ce qui est plus bas à l'écran est plus près, donc dessiné devant. On règle l'axe de tri sur 0 ; 1 ; 0.",
+    exemple: { etapes: ["Plus bas = plus près", "Axe de tri : 0 ; 1 ; 0"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Deux casiers : lequel est dessiné devant ?", ["Le plus bas à l'écran", "Le plus haut à l'écran"], [0])]) },
+  { id: "uni-pieds", app: "uni", serie: "uni-iso", rarete: "epique", nom: "Le collider aux pieds", icone: "👟",
+    theorie: "En isométrique, le collider ne couvre que l'endroit où l'objet touche le sol. La tête peut dépasser devant un mur, les pieds non.",
+    exemple: { etapes: ["Petit collider", "Au niveau du sol", "La tête dépasse"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Où placer le collider ?", ["Aux pieds", "Sur tout le dessin"], [0])]) },
+  { id: "uni-farish", app: "uni", serie: "uni-iso", rarete: "legendaire", nom: "Un pasteur géomètre", icone: "📚",
+    theorie: "Le mot « isométrique » veut dire « même mesure » en grec. En 1822, William Farish, professeur à Cambridge, explique cette façon de dessiner les machines sans rien déformer.",
+    exemple: { etapes: ["iso = même", "metron = mesure", "1822, Cambridge"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("« Isométrique » veut dire…", ["même mesure", "trois faces", "vue du ciel"], [0])]) },
+  { id: "uni-canvas", app: "uni", serie: "uni-vrai-jeu", rarete: "commune", nom: "Le Canvas", icone: "🖼️",
+    theorie: "La feuille transparente collée sur l'écran : score, vies, boutons. Elle paraît énorme dans l'atelier, et c'est normal.",
+    exemple: { etapes: ["Textes", "Boutons", "Collée à l'écran"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Le Canvas est géant dans la vue Scene :", ["c'est normal", "il faut le réduire"], [0])]) },
+  { id: "uni-gamemanager", app: "uni", serie: "uni-vrai-jeu", rarete: "commune", nom: "Le chef d'orchestre", icone: "🎻",
+    theorie: "Le score et la victoire vivent dans un seul objet : le GameManager. Les autres lui parlent avec GameManager.Instance.",
+    exemple: { etapes: ["Un seul objet", "Il compte", "Il annonce la victoire"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien de GameManager dans une scène ?", ["Un seul", "Un par ennemi"], [0])]) },
+  { id: "uni-scenes", app: "uni", serie: "uni-vrai-jeu", rarete: "peu-commune", nom: "La liste des scènes", icone: "🗂️",
+    theorie: "Une scène par lieu. Pour en charger une, elle doit être dans la Scene List des Build Profiles. Le menu porte le numéro 0.",
+    exemple: { etapes: ["Un lieu = une scène", "Scene List", "Menu : numéro 0"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Quel numéro porte la première scène de la liste ?", 0, "")]) },
+  { id: "uni-pause", app: "uni", serie: "uni-vrai-jeu", rarete: "rare", nom: "Le temps arrêté", icone: "⏸️",
+    theorie: "Time.timeScale = 0f fige le jeu. Pense à le remettre à 1 avant de relancer une partie, sinon tout reste immobile.",
+    exemple: { etapes: ["0 : figé", "1 : normal", "0,5 : ralenti"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["0", "Figé"], ["0,5", "Ralenti"], ["1", "Normal"]])]) },
+  { id: "uni-static", app: "uni", serie: "uni-vrai-jeu", rarete: "epique", nom: "La mémoire entre deux scènes", icone: "🧠",
+    theorie: "Changer de scène détruit les objets et leurs variables. Une variable static, elle, survit : parfaite pour le nombre de livres trouvés.",
+    exemple: { etapes: ["Objets détruits", "static : survit"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que devient le score rangé dans une variable static ?", ["Il survit", "Il est perdu"], [0])]) },
+  { id: "uni-oeuf", app: "uni", serie: "uni-vrai-jeu", rarete: "legendaire", nom: "Le premier œuf de Pâques", icone: "🥚",
+    theorie: "En 1980, un jeu d'aventure sur console cache une pièce secrète avec le nom de son créateur, Warren Robinett : l'entreprise refusait de citer les auteurs. On appelle ça un « easter egg ».",
+    exemple: { etapes: ["1980", "Une pièce secrète", "Warren Robinett"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que cachait la pièce secrète ?", ["Le nom du créateur", "Un trésor", "Un niveau bonus"], [0])]) },
+  { id: "uni-premiere-erreur", app: "uni", serie: "uni-livraison", rarete: "commune", nom: "La première d'abord", icone: "🚨",
+    theorie: "Une erreur de compilation bloque tout le projet. Corrige la première de la liste : les autres disparaissent souvent avec elle.",
+    exemple: { etapes: ["Lire la première", "Aller à la ligne", "Corriger, relancer"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("12 erreurs : par laquelle commencer ?", ["La première", "La dernière"], [0])]) },
+  { id: "uni-lire-erreur", app: "uni", serie: "uni-livraison", rarete: "commune", nom: "Fichier (ligne, caractère)", icone: "🔎",
+    theorie: "Joueur.cs(14,28) : le problème est signalé ligne 14, au 28e caractère. Double-clique pour y aller.",
+    exemple: { etapes: ["Joueur.cs : le fichier", "14 : la ligne", "28 : le caractère"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Porte.cs(42,7) : quelle ligne ?", 42, "")]) },
+  { id: "uni-null", app: "uni", serie: "uni-livraison", rarete: "peu-commune", nom: "Rien au bout du fil", icone: "📵",
+    theorie: "NullReferenceException : tu utilises une variable vide. Neuf fois sur dix, une case de l'Inspector n'est pas remplie.",
+    exemple: { etapes: ["Variable vide", "Vérifie l'Inspector"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("NullReferenceException veut dire…", ["une variable est vide", "il manque un point-virgule"], [0])]) },
+  { id: "uni-trois-dossiers", app: "uni", serie: "uni-livraison", rarete: "rare", nom: "Les trois dossiers", icone: "🎒",
+    theorie: "Assets, Packages, ProjectSettings : c'est tout ce qu'il faut sauvegarder. Library se reconstruit seul et pèse très lourd.",
+    exemple: { etapes: ["Assets", "Packages", "ProjectSettings"] },
+    defi: defiTheorie_("Classe.", [tClasser_("À sauvegarder ?", ["Oui", "Non"], [["Assets", 0], ["Library", 1], ["ProjectSettings", 0]])]) },
+  { id: "uni-playtest", app: "uni", serie: "uni-livraison", rarete: "epique", nom: "Regarder sans parler", icone: "🤐",
+    theorie: "Fais jouer quelqu'un d'une autre équipe et tais-toi. Là où il bloque, ton jeu n'est pas clair : c'est l'information la plus précieuse.",
+    exemple: { etapes: ["Un autre joueur", "Aucun conseil", "Prendre des notes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pendant un test, tu dois…", ["observer sans aider", "expliquer chaque touche"], [0])]) },
+  { id: "uni-mite", app: "uni", serie: "uni-livraison", rarete: "legendaire", nom: "Le vrai insecte", icone: "🦋",
+    theorie: "Le 9 septembre 1947, l'équipe du calculateur Harvard Mark II trouve un papillon de nuit coincé dans un relais et le colle dans son cahier : « premier vrai cas de bug trouvé ».",
+    exemple: { etapes: ["1947", "Harvard Mark II", "Collé dans le cahier"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel insecte a été collé dans le cahier ?", ["Un papillon de nuit", "Une fourmi", "Un cafard"], [0])]) }
 );
 
 
 // ===== Theorie.gs =====
 // Theorie.gs — Modules « Le matériel » (mat-…), « Logiciels et systèmes d'exploitation » (log-…), « Utiliser le clavier » (cla-…)
 // « Traitement de texte » (txt-…), « Présentations » (dia-…) et, pour la galaxie des 4e, « Blocs » (blo-…),
-// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) et, pour la galaxie des 6e, « Réseau » (res-…) : correction côté serveur.
-// Les activités « programme » sont exécutées par AstroPython.gs, les activités « reseau » simulées par AstroReseau.gs.
+// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
+// Les activités « programme » sont exécutées par AstroPython.gs (AstroCsharp.gs en C#), les activités « reseau » simulées par AstroReseau.gs.
 // Activités : QCM, associer, classer, remettre dans l'ordre, légender un schéma, nombre, configurateur, explorateur de
 // fichiers simulé, gestionnaire des tâches simulé. Le moteur (TheorieEngine.gs) est une COPIE AUTOMATIQUE de
 // modules/theorie/js/moteur/theorie-engine.js (tools/sync-engine.js).
@@ -32796,8 +58849,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "res"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|res)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -32842,7 +58895,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-… ou res-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-… ou uni-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];
@@ -32871,8 +58924,10 @@ function corrigerTheorie(taches, reponses, opts) {
 
 function exigerCorrigeTheorie(ex) {
   var champs = TheorieEngine.champsSolution();
-  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse).
-  var manque = ex.taches.some(function (t) { return !t.type || (t.type !== "frappe" && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
+  // La frappe n'a rien de secret : le texte modèle est affiché à l'élève (critère = précision et vitesse). Les mini-jeux du
+  // réseau (bits, rj45, chemin) se corrigent par le calcul (valeur des bits, norme de câblage, plus court chemin).
+  var SANS_CORRIGE = { frappe: 1, bits: 1, rj45: 1, chemin: 1 };
+  var manque = ex.taches.some(function (t) { return !t.type || (!SANS_CORRIGE[t.type] && !champs.some(function (k) { return k !== "astuce" && t[k] !== undefined; })); });
   if (manque) throw new ErreurUtilisateur("Les corrigés de cet exercice ne sont pas encore dans le classeur : préviens ton professeur (onglet « … - Corrigés » du module).");
 }
 
@@ -32948,18 +59003,19 @@ function actionTheorieEntrainementValider(req) {
   });
 }
 
-// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms) :
+// Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms)
+// et missions budget du réseau (tâches « reseau » avec medailles = { or, argent } en crédits) :
 // le serveur REJOUE le programme (temps virtuel : le résultat ne dépend pas du PC) avant d'inscrire la médaille au profil
 // de l'Académie. Chaque niveau (bronze, argent, or) rapporte une seule fois ; aucun effet sur les notes.
 function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && x.type === "programme" && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {

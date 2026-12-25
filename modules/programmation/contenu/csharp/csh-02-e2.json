@@ -1,0 +1,130 @@
+{
+ "titre": "Calculer sans se tromper",
+ "enonce": "<p>Division entière, reste, conversions : les grands classiques.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut a ?",
+   "attendu": 3,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Entier ÷ entier = entier.",
+   "html": "<pre class=\"code-lecon\"><code>int a = 17 / 5;</code></pre>"
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Que vaut b ?",
+   "attendu": 2,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int b = 17 % 5;</code></pre>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Un vol dure 200 minutes. Calcule les heures entières et les minutes restantes, puis affiche « 3 h 20 min ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "heures doit valoir 3.",
+     "nom": "heures",
+     "valeur": 3,
+     "typ": "int"
+    },
+    {
+     "type": "variable",
+     "message": "reste doit valoir 20.",
+     "nom": "reste",
+     "valeur": 20,
+     "typ": "int"
+    },
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « 3 h 20 min ».",
+     "attendu": [
+      "3 h 20 min"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise % pour trouver les minutes restantes.",
+     "contient": "op:%",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "int duree = 200;\nint heures = 0;\nint reste = 0;\n",
+   "astuce": "/ donne les heures, % donne ce qui reste."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce programme affiche une moyenne fausse (14). Corrige le calcul pour obtenir 14,5.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Moyenne : 14,5 ».",
+     "attendu": [
+      "Moyenne : 14,5"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "int a = 14;\nint b = 15;\ndouble moyenne = (a + b) / 2;\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n",
+   "astuce": "(a + b) / 2 divise deux entiers. Et si 2 devenait 2.0 ?"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Une combinaison coûte 120 € hors TVA. La TVA est de 21 % (constante). Affiche le prix total avec 2 décimales : « Total : 145,20 € ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher « Total : 145,20 € ».",
+     "attendu": [
+      "Total : 145,20 €"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Déclare le taux de TVA avec const.",
+     "contient": "const",
+     "min": 1
+    },
+    {
+     "type": "structure",
+     "message": "Choisis 2 décimales avec :F2.",
+     "contient": "format",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "double prix = 120;\n",
+   "astuce": "const double Tva = 0.21; puis {total:F2}"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que vaut (int)9.99 ?",
+   "choix": [
+    "10",
+    "9,99",
+    "Une erreur",
+    "9"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "astuce": "Un cast coupe, il n'arrondit pas."
+  }
+ ]
+}

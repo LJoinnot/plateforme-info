@@ -1,0 +1,238 @@
+{
+ "titre": "Écrire des fonctions",
+ "enonce": "<p>Une fonction renvoie : pas de Console.WriteLine dedans, pas de ReadLine non plus.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris une fonction Double(int n) qui renvoie le double de n.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Double(4) doit renvoyer 8.",
+     "nom": "Double",
+     "params": [
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        4
+       ],
+       "retour": 8
+      },
+      {
+       "args": [
+        0
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        -3
+       ],
+       "retour": -6
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "La fonction renvoie avec return, sans rien afficher.",
+     "contient": "appel:Console.WriteLine",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "static int Double(int n)\n{\n    // renvoie le double de n\n    return 0;\n}\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Moyenne(double a, double b) qui renvoie la moyenne des deux nombres.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Moyenne(12, 15) doit renvoyer 13,5.",
+     "nom": "Moyenne",
+     "params": [
+      "double",
+      "double"
+     ],
+     "retour": "double",
+     "appels": [
+      {
+       "args": [
+        12,
+        15
+       ],
+       "retour": 13.5
+      },
+      {
+       "args": [
+        -2,
+        2
+       ],
+       "retour": 0
+      },
+      {
+       "args": [
+        10,
+        10
+       ],
+       "retour": 10
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris EstMajeur(int age) qui renvoie true à partir de 18 ans, sinon false.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "EstMajeur doit renvoyer true à partir de 18 ans.",
+     "nom": "EstMajeur",
+     "params": [
+      "int"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        18
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        17
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        42
+       ],
+       "retour": true
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "return age >= 18; suffit."
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Écris Max3(int a, int b, int c) qui renvoie le plus grand des trois.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Max3 doit renvoyer le plus grand des trois, même avec des nombres négatifs.",
+     "nom": "Max3",
+     "params": [
+      "int",
+      "int",
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        1,
+        5,
+        2
+       ],
+       "retour": 5
+      },
+      {
+       "args": [
+        9,
+        5,
+        2
+       ],
+       "retour": 9
+      },
+      {
+       "args": [
+        1,
+        5,
+        7
+       ],
+       "retour": 7
+      },
+      {
+       "args": [
+        -4,
+        -9,
+        -2
+       ],
+       "retour": -2
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "int max = a; puis compare avec b, puis avec c."
+  },
+  {
+   "id": "p5",
+   "type": "programme",
+   "consigne": "Cette fonction ne compile pas (CS0161). Répare-la : « Critique » sous 20, « Moyen » de 20 à 59, « Bon » à partir de 60.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Etat doit renvoyer Critique, Moyen ou Bon selon le niveau.",
+     "nom": "Etat",
+     "params": [
+      "int"
+     ],
+     "retour": "string",
+     "appels": [
+      {
+       "args": [
+        19
+       ],
+       "retour": "Critique"
+      },
+      {
+       "args": [
+        20
+       ],
+       "retour": "Moyen"
+      },
+      {
+       "args": [
+        59
+       ],
+       "retour": "Moyen"
+      },
+      {
+       "args": [
+        60
+       ],
+       "retour": "Bon"
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "static string Etat(int niveau)\n{\n    if (niveau < 20) return \"Critique\";\n    if (niveau < 60) return \"Moyen\";\n}\n"
+  }
+ ]
+}

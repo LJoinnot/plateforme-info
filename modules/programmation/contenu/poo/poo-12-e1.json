@@ -1,0 +1,108 @@
+{
+ "titre": "Le bestiaire",
+ "enonce": "<p>Un seul appel, des réponses différentes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ajoute les classes Baleine (cri « Ouuuh ») et Perroquet (cri « Coco ») qui dérivent d'Animal. Le programme principal ne doit pas changer.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Baleine doit hériter d'Animal.",
+     "nom": "Baleine",
+     "parent": "Animal"
+    },
+    {
+     "type": "classe",
+     "message": "Perroquet doit hériter d'Animal.",
+     "nom": "Perroquet",
+     "parent": "Animal"
+    },
+    {
+     "type": "test",
+     "message": "Chaque animal doit pousser son propre cri, même rangé dans une List<Animal>.",
+     "code": "List<Animal> l = new List<Animal> { new Perroquet(), new Animal(), new Baleine() }; foreach (Animal a in l) Console.WriteLine(a.Cri());",
+     "attendu": [
+      "Coco",
+      "...",
+      "Ouuuh"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise override.",
+     "contient": "override",
+     "min": 2,
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "List<Animal> zoo = new List<Animal> { new Baleine(), new Perroquet() };\nforeach (Animal a in zoo) Console.WriteLine(a.Cri());\n\nclass Animal\n{\n    public virtual string Cri() { return \"...\"; }\n}\n\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris la classe abstraite Figure avec la méthode abstraite Aire() (double), puis Rectangle(double l, double h) et Disque(double r). Utilise Math.PI.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Figure doit être abstraite.",
+     "nom": "Figure",
+     "abstraite": true
+    },
+    {
+     "type": "test",
+     "message": "Un rectangle 3 × 2 a une aire de 6, un disque de rayon 1 une aire de 3,14.",
+     "code": "List<Figure> l = new List<Figure> { new Rectangle(3, 2), new Disque(1) }; foreach (Figure f in l) Console.WriteLine($\"{f.Aire():F2}\");",
+     "attendu": [
+      "6,00",
+      "3,14"
+     ]
+    },
+    {
+     "type": "refus",
+     "message": "On ne doit pas pouvoir créer une figure tout court.",
+     "code": "Figure f = new Figure();",
+     "erreurs": [
+      "CS0144"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "abstract class Figure\n{\n\n}\n\n",
+   "objets": true
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque mot à son rôle.",
+   "gauche": [
+    "virtual",
+    "override",
+    "abstract",
+    "interface",
+    "is"
+   ],
+   "droite": [
+    "« Tu peux me remplacer »",
+    "« Je remplace »",
+    "« Tu dois m'écrire »",
+    "Un contrat à respecter",
+    "Teste le vrai type"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  }
+ ]
+}

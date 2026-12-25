@@ -1,6 +1,6 @@
 {
  "version": 1,
- "commentaire": "Registre des modules de la plateforme (ordre d'affichage sur l'accueil). etat : actif (tuile cliquable sur l'accueil, vers « entree »), bientot (annoncé, pas cliquable) ou masque (invisible pour les élèves ; le professeur voit une tuile « En préparation » si « apercu » est rempli). Le contenu d'un module vit dans modules/<dossier>/ ; son code serveur dans apps-script/<dossier>/ ; ses onglets du classeur sont préfixés par « <onglets> - ». Le matériel et Logiciels et systèmes partagent le noyau modules/theorie/ (serveur : apps-script/theorie/). Carte stellaire des 3e : un arbre qui part du Clavier (champ parent) ; deux branches : Matériel → Logiciels → CMD → Programmation et Traitement de texte → Tableur → Présentations → Web. Champ annee : année d'études du parcours, une galaxie par année sur l'accueil (3e, 4e, 5e, 6e ; le champ « galaxies » liste celles que le professeur voit, même vides). Galaxie des 4e : Programmation par blocs → Python de l'éditeur → Python, et Sécurité (branche depuis les blocs). Galaxie des 5e : vide pour l'instant. Galaxie des 6e : Réseau (puis Programmation orientée objet et Projet, à venir).",
+ "commentaire": "Registre des modules de la plateforme (ordre d'affichage sur l'accueil). etat : actif (tuile cliquable sur l'accueil, vers « entree »), bientot (annoncé, pas cliquable) ou masque (invisible pour les élèves ; le professeur voit une tuile « En préparation » si « apercu » est rempli). Le contenu d'un module vit dans modules/<dossier>/ ; son code serveur dans apps-script/<dossier>/ ; ses onglets du classeur sont préfixés par « <onglets> - ». Le matériel et Logiciels et systèmes partagent le noyau modules/theorie/ (serveur : apps-script/theorie/). Carte stellaire des 3e : un arbre qui part du Clavier (champ parent) ; deux branches : Matériel → Logiciels → CMD → Programmation et Traitement de texte → Tableur → Présentations → Web. Champ annee : année d'études du parcours, une galaxie par année sur l'accueil (3e, 4e, 5e, 6e ; le champ « galaxies » liste celles que le professeur voit, même vides). Galaxie des 4e : Programmation par blocs → Python de l'éditeur → Python, et Sécurité (branche depuis les blocs). Galaxie des 5e : C#, puis Unity (kit de survie pour le projet, sans formatif ni sommatif). Galaxie des 6e : Réseau (puis Programmation orientée objet et Projet, à venir).",
  "modules": [
   {
    "id": "clavier",
@@ -175,6 +175,33 @@
    "parent": "blocs"
   },
   {
+   "id": "csharp",
+   "titre": "C#",
+   "icone": "🎼",
+   "dossier": "programmation",
+   "onglets": "C#",
+   "etat": "masque",
+   "catalogue": "modules/programmation/contenu/csharp/catalogue.json",
+   "entree": "#/csharp",
+   "apercu": "#/csharp",
+   "description": "Programmer en C# : variables, conditions, boucles, tableaux à une et deux dimensions, méthodes.",
+   "annee": "5e"
+  },
+  {
+   "id": "unity",
+   "titre": "Unity : kit de survie",
+   "icone": "🎮",
+   "dossier": "unity",
+   "onglets": "Unity",
+   "etat": "masque",
+   "catalogue": "modules/unity/contenu/catalogue.json",
+   "entree": "#/unity",
+   "apercu": "#/unity",
+   "description": "Créer un jeu dans l'école, en 2D, en 3D ou en 2D isométrique.",
+   "annee": "5e",
+   "parent": "csharp"
+  },
+  {
    "id": "reseau",
    "titre": "Réseau",
    "icone": "🌐",
@@ -191,10 +218,13 @@
    "id": "poo",
    "titre": "Programmation orientée objet",
    "icone": "🧱",
-   "dossier": "poo",
+   "dossier": "programmation",
    "onglets": "POO",
    "etat": "masque",
-   "description": "Classes, objets et projets (à venir).",
+   "catalogue": "modules/programmation/contenu/poo/catalogue.json",
+   "entree": "#/poo",
+   "apercu": "#/poo",
+   "description": "Concevoir une application avec des classes et des objets en C# : du cahier des charges aux tests.",
    "annee": "6e",
    "parent": "reseau"
   },

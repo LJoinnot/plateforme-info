@@ -1,0 +1,63 @@
+{
+ "titre": "Insérer et supprimer dans un tableau",
+ "sections": [
+  {
+   "titre": "Le problème",
+   "html": "<p>La taille d'un tableau est fixe. Pourtant, une file d'attente s'allonge et se raccourcit. L'astuce : prévoir un tableau <strong>trop grand</strong> et retenir dans une variable combien de cases sont <strong>vraiment utilisées</strong>.</p><pre class=\"code-lecon\"><code>int[] file = new int[6];\nfile[0] = 4; file[1] = 7; file[2] = 9;\nint nb = 3;      // 3 cases utilisées sur 6</code></pre><p>On parcourt alors jusqu'à <code>nb</code>, pas jusqu'à <code>file.Length</code>.</p>"
+  },
+  {
+   "titre": "Ajouter à la fin",
+   "html": "<pre class=\"code-lecon\"><code>if (nb &lt; file.Length)     // reste-t-il de la place ?\n{\n    file[nb] = 12;\n    nb++;\n}</code></pre><p>La première case libre porte justement le numéro <code>nb</code>.</p>"
+  },
+  {
+   "titre": "Insérer au milieu",
+   "html": "<p>Pour placer 5 à l'indice 1, il faut d'abord <strong>pousser vers la droite</strong> tout ce qui suit, en commençant par la <strong>fin</strong> :</p><pre class=\"code-lecon\"><code>int pos = 1;\nfor (int i = nb; i &gt; pos; i--)\n{\n    file[i] = file[i - 1];     // chaque case copie sa voisine de gauche\n}\nfile[pos] = 5;\nnb++;</code></pre><table class='cases-lecon'><tr><th>avant</th><td>4</td><td>7</td><td>9</td><td>0</td></tr><tr><th>décalage</th><td>4</td><td>7</td><td>7</td><td>9</td></tr><tr><th>après</th><td>4</td><td>5</td><td>7</td><td>9</td></tr></table><p>Si on commence par la gauche, on écrase une valeur avant de l'avoir copiée.</p>"
+  },
+  {
+   "titre": "Supprimer",
+   "html": "<p>On <strong>ramène vers la gauche</strong> tout ce qui suit, cette fois en commençant par la case supprimée :</p><pre class=\"code-lecon\"><code>int pos = 0;\nfor (int i = pos; i &lt; nb - 1; i++)\n{\n    file[i] = file[i + 1];     // chaque case copie sa voisine de droite\n}\nnb--;\nfile[nb] = 0;                  // on nettoie la case libérée</code></pre>"
+  },
+  {
+   "titre": "Ou fabriquer un nouveau tableau",
+   "html": "<p>Autre méthode : créer un tableau d'une case en plus (ou en moins) et tout recopier. Le tableau a toujours la taille exacte, mais on recopie <strong>tout</strong> à chaque fois.</p><pre class=\"code-lecon\"><code>int[] plus = new int[t.Length + 1];\nfor (int i = 0; i &lt; t.Length; i++) plus[i] = t[i];\nplus[t.Length] = 42;           // la nouvelle dernière case\nt = plus;</code></pre><p>Dans tous les cas, insérer ou supprimer au début d'un grand tableau coûte cher : tout le monde doit bouger.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Insérer 5 à l'indice 1",
+  "langage": "csharp",
+  "depart": "int[] file = { 4, 7, 9, 0 };\nint nb = 3;\nint pos = 1;\nfor (int i = nb; i > pos; i--)\n{\n    file[i] = file[i - 1];\n}\nfile[pos] = 5;\nnb++;\n",
+  "etapes": [
+   {
+    "texte": "Trois cases utilisées sur quatre : la dernière est libre.",
+    "action": "pas",
+    "valeur": 3,
+    "pause": 2800
+   },
+   {
+    "texte": "On part de la fin : 9 se décale à droite.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2600
+   },
+   {
+    "texte": "Puis 7. Aucune valeur n'est perdue.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2800
+   },
+   {
+    "texte": "La place est faite : 5 s'installe à l'indice 1.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2800
+   },
+   {
+    "texte": "Et nb compte une case de plus.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   }
+  ]
+ }
+}

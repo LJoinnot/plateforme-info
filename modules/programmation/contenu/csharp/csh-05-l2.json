@@ -1,0 +1,55 @@
+{
+ "titre": "Compter avec for",
+ "sections": [
+  {
+   "titre": "Les trois parties du for",
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 1; i &lt;= 5; i++)\n{\n    Console.WriteLine($\"Tour {i}\");\n}</code></pre><table><tr><th>Partie</th><th>Quand ?</th><th>Ici</th></tr><tr><td>départ</td><td>une seule fois, au début</td><td><code>int i = 1</code></td></tr><tr><td>condition</td><td>avant chaque tour</td><td><code>i &lt;= 5</code></td></tr><tr><td>pas</td><td>après chaque tour</td><td><code>i++</code></td></tr></table><p>Les trois parties sont séparées par des <strong>points-virgules</strong>. On prend <code>for</code> quand on sait combien de tours il faut, <code>while</code> sinon.</p>"
+  },
+  {
+   "titre": "D'autres façons de compter",
+   "html": "<ul><li><code>for (int i = 10; i &gt;= 0; i--)</code> : un compte à rebours.</li><li><code>for (int i = 0; i &lt;= 100; i += 10)</code> : de 10 en 10.</li><li><code>for (int i = 0; i &lt; n; i++)</code> : exactement <strong>n tours</strong>, de 0 à n - 1. Tu verras cette forme partout avec les tableaux.</li></ul>"
+  },
+  {
+   "titre": "Accumuler",
+   "html": "<pre class=\"code-lecon\"><code>int somme = 0;\nfor (int i = 1; i &lt;= 100; i++)\n{\n    somme += i;\n}\nConsole.WriteLine(somme);   // 5050</code></pre><p>La variable <code>somme</code> est créée <strong>avant</strong> la boucle, sinon elle repartirait de zéro à chaque tour (et n'existerait plus après).</p>"
+  },
+  {
+   "titre": "Une boucle dans une boucle",
+   "html": "<pre class=\"code-lecon\"><code>for (int ligne = 1; ligne &lt;= 3; ligne++)\n{\n    for (int col = 1; col &lt;= 5; col++)\n    {\n        Console.Write(\"*\");\n    }\n    Console.WriteLine();\n}</code></pre><p>Pour <strong>chaque</strong> ligne, la boucle intérieure fait <strong>tous</strong> ses tours : 3 × 5 = 15 étoiles. Le <code>WriteLine()</code> vide, après la boucle intérieure, passe à la ligne. C'est exactement ce qu'il faudra pour les tableaux à deux dimensions.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Un escalier d'étoiles",
+  "langage": "csharp",
+  "depart": "for (int ligne = 1; ligne <= 3; ligne++)\n{\n    for (int col = 1; col <= ligne; col++)\n    {\n        Console.Write(\"*\");\n    }\n    Console.WriteLine();\n}\n",
+  "etapes": [
+   {
+    "texte": "👣 Regarde ligne et col pendant que l'escalier se dessine.",
+    "action": "pas",
+    "valeur": 0,
+    "pause": 2600
+   },
+   {
+    "texte": "Ligne 1 : un seul tour intérieur, une étoile.",
+    "action": "pas",
+    "valeur": 5,
+    "pause": 1800
+   },
+   {
+    "texte": "Ligne 2 : deux étoiles.",
+    "action": "pas",
+    "valeur": 7,
+    "pause": 1800,
+    "vitesse": 600
+   },
+   {
+    "texte": "Ligne 3 : trois étoiles.",
+    "action": "pas",
+    "valeur": 10,
+    "pause": 3000,
+    "vitesse": 450
+   }
+  ]
+ }
+}

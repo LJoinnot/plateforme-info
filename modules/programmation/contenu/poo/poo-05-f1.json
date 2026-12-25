@@ -1,0 +1,74 @@
+{
+ "titre": "Formatif : la commande du client",
+ "enonce": "<p>Lire un cahier des charges, modéliser, écrire et respecter le plan.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe décrite par ce diagramme. Arroser ajoute 30 à l'humidité, sans dépasser 100. PasserJour retire 20, sans descendre sous 0. EstFanee renvoie true quand l'humidité est à 0. Une plante commence à 50.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "// Écris la classe Plante\n",
+   "objets": true,
+   "html": "<div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Plante</b></div><ul class='uml-etage'><li class='private'><i>−</i> humidite : int</li><li class='public'><i>+</i> Nom : string { get; }</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Plante(nom : string)</li><li class='public'><i>+</i> Arroser() : void</li><li class='public'><i>+</i> PasserJour() : void</li><li class='public'><i>+</i> EstFanee() : bool</li></ul></div></div>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "« Une trottinette a une batterie et une position. On peut la déverrouiller et la recharger. Elle ne dépasse jamais 25 km/h. »",
+   "categories": [
+    "Attribut",
+    "Méthode",
+    "Contrôle"
+   ],
+   "elements": [
+    "batterie",
+    "recharger",
+    "jamais plus de 25 km/h",
+    "déverrouiller",
+    "position"
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans un diagramme, la ligne « −solde : double » décrit…",
+   "choix": [
+    "un nombre négatif",
+    "une méthode privée",
+    "un attribut public",
+    "un attribut privé de type double"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quel nom suit les habitudes du C# pour une méthode ?",
+   "choix": [
+    "CalculerPrix",
+    "calculer_prix",
+    "PRIX",
+    "leprix2"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "À quoi sert un commentaire de documentation (///) ?",
+   "choix": [
+    "À accélérer le programme",
+    "À expliquer à quoi sert la méthode, ses paramètres et ses limites",
+    "À cacher une méthode",
+    "À désactiver du code"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

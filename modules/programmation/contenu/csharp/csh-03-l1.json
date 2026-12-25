@@ -1,0 +1,55 @@
+{
+ "titre": "Poser une question",
+ "sections": [
+  {
+   "titre": "Console.ReadLine",
+   "html": "<pre class=\"code-lecon\"><code>Console.Write(\"Ton prénom ? \");\nstring prenom = Console.ReadLine();\nConsole.WriteLine($\"Bienvenue à bord, {prenom} !\");</code></pre><p><code>Console.ReadLine()</code> met le programme en <strong>pause</strong> jusqu'à la touche Entrée, puis donne le texte tapé. Avec <code>Console.Write</code>, la réponse se tape juste derrière la question.</p>"
+  },
+  {
+   "titre": "Une réponse est toujours un texte",
+   "html": "<p>Si on tape 14, ReadLine donne le <strong>texte</strong> <code>\"14\"</code>, pas le nombre. Pour calculer, on convertit :</p><pre class=\"code-lecon\"><code>Console.Write(\"Ton âge ? \");\nint age = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Dans 5 ans : {age + 5}\");</code></pre><table><tr><th>Pour obtenir</th><th>On écrit</th></tr><tr><td>un entier</td><td><code>int.Parse(texte)</code></td></tr><tr><td>un nombre à virgule</td><td><code>double.Parse(texte)</code></td></tr><tr><td>la même chose, autre écriture</td><td><code>Convert.ToInt32(texte)</code></td></tr></table>"
+  },
+  {
+   "titre": "Point ou virgule ?",
+   "html": "<p>Le piège des PC en français : dans le <strong>code</strong> on écrit <code>2.5</code> avec un point, mais au <strong>clavier</strong> l'utilisateur tape <strong>2,5</strong> avec une virgule. Avec un point, <code>double.Parse</code> s'arrête sur une erreur.</p>"
+  },
+  {
+   "titre": "Quand la conversion échoue",
+   "html": "<p><code>int.Parse(\"abc\")</code> arrête le programme : c'est une <strong>exception</strong> (<code>FormatException</code>). Une exception arrive <strong>pendant</strong> l'exécution ; le compilateur ne pouvait pas la prévoir.</p><p>Plus prudent, <code>int.TryParse</code> essaie et répond <code>true</code> ou <code>false</code> :</p><pre class=\"code-lecon\"><code>bool ok = int.TryParse(Console.ReadLine(), out int nombre);\nConsole.WriteLine(ok);      // True si c'était un nombre\nConsole.WriteLine(nombre);  // 0 si ça n'a pas marché</code></pre>"
+  },
+  {
+   "titre": "Erreur, avertissement, exception",
+   "html": "<table><tr><th>Quand ?</th><th>Nom</th><th>Exemple</th></tr><tr><td>avant de démarrer</td><td>erreur de compilation</td><td>point-virgule oublié</td></tr><tr><td>avant de démarrer</td><td>avertissement : ça démarre quand même</td><td>variable jamais utilisée</td></tr><tr><td>pendant l'exécution</td><td>exception</td><td>« abc » converti en nombre</td></tr><tr><td>le programme tourne, mais mal</td><td>erreur de logique</td><td>+ au lieu de ×</td></tr></table><p>L'erreur de logique est la plus vicieuse : seule une bonne série de <strong>tests</strong> la trouve.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Une question, une conversion",
+  "langage": "csharp",
+  "depart": "Console.Write(\"Masse sur Terre (kg) ? \");\ndouble masse = double.Parse(Console.ReadLine());\ndouble poidsLune = masse * 1.62;\nConsole.WriteLine($\"Poids sur la Lune : {poidsLune:F1} N\");\n",
+  "etapes": [
+   {
+    "texte": "▶ Exécuter : le programme pose sa question et attend.",
+    "action": "executer",
+    "pause": 2200
+   },
+   {
+    "texte": "On répond 52,5, avec une virgule.",
+    "action": "saisie",
+    "valeur": "52,5",
+    "pause": 3400
+   },
+   {
+    "texte": "On relance…",
+    "action": "executer",
+    "pause": 1500
+   },
+   {
+    "texte": "… et on tape n'importe quoi : exception ! Lis le message.",
+    "action": "saisie",
+    "valeur": "beaucoup",
+    "pause": 4500
+   }
+  ]
+ }
+}

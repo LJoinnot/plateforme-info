@@ -1,0 +1,21 @@
+{
+ "titre": "Lire les erreurs sans paniquer",
+ "sections": [
+  {
+   "titre": "Anatomie d'une erreur",
+   "html": "<pre class=\"code-lecon\"><code>Assets/Scripts/Joueur.cs(14,28): error CS1002: ; expected</code></pre><ul><li><strong>Joueur.cs</strong> : le fichier.</li><li><strong>(14,28)</strong> : ligne 14, 28e caractère.</li><li><strong>CS1002</strong> : le code de l'erreur, à chercher tel quel.</li><li><strong>; expected</strong> : il attendait un point-virgule.</li></ul><p>Double-clique sur l'erreur : ton éditeur de code s'ouvre à la bonne ligne. Le point-virgule manque souvent à la fin de la ligne <strong>juste au-dessus</strong>.</p><p>Une erreur de compilation bloque <strong>tout</strong> le projet : tant qu'elle est là, ▶ Play refuse de démarrer. Corrige la <strong>première</strong>, les autres disparaissent souvent avec elle.</p>"
+  },
+  {
+   "titre": "Les erreurs qui font perdre des heures",
+   "html": "<table><tr><th>Message</th><th>Cause et remède</th></tr><tr><td><code>CS1002: ; expected</code></td><td>Point-virgule oublié.</td></tr><tr><td><code>CS1513: } expected</code></td><td>Une accolade n'est pas refermée.</td></tr><tr><td><code>CS0103: The name '…' does not exist</code></td><td>Faute de frappe, majuscule, ou variable jamais déclarée.</td></tr><tr><td><code>CS0246: The type or namespace…</code></td><td>Il manque un <code>using</code> en haut, ou un paquet.</td></tr><tr><td><code>CS0664 … use an 'F' suffix</code></td><td>Écris <code>2.5f</code>.</td></tr><tr><td><code>CS1612: Cannot modify…</code></td><td><code>position.x = …</code> interdit : donne un nouveau Vector3.</td></tr><tr><td><code>NullReferenceException</code></td><td>Une variable est vide.</td></tr><tr><td><code>UnassignedReferenceException</code></td><td>Une case de l'Inspector n'est pas remplie.</td></tr><tr><td><code>InvalidOperationException … Input</code></td><td>Le code utilise l'ancien système de touches.</td></tr><tr><td><code>The referenced script is missing</code></td><td>Script renommé ou supprimé : la classe et le fichier ont-ils le même nom ?</td></tr></table>"
+  },
+  {
+   "titre": "Pas d'erreur, mais ça ne marche pas",
+   "html": "<ol><li>Le script est-il <strong>posé sur un objet</strong> actif ?</li><li>La fonction est-elle appelée ? Mets un <code>Debug.Log(\"ici\")</code> dedans.</li><li>Que valent les variables ? Affiche-les.</li><li>Que dit l'<strong>Inspector</strong> ? C'est lui qui gagne.</li><li>2D ou 3D ? Tag ? Is Trigger ?</li></ol><p>Change <strong>une seule chose à la fois</strong>, puis teste.</p>"
+  },
+  {
+   "titre": "Demander de l'aide efficacement",
+   "html": "<p>Donne trois informations : ce que tu voulais, ce qui se passe, et le <strong>message d'erreur exact</strong> avec la ligne. Sur le web, ajoute « Unity 6 » à ta recherche : beaucoup de réponses datent d'anciennes versions.</p><p>Une IA peut t'expliquer une erreur, mais elle invente parfois des fonctions ou mélange les versions. Règle du projet : <strong>tu dois pouvoir expliquer chaque ligne que tu rends</strong>.</p>"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "titre": "Avant la sonnerie",
+ "enonce": "<p>Le compte à rebours descend à toute allure, et la sonnerie ne s'arrête jamais.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Corrige le script Sonnerie :\n1) le chrono doit perdre 1 par seconde, quel que soit le PC\n2) « Ça sonne ! » ne doit s'afficher qu'une seule fois.\n3) Règle Secondes à 5 dans l'Inspector.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 3
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "tc",
+      "nom": "TexteChrono",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "TextMeshProUGUI",
+        "texte": "?",
+        "couleur": "#ffffff"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "g",
+      "nom": "GameManager",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Script",
+        "nom": "Sonnerie",
+        "champs": {
+         "texte": "@tc"
+        }
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Sonnerie": "using UnityEngine;\nusing TMPro;\n\npublic class Sonnerie : MonoBehaviour\n{\n    [SerializeField] private float secondes = 60f;\n    [SerializeField] private TMP_Text texte;\n\n    private float reste;\n    private bool fini = false;\n\n    void Start()\n    {\n        reste = secondes;\n    }\n\n    void Update()\n    {\n        if (fini) return;\n\n        reste -= 1f;\n        if (reste <= 0f)\n        {\n            reste = 0f;\n            Debug.Log(\"Ça sonne !\");\n        }\n        texte.text = Mathf.CeilToInt(reste).ToString();\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "champ",
+     "message": "Secondes doit valoir 5.",
+     "objet": "GameManager",
+     "script": "Sonnerie",
+     "champ": "secondes",
+     "val": 5
+    },
+    {
+     "type": "joue",
+     "message": "Après 2,5 secondes, le texte doit afficher 3.",
+     "scenario": {
+      "duree": 2.5,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "TexteChrono",
+       "prop": "texte",
+       "val": "3"
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Après 7 secondes, « Ça sonne ! » doit être affiché une seule fois.",
+     "scenario": {
+      "duree": 7,
+      "touches": []
+     },
+     "attend": [
+      {
+       "console": "Ça sonne",
+       "n": 1
+      },
+      {
+       "objet": "TexteChrono",
+       "prop": "texte",
+       "val": "0"
+      }
+     ]
+    }
+   ],
+   "points": 3,
+   "astuce": "Time.deltaTime, et le bool fini doit passer à true."
+  },
+  {
+   "id": "b",
+   "type": "associer",
+   "consigne": "Associe chaque besoin à son outil.",
+   "gauche": [
+    "Afficher un texte",
+    "Changer de lieu",
+    "Jouer un bruitage",
+    "Figer le jeu"
+   ],
+   "droite": [
+    "TMP_Text",
+    "SceneManager.LoadScene",
+    "PlayOneShot",
+    "Time.timeScale = 0f"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2,
+   "astuce": "Un clip audio se joue « one shot » : une fois."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "titre": "Formatif : la révision des 10 000 km",
+ "enonce": "<p>Trouver des erreurs, les corriger et choisir de bons tests.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ce scooter contient quatre défauts. Répare la classe : Rouler(km) ajoute les kilomètres et renvoie true si l'autonomie suffit (1 km coûte 1 d'autonomie), même tout juste ; sinon, elle renvoie false sans rien changer. Recharger() remet l'autonomie à 50. DoitReviser() vaut true à partir de 100 km. Total doit être impossible à modifier de l'extérieur.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "class Scooter\n{\n    public int Total { get; set; }\n    public int Autonomie { get; private set; } = 50;\n\n    public bool Rouler(int km)\n    {\n        if (km >= Autonomie) return false;\n        Total += km;\n        Autonomie -= km;\n        return true;\n    }\n\n    public void Recharger()\n    {\n        Autonomie += 50;\n    }\n\n    public bool DoitReviser()\n    {\n        return Total > 100;\n    }\n}\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une remise s'applique à partir de 100 €. Quels montants tester en priorité ?",
+   "choix": [
+    "10, 20 et 30",
+    "1000",
+    "99, 100 et 101",
+    "150 et 250"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Remanier un code (refactoring), c'est…",
+   "choix": [
+    "ajouter de nouvelles fonctions",
+    "le traduire dans un autre langage",
+    "supprimer les tests",
+    "le rendre plus clair sans changer ce qu'il fait"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range ces erreurs.",
+   "categories": [
+    "Compilation",
+    "Exécution",
+    "Logique"
+   ],
+   "elements": [
+    "Variable non déclarée",
+    "Division par zéro",
+    "Une réduction appliquée deux fois",
+    "Position hors de la liste"
+   ],
+   "points": 2
+  }
+ ]
+}

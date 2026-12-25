@@ -1,0 +1,25 @@
+{
+ "titre": "Scènes, dialogues, chrono, sons",
+ "sections": [
+  {
+   "titre": "Une scène par lieu",
+   "html": "<p>Le couloir, la cour, le menu : une <strong>scène</strong> chacun. Pour passer de l'une à l'autre :</p><pre class=\"code-lecon\"><code>using UnityEngine.SceneManagement;\n\nSceneManager.LoadScene(\"Cour\");</code></pre><p><strong>Le piège :</strong> la scène doit être dans la liste de <strong>File &gt; Build Profiles &gt; Scene List</strong> (bouton Add Open Scenes), sinon : <code>Scene 'Cour' couldn't be loaded</code>. Dans les anciens tutos, ce menu s'appelle <strong>Build Settings</strong>.</p><div class=\"code-kit\" data-fichier=\"ChangerScene.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing UnityEngine.SceneManagement;\n\n// LES TROIS PISTES : passer du couloir à la cour, ou recommencer.\n// Ajoute TOUTES tes scènes dans File &gt; Build Profiles &gt; Scene List.\n// Appelle Aller() ou Recommencer() depuis un bouton ou une ZoneInteraction.\npublic class ChangerScene : MonoBehaviour\n{\n    [SerializeField] private string nomDeLaScene = \"Cour\";\n\n    public void Aller()\n    {\n        SceneManager.LoadScene(nomDeLaScene);\n    }\n\n    public void Recommencer()\n    {\n        Time.timeScale = 1f;\n        SceneManager.LoadScene(SceneManager.GetActiveScene().name);\n    }\n\n    public void Quitter()\n    {\n        Application.Quit(); // ne fait rien dans l'éditeur, seulement dans le jeu exporté\n    }\n}</code></pre></div>"
+  },
+  {
+   "titre": "Garder le score d'une scène à l'autre",
+   "html": "<p>Quand on change de scène, tous les objets de l'ancienne sont détruits, variables comprises. La solution la plus simple : une classe <strong>static</strong>, qui n'est posée sur aucun objet.</p><pre class=\"code-lecon\"><code>public static class Partie\n{\n    public static int livres = 0;\n    public static bool aLaCle = false;\n}\n\n// de n'importe quel script :\nPartie.livres++;</code></pre><p>Remets ces valeurs à zéro quand on recommence une partie.</p>"
+  },
+  {
+   "titre": "Faire parler un personnage",
+   "html": "<div class=\"code-kit\" data-fichier=\"Dialogue.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing TMPro;\n\n// LES TROIS PISTES : un personnage dit plusieurs phrases, une par appui.\n// Appelle Suivante() depuis une ZoneInteraction.\npublic class Dialogue : MonoBehaviour\n{\n    [SerializeField] private GameObject panneau;\n    [SerializeField] private TMP_Text texte;\n    [SerializeField, TextArea] private string[] phrases;\n\n    private int numero = 0;\n\n    void Start()\n    {\n        panneau.SetActive(false);\n    }\n\n    public void Suivante()\n    {\n        if (numero &gt;= phrases.Length)\n        {\n            panneau.SetActive(false);\n            numero = 0;\n            return;\n        }\n        panneau.SetActive(true);\n        texte.text = phrases[numero];\n        numero++;\n    }\n}</code></pre></div><p>Écris les phrases dans l'Inspector, puis appelle <code>Suivante()</code> depuis une <code>ZoneInteraction2D</code> ou <code>ZoneInteraction3D</code>.</p>"
+  },
+  {
+   "titre": "Le chronomètre",
+   "html": "<div class=\"code-kit\" data-fichier=\"Chronometre.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing TMPro;\n\n// LES TROIS PISTES : un compte à rebours avant la sonnerie.\npublic class Chronometre : MonoBehaviour\n{\n    [SerializeField] private float secondes = 60f;\n    [SerializeField] private TMP_Text texte;\n    [SerializeField] private GameObject panneauPerdu;\n\n    private float reste;\n    private bool fini = false;\n\n    void Start()\n    {\n        reste = secondes;\n        if (panneauPerdu != null) panneauPerdu.SetActive(false);\n    }\n\n    void Update()\n    {\n        if (fini) return;\n\n        reste -= Time.deltaTime;\n        if (reste &lt;= 0f)\n        {\n            reste = 0f;\n            fini = true;\n            if (panneauPerdu != null) panneauPerdu.SetActive(true);\n            Time.timeScale = 0f;\n        }\n        texte.text = Mathf.CeilToInt(reste).ToString();\n    }\n}</code></pre></div>"
+  },
+  {
+   "titre": "Des sons",
+   "html": "<ol><li>Glisse un fichier <code>.wav</code> ou <code>.mp3</code> dans le dossier Sons.</li><li>Sur l'objet : <strong>Audio Source</strong>. Décoche <strong>Play On Awake</strong> pour un bruitage ; coche <strong>Loop</strong> pour une musique.</li></ol><pre class=\"code-lecon\"><code>[SerializeField] private AudioSource source;\n[SerializeField] private AudioClip sonnerie;\n\nsource.PlayOneShot(sonnerie);</code></pre><p>Un son posé sur un objet qu'on détruit tout de suite est coupé : fais-le jouer par le GameManager. Et prends des sons libres de droits.</p>"
+  }
+ ]
+}

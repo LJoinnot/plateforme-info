@@ -1,0 +1,101 @@
+{
+ "titre": "Chasse aux erreurs",
+ "enonce": "<p>Lis la liste d'erreurs sous l'éditeur : le code, le message et la ligne disent presque tout.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ce programme ne compile pas. Corrige-le pour qu'il affiche « Sas fermé » puis « Pression normale ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut « Sas fermé » puis « Pression normale ».",
+     "attendu": [
+      "Sas fermé",
+      "Pression normale"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Console.WriteLine(\"Sas fermé\")\nconsole.WriteLine(\"Pression normale\");\n",
+   "astuce": "Il y a deux erreurs : un signe oublié et une majuscule oubliée."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Trois erreurs se cachent ici. Corrige-les pour afficher « Cap sur Mars », « Vitesse : 28000 km/h », « Fin ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut les trois lignes demandées.",
+     "attendu": [
+      "Cap sur Mars",
+      "Vitesse : 28000 km/h",
+      "Fin"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Console.WriteLine(\"Cap sur Mars);\nConsole.Writeline(\"Vitesse : 28000 km/h\");\nConsole.WriteLine(\"Fin\";\n",
+   "astuce": "Un guillemet, une majuscule au milieu d'un mot, une parenthèse."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Voici la forme complète d'un programme, mais il manque une accolade. Répare-la, puis fais afficher « Main a démarré ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Le programme doit afficher « Main a démarré ».",
+     "attendu": [
+      "Main a démarré"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Affiche ici : Main a démarré\n    }\n"
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque erreur à sa cause.",
+   "gauche": [
+    "CS1002",
+    "CS0103",
+    "CS1010",
+    "CS1513"
+   ],
+   "droite": [
+    "Point-virgule manquant",
+    "Nom inconnu",
+    "Guillemet non fermé",
+    "Accolade } manquante"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "La liste montre 5 erreurs. Par laquelle commences-tu ?",
+   "choix": [
+    "La dernière",
+    "La première",
+    "Celle qui a le message le plus long"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

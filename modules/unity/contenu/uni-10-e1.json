@@ -1,0 +1,403 @@
+{
+ "titre": "Premier niveau en 2D",
+ "enonce": "<p>Piste 2D. Tout ce que tu as appris en un seul niveau : la clé, la porte, la sortie.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "Il manque :\n1) le tag Cle et Is Trigger sur la Cle\n2) le tag Finish et Is Trigger sur la Sortie\n3) un collider sur la Porte\n4) les deux cas du script Mission\n5) les deux cases de Mission sur le Joueur.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 4.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Carrelage",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       7,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#475569",
+        "ordre": -10
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       },
+       {
+        "t": "BoxCollider2D"
+       },
+       {
+        "t": "Rigidbody2D",
+        "gravite": 0
+       },
+       {
+        "t": "Script",
+        "nom": "Joueur",
+        "champs": {}
+       },
+       {
+        "t": "Script",
+        "nom": "Mission",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "k",
+      "nom": "Cle",
+      "tag": "Untagged",
+      "pos": [
+       -5,
+       2,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "cle",
+        "couleur": "#ffffff"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m1",
+      "nom": "Mur haut",
+      "tag": "Untagged",
+      "pos": [
+       1,
+       2.25,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "m2",
+      "nom": "Mur bas",
+      "tag": "Untagged",
+      "pos": [
+       1,
+       -2.25,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2.5,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "mur",
+        "couleur": "#94a3b8"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       1,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       2,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "porte",
+        "couleur": "#b45309"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "s",
+      "nom": "Sortie",
+      "tag": "Untagged",
+      "pos": [
+       5,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "etoile",
+        "couleur": "#ffffff"
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "v",
+      "nom": "Victoire",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -3,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "TextMeshProUGUI",
+        "texte": "À l'heure en classe !",
+        "couleur": "#facc15"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+     "Mission": "using UnityEngine;\n\npublic class Mission : MonoBehaviour\n{\n    [SerializeField] private GameObject porte;\n    [SerializeField] private GameObject victoire;\n\n    void Start()\n    {\n        victoire.SetActive(false);\n    }\n\n    void OnTriggerEnter2D(Collider2D autre)\n    {\n        // Tag \"Cle\"    : détruis la clé et cache la porte\n        // Tag \"Finish\" : montre le panneau victoire\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "champ",
+     "message": "La case Porte de Mission doit être reliée à la Porte.",
+     "objet": "Joueur",
+     "script": "Mission",
+     "champ": "porte",
+     "vers": "Porte"
+    },
+    {
+     "type": "champ",
+     "message": "La case Victoire de Mission doit être reliée à Victoire.",
+     "objet": "Joueur",
+     "script": "Mission",
+     "champ": "victoire",
+     "vers": "Victoire"
+    },
+    {
+     "type": "joue",
+     "message": "Au départ, Victoire doit être cachée et la Porte fermée.",
+     "scenario": {
+      "duree": 0.3,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": false
+      },
+      {
+       "objet": "Porte",
+       "prop": "actif",
+       "val": true
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "En passant par la clé, la porte s'ouvre et on atteint la sortie : victoire !",
+     "scenario": {
+      "duree": 4.5,
+      "touches": [
+       {
+        "t": "haut",
+        "de": 0,
+        "a": 0.5
+       },
+       {
+        "t": "bas",
+        "de": 0.6,
+        "a": 1.1
+       },
+       {
+        "t": "droite",
+        "de": 1.2,
+        "a": 4.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Cle",
+       "detruit": true
+      },
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": true
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Sans la clé, la porte doit rester fermée et solide.",
+     "scenario": {
+      "duree": 4.5,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 4.5
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Victoire",
+       "prop": "actif",
+       "val": false
+      },
+      {
+       "objet": "Cle",
+       "detruit": false
+      }
+     ]
+    }
+   ],
+   "points": 5,
+   "astuce": "if (autre.CompareTag(\"Cle\")) { … } else if (autre.CompareTag(\"Finish\")) { victoire.SetActive(true); }"
+  }
+ ]
+}

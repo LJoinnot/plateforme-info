@@ -1,0 +1,214 @@
+{
+ "titre": "Boucliers et propriétés",
+ "enonce": "<p>Choisis la bonne forme de propriété : libre, en lecture seule ou contrôlée.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Transforme les trois attributs de Joueur en propriétés : Pseudo se lit et se modifie librement ; Score se lit partout, mais seul Marquer(int) le change ; Id est fixé par le constructeur, puis plus jamais.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Les trois propriétés n'ont pas la bonne forme.",
+     "nom": "Joueur",
+     "membres": [
+      {
+       "g": "propriete",
+       "nom": "Pseudo",
+       "t": "string",
+       "ecriture": "public"
+      },
+      {
+       "g": "propriete",
+       "nom": "Score",
+       "t": "int",
+       "ecriture": "private"
+      },
+      {
+       "g": "propriete",
+       "nom": "Id",
+       "t": "int",
+       "ecriture": "aucune"
+      }
+     ]
+    },
+    {
+     "type": "refus",
+     "message": "Un tricheur a pu écrire dans Score !",
+     "code": "Joueur j = new Joueur(1); j.Score = 9999;",
+     "erreurs": [
+      "CS0272",
+      "CS0200",
+      "CS0122"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Le joueur n'a pas les bonnes valeurs après deux Marquer.",
+     "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
+     "attendu": [
+      "7 Nova 42"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "Joueur j = new Joueur(7);\nj.Pseudo = \"Nova\";\nj.Marquer(30);\nConsole.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");\n\nclass Joueur\n{\n    public int Id;\n    public string Pseudo;\n    public int Score;\n\n    public Joueur(int id)\n    {\n        Id = id;\n    }\n\n    public void Marquer(int points)\n    {\n        Score += points;\n    }\n}\n",
+   "astuce": "{ get; set; }, { get; private set; } ou { get; }",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris la propriété Energie du bouclier : elle s'appuie sur l'attribut privé energie et reste toujours entre 0 et 100, quoi qu'on lui donne.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il faut l'attribut privé energie et la propriété Energie.",
+     "nom": "Bouclier",
+     "membres": [
+      {
+       "g": "champ",
+       "nom": "energie",
+       "t": "int",
+       "acces": "private"
+      },
+      {
+       "g": "propriete",
+       "nom": "Energie",
+       "t": "int",
+       "ecriture": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Energie = 60 doit donner 60.",
+     "code": "Bouclier b = new Bouclier(); b.Energie = 60; Console.WriteLine(b.Energie);",
+     "attendu": [
+      "60"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Energie = 250 doit donner 100.",
+     "code": "Bouclier b = new Bouclier(); b.Energie = 250; Console.WriteLine(b.Energie);",
+     "attendu": [
+      "100"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Energie = -5 doit donner 0.",
+     "code": "Bouclier b = new Bouclier(); b.Energie = -5; Console.WriteLine(b.Energie);",
+     "attendu": [
+      "0"
+     ]
+    }
+   ],
+   "points": 4,
+   "depart": "Bouclier b = new Bouclier();\nb.Energie = 250;\nConsole.WriteLine(b.Energie);\n\nclass Bouclier\n{\n    private int energie = 50;\n\n    // la propriété Energie ici (tape propfull)\n}\n",
+   "astuce": "Dans set, corrige value avant de la ranger.",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Rectangle a deux propriétés Largeur et Hauteur. Ajoute Surface et EstCarre, calculées et en lecture seule.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Surface et EstCarre doivent être des propriétés sans set.",
+     "nom": "Rectangle",
+     "membres": [
+      {
+       "g": "propriete",
+       "nom": "Surface",
+       "t": "double",
+       "ecriture": "aucune"
+      },
+      {
+       "g": "propriete",
+       "nom": "EstCarre",
+       "t": "bool",
+       "ecriture": "aucune"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Surface et EstCarre doivent suivre les changements de taille.",
+     "code": "Rectangle r = new Rectangle(); r.Largeur = 3; r.Hauteur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\"); r.Largeur = 2.5; Console.WriteLine($\"{r.Surface} {r.EstCarre}\");",
+     "attendu": [
+      "7,5 False",
+      "6,25 True"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "class Rectangle\n{\n    public double Largeur { get; set; }\n    public double Hauteur { get; set; }\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Tirer() enlève une torpille. S'il n'en reste plus, elle lance une InvalidOperationException avec le message « Plus de torpilles ». Dans le programme principal, attrape-la et affiche son message.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Le tir de trop doit lancer InvalidOperationException, sans changer le nombre de torpilles.",
+     "code": "Canon c = new Canon(1); c.Tirer(); try { c.Tirer(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); } Console.WriteLine(c.Torpilles);",
+     "attendu": [
+      "Plus de torpilles",
+      "0"
+     ]
+    },
+    {
+     "type": "sortie",
+     "message": "Le programme principal doit afficher le message de l'exception.",
+     "attendu": [
+      "Plus de torpilles"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise try et catch.",
+     "contient": "try",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "Canon c = new Canon(2);\nfor (int i = 0; i < 3; i++) c.Tirer();\n\nclass Canon\n{\n    public int Torpilles { get; private set; }\n\n    public Canon(int torpilles)\n    {\n        Torpilles = torpilles;\n    }\n\n    public void Tirer()\n    {\n        Torpilles--;\n    }\n}\n",
+   "objets": true
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quelle écriture pour quel besoin ?",
+   "gauche": [
+    "{ get; set; }",
+    "{ get; private set; }",
+    "{ get; }",
+    "=> Largeur * Hauteur"
+   ],
+   "droite": [
+    "Libre : lire et écrire",
+    "Le score : lu partout, changé par la classe",
+    "Le numéro de série, fixé à la naissance",
+    "Une valeur calculée"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  }
+ ]
+}

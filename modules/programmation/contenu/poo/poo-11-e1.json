@@ -1,0 +1,101 @@
+{
+ "titre": "La famille des robots",
+ "enonce": "<p>Ce qui est commun reste dans la classe de base.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Foreur, qui hérite de Robot. Son constructeur Foreur(string nom) passe le nom à la base. Ajoute Forer(), qui coûte 30 d'énergie.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Foreur doit hériter de Robot et avoir Forer().",
+     "nom": "Foreur",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Forer",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      }
+     ],
+     "parent": "Robot"
+    },
+    {
+     "type": "test",
+     "message": "Après deux forages, il doit rester 40 d'énergie.",
+     "code": "Foreur f = new Foreur(\"Dig\"); f.Forer(); f.Forer(); Console.WriteLine($\"{f.Nom} {f.Energie}\");",
+     "attendu": [
+      "Dig 40"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Foreur f = new Foreur(\"Dig\");\nf.Forer();\nConsole.WriteLine($\"{f.Nom} {f.Energie}\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int Energie { get; protected set; } = 100;\n    public Robot(string nom) { Nom = nom; }\n}\n\n// class Foreur ici\n",
+   "astuce": "class Foreur : Robot, puis public Foreur(string nom) : base(nom) { }",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "« Est un » ou « a un » ?",
+   "categories": [
+    "Héritage (est un)",
+    "Composition (a un)"
+   ],
+   "elements": [
+    "Voiture et Véhicule",
+    "Voiture et Volant",
+    "Dragon et Monstre",
+    "École et Local",
+    "Triangle et Figure",
+    "Joueur et Inventaire"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Deux classes se ressemblent trop ! Crée une classe de base Vehicule(string nom, int vitesse) avec Nom, Vitesse et Decrire(), puis fais hériter Moto et Bus. Garde leurs particularités.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Moto doit hériter de Vehicule.",
+     "nom": "Moto",
+     "parent": "Vehicule"
+    },
+    {
+     "type": "classe",
+     "message": "Bus doit hériter de Vehicule.",
+     "nom": "Bus",
+     "parent": "Vehicule"
+    },
+    {
+     "type": "test",
+     "message": "Les deux véhicules doivent garder le même comportement.",
+     "code": "Moto m = new Moto(\"Zip\", 90); Bus b = new Bus(\"Léo\", 50, 80); Console.WriteLine(m.Decrire()); Console.WriteLine(b.Decrire()); Console.WriteLine($\"{m.Cabrer()} {b.Places}\");",
+     "attendu": [
+      "Zip : 90 km/h",
+      "Léo : 50 km/h",
+      "Wheeling ! 80"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "class Moto\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public Moto(string nom, int vitesse) { Nom = nom; Vitesse = vitesse; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n    public string Cabrer() { return \"Wheeling !\"; }\n}\n\nclass Bus\n{\n    public string Nom { get; }\n    public int Vitesse { get; }\n    public int Places { get; }\n    public Bus(string nom, int vitesse, int places) { Nom = nom; Vitesse = vitesse; Places = places; }\n    public string Decrire() { return $\"{Nom} : {Vitesse} km/h\"; }\n}\n",
+   "objets": true
+  }
+ ]
+}
