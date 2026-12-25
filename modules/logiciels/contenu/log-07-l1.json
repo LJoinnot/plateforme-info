@@ -1,0 +1,101 @@
+{
+ "titre": "Tes droits en ligne… et ceux des autres",
+ "sections": [
+  {
+   "titre": "Tes données, ton image",
+   "html": "<table><tr><th>Droit</th><th>Ce qu'il dit</th></tr><tr><td><strong>Droit à la vie privée</strong></td><td>ta vie personnelle, tes messages, ton adresse ne regardent que toi ; personne ne peut les diffuser sans raison</td></tr><tr><td><strong>Droit à l'image</strong></td><td>il faut l'accord de la personne pour prendre <em>et</em> pour publier une photo où on la reconnaît (et celui des parents si elle est mineure)</td></tr><tr><td><strong>Droit de retrait</strong></td><td>tu peux changer d'avis : retirer ton accord et demander qu'une photo ou une donnée soit enlevée</td></tr><tr><td><strong>Droit à l'oubli</strong></td><td>tu peux demander l'effacement de tes données, et qu'un moteur de recherche n'affiche plus une vieille page à ton nom</td></tr></table><p>En Europe, c'est le <strong>RGPD</strong> (règlement général sur la protection des données) qui protège tes données personnelles. En cas de refus, on peut s'adresser à l'Autorité de protection des données.</p>"
+  },
+  {
+   "titre": "Les créations : propriété et usage",
+   "html": "<ul><li><strong>Droit à la propriété</strong> (droit d'auteur) : l'auteur d'un texte, d'une photo, d'une musique ou d'un programme en est le propriétaire, dès sa création, même sans le signaler.</li><li><strong>Droit d'usage</strong> : ce que l'auteur t'autorise à faire. Il l'écrit dans une <strong>licence</strong>.</li></ul><table><tr><th>Licence</th><th>Tu peux…</th></tr><tr><td>Tous droits réservés</td><td>regarder ; pour réutiliser, il faut demander</td></tr><tr><td>Creative Commons (CC BY…)</td><td>réutiliser en <strong>citant l'auteur</strong> ; parfois sans vendre (NC) ou sans modifier (ND)</td></tr><tr><td>Open source (logiciel libre)</td><td>utiliser, étudier, modifier et partager le programme</td></tr><tr><td>Domaine public</td><td>réutiliser librement : l'auteur est mort depuis plus de 70 ans, ou il a renoncé à ses droits</td></tr></table><p class=\"encadre\">« Trouvé sur Internet » ne veut pas dire « libre de droits ».</p>"
+  },
+  {
+   "titre": "S'exprimer : liberté et limites",
+   "html": "<ul><li><strong>Liberté d'expression</strong> : chacun peut donner son avis, même s'il dérange. En Belgique, la Constitution la protège.</li><li><strong>Ses limites</strong> : la loi punit les menaces, le harcèlement, la diffamation (accuser quelqu'un à tort) et l'appel à la haine.</li><li><strong>Censure</strong> : une autorité empêche d'avance une opinion ou une information d'être publiée. La Constitution belge l'interdit.</li><li><strong>Modération</strong> : un site retire un message qui ne respecte pas ses règles ou la loi. Ce n'est pas la même chose que la censure.</li></ul>"
+  },
+  {
+   "titre": "Avant de publier",
+   "html": "<ol><li>Est-ce <strong>à moi</strong> ? Sinon, ai-je le droit de l'utiliser, et ai-je cité l'auteur ?</li><li>Reconnaît-on <strong>quelqu'un</strong> ? A-t-il dit oui ?</li><li>Est-ce que cela révèle une <strong>information privée</strong> (adresse, école, lieu en direct) ?</li><li>Serai-je encore d'accord <strong>dans dix ans</strong> ?</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "La photo de classe, étape par étape",
+  "tache": {
+   "id": "demo",
+   "type": "classer",
+   "categories": [
+    "On peut publier",
+    "On ne publie pas"
+   ],
+   "elements": [
+    "Photo de la cour vide, prise par toi",
+    "Portrait de Lina, qui a dit oui, et ses parents aussi",
+    "Photo de Sam endormi, prise en cachette",
+    "Dessin trouvé sur le web, tous droits réservés",
+    "Photo CC BY, avec le nom de l'auteur"
+   ]
+  },
+  "etapes": [
+   {
+    "texte": "Le journal de la classe veut publier cinq images. Vérifions-les une par une.",
+    "pause": 3000
+   },
+   {
+    "texte": "La cour vide : personne dessus, et c'est ta photo. On peut.",
+    "valeur": [
+     0,
+     null,
+     null,
+     null,
+     null
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Le portrait de Lina : droit à l'image respecté, tout le monde a donné son accord.",
+    "valeur": [
+     0,
+     0,
+     null,
+     null,
+     null
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Sam n'a rien accepté, et la photo est humiliante : jamais.",
+    "valeur": [
+     0,
+     0,
+     1,
+     null,
+     null
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Le dessin appartient à son auteur : sans autorisation, non.",
+    "valeur": [
+     0,
+     0,
+     1,
+     1,
+     null
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "La licence CC BY autorise l'usage, à condition de citer l'auteur. C'est fait : on peut.",
+    "valeur": [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "pause": 3400
+   }
+  ]
+ }
+}

@@ -28,6 +28,11 @@
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
+ *   octet         nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
+ *   couleur       cible? (« #rrggbb » à imiter), hexa? (afficher le code), attendu [r, v, b], tolerance   réponse : [r, v, b]
+ *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
+ *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
+ *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
@@ -40,7 +45,7 @@
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -144,6 +149,104 @@
     return false;
   }
 
+
+  // ---------------------------------------------------------------------------
+  // Moteur de recherche simulé : tous les mots demandés, « expression exacte », -mot exclu, +mot obligatoire (forme exacte),
+  // * remplace un mot dans une expression (ou la fin d'un mot), OU entre deux mots (ET est facultatif), et les options avancées.
+  // ---------------------------------------------------------------------------
+  function motsDe(s) { return normaliser(s).replace(/[^a-z0-9*]+/g, " ").trim().split(" ").filter(Boolean); }
+  function sansPluriel(m) { return m.length > 3 ? m.replace(/[sx]$/, "") : m; }
+  function nettoyerRecherche(v) {
+    v = v && typeof v === "object" ? v : { requete: v };
+    return { requete: String(v.requete == null ? "" : v.requete).slice(0, 200), site: String(v.site || "").slice(0, 60), depuis: Math.max(0, Math.min(9999, entier(v.depuis) || 0)), format: String(v.format || "").slice(0, 10) };
+  }
+  function lireRequete(q) {
+    var s = String(q || "").replace(/[«»“”]/g, '"').replace(/[−–]/g, "-"), termes = [], re = /([+-]?)"([^"]*)"|(\S+)/g, m, ou = false;
+    while ((m = re.exec(s))) {
+      var t = null;
+      if (m[2] !== undefined) t = { genre: "expression", mots: motsDe(m[2]) };
+      else {
+        var brut = m[3];
+        if (/^(OU|OR|ou)$/.test(brut)) { if (termes.length) ou = true; continue; }
+        if (/^(ET|AND|et)$/.test(brut)) continue;
+        var signe = /^[+-]./.test(brut) ? brut.charAt(0) : "";
+        t = { genre: "mot", mots: motsDe(signe ? brut.slice(1) : brut) };
+        m[1] = signe;
+        if (t.mots.length > 1) t.genre = "expression";
+      }
+      if (!t.mots.length) continue;
+      t.exclu = m[1] === "-"; t.obligatoire = m[1] === "+"; t.etoile = t.mots.some(function (x) { return x.indexOf("*") >= 0; });
+      if (ou && !t.exclu && termes.length) { t.ou = true; termes[termes.length - 1].push(t); } else termes.push([t]);
+      ou = false;
+    }
+    return termes; // liste de groupes : un groupe = des termes reliés par OU
+  }
+  function motCorrespond(cherche, mot, exact) {
+    if (cherche === "*") return true;
+    if (cherche.indexOf("*") >= 0) return mot.indexOf(cherche.split("*")[0]) === 0;
+    return exact ? cherche === mot : sansPluriel(cherche) === sansPluriel(mot);
+  }
+  function termePresent(t, mots) {
+    var exact = t.genre === "expression" || t.obligatoire;
+    for (var i = 0; i + t.mots.length <= mots.length; i++) {
+      var ok = true;
+      for (var j = 0; j < t.mots.length && ok; j++) ok = motCorrespond(t.mots[j], mots[i + j], exact);
+      if (ok) return true;
+    }
+    return false;
+  }
+  function domaine(adresse) { return String(adresse || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]; }
+  /** Indices des pages trouvées, dans l'ordre (les titres qui contiennent les mots d'abord). */
+  function chercher(pages, rep) {
+    var r = nettoyerRecherche(rep), groupes = lireRequete(r.requete), site = domaine(r.site).replace(/^\./, "");
+    if (!groupes.some(function (g) { return g.some(function (t) { return !t.exclu; }); })) return [];
+    return tableau(pages).map(function (p, i) {
+      var titre = motsDe(p.titre), tout = titre.concat(motsDe(p.texte)), score = 0;
+      var d = domaine(p.adresse);
+      if (site && d !== site && d.slice(-site.length - 1) !== "." + site) return null;
+      if (r.depuis && Number(p.annee) < r.depuis) return null;
+      if (r.format && String(p.format || "page") !== r.format) return null;
+      var ok = groupes.every(function (g) {
+        if (g[0].exclu) return !termePresent(g[0], tout);
+        return g.some(function (t) { var la = termePresent(t, tout); if (la && termePresent(t, titre)) score++; return la; });
+      });
+      return ok ? { i: i, score: score } : null;
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score || a.i - b.i; }).map(function (x) { return x.i; });
+  }
+  function verifierRecherche(v, t, rep) {
+    var r = nettoyerRecherche(rep), trouvees = chercher(t.pages, r);
+    var termes = [].concat.apply([], lireRequete(r.requete));
+    switch (v.type) {
+      case "trouve": return trouvees.indexOf(v.page) >= 0;
+      case "exclut": return trouvees.length > 0 && trouvees.indexOf(v.page) < 0;
+      case "max": return trouvees.length > 0 && trouvees.length <= v.valeur;
+      case "min": return trouvees.length >= v.valeur;
+      case "operateur": return termes.some(function (x) {
+        return v.op === "guillemets" ? x.genre === "expression" : v.op === "moins" ? x.exclu : v.op === "plus" ? x.obligatoire : v.op === "ou" ? !!x.ou : v.op === "etoile" ? x.etoile : false;
+      });
+      case "expression": return termes.some(function (x) { return x.genre === "expression" && !x.exclu && x.mots.join(" ") === motsDe(v.valeur).join(" "); });
+      case "option": return v.option === "depuis" ? r.depuis >= (v.valeur || 1) : v.option === "site" ? domaine(r.site) === domaine(v.valeur) : r.format === v.valeur;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Réglages simulés (compte, navigateur) : interrupteurs (true / false) et listes de choix (texte)
+  // ---------------------------------------------------------------------------
+  function optionsReglages(t) { return [].concat.apply([], tableau(t.groupes).map(function (g) { return tableau(g.options); })); }
+  function nettoyerReglages(t, rep) {
+    var r = {};
+    rep = rep && typeof rep === "object" ? rep : {};
+    optionsReglages(t).forEach(function (o) {
+      var v = rep[o.id];
+      r[o.id] = v === undefined || v === null ? o.depart : o.choix ? (o.choix.indexOf(String(v)) >= 0 ? String(v) : o.depart) : v === true || v === "true";
+    });
+    return r;
+  }
+  function verifierReglages(v, t, rep) {
+    var x = nettoyerReglages(t, rep)[v.id];
+    return v.type === "parmi" ? tableau(v.valeurs).indexOf(x) >= 0 : x === v.valeur;
+  }
 
   // ---------------------------------------------------------------------------
   // Frappe (module Clavier) : précision = 1 − distance d'édition / longueur du modèle
@@ -784,12 +887,34 @@
         if (!r.ok) r.message = tx ? "Ce n'est pas la réponse attendue." : "Écris ta réponse.";
         break;
       }
-      case "configurateur": case "explorateur": case "processus": {
+      case "octet": {
+        var nb = Number(t.nbits) || 8, bits = tableau(reponse), valeur = 0, allumes = 0;
+        for (var kb = 0; kb < nb; kb++) { var bit = entier(bits[kb]) === 1 ? 1 : 0; valeur = valeur * 2 + bit; allumes += bit; }
+        r.ok = valeur === Number(t.attendu) && bits.length > 0;
+        if (!r.ok) r.message = !allumes ? "Tous les bits sont encore à 0." : detail ? "Tes interrupteurs donnent " + valeur + (valeur > Number(t.attendu) ? " : c'est trop grand." : " : c'est trop petit.") : "Ce n'est pas le bon nombre.";
+        partiel = false;
+        break;
+      }
+      case "couleur": {
+        var tc = tableau(t.attendu), rc = tableau(reponse).map(entier), tolc = Number(t.tolerance) || 0, NOMS_C = ["rouge", "vert", "bleu"];
+        total = 3;
+        tc.forEach(function (x, k2) {
+          var ec = (rc[k2] === undefined || rc[k2] === null ? 0 : rc[k2]) - x;
+          if (Math.abs(ec) <= tolc) bons++; else rates.push(NOMS_C[k2] + (detail ? (ec > 0 ? " (trop fort)" : " (trop faible)") : ""));
+        });
+        r.ok = bons === 3 && rc.length === 3;
+        if (!rc.some(function (x) { return x; })) bons = 0; // projecteurs éteints : rien n'a été réglé
+        if (!r.ok) r.message = !rc.some(function (x) { return x; }) ? "Les trois lampes sont encore éteintes." : "À régler : " + liste(rates) + ".";
+        break;
+      }
+      case "configurateur": case "explorateur": case "processus": case "recherche": case "reglages": {
         var verifs = tableau(t.verifs);
         total = verifs.length;
         var verifier = function (v, rep) {
           if (t.type === "configurateur") return verifierConfig(v, t, rep && typeof rep === "object" ? rep : {});
           if (t.type === "explorateur") return verifierExplorateur(v, nettoyerFichiers(rep));
+          if (t.type === "recherche") return verifierRecherche(v, t, rep);
+          if (t.type === "reglages") return verifierReglages(v, t, rep);
           var fermes = tableau(rep && rep.fermes).map(String);
           return v.type === "ferme" ? fermes.indexOf(String(v.id)) >= 0 : v.type === "garde" ? fermes.indexOf(String(v.id)) < 0 : false;
         };
@@ -1010,6 +1135,8 @@
       else if (t.type === "diaporama") propres[t.id] = nettoyerDiaporama(v);
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
+      else if (t.type === "recherche") propres[t.id] = nettoyerRecherche(v);
+      else if (t.type === "reglages") propres[t.id] = nettoyerReglages(t, v);
       else if (t.type === "scene") propres[t.id] = root.AstroMoteur ? root.AstroMoteur.nettoyer(v) : { objets: [], scripts: {}, scenes: [] };
       else if (t.type === "bits" || t.type === "rj45" || t.type === "chemin" || t.type === "tableau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyerJeu(t, v) : [];
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
@@ -1017,7 +1144,8 @@
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {
@@ -1035,7 +1163,11 @@
     normaliserRaccourci: normaliserRaccourci,
     normaliser: normaliser,
     lireNombre: lireNombre,
+    chercher: chercher,
+    lireRequete: lireRequete,
+    nettoyerReglages: nettoyerReglages,
     competence: competence,
+    connait: connait,
     champsSolution: function () { return CHAMPS_SOLUTION.slice(); },
   };
 

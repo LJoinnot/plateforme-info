@@ -1,0 +1,135 @@
+{
+ "titre": "Formatif : l'exposé sur les abeilles",
+ "enonce": "<p>Tu prépares un exposé sur la vie et la disparition des abeilles.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "recherche",
+   "consigne": "Cherche des pages sur l'abeille, sans le dessin animé, sans le costume et sans la promotion sur le miel.",
+   "pages": [
+    {
+     "titre": "L'abeille domestique",
+     "adresse": "https://insectes.exemple/abeille",
+     "texte": "L'abeille vit dans une ruche. La reine pond, les ouvrières récoltent le pollen et le nectar.",
+     "annee": 2025
+    },
+    {
+     "titre": "Dessin animé : la petite abeille",
+     "adresse": "https://tele.exemple/abeille",
+     "texte": "Tous les épisodes du dessin animé avec la petite abeille et ses amis.",
+     "annee": 2020
+    },
+    {
+     "titre": "Pourquoi les abeilles disparaissent",
+     "adresse": "https://science.exemple/disparition-abeilles",
+     "texte": "Pesticides, parasites et climat : la disparition des abeilles expliquée par un biologiste.",
+     "annee": 2026
+    },
+    {
+     "titre": "Miel pas cher, promotion",
+     "adresse": "https://boutique.exemple/miel",
+     "texte": "Achetez notre miel d'abeille en promotion. Livraison gratuite.",
+     "annee": 2026
+    },
+    {
+     "titre": "La disparition des abeilles (rapport)",
+     "adresse": "https://science.exemple/rapport-abeilles",
+     "texte": "Rapport complet sur la disparition des abeilles en Europe, avec des chiffres.",
+     "annee": 2024,
+     "format": "pdf"
+    },
+    {
+     "titre": "Costume d'abeille",
+     "adresse": "https://fete.exemple/costume",
+     "texte": "Costume d'abeille pour enfant, avec ailes et antennes.",
+     "annee": 2023
+    }
+   ],
+   "avancee": false,
+   "points": 3
+  },
+  {
+   "id": "r2",
+   "type": "recherche",
+   "consigne": "Trouve, sur le site science.exemple, le rapport en PDF qui contient l'expression exacte « disparition des abeilles ».",
+   "pages": [
+    {
+     "titre": "L'abeille domestique",
+     "adresse": "https://insectes.exemple/abeille",
+     "texte": "L'abeille vit dans une ruche. La reine pond, les ouvrières récoltent le pollen et le nectar.",
+     "annee": 2025
+    },
+    {
+     "titre": "Dessin animé : la petite abeille",
+     "adresse": "https://tele.exemple/abeille",
+     "texte": "Tous les épisodes du dessin animé avec la petite abeille et ses amis.",
+     "annee": 2020
+    },
+    {
+     "titre": "Pourquoi les abeilles disparaissent",
+     "adresse": "https://science.exemple/disparition-abeilles",
+     "texte": "Pesticides, parasites et climat : la disparition des abeilles expliquée par un biologiste.",
+     "annee": 2026
+    },
+    {
+     "titre": "Miel pas cher, promotion",
+     "adresse": "https://boutique.exemple/miel",
+     "texte": "Achetez notre miel d'abeille en promotion. Livraison gratuite.",
+     "annee": 2026
+    },
+    {
+     "titre": "La disparition des abeilles (rapport)",
+     "adresse": "https://science.exemple/rapport-abeilles",
+     "texte": "Rapport complet sur la disparition des abeilles en Europe, avec des chiffres.",
+     "annee": 2024,
+     "format": "pdf"
+    },
+    {
+     "titre": "Costume d'abeille",
+     "adresse": "https://fete.exemple/costume",
+     "texte": "Costume d'abeille pour enfant, avec ailes et antennes.",
+     "annee": 2023
+    }
+   ],
+   "avancee": true,
+   "points": 3
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Pour ton exposé, ces pages sont-elles une bonne source ?",
+   "categories": [
+    "Bonne source",
+    "À écarter"
+   ],
+   "elements": [
+    "Article d'une biologiste, daté de cette année, avec sources",
+    "Encyclopédie en ligne, article relu et mis à jour",
+    "Page d'une université sur les pollinisateurs",
+    "Boutique qui vend du miel « miracle »",
+    "Commentaire anonyme sous une vidéo",
+    "Page sans date qui annonce la fin du monde"
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel outil du navigateur ?",
+   "gauche": [
+    "Revenir demain sur la page de la biologiste",
+    "Retrouver la page vue hier, dont tu as oublié le nom",
+    "Garder trois pages ouvertes pour les comparer",
+    "Ajouter un traducteur au navigateur"
+   ],
+   "droite": [
+    "Favori",
+    "Historique",
+    "Onglets",
+    "Extension"
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 import puppeteer from "puppeteer-core";
 import fs from "fs";
 const B = process.env.BASE || "http://localhost:8080/?demo";
-const SOURCE = process.env.WEB_FORMATIFS || "/mnt/project-files/corriges/web-formatifs.json";
+const SOURCES = (process.env.WEB_FORMATIFS || "/mnt/project-files/corriges/web-formatifs.json,/mnt/project-files/corriges/complements3/complements3-web-formatifs.json").split(",");
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--no-sandbox"], protocolTimeout: 90000 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let echecs = 0;
@@ -54,7 +54,8 @@ await pr.goto(B + "#/web/exercice/web-04-e1"); await pr.waitForFunction(() => wi
 await pr.click("#boutonVerifier"); await wait(600);
 ok(await pr.$eval("#retourCorrection", (x) => /consigne\(s\) réussie/.test(x.innerText)), "entraînement : correction locale affichée");
 
-const source = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
+// Exercices à coder seulement ; les activités de théorie du module web sont testées par complements3.mjs
+const source = Object.fromEntries(Object.entries(Object.assign({}, ...SOURCES.map((f) => JSON.parse(fs.readFileSync(f, "utf8"))))).filter(([, e]) => e.moteur !== "theorie"));
 for (const id of Object.keys(source).filter((k) => source[k].type !== "sommatif")) {
   await pr.goto(B + "#/web/exercice/" + id); await pr.waitForFunction(() => window.__editeurWeb && document.querySelector("#boutonVerifier"), { timeout: 20000 }); await wait(400);
   ok(await pr.$eval(".pastille", (x) => x.textContent.includes("Formatif")), id + " : affiché comme formatif");

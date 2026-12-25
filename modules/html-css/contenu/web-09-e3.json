@@ -1,0 +1,102 @@
+{
+ "titre": "Quelle image pour quel usage ?",
+ "enonce": "<p>Le club prépare son site et son affiche.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel mot pour quelle idée ?",
+   "gauche": [
+    "Le nombre de pixels, largeur × hauteur",
+    "Le nombre de pixels par pouce",
+    "La façon d'enregistrer l'image : .jpg, .png, .svg…",
+    "Les nombres qui représentent chaque pixel"
+   ],
+   "droite": [
+    "Définition",
+    "Résolution",
+    "Format",
+    "Codage"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Une image mesure 800 × 600. Combien de pixels contient-elle ?",
+   "attendu": 480000,
+   "tolerance": 0,
+   "unite": "pixels",
+   "points": 1
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Combien d'octets pour ces 480 000 pixels en couleurs, sans compression ?",
+   "attendu": 1440000,
+   "tolerance": 0,
+   "unite": "octets",
+   "points": 1,
+   "astuce": "3 octets par pixel."
+  },
+  {
+   "id": "n3",
+   "type": "nombre",
+   "consigne": "Une photo de 1 500 pixels de large est imprimée à 300 ppp. Quelle est sa largeur en pouces ?",
+   "attendu": 5,
+   "tolerance": 0,
+   "unite": "pouces",
+   "points": 1,
+   "astuce": "Pixels ÷ ppp."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel format choisir ?",
+   "categories": [
+    "JPEG",
+    "PNG",
+    "SVG",
+    "GIF"
+   ],
+   "elements": [
+    "Photo des vacances",
+    "Capture d'écran bien nette",
+    "Détourage d'un personnage sur fond transparent, avec 16 millions de couleurs",
+    "Logo affiché en petit et sur une bâche géante",
+    "Petite animation en boucle"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    2,
+    3
+   ],
+   "points": 3,
+   "astuce": "Net à toutes les tailles : vectoriel."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une image de 100 × 100 pixels est agrandie à 1 000 × 1 000. Que se passe-t-il ?",
+   "choix": [
+    "Elle gagne des détails",
+    "Elle devient floue ou pixelisée",
+    "Son format change"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ],
+ "moteur": "theorie"
+}

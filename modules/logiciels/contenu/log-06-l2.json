@@ -1,0 +1,105 @@
+{
+ "titre": "Bien chercher : mots-clés et opérateurs",
+ "sections": [
+  {
+   "titre": "Des mots-clés, pas une phrase",
+   "html": "<p>Un moteur de recherche compare tes mots avec ceux des pages. Choisis donc des <strong>mots-clés</strong> : les mots importants, ceux qu'on trouverait dans la page idéale.</p><table><tr><th>Au lieu de…</th><th>Écris…</th></tr><tr><td>est-ce que tu sais combien il y a de loups chez nous ?</td><td><code>nombre loups Belgique</code></td></tr><tr><td>je voudrais savoir comment on fait des crêpes</td><td><code>recette crêpes</code></td></tr></table><ul><li>Trop de résultats ? Ajoute un mot plus précis.</li><li>Pas assez ? Enlève un mot ou essaie un synonyme.</li><li>Le premier résultat n'est pas toujours le meilleur : les liens <strong>sponsorisés</strong> sont des publicités payées.</li></ul>"
+  },
+  {
+   "titre": "Les opérateurs de recherche",
+   "html": "<p>Un <strong>opérateur</strong> est un signe qui précise ta demande.</p><table><tr><th>Opérateur</th><th>Exemple</th><th>Effet</th></tr><tr><td><code>\" \"</code> guillemets</td><td><code>\"loup de mer\"</code></td><td>l'expression exacte, mots collés dans cet ordre</td></tr><tr><td><code>-</code> moins</td><td><code>loup -jeu</code></td><td>sans les pages qui contiennent « jeu » (signe collé au mot)</td></tr><tr><td><code>+</code> plus</td><td><code>loup +louve</code></td><td>le mot est obligatoire, écrit exactement ainsi</td></tr><tr><td><code>*</code> astérisque</td><td><code>\"loup * Belgique\"</code></td><td>remplace un mot qu'on ne connaît pas</td></tr><tr><td><code>ET</code></td><td><code>loup ET forêt</code></td><td>les deux mots (c'est le réglage par défaut)</td></tr><tr><td><code>OU</code></td><td><code>loup OU louve</code></td><td>l'un ou l'autre : il y a plus de résultats</td></tr></table><p class=\"encadre\">Tous les moteurs n'acceptent pas tous les signes. Les guillemets et le moins fonctionnent presque partout. Beaucoup de moteurs attendent OR, en anglais et en majuscules.</p>"
+  },
+  {
+   "titre": "La recherche avancée",
+   "html": "<p>La page « Recherche avancée » ou le bouton « Filtres » permet de choisir sans opérateur :</p><ul><li>la <strong>date</strong> : seulement cette année, par exemple ;</li><li>le <strong>site</strong> : chercher dans un seul site (opérateur <code>site:</code>) ;</li><li>le <strong>format</strong> : page web, document PDF, image ;</li><li>la <strong>langue</strong> ou le pays ;</li><li>pour les images : les <strong>droits d'utilisation</strong>.</li></ul>"
+  },
+  {
+   "titre": "Une stratégie en 4 étapes",
+   "html": "<ol><li>Je définis ce que je cherche, et pour quoi faire.</li><li>Je choisis 2 ou 3 mots-clés.</li><li>Je lis les résultats : trop, trop peu, hors sujet ? J'ajuste avec un opérateur ou un filtre.</li><li>J'ouvre plusieurs pages, je compare et je note mes sources.</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "Chercher le loup… et seulement le loup",
+  "tache": {
+   "id": "demo",
+   "type": "recherche",
+   "pages": [
+    {
+     "titre": "Le loup gris : mode de vie",
+     "adresse": "https://nature.exemple/animaux/loup-gris",
+     "texte": "Le loup gris vit en meute dans la forêt. Alimentation, reproduction et territoire du loup.",
+     "annee": 2025
+    },
+    {
+     "titre": "Recette du loup de mer au four",
+     "adresse": "https://cuisine.exemple/poissons/loup-de-mer",
+     "texte": "Le loup de mer est un poisson. Recette facile : citron, huile d'olive, 20 minutes au four.",
+     "annee": 2023
+    },
+    {
+     "titre": "Le retour du loup en Belgique",
+     "adresse": "https://actu.exemple/2025/loup-belgique",
+     "texte": "Une meute de loups est installée dans les Hautes Fagnes. Combien de loups en Belgique aujourd'hui ?",
+     "annee": 2025
+    },
+    {
+     "titre": "Jeu du loup-garou : règles",
+     "adresse": "https://jeux.exemple/loup-garou",
+     "texte": "Règles du jeu de cartes. Chaque nuit, le loup élimine un villageois.",
+     "annee": 2021
+    },
+    {
+     "titre": "Le loup et l'agneau",
+     "adresse": "https://poemes.exemple/loup-agneau",
+     "texte": "Texte de la fable de La Fontaine : la raison du plus fort est toujours la meilleure.",
+     "annee": 2012
+    },
+    {
+     "titre": "La louve et ses petits",
+     "adresse": "https://nature.exemple/animaux/louve",
+     "texte": "La louve met bas au printemps. Les louveteaux restent dans la meute.",
+     "annee": 2024
+    }
+   ],
+   "avancee": true
+  },
+  "etapes": [
+   {
+    "texte": "On cherche des informations sur l'animal. Un seul mot : loup.",
+    "taper": "loup"
+   },
+   {
+    "texte": "Tout se mélange : l'animal, un poisson, un jeu, une fable.",
+    "pause": 3200
+   },
+   {
+    "texte": "On retire le jeu et la recette avec le signe moins.",
+    "taper": "loup -jeu -recette"
+   },
+   {
+    "texte": "On ajoute un mot-clé précis : meute.",
+    "taper": "loup -jeu -recette meute",
+    "pause": 3200
+   },
+   {
+    "texte": "Autre besoin : le poisson. Les guillemets cherchent l'expression exacte.",
+    "taper": "\"loup de mer\"",
+    "pause": 3200
+   },
+   {
+    "texte": "OU élargit : les pages qui parlent du loup ou de la louve.",
+    "taper": "loup OU louve",
+    "pause": 3200
+   },
+   {
+    "texte": "Et la recherche avancée : seulement les pages depuis 2025.",
+    "valeur": {
+     "requete": "loup",
+     "depuis": 2025
+    },
+    "pause": 3400
+   }
+  ]
+ }
+}

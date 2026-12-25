@@ -1,0 +1,138 @@
+{
+ "titre": "Comptes, sessions et confidentialité",
+ "sections": [
+  {
+   "titre": "Compte et session",
+   "html": "<p>Un <strong>compte utilisateur</strong>, c'est ton identité dans un système ou sur un site : un identifiant et un mot de passe.</p><p>Une <strong>session</strong>, c'est le temps pendant lequel tu es connecté : de l'<strong>ouverture</strong> (tu t'identifies) à la <strong>fermeture</strong> (tu te déconnectes).</p><table><tr><th>Action</th><th>Ce qui se passe</th></tr><tr><td><strong>Verrouiller</strong></td><td>la session reste ouverte, il faut le mot de passe pour revenir : pour une courte pause</td></tr><tr><td><strong>Fermer la session</strong> (se déconnecter)</td><td>tes programmes se ferment, un autre peut se connecter : à la fin du cours</td></tr><tr><td><strong>Fermer la fenêtre</strong> du navigateur</td><td>ne te déconnecte pas toujours du site : clique d'abord sur « Se déconnecter »</td></tr></table>"
+  },
+  {
+   "titre": "Qui a le droit de faire quoi ?",
+   "html": "<ul><li><strong>Administrateur</strong> : il peut installer des logiciels, créer des comptes et changer les réglages de tout l'ordinateur.</li><li><strong>Utilisateur standard</strong> : il utilise les logiciels et gère ses propres fichiers.</li><li><strong>Propriétaire</strong> d'un fichier : celui qui l'a créé. Il décide qui peut le voir ou le modifier.</li></ul><p>Les <strong>droits d'accès</strong> les plus courants : <strong>lire</strong>, <strong>modifier</strong>, ou <strong>aucun accès</strong>. Quand tu partages un document, choisis le plus petit droit suffisant : « lecture » pour montrer, « modification » pour travailler à plusieurs.</p>"
+  },
+  {
+   "titre": "Régler la confidentialité",
+   "html": "<p>À la création d'un compte, les réglages sont souvent très ouverts. On les vérifie tout de suite :</p><ul><li><strong>profil</strong> visible par les amis, pas par tout le monde ;</li><li><strong>messages</strong> d'inconnus bloqués ;</li><li><strong>position</strong> non partagée ;</li><li>profil absent des <strong>moteurs de recherche</strong> ;</li><li><strong>double authentification</strong> activée.</li></ul><p class=\"encadre\">En Belgique, il faut avoir 13 ans pour accepter seul qu'un réseau social utilise tes données. Avant, l'accord d'un parent est nécessaire.</p>"
+  },
+  {
+   "titre": "À l'école, sur un ordinateur partagé",
+   "html": "<ul><li>Ne laisse jamais le navigateur enregistrer ton mot de passe.</li><li>Verrouille si tu te lèves, déconnecte-toi en partant.</li><li>Session d'un camarade restée ouverte ? Ferme-la, sans rien lire et sans rien écrire.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "Un nouveau compte, bien réglé",
+  "tache": {
+   "id": "demo",
+   "type": "reglages",
+   "cadre": "AstroRéseau social — Confidentialité",
+   "groupes": [
+    {
+     "titre": "Qui peut me voir ?",
+     "options": [
+      {
+       "id": "profil",
+       "nom": "Visibilité du profil",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "mes amis",
+        "moi seulement"
+       ]
+      },
+      {
+       "id": "messages",
+       "nom": "Qui peut m'envoyer un message ?",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "mes amis",
+        "personne"
+       ]
+      },
+      {
+       "id": "moteurs",
+       "nom": "Apparaître dans les moteurs de recherche",
+       "depart": true
+      }
+     ]
+    },
+    {
+     "titre": "Mes données",
+     "options": [
+      {
+       "id": "position",
+       "nom": "Partager ma position",
+       "depart": true,
+       "aide": "les autres voient où tu te trouves"
+      },
+      {
+       "id": "pub",
+       "nom": "Publicité personnalisée",
+       "depart": true,
+       "aide": "d'après ce que tu regardes"
+      }
+     ]
+    },
+    {
+     "titre": "Sécurité",
+     "options": [
+      {
+       "id": "double",
+       "nom": "Double authentification",
+       "depart": false,
+       "aide": "un code en plus du mot de passe"
+      },
+      {
+       "id": "alerte",
+       "nom": "M'avertir d'une connexion inconnue",
+       "depart": true
+      }
+     ]
+    }
+   ]
+  },
+  "etapes": [
+   {
+    "texte": "Un compte tout neuf. Regarde : presque tout est ouvert à tout le monde.",
+    "pause": 3400
+   },
+   {
+    "texte": "Le profil : visible par mes amis seulement.",
+    "valeur": {
+     "profil": "mes amis"
+    }
+   },
+   {
+    "texte": "Les messages : les inconnus ne peuvent plus m'écrire.",
+    "valeur": {
+     "messages": "mes amis"
+    }
+   },
+   {
+    "texte": "Mon profil ne sort plus dans les moteurs de recherche.",
+    "valeur": {
+     "moteurs": false
+    }
+   },
+   {
+    "texte": "Ma position reste secrète.",
+    "valeur": {
+     "position": false
+    }
+   },
+   {
+    "texte": "Pas de publicité calculée d'après ce que je regarde.",
+    "valeur": {
+     "pub": false
+    }
+   },
+   {
+    "texte": "Et la double authentification protège le compte, même si on devine mon mot de passe.",
+    "valeur": {
+     "double": true
+    },
+    "pause": 3600
+   }
+  ]
+ }
+}

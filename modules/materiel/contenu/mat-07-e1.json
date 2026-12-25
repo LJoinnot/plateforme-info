@@ -1,0 +1,108 @@
+{
+ "titre": "Les gestes dans l'ordre",
+ "enonce": "<p>Tu vas ajouter une carte Wi-Fi dans une tour. La sécurité d'abord !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la préparation dans l'ordre.",
+   "elements": [
+    "Retirer le panneau de côté",
+    "Enregistrer son travail et éteindre par le menu",
+    "Toucher le métal du boîtier, puis prendre la carte",
+    "Appuyer quelques secondes sur le bouton de démarrage",
+    "Mettre l'interrupteur sur 0 et débrancher le secteur"
+   ],
+   "ordre": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "partiel": true,
+   "points": 2,
+   "astuce": "On éteint proprement AVANT de débrancher, et on vide le courant AVANT d'ouvrir."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Bon geste ou geste dangereux ?",
+   "categories": [
+    "Bon geste",
+    "À ne pas faire"
+   ],
+   "elements": [
+    "Tenir la carte par les bords",
+    "Porter un bracelet antistatique",
+    "Photographier les câbles avant de les débrancher",
+    "Travailler sur le tapis du salon",
+    "Forcer pour faire entrer une barrette",
+    "Ouvrir le bloc d'alimentation",
+    "Toucher les contacts dorés"
+   ],
+   "solution": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Pourquoi fait-on ce geste ?",
+   "gauche": [
+    "Toucher le métal du boîtier",
+    "Débrancher le câble secteur",
+    "Attendre quelques minutes",
+    "Appuyer sur le bouton de démarrage, PC débranché"
+   ],
+   "droite": [
+    "Évacuer l'électricité statique du corps",
+    "Éviter l'électrocution",
+    "Laisser refroidir le radiateur",
+    "Vider le courant resté dans les composants"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une décharge électrostatique que tu n'as pas sentie peut-elle abîmer une puce ?",
+   "choix": [
+    "Oui",
+    "Non, il faut une étincelle visible"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Dans quel ordre démonte-t-on, en général ?",
+   "choix": [
+    "Dans l'ordre inverse du montage",
+    "Au hasard",
+    "En commençant par la carte mère"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

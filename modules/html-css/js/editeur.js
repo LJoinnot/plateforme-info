@@ -294,7 +294,7 @@ export class EditeurWeb {
       droite.append(el("span", {}, `Ln ${l.number}, Col ${pos - l.from + 1}`), el("span", {}, "Espaces : 2"), el("span", {}, "UTF-8"), el("span", {}, type(this.actif) === "css" ? "CSS" : "HTML"));
     }
     this.barreEtat.append(el("span", { className: "ec-etat-problemes", title: "Erreurs et avertissements" }, `⊗ ${nbErr}  ⚠ ${nbAv}`),
-      this.messageBarre ? el("span", { className: "ec-etat-message" }, this.messageBarre) : null, droite);
+      this.messageBarre ? el("span", { className: "ec-etat-message" }, this.messageBarre) : "", droite);
   }
 
   valeurs() {

@@ -1,0 +1,62 @@
+{
+ "titre": "Comparer deux composants",
+ "sections": [
+  {
+   "titre": "Trois questions pour comparer",
+   "html": "<p>Deux composants qui font le <strong>même travail</strong> ne sont pas toujours interchangeables. On compare :</p><table><tr><th>Critère</th><th>La question</th></tr><tr><td><strong>Connectique</strong></td><td>sur quelle prise se branche-t-il ? ma carte mère l'a-t-elle ?</td></tr><tr><td><strong>Technologie</strong></td><td>comment fonctionne-t-il ? à quelle vitesse ?</td></tr><tr><td><strong>Encombrement</strong></td><td>quelle taille ? est-ce qu'il rentre dans le boîtier ?</td></tr></table><p>Puis viennent la capacité, le prix, la consommation et le bruit.</p>"
+  },
+  {
+   "titre": "Exemple 1 : le stockage",
+   "html": "<table><tr><th></th><th>Disque dur</th><th>SSD SATA</th><th>SSD NVMe</th></tr><tr><td>Connectique</td><td>câble SATA</td><td>câble SATA</td><td>port M.2</td></tr><tr><td>Technologie</td><td>plateaux qui tournent</td><td>puces de mémoire</td><td>puces de mémoire, liaison PCI Express</td></tr><tr><td>Vitesse (environ)</td><td>150 Mo/s</td><td>550 Mo/s</td><td>3 000 Mo/s et plus</td></tr><tr><td>Encombrement</td><td>3,5 pouces (2,5 pour les portables)</td><td>2,5 pouces</td><td>une barrette de 8 cm</td></tr><tr><td>Point fort</td><td>beaucoup de place pour pas cher</td><td>silencieux, résiste aux chocs</td><td>le plus rapide</td></tr></table>"
+  },
+  {
+   "titre": "Exemple 2 : la mémoire vive",
+   "html": "<ul><li><strong>Format</strong> : la barrette <strong>DIMM</strong> (longue) va dans les tours, la <strong>SO-DIMM</strong> (courte) dans les portables.</li><li><strong>Génération</strong> : DDR4 et DDR5 ne sont pas compatibles. L'encoche n'est pas au même endroit : la barrette ne rentre pas.</li><li><strong>Vitesse</strong> : en MHz ou en MT/s (millions de transferts par seconde). Plus c'est grand, plus c'est rapide.</li></ul><p class=\"encadre\">Avant d'acheter, on lit la fiche de la carte mère : elle dit quelle mémoire elle accepte.</p>"
+  },
+  {
+   "titre": "Exemple 3 : la carte graphique",
+   "html": "<ul><li><strong>Connectique</strong> : port PCI Express x16, et souvent un câble d'alimentation en plus.</li><li><strong>Encombrement</strong> : certaines mesurent plus de 30 cm. On mesure la place dans le boîtier.</li><li><strong>Alimentation</strong> : on vérifie que le bloc fournit assez de watts.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Trois stockages côte à côte",
+  "fichier": "medias/stockages.svg",
+  "etapes": [
+   {
+    "texte": "Trois composants, un seul travail : garder les fichiers.",
+    "allumer": []
+   },
+   {
+    "texte": "Le disque dur : des plateaux qui tournent. Grand, lent, mais bon marché.",
+    "allumer": [
+     "#d-hdd"
+    ],
+    "pause": 3400
+   },
+   {
+    "texte": "Le SSD SATA : plus petit, sans pièce mobile, trois à quatre fois plus rapide. Il se branche sur le même câble.",
+    "allumer": [
+     "#d-ssd"
+    ],
+    "pause": 3800
+   },
+   {
+    "texte": "Le SSD NVMe : une simple barrette dans le port M.2, encore bien plus rapide.",
+    "allumer": [
+     "#d-m2"
+    ],
+    "pause": 3400
+   },
+   {
+    "texte": "Même fonction, mais connectique, technologie et encombrement différents.",
+    "allumer": [
+     "#d-hdd",
+     "#d-ssd",
+     "#d-m2"
+    ],
+    "pause": 3400
+   }
+  ]
+ }
+}

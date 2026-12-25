@@ -1,0 +1,65 @@
+{
+ "titre": "Les images numériques",
+ "sections": [
+  {
+   "titre": "La définition",
+   "html": "<p>Une photo numérique est une grille de pixels. Sa <strong>définition</strong> est le nombre de pixels : <strong>largeur × hauteur</strong>.</p><p><img src=\"modules/html-css/contenu/medias/definition.svg\" alt=\"La même planète dessinée avec 8, 16 puis 32 pixels de côté\" style=\"max-width:100%\"></p><p>Exemple : 1920 × 1080 = 2 073 600 pixels, environ 2 <strong>mégapixels</strong>. Agrandir une petite image ne crée pas de détails : elle devient floue ou « pixelisée ».</p>"
+  },
+  {
+   "titre": "La résolution",
+   "html": "<p>La <strong>résolution</strong> dit combien de pixels sont serrés sur une longueur : en <strong>ppp</strong> (pixels par pouce, en anglais <em>ppi</em> ou <em>dpi</em>). Un pouce = 2,54 cm.</p><ul><li><strong>À l'écran</strong>, c'est la définition qui compte.</li><li><strong>À l'impression</strong>, il faut environ <strong>300 ppp</strong> pour une photo nette.</li></ul><p>Une image de 3 000 pixels de large imprimée à 300 ppp mesure 3 000 ÷ 300 = 10 pouces, soit 25,4 cm.</p>"
+  },
+  {
+   "titre": "Le codage et le poids",
+   "html": "<p>Chaque pixel est <strong>codé</strong> par des nombres : 3 octets en couleurs (rouge, vert, bleu), un quatrième pour la transparence.</p><p>Poids sans compression = nombre de pixels × 3 octets. Pour 1920 × 1080 : environ <strong>6,2 Mo</strong>. C'est trop lourd pour une page web, donc on <strong>compresse</strong> :</p><ul><li><strong>avec perte</strong> : on supprime des détails que l'œil voit peu ; très léger, mais l'image s'abîme à chaque enregistrement ;</li><li><strong>sans perte</strong> : on retrouve exactement l'image de départ.</li></ul>"
+  },
+  {
+   "titre": "Choisir le format",
+   "html": "<table><tr><th>Format</th><th>Particularité</th><th>Pour quoi ?</th></tr><tr><td><strong>JPEG</strong> (.jpg)</td><td>compression avec perte, pas de transparence</td><td>photos</td></tr><tr><td><strong>PNG</strong> (.png)</td><td>sans perte, transparence</td><td>logos, captures d'écran, dessins</td></tr><tr><td><strong>GIF</strong> (.gif)</td><td>256 couleurs, animation</td><td>petites animations</td></tr><tr><td><strong>SVG</strong> (.svg)</td><td><strong>vectoriel</strong> : des formes, pas des pixels ; net à toutes les tailles</td><td>logos, icônes, schémas</td></tr><tr><td><strong>WebP</strong> (.webp)</td><td>plus léger que JPEG et PNG, transparence</td><td>images d'un site récent</td></tr></table>"
+  },
+  {
+   "titre": "Dans une page web",
+   "html": "<ul><li>Redimensionne la photo à la taille affichée : inutile d'envoyer 4 000 pixels pour en montrer 400.</li><li>Vise moins de 300 Ko par image : la page s'affiche plus vite.</li><li>Vérifie que tu as le <strong>droit</strong> d'utiliser l'image, cite son auteur et remplis l'attribut <code>alt</code>.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Plus de pixels, plus de détails",
+  "fichier": "medias/definition.svg",
+  "etapes": [
+   {
+    "texte": "La même planète, photographiée avec trois définitions différentes.",
+    "allumer": []
+   },
+   {
+    "texte": "8 × 8 pixels : 64 petits carrés. On devine à peine la forme.",
+    "allumer": [
+     "#p-8"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "16 × 16 : quatre fois plus de pixels. L'anneau apparaît.",
+    "allumer": [
+     "#p-16"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "32 × 32 : encore quatre fois plus. L'image est plus fine, mais aussi plus lourde.",
+    "allumer": [
+     "#p-32"
+    ],
+    "pause": 3600
+   },
+   {
+    "texte": "Agrandir la première image ne donnera jamais la troisième : les détails n'y sont pas.",
+    "allumer": [
+     "#p-8",
+     "#p-32"
+    ],
+    "pause": 3800
+   }
+  ]
+ }
+}

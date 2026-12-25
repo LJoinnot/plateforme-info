@@ -1,0 +1,181 @@
+{
+ "titre": "Les outils du navigateur",
+ "enonce": "<p>Repère les outils du navigateur AstroNav, puis fais le ménage dans ses traces.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "e1",
+   "type": "etiqueter",
+   "consigne": "Quel outil se trouve à chaque repère ?",
+   "schema": "medias/navigateur.svg",
+   "zones": [
+    {
+     "id": "onglets",
+     "x": 17,
+     "y": 11.8
+    },
+    {
+     "id": "adresse",
+     "x": 65,
+     "y": 21
+    },
+    {
+     "id": "favori",
+     "x": 72.9,
+     "y": 21
+    },
+    {
+     "id": "extensions",
+     "x": 80.6,
+     "y": 21
+    },
+    {
+     "id": "barre",
+     "x": 85,
+     "y": 30.4
+    }
+   ],
+   "etiquettes": [
+    "Onglets",
+    "Barre d'adresse",
+    "Ajouter aux favoris",
+    "Extensions",
+    "Barre de favoris",
+    "Moteur de recherche"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3,
+   "astuce": "Le moteur de recherche est un site, pas une partie du navigateur."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "En ligne ou hors ligne ?",
+   "categories": [
+    "Il faut être en ligne",
+    "Possible hors ligne"
+   ],
+   "elements": [
+    "Envoyer un e-mail",
+    "Faire une recherche sur le web",
+    "Regarder une vidéo en direct",
+    "Relire un document enregistré sur le PC",
+    "Écouter un morceau déjà téléchargé"
+   ],
+   "solution": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "points": 2,
+   "astuce": "Hors ligne, il ne reste que ce qui est déjà enregistré sur l'appareil."
+  },
+  {
+   "id": "r1",
+   "type": "reglages",
+   "consigne": "Tu as utilisé l'ordinateur de la bibliothèque. Efface tes traces de toute la journée, mais ne supprime pas les favoris de la bibliothèque.",
+   "cadre": "AstroNav — Effacer les données de navigation",
+   "groupes": [
+    {
+     "titre": "Période",
+     "options": [
+      {
+       "id": "periode",
+       "nom": "Effacer les données de",
+       "depart": "la dernière heure",
+       "choix": [
+        "la dernière heure",
+        "toute la journée",
+        "les 7 derniers jours"
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Que faut-il effacer ?",
+     "options": [
+      {
+       "id": "historique",
+       "nom": "Historique",
+       "depart": false,
+       "aide": "les pages visitées"
+      },
+      {
+       "id": "cookies",
+       "nom": "Cookies",
+       "depart": false,
+       "aide": "ils te gardent connecté aux sites"
+      },
+      {
+       "id": "motsdepasse",
+       "nom": "Mots de passe enregistrés",
+       "depart": false
+      },
+      {
+       "id": "favoris",
+       "nom": "Favoris",
+       "depart": false,
+       "aide": "les adresses retenues par la bibliothèque"
+      }
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "egal",
+     "message": "La période ne couvre pas toute la journée.",
+     "id": "periode",
+     "valeur": "toute la journée"
+    },
+    {
+     "type": "egal",
+     "message": "L'historique n'est pas effacé.",
+     "id": "historique",
+     "valeur": true
+    },
+    {
+     "type": "egal",
+     "message": "Les cookies te laissent connecté : il faut les effacer.",
+     "id": "cookies",
+     "valeur": true
+    },
+    {
+     "type": "egal",
+     "message": "Tes mots de passe resteraient sur l'ordinateur.",
+     "id": "motsdepasse",
+     "valeur": true
+    },
+    {
+     "type": "egal",
+     "message": "Les favoris de la bibliothèque doivent rester.",
+     "id": "favoris",
+     "valeur": false
+    }
+   ],
+   "points": 3,
+   "astuce": "Demande-toi pour chaque ligne : est-ce que cela parle de moi ?"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que cache la navigation privée ?",
+   "choix": [
+    "Ta visite, aux yeux des sites et de l'école",
+    "L'historique et les cookies, sur cet ordinateur, une fois la fenêtre fermée",
+    "Les fichiers que tu as téléchargés"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

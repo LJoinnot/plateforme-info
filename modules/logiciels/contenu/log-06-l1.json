@@ -1,0 +1,82 @@
+{
+ "titre": "Le navigateur et ses outils",
+ "sections": [
+  {
+   "titre": "Internet, web, navigateur",
+   "html": "<p><strong>Internet</strong> est le réseau mondial qui relie les ordinateurs. Le <strong>web</strong> est l'un de ses services : des pages reliées par des liens. Le <strong>courriel</strong> et les jeux en ligne sont d'autres services d'Internet.</p><ul><li>Le <strong>navigateur</strong> est le logiciel, installé sur ton appareil, qui affiche les pages web.</li><li>Le <strong>moteur de recherche</strong> est un site web qui aide à trouver des pages.</li><li><strong>En ligne</strong> : connecté à Internet. <strong>Hors ligne</strong> : sans connexion ; tu peux encore ouvrir les fichiers enregistrés sur ton appareil.</li></ul><p class=\"encadre\">Le navigateur n'est pas le moteur de recherche : on peut changer de moteur sans changer de navigateur.</p>"
+  },
+  {
+   "titre": "Les outils du navigateur",
+   "html": "<table><tr><th>Outil</th><th>À quoi ça sert ?</th></tr><tr><td><strong>Barre d'adresse</strong></td><td>écrire l'adresse exacte d'un site, ou lancer une recherche</td></tr><tr><td><strong>Onglets</strong></td><td>garder plusieurs pages ouvertes dans la même fenêtre</td></tr><tr><td><strong>Favori</strong> (signet, marque-page)</td><td>retenir l'adresse d'une page pour y revenir en un clic</td></tr><tr><td><strong>Historique</strong></td><td>la liste des pages déjà visitées, avec la date et l'heure</td></tr><tr><td><strong>Extension</strong> (<em>plug-in</em>, <em>add-on</em>)</td><td>un petit programme qui ajoute une fonction au navigateur (traduire, bloquer la publicité…)</td></tr></table><p>Une extension peut souvent lire les pages que tu visites : n'installe que celles dont tu as besoin, depuis le catalogue officiel du navigateur.</p>"
+  },
+  {
+   "titre": "Une adresse web, une adresse e-mail",
+   "html": "<table><tr><th>Adresse</th><th>Exemple</th><th>On la reconnaît à…</th></tr><tr><td>d'un site web</td><td><code>https://www.musee.exemple</code></td><td>des points, souvent <code>https://</code> devant</td></tr><tr><td>e-mail</td><td><code>lea.dupont@ecole.exemple</code></td><td>l'arobase <code>@</code>, entre la personne et son fournisseur</td></tr></table><p>Aucune des deux ne contient d'espace ni d'accent (sauf exception).</p>"
+  },
+  {
+   "titre": "Les traces de navigation",
+   "html": "<p>Le navigateur garde des <strong>traces</strong> sur l'appareil :</p><ul><li>l'<strong>historique</strong> : les pages visitées ;</li><li>les <strong>cookies</strong> : de petits fichiers écrits par les sites (rester connecté, panier d'achat, suivi publicitaire) ;</li><li>le <strong>cache</strong> : des copies d'images et de pages, pour aller plus vite ;</li><li>les <strong>mots de passe</strong> et formulaires enregistrés.</li></ul><p>Pour les effacer : <strong>Menu › Historique › Effacer les données de navigation</strong> (raccourci fréquent : <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Suppr</kbd>). On choisit la période et ce qu'on efface.</p>"
+  },
+  {
+   "titre": "La navigation privée",
+   "html": "<p>Une fenêtre de <strong>navigation privée</strong> oublie l'historique et les cookies quand on la ferme. Pratique sur un ordinateur partagé.</p><p class=\"encadre\">Privée ne veut pas dire invisible : l'école, le fournisseur d'accès et les sites visités voient toujours ta connexion. Les fichiers téléchargés restent aussi sur l'ordinateur.</p>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "La fenêtre d'un navigateur",
+  "fichier": "medias/navigateur.svg",
+  "etapes": [
+   {
+    "texte": "Voici un navigateur. Repérons ses outils.",
+    "allumer": [
+     "#n-page"
+    ]
+   },
+   {
+    "texte": "Les onglets : plusieurs pages ouvertes dans une seule fenêtre.",
+    "allumer": [
+     "#n-onglets"
+    ]
+   },
+   {
+    "texte": "Page précédente, page suivante, recharger.",
+    "allumer": [
+     "#n-nav"
+    ]
+   },
+   {
+    "texte": "La barre d'adresse. Le cadenas indique que la connexion est chiffrée (https).",
+    "allumer": [
+     "#n-adresse"
+    ],
+    "pause": 3400
+   },
+   {
+    "texte": "L'étoile enregistre la page dans les favoris…",
+    "allumer": [
+     "#n-favori"
+    ]
+   },
+   {
+    "texte": "… et la barre de favoris permet d'y revenir en un clic.",
+    "allumer": [
+     "#n-barre"
+    ]
+   },
+   {
+    "texte": "Les extensions ajoutent des fonctions au navigateur.",
+    "allumer": [
+     "#n-extensions"
+    ]
+   },
+   {
+    "texte": "Le menu contient l'historique, les paramètres et la navigation privée.",
+    "allumer": [
+     "#n-menu"
+    ],
+    "pause": 3400
+   }
+  ]
+ }
+}

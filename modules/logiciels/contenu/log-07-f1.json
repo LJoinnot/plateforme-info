@@ -1,0 +1,140 @@
+{
+ "titre": "Formatif : le compte du club photo",
+ "enonce": "<p>Le club photo de l'école ouvre un album en ligne. On te confie ses réglages et ses questions de droit.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "reglages",
+   "consigne": "Règle l'album : seuls les membres le voient et y ajoutent des photos, rien ne permet de localiser ou de nommer les élèves, les auteurs restent cités, le compte est protégé.",
+   "cadre": "Album du club photo — Paramètres",
+   "groupes": [
+    {
+     "titre": "Accès à l'album",
+     "options": [
+      {
+       "id": "album",
+       "nom": "Qui voit l'album du club ?",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "les membres du club",
+        "moi seulement"
+       ]
+      },
+      {
+       "id": "ajout",
+       "nom": "Qui peut ajouter des photos ?",
+       "depart": "tout le monde",
+       "choix": [
+        "tout le monde",
+        "les membres du club",
+        "personne"
+       ]
+      },
+      {
+       "id": "telecharger",
+       "nom": "Autoriser les inconnus à télécharger",
+       "depart": true
+      }
+     ]
+    },
+    {
+     "titre": "Informations des photos",
+     "options": [
+      {
+       "id": "lieu",
+       "nom": "Afficher le lieu de prise de vue",
+       "depart": true
+      },
+      {
+       "id": "noms",
+       "nom": "Afficher le nom de famille des élèves",
+       "depart": true
+      },
+      {
+       "id": "auteur",
+       "nom": "Afficher le nom de l'auteur choisi par lui",
+       "depart": true,
+       "aide": "une signature, avec son accord"
+      }
+     ]
+    },
+    {
+     "titre": "Sécurité",
+     "options": [
+      {
+       "id": "double",
+       "nom": "Double authentification",
+       "depart": false
+      }
+     ]
+    }
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel droit ou quelle règle s'applique ?",
+   "gauche": [
+    "Une élève ne veut plus voir son portrait dans l'album",
+    "On reconnaît un passant au premier plan",
+    "Un journal veut reprendre une photo du club",
+    "La photo peut être réutilisée si on cite l'auteur",
+    "Une légende révèle qu'un élève est malade"
+   ],
+   "droite": [
+    "Droit de retrait",
+    "Droit à l'image",
+    "Droit à la propriété",
+    "Droit d'usage",
+    "Droit à la vie privée"
+   ],
+   "points": 3
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Que penser de ces décisions ?",
+   "categories": [
+    "Liberté d'expression",
+    "Modération",
+    "Censure"
+   ],
+   "elements": [
+    "Un membre écrit qu'il n'aime pas le thème du concours",
+    "L'animateur retire une insulte des commentaires",
+    "Une autorité interdit d'avance toute photo qui la critique",
+    "Une élève expose une photo qui dénonce la pollution"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Tu termines sur l'ordinateur de la salle informatique. Que fais-tu ?",
+   "choix": [
+    "Tu éteins l'écran",
+    "Tu fermes la fenêtre du navigateur",
+    "Tu te déconnectes du site, puis tu fermes ta session",
+    "Tu laisses ouvert pour le suivant"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Qui peut installer un nouveau logiciel sur tous les PC du club ?",
+   "choix": [
+    "Le propriétaire d'un fichier",
+    "L'administrateur",
+    "N'importe quel utilisateur",
+    "Un invité"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}
