@@ -625,7 +625,7 @@ var WEB_ENTRAINEMENTS = {
   "taches": [
    {
     "id": "b1",
-    "type": "bits",
+    "type": "octet",
     "attendu": 5,
     "nbits": 8,
     "poids": true,
@@ -634,7 +634,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b2",
-    "type": "bits",
+    "type": "octet",
     "attendu": 20,
     "nbits": 8,
     "poids": true,
@@ -643,7 +643,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b3",
-    "type": "bits",
+    "type": "octet",
     "attendu": 100,
     "nbits": 8,
     "poids": true,
@@ -652,7 +652,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b4",
-    "type": "bits",
+    "type": "octet",
     "attendu": 255,
     "nbits": 8,
     "poids": true,
@@ -661,7 +661,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b5",
-    "type": "bits",
+    "type": "octet",
     "attendu": 130,
     "nbits": 8,
     "poids": false,
@@ -1061,7 +1061,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b1",
-    "type": "bits",
+    "type": "octet",
     "attendu": 65,
     "nbits": 8,
     "poids": true,

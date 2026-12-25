@@ -27,7 +27,7 @@
   "titre": "Compter avec huit interrupteurs",
   "tache": {
    "id": "demo",
-   "type": "bits",
+   "type": "octet",
    "nbits": 8,
    "somme": true
   },

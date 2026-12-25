@@ -70,6 +70,7 @@ for (const largeur of (process.env.LARGEURS || "1366,390").split(",").map(Number
       }
       await pr.waitForFunction(() => window.__zoneTheorie && document.querySelector("#boutonVerifier"), { timeout: 20000 }).catch(() => {});
       await wait(400); await sansDebordement(pr, nom);
+      ok(await pr.evaluate(() => { const o = document.querySelector(".octet-rangee"); return !o || getComputedStyle(o).display === "grid"; }), `${nom} : feuille de style de l'octet non chargée`);
       const taches = (source[e.id] || ex).taches;
       if (e.type === "formatif") {
         await pr.click("#boutonVerifier"); await wait(900);

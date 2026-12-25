@@ -29,7 +29,7 @@
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
- *   bits          nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
+ *   octet         nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
  *   couleur       cible? (« #rrggbb » à imiter), hexa? (afficher le code), attendu [r, v, b], tolerance   réponse : [r, v, b]
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
@@ -659,7 +659,7 @@
         if (!r.ok) r.message = tx ? "Ce n'est pas la réponse attendue." : "Écris ta réponse.";
         break;
       }
-      case "bits": {
+      case "octet": {
         var nb = Number(t.nbits) || 8, bits = tableau(reponse), valeur = 0, allumes = 0;
         for (var kb = 0; kb < nb; kb++) { var bit = entier(bits[kb]) === 1 ? 1 : 0; valeur = valeur * 2 + bit; allumes += bit; }
         r.ok = valeur === Number(t.attendu) && bits.length > 0;
@@ -845,7 +845,7 @@
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", bits: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 

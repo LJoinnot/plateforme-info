@@ -5,7 +5,7 @@
  "taches": [
   {
    "id": "b1",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Écris 5 en binaire.",
    "attendu": 5,
    "nbits": 8,
@@ -16,7 +16,7 @@
   },
   {
    "id": "b2",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Écris 20 en binaire.",
    "attendu": 20,
    "nbits": 8,
@@ -27,7 +27,7 @@
   },
   {
    "id": "b3",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Écris 100 en binaire. (Cette fois, le total est caché.)",
    "attendu": 100,
    "nbits": 8,
@@ -38,7 +38,7 @@
   },
   {
    "id": "b4",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Écris 255 en binaire.",
    "attendu": 255,
    "nbits": 8,
@@ -48,7 +48,7 @@
   },
   {
    "id": "b5",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Écris 130 en binaire, sans l'aide des poids.",
    "attendu": 130,
    "nbits": 8,

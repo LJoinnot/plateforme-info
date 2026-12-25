@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.8";
+var VERSION_API = "2026-12-25.10";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -8985,7 +8985,7 @@ var WEB_ENTRAINEMENTS = {
   "taches": [
    {
     "id": "b1",
-    "type": "bits",
+    "type": "octet",
     "attendu": 5,
     "nbits": 8,
     "poids": true,
@@ -8994,7 +8994,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b2",
-    "type": "bits",
+    "type": "octet",
     "attendu": 20,
     "nbits": 8,
     "poids": true,
@@ -9003,7 +9003,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b3",
-    "type": "bits",
+    "type": "octet",
     "attendu": 100,
     "nbits": 8,
     "poids": true,
@@ -9012,7 +9012,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b4",
-    "type": "bits",
+    "type": "octet",
     "attendu": 255,
     "nbits": 8,
     "poids": true,
@@ -9021,7 +9021,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b5",
-    "type": "bits",
+    "type": "octet",
     "attendu": 130,
     "nbits": 8,
     "poids": false,
@@ -9421,7 +9421,7 @@ var WEB_ENTRAINEMENTS = {
    },
    {
     "id": "b1",
-    "type": "bits",
+    "type": "octet",
     "attendu": 65,
     "nbits": 8,
     "poids": true,
@@ -9873,7 +9873,7 @@ function projetPourCellule(projet) {
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
- *   bits          nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
+ *   octet         nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
  *   couleur       cible? (« #rrggbb » à imiter), hexa? (afficher le code), attendu [r, v, b], tolerance   réponse : [r, v, b]
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
@@ -10503,7 +10503,7 @@ function projetPourCellule(projet) {
         if (!r.ok) r.message = tx ? "Ce n'est pas la réponse attendue." : "Écris ta réponse.";
         break;
       }
-      case "bits": {
+      case "octet": {
         var nb = Number(t.nbits) || 8, bits = tableau(reponse), valeur = 0, allumes = 0;
         for (var kb = 0; kb < nb; kb++) { var bit = entier(bits[kb]) === 1 ? 1 : 0; valeur = valeur * 2 + bit; allumes += bit; }
         r.ok = valeur === Number(t.attendu) && bits.length > 0;
@@ -10689,7 +10689,7 @@ function projetPourCellule(projet) {
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", bits: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
@@ -30010,7 +30010,7 @@ CARTES.push(
  * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
  * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
  */
-function tBits_(consigne, attendu) { return { type: "bits", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
+function tBits_(consigne, attendu) { return { type: "octet", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
 function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
 function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
 function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }

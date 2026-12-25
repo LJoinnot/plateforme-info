@@ -6,7 +6,7 @@
  "taches": [
   {
    "id": "b1",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Premier verrou : règle les interrupteurs sur 42.",
    "nbits": 8,
    "poids": true,
@@ -15,7 +15,7 @@
   },
   {
    "id": "b2",
-   "type": "bits",
+   "type": "octet",
    "consigne": "Deuxième verrou : règle les interrupteurs sur 201, sans les poids.",
    "nbits": 8,
    "poids": false,

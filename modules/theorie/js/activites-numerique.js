@@ -1,5 +1,5 @@
 // activites-numerique.js — Activités interactives du numérique et du web (mêmes règles que activites.js) :
-//   bits      : des interrupteurs 0/1 sous leurs poids (128, 64, 32…) pour écrire un nombre en binaire ;
+//   octet     : des interrupteurs 0/1 sous leurs poids (128, 64, 32…) pour écrire un nombre en binaire ;
 //   couleur   : trois lampes rouge, verte et bleue qui se mélangent (synthèse additive), avec le code hexadécimal ;
 //   recherche : un moteur de recherche simulé (opérateurs et options avancées) sur une petite collection de pages ;
 //   reglages  : une page de paramètres (compte, navigateur) avec des interrupteurs et des listes de choix.
@@ -9,7 +9,7 @@ import { el } from "../../../noyau/js/outils.js";
 const hexa = (n) => n.toString(16).toUpperCase().padStart(2, "0");
 
 // ---------------------------------------------------------------------------------------------------------- Octet
-export function bits(t, opts) {
+export function octet(t, opts) {
   const n = t.nbits || 8;
   let etat = Array(n).fill(0);
   const cases = etat.map((_, i) => {
@@ -18,7 +18,7 @@ export function bits(t, opts) {
     b.addEventListener("click", () => { if (api.verrou) return; etat[i] = etat[i] ? 0 : 1; maj(); opts.onChange(); });
     return { poids, b, noeud: el("div", { className: "bit-colonne" }, t.poids === false ? null : el("span", { className: "bit-poids", "aria-hidden": "true" }, String(poids)), b) };
   });
-  const somme = t.somme ? el("p", { className: "bits-somme", "aria-live": "polite" }) : null;
+  const somme = t.somme ? el("p", { className: "octet-somme", "aria-live": "polite" }) : null;
   function maj() {
     cases.forEach((c, i) => { c.b.textContent = String(etat[i]); c.b.classList.toggle("allume", !!etat[i]); c.b.setAttribute("aria-checked", String(!!etat[i])); });
     if (!somme) return;
@@ -26,7 +26,7 @@ export function bits(t, opts) {
     somme.textContent = allumes.length ? `${allumes.join(" + ")}${allumes.length > 1 ? " = " + allumes.reduce((a, x) => a + x, 0) : ""}` : "0";
   }
   const api = {
-    noeud: el("div", { className: "activite-bits" }, el("p", { className: "petit aide-activite" }, "Clique sur un interrupteur pour passer de 0 à 1."), el("div", { className: "bits-rangee", style: `--n:${n}` }, ...cases.map((c) => c.noeud)), somme),
+    noeud: el("div", { className: "activite-octet" }, el("p", { className: "petit aide-activite" }, "Clique sur un interrupteur pour passer de 0 à 1."), el("div", { className: "octet-rangee", style: `--n:${n}` }, ...cases.map((c) => c.noeud)), somme),
     verrou: false,
     valeur: () => etat.slice(),
     restaurer: (v) => { if (Array.isArray(v)) { etat = etat.map((_, i) => (v[i] === 1 ? 1 : 0)); maj(); } },

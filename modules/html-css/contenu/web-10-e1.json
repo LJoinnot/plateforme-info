@@ -29,7 +29,7 @@
   },
   {
    "id": "b1",
-   "type": "bits",
+   "type": "octet",
    "consigne": "La lettre A porte le numéro 65. Écris-le en binaire.",
    "attendu": 65,
    "nbits": 8,

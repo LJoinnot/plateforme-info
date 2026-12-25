@@ -88,7 +88,7 @@ t("le navigateur reçoit le défi web sans les valeurs attendues", () => {
   assert.deepStrictEqual(Object.keys(c.defi.taches[0]).sort(), ["consigne", "id", "points"]);
   assert.strictEqual(JSON.stringify(c.defi).includes("\"red\""), false);
   const b = e.cartes.find((x) => x.id === "web-octet").defi;
-  assert.strictEqual(b.moteur, "theorie"); assert.ok(b.taches[0].type === "bits" && b.taches[0].attendu === undefined, JSON.stringify(b));
+  assert.strictEqual(b.moteur, "theorie"); assert.ok(b.taches[0].type === "octet" && b.taches[0].attendu === undefined, JSON.stringify(b));
 });
 
 t("entraînement web réussi : booster qui ne contient QUE des cartes web", () => {

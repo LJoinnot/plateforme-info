@@ -2,13 +2,13 @@
    Même règle que partout : aucun texte ne déborde. */
 
 /* Octet */
-.bits-rangee { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 4rem)); gap: clamp(.2rem, 1vw, .6rem); }
+.octet-rangee { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 4rem)); gap: clamp(.2rem, 1vw, .6rem); }
 .bit-colonne { display: grid; gap: .3rem; justify-items: center; min-width: 0; }
 .bit-poids { font-family: var(--police-code); font-size: clamp(.75rem, 2.6vw, 1rem); color: var(--texte-doux); }
 .bit { width: 100%; aspect-ratio: 3 / 4; border: 2px solid var(--bordure); border-radius: 10px; background: #0b1324; color: #94a3b8; font: 700 clamp(1.1rem, 4vw, 1.7rem) var(--police-code); cursor: pointer; padding: 0; transition: background .15s, color .15s; }
 .bit.allume { background: #facc15; border-color: #fde68a; color: #1c1917; }
 .bit:focus-visible, .bascule:focus-visible { outline: 3px solid var(--lien); outline-offset: 2px; }
-.bits-somme { margin: .8rem 0 0; font: 700 1.05rem var(--police-code); }
+.octet-somme { margin: .8rem 0 0; font: 700 1.05rem var(--police-code); }
 
 /* Couleurs */
 .couleur-scene { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: .9rem; }

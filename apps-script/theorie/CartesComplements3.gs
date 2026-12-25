@@ -5,7 +5,7 @@
  * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
  * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
  */
-function tBits_(consigne, attendu) { return { type: "bits", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
+function tBits_(consigne, attendu) { return { type: "octet", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
 function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
 function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
 function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }
