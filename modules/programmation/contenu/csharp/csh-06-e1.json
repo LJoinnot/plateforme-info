@@ -1,0 +1,121 @@
+{
+ "titre": "Créer, lire, écrire",
+ "enonce": "<p>Un type, des crochets, des indices à partir de 0.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Crée un tableau d'entiers nommé bouees avec les valeurs 4, 8, 15, 16, 23. Affiche ensuite la première et la dernière, une par ligne, en utilisant les indices.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "bouees doit être un int[] avec 4, 8, 15, 16, 23.",
+     "nom": "bouees",
+     "valeur": [
+      4,
+      8,
+      15,
+      16,
+      23
+     ],
+     "typ": "int[]"
+    },
+    {
+     "type": "sortie",
+     "message": "Il faut afficher 4 puis 23.",
+     "attendu": [
+      "4",
+      "23"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Lis les cases avec des crochets.",
+     "contient": "index1",
+     "min": 2,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "int[] nom = { … }; La dernière case : nom[nom.Length - 1]."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Crée un tableau de 3 textes nommé equipage avec new, puis remplis les cases une par une : « Lina », « Noah », « Inès ». Remplace ensuite « Noah » par « Sam ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "variable",
+     "message": "À la fin, equipage doit contenir Lina, Sam, Inès.",
+     "nom": "equipage",
+     "valeur": [
+      "Lina",
+      "Sam",
+      "Inès"
+     ],
+     "typ": "string[]"
+    },
+    {
+     "type": "structure",
+     "message": "Crée le tableau avec new string[3].",
+     "contient": "new-tableau",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "string[] equipage = new string[3]; puis equipage[0] = …"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ce programme s'arrête sur une exception. Corrige-le pour qu'il affiche les 4 planètes.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut les quatre planètes, une par ligne.",
+     "attendu": [
+      "Mercure",
+      "Vénus",
+      "Terre",
+      "Mars"
+     ],
+     "exact": true
+    },
+    {
+     "type": "structure",
+     "message": "Garde .Length dans la condition.",
+     "contient": "Length",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "string[] planetes = { \"Mercure\", \"Vénus\", \"Terre\", \"Mars\" };\nfor (int i = 1; i <= planetes.Length; i++)\n{\n    Console.WriteLine(planetes[i]);\n}\n",
+   "astuce": "Exécute-le et lis l'indice demandé dans le message."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut t[2] ?",
+   "attendu": 30,
+   "tolerance": 0,
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int[] t = { 10, 20, 30, 40 };</code></pre>"
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Un tableau a 12 cases. Quel est l'indice de la dernière ?",
+   "attendu": 11,
+   "tolerance": 0,
+   "points": 1
+  }
+ ]
+}

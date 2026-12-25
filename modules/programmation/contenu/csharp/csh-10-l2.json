@@ -1,0 +1,48 @@
+{
+ "titre": "Du cahier des charges au programme",
+ "sections": [
+  {
+   "titre": "Un document, pas une devinette",
+   "html": "<p>Le <strong>cahier des charges</strong> dit ce que le client attend : le but, les fonctions, les contraintes, le délai. Il dit <strong>quoi</strong>, presque jamais <strong>comment</strong>. Le comment, c'est ton travail.</p><div class='note-lecon'><p><strong>Cahier des charges : le réfectoire de la station</strong></p><p>La station compte 3 tables de 4 places. Le responsable veut un programme qui affiche le plan des places, qui installe une personne à une place choisie et qui indique combien de places restent libres. Une place déjà prise doit être refusée, une place inexistante aussi. Le plan utilise « . » pour une place libre et « X » pour une place occupée. Livraison : vendredi.</p></div>"
+  },
+  {
+   "titre": "Lire avec un surligneur",
+   "html": "<p>On relit le texte en cherchant quatre choses :</p><table><tr><th>Je cherche</th><th>Dans le texte</th><th>Dans le programme</th></tr><tr><td>les <strong>données</strong> (souvent des noms)</td><td>3 tables de 4 places</td><td><code>bool[,] places = new bool[3, 4];</code></td></tr><tr><td>les <strong>actions</strong> (des verbes)</td><td>affiche, installe, indique</td><td>une méthode par action</td></tr><tr><td>les <strong>règles</strong> (doit, jamais, si)</td><td>place prise ou inexistante : refusée</td><td>un <code>if</code> dans la méthode</td></tr><tr><td>la <strong>présentation</strong></td><td>« . » et « X »</td><td>ce qu'on affiche</td></tr></table><p>« Livraison : vendredi » compte pour ton organisation, pas pour ton code. Et si le texte est flou, on <strong>pose la question</strong> au client : on n'invente pas.</p>"
+  },
+  {
+   "titre": "Écrire le plan",
+   "html": "<p>Avant le code : les signatures des méthodes, et l'algorithme de celles qui ne sont pas évidentes.</p><pre class=\"code-lecon\"><code>Installer(places, t, p) renvoie vrai ou faux\n    SI t ou p est hors limites ALORS RENVOYER faux\n    SI places[t, p] est occupée ALORS RENVOYER faux\n    places[t, p] ← occupée\n    RENVOYER vrai</code></pre><p>Le type de données se choisit ici : occupée ou libre, deux valeurs possibles, donc <code>bool</code>.</p>"
+  },
+  {
+   "titre": "Prévoir les tests avant de coder",
+   "html": "<table><tr><th>Test</th><th>Résultat attendu</th></tr><tr><td>place libre (0, 0)</td><td>true, et la place devient X</td></tr><tr><td>la même une deuxième fois</td><td>false</td></tr><tr><td>place (3, 0) : la table 3 n'existe pas</td><td>false, sans exception</td></tr><tr><td>toutes les places prises</td><td>0 place libre</td></tr></table><p>Un bon <strong>jeu de tests</strong> contient des cas normaux, des cas limites et des cas d'erreur. Chaque phrase du cahier des charges devrait avoir au moins un test.</p>"
+  },
+  {
+   "titre": "Commenter, puis améliorer",
+   "html": "<pre class=\"code-lecon\"><code>// Installe une personne à la table t, place p.\n// Renvoie false si la place est prise ou n'existe pas.\nstatic bool Installer(bool[,] places, int t, int p)</code></pre><p>Un bon commentaire dit le <strong>rôle</strong> et les cas particuliers, pas ce que la ligne dit déjà (<code>i++; // ajoute 1 à i</code> n'aide personne). Quand tout marche, relis : un code répété ? une méthode. Un nombre mystérieux ? une constante ou <code>GetLength</code>.</p><p>Enfin, reprends le cahier des charges et coche chaque phrase : fait, testé.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Du texte au programme",
+  "langage": "csharp",
+  "depart": "// Données : 3 tables de 4 places, libres ou occupées\n// Actions : afficher, installer, compter\n// Règles  : refuser une place prise ou inexistante\n",
+  "etapes": [
+   {
+    "texte": "Le texte surligné devient un plan, en commentaires.",
+    "pause": 3600
+   },
+   {
+    "texte": "On écrit UNE méthode, celle qui contient les règles…",
+    "action": "code",
+    "valeur": "static bool Installer(bool[,] places, int t, int p)\n{\n    if (t < 0 || t >= places.GetLength(0)) return false;\n    if (p < 0 || p >= places.GetLength(1)) return false;\n    if (places[t, p]) return false;\n    places[t, p] = true;\n    return true;\n}\n\nbool[,] places = new bool[3, 4];\nConsole.WriteLine(Installer(places, 0, 0));   // libre\nConsole.WriteLine(Installer(places, 0, 0));   // déjà prise\nConsole.WriteLine(Installer(places, 3, 0));   // table 3 ?\n",
+    "pause": 4600
+   },
+   {
+    "texte": "… et on la teste tout de suite : True, False, False. Comme prévu !",
+    "action": "executer",
+    "pause": 4600
+   }
+  ]
+ }
+}

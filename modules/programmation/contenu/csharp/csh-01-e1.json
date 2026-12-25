@@ -1,0 +1,98 @@
+{
+ "titre": "Afficher dans la console",
+ "enonce": "<p>Tes premières lignes. Clique sur ▶ Exécuter pour voir le résultat, puis sur « Vérifier ».</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Affiche deux lignes : « Bonjour, équipage ! » puis « Décollage dans 3 minutes. »",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "La console doit afficher exactement ces deux lignes.",
+     "attendu": [
+      "Bonjour, équipage !",
+      "Décollage dans 3 minutes."
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Une instruction par ligne : Console.WriteLine(\"…\");"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Avec Console.Write, fais tenir « 3... 2... 1... » sur UNE ligne (trois instructions), puis affiche « Zéro ! » sur la ligne suivante.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut « 3... 2... 1... » sur une ligne, puis « Zéro ! ».",
+     "attendu": [
+      "3... 2... 1...",
+      "Zéro !"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise trois fois Console.Write.",
+     "contient": "appel:Console.Write",
+     "min": 3,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Console.WriteLine() tout seul passe simplement à la ligne."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Affiche « Alerte » en rouge, puis « Tout va bien » en vert. Remets ensuite la couleur normale.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut deux lignes : « Alerte », puis « Tout va bien ».",
+     "attendu": [
+      "Alerte",
+      "Tout va bien"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Change la couleur deux fois : rouge, puis vert.",
+     "contient": "couleur",
+     "min": 2
+    },
+    {
+     "type": "structure",
+     "message": "Termine par Console.ResetColor();",
+     "contient": "appel:Console.ResetColor",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "ConsoleColor.Red, ConsoleColor.Green"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Combien de lignes ce programme affiche-t-il ?",
+   "choix": [
+    "1",
+    "2",
+    "3"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.WriteLine(\"C\");\nConsole.WriteLine(\"D\");</code></pre>"
+  }
+ ]
+}

@@ -1,0 +1,939 @@
+{
+ "titre": "Se déplacer et passer derrière",
+ "sections": [
+  {
+   "titre": "Marcher le long des cases",
+   "html": "<p>Si « droite » donne simplement x + 1, le personnage coupe les cases en travers. Pour suivre les bords des losanges, on mélange x et y, puis on <strong>écrase le vertical de moitié</strong> :</p><div class=\"code-kit\" data-fichier=\"JoueurIso.cs\"><pre class=\"code-lecon\"><code>using UnityEngine;\nusing UnityEngine.InputSystem;\n\n// PISTE 2D ISO : le personnage glisse le long des losanges du sol.\n// Sur l'objet : Sprite Renderer, Rigidbody 2D (Gravity Scale = 0, Freeze Rotation Z), un petit Collider 2D AUX PIEDS.\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 3f;\n    [SerializeField] private bool suivreLesCases = true;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent&lt;Rigidbody2D&gt;();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue&lt;Vector2&gt;();\n        Vector2 direction;\n\n        if (suivreLesCases)\n        {\n            // Droite = en haut à droite de l'écran, haut = en haut à gauche : on suit les bords des cases\n            direction = new Vector2(t.x - t.y, (t.x + t.y) * 0.5f);\n        }\n        else\n        {\n            // Haut = haut de l'écran. Le vertical est écrasé de moitié, comme les cases\n            direction = new Vector2(t.x, t.y * 0.5f);\n        }\n\n        rb.linearVelocity = direction * vitesse;\n    }\n}</code></pre></div><p>Décoche <strong>Suivre Les Cases</strong> si tu préfères que « haut » monte tout droit à l'écran. Fais essayer les deux à un copain, et garde le plus naturel.</p>"
+  },
+  {
+   "titre": "Passer derrière un casier",
+   "html": "<p>Règle d'or : <strong>ce qui est plus bas à l'écran est plus près, donc dessiné devant</strong>. L'éditeur sait le faire :</p><ol><li>Dans Project, cherche <strong>Renderer2D</strong> (l'asset du moteur de rendu 2D).</li><li>Règle <strong>Transparency Sort Mode : Custom Axis</strong>.</li><li>Règle <strong>Transparency Sort Axis : 0 ; 1 ; 0</strong>.</li><li>Sur le joueur et les meubles : même Sorting Layer, même <strong>Order in Layer</strong>, et <strong>Sprite Sort Point : Pivot</strong> (le pivot est aux pieds).</li></ol><p>Le sol, lui, garde un Order in Layer plus petit (−10) : il est toujours dessous.</p>"
+  },
+  {
+   "titre": "Un petit collider aux pieds",
+   "html": "<p>Le collider ne couvre <strong>pas</strong> tout le dessin : seulement l'endroit où l'objet touche le sol. Ainsi, la tête de l'élève peut passer devant le mur du fond, et ses pieds s'arrêtent au bon endroit. Pour un bloc, le <strong>Polygon Collider 2D</strong> suit le losange.</p>"
+  },
+  {
+   "titre": "Le reste est commun",
+   "html": "<p>La caméra (<code>CameraSuivi2D</code>), la patrouille, les objets à ramasser et les portes sont les mêmes qu'en 2D : tout ce qui finit par <strong>2D</strong> dans le kit marche en isométrique.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Suivre les losanges, passer derrière un casier",
+  "vue": "iso",
+  "depart": {
+   "objets": [
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      1.3,
+      -10
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera",
+       "taille": 2.2
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t0_0",
+     "nom": "Tuile 0,0",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      0.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t0_1",
+     "nom": "Tuile 0,1",
+     "tag": "Untagged",
+     "pos": [
+      -0.5,
+      0.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t0_2",
+     "nom": "Tuile 0,2",
+     "tag": "Untagged",
+     "pos": [
+      -1.0,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t0_3",
+     "nom": "Tuile 0,3",
+     "tag": "Untagged",
+     "pos": [
+      -1.5,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t0_4",
+     "nom": "Tuile 0,4",
+     "tag": "Untagged",
+     "pos": [
+      -2.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t1_0",
+     "nom": "Tuile 1,0",
+     "tag": "Untagged",
+     "pos": [
+      0.5,
+      0.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t1_1",
+     "nom": "Tuile 1,1",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t1_2",
+     "nom": "Tuile 1,2",
+     "tag": "Untagged",
+     "pos": [
+      -0.5,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t1_3",
+     "nom": "Tuile 1,3",
+     "tag": "Untagged",
+     "pos": [
+      -1.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t1_4",
+     "nom": "Tuile 1,4",
+     "tag": "Untagged",
+     "pos": [
+      -1.5,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t2_0",
+     "nom": "Tuile 2,0",
+     "tag": "Untagged",
+     "pos": [
+      1.0,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t2_1",
+     "nom": "Tuile 2,1",
+     "tag": "Untagged",
+     "pos": [
+      0.5,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t2_2",
+     "nom": "Tuile 2,2",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t2_3",
+     "nom": "Tuile 2,3",
+     "tag": "Untagged",
+     "pos": [
+      -0.5,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t2_4",
+     "nom": "Tuile 2,4",
+     "tag": "Untagged",
+     "pos": [
+      -1.0,
+      1.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t3_0",
+     "nom": "Tuile 3,0",
+     "tag": "Untagged",
+     "pos": [
+      1.5,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t3_1",
+     "nom": "Tuile 3,1",
+     "tag": "Untagged",
+     "pos": [
+      1.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t3_2",
+     "nom": "Tuile 3,2",
+     "tag": "Untagged",
+     "pos": [
+      0.5,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t3_3",
+     "nom": "Tuile 3,3",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      1.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t3_4",
+     "nom": "Tuile 3,4",
+     "tag": "Untagged",
+     "pos": [
+      -0.5,
+      1.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t4_0",
+     "nom": "Tuile 4,0",
+     "tag": "Untagged",
+     "pos": [
+      2.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t4_1",
+     "nom": "Tuile 4,1",
+     "tag": "Untagged",
+     "pos": [
+      1.5,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t4_2",
+     "nom": "Tuile 4,2",
+     "tag": "Untagged",
+     "pos": [
+      1.0,
+      1.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t4_3",
+     "nom": "Tuile 4,3",
+     "tag": "Untagged",
+     "pos": [
+      0.5,
+      1.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#64748b",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "t4_4",
+     "nom": "Tuile 4,4",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      2.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol-iso",
+       "couleur": "#7c8ba1",
+       "ordre": -10
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k1",
+     "nom": "Casier 1",
+     "tag": "Untagged",
+     "pos": [
+      0.0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "bloc-iso",
+       "couleur": "#3b82f6"
+      },
+      {
+       "t": "BoxCollider2D",
+       "taille": [
+        0.5,
+        0.5,
+        1
+       ]
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "k2",
+     "nom": "Casier 2",
+     "tag": "Untagged",
+     "pos": [
+      0.5,
+      1.25,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      0.5,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "bloc-iso",
+       "couleur": "#3b82f6"
+      },
+      {
+       "t": "BoxCollider2D",
+       "taille": [
+        0.5,
+        0.5,
+        1
+       ]
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "j",
+     "nom": "Joueur",
+     "tag": "Player",
+     "pos": [
+      -1.5,
+      0.75,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      0.8,
+      0.9,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "eleve",
+       "couleur": "#38bdf8"
+      },
+      {
+       "t": "BoxCollider2D",
+       "taille": [
+        0.4,
+        0.2,
+        1
+       ]
+      },
+      {
+       "t": "Rigidbody2D",
+       "gravite": 0
+      },
+      {
+       "t": "Script",
+       "nom": "JoueurIso",
+       "champs": {}
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {
+    "JoueurIso": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class JoueurIso : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 2f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 t = bouger.ReadValue<Vector2>();\n        Vector2 direction = new Vector2(t.x - t.y, (t.x + t.y) * 0.5f);\n        rb.linearVelocity = direction * vitesse;\n    }\n}\n"
+   },
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "Le sol en losanges, deux casiers, et un petit collider aux pieds du Joueur.",
+    "action": "selectionner",
+    "id": "j",
+    "pause": 4200
+   },
+   {
+    "texte": "▶ Play, puis flèche droite : il suit le bord des cases.",
+    "action": "jouer",
+    "pause": 900
+   },
+   {
+    "texte": "Il passe DERRIÈRE les casiers : il est plus haut à l'écran.",
+    "action": "touches",
+    "touches": [
+     "droite"
+    ],
+    "pendant": 700,
+    "pause": 2600
+   },
+   {
+    "texte": "Flèche bas : il redescend les lignes, et un casier l'arrête.",
+    "action": "touches",
+    "touches": [
+     "bas"
+    ],
+    "pendant": 900,
+    "pause": 2400
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1200
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "titre": "De l'algorithme au code",
+ "enonce": "<p>Lis, traduis, complète, puis invente le tien.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis cet algorithme en C#.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 30, 50, 80 puis 0 : Trop bas, Correct, Correct, Fin du contrôle.",
+     "attendu": [
+      "Trop bas",
+      "Correct",
+      "Correct",
+      "Fin du contrôle"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "30",
+       "50",
+       "80",
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 0 tout de suite : seulement « Fin du contrôle ».",
+     "attendu": [
+      "Fin du contrôle"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "TANT QUE se traduit par une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Une ligne d'algorithme = une ligne de C#, avec les accolades à la place des FIN.",
+   "html": "<pre class=\"code-lecon\"><code>DÉBUT\n    LIRE n\n    TANT QUE n ≠ 0\n        SI n &lt; 50 ALORS\n            AFFICHER \"Trop bas\"\n        SINON\n            AFFICHER \"Correct\"\n        FIN SI\n        LIRE n\n    FIN TANT QUE\n    AFFICHER \"Fin du contrôle\"\nFIN</code></pre>"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Traduis cet algorithme : il contient deux boucles imbriquées.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 3, il faut 1, puis 1 2, puis 1 2 3.",
+     "attendu": [
+      "1 ",
+      "1 2 ",
+      "1 2 3 "
+     ],
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 1, il faut seulement 1.",
+     "attendu": [
+      "1 "
+     ],
+     "scenario": {
+      "entrees": [
+       "1"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Un POUR dans un POUR : une boucle dans une autre.",
+     "contient": "boucle-imbriquee",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Console.Write(j + \" \"); reste sur la ligne.",
+   "html": "<pre class=\"code-lecon\"><code>LIRE n\nPOUR i DE 1 À n\n    POUR j DE 1 À i\n        AFFICHER j suivi d'un espace, sans aller à la ligne\n    FIN POUR\n    ALLER À LA LIGNE\nFIN POUR</code></pre>"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets dans l'ordre l'algorithme qui compte les notes d'au moins 10. La saisie s'arrête à -1.",
+   "elements": [
+    "LIRE la note suivante",
+    "nb ← 0 puis LIRE note",
+    "AFFICHER nb",
+    "SI note ≥ 10 ALORS nb ← nb + 1",
+    "FIN TANT QUE",
+    "TANT QUE note ≠ -1"
+   ],
+   "ordre": [
+    1,
+    5,
+    3,
+    0,
+    4,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Fais le tableau de suivi. Que vaut s à la fin ?",
+   "attendu": 10,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Seuls certains i passent le SI.",
+   "html": "<pre class=\"code-lecon\"><code>s ← 0\nPOUR i DE 1 À 6\n    SI i &gt; 3 ET i ≠ 5 ALORS\n        s ← s + i\n    FIN SI\nFIN POUR</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle traduction est correcte ?",
+   "choix": [
+    "do { … } while (n == 7);",
+    "while (n == 7) { … }",
+    "do { … } while (n != 7);",
+    "for (n = 7) { … }"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "JUSQU'À n = 7 veut dire : continue tant que n est différent de 7.",
+   "html": "<pre class=\"code-lecon\"><code>RÉPÉTER\n    …\nJUSQU'À n = 7</code></pre>"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "À toi : écris d'abord ton algorithme en commentaires, puis traduis-le. Le programme lit 5 températures (entiers). Il affiche « Gel » après chaque température négative et, à la fin, « Jours de gel : … ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 3, -1, 0, -8, 5 : deux fois « Gel », puis « Jours de gel : 2 ».",
+     "attendu": [
+      "Gel",
+      "Gel",
+      "Jours de gel : 2"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "3",
+       "-1",
+       "0",
+       "-8",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec cinq températures positives : « Jours de gel : 0 ».",
+     "attendu": [
+      "Jours de gel : 0"
+     ],
+     "exact": true,
+     "scenario": {
+      "entrees": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Lis les 5 températures avec une boucle.",
+     "contient": "boucle",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "// Mon algorithme :\n// \n// \n\n// Ma traduction :\n",
+   "astuce": "Entrées : 5 températures. Un geste répété 5 fois : une boucle POUR."
+  }
+ ]
+}

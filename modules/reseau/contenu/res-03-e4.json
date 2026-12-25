@@ -1,0 +1,46 @@
+{
+ "titre": "🔒 Le cadenas binaire",
+ "enonce": "<p>Chaque serrure du sas s'ouvre avec un nombre écrit en binaire. Allume les bons bits !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Ouvre les cinq serrures du sas (la valeur s'affiche quand tu allumes les bits).",
+   "cibles": [
+    5,
+    64,
+    129,
+    255,
+    172
+   ],
+   "n": 8,
+   "points": 3,
+   "astuce": "Pars du plus gros poids (128) : s'il rentre dans le nombre, allume-le et retire-le."
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "consigne": "Mode expert : les serrures n'affichent plus leur valeur. Ouvre-les quand même.",
+   "cibles": [
+    200,
+    99,
+    30
+   ],
+   "n": 8,
+   "points": 3,
+   "somme": false
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "consigne": "Les masques sont des cadenas spéciaux : des 1 à gauche, des 0 à droite. Ouvre le cadenas du masque /26 (32 bits).",
+   "cibles": [
+    "/26"
+   ],
+   "n": 32,
+   "points": 2,
+   "astuce": "/26 = 26 bits à 1 au début, puis 6 bits à 0."
+  }
+ ]
+}

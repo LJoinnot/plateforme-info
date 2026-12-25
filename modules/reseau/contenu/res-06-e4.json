@@ -1,0 +1,268 @@
+{
+ "titre": "🏁 La course du paquet",
+ "enonce": "<p>Les routeurs choisissent le chemin selon une métrique : ici, un coût par liaison (plus il est petit, plus la liaison est rapide). Fais mieux que le hasard !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "chemin",
+   "consigne": "Envoie le paquet de ton PC au serveur par le chemin de plus petit coût total.",
+   "noeuds": [
+    {
+     "id": "PC",
+     "nom": "Ton PC",
+     "x": 5,
+     "y": 50
+    },
+    {
+     "id": "R1",
+     "nom": "R1",
+     "x": 22,
+     "y": 20
+    },
+    {
+     "id": "R2",
+     "nom": "R2",
+     "x": 22,
+     "y": 80
+    },
+    {
+     "id": "R3",
+     "nom": "R3",
+     "x": 42,
+     "y": 50
+    },
+    {
+     "id": "R4",
+     "nom": "R4",
+     "x": 60,
+     "y": 15
+    },
+    {
+     "id": "R5",
+     "nom": "R5",
+     "x": 60,
+     "y": 85
+    },
+    {
+     "id": "R6",
+     "nom": "R6",
+     "x": 78,
+     "y": 45
+    },
+    {
+     "id": "WEB",
+     "nom": "Serveur",
+     "x": 95,
+     "y": 50
+    }
+   ],
+   "liens": [
+    [
+     "PC",
+     "R1",
+     1
+    ],
+    [
+     "PC",
+     "R2",
+     1
+    ],
+    [
+     "R1",
+     "R3",
+     5
+    ],
+    [
+     "R2",
+     "R3",
+     2
+    ],
+    [
+     "R1",
+     "R4",
+     3
+    ],
+    [
+     "R3",
+     "R4",
+     2
+    ],
+    [
+     "R3",
+     "R5",
+     6
+    ],
+    [
+     "R2",
+     "R5",
+     9
+    ],
+    [
+     "R4",
+     "R6",
+     4
+    ],
+    [
+     "R5",
+     "R6",
+     1
+    ],
+    [
+     "R6",
+     "WEB",
+     1
+    ],
+    [
+     "R4",
+     "WEB",
+     8
+    ]
+   ],
+   "de": "PC",
+   "vers": "WEB",
+   "points": 2,
+   "astuce": "Calcule le coût total de 2 ou 3 chemins avant de choisir."
+  },
+  {
+   "id": "c2",
+   "type": "chemin",
+   "consigne": "La liaison R4 – R6 est en panne. Quel est maintenant le meilleur chemin ?",
+   "noeuds": [
+    {
+     "id": "PC",
+     "nom": "Ton PC",
+     "x": 5,
+     "y": 50
+    },
+    {
+     "id": "R1",
+     "nom": "R1",
+     "x": 22,
+     "y": 20
+    },
+    {
+     "id": "R2",
+     "nom": "R2",
+     "x": 22,
+     "y": 80
+    },
+    {
+     "id": "R3",
+     "nom": "R3",
+     "x": 42,
+     "y": 50
+    },
+    {
+     "id": "R4",
+     "nom": "R4",
+     "x": 60,
+     "y": 15
+    },
+    {
+     "id": "R5",
+     "nom": "R5",
+     "x": 60,
+     "y": 85
+    },
+    {
+     "id": "R6",
+     "nom": "R6",
+     "x": 78,
+     "y": 45
+    },
+    {
+     "id": "WEB",
+     "nom": "Serveur",
+     "x": 95,
+     "y": 50
+    }
+   ],
+   "liens": [
+    [
+     "PC",
+     "R1",
+     1
+    ],
+    [
+     "PC",
+     "R2",
+     1
+    ],
+    [
+     "R1",
+     "R3",
+     5
+    ],
+    [
+     "R2",
+     "R3",
+     2
+    ],
+    [
+     "R1",
+     "R4",
+     3
+    ],
+    [
+     "R3",
+     "R4",
+     2
+    ],
+    [
+     "R3",
+     "R5",
+     6
+    ],
+    [
+     "R2",
+     "R5",
+     9
+    ],
+    [
+     "R4",
+     "R6",
+     4
+    ],
+    [
+     "R5",
+     "R6",
+     1
+    ],
+    [
+     "R6",
+     "WEB",
+     1
+    ],
+    [
+     "R4",
+     "WEB",
+     8
+    ]
+   ],
+   "de": "PC",
+   "vers": "WEB",
+   "points": 2,
+   "pannes": [
+    [
+     "R4",
+     "R6"
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans une table de routage, la « métrique » d'une route, c'est…",
+   "choix": [
+    "son coût : le routeur préfère la plus petite",
+    "le nombre de PC du réseau",
+    "l'adresse MAC du routeur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

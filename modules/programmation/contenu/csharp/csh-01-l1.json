@@ -1,0 +1,52 @@
+{
+ "titre": "Mes premières lignes de C#",
+ "sections": [
+  {
+   "titre": "Un nouveau langage",
+   "html": "<p><strong>C#</strong> se prononce « ci-charpe » : c'est le nom anglais de la note <em>do dièse</em>. Créé en 2000, il sert à écrire des logiciels, des sites, des applis et beaucoup de <strong>jeux vidéo</strong>.</p><p>Tu connais déjà les idées (variables, conditions, boucles). Ce qui change : l'écriture est plus stricte. En échange, C# repère une grande partie des erreurs <strong>avant</strong> de lancer le programme.</p>"
+  },
+  {
+   "titre": "Écrire à l'écran",
+   "html": "<pre class=\"code-lecon\"><code>Console.WriteLine(\"Bonjour, équipage !\");\nConsole.Write(\"Moteurs : \");\nConsole.WriteLine(\"prêts\");</code></pre><ul><li><code>Console.WriteLine(…)</code> écrit, puis passe à la ligne.</li><li><code>Console.Write(…)</code> écrit et reste sur la même ligne.</li><li>Un texte se met entre <strong>guillemets droits</strong> <code>\"…\"</code>.</li></ul>"
+  },
+  {
+   "titre": "Trois règles à retenir",
+   "html": "<ul><li>Chaque instruction se termine par un <strong>point-virgule</strong> <code>;</code>.</li><li><strong>Majuscules et minuscules comptent</strong> : <code>Console</code> n'est pas <code>console</code>.</li><li>Ce qui s'ouvre se ferme : <code>( )</code>, <code>{ }</code>, <code>\" \"</code>.</li></ul><p>Une note pour les humains, ignorée par la machine, s'appelle un <strong>commentaire</strong> :</p><pre class=\"code-lecon\"><code>// une ligne\n/* plusieurs\n   lignes */</code></pre>"
+  },
+  {
+   "titre": "Compiler, puis exécuter",
+   "html": "<p>Ton texte s'appelle le <strong>code source</strong>. Le <strong>compilateur</strong> le lit en entier et le traduit pour la machine. S'il trouve une erreur, rien ne démarre : il l'affiche dans la <strong>liste d'erreurs</strong>, avec un code et un numéro de ligne.</p><table><tr><th>Code</th><th>Ce qu'il veut dire</th></tr><tr><td><code>CS1002</code></td><td>Il manque un point-virgule.</td></tr><tr><td><code>CS0103</code></td><td>Ce nom n'existe pas (faute de frappe, majuscule ?).</td></tr><tr><td><code>CS1010</code></td><td>Un guillemet n'est pas fermé.</td></tr><tr><td><code>CS1513</code></td><td>Il manque une accolade }.</td></tr></table><p>Commence toujours par la <strong>première</strong> erreur : elle provoque souvent les suivantes.</p>"
+  },
+  {
+   "titre": "La forme complète",
+   "html": "<p>Dans beaucoup de projets, le programme est rangé dans une <strong>classe</strong>, et il démarre dans la méthode <code>Main</code> :</p><pre class=\"code-lecon\"><code>using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Bonjour !\");\n    }\n}</code></pre><p>Les versions récentes de C# acceptent aussi les instructions toutes seules, sans classe ni <code>Main</code>. Ici, les <strong>deux écritures marchent</strong> ; on commence par la plus courte.</p>"
+  },
+  {
+   "titre": "Un peu de couleur",
+   "html": "<pre class=\"code-lecon\"><code>Console.ForegroundColor = ConsoleColor.Green;\nConsole.WriteLine(\"Feu vert !\");\nConsole.ResetColor();</code></pre><p>La couleur reste active jusqu'à la suivante ou jusqu'à <code>Console.ResetColor()</code>. Il y en a 16, avec leur nom anglais : <code>Red</code>, <code>Yellow</code>, <code>Cyan</code>, <code>White</code>…</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Une erreur, une correction, un décollage",
+  "langage": "csharp",
+  "depart": "Console.WriteLine(\"Contrôle des moteurs\")\nConsole.ForegroundColor = ConsoleColor.Green;\nConsole.WriteLine(\"Décollage !\");\n",
+  "etapes": [
+   {
+    "texte": "La liste d'erreurs signale CS1002 à la ligne 1 : il manque un point-virgule.",
+    "pause": 4200
+   },
+   {
+    "texte": "On ajoute le point-virgule : la liste est vide.",
+    "action": "code",
+    "valeur": "Console.WriteLine(\"Contrôle des moteurs\");\nConsole.ForegroundColor = ConsoleColor.Green;\nConsole.WriteLine(\"Décollage !\");\n",
+    "pause": 3200
+   },
+   {
+    "texte": "▶ Exécuter : la console affiche les deux lignes.",
+    "action": "executer",
+    "pause": 3500
+   }
+  ]
+ }
+}

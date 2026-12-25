@@ -1,0 +1,178 @@
+{
+ "titre": "Formatif : le réseau du lycée orbital",
+ "enonce": "<p>Le lycée orbital a deux étages et deux services : l'administration (VLAN 30) et les élèves (VLAN 10).</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Combien de domaines de diffusion sur un switch découpé en 3 VLAN ?",
+   "choix": [
+    "3",
+    "1",
+    "Un par port"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Vrai ou faux ?",
+   "categories": [
+    "Vrai",
+    "Faux"
+   ],
+   "elements": [
+    "Un port trunk transporte plusieurs VLAN",
+    "Deux VLAN différents se parlent sans routeur",
+    "Un VLAN a en général son propre réseau IP",
+    "Il faut recâbler pour changer un PC de VLAN"
+   ],
+   "points": 2
+  },
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Complète le plan : le VLAN n correspond au réseau 192.168.n.0/24, passerelle en .1.",
+   "colonnes": [
+    "Service",
+    "VLAN",
+    "Réseau",
+    "Passerelle"
+   ],
+   "lignes": [
+    [
+     "Administration",
+     "30",
+     null,
+     null
+    ],
+    [
+     "Élèves",
+     "10",
+     null,
+     null
+    ]
+   ],
+   "points": 2
+  },
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Configure les deux switchs : ports des administrateurs dans le VLAN 30, ports des élèves dans le VLAN 10, lien entre étages en trunk des deux côtés. Sur SW1, désactive les ports libres et mets un mot de passe d'administration solide. Admin1 joint Admin2, Élève1 joint Élève2, et les élèves ne joignent pas les administrateurs.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "A1",
+      "type": "pc",
+      "nom": "Admin1",
+      "x": 8,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.30.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "E1",
+      "type": "pc",
+      "nom": "Élève1",
+      "x": 8,
+      "y": 82,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.11",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 32,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "SW2",
+      "type": "switch",
+      "nom": "SW2",
+      "x": 68,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "A2",
+      "type": "pc",
+      "nom": "Admin2",
+      "x": 92,
+      "y": 18,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.30.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "E2",
+      "type": "pc",
+      "nom": "Élève2",
+      "x": 92,
+      "y": 82,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.10.12",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "A1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "E1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "A2",
+      "b": "SW2",
+      "type": "droit"
+     },
+     {
+      "a": "E2",
+      "b": "SW2",
+      "type": "droit"
+     },
+     {
+      "a": "SW1",
+      "pa": "p8",
+      "b": "SW2",
+      "pb": "p8",
+      "type": "croise"
+     }
+    ]
+   },
+   "points": 6
+  }
+ ]
+}

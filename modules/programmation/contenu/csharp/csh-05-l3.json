@@ -1,0 +1,72 @@
+{
+ "titre": "L'algorithme avant le code",
+ "sections": [
+  {
+   "titre": "Réfléchir, puis écrire",
+   "html": "<p>Un <strong>algorithme</strong> est la suite précise d'étapes qui résout un problème. Il ne dépend d'aucun langage : on l'écrit d'abord en français, sur papier, puis on le <strong>traduit</strong>. Chercher la solution <strong>et</strong> les points-virgules en même temps, c'est se battre sur deux fronts.</p>"
+  },
+  {
+   "titre": "Le pseudo-code",
+   "html": "<p>Le <strong>pseudo-code</strong> est un français très organisé : un mot-clé par action, et un décalage pour ce qui est « à l'intérieur ».</p><pre class=\"code-lecon\"><code>DÉBUT\n    LIRE n\n    TANT QUE n ≠ 0\n        SI n &lt; 50 ALORS\n            AFFICHER \"Trop bas\"\n        SINON\n            AFFICHER \"Correct\"\n        FIN SI\n        LIRE n\n    FIN TANT QUE\n    AFFICHER \"Fin du contrôle\"\nFIN</code></pre><p>Une structure dans une autre, comme ce SI dans un TANT QUE, s'appelle une structure <strong>imbriquée</strong>. Le décalage montre qui contient quoi.</p>"
+  },
+  {
+   "titre": "Le dictionnaire de traduction",
+   "html": "<table><tr><th>Algorithme</th><th>C#</th></tr><tr><td>n ← 5</td><td><code>n = 5;</code></td></tr><tr><td>LIRE n</td><td><code>n = int.Parse(Console.ReadLine());</code></td></tr><tr><td>AFFICHER n</td><td><code>Console.WriteLine(n);</code></td></tr><tr><td>SI … ALORS … SINON … FIN SI</td><td><code>if (…) { … } else { … }</code></td></tr><tr><td>TANT QUE … FIN TANT QUE</td><td><code>while (…) { … }</code></td></tr><tr><td>RÉPÉTER … JUSQU'À fini</td><td><code>do { … } while (!fini);</code></td></tr><tr><td>POUR i DE 1 À 10 … FIN POUR</td><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td></tr><tr><td>≠, ET, OU</td><td><code>!=</code>, <code>&amp;&amp;</code>, <code>||</code></td></tr></table><p>Un piège : RÉPÉTER s'arrête <strong>quand</strong> la condition devient vraie, <code>do … while</code> continue <strong>tant qu'</strong>elle est vraie. Il faut donc l'<strong>inverser</strong>.</p>"
+  },
+  {
+   "titre": "Trouver l'algorithme",
+   "html": "<ol><li><strong>Entrées</strong> : que reçoit le programme ?</li><li><strong>Sorties</strong> : que doit-il donner ?</li><li>Fais le travail <strong>à la main</strong> sur un petit exemple, et note chaque geste.</li><li>Un geste se répète ? Une boucle. « Ça dépend » ? Un SI.</li><li>Vérifie les cas limites : zéro, une seule valeur, une valeur négative.</li></ol>"
+  },
+  {
+   "titre": "Le tester sans ordinateur",
+   "html": "<p>On suit l'algorithme ligne par ligne, avec une colonne par variable. C'est le <strong>tableau de suivi</strong> (en anglais <em>trace table</em>).</p><pre class=\"code-lecon\"><code>s ← 0\nPOUR i DE 1 À 3\n    s ← s + i × 2\nFIN POUR</code></pre><table><tr><th>Tour</th><th>i</th><th>s</th></tr><tr><td>avant</td><td></td><td>0</td></tr><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>6</td></tr><tr><td>3</td><td>3</td><td>12</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "De l'algorithme au programme",
+  "langage": "csharp",
+  "depart": "// LIRE n\n// TANT QUE n ≠ 0\n//     SI n < 50 ALORS AFFICHER \"Trop bas\"\n//     SINON AFFICHER \"Correct\"\n//     LIRE n\n// AFFICHER \"Fin du contrôle\"\n",
+  "etapes": [
+   {
+    "texte": "On commence par recopier l'algorithme en commentaires : le plan est là.",
+    "pause": 3600
+   },
+   {
+    "texte": "On traduit la lecture et la boucle. L'intérieur attend encore.",
+    "action": "code",
+    "valeur": "int n = int.Parse(Console.ReadLine());   // LIRE n\nwhile (n != 0)                           // TANT QUE n ≠ 0\n{\n    //     SI n < 50 ALORS AFFICHER \"Trop bas\"\n    //     SINON AFFICHER \"Correct\"\n    n = int.Parse(Console.ReadLine());   // LIRE n\n}\n// AFFICHER \"Fin du contrôle\"\n",
+    "pause": 4200
+   },
+   {
+    "texte": "Puis le SI imbriqué, et la fin.",
+    "action": "code",
+    "valeur": "int n = int.Parse(Console.ReadLine());\nwhile (n != 0)\n{\n    if (n < 50) Console.WriteLine(\"Trop bas\");\n    else Console.WriteLine(\"Correct\");\n    n = int.Parse(Console.ReadLine());\n}\nConsole.WriteLine(\"Fin du contrôle\");\n",
+    "pause": 4000
+   },
+   {
+    "texte": "▶ On teste avec des valeurs choisies.",
+    "action": "executer",
+    "pause": 1600
+   },
+   {
+    "texte": "30 : trop bas.",
+    "action": "saisie",
+    "valeur": "30",
+    "pause": 1600
+   },
+   {
+    "texte": "50 : la valeur limite. Correct !",
+    "action": "saisie",
+    "valeur": "50",
+    "pause": 1800
+   },
+   {
+    "texte": "0 : la boucle s'arrête.",
+    "action": "saisie",
+    "valeur": "0",
+    "pause": 3200
+   }
+  ]
+ }
+}

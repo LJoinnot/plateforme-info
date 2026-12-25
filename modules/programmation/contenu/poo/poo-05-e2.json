@@ -1,0 +1,140 @@
+{
+ "titre": "Cahier des charges : le portique",
+ "enonce": "<p>De la commande du client à la classe qui marche.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le client écrit : « Un portique compte les passages. Il a un nom et une limite, donnés à la création. Passer() laisse passer une personne et renvoie true, ou renvoie false si la limite est atteinte. On peut lire le nombre de Passages, sans le modifier. Reinitialiser() remet le compteur à zéro. » Écris la classe Portique(string nom, int limite).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "La classe Portique ne suit pas le cahier des charges.",
+     "nom": "Portique",
+     "membres": [
+      {
+       "g": "constructeur",
+       "nom": "",
+       "params": [
+        "string",
+        "int"
+       ],
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "Passer",
+       "params": [],
+       "t": "bool",
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "Reinitialiser",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      },
+      {
+       "g": "attribut",
+       "nom": "Passages",
+       "t": "int",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "refus",
+     "message": "Passages ne doit pas être modifiable de l'extérieur.",
+     "code": "Portique p = new Portique(\"A\", 2); p.Passages = 50;",
+     "erreurs": [
+      "CS0200",
+      "CS0272"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec une limite de 2, le comptage n'est pas correct.",
+     "code": "Portique p = new Portique(\"Hall\", 2); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passer()); Console.WriteLine(p.Passages); p.Reinitialiser(); Console.WriteLine(p.Passages); Console.WriteLine(p.Passer());",
+     "attendu": [
+      "True",
+      "True",
+      "False",
+      "2",
+      "0",
+      "True"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "// D'abord, imagine le diagramme. Puis écris la classe.\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Traduis cet algorithme en méthode. « Facture(heures) : le prix est de 5 € par heure. À partir de 10 heures, réduction de 20 % sur le tout. Si le client est abonné, retirer encore 3 €, sans descendre sous 0. Renvoyer le prix. » Écris Facture(int heures) dans Parking ; EstAbonne est déjà là.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Sans abonnement : 4 h coûtent 20 €, 10 h coûtent 40 €.",
+     "code": "Parking p = new Parking(); Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(10));",
+     "attendu": [
+      "20",
+      "40"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec un abonnement : 4 h coûtent 17 €, 0 h coûte 0 €.",
+     "code": "Parking p = new Parking(); p.EstAbonne = true; Console.WriteLine(p.Facture(4)); Console.WriteLine(p.Facture(0));",
+     "attendu": [
+      "17",
+      "0"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "class Parking\n{\n    public bool EstAbonne { get; set; }\n\n    public double Facture(int heures)\n    {\n        return 0;\n    }\n}\n",
+   "objets": true
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Dans quel ordre travaille un bon architecte ?",
+   "elements": [
+    "Écrire la classe",
+    "Lire le cahier des charges",
+    "Tester chaque méthode",
+    "Dessiner le diagramme",
+    "Repérer les classes, attributs et méthodes"
+   ],
+   "ordre": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel commentaire est utile ?",
+   "choix": [
+    "// on ajoute 1 à i",
+    "// ceci est une méthode",
+    "// Coûte 2 % par km : limite donnée par le constructeur du drone",
+    "// variable"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

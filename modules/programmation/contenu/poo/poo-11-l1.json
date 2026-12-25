@@ -1,0 +1,59 @@
+{
+ "titre": "Bonus : l'héritage",
+ "sections": [
+  {
+   "titre": "Pour aller plus loin",
+   "html": "<p>Ce chapitre et le suivant dépassent le programme de 6e et ne sont <strong>pas</strong> demandés dans les sommatifs. Mais si tu continues l'informatique, ou si tu crées des jeux, tu les croiseras dès la première semaine.</p>"
+  },
+  {
+   "titre": "« Est un »",
+   "html": "<pre class=\"code-lecon\"><code>class Animal\n{\n    public string Nom { get; }\n    public Animal(string nom) { Nom = nom; }\n    public void Manger() { Console.WriteLine($\"{Nom} mange\"); }\n}\n\nclass Alien : Animal            // un alien EST UN animal\n{\n    public int Tentacules { get; }\n    public Alien(string nom, int n) : base(nom)\n    {\n        Tentacules = n;\n    }\n}\n\nAlien z = new Alien(\"Zog\", 8);\nz.Manger();                     // héritée !</code></pre><p>La classe <strong>dérivée</strong> reçoit tout ce que la classe <strong>de base</strong> contient et ajoute ce qui lui est propre. Rien n'est recopié.</p>"
+  },
+  {
+   "titre": "base : passer le relais",
+   "html": "<p>L'objet est construit de la base vers le haut. <code>: base(nom)</code> donne à la classe de base ce qu'il lui faut. Si elle n'a pas de constructeur sans paramètre, l'oublier donne l'erreur <strong>CS7036</strong>.</p>"
+  },
+  {
+   "titre": "protected : la famille",
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    protected int energie = 100;   // visible ici et dans les classes dérivées\n    private string code = \"X\";     // visible ici seulement\n}\n\nclass Foreur : Robot\n{\n    public void Forer() { energie -= 30; }\n}</code></pre><p>Voilà enfin l'utilité de <code>protected</code> : ni public, ni privé, réservé à la famille.</p>"
+  },
+  {
+   "titre": "« Est un » ou « a un » ?",
+   "html": "<table><tr><th>Phrase</th><th>Solution</th></tr><tr><td>Un alien <strong>est un</strong> animal</td><td>héritage : <code>class Alien : Animal</code></td></tr><tr><td>Un vaisseau <strong>a un</strong> moteur</td><td>composition : un attribut <code>Moteur</code></td></tr></table><p>Dans le doute, choisis la composition : l'héritage lie très fort deux classes. En C#, une classe n'a qu'<strong>une</strong> classe de base.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Construire par étages",
+  "langage": "csharp",
+  "depart": "Alien z = new Alien(\"Zog\", 8);\nz.Manger();\nConsole.WriteLine(z.Tentacules);\n\nclass Animal\n{\n    public string Nom { get; }\n    public Animal(string nom)\n    {\n        Nom = nom;\n    }\n    public void Manger()\n    {\n        Console.WriteLine($\"{Nom} mange\");\n    }\n}\n\nclass Alien : Animal\n{\n    public int Tentacules { get; }\n    public Alien(string nom, int n) : base(nom)\n    {\n        Tentacules = n;\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "Le lien « hérite de » apparaît sur le plan.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 3800
+   },
+   {
+    "texte": "new Alien appelle d'abord le constructeur d'Animal.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600,
+    "vitesse": 1100
+   },
+   {
+    "texte": "Puis Alien ajoute ses tentacules. Un seul objet, deux étages.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3800,
+    "vitesse": 1100
+   },
+   {
+    "texte": "Manger est écrite dans Animal, et marche pour Zog.",
+    "action": "executer",
+    "pause": 3200
+   }
+  ],
+  "objets": true
+ }
+}

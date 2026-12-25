@@ -1,0 +1,58 @@
+{
+ "titre": "Formatif : la foreuse",
+ "enonce": "<p>Écrire des méthodes qui changent l'objet et des méthodes qui répondent.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Une foreuse a deux attributs publics : Profondeur (int, 0 au départ) et Batterie (int, 100 au départ). Écris la classe Foreuse avec Creuser(int metres) : chaque mètre coûte 5 de batterie ; si la batterie ne suffit pas pour tout, rien ne change.",
+   "langage": "csharp",
+   "points": 5,
+   "depart": "// Écris ta classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ajoute à la classe Foreuse : EstVide(), qui renvoie true quand la batterie est à 0, et Rapport(), qui renvoie par exemple « 12 m, batterie 40 % ».",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "class Foreuse\n{\n    public int Profondeur;\n    public int Batterie = 100;\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que s'affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Foreuse a = new Foreuse();\nForeuse b = new Foreuse();\na.Creuser(3);\nb.Creuser(8);\nConsole.WriteLine(a.Profondeur);</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans une méthode, this désigne…",
+   "choix": [
+    "la classe",
+    "l'objet qui a reçu l'appel",
+    "le programme principal",
+    "le dernier objet créé"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quel appel est correct, avec Foreuse f = new Foreuse(); ?",
+   "choix": [
+    "Creuser(f, 3);",
+    "Foreuse.Creuser(3);",
+    "f.Creuser(3);",
+    "f->Creuser(3);"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

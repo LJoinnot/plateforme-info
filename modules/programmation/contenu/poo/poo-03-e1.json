@@ -1,0 +1,144 @@
+{
+ "titre": "Le chantier naval",
+ "enonce": "<p>Ici, aucun vaisseau ne sort incomplet du hangar.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris le constructeur Vaisseau(string nom, int coque), qui remplit les deux attributs.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il faut un constructeur public Vaisseau(string, int).",
+     "nom": "Vaisseau",
+     "membres": [
+      {
+       "g": "constructeur",
+       "nom": "",
+       "params": [
+        "string",
+        "int"
+       ],
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "new Vaisseau(\"Titan\", 900) doit donner le nom Titan et la coque 900.",
+     "code": "Vaisseau v = new Vaisseau(\"Titan\", 900); Console.WriteLine($\"{v.Nom} {v.Coque}\");",
+     "attendu": [
+      "Titan 900"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Vaisseau v = new Vaisseau(\"Aurora\", 500);\nConsole.WriteLine($\"{v.Nom} : coque {v.Coque}\");\n\nclass Vaisseau\n{\n    public string Nom;\n    public int Coque;\n\n    // le constructeur ici\n}\n",
+   "astuce": "Tape ctor puis Entrée : l'éditeur écrit le début.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce constructeur contient trois erreurs. Répare-le.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il faut un constructeur public Bouclier(int).",
+     "nom": "Bouclier",
+     "membres": [
+      {
+       "g": "constructeur",
+       "nom": "",
+       "params": [
+        "int"
+       ],
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "new Bouclier(40) doit donner une force de 40.",
+     "code": "Bouclier b = new Bouclier(40); Console.WriteLine(b.Force);",
+     "attendu": [
+      "40"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Bouclier b = new Bouclier(40);\nConsole.WriteLine(b.Force);\n\nclass Bouclier\n{\n    public int Force;\n\n    public void bouclier(int force)\n    {\n        force = Force;\n    }\n}\n",
+   "astuce": "Un mot en trop, une majuscule oubliée, une affectation à l'envers.",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ajoute à Drone un second constructeur, Drone(string nom), qui donne une batterie de 100. Utilise : this(…) pour ne pas recopier.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Les deux constructeurs doivent marcher.",
+     "code": "Drone a = new Drone(\"Zip\"); Drone b = new Drone(\"Zap\", 30); Console.WriteLine($\"{a.Nom} {a.Batterie} {b.Nom} {b.Batterie}\");",
+     "attendu": [
+      "Zip 100 Zap 30"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Le second constructeur doit appeler le premier avec : this(…).",
+     "contient": "constructeur-this",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "class Drone\n{\n    public string Nom;\n    public int Batterie;\n\n    public Drone(string nom, int batterie)\n    {\n        Nom = nom;\n        Batterie = batterie;\n    }\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Le contrôle qualité : ces constructeurs de la classe Robot sont-ils valables ?",
+   "categories": [
+    "Valable",
+    "Refusé ou inutile"
+   ],
+   "elements": [
+    "public Robot() { }",
+    "public void Robot() { }",
+    "public Robot(string nom) { Nom = nom; }",
+    "public robot(int x) { X = x; }",
+    "public Robot(int x, int y) { X = x; Y = y; }"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 2,
+   "astuce": "Même nom que la classe, aucun type de retour."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne provoque une erreur ?",
+   "choix": [
+    "new Capsule(3)",
+    "new Capsule(0)",
+    "Aucune",
+    "new Capsule()"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>class Capsule\n{\n    public int Places;\n    public Capsule(int places)\n    {\n        Places = places;\n    }\n}</code></pre>"
+  }
+ ]
+}

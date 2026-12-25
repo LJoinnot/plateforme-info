@@ -1,0 +1,313 @@
+{
+ "titre": "La caméra et le surveillant",
+ "enonce": "<p>Le couloir est long : la caméra doit suivre, et le surveillant doit faire sa ronde.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "scene",
+   "consigne": "1) Pose CameraSuivi sur Main Camera et relie la case Cible au Joueur.\n2) Corrige sa ligne pour que la caméra garde son z de −10 (sinon l'écran devient vide).\n3) Donne ses deux points au Surveillant : écris PointA ; PointB dans la case Points.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       -5,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 3.5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Carrelage",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       24,
+       7,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#475569",
+        "ordre": -10
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "Joueur",
+      "tag": "Player",
+      "pos": [
+       -5,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       },
+       {
+        "t": "BoxCollider2D"
+       },
+       {
+        "t": "Rigidbody2D",
+        "gravite": 0
+       },
+       {
+        "t": "Script",
+        "nom": "Joueur",
+        "champs": {}
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sv",
+      "nom": "Surveillant",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       2,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "gardien",
+        "couleur": "#334155"
+       },
+       {
+        "t": "Script",
+        "nom": "Patrouille2D",
+        "champs": {
+         "points": [],
+         "vitesse": 3
+        }
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "pa",
+      "nom": "PointA",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       2,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [],
+      "fixe": true
+     },
+     {
+      "id": "pb",
+      "nom": "PointB",
+      "tag": "Untagged",
+      "pos": [
+       4,
+       2,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [],
+      "fixe": true
+     }
+    ],
+    "scripts": {
+     "CameraSuivi": "using UnityEngine;\n\npublic class CameraSuivi : MonoBehaviour\n{\n    [SerializeField] private Transform cible;\n\n    void LateUpdate()\n    {\n        // La caméra se place sur la cible… mais garde son propre z\n        transform.position = cible.position;\n    }\n}\n",
+     "Joueur": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Joueur : MonoBehaviour\n{\n    [SerializeField] private float vitesse = 4f;\n\n    private Rigidbody2D rb;\n    private InputAction bouger;\n\n    void Awake()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        bouger = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        rb.linearVelocity = bouger.ReadValue<Vector2>() * vitesse;\n    }\n}\n",
+     "Patrouille2D": "using UnityEngine;\n\n// PISTES 2D et ISO : un surveillant va d'un point à l'autre, sans fin.\n// Crée des objets vides (PointA, PointB…) et glisse-les dans la liste Points.\npublic class Patrouille2D : MonoBehaviour\n{\n    [SerializeField] private Transform[] points;\n    [SerializeField] private float vitesse = 2f;\n\n    private int numero = 0;\n\n    void Update()\n    {\n        if (points.Length == 0) return;\n\n        Vector3 but = points[numero].position;\n        transform.position = Vector3.MoveTowards(transform.position, but, vitesse * Time.deltaTime);\n\n        if (Vector3.Distance(transform.position, but) < 0.05f)\n        {\n            numero++;\n            if (numero >= points.Length) numero = 0;\n        }\n    }\n}\n"
+    },
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "champ",
+     "message": "La case Cible de CameraSuivi doit être reliée au Joueur.",
+     "objet": "Main Camera",
+     "script": "CameraSuivi",
+     "champ": "cible",
+     "vers": "Joueur"
+    },
+    {
+     "type": "joue",
+     "message": "La caméra doit suivre le Joueur.",
+     "scenario": {
+      "duree": 2,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 2
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Main Camera",
+       "prop": "x",
+       "min": 2
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "La caméra doit garder z = −10.",
+     "scenario": {
+      "duree": 2,
+      "touches": [
+       {
+        "t": "droite",
+        "de": 0,
+        "a": 2
+       }
+      ]
+     },
+     "attend": [
+      {
+       "objet": "Main Camera",
+       "prop": "z",
+       "val": -10
+      },
+      {
+       "objet": "Main Camera",
+       "prop": "x",
+       "min": 0
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "Le Surveillant doit aller jusqu'à PointB…",
+     "scenario": {
+      "duree": 1.3,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Surveillant",
+       "prop": "x",
+       "min": 3
+      }
+     ]
+    },
+    {
+     "type": "joue",
+     "message": "… puis revenir vers PointA.",
+     "scenario": {
+      "duree": 2.4,
+      "touches": []
+     },
+     "attend": [
+      {
+       "objet": "Surveillant",
+       "prop": "x",
+       "max": 1.5
+      },
+      {
+       "objet": "PointB",
+       "prop": "x",
+       "val": 4
+      },
+      {
+       "objet": "Main Camera",
+       "prop": "x",
+       "max": -4.5
+      }
+     ]
+    }
+   ],
+   "points": 5,
+   "astuce": "transform.position = new Vector3(cible.position.x, cible.position.y, transform.position.z);"
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Pourquoi écrire le suivi de la caméra dans LateUpdate ?",
+   "choix": [
+    "Pour qu'elle bouge après le joueur",
+    "Pour aller moins vite",
+    "Parce que Update est réservé au joueur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "Late = « plus tard »."
+  }
+ ]
+}

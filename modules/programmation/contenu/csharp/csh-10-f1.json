@@ -1,0 +1,69 @@
+{
+ "titre": "Formatif : la billetterie de la navette",
+ "enonce": "<p>Un petit projet complet avec une grille de sièges, à partir d'un cahier des charges.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque élément du cahier des charges.",
+   "categories": [
+    "Donnée",
+    "Action (méthode)",
+    "Règle à vérifier",
+    "Hors du code"
+   ],
+   "elements": [
+    "Réserver un siège",
+    "Le plan des sièges, par rangs",
+    "Un siège pris ne peut pas être vendu deux fois",
+    "Budget de 500 €",
+    "Afficher le plan"
+   ],
+   "points": 2,
+   "html": "<div class='note-lecon'><p><strong>Cahier des charges : la billetterie</strong></p><p>La navette a des rangs de sièges. Le guichet veut voir le plan, réserver un siège et connaître le nombre de places libres. Un siège pris ne peut pas être vendu deux fois. Budget : 500 €.</p></div>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "0 = siège libre, 1 = siège pris. Écris PlacesLibres(int[,] s), qui renvoie le nombre de sièges libres, et Reserver(int[,] s, int rang, int siege), qui prend le siège (1) et renvoie true. Elle renvoie false, sans rien changer, si le siège est déjà pris ou n'existe pas.",
+   "langage": "csharp",
+   "points": 6,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris AfficherSieges(int[,] s) : un rang par ligne, « . » pour un siège libre et « X » pour un siège pris.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi écrire l < g.GetLength(0) AVANT g[l, c] == ' ' dans une condition avec && ?",
+   "choix": [
+    "Pour que ce soit plus rapide à écrire",
+    "Pour ne pas lire une case qui n'existe pas",
+    "L'ordre n'a aucune importance",
+    "Parce que && exige un nombre à gauche"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Le programme compile, mais affiche un mauvais score. C'est…",
+   "choix": [
+    "une erreur de compilation",
+    "une exception",
+    "une erreur de logique",
+    "un avertissement"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

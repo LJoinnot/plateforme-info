@@ -12,6 +12,7 @@
 /* ----------------------------------------------------------------------------------------------- Bloc d'activité */
 .activite { overflow-wrap: anywhere; }
 .activite-consigne { display: flex; gap: .6rem; align-items: baseline; margin: 0 0 .8rem; font-size: 1.05rem; line-height: 1.4; }
+.activite-scene .activite-consigne > span:nth-child(2) { white-space: pre-line; } /* étapes numérotées : une par ligne */
 .activite-num { flex: none; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--lecon-fond); color: var(--lecon); font-size: .9rem; font-weight: 700; }
 .activite-points { flex: none; margin-left: auto; color: var(--texte-doux); font-weight: 400; font-size: .85rem; }
 .activite-intro { margin: -.3rem 0 .8rem; color: var(--texte-doux); }
@@ -224,8 +225,13 @@ div.activite-etiqueter { display: grid; grid-template-columns: minmax(0, 3fr) mi
 @media (max-width: 520px) { .lecon-texte .tableau-defile > table:not(.tableau-lecon) :is(th, td) { padding: .3rem .4rem; } }
 .lecon-corps code, .activite-consigne code, .lecon-theorie .section-lecon .lecon-texte code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
 /* Programmes d'exemple dans les leçons (galaxie des 4e) */
-.lecon-corps pre.code-lecon { background: #0b1020; color: #e2e8f0; border: 1px solid #24406b; border-radius: 8px; padding: .7rem .9rem; overflow-x: auto; font-size: .92rem; line-height: 1.45; }
-.lecon-corps pre.code-lecon code { overflow-wrap: normal; white-space: pre; }
+.lecon-corps pre.code-lecon, .activite pre.code-lecon { background: #0b1020; color: #e2e8f0; border: 1px solid #24406b; border-radius: 8px; padding: .7rem .9rem; overflow-x: auto; font-size: .92rem; line-height: 1.45; }
+.lecon-corps pre.code-lecon code, .carte.activite pre.code-lecon code, .lecon-theorie .section-lecon .lecon-texte pre.code-lecon code { overflow-wrap: normal; word-break: normal; white-space: pre; padding: 0; border: 0; background: none; color: inherit; } /* un programme garde ses lignes et ses décalages */
+.lecon-texte .tableau-defile > table.cases-lecon:not(.tableau-lecon) :is(th, td) { text-align: center; min-width: 2.6rem; } /* tableau dessiné : cases et indices */
+.lecon-texte .tableau-defile > table.cases-lecon:not(.tableau-lecon) td { border: 1px solid #3b5b91; font-family: var(--police-code); }
+.lecon-texte .tableau-defile > table.cases-lecon:not(.tableau-lecon) th { border: 0; color: #7dd3fc; font-weight: 600; font-size: .85em; }
 
 /* Schéma glissé dans une consigne (logigramme à suivre ou à traduire) */
 .activite-intro .schema-consigne { display: block; width: 100%; max-width: 30rem; height: auto; margin: .5rem auto; border: 1px solid var(--bordure, #cbd5e1); border-radius: 10px; background: #f8fafc; }
+.note-lecon { margin: .6rem 0; padding: .7rem 1rem; border: 1px solid #7c5c1e; border-left: 4px solid #facc15; border-radius: 8px; background: #2a2210; color: #fdf3d0; } /* document à lire (cahier des charges) */
+.note-lecon p { margin: .3rem 0; } .note-lecon p:first-child { color: #fde68a; }

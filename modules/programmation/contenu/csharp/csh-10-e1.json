@@ -1,0 +1,411 @@
+{
+ "titre": "Mini-projet : le morpion",
+ "enonce": "<p>Trois méthodes indépendantes. Une fois validées, essaie de les assembler dans une vraie partie avec ▶ Exécuter !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris Jouer(char[,] g, int l, int c, char joueur). Si la case existe et est libre (' '), pose le signe et renvoie true. Sinon, ne change rien et renvoie false.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Jouer doit poser le signe sur une case libre, et refuser une case déjà prise.",
+     "nom": "Jouer",
+     "params": [
+      "char[,]",
+      "int",
+      "int",
+      "char"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " "
+         ]
+        ],
+        1,
+        0,
+        "X"
+       ],
+       "retour": true,
+       "apres": {
+        "0": [
+         [
+          " ",
+          " "
+         ],
+         [
+          "X",
+          " "
+         ]
+        ]
+       }
+      },
+      {
+       "args": [
+        [
+         [
+          "O",
+          " "
+         ],
+         [
+          " ",
+          " "
+         ]
+        ],
+        0,
+        0,
+        "X"
+       ],
+       "retour": false,
+       "apres": {
+        "0": [
+         [
+          "O",
+          " "
+         ],
+         [
+          " ",
+          " "
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "Jouer doit renvoyer false si la case est hors de la grille.",
+     "nom": "Jouer",
+     "params": [
+      "char[,]",
+      "int",
+      "int",
+      "char"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " "
+         ]
+        ],
+        2,
+        0,
+        "X"
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         [
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " "
+         ]
+        ],
+        0,
+        -1,
+        "X"
+       ],
+       "retour": false
+      }
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Vérifie d'abord les limites, puis si la case vaut ' '."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris AGagne(char[,] g, char joueur) pour une grille 3 × 3 : true si le joueur a une ligne, une colonne ou une diagonale complète.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "AGagne doit reconnaître les lignes et les colonnes.",
+     "nom": "AGagne",
+     "params": [
+      "char[,]",
+      "char"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "X",
+          "X",
+          "X"
+         ],
+         [
+          " ",
+          "O",
+          " "
+         ],
+         [
+          "O",
+          " ",
+          " "
+         ]
+        ],
+        "X"
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        [
+         [
+          "X",
+          "O",
+          " "
+         ],
+         [
+          "X",
+          "O",
+          " "
+         ],
+         [
+          " ",
+          "O",
+          " "
+         ]
+        ],
+        "O"
+       ],
+       "retour": true
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "AGagne doit reconnaître les deux diagonales.",
+     "nom": "AGagne",
+     "params": [
+      "char[,]",
+      "char"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "X",
+          " ",
+          "O"
+         ],
+         [
+          " ",
+          "X",
+          "O"
+         ],
+         [
+          " ",
+          " ",
+          "X"
+         ]
+        ],
+        "X"
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        [
+         [
+          "X",
+          " ",
+          "O"
+         ],
+         [
+          " ",
+          "O",
+          "X"
+         ],
+         [
+          "O",
+          " ",
+          "X"
+         ]
+        ],
+        "O"
+       ],
+       "retour": true
+      }
+     ]
+    },
+    {
+     "type": "fonction",
+     "message": "AGagne ne doit pas annoncer une victoire qui n'existe pas.",
+     "nom": "AGagne",
+     "params": [
+      "char[,]",
+      "char"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "X",
+          "X",
+          "O"
+         ],
+         [
+          "O",
+          "O",
+          "X"
+         ],
+         [
+          "X",
+          "O",
+          "X"
+         ]
+        ],
+        "X"
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         [
+          "X",
+          "X",
+          "X"
+         ],
+         [
+          " ",
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " ",
+          " "
+         ]
+        ],
+        "O"
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         [
+          " ",
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " ",
+          " "
+         ],
+         [
+          " ",
+          " ",
+          " "
+         ]
+        ],
+        "X"
+       ],
+       "retour": false
+      }
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Une boucle de 0 à 2 teste la ligne i et la colonne i. Les deux diagonales se testent à part."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Afficher(char[,] g) qui dessine la grille avec des barres : « X|O| », une ligne par ligne, une barre | entre les colonnes seulement.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Il faut par exemple X|O|X, sans barre au bout de la ligne.",
+     "nom": "Afficher",
+     "params": [
+      "char[,]"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "X",
+          "O",
+          "X"
+         ],
+         [
+          "O",
+          "X",
+          "O"
+         ],
+         [
+          "X",
+          "X",
+          "O"
+         ]
+        ]
+       ],
+       "sortie": [
+        "X|O|X",
+        "O|X|O",
+        "X|X|O"
+       ]
+      },
+      {
+       "args": [
+        [
+         [
+          "O",
+          "X"
+         ]
+        ]
+       ],
+       "sortie": [
+        "O|X"
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Écris la barre AVANT la case, sauf pour la colonne 0."
+  }
+ ]
+}

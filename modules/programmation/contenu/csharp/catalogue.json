@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "csh-01",
+   "titre": "C# 1 — Premiers pas",
+   "description": "Console, points-virgules, compilateur ; langage compilé ou interprété.",
+   "etapes": [
+    {
+     "id": "csh-01-l1",
+     "type": "lecon",
+     "titre": "Mes premières lignes de C#"
+    },
+    {
+     "id": "csh-01-e1",
+     "type": "entrainement",
+     "titre": "Afficher dans la console"
+    },
+    {
+     "id": "csh-01-e2",
+     "type": "entrainement",
+     "titre": "Chasse aux erreurs"
+    },
+    {
+     "id": "csh-01-l2",
+     "type": "lecon",
+     "titre": "Compilé ou interprété ?"
+    },
+    {
+     "id": "csh-01-e3",
+     "type": "entrainement",
+     "titre": "Compilé ou interprété ?"
+    },
+    {
+     "id": "csh-01-f1",
+     "type": "formatif",
+     "titre": "Formatif : le panneau d'accueil"
+    }
+   ]
+  },
+  {
+   "id": "csh-02",
+   "titre": "C# 2 — Variables et calculs",
+   "description": "int, double, string, bool, char ; opérateurs, conversions, constantes.",
+   "etapes": [
+    {
+     "id": "csh-02-l1",
+     "type": "lecon",
+     "titre": "Des variables avec un type"
+    },
+    {
+     "id": "csh-02-e1",
+     "type": "entrainement",
+     "titre": "Déclarer et afficher"
+    },
+    {
+     "id": "csh-02-e2",
+     "type": "entrainement",
+     "titre": "Calculer sans se tromper"
+    },
+    {
+     "id": "csh-02-f1",
+     "type": "formatif",
+     "titre": "Formatif : la soute du cargo"
+    }
+   ]
+  },
+  {
+   "id": "csh-03",
+   "titre": "C# 3 — Lire au clavier",
+   "description": "ReadLine, Parse, TryParse ; erreurs et exceptions.",
+   "etapes": [
+    {
+     "id": "csh-03-l1",
+     "type": "lecon",
+     "titre": "Poser une question"
+    },
+    {
+     "id": "csh-03-e1",
+     "type": "entrainement",
+     "titre": "Lire et répondre"
+    },
+    {
+     "id": "csh-03-e2",
+     "type": "entrainement",
+     "titre": "Petits calculateurs"
+    },
+    {
+     "id": "csh-03-f1",
+     "type": "formatif",
+     "titre": "Formatif : la fiche d'embarquement"
+    }
+   ]
+  },
+  {
+   "id": "csh-04",
+   "titre": "C# 4 — Les conditions",
+   "description": "if, else if, else, && || !, switch, ? :",
+   "etapes": [
+    {
+     "id": "csh-04-l1",
+     "type": "lecon",
+     "titre": "Décider avec if"
+    },
+    {
+     "id": "csh-04-e1",
+     "type": "entrainement",
+     "titre": "if et else"
+    },
+    {
+     "id": "csh-04-l2",
+     "type": "lecon",
+     "titre": "Choisir parmi des cas : switch"
+    },
+    {
+     "id": "csh-04-e2",
+     "type": "entrainement",
+     "titre": "Plusieurs cas et switch"
+    },
+    {
+     "id": "csh-04-f1",
+     "type": "formatif",
+     "titre": "Formatif : le sas de sécurité"
+    }
+   ]
+  },
+  {
+   "id": "csh-05",
+   "titre": "C# 5 — Les boucles",
+   "description": "while, do … while, for, boucles imbriquées, hasard ; l'algorithme avant le code.",
+   "etapes": [
+    {
+     "id": "csh-05-l1",
+     "type": "lecon",
+     "titre": "Répéter tant que : while et do"
+    },
+    {
+     "id": "csh-05-e1",
+     "type": "entrainement",
+     "titre": "Tant que…"
+    },
+    {
+     "id": "csh-05-l2",
+     "type": "lecon",
+     "titre": "Compter avec for"
+    },
+    {
+     "id": "csh-05-e2",
+     "type": "entrainement",
+     "titre": "Compter avec for"
+    },
+    {
+     "id": "csh-05-e3",
+     "type": "entrainement",
+     "titre": "Boucles imbriquées et motifs"
+    },
+    {
+     "id": "csh-05-l3",
+     "type": "lecon",
+     "titre": "L'algorithme avant le code"
+    },
+    {
+     "id": "csh-05-e4",
+     "type": "entrainement",
+     "titre": "De l'algorithme au code"
+    },
+    {
+     "id": "csh-05-f1",
+     "type": "formatif",
+     "titre": "Formatif : le générateur de motifs"
+    }
+   ]
+  },
+  {
+   "id": "csh-06",
+   "titre": "C# 6 — Les tableaux",
+   "description": "Créer, lire, parcourir ; somme, maximum, recherche ; insérer et supprimer.",
+   "etapes": [
+    {
+     "id": "csh-06-l1",
+     "type": "lecon",
+     "titre": "Une rangée de cases : le tableau"
+    },
+    {
+     "id": "csh-06-e1",
+     "type": "entrainement",
+     "titre": "Créer, lire, écrire"
+    },
+    {
+     "id": "csh-06-e2",
+     "type": "entrainement",
+     "titre": "Parcourir un tableau"
+    },
+    {
+     "id": "csh-06-e3",
+     "type": "entrainement",
+     "titre": "Chercher, compter, transformer"
+    },
+    {
+     "id": "csh-06-l2",
+     "type": "lecon",
+     "titre": "Insérer et supprimer dans un tableau"
+    },
+    {
+     "id": "csh-06-e4",
+     "type": "entrainement",
+     "titre": "Insérer et supprimer"
+    },
+    {
+     "id": "csh-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : les relevés de la sonde"
+    }
+   ]
+  },
+  {
+   "id": "csh-07",
+   "titre": "C# 7 — Les tableaux à deux dimensions",
+   "description": "Lignes et colonnes, GetLength, parcours, diagonales.",
+   "etapes": [
+    {
+     "id": "csh-07-l1",
+     "type": "lecon",
+     "titre": "Lignes et colonnes : le tableau à deux dimensions"
+    },
+    {
+     "id": "csh-07-e1",
+     "type": "entrainement",
+     "titre": "Créer et afficher une grille"
+    },
+    {
+     "id": "csh-07-e2",
+     "type": "entrainement",
+     "titre": "Lignes, colonnes, recherches"
+    },
+    {
+     "id": "csh-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : la carte du secteur"
+    }
+   ]
+  },
+  {
+   "id": "csh-08",
+   "titre": "C# 8 — Procédures et fonctions",
+   "description": "void, paramètres, return, portée, ref et out.",
+   "etapes": [
+    {
+     "id": "csh-08-l1",
+     "type": "lecon",
+     "titre": "Découper en procédures"
+    },
+    {
+     "id": "csh-08-e1",
+     "type": "entrainement",
+     "titre": "Écrire des procédures"
+    },
+    {
+     "id": "csh-08-l2",
+     "type": "lecon",
+     "titre": "Renvoyer un résultat"
+    },
+    {
+     "id": "csh-08-e2",
+     "type": "entrainement",
+     "titre": "Écrire des fonctions"
+    },
+    {
+     "id": "csh-08-e3",
+     "type": "entrainement",
+     "titre": "Assembler ses méthodes"
+    },
+    {
+     "id": "csh-08-f1",
+     "type": "formatif",
+     "titre": "Formatif : la boîte à outils"
+    }
+   ]
+  },
+  {
+   "id": "csh-09",
+   "titre": "C# 9 — Méthodes et tableaux",
+   "description": "Tableaux en paramètre, recherche, tri par sélection, insertion et suppression.",
+   "etapes": [
+    {
+     "id": "csh-09-l1",
+     "type": "lecon",
+     "titre": "Des méthodes qui travaillent sur des tableaux"
+    },
+    {
+     "id": "csh-09-e1",
+     "type": "entrainement",
+     "titre": "Fonctions sur un tableau"
+    },
+    {
+     "id": "csh-09-e2",
+     "type": "entrainement",
+     "titre": "Trier et explorer des grilles"
+    },
+    {
+     "id": "csh-09-e3",
+     "type": "entrainement",
+     "titre": "Une boîte à outils pour tableaux"
+    },
+    {
+     "id": "csh-09-f1",
+     "type": "formatif",
+     "titre": "Formatif : le centre d'analyse"
+    }
+   ]
+  },
+  {
+   "id": "csh-10",
+   "titre": "C# 10 — Mini-projets",
+   "description": "Du cahier des charges au programme : morpion, champ de mines, réfectoire, billetterie.",
+   "etapes": [
+    {
+     "id": "csh-10-l1",
+     "type": "lecon",
+     "titre": "Construire un programme complet"
+    },
+    {
+     "id": "csh-10-e1",
+     "type": "entrainement",
+     "titre": "Mini-projet : le morpion"
+    },
+    {
+     "id": "csh-10-e2",
+     "type": "entrainement",
+     "titre": "Mini-projet : le champ de mines"
+    },
+    {
+     "id": "csh-10-l2",
+     "type": "lecon",
+     "titre": "Du cahier des charges au programme"
+    },
+    {
+     "id": "csh-10-e3",
+     "type": "entrainement",
+     "titre": "Projet : le réfectoire de la station"
+    },
+    {
+     "id": "csh-10-f1",
+     "type": "formatif",
+     "titre": "Formatif : la billetterie de la navette"
+    }
+   ]
+  },
+  {
+   "id": "csh-eval",
+   "titre": "Évaluation — C#",
+   "description": "Le sommatif, ouvert par ton professeur.",
+   "etapes": [
+    {
+     "id": "csh-eval-s1",
+     "type": "sommatif",
+     "titre": "Évaluation sommative : la mission Aurora"
+    }
+   ]
+  }
+ ]
+}

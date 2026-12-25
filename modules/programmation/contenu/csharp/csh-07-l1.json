@@ -1,0 +1,63 @@
+{
+ "titre": "Lignes et colonnes : le tableau à deux dimensions",
+ "sections": [
+  {
+   "titre": "Une grille de cases",
+   "html": "<p>Échiquier, plan de classe, écran de pixels, bataille navale… Quand les données forment une <strong>grille</strong>, on utilise un tableau à <strong>deux dimensions</strong> : une virgule entre les crochets.</p><pre class=\"code-lecon\"><code>int[,] grille = new int[3, 4];        // 3 lignes, 4 colonnes, remplies de 0\nchar[,] plan = { { '#', '.', '#' },\n                 { '.', '.', '#' } };  // 2 lignes, 3 colonnes</code></pre>"
+  },
+  {
+   "titre": "Une case = deux indices",
+   "html": "<table class='cases-lecon'><tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th></tr><tr><th>ligne 0</th><td>5</td><td>8</td><td>2</td></tr><tr><th>ligne 1</th><td>7</td><td>1</td><td>9</td></tr></table><pre class=\"code-lecon\"><code>int x = t[1, 2];    // ligne 1, colonne 2 : 9\nt[0, 0] = 6;        // coin en haut à gauche</code></pre><p>Toujours dans l'ordre <strong>[ligne, colonne]</strong>, et toujours à partir de 0.</p>"
+  },
+  {
+   "titre": "Connaître la taille",
+   "html": "<table><tr><th>Écriture</th><th>Donne</th><th>Ici</th></tr><tr><td><code>t.GetLength(0)</code></td><td>le nombre de <strong>lignes</strong></td><td>2</td></tr><tr><td><code>t.GetLength(1)</code></td><td>le nombre de <strong>colonnes</strong></td><td>3</td></tr><tr><td><code>t.Length</code></td><td>le nombre total de cases</td><td>6</td></tr></table>"
+  },
+  {
+   "titre": "Parcourir : deux boucles",
+   "html": "<pre class=\"code-lecon\"><code>for (int lig = 0; lig &lt; t.GetLength(0); lig++)\n{\n    for (int col = 0; col &lt; t.GetLength(1); col++)\n    {\n        Console.Write($\"{t[lig, col],3}\");\n    }\n    Console.WriteLine();\n}</code></pre><p>La boucle extérieure choisit la ligne, la boucle intérieure parcourt toutes ses colonnes. Le <code>WriteLine()</code> passe à la ligne <strong>entre</strong> les deux accolades. <code>,3</code> réserve 3 caractères : les colonnes restent bien alignées.</p>"
+  },
+  {
+   "titre": "Une ligne, une colonne, une diagonale",
+   "html": "<ul><li><strong>Ligne 1</strong> : <code>t[1, col]</code>, seule la colonne change.</li><li><strong>Colonne 2</strong> : <code>t[lig, 2]</code>, seule la ligne change.</li><li><strong>Diagonale</strong> d'un carré : <code>t[i, i]</code>, les deux indices avancent ensemble.</li></ul><pre class=\"code-lecon\"><code>int somme = 0;\nfor (int col = 0; col &lt; t.GetLength(1); col++)\n{\n    somme += t[1, col];      // somme de la ligne 1\n}</code></pre>"
+  },
+  {
+   "titre": "Ne pas confondre",
+   "html": "<p><code>int[,]</code> est une vraie grille : toutes les lignes ont la même longueur. <code>int[][]</code> est un tableau de tableaux, dont les lignes peuvent être différentes. On utilisera surtout le premier.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Remplir une grille, case par case",
+  "langage": "csharp",
+  "depart": "int[,] grille = new int[2, 3];\nint n = 1;\nfor (int lig = 0; lig < grille.GetLength(0); lig++)\n{\n    for (int col = 0; col < grille.GetLength(1); col++)\n    {\n        grille[lig, col] = n * 10;\n        n++;\n    }\n}\nConsole.WriteLine(grille[1, 2]);\n",
+  "etapes": [
+   {
+    "texte": "new int[2, 3] : 2 lignes, 3 colonnes, des zéros partout.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 2800
+   },
+   {
+    "texte": "lig vaut 0 : la boucle intérieure remplit toute la première ligne.",
+    "action": "pas",
+    "valeur": 11,
+    "pause": 1800,
+    "vitesse": 650
+   },
+   {
+    "texte": "lig passe à 1, et col repart de 0.",
+    "action": "pas",
+    "valeur": 11,
+    "pause": 2000,
+    "vitesse": 650
+   },
+   {
+    "texte": "La case [1, 2] est en bas à droite.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3200
+   }
+  ]
+ }
+}

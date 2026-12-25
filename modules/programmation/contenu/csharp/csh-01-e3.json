@@ -1,0 +1,113 @@
+{
+ "titre": "Compilé ou interprété ?",
+ "enonce": "<p>Qui traduit, quand, et qu'est-ce que ça change pour toi ?</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Compilateur ou interpréteur ?",
+   "categories": [
+    "Compilateur",
+    "Interpréteur"
+   ],
+   "elements": [
+    "Traduit tout le programme avant de le lancer",
+    "Exécute les instructions au fur et à mesure",
+    "Refuse de démarrer s'il reste une erreur de type",
+    "Peut afficher le début avant de tomber sur une faute"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets dans l'ordre le trajet d'un programme C#.",
+   "elements": [
+    "Le moteur d'exécution le traduit pour le processeur",
+    "Le code source est écrit",
+    "Le programme s'exécute",
+    "Le compilateur vérifie tout",
+    "Le code intermédiaire est produit"
+   ],
+   "ordre": [
+    1,
+    3,
+    4,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Combien de lignes ce programme affiche-t-il ?",
+   "choix": [
+    "Une, puis une erreur",
+    "Aucune : il ne compile pas",
+    "Deux",
+    "Trois"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Le compilateur lit tout AVANT de démarrer.",
+   "html": "<pre class=\"code-lecon\"><code>Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(troi);</code></pre>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le compilateur refuse ce programme à cause d'une seule ligne. Répare-la pour afficher « Un », « Deux », « Trois ».",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut Un, Deux, Trois, un par ligne.",
+     "attendu": [
+      "Un",
+      "Deux",
+      "Trois"
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "Console.WriteLine(\"Un\");\nConsole.WriteLine(\"Deux\");\nConsole.WriteLine(Trois);\n",
+   "astuce": "Un texte se met entre guillemets."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque terme anglais à sa traduction.",
+   "gauche": [
+    "source code",
+    "compiler",
+    "debugging",
+    "runtime",
+    "IDE"
+   ],
+   "droite": [
+    "code source",
+    "compilateur",
+    "recherche des erreurs",
+    "moteur d'exécution",
+    "environnement de développement"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  }
+ ]
+}

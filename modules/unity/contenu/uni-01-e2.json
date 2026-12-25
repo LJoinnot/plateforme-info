@@ -1,0 +1,228 @@
+{
+ "titre": "Premiers pas dans l'éditeur",
+ "enonce": "<p>Reconnais les fenêtres, puis essaie AstroStudio, notre mini-éditeur : il s'utilise comme le vrai, mais dans ton navigateur.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a",
+   "type": "etiqueter",
+   "consigne": "Donne son nom à chaque fenêtre.",
+   "schema": "medias/editeur-muet.svg",
+   "zones": [
+    {
+     "id": "h",
+     "x": 10,
+     "y": 40
+    },
+    {
+     "id": "s",
+     "x": 47,
+     "y": 32
+    },
+    {
+     "id": "i",
+     "x": 86,
+     "y": 14.5
+    },
+    {
+     "id": "p",
+     "x": 21,
+     "y": 91
+    },
+    {
+     "id": "c",
+     "x": 62,
+     "y": 90
+    }
+   ],
+   "etiquettes": [
+    "Hierarchy",
+    "Scene",
+    "Inspector",
+    "Project",
+    "Console"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3,
+   "astuce": "La Hierarchy liste les objets de la scène ; Project liste les fichiers."
+  },
+  {
+   "id": "b",
+   "type": "qcm",
+   "consigne": "Tu as passé dix minutes à régler ton personnage pendant que ▶ Play était actif. Que se passe-t-il quand tu arrêtes ?",
+   "choix": [
+    "Les réglages sont enregistrés",
+    "Les réglages sont perdus",
+    "L'éditeur demande quoi faire"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "C'est le piège numéro un."
+  },
+  {
+   "id": "c",
+   "type": "scene",
+   "consigne": "Dans AstroStudio : clique sur l'objet « GameObject » (l'élève), renomme-le Joueur, donne-lui le tag Player et place-le en X = −4 (garde Y = 0,5). Essaie aussi ▶ Play.",
+   "vue": "2d",
+   "depart": {
+    "objets": [
+     {
+      "id": "cam",
+      "nom": "Main Camera",
+      "tag": "MainCamera",
+      "pos": [
+       0,
+       0,
+       -10
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "Camera",
+        "taille": 5
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "sol",
+      "nom": "Sol",
+      "tag": "Untagged",
+      "pos": [
+       0,
+       -0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       14,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "sol",
+        "couleur": "#64748b",
+        "ordre": -10
+       },
+       {
+        "t": "BoxCollider2D"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "j",
+      "nom": "GameObject",
+      "tag": "Untagged",
+      "pos": [
+       3,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "eleve",
+        "couleur": "#38bdf8"
+       }
+      ],
+      "fixe": true
+     },
+     {
+      "id": "p",
+      "nom": "Porte",
+      "tag": "Untagged",
+      "pos": [
+       5,
+       0.5,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "ech": [
+       1,
+       1,
+       1
+      ],
+      "comps": [
+       {
+        "t": "SpriteRenderer",
+        "sprite": "porte",
+        "couleur": "#b45309"
+       }
+      ],
+      "fixe": true
+     }
+    ],
+    "scripts": {},
+    "scenes": []
+   },
+   "verifs": [
+    {
+     "type": "objet",
+     "message": "L'objet doit s'appeler Joueur.",
+     "nom": "Joueur"
+    },
+    {
+     "type": "regle",
+     "message": "Joueur doit porter le tag Player.",
+     "objet": "Joueur",
+     "prop": "tag",
+     "val": "Player"
+    },
+    {
+     "type": "regle",
+     "message": "Joueur doit être en X = −4.",
+     "objet": "Joueur",
+     "prop": "x",
+     "val": -4
+    },
+    {
+     "type": "regle",
+     "message": "Joueur doit rester posé sur le sol (Y = 0,5).",
+     "objet": "Joueur",
+     "prop": "y",
+     "val": 0.5
+    }
+   ],
+   "points": 4,
+   "astuce": "Tout se règle dans l'Inspector, à droite : Nom, Tag, puis Position X."
+  }
+ ]
+}

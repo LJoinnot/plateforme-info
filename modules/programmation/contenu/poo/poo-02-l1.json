@@ -1,0 +1,83 @@
+{
+ "titre": "Les méthodes : ce que l'objet sait faire",
+ "sections": [
+  {
+   "titre": "Des actions dans l'objet",
+   "html": "<pre class=\"code-lecon\"><code>class Robot\n{\n    public string Nom;\n    public int X;\n\n    public void Avancer(int pas)\n    {\n        X += pas;\n    }\n}\n\n// dans le programme principal :\nr.Avancer(3);</code></pre><p>Une <strong>méthode</strong> est une action de l'objet. Elle ressemble aux procédures et fonctions que tu connais, avec deux différences : elle est <strong>dans la classe</strong>, sans <code>static</code>, et on l'appelle <strong>sur un objet</strong>.</p>"
+  },
+  {
+   "titre": "Qui bouge ? Celui qu'on appelle",
+   "html": "<pre class=\"code-lecon\"><code>Robot a = new Robot();\nRobot b = new Robot();\na.Avancer(3);\nb.Avancer(1);\nConsole.WriteLine(a.X);   // 3\nConsole.WriteLine(b.X);   // 1</code></pre><p>Dans la méthode, <code>X</code> désigne le X <strong>de l'objet qui a reçu l'appel</strong>. Une seule méthode, écrite une fois, sert à tous les robots.</p>"
+  },
+  {
+   "titre": "this : « moi »",
+   "html": "<pre class=\"code-lecon\"><code>public void Placer(int X, int y)\n{\n    this.X = X;   // attribut = paramètre\n    Y = y;        // pas d'ambiguïté : this est inutile\n}</code></pre><p><code>this</code> veut dire « cet objet-ci ». Il devient nécessaire quand un paramètre porte le même nom qu'un attribut. Sans lui, <code>X = X;</code> recopie le paramètre dans lui-même et l'attribut ne change pas !</p>"
+  },
+  {
+   "titre": "Une méthode qui répond",
+   "html": "<pre class=\"code-lecon\"><code>public bool EstEpuise()\n{\n    return Energie &lt;= 0;\n}\n\npublic string Decrire()\n{\n    return $\"{Nom} ({Energie} %)\";\n}</code></pre><p>Une méthode peut <strong>renvoyer</strong> une valeur avec <code>return</code>. Elle n'a pas besoin de paramètres pour connaître l'énergie : elle est dans l'objet.</p>"
+  },
+  {
+   "titre": "Les règles de l'objet",
+   "html": "<pre class=\"code-lecon\"><code>public void Avancer(int pas)\n{\n    if (Energie &lt; pas) return;   // pas assez : on refuse\n    X += pas;\n    Energie -= pas;\n}</code></pre><p>C'est toute la force de l'objet : la règle « avancer coûte de l'énergie » est écrite <strong>à un seul endroit</strong>. Personne ne peut l'oublier.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "La même méthode, deux robots",
+  "langage": "csharp",
+  "depart": "Robot a = new Robot();\na.Nom = \"R2\";\nRobot b = new Robot();\nb.Nom = \"Bip\";\nb.Y = 2;\na.Avancer(3);\nb.Avancer(5);\na.Descendre(1);\nConsole.WriteLine(a.Decrire());\nConsole.WriteLine(b.Decrire());\n\nclass Robot\n{\n    public string Nom;\n    public int X;\n    public int Y;\n    public int Energie = 100;\n    public void Avancer(int pas)\n    {\n        X += pas;\n        Energie -= pas * 10;\n    }\n    public void Descendre(int pas) { Y += pas; }\n    public string Decrire() { return $\"{Nom} en {X},{Y} : {Energie} %\"; }\n}\n",
+  "etapes": [
+   {
+    "texte": "Le plan : quatre attributs et trois méthodes.",
+    "action": "diagramme",
+    "valeur": true,
+    "pause": 3600
+   },
+   {
+    "texte": "On exécute : chaque robot obéit à ses propres ordres.",
+    "action": "executer",
+    "pause": 5200
+   },
+   {
+    "texte": "On cache le plan et on ralentit.",
+    "action": "diagramme",
+    "valeur": false,
+    "pause": 1200
+   },
+   {
+    "texte": "On s'arrête à l'appel a.Avancer(3).",
+    "action": "pas",
+    "valeur": 5,
+    "pause": 2600,
+    "vitesse": 350
+   },
+   {
+    "texte": "Dans la méthode : this est l'objet #1, entouré en jaune.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600
+   },
+   {
+    "texte": "X puis Energie changent dans cet objet-là.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3600,
+    "vitesse": 1400
+   }
+  ],
+  "objets": true,
+  "arene": {
+   "largeur": 8,
+   "hauteur": 4,
+   "roles": {
+    "Robot": {
+     "icone": "🤖",
+     "nom": "Nom",
+     "vie": "Energie"
+    }
+   },
+   "decor": []
+  }
+ }
+}

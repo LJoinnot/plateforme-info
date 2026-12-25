@@ -1,0 +1,21 @@
+{
+ "titre": "Installer et créer le projet",
+ "sections": [
+  {
+   "titre": "Le Hub, puis l'éditeur",
+   "html": "<p>On installe d'abord <strong>Unity Hub</strong>, un petit programme qui gère les versions et les projets. Dans le Hub, onglet <strong>Installs</strong>, on ajoute l'éditeur.</p><ul><li>Prends une version <strong>LTS</strong> (suivie pendant deux ans), par exemple <strong>Unity 6.3 LTS</strong>.</li><li><strong>Toute l'équipe et l'école prennent exactement la même version</strong> : ouvrir un projet dans une version plus récente le convertit, et le retour en arrière casse souvent tout.</li><li>Coche <strong>Visual Studio</strong> si tu n'as pas encore d'éditeur de code, et <strong>Web Build Support</strong> si ton jeu doit s'ouvrir dans un navigateur.</li></ul><p>La licence <strong>Personal</strong> est gratuite, mais il faut un compte : crée-le avant le premier cours, avec une adresse que tu consultes vraiment, et retiens ton mot de passe.</p>"
+  },
+  {
+   "titre": "L'ordinateur qu'il faut",
+   "html": "<p>Il faut un PC sous Windows 10 ou 11 récent (ou un Mac, ou Linux Ubuntu), au moins <strong>8 Go de mémoire</strong> et beaucoup de place : garde <strong>15 Go libres</strong> pour l'éditeur et ton projet. Un SSD change la vie. Une tablette ou un Chromebook ne suffit pas.</p>"
+  },
+  {
+   "titre": "Créer le projet",
+   "html": "<ol><li>Dans le Hub : <strong>New project</strong>.</li><li>Choisis la version de l'éditeur <strong>en haut</strong> de la fenêtre.</li><li>Choisis le modèle : <strong>Universal 2D</strong> pour la 2D et l'isométrique, <strong>Universal 3D</strong> pour la 3D.</li><li>Donne un nom court, sans accent ni espace : <code>EvasionEcole</code>.</li><li>Range-le sur le disque de l'ordinateur (pas dans un dossier synchronisé avec le cloud, ni directement sur une clé USB : c'est lent et ça abîme le projet).</li></ol>"
+  },
+  {
+   "titre": "Bien ranger dès le premier jour",
+   "html": "<p>Dans la fenêtre <strong>Project</strong>, tout ton travail vit dans <strong>Assets</strong>. Crée ces dossiers :</p><ul><li><code>Scenes</code> : tes salles et ton menu</li><li><code>Scripts</code> : ton C#</li><li><code>Images</code> (ou <code>Modeles</code> en 3D)</li><li><code>Prefabs</code> : tes objets réutilisables</li><li><code>Sons</code></li></ul><p>Déplace et renomme tes fichiers <strong>dans l'éditeur</strong>, jamais dans l'explorateur de fichiers : chaque fichier a un jumeau <code>.meta</code> qui garde ses réglages et ses liens.</p>"
+  }
+ ]
+}

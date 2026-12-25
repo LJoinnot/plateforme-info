@@ -1,0 +1,231 @@
+{
+ "titre": "Le passeport des protocoles",
+ "enonce": "<p>Chaque protocole a un passeport : sa couche, son port, son transport. Remplis-les.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Complète le passeport de chaque protocole.",
+   "colonnes": [
+    "Protocole",
+    "Couche TCP/IP",
+    "Port",
+    "TCP ou UDP"
+   ],
+   "lignes": [
+    [
+     "HTTPS",
+     {
+      "choix": [
+       "Application",
+       "Transport",
+       "Internet",
+       "Accès réseau"
+      ]
+     },
+     null,
+     {
+      "choix": [
+       "TCP",
+       "UDP"
+      ]
+     }
+    ],
+    [
+     "DNS",
+     {
+      "choix": [
+       "Application",
+       "Transport",
+       "Internet",
+       "Accès réseau"
+      ]
+     },
+     null,
+     {
+      "choix": [
+       "TCP",
+       "UDP"
+      ]
+     }
+    ],
+    [
+     "SSH",
+     {
+      "choix": [
+       "Application",
+       "Transport",
+       "Internet",
+       "Accès réseau"
+      ]
+     },
+     null,
+     {
+      "choix": [
+       "TCP",
+       "UDP"
+      ]
+     }
+    ],
+    [
+     "HTTP",
+     {
+      "choix": [
+       "Application",
+       "Transport",
+       "Internet",
+       "Accès réseau"
+      ]
+     },
+     null,
+     {
+      "choix": [
+       "TCP",
+       "UDP"
+      ]
+     }
+    ],
+    [
+     "SMTP",
+     {
+      "choix": [
+       "Application",
+       "Transport",
+       "Internet",
+       "Accès réseau"
+      ]
+     },
+     null,
+     {
+      "choix": [
+       "TCP",
+       "UDP"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "Application",
+     "443",
+     "TCP"
+    ],
+    [
+     null,
+     "Application",
+     "53",
+     "UDP"
+    ],
+    [
+     null,
+     "Application",
+     "22",
+     "TCP"
+    ],
+    [
+     null,
+     "Application",
+     "80",
+     "TCP"
+    ],
+    [
+     null,
+     "Application",
+     [
+      "25",
+      "587"
+     ],
+     "TCP"
+    ]
+   ],
+   "points": 7,
+   "astuce": "Les demandes DNS sont courtes : elles voyagent en UDP."
+  },
+  {
+   "id": "t2",
+   "type": "tableau",
+   "consigne": "À quelle couche OSI travaille chaque équipement ?",
+   "colonnes": [
+    "Équipement",
+    "Couche OSI"
+   ],
+   "lignes": [
+    [
+     "Hub",
+     {
+      "choix": [
+       "1 Physique",
+       "2 Liaison",
+       "3 Réseau"
+      ]
+     }
+    ],
+    [
+     "Switch",
+     {
+      "choix": [
+       "1 Physique",
+       "2 Liaison",
+       "3 Réseau"
+      ]
+     }
+    ],
+    [
+     "Routeur",
+     {
+      "choix": [
+       "1 Physique",
+       "2 Liaison",
+       "3 Réseau"
+      ]
+     }
+    ],
+    [
+     "Carte réseau",
+     {
+      "choix": [
+       "1 Physique",
+       "2 Liaison",
+       "3 Réseau"
+      ]
+     }
+    ],
+    [
+     "Câble",
+     {
+      "choix": [
+       "1 Physique",
+       "2 Liaison",
+       "3 Réseau"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "1 Physique"
+    ],
+    [
+     null,
+     "2 Liaison"
+    ],
+    [
+     null,
+     "3 Réseau"
+    ],
+    [
+     null,
+     "2 Liaison"
+    ],
+    [
+     null,
+     "1 Physique"
+    ]
+   ],
+   "points": 3
+  }
+ ]
+}

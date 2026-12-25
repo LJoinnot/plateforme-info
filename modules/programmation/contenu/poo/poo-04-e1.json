@@ -1,0 +1,166 @@
+{
+ "titre": "Braquage au coffre-fort",
+ "enonce": "<p>Tu joues le gardien, puis le cambrioleur. Le correcteur essaie vraiment de forcer tes classes !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ce coffre est une passoire. Rends l'attribut credits privé, puis écris Deposer(int montant), qui refuse les montants négatifs ou nuls, et GetCredits().",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "refus",
+     "message": "Cambriolage réussi : credits est encore accessible de l'extérieur !",
+     "code": "Coffre c = new Coffre(); c.credits = 999999;",
+     "erreurs": [
+      "CS0122"
+     ]
+    },
+    {
+     "type": "classe",
+     "message": "Il faut credits (privé), Deposer(int) et GetCredits().",
+     "nom": "Coffre",
+     "membres": [
+      {
+       "g": "champ",
+       "nom": "credits",
+       "t": "int",
+       "acces": "private"
+      },
+      {
+       "g": "methode",
+       "nom": "Deposer",
+       "params": [
+        "int"
+       ],
+       "t": "void",
+       "acces": "public"
+      },
+      {
+       "g": "methode",
+       "nom": "GetCredits",
+       "params": [],
+       "t": "int",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Après Deposer(50) et Deposer(-900), il doit rester 550.",
+     "code": "Coffre c = new Coffre(); c.Deposer(50); c.Deposer(-900); Console.WriteLine(c.GetCredits());",
+     "attendu": [
+      "550"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "Coffre c = new Coffre();\nc.Deposer(50);\nConsole.WriteLine(c.GetCredits());\n\nclass Coffre\n{\n    public int credits = 500;\n\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le coffre a maintenant un code secret, reçu par le constructeur Coffre(string code). Ouvrir(string essai) renvoie true si l'essai est bon. Après 3 essais ratés, le coffre se bloque : même le bon code est refusé.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "refus",
+     "message": "Le code secret ne doit pas être lisible de l'extérieur : l'attribut code doit exister et être privé.",
+     "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.code);",
+     "erreurs": [
+      "CS0122"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Un mauvais essai puis le bon code : il faut False, puis True.",
+     "code": "Coffre c = new Coffre(\"1234\"); Console.WriteLine(c.Ouvrir(\"0000\")); Console.WriteLine(c.Ouvrir(\"1234\"));",
+     "attendu": [
+      "False",
+      "True"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Après 3 essais ratés, le coffre doit rester bloqué.",
+     "code": "Coffre c = new Coffre(\"77\"); c.Ouvrir(\"1\"); c.Ouvrir(\"2\"); c.Ouvrir(\"3\"); Console.WriteLine(c.Ouvrir(\"77\"));",
+     "attendu": [
+      "False"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "Coffre c = new Coffre(\"1234\");\nConsole.WriteLine(c.Ouvrir(\"0000\"));\nConsole.WriteLine(c.Ouvrir(\"1234\"));\n\nclass Coffre\n{\n    private string code;\n    private int rates = 0;\n\n}\n",
+   "astuce": "Le constructeur a un paramètre qui porte le même nom que l'attribut : pense à this.",
+   "objets": true
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle visibilité pour chaque élément d'un distributeur de boissons ?",
+   "categories": [
+    "public",
+    "private"
+   ],
+   "elements": [
+    "ChoisirBoisson()",
+    "l'argent dans la caisse",
+    "InsererPiece()",
+    "OuvrirLaTrappe() : méthode d'aide",
+    "le nombre de canettes restantes",
+    "AnnulerAchat()"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Qui a le droit ? Associe.",
+   "gauche": [
+    "public",
+    "private",
+    "protected",
+    "(rien d'écrit)"
+   ],
+   "droite": [
+    "Tout le monde",
+    "Seulement la classe elle-même",
+    "La classe et celles qui en dérivent",
+    "Privé, par défaut, pour un membre de classe"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle instruction du programme principal est refusée ?",
+   "choix": [
+    "c.Monter();",
+    "new Cabine();",
+    "c.niveau = 3;",
+    "Aucune"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>class Cabine\n{\n    int niveau = 0;\n    public void Monter() { niveau++; }\n}\n\nCabine c = new Cabine();</code></pre>"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "titre": "Tout est GameObject",
+ "sections": [
+  {
+   "titre": "Une boîte vide, des composants dedans",
+   "html": "<p>Dans une scène, tout est un <strong>GameObject</strong> : le joueur, un casier, la caméra, un texte. Seul, il ne fait rien. Ce sont ses <strong>composants</strong> qui lui donnent ses pouvoirs.</p><figure class=\"schema-lecon\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Un GameObject est une boîte à composants\"><rect width=\"760\" height=\"250\" rx=\"10\" fill=\"#0b1628\"/><g id=\"objet\"><rect x=\"20\" y=\"40\" width=\"200\" height=\"170\" rx=\"12\" fill=\"#13223e\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"120\" y=\"72\" fill=\"#e2e8f0\" font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">GameObject</text><text x=\"120\" y=\"96\" fill=\"#a5b4fc\" font-size=\"15\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"system-ui, sans-serif\">« Joueur »</text><circle cx=\"120\" cy=\"130\" r=\"14\" fill=\"#fcd9b6\"/><rect x=\"107\" y=\"144\" width=\"26\" height=\"40\" rx=\"6\" fill=\"#38bdf8\" stroke=\"none\" stroke-width=\"2\" /></g><g id=\"c-tr\"><rect x=\"270\" y=\"24\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#94a3b8\" stroke-width=\"2\" /><text x=\"284\" y=\"49\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Transform</text><text x=\"284\" y=\"71\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">où il est, sa taille</text></g><g id=\"c-sr\"><rect x=\"510\" y=\"24\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#facc15\" stroke-width=\"2\" /><text x=\"524\" y=\"49\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Sprite Renderer</text><text x=\"524\" y=\"71\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">à quoi il ressemble</text></g><g id=\"c-co\"><rect x=\"270\" y=\"96\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#4ade80\" stroke-width=\"2\" /><text x=\"284\" y=\"121\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Collider 2D</text><text x=\"284\" y=\"143\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">son corps solide</text></g><g id=\"c-rb\"><rect x=\"510\" y=\"96\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#fb923c\" stroke-width=\"2\" /><text x=\"524\" y=\"121\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Rigidbody 2D</text><text x=\"524\" y=\"143\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">vitesse et gravité</text></g><g id=\"c-sc\"><rect x=\"270\" y=\"168\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#38bdf8\" stroke-width=\"2\" /><text x=\"284\" y=\"193\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Script Joueur</text><text x=\"284\" y=\"215\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">ce qu'il sait faire</text></g><g id=\"c-au\"><rect x=\"510\" y=\"168\" width=\"226\" height=\"60\" rx=\"8\" fill=\"#2d323c\" stroke=\"#f472b6\" stroke-width=\"2\" /><text x=\"524\" y=\"193\" fill=\"#f1f5f9\" font-size=\"15\" font-weight=\"600\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">Audio Source</text><text x=\"524\" y=\"215\" fill=\"#a5b4c8\" font-size=\"13\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui, sans-serif\">ses bruits</text></g></svg>\n</figure><p>Pour en ajouter un : choisis l'objet, puis <strong>Add Component</strong> en bas de l'Inspector.</p>"
+  },
+  {
+   "titre": "Transform : où, dans quel sens, quelle taille",
+   "html": "<p>Tous les objets ont un <strong>Transform</strong> : <strong>Position</strong>, <strong>Rotation</strong> (en degrés) et <strong>Scale</strong> (taille).</p><ul><li>En 2D : x vers la droite, y vers le haut. Le z ne sert presque pas, sauf pour la <strong>caméra, qui reste à z = −10</strong>.</li><li>En 3D : x à droite, y en haut, z devant.</li><li>Un petit engrenage ou trois points sur le Transform : <strong>Reset</strong> remet l'objet en 0, 0, 0.</li></ul>"
+  },
+  {
+   "titre": "Parents et enfants",
+   "html": "<p>Glisse un objet sur un autre dans la Hierarchy : il devient son <strong>enfant</strong>. L'enfant suit son parent partout. La position d'un enfant se lit <strong>par rapport au parent</strong>.</p><ul><li>Le chapeau suit l'élève, la caméra suit la tête du joueur (3D).</li><li>Un objet vide « Casiers » sert de dossier pour ranger vingt casiers.</li></ul>"
+  },
+  {
+   "titre": "Le prefab : un moule à objets",
+   "html": "<p>Tu veux trente chaises ? Fabrique-en <strong>une</strong>, puis glisse-la de la Hierarchy vers le dossier <code>Prefabs</code> : c'est devenu un <strong>prefab</strong>, un modèle. Glisse-le ensuite dans la scène autant de fois que tu veux.</p><p>Tu modifies le prefab, et <strong>toutes les chaises changent</strong>. Dans la Hierarchy, les objets nés d'un prefab ont un nom bleu.</p>"
+  },
+  {
+   "titre": "Le tag : une étiquette pour les scripts",
+   "html": "<p>Le <strong>tag</strong> aide un script à reconnaître un objet : « est-ce le joueur qui me touche ? ». Donne toujours le tag <strong>Player</strong> à ton personnage. Tu peux créer les tiens avec <strong>Add Tag…</strong>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "scene",
+  "titre": "Monter un bout de couloir",
+  "vue": "2d",
+  "depart": {
+   "objets": [
+    {
+     "id": "cam",
+     "nom": "Main Camera",
+     "tag": "MainCamera",
+     "pos": [
+      0,
+      0,
+      -10
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      1,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "Camera",
+       "taille": 4
+      }
+     ],
+     "fixe": true
+    },
+    {
+     "id": "sol",
+     "nom": "Sol",
+     "tag": "Untagged",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "ech": [
+      14,
+      1,
+      1
+     ],
+     "comps": [
+      {
+       "t": "SpriteRenderer",
+       "sprite": "sol",
+       "couleur": "#64748b",
+       "ordre": -10
+      },
+      {
+       "t": "BoxCollider2D"
+      }
+     ],
+     "fixe": true
+    }
+   ],
+   "scripts": {},
+   "scenes": []
+  },
+  "etapes": [
+   {
+    "texte": "Une scène avec un sol et une caméra (le grand cadre).",
+    "pause": 3000
+   },
+   {
+    "texte": "+ Créer un objet : un casier. Il apparaît aussi dans la Hierarchy.",
+    "action": "creer",
+    "modele": "casier",
+    "id": "c1",
+    "nom": "Casier",
+    "pos": [
+     -3,
+     1,
+     0
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Dans l'Inspector, Scale Y = 2 : le casier grandit.",
+    "action": "regler",
+    "id": "c1",
+    "comp": "objet",
+    "cle": "ech",
+    "val": [
+     2,
+     2,
+     1
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Un élève.",
+    "action": "creer",
+    "modele": "eleve",
+    "id": "j",
+    "nom": "Joueur",
+    "pos": [
+     0,
+     0.5,
+     0
+    ],
+    "pause": 2600
+   },
+   {
+    "texte": "Add Component : Box Collider 2D, son corps solide (contour vert).",
+    "action": "composant",
+    "id": "j",
+    "comp": "BoxCollider2D",
+    "pause": 3400
+   },
+   {
+    "texte": "Add Component : Rigidbody 2D. Il aura une vitesse et un poids.",
+    "action": "composant",
+    "id": "j",
+    "comp": "Rigidbody2D",
+    "pause": 3200
+   },
+   {
+    "texte": "▶ Play : l'élève reste posé, car le sol a lui aussi un collider.",
+    "action": "jouer",
+    "pause": 3000
+   },
+   {
+    "texte": "■ Stop.",
+    "action": "arreter",
+    "pause": 1500
+   }
+  ]
+ }
+}

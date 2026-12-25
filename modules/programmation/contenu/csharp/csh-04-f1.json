@@ -1,0 +1,67 @@
+{
+ "titre": "Formatif : le sas de sécurité",
+ "enonce": "<p>Conditions simples, combinées et switch.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande l'âge (entier), puis le badge (« oui » ou « non »). On passe si on a au moins 16 ans ET un badge. Affiche « Accès autorisé » ou « Accès refusé ».",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande le niveau d'oxygène (entier, en %). Moins de 16 : « Critique » ; de 16 à 19 : « Faible » ; de 20 à 22 : « Normal » ; plus de 22 : « Trop élevé ».",
+   "langage": "csharp",
+   "points": 4,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "x vaut 20. Que s'affiche-t-il ?",
+   "choix": [
+    "B",
+    "A puis B",
+    "C",
+    "A"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>if (x &gt; 10) Console.WriteLine(\"A\");\nelse if (x &gt; 15) Console.WriteLine(\"B\");\nelse Console.WriteLine(\"C\");</code></pre>",
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Que manque-t-il ?",
+   "choix": [
+    "break;",
+    "default:",
+    "else",
+    "Rien"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>switch (n)\n{\n    case 1:\n        Console.WriteLine(\"un\");\n    case 2:\n        Console.WriteLine(\"deux\");\n        break;\n}</code></pre>",
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "if ou switch : quel est le meilleur choix ?",
+   "categories": [
+    "switch",
+    "if"
+   ],
+   "elements": [
+    "Un menu avec 5 choix numérotés",
+    "Une note entre 10 et 14",
+    "Le jour de la semaine en texte",
+    "Deux variables à tester ensemble"
+   ],
+   "points": 2
+  }
+ ]
+}

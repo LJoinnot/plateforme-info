@@ -1,0 +1,45 @@
+{
+ "titre": "Formatif bonus : la fanfare",
+ "enonce": "<p>Pour aller plus loin : un même appel, des réponses différentes.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la classe abstraite Instrument avec la méthode abstraite Jouer() (string), puis Tambour (« Boum ») et Flute (« Fuiii »). Écris Fanfare : Ajouter(Instrument i) et Concert(), qui renvoie tous les sons dans l'ordre, séparés par un espace.",
+   "langage": "csharp",
+   "points": 5,
+   "depart": "// Écris les quatre classes ici\n",
+   "objets": true
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi une classe abstraite ne s'instancie-t-elle pas ?",
+   "choix": [
+    "Elle est privée",
+    "Elle est incomplète : ses classes dérivées la terminent",
+    "Elle n'a pas de nom",
+    "Elle est static"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe.",
+   "gauche": [
+    "virtual",
+    "override",
+    "interface"
+   ],
+   "droite": [
+    "Autorise le remplacement",
+    "Remplace la version de la base",
+    "Liste de méthodes promises"
+   ],
+   "points": 2
+  }
+ ]
+}

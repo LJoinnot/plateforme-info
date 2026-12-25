@@ -1,0 +1,65 @@
+{
+ "titre": "Des objets qui collaborent",
+ "sections": [
+  {
+   "titre": "Un objet dans un objet",
+   "html": "<pre class=\"code-lecon\"><code>class Moteur\n{\n    public int Puissance { get; }\n    public Moteur(int p) { Puissance = p; }\n}\n\nclass Vaisseau\n{\n    private Moteur moteur;          // un vaisseau A UN moteur\n    public Vaisseau(Moteur m) { moteur = m; }\n    public int Vitesse() { return moteur.Puissance * 10; }\n}\n\nVaisseau v = new Vaisseau(new Moteur(50));</code></pre><p>C'est la <strong>composition</strong> : la relation « a un » ou « a des ». Chaque classe reste petite et fait bien une seule chose. Le vaisseau <strong>demande</strong> au moteur ; il n'a pas besoin de savoir comment il marche.</p>"
+  },
+  {
+   "titre": "Un objet en paramètre",
+   "html": "<pre class=\"code-lecon\"><code>public void Attaquer(Robot cible)\n{\n    cible.Subir(Force);\n}\n\na.Attaquer(b);</code></pre><p>Dans la méthode, <code>this</code> est l'attaquant et <code>cible</code> la victime. Comme on reçoit une <strong>référence</strong>, c'est le vrai robot b qui perd de la vie, pas une copie.</p>"
+  },
+  {
+   "titre": "null : personne au bout du fil",
+   "html": "<pre class=\"code-lecon\"><code>Vaisseau v = flotte.Trouver(\"Zeta\");\nif (v == null)\n{\n    Console.WriteLine(\"Introuvable\");\n}\nelse\n{\n    Console.WriteLine(v.Nom);\n}</code></pre><p><code>null</code> veut dire « aucun objet ». Lire un attribut de <code>null</code> arrête le programme : <strong>NullReferenceException</strong>, l'erreur la plus fréquente de tout le C#. Réflexe : vérifier avant d'utiliser.</p>"
+  },
+  {
+   "titre": "Dictionary : retrouver par une clé",
+   "html": "<pre class=\"code-lecon\"><code>Dictionary&lt;string, int&gt; stock = new Dictionary&lt;string, int&gt;();\nstock[\"fer\"] = 12;\nstock[\"fer\"] += 3;\n\nif (stock.ContainsKey(\"fer\"))\n    Console.WriteLine(stock[\"fer\"]);   // 15\n\nforeach (KeyValuePair&lt;string, int&gt; p in stock)\n    Console.WriteLine($\"{p.Key} : {p.Value}\");</code></pre><p>Une liste retrouve par <strong>position</strong>, un dictionnaire par <strong>clé</strong> : un nom, un code, un matricule. Lire une clé absente lance <code>KeyNotFoundException</code>.</p>"
+  },
+  {
+   "titre": "Qui est responsable ?",
+   "html": "<p>Donne chaque action à l'objet qui possède les données nécessaires : c'est le compte qui vérifie son solde, pas le client. Si une classe fait tout, découpe-la.</p><div class='uml-lecon'><div class='uml'><div class='uml-nom'><b>Vaisseau</b></div><ul class='uml-etage'><li class='private'><i>−</i> nom : string</li></ul><ul class='uml-etage'><li class='public'><i>+</i> Vitesse() : int</li></ul><ul class='uml-liens'><li>◇ un Moteur</li><li>◇ plusieurs Passager</li></ul></div><div class='uml'><div class='uml-nom'><b>Moteur</b></div><ul class='uml-etage'><li class='public'><i>+</i> Puissance : int</li></ul></div><div class='uml'><div class='uml-nom'><b>Passager</b></div><ul class='uml-etage'><li class='public'><i>+</i> Nom : string</li></ul></div></div>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Attaque dans la mémoire",
+  "langage": "csharp",
+  "depart": "Robot a = new Robot(\"Zed\", 30);\nRobot b = new Robot(\"Bip\", 10);\na.Attaquer(b);\nConsole.WriteLine($\"{b.Nom} : {b.Vie}\");\n\nclass Robot\n{\n    public string Nom;\n    public int Force;\n    public int Vie = 100;\n    public Robot(string nom, int force) { Nom = nom; Force = force; }\n    public void Attaquer(Robot cible)\n    {\n        cible.Subir(Force);\n    }\n    public void Subir(int degats)\n    {\n        Vie -= degats;\n    }\n}\n",
+  "etapes": [
+   {
+    "texte": "Deux robots en mémoire.",
+    "action": "pas",
+    "valeur": 6,
+    "pause": 2800,
+    "vitesse": 400
+   },
+   {
+    "texte": "Zed attaque : this est #1, cible est #2.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3600,
+    "vitesse": 1000
+   },
+   {
+    "texte": "cible.Subir(…) : maintenant, this devient #2 !",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3800
+   },
+   {
+    "texte": "C'est la vie de Bip qui baisse.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   },
+   {
+    "texte": "On revient au programme principal.",
+    "action": "executer",
+    "pause": 3000
+   }
+  ],
+  "objets": true
+ }
+}

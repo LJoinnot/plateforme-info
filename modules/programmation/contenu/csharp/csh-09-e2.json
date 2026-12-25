@@ -1,0 +1,307 @@
+{
+ "titre": "Trier et explorer des grilles",
+ "enonce": "<p>Deux boucles, un échange, et des tableaux int[,] en paramètre.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris EstTrie(int[] t) qui renvoie true si les cases sont dans l'ordre croissant (deux cases égales sont permises).",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "EstTrie se trompe sur un des tableaux testés.",
+     "nom": "EstTrie",
+     "params": [
+      "int[]"
+     ],
+     "retour": "bool",
+     "appels": [
+      {
+       "args": [
+        [
+         1,
+         2,
+         2,
+         9
+        ]
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        [
+         1,
+         3,
+         2
+        ]
+       ],
+       "retour": false
+      },
+      {
+       "args": [
+        [
+         5
+        ]
+       ],
+       "retour": true
+      },
+      {
+       "args": [
+        [
+         9,
+         1
+        ]
+       ],
+       "retour": false
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Compare chaque case avec la suivante, et arrête-toi à Length - 1."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Complète le tri par sélection : il manque l'échange des deux cases.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Après Trier(t), le tableau doit être dans l'ordre croissant.",
+     "nom": "Trier",
+     "params": [
+      "int[]"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        [
+         8,
+         3,
+         5,
+         1
+        ]
+       ],
+       "apres": {
+        "0": [
+         1,
+         3,
+         5,
+         8
+        ]
+       }
+      },
+      {
+       "args": [
+        [
+         2,
+         2,
+         1
+        ]
+       ],
+       "apres": {
+        "0": [
+         1,
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "args": [
+        [
+         -1,
+         7,
+         -9,
+         0,
+         4
+        ]
+       ],
+       "apres": {
+        "0": [
+         -9,
+         -1,
+         0,
+         4,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Sans Array.Sort : écris l'échange toi-même.",
+     "contient": "appel:Array.Sort",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "static void Trier(int[] t)\n{\n    for (int i = 0; i < t.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < t.Length; j++)\n        {\n            if (t[j] < t[min]) min = j;\n        }\n        // échange t[i] et t[min] ici\n    }\n}\n\nint[] essai = { 8, 3, 5, 1 };\nTrier(essai);\nConsole.WriteLine(string.Join(\" \", essai));\n",
+   "astuce": "Trois lignes, avec une variable temp."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Compter(char[,] carte, char signe) qui renvoie combien de fois le signe apparaît dans la grille.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Compter ne trouve pas le bon nombre.",
+     "nom": "Compter",
+     "params": [
+      "char[,]",
+      "char"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          "#",
+          ".",
+          "#"
+         ],
+         [
+          ".",
+          "#",
+          "."
+         ]
+        ],
+        "#"
+       ],
+       "retour": 3
+      },
+      {
+       "args": [
+        [
+         [
+          "a",
+          "b"
+         ],
+         [
+          "c",
+          "d"
+         ],
+         [
+          "a",
+          "a"
+         ]
+        ],
+        "a"
+       ],
+       "retour": 3
+      },
+      {
+       "args": [
+        [
+         [
+          ".",
+          "."
+         ]
+        ],
+        "#"
+       ],
+       "retour": 0
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n"
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Écris SommeLigne(int[,] t, int ligne) qui renvoie la somme d'une seule ligne.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "SommeLigne doit additionner uniquement la ligne demandée.",
+     "nom": "SommeLigne",
+     "params": [
+      "int[,]",
+      "int"
+     ],
+     "retour": "int",
+     "appels": [
+      {
+       "args": [
+        [
+         [
+          1,
+          2,
+          3
+         ],
+         [
+          4,
+          5,
+          6
+         ]
+        ],
+        0
+       ],
+       "retour": 6
+      },
+      {
+       "args": [
+        [
+         [
+          1,
+          2,
+          3
+         ],
+         [
+          4,
+          5,
+          6
+         ]
+        ],
+        1
+       ],
+       "retour": 15
+      },
+      {
+       "args": [
+        [
+         [
+          7
+         ],
+         [
+          8
+         ],
+         [
+          9
+         ]
+        ],
+        2
+       ],
+       "retour": 9
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Une seule boucle suffit.",
+     "contient": "boucle-imbriquee",
+     "min": 0,
+     "max": 0,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "La ligne ne change pas : seule la colonne avance."
+  }
+ ]
+}

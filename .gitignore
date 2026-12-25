@@ -5,4 +5,7 @@ tests/navigateur/captures-*
 apps-script/html-css/WebExercices.gs
 apps-script/theorie/TheorieExercices.gs
 tests/.solutions-programmes.json
+tests/.solutions-csharp.json
 tests/.solutions-reseaux.json
+tests/.solutions-scenes.json
+tests/.solutions-poo.json

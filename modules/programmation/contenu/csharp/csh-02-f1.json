@@ -1,0 +1,64 @@
+{
+ "titre": "Formatif : la soute du cargo",
+ "enonce": "<p>Types, calculs et affichage.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "La soute reçoit 157 caisses. Un chariot en porte 12. Calcule dans pleins le nombre de chariots pleins et dans restantes les caisses qui restent (deux int).",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "int caisses = 157;\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Affiche la consommation moyenne (carburant ÷ jours) avec 1 décimale, sous la forme « Moyenne : …,… litres par jour ». Ne change pas les deux premières lignes.",
+   "langage": "csharp",
+   "points": 2,
+   "depart": "int carburant = 350;\nint jours = 6;\n"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle erreur le compilateur signale-t-il ?",
+   "choix": [
+    "Conversion impossible : 7.5 est un double",
+    "Il manque un point-virgule",
+    "score est mal écrit",
+    "Aucune erreur"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int score = 7.5;</code></pre>",
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut x à la fin ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int x = 10;\nx += 2;\nx = x * 2;\nx--;</code></pre>"
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque valeur à son type.",
+   "gauche": [
+    "'Z'",
+    "\"Z\"",
+    "26",
+    "2.6",
+    "true"
+   ],
+   "droite": [
+    "char",
+    "string",
+    "int",
+    "double",
+    "bool"
+   ],
+   "points": 2
+  }
+ ]
+}

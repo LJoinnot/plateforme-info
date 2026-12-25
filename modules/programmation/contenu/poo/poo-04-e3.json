@@ -1,0 +1,117 @@
+{
+ "titre": "L'arène : le champ de force",
+ "enonce": "<p>Cette fois, c'est la classe elle-même qui empêche les accidents.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le pilote est imprudent : son programme envoie le robot hors de l'arène (8 colonnes, 5 lignes). Sans toucher au programme principal, écris les set de X (de 0 à 7) et de Y (de 0 à 4) pour que le robot s'arrête au bord.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "X doit rester entre 0 et 7, Y entre 0 et 4.",
+     "code": "Robot r = new Robot(); r.X = 50; r.Y = 50; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = -3; r.Y = -3; Console.WriteLine($\"{r.X} {r.Y}\"); r.X = 5; r.Y = 2; Console.WriteLine($\"{r.X} {r.Y}\");",
+     "attendu": [
+      "7 4",
+      "0 0",
+      "5 2"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Robot r = new Robot();\nr.X += 20;\nr.Y += 20;\nr.X -= 50;\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    private int x;\n    private int y;\n\n    public int X\n    {\n        get { return x; }\n        set { x = value; }\n    }\n\n    public int Y\n    {\n        get { return y; }\n        set { y = value; }\n    }\n}\n",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 5,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 7,
+      "y": 2,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 4,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 0,
+      "y": 4,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Duel ! Complète Subir(int degats) : l'énergie baisse, mais jamais sous 0. Change aussi Energie pour que seule la classe puisse la modifier. Le perdant explose dans l'arène.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Un robot commence à 75 : Subir(30) puis Subir(90) doit donner 45, puis 0.",
+     "code": "Robot r = new Robot(\"A\", 0); r.Subir(30); Console.WriteLine(r.Energie); r.Subir(90); Console.WriteLine(r.Energie);",
+     "attendu": [
+      "45",
+      "0"
+     ]
+    },
+    {
+     "type": "classe",
+     "message": "Energie doit être une propriété avec private set.",
+     "nom": "Robot",
+     "membres": [
+      {
+       "g": "propriete",
+       "nom": "Energie",
+       "t": "int",
+       "ecriture": "private"
+      }
+     ]
+    },
+    {
+     "type": "sortie",
+     "message": "Le duel n'a pas la bonne fin.",
+     "attendu": [
+      "Bip gagne avec 25 %"
+     ],
+     "contient": true
+    }
+   ],
+   "points": 3,
+   "depart": "Robot a = new Robot(\"Zed\", 2);\nRobot b = new Robot(\"Bip\", 5);\nfor (int tour = 1; tour <= 10 && a.Energie > 0 && b.Energie > 0; tour++)\n{\n    a.Subir(35);\n    if (a.Energie > 0) b.Subir(25);\n    Console.WriteLine($\"Zed {a.Energie} % - Bip {b.Energie} %\");\n}\nConsole.WriteLine($\"Bip gagne avec {b.Energie} %\");\n\nclass Robot\n{\n    public string Nom { get; }\n    public int X { get; }\n    public int Y { get; } = 1;\n    public int Energie { get; set; } = 75;\n\n    public Robot(string nom, int x)\n    {\n        Nom = nom;\n        X = x;\n    }\n\n    public void Subir(int degats)\n    {\n        // à toi\n    }\n}\n",
+   "astuce": "Math.Max(0, Energie - degats) garde le plus grand des deux.",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 3,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "titre": "Écrire des procédures",
+ "enonce": "<p>Le nom, les paramètres et leur ordre doivent être exactement ceux demandés : le correcteur appelle ta méthode lui-même.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris une procédure Decollage, sans paramètre, qui affiche « 3 », « 2 », « 1 », « Partez ! » (un par ligne). Appelle-la ensuite deux fois.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Decollage() doit afficher 3, 2, 1, Partez !",
+     "nom": "Decollage",
+     "params": [],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [],
+       "sortie": [
+        "3",
+        "2",
+        "1",
+        "Partez !"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Appelle Decollage deux fois.",
+     "contient": "appel:Decollage",
+     "min": 2
+    }
+   ],
+   "points": 2,
+   "depart": "static void Decollage()\n{\n    // affiche 3, 2, 1, Partez !\n}\n\n// appelle la procédure deux fois\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris une procédure Saluer(string nom) qui affiche « Bonjour, <nom> ! », puis salue Lina et Noah.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Saluer(\"Inès\") doit afficher « Bonjour, Inès ! ».",
+     "nom": "Saluer",
+     "params": [
+      "string"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        "Inès"
+       ],
+       "sortie": [
+        "Bonjour, Inès !"
+       ]
+      },
+      {
+       "args": [
+        "Sam"
+       ],
+       "sortie": [
+        "Bonjour, Sam !"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "sortie",
+     "message": "Le programme doit saluer Lina, puis Noah.",
+     "attendu": [
+      "Bonjour, Lina !",
+      "Bonjour, Noah !"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "static void Saluer(string nom) { … }"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Ligne(char signe, int longueur) qui affiche une ligne avec « longueur » fois le signe, puis passe à la ligne.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "fonction",
+     "message": "Ligne('=', 5) doit afficher =====",
+     "nom": "Ligne",
+     "params": [
+      "char",
+      "int"
+     ],
+     "retour": "void",
+     "appels": [
+      {
+       "args": [
+        "=",
+        5
+       ],
+       "sortie": [
+        "====="
+       ]
+      },
+      {
+       "args": [
+        "-",
+        3
+       ],
+       "sortie": [
+        "---"
+       ]
+      },
+      {
+       "args": [
+        "*",
+        1
+       ],
+       "sortie": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "points": 1,
+   "depart": "// Écris ton programme ici\n",
+   "astuce": "Une boucle avec Console.Write, puis Console.WriteLine()."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Dans static void Saluer(string nom), associe.",
+   "gauche": [
+    "void",
+    "Saluer",
+    "string",
+    "nom"
+   ],
+   "droite": [
+    "Ne renvoie rien",
+    "Le nom de la méthode",
+    "Le type du paramètre",
+    "Le nom du paramètre"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que s'affiche-t-il ?",
+   "choix": [
+    "5",
+    "6",
+    "0",
+    "Une erreur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "La méthode reçoit une copie.",
+   "html": "<pre class=\"code-lecon\"><code>static void PlusUn(int n)\n{\n    n = n + 1;\n}\n\nint x = 5;\nPlusUn(x);\nConsole.WriteLine(x);</code></pre>"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "titre": "Le plan des VLAN",
+ "enonce": "<p>Avant de configurer, l'administrateur prépare son plan. À toi !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Le VLAN n correspond au réseau 192.168.n.0/24 et le routeur a l'adresse .1 dans chaque VLAN. Complète le plan.",
+   "colonnes": [
+    "Service",
+    "VLAN",
+    "Adresse du réseau",
+    "Passerelle",
+    "Étendue DHCP (première)"
+   ],
+   "lignes": [
+    [
+     "Élèves",
+     "10",
+     null,
+     null,
+     "192.168.10.100"
+    ],
+    [
+     "Professeurs",
+     "20",
+     null,
+     null,
+     "192.168.20.100"
+    ],
+    [
+     "Administration",
+     "30",
+     null,
+     null,
+     null
+    ],
+    [
+     "Invités",
+     null,
+     "192.168.99.0",
+     null,
+     "192.168.99.100"
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     null,
+     "192.168.10.0",
+     "192.168.10.1",
+     null
+    ],
+    [
+     null,
+     null,
+     "192.168.20.0",
+     "192.168.20.1",
+     null
+    ],
+    [
+     null,
+     null,
+     "192.168.30.0",
+     "192.168.30.1",
+     "192.168.30.100"
+    ],
+    [
+     null,
+     "99",
+     null,
+     "192.168.99.1",
+     null
+    ]
+   ],
+   "points": 5
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le PC de l'accueil est sur un port du VLAN 30 mais il a l'adresse 192.168.10.50. Que se passe-t-il ?",
+   "choix": [
+    "Il ne joint personne : son adresse n'est pas celle du réseau du VLAN 30",
+    "Il joint les élèves",
+    "Tout fonctionne"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

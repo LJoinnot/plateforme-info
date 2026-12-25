@@ -1,0 +1,186 @@
+{
+ "titre": "Le tamagotchi de la station",
+ "enonce": "<p>Un petit alien vit dans ta console. À toi de lui apprendre à manger, dormir et répondre.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris la méthode publique Manger() : elle ajoute 10 à l'attribut Energie.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il manque la méthode publique Manger(), sans paramètre.",
+     "nom": "Alien",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Manger",
+       "params": [],
+       "t": "void",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Après deux repas, l'énergie doit passer de 50 à 70.",
+     "code": "Alien a = new Alien(); a.Manger(); a.Manger(); Console.WriteLine(a.Energie);",
+     "attendu": [
+      "70"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Alien z = new Alien();\nz.Nom = \"Zog\";\nz.Manger();\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public string Nom;\n    public int Energie = 50;\n\n    // la méthode Manger ici\n}\n",
+   "astuce": "public void Manger() { … } : pas de static.",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris Jouer(int minutes) : chaque minute coûte 2 points d'énergie. Si l'énergie ne suffit pas, l'alien refuse : il affiche « Trop fatigué ! » et rien ne change.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Avec 50 d'énergie, 20 minutes de jeu doivent laisser 10.",
+     "code": "Alien a = new Alien(); a.Jouer(20); Console.WriteLine(a.Energie);",
+     "attendu": [
+      "10"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "30 minutes coûtent 60 : l'alien doit refuser et garder 50.",
+     "code": "Alien a = new Alien(); a.Jouer(30); Console.WriteLine(a.Energie);",
+     "attendu": [
+      "Trop fatigué !",
+      "50"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "25 minutes coûtent exactement 50 : c'est encore possible.",
+     "code": "Alien a = new Alien(); a.Jouer(25); Console.WriteLine(a.Energie);",
+     "attendu": [
+      "0"
+     ]
+    }
+   ],
+   "points": 3,
+   "depart": "Alien z = new Alien();\nz.Jouer(10);\nConsole.WriteLine(z.Energie);\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Jouer ici\n}\n",
+   "astuce": "Calcule d'abord le coût, compare-le à Energie, puis retire-le.",
+   "objets": true
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Écris Humeur(), qui RENVOIE « heureux » à partir de 60 d'énergie, « grognon » de 20 à 59, et « endormi » en dessous.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Humeur() doit renvoyer un string.",
+     "nom": "Alien",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Humeur",
+       "params": [],
+       "t": "string",
+       "acces": "public"
+      }
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec 60 d'énergie, il faut « heureux ».",
+     "code": "Alien a = new Alien(); a.Energie = 60; Console.WriteLine(a.Humeur());",
+     "attendu": [
+      "heureux"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec 59 d'énergie, il faut « grognon ».",
+     "code": "Alien a = new Alien(); a.Energie = 59; Console.WriteLine(a.Humeur());",
+     "attendu": [
+      "grognon"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec 20 d'énergie, il faut « grognon ».",
+     "code": "Alien a = new Alien(); a.Energie = 20; Console.WriteLine(a.Humeur());",
+     "attendu": [
+      "grognon"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Avec 5 d'énergie, il faut « endormi ».",
+     "code": "Alien a = new Alien(); a.Energie = 5; Console.WriteLine(a.Humeur());",
+     "attendu": [
+      "endormi"
+     ]
+    }
+   ],
+   "points": 5,
+   "depart": "Alien z = new Alien();\nConsole.WriteLine(z.Humeur());\n\nclass Alien\n{\n    public int Energie = 50;\n\n    // la méthode Humeur ici\n}\n",
+   "objets": true
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Bogue ! Renommer(\"Zog\") ne change rien. Trouve pourquoi et répare la méthode SANS renommer son paramètre.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "test",
+     "message": "Après Renommer(\"Zog\"), le nom doit être Zog.",
+     "code": "Alien a = new Alien(); a.Renommer(\"Zog\"); Console.WriteLine(a.Nom);",
+     "attendu": [
+      "Zog"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Garde le paramètre Nom et utilise this.",
+     "contient": "this",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "Alien z = new Alien();\nz.Renommer(\"Zog\");\nConsole.WriteLine(z.Nom);\n\nclass Alien\n{\n    public string Nom = \"sans nom\";\n\n    public void Renommer(string Nom)\n    {\n        Nom = Nom;\n    }\n}\n",
+   "astuce": "Deux « Nom » se battent : le paramètre gagne. Comment dire « celui de l'objet » ?",
+   "objets": true
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Attribut ou méthode ? Associe chaque écriture à ce qu'elle fait.",
+   "gauche": [
+    "z.Energie",
+    "z.Manger();",
+    "string h = z.Humeur();",
+    "this.Energie"
+   ],
+   "droite": [
+    "Lit un attribut",
+    "Demande une action",
+    "Pose une question et garde la réponse",
+    "L'énergie de l'objet lui-même"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  }
+ ]
+}

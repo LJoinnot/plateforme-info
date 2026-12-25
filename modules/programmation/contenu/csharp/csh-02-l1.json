@@ -1,0 +1,61 @@
+{
+ "titre": "Des variables avec un type",
+ "sections": [
+  {
+   "titre": "Déclarer une variable",
+   "html": "<p>En C#, une variable a un <strong>type</strong> choisi à sa création, et il ne change plus jamais :</p><pre class=\"code-lecon\"><code>int vies = 3;\ndouble vitesse = 7.8;\nstring pilote = \"Lina\";\nbool pret = true;\nchar secteur = 'B';</code></pre><p>On écrit le type <strong>une seule fois</strong>. Ensuite, on utilise juste le nom : <code>vies = 2;</code></p>"
+  },
+  {
+   "titre": "Les types de base",
+   "html": "<table><tr><th>Type</th><th>Contient</th><th>Exemple</th></tr><tr><td><code>int</code></td><td>un nombre entier (jusqu'à environ 2 milliards)</td><td><code>42</code></td></tr><tr><td><code>double</code></td><td>un nombre à virgule</td><td><code>3.14</code></td></tr><tr><td><code>decimal</code></td><td>un montant d'argent exact</td><td><code>19.99m</code></td></tr><tr><td><code>string</code></td><td>un texte, entre guillemets</td><td><code>\"Mars\"</code></td></tr><tr><td><code>char</code></td><td>UN caractère, entre apostrophes</td><td><code>'M'</code></td></tr><tr><td><code>bool</code></td><td>vrai ou faux</td><td><code>true</code></td></tr></table><p>Dans le <strong>code</strong>, on écrit les nombres avec un <strong>point</strong> : <code>7.8</code>. À l'<strong>écran</strong>, sur un PC en français, on verra <strong>7,8</strong>.</p>"
+  },
+  {
+   "titre": "Calculer",
+   "html": "<table><tr><th>Écriture</th><th>Résultat</th></tr><tr><td><code>7 + 2 * 3</code></td><td>13 (× et ÷ d'abord)</td></tr><tr><td><code>7 / 2</code></td><td><strong>3</strong> : entier ÷ entier = entier !</td></tr><tr><td><code>7 / 2.0</code></td><td>3,5</td></tr><tr><td><code>7 % 2</code></td><td>1 : le reste de la division</td></tr><tr><td><code>Math.Pow(2, 3)</code></td><td>8 (puissance)</td></tr><tr><td><code>Math.Sqrt(49)</code></td><td>7 (racine carrée)</td></tr></table><p>Raccourcis : <code>score += 10;</code> ajoute 10, <code>vies--;</code> enlève 1, <code>tour++;</code> ajoute 1.</p>"
+  },
+  {
+   "titre": "Mélanger texte et variables",
+   "html": "<pre class=\"code-lecon\"><code>string planete = \"Mars\";\nint distance = 225;\nConsole.WriteLine($\"{planete} est à {distance} millions de km.\");\nConsole.WriteLine(planete + \" : \" + distance);</code></pre><p>Le <strong>$</strong> devant le guillemet permet de glisser des variables ou des calculs entre <code>{ }</code>. Pour choisir le nombre de décimales : <code>$\"{prix:F2}\"</code> affiche 2 chiffres après la virgule.</p>"
+  },
+  {
+   "titre": "Convertir entre nombres",
+   "html": "<ul><li><code>double d = 5;</code> : un entier entre sans problème dans un double.</li><li><code>int n = 3.9;</code> : <strong>erreur CS0266</strong>, on perdrait les décimales.</li><li><code>int n = (int)3.9;</code> : le <strong>cast</strong> dit « je suis d'accord ». Il <strong>coupe</strong> (3), il n'arrondit pas.</li><li><code>Math.Round(3.9)</code> arrondit (4).</li></ul>"
+  },
+  {
+   "titre": "Constantes et bons noms",
+   "html": "<pre class=\"code-lecon\"><code>const double Gravite = 9.81;\nint nombreDeVies = 3;</code></pre><p>Une <strong>constante</strong> (<code>const</code>) ne peut plus changer. Un bon nom dit ce que contient la variable. En C#, on écrit <code>nombreDeVies</code> : première lettre en minuscule, puis une majuscule à chaque nouveau mot.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le tableau de bord, pas à pas",
+  "langage": "csharp",
+  "depart": "int vies = 3;\nint score = 0;\nscore = score + 50;\nvies--;\ndouble moyenne = score / 4.0;\nConsole.WriteLine($\"Vies : {vies}, score : {score}\");\nConsole.WriteLine($\"Moyenne : {moyenne}\");\n",
+  "etapes": [
+   {
+    "texte": "👣 Pas à pas : la ligne jaune est celle qui VA être exécutée.",
+    "action": "pas",
+    "valeur": 0,
+    "pause": 3000
+   },
+   {
+    "texte": "Les variables apparaissent, puis changent. Regarde vies et score.",
+    "action": "pas",
+    "valeur": 4,
+    "pause": 2600
+   },
+   {
+    "texte": "50 / 4.0 donne 12,5, car 4.0 est un nombre à virgule.",
+    "action": "pas",
+    "valeur": 1,
+    "pause": 3000
+   },
+   {
+    "texte": "Les deux dernières lignes affichent le résultat.",
+    "action": "pas",
+    "valeur": 2,
+    "pause": 3200
+   }
+  ]
+ }
+}

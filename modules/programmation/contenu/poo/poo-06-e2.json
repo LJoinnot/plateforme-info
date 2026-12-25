@@ -1,0 +1,150 @@
+{
+ "titre": "Le feu du spatioport",
+ "enonce": "<p>Des états bien nommés valent mieux que des codes secrets.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Déclare l'énumération Couleur avec Vert, Orange et Rouge. Écris ensuite la classe Feu : sa propriété Couleur commence à Rouge ; Suivant() passe de Rouge à Vert, de Vert à Orange, d'Orange à Rouge.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "classe",
+     "message": "Il faut une enum Couleur avec Vert, Orange et Rouge.",
+     "nom": "Couleur",
+     "genre": "enum",
+     "valeurs": [
+      "Vert",
+      "Orange",
+      "Rouge"
+     ]
+    },
+    {
+     "type": "test",
+     "message": "Le feu doit passer par Rouge, Vert, Orange, puis recommencer.",
+     "code": "Feu f = new Feu(); for (int i = 0; i < 5; i++) { Console.Write(f.Couleur + \" \"); f.Suivant(); }",
+     "attendu": [
+      "Rouge Vert Orange Rouge Vert"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Feu f = new Feu();\nfor (int i = 0; i < 4; i++)\n{\n    Console.WriteLine(f.Couleur);\n    f.Suivant();\n}\n\n// l'énumération et la classe ici\n",
+   "objets": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le robot tourne et avance. Complète Avancer() avec un switch sur Cap : Nord diminue Y, Est augmente X, Sud augmente Y, Ouest diminue X. Pilote-le ensuite jusqu'au drapeau.",
+   "langage": "csharp",
+   "verifs": [
+    {
+     "type": "arene",
+     "message": "La mission n'est pas accomplie."
+    },
+    {
+     "type": "test",
+     "message": "Une des quatre directions n'est pas bonne.",
+     "code": "Robot r = new Robot(); r.X = 3; r.Y = 3; r.Cap = Direction.Nord; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Ouest; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Sud; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\"); r.Cap = Direction.Est; r.Avancer(); Console.WriteLine($\"{r.X} {r.Y}\");",
+     "attendu": [
+      "3 2",
+      "2 2",
+      "2 3",
+      "3 3"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "Robot r = new Robot();\nr.Avancer();\n// la suite du pilotage\n\n\nenum Direction { Nord, Est, Sud, Ouest }\n\nclass Robot\n{\n    public string Nom = \"R2\";\n    public int X;\n    public int Y;\n    public Direction Cap = Direction.Est;\n\n    public void Avancer()\n    {\n        // un switch sur Cap\n    }\n}\n",
+   "astuce": "case Direction.Nord: Y--; break;",
+   "objets": true,
+   "arene": {
+    "largeur": 8,
+    "hauteur": 5,
+    "roles": {
+     "Robot": {
+      "icone": "🤖",
+      "nom": "Nom",
+      "vie": "Energie"
+     }
+    },
+    "decor": [
+     {
+      "x": 3,
+      "y": 0,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 3,
+      "y": 2,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 5,
+      "y": 0,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 2,
+      "y": 2,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 5,
+      "y": 2,
+      "i": "☄️",
+      "r": "mur"
+     },
+     {
+      "x": 5,
+      "y": 3,
+      "i": "💎",
+      "r": "cristal"
+     },
+     {
+      "x": 6,
+      "y": 3,
+      "i": "🏁",
+      "r": "but"
+     }
+    ]
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que s'affiche-t-il ?",
+   "choix": [
+    "2",
+    "Niveau.Haut",
+    "\"Haut\"",
+    "Haut"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>Niveau n = Niveau.Haut;\nConsole.WriteLine(n);\n\nenum Niveau { Bas, Moyen, Haut }</code></pre>"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Pourquoi préférer une enum à un texte comme \"marche\" ?",
+   "choix": [
+    "Une faute de frappe est repérée par le compilateur",
+    "Elle s'affiche en couleur",
+    "Un texte ne peut pas être comparé",
+    "Elle accepte n'importe quelle valeur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}
