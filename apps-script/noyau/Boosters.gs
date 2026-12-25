@@ -269,9 +269,9 @@ function carteComplete(c) {
   var r = carteResume(c);
   r.theorie = c.theorie;
   if (c.exemple) r.exemple = c.exemple;
-  if (c.defi && c.app === "web") r.defi = { consigne: c.defi.consigne, projet: c.defi.projet, medias: c.defi.medias || null,
+  if (c.defi && c.app === "web" && !estWebTheorie(c.defi)) r.defi = { consigne: c.defi.consigne, projet: c.defi.projet, medias: c.defi.medias || null,
     taches: c.defi.taches.map(function (t) { return { id: t.id, consigne: t.consigne, points: t.points }; }) };
-  else if (c.defi && estAppTheorie(c.app)) r.defi = { consigne: c.defi.consigne, taches: c.defi.taches.map(TheorieEngine.publique) }; // Theorie.gs
+  else if (c.defi && (estAppTheorie(c.app) || estWebTheorie(c.defi))) r.defi = { consigne: c.defi.consigne, moteur: "theorie", taches: c.defi.taches.map(TheorieEngine.publique) }; // Theorie.gs
   else if (c.defi) r.defi = { consigne: c.defi.consigne, grille: c.defi.grille, outils: !!c.defi.outils, largeurs: c.defi.largeurs || null,
     taches: c.defi.taches.map(function (t) { return { id: t.id, cell: t.cell, plage: t.plage, type: t.type || "formule", points: t.points }; }) };
   return r;
@@ -367,7 +367,7 @@ function actionCarteDefi(req) {
   var col = u.role === "eleve" ? collectionDe(u.code).cartes : null;
   if (col && !col[c.id]) throw new ErreurUtilisateur("Tu n'as pas encore cette carte.");
   var correction;
-  if (c.app === "web") correction = corrigerWeb(c.defi.taches, req.projet); // Web.gs
+  if (c.app === "web") correction = corrigerExerciceWeb(c.defi, req); // Web.gs
   else if (estAppTheorie(c.app)) correction = corrigerTheorie(c.defi.taches, req.reponses); // Theorie.gs
   else {
     var reponses = nettoyerReponses(req.reponses, c.defi.taches);

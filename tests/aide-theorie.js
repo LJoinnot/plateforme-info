@@ -171,8 +171,29 @@ function diaporamaParfait(t, E) {
   }))));
   return doc;
 }
+// Moteur de recherche simulé : une requête construite à partir des pages à trouver et à écarter
+function rechercheParfaite(t, E) {
+  const v = t.verifs, de = (type) => v.filter((x) => x.type === type).map((x) => t.pages[x.page]);
+  const mots = (p) => (p.titre + " " + p.texte).toLowerCase().split(/[^a-zà-ÿ0-9]+/).filter((m) => m.length > 3);
+  const operateurs = v.filter((x) => x.type === "operateur").map((x) => x.op), voulues = de("trouve"), ecartees = de("exclut");
+  const options = Object.fromEntries(v.filter((x) => x.type === "option").map((x) => [x.option, x.valeur]));
+  const communs = [...new Set(mots(voulues[0]))].filter((m) => voulues.every((p) => mots(p).includes(m)));
+  const suites = (p) => { const l = (p.texte || "").toLowerCase().match(/[a-zà-ÿ]+ (?:[a-zà-ÿ]{1,3} )?[a-zà-ÿ]{4,}/g) || []; return l.map((x) => `"${x}"`); };
+  let bases = communs;
+  if (operateurs.includes("ou")) bases = mots(voulues[0]).flatMap((a) => mots(voulues[1]).map((b) => a + " OU " + b));
+  const expression = v.find((x) => x.type === "expression");
+  if (expression) bases = ["", ...communs].map((m) => `"${expression.valeur}" ${m}`.trim());
+  else if (operateurs.includes("guillemets")) bases = suites(voulues[0]).flatMap((x) => ["", ...communs].map((m) => (x + " " + m).trim()));
+  const moins = operateurs.includes("moins") ? ecartees.map((p) => "-" + mots(p).find((m) => !voulues.some((w) => mots(w).includes(m) || mots(w).includes(m.replace(/s$/, "")) || mots(w).includes(m + "s")))) : [];
+  for (const b of bases) { const r = { requete: [b, ...moins].join(" "), ...options }; if (E.gradeTask(t, r).ok) return r; }
+  throw new Error("aucune recherche trouvée : " + t.consigne);
+}
 function reponseParfaite(t, E) {
   switch (t.type) {
+    case "bits": return [...Number(t.attendu).toString(2).padStart(t.nbits || 8, "0")].map(Number);
+    case "couleur": return t.attendu.slice();
+    case "recherche": return E.nettoyerReponses([t], { [t.id]: rechercheParfaite(t, E) })[t.id];
+    case "reglages": return Object.fromEntries(t.groupes.flatMap((g) => g.options).map((o) => { const x = t.verifs.find((w) => w.id === o.id); return [o.id, !x ? o.depart : x.type === "parmi" ? x.valeurs[0] : x.valeur]; }));
     case "qcm": return t.bonnes.slice();
     case "associer": return t.paires.slice();
     case "classer": return t.solution.map((s) => (Array.isArray(s) ? s[0] : s));

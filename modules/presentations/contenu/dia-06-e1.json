@@ -1,0 +1,125 @@
+{
+ "titre": "Du tableur au document",
+ "enonce": "<p>Le comité de la fête a compté les ventes dans le tableur. Il faut maintenant les présenter.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel logiciel pour chaque tâche ?",
+   "categories": [
+    "Traitement de texte",
+    "Tableur",
+    "Présentation"
+   ],
+   "elements": [
+    "Écrire la lettre aux parents",
+    "Rédiger le rapport de la fête",
+    "Additionner les recettes de chaque stand",
+    "Trier les participants par classe",
+    "Montrer les résultats à toute l'école sur grand écran"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "d1",
+   "type": "document",
+   "consigne": "Copie le tableau des ventes dans le rapport, sous la phrase d'introduction, puis mets sa première ligne en gras.",
+   "depart": "<p>Rapport de la fête</p><p>Voici ce que chaque stand a vendu :</p>",
+   "verifs": [
+    {
+     "type": "tableau",
+     "message": "Il faut un tableau de 4 lignes et 2 colonnes.",
+     "lignes": 4,
+     "colonnes": 2
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 1, colonne 1 : on attend « Stand ».",
+     "ligne": 0,
+     "colonne": 0,
+     "texte": "Stand"
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 2, colonne 2 : on attend « 120 ».",
+     "ligne": 1,
+     "colonne": 1,
+     "texte": "120"
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 4, colonne 1 : on attend « Boissons ».",
+     "ligne": 3,
+     "colonne": 0,
+     "texte": "Boissons"
+    },
+    {
+     "type": "ligneTableau",
+     "message": "La première ligne n'est pas en gras.",
+     "ligne": 0,
+     "prop": "g",
+     "valeur": true
+    },
+    {
+     "type": "contient",
+     "message": "La phrase d'introduction a disparu.",
+     "texte": "Voici ce que chaque stand a vendu",
+     "garde": true
+    }
+   ],
+   "points": 4,
+   "html": "<p>Voici le tableau préparé dans le tableur. Sélectionne-le à la souris, copie-le avec <kbd>Ctrl</kbd>+<kbd>C</kbd>, clique dans le document, puis colle avec <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p><table><tr><th>Stand</th><th>Ventes</th></tr><tr><td>Crêpes</td><td>120</td></tr><tr><td>Tombola</td><td>85</td></tr><tr><td>Boissons</td><td>210</td></tr></table>",
+   "astuce": "Si la sélection est difficile, insère un tableau de 2 colonnes et 4 lignes et recopie-le."
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets le copier-coller dans l'ordre.",
+   "elements": [
+    "Passer au document avec Alt+Tab",
+    "Coller avec Ctrl+V",
+    "Sélectionner les cellules dans le tableur",
+    "Cliquer à l'endroit voulu",
+    "Copier avec Ctrl+C"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "partiel": true,
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel collage choisir ?",
+   "gauche": [
+    "Les chiffres vont encore changer chaque semaine",
+    "Les chiffres sont définitifs, on veut pouvoir corriger la mise en forme",
+    "Le tableau doit garder exactement son apparence, sans être modifié"
+   ],
+   "droite": [
+    "Avec liaison",
+    "Collage simple",
+    "En image"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

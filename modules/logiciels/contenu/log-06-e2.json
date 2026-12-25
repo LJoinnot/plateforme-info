@@ -1,0 +1,322 @@
+{
+ "titre": "Mission recherche",
+ "enonce": "<p>Prépare un exposé sur la <strong>planète</strong> Mercure. AstroCherche ne connaît que quelques pages : tes résultats changent pendant que tu tapes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "recherche",
+   "consigne": "Cherche des pages sur Mercure, sans celles qui parlent du métal ni du thermomètre. Utilise le signe moins.",
+   "pages": [
+    {
+     "titre": "Mercure, la planète la plus proche du Soleil",
+     "adresse": "https://astronomie.exemple/mercure",
+     "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+     "annee": 2025
+    },
+    {
+     "titre": "Mercure (métal) : danger",
+     "adresse": "https://chimie.exemple/mercure",
+     "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+     "annee": 2022
+    },
+    {
+     "titre": "Mercure, dieu romain du commerce",
+     "adresse": "https://mythologie.exemple/mercure",
+     "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+     "annee": 2019
+    },
+    {
+     "titre": "Mission vers la planète Mercure",
+     "adresse": "https://astronomie.exemple/missions/mercure",
+     "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+     "annee": 2026,
+     "format": "pdf"
+    },
+    {
+     "titre": "Ancien thermomètre au mercure à vendre",
+     "adresse": "https://brocante.exemple/thermometre",
+     "texte": "Thermomètre de collection, très bon état.",
+     "annee": 2024
+    },
+    {
+     "titre": "Mars, la planète rouge",
+     "adresse": "https://astronomie.exemple/mars",
+     "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+     "annee": 2024
+    },
+    {
+     "titre": "Les planètes du système solaire",
+     "adresse": "https://ecole.exemple/planetes",
+     "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+     "annee": 2018
+    }
+   ],
+   "avancee": false,
+   "verifs": [
+    {
+     "type": "operateur",
+     "message": "Utilise le signe moins, collé au mot à exclure.",
+     "op": "moins"
+    },
+    {
+     "type": "trouve",
+     "message": "La page sur la planète Mercure a disparu des résultats.",
+     "page": 0
+    },
+    {
+     "type": "exclut",
+     "message": "Il reste la page sur le métal.",
+     "page": 1
+    },
+    {
+     "type": "exclut",
+     "message": "Il reste la page qui vend un thermomètre.",
+     "page": 4
+    }
+   ],
+   "points": 2,
+   "astuce": "mercure -métal -thermomètre"
+  },
+  {
+   "id": "r2",
+   "type": "recherche",
+   "consigne": "Trouve la page qui contient l'expression exacte « système solaire » et le mot « jours ».",
+   "pages": [
+    {
+     "titre": "Mercure, la planète la plus proche du Soleil",
+     "adresse": "https://astronomie.exemple/mercure",
+     "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+     "annee": 2025
+    },
+    {
+     "titre": "Mercure (métal) : danger",
+     "adresse": "https://chimie.exemple/mercure",
+     "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+     "annee": 2022
+    },
+    {
+     "titre": "Mercure, dieu romain du commerce",
+     "adresse": "https://mythologie.exemple/mercure",
+     "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+     "annee": 2019
+    },
+    {
+     "titre": "Mission vers la planète Mercure",
+     "adresse": "https://astronomie.exemple/missions/mercure",
+     "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+     "annee": 2026,
+     "format": "pdf"
+    },
+    {
+     "titre": "Ancien thermomètre au mercure à vendre",
+     "adresse": "https://brocante.exemple/thermometre",
+     "texte": "Thermomètre de collection, très bon état.",
+     "annee": 2024
+    },
+    {
+     "titre": "Mars, la planète rouge",
+     "adresse": "https://astronomie.exemple/mars",
+     "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+     "annee": 2024
+    },
+    {
+     "titre": "Les planètes du système solaire",
+     "adresse": "https://ecole.exemple/planetes",
+     "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+     "annee": 2018
+    }
+   ],
+   "avancee": false,
+   "verifs": [
+    {
+     "type": "expression",
+     "message": "Mets l'expression « système solaire » entre guillemets.",
+     "valeur": "système solaire"
+    },
+    {
+     "type": "trouve",
+     "message": "La bonne page n'est pas dans les résultats.",
+     "page": 0
+    },
+    {
+     "type": "max",
+     "message": "Il reste trop de résultats : ajoute le mot demandé.",
+     "valeur": 1
+    }
+   ],
+   "points": 2,
+   "astuce": "Guillemets autour de l'expression, puis un espace et le mot : \"système solaire\" jours"
+  },
+  {
+   "id": "r3",
+   "type": "recherche",
+   "consigne": "Trouve en une seule recherche des pages sur Mars ou sur la mythologie : la page de Mars et celle du dieu romain.",
+   "pages": [
+    {
+     "titre": "Mercure, la planète la plus proche du Soleil",
+     "adresse": "https://astronomie.exemple/mercure",
+     "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+     "annee": 2025
+    },
+    {
+     "titre": "Mercure (métal) : danger",
+     "adresse": "https://chimie.exemple/mercure",
+     "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+     "annee": 2022
+    },
+    {
+     "titre": "Mercure, dieu romain du commerce",
+     "adresse": "https://mythologie.exemple/mercure",
+     "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+     "annee": 2019
+    },
+    {
+     "titre": "Mission vers la planète Mercure",
+     "adresse": "https://astronomie.exemple/missions/mercure",
+     "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+     "annee": 2026,
+     "format": "pdf"
+    },
+    {
+     "titre": "Ancien thermomètre au mercure à vendre",
+     "adresse": "https://brocante.exemple/thermometre",
+     "texte": "Thermomètre de collection, très bon état.",
+     "annee": 2024
+    },
+    {
+     "titre": "Mars, la planète rouge",
+     "adresse": "https://astronomie.exemple/mars",
+     "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+     "annee": 2024
+    },
+    {
+     "titre": "Les planètes du système solaire",
+     "adresse": "https://ecole.exemple/planetes",
+     "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+     "annee": 2018
+    }
+   ],
+   "avancee": false,
+   "verifs": [
+    {
+     "type": "operateur",
+     "message": "Relie les deux mots avec OU, en majuscules.",
+     "op": "ou"
+    },
+    {
+     "type": "trouve",
+     "message": "La page sur Mars manque.",
+     "page": 5
+    },
+    {
+     "type": "trouve",
+     "message": "La page sur le dieu romain manque.",
+     "page": 2
+    },
+    {
+     "type": "exclut",
+     "message": "La page sur le métal ne devrait pas apparaître.",
+     "page": 1
+    }
+   ],
+   "points": 2,
+   "astuce": "Le mot « romain » ou « dieux » n'apparaît que dans une page. mars OU dieux"
+  },
+  {
+   "id": "r4",
+   "type": "recherche",
+   "consigne": "Avec la recherche avancée, trouve le document PDF récent sur Mercure (depuis 2025).",
+   "pages": [
+    {
+     "titre": "Mercure, la planète la plus proche du Soleil",
+     "adresse": "https://astronomie.exemple/mercure",
+     "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+     "annee": 2025
+    },
+    {
+     "titre": "Mercure (métal) : danger",
+     "adresse": "https://chimie.exemple/mercure",
+     "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+     "annee": 2022
+    },
+    {
+     "titre": "Mercure, dieu romain du commerce",
+     "adresse": "https://mythologie.exemple/mercure",
+     "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+     "annee": 2019
+    },
+    {
+     "titre": "Mission vers la planète Mercure",
+     "adresse": "https://astronomie.exemple/missions/mercure",
+     "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+     "annee": 2026,
+     "format": "pdf"
+    },
+    {
+     "titre": "Ancien thermomètre au mercure à vendre",
+     "adresse": "https://brocante.exemple/thermometre",
+     "texte": "Thermomètre de collection, très bon état.",
+     "annee": 2024
+    },
+    {
+     "titre": "Mars, la planète rouge",
+     "adresse": "https://astronomie.exemple/mars",
+     "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+     "annee": 2024
+    },
+    {
+     "titre": "Les planètes du système solaire",
+     "adresse": "https://ecole.exemple/planetes",
+     "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+     "annee": 2018
+    }
+   ],
+   "avancee": true,
+   "verifs": [
+    {
+     "type": "option",
+     "message": "Choisis le format PDF.",
+     "option": "format",
+     "valeur": "pdf"
+    },
+    {
+     "type": "option",
+     "message": "Choisis une date : depuis 2025.",
+     "option": "depuis",
+     "valeur": 2025
+    },
+    {
+     "type": "trouve",
+     "message": "Le document sur la mission n'est pas dans les résultats.",
+     "page": 3
+    }
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel opérateur pour quel besoin ?",
+   "gauche": [
+    "Une citation, mot pour mot",
+    "Écarter les pages sur un jeu vidéo du même nom",
+    "Accepter deux orthographes",
+    "Remplacer un mot oublié dans une phrase"
+   ],
+   "droite": [
+    "\" \"",
+    "-",
+    "OU",
+    "*"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -761,6 +761,433 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "mat-06-e1": {
+  "titre": "Où brancher quoi ?",
+  "module": "mat-06",
+  "taches": [
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/emplacements.svg",
+    "zones": [
+     {
+      "id": "cpu",
+      "x": 26.2,
+      "y": 25.5
+     },
+     {
+      "id": "ram",
+      "x": 45.6,
+      "y": 26.7
+     },
+     {
+      "id": "m2",
+      "x": 35.6,
+      "y": 49.1
+     },
+     {
+      "id": "x16",
+      "x": 36.9,
+      "y": 62.9
+     },
+     {
+      "id": "x1",
+      "x": 20,
+      "y": 76.2
+     },
+     {
+      "id": "sata",
+      "x": 81.9,
+      "y": 69.3
+     }
+    ],
+    "etiquettes": [
+     "Support du processeur",
+     "Fentes de mémoire vive",
+     "Port M.2",
+     "Port PCI Express x16",
+     "Port PCI Express x1",
+     "Prises SATA",
+     "Prise HDMI"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Jouer à des jeux en 3D",
+     "Connecter une tour au Wi-Fi",
+     "Enregistrer l'image d'une console",
+     "Brancher une guitare et un micro de studio",
+     "Ajouter une deuxième prise RJ45"
+    ],
+    "droite": [
+     "Carte graphique",
+     "Carte Wi-Fi",
+     "Carte d'acquisition vidéo",
+     "Carte son",
+     "Carte réseau"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "PCI Express x16",
+     "PCI Express x1",
+     "M.2"
+    ],
+    "elements": [
+     "Carte graphique",
+     "Carte son",
+     "Carte réseau",
+     "SSD NVMe"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non, il faut la même longueur",
+     "Oui, une carte courte va dans un port plus long",
+     "Oui, mais seulement sans pilote"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "mat-06-e2": {
+  "titre": "Le bon composant",
+  "module": "mat-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Connectique",
+     "Technologie",
+     "Encombrement"
+    ],
+    "elements": [
+     "Se branche en SATA",
+     "Port M.2 nécessaire",
+     "Plateaux magnétiques qui tournent",
+     "Puces de mémoire",
+     "Longueur : 31 cm",
+     "Format 2,5 pouces"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Oui, elle sera juste plus rapide",
+     "Non, l'encoche et la génération sont différentes",
+     "Oui, avec un pilote"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 40,
+    "tolerance": 0,
+    "unite": "secondes",
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "secondes",
+    "points": 1
+   },
+   {
+    "id": "k1",
+    "type": "configurateur",
+    "colonnes": [
+     {
+      "attr": "prise",
+      "libelle": "Connectique"
+     },
+     {
+      "attr": "vitesse",
+      "libelle": "Vitesse",
+      "unite": "Mo/s"
+     },
+     {
+      "attr": "go",
+      "libelle": "Capacité",
+      "unite": "Go"
+     }
+    ],
+    "categories": [
+     {
+      "id": "stockage",
+      "nom": "Stockage",
+      "options": [
+       {
+        "id": "hdd",
+        "nom": "Disque dur",
+        "prise": "SATA",
+        "vitesse": 150,
+        "go": 2000,
+        "prix": 55
+       },
+       {
+        "id": "sata",
+        "nom": "SSD 2,5 pouces",
+        "prise": "SATA",
+        "vitesse": 550,
+        "go": 500,
+        "prix": 45
+       },
+       {
+        "id": "nvme",
+        "nom": "SSD NVMe",
+        "prise": "M.2",
+        "vitesse": 3500,
+        "go": 500,
+        "prix": 55
+       }
+      ]
+     },
+     {
+      "id": "ram",
+      "nom": "Mémoire vive",
+      "options": [
+       {
+        "id": "d48",
+        "nom": "DIMM DDR4",
+        "prise": "DDR4",
+        "go": 8,
+        "prix": 25
+       },
+       {
+        "id": "d416",
+        "nom": "DIMM DDR4",
+        "prise": "DDR4",
+        "go": 16,
+        "prix": 45
+       },
+       {
+        "id": "d516",
+        "nom": "DIMM DDR5",
+        "prise": "DDR5",
+        "go": 16,
+        "prix": 40
+       },
+       {
+        "id": "so16",
+        "nom": "SO-DIMM DDR4 (portable)",
+        "prise": "DDR4 courte",
+        "go": 16,
+        "prix": 40
+       }
+      ]
+     },
+     {
+      "id": "carte",
+      "nom": "Carte d'extension",
+      "options": [
+       {
+        "id": "son",
+        "nom": "Carte son",
+        "prise": "PCI Express x1",
+        "prix": 30
+       },
+       {
+        "id": "wifi",
+        "nom": "Carte Wi-Fi",
+        "prise": "PCI Express x1",
+        "prix": 30
+       },
+       {
+        "id": "gpu",
+        "nom": "Carte graphique",
+        "prise": "PCI Express x16",
+        "prix": 220
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "parmi",
+      "message": "Ce n'est pas le stockage le plus rapide.",
+      "categorie": "stockage",
+      "options": [
+       "nvme"
+      ]
+     },
+     {
+      "type": "parmi",
+      "message": "Cette mémoire ne convient pas : regarde la génération, le format et la capacité.",
+      "categorie": "ram",
+      "options": [
+       "d416"
+      ]
+     },
+     {
+      "type": "parmi",
+      "message": "Cette carte n'apporte pas le Wi-Fi.",
+      "categorie": "carte",
+      "options": [
+       "wifi"
+      ]
+     },
+     {
+      "type": "max",
+      "message": "Le budget de 150 € est dépassé.",
+      "attr": "prix",
+      "valeur": 150
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "mat-07-e1": {
+  "titre": "Les gestes dans l'ordre",
+  "module": "mat-07",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Retirer le panneau de côté",
+     "Enregistrer son travail et éteindre par le menu",
+     "Toucher le métal du boîtier, puis prendre la carte",
+     "Appuyer quelques secondes sur le bouton de démarrage",
+     "Mettre l'interrupteur sur 0 et débrancher le secteur"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bon geste",
+     "À ne pas faire"
+    ],
+    "elements": [
+     "Tenir la carte par les bords",
+     "Porter un bracelet antistatique",
+     "Photographier les câbles avant de les débrancher",
+     "Travailler sur le tapis du salon",
+     "Forcer pour faire entrer une barrette",
+     "Ouvrir le bloc d'alimentation",
+     "Toucher les contacts dorés"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Toucher le métal du boîtier",
+     "Débrancher le câble secteur",
+     "Attendre quelques minutes",
+     "Appuyer sur le bouton de démarrage, PC débranché"
+    ],
+    "droite": [
+     "Évacuer l'électricité statique du corps",
+     "Éviter l'électrocution",
+     "Laisser refroidir le radiateur",
+     "Vider le courant resté dans les composants"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Oui",
+     "Non, il faut une étincelle visible"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Dans l'ordre inverse du montage",
+     "Au hasard",
+     "En commençant par la carte mère"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "log-01-e1": {
   "titre": "Matériel ou logiciel ?",
   "module": "log-01",
@@ -1571,6 +1998,879 @@ var THEORIE_ENTRAINEMENTS = {
      3
     ],
     "points": 2
+   }
+  ]
+ },
+ "log-06-e1": {
+  "titre": "Les outils du navigateur",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/navigateur.svg",
+    "zones": [
+     {
+      "id": "onglets",
+      "x": 17,
+      "y": 11.8
+     },
+     {
+      "id": "adresse",
+      "x": 65,
+      "y": 21
+     },
+     {
+      "id": "favori",
+      "x": 72.9,
+      "y": 21
+     },
+     {
+      "id": "extensions",
+      "x": 80.6,
+      "y": 21
+     },
+     {
+      "id": "barre",
+      "x": 85,
+      "y": 30.4
+     }
+    ],
+    "etiquettes": [
+     "Onglets",
+     "Barre d'adresse",
+     "Ajouter aux favoris",
+     "Extensions",
+     "Barre de favoris",
+     "Moteur de recherche"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Il faut être en ligne",
+     "Possible hors ligne"
+    ],
+    "elements": [
+     "Envoyer un e-mail",
+     "Faire une recherche sur le web",
+     "Regarder une vidéo en direct",
+     "Relire un document enregistré sur le PC",
+     "Écouter un morceau déjà téléchargé"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "r1",
+    "type": "reglages",
+    "cadre": "AstroNav — Effacer les données de navigation",
+    "groupes": [
+     {
+      "titre": "Période",
+      "options": [
+       {
+        "id": "periode",
+        "nom": "Effacer les données de",
+        "depart": "la dernière heure",
+        "choix": [
+         "la dernière heure",
+         "toute la journée",
+         "les 7 derniers jours"
+        ]
+       }
+      ]
+     },
+     {
+      "titre": "Que faut-il effacer ?",
+      "options": [
+       {
+        "id": "historique",
+        "nom": "Historique",
+        "depart": false,
+        "aide": "les pages visitées"
+       },
+       {
+        "id": "cookies",
+        "nom": "Cookies",
+        "depart": false,
+        "aide": "ils te gardent connecté aux sites"
+       },
+       {
+        "id": "motsdepasse",
+        "nom": "Mots de passe enregistrés",
+        "depart": false
+       },
+       {
+        "id": "favoris",
+        "nom": "Favoris",
+        "depart": false,
+        "aide": "les adresses retenues par la bibliothèque"
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "egal",
+      "message": "La période ne couvre pas toute la journée.",
+      "id": "periode",
+      "valeur": "toute la journée"
+     },
+     {
+      "type": "egal",
+      "message": "L'historique n'est pas effacé.",
+      "id": "historique",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Les cookies te laissent connecté : il faut les effacer.",
+      "id": "cookies",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Tes mots de passe resteraient sur l'ordinateur.",
+      "id": "motsdepasse",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Les favoris de la bibliothèque doivent rester.",
+      "id": "favoris",
+      "valeur": false
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Ta visite, aux yeux des sites et de l'école",
+     "L'historique et les cookies, sur cet ordinateur, une fois la fenêtre fermée",
+     "Les fichiers que tu as téléchargés"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "log-06-e2": {
+  "titre": "Mission recherche",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "operateur",
+      "message": "Utilise le signe moins, collé au mot à exclure.",
+      "op": "moins"
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur la planète Mercure a disparu des résultats.",
+      "page": 0
+     },
+     {
+      "type": "exclut",
+      "message": "Il reste la page sur le métal.",
+      "page": 1
+     },
+     {
+      "type": "exclut",
+      "message": "Il reste la page qui vend un thermomètre.",
+      "page": 4
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "expression",
+      "message": "Mets l'expression « système solaire » entre guillemets.",
+      "valeur": "système solaire"
+     },
+     {
+      "type": "trouve",
+      "message": "La bonne page n'est pas dans les résultats.",
+      "page": 0
+     },
+     {
+      "type": "max",
+      "message": "Il reste trop de résultats : ajoute le mot demandé.",
+      "valeur": 1
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r3",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "operateur",
+      "message": "Relie les deux mots avec OU, en majuscules.",
+      "op": "ou"
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur Mars manque.",
+      "page": 5
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur le dieu romain manque.",
+      "page": 2
+     },
+     {
+      "type": "exclut",
+      "message": "La page sur le métal ne devrait pas apparaître.",
+      "page": 1
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r4",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": true,
+    "verifs": [
+     {
+      "type": "option",
+      "message": "Choisis le format PDF.",
+      "option": "format",
+      "valeur": "pdf"
+     },
+     {
+      "type": "option",
+      "message": "Choisis une date : depuis 2025.",
+      "option": "depuis",
+      "valeur": 2025
+     },
+     {
+      "type": "trouve",
+      "message": "Le document sur la mission n'est pas dans les résultats.",
+      "page": 3
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Une citation, mot pour mot",
+     "Écarter les pages sur un jeu vidéo du même nom",
+     "Accepter deux orthographes",
+     "Remplacer un mot oublié dans une phrase"
+    ],
+    "droite": [
+     "\" \"",
+     "-",
+     "OU",
+     "*"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "log-06-e3": {
+  "titre": "Fiable ou pas fiable ?",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bon signe",
+     "Mauvais signe"
+    ],
+    "elements": [
+     "L'auteur est nommé et professeur de biologie",
+     "La page a été mise à jour ce mois-ci",
+     "Les sources sont citées en bas de page",
+     "Aucun auteur, aucun contact",
+     "Le titre est en majuscules : « ILS VOUS MENTENT !!! »",
+     "La page vend le produit dont elle vante les effets"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "L'article sur les téléphones date de 2009",
+     "Le texte est signé « Anonyme »",
+     "L'article sur le chocolat est payé par un fabricant de chocolat",
+     "L'adresse est journal-info-officiel.gratuit.exemple au lieu de journal.exemple"
+    ],
+    "droite": [
+     "Quand ?",
+     "Qui ?",
+     "Pourquoi ?",
+     "Où ?"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les informations sont vraies",
+     "La connexion entre toi et le site est chiffrée",
+     "Le site appartient à l'État"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Trois sites qui recopient mot pour mot le même article",
+     "Une encyclopédie et le site d'un musée, écrits par des personnes différentes",
+     "Le nombre de « j'aime » sous la vidéo",
+     "La place de la page dans les résultats"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Ouvrir plusieurs pages et les comparer",
+     "Choisir 2 ou 3 mots-clés",
+     "Noter les sources utilisées",
+     "Définir ce que je cherche",
+     "Lire la liste des résultats et l'ajuster"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "log-07-e1": {
+  "titre": "Quel droit est en jeu ?",
+  "module": "log-07",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Théo publie une photo de Lina sans lui demander",
+     "Un camarade diffuse l'adresse et le numéro de téléphone de Sam",
+     "Un site revend le dessin d'une artiste sans son accord",
+     "Un club refuse d'enlever une photo alors que Noa ne veut plus y figurer",
+     "Un moteur affiche toujours un article dépassé, au nom d'une personne qui a demandé son effacement"
+    ],
+    "droite": [
+     "Droit à l'image",
+     "Droit à la vie privée",
+     "Droit à la propriété",
+     "Droit de retrait",
+     "Droit à l'oubli"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Liberté d'expression",
+     "Modération",
+     "Puni par la loi"
+    ],
+    "elements": [
+     "Écrire une critique négative d'un film",
+     "Publier un dessin qui se moque d'un ministre",
+     "Un forum supprime les messages hors sujet",
+     "Une plateforme ferme un compte qui envoie des arnaques",
+     "Menacer quelqu'un dans les commentaires",
+     "Appeler à la haine contre un groupe de personnes"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Rien : elle est sur Internet",
+     "Citer son auteur",
+     "Payer l'auteur",
+     "Attendre 70 ans"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "de la modération",
+     "de la censure",
+     "du droit à l'oubli",
+     "un droit d'usage"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Voir, modifier et partager le code du programme",
+     "Seulement essayer le programme 30 jours",
+     "Dire qu'on a écrit le programme soi-même"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "log-07-e2": {
+  "titre": "Régler un compte",
+  "module": "log-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reglages",
+    "cadre": "Compte de Lina — Confidentialité",
+    "groupes": [
+     {
+      "titre": "Qui peut me voir ?",
+      "options": [
+       {
+        "id": "profil",
+        "nom": "Visibilité du profil",
+        "depart": "tout le monde",
+        "choix": [
+         "tout le monde",
+         "mes amis",
+         "moi seulement"
+        ]
+       },
+       {
+        "id": "messages",
+        "nom": "Qui peut m'envoyer un message ?",
+        "depart": "tout le monde",
+        "choix": [
+         "tout le monde",
+         "mes amis",
+         "personne"
+        ]
+       },
+       {
+        "id": "moteurs",
+        "nom": "Apparaître dans les moteurs de recherche",
+        "depart": true
+       }
+      ]
+     },
+     {
+      "titre": "Mes données",
+      "options": [
+       {
+        "id": "position",
+        "nom": "Partager ma position",
+        "depart": true,
+        "aide": "les autres voient où tu te trouves"
+       },
+       {
+        "id": "pub",
+        "nom": "Publicité personnalisée",
+        "depart": true,
+        "aide": "d'après ce que tu regardes"
+       }
+      ]
+     },
+     {
+      "titre": "Sécurité",
+      "options": [
+       {
+        "id": "double",
+        "nom": "Double authentification",
+        "depart": false,
+        "aide": "un code en plus du mot de passe"
+       },
+       {
+        "id": "alerte",
+        "nom": "M'avertir d'une connexion inconnue",
+        "depart": true
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "egal",
+      "message": "Son profil doit être visible par ses amis.",
+      "id": "profil",
+      "valeur": "mes amis"
+     },
+     {
+      "type": "egal",
+      "message": "Seuls ses amis peuvent lui écrire.",
+      "id": "messages",
+      "valeur": "mes amis"
+     },
+     {
+      "type": "egal",
+      "message": "Son profil apparaît encore dans les moteurs de recherche.",
+      "id": "moteurs",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "Sa position est encore partagée.",
+      "id": "position",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "La publicité utilise encore ses habitudes.",
+      "id": "pub",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "La double authentification n'est pas activée.",
+      "id": "double",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Garde l'alerte de connexion inconnue : elle la protège.",
+      "id": "alerte",
+      "valeur": true
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Tu vas chercher une feuille à l'imprimante, deux minutes",
+     "Le cours est fini, tu pars",
+     "Tu quittes ta messagerie sur l'ordinateur d'un ami",
+     "La session d'un camarade est restée ouverte"
+    ],
+    "droite": [
+     "Verrouiller la session",
+     "Fermer la session",
+     "Cliquer sur « Se déconnecter »",
+     "La fermer sans rien lire"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Tout utilisateur",
+     "Administrateur seulement"
+    ],
+    "elements": [
+     "Changer son propre mot de passe",
+     "Créer un document",
+     "Installer un logiciel pour tous",
+     "Créer un compte pour un nouvel élève",
+     "Supprimer le compte d'un autre"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "Ton binôme, qui rédige avec toi",
+     "Ta grand-mère, pour qu'elle voie le résultat",
+     "Une personne que tu ne connais pas"
+    ],
+    "droite": [
+     "Modification",
+     "Lecture seule",
+     "Aucun accès"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
    }
   ]
  },
@@ -3820,6 +5120,125 @@ var THEORIE_ENTRAINEMENTS = {
      0,
      2,
      3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "dia-06-e1": {
+  "titre": "Du tableur au document",
+  "module": "dia-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Traitement de texte",
+     "Tableur",
+     "Présentation"
+    ],
+    "elements": [
+     "Écrire la lettre aux parents",
+     "Rédiger le rapport de la fête",
+     "Additionner les recettes de chaque stand",
+     "Trier les participants par classe",
+     "Montrer les résultats à toute l'école sur grand écran"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "d1",
+    "type": "document",
+    "depart": "<p>Rapport de la fête</p><p>Voici ce que chaque stand a vendu :</p>",
+    "verifs": [
+     {
+      "type": "tableau",
+      "message": "Il faut un tableau de 4 lignes et 2 colonnes.",
+      "lignes": 4,
+      "colonnes": 2
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 1, colonne 1 : on attend « Stand ».",
+      "ligne": 0,
+      "colonne": 0,
+      "texte": "Stand"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 2, colonne 2 : on attend « 120 ».",
+      "ligne": 1,
+      "colonne": 1,
+      "texte": "120"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 4, colonne 1 : on attend « Boissons ».",
+      "ligne": 3,
+      "colonne": 0,
+      "texte": "Boissons"
+     },
+     {
+      "type": "ligneTableau",
+      "message": "La première ligne n'est pas en gras.",
+      "ligne": 0,
+      "prop": "g",
+      "valeur": true
+     },
+     {
+      "type": "contient",
+      "message": "La phrase d'introduction a disparu.",
+      "texte": "Voici ce que chaque stand a vendu",
+      "garde": true
+     }
+    ],
+    "points": 4,
+    "html": "<p>Voici le tableau préparé dans le tableur. Sélectionne-le à la souris, copie-le avec <kbd>Ctrl</kbd>+<kbd>C</kbd>, clique dans le document, puis colle avec <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p><table><tr><th>Stand</th><th>Ventes</th></tr><tr><td>Crêpes</td><td>120</td></tr><tr><td>Tombola</td><td>85</td></tr><tr><td>Boissons</td><td>210</td></tr></table>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Passer au document avec Alt+Tab",
+     "Coller avec Ctrl+V",
+     "Sélectionner les cellules dans le tableur",
+     "Cliquer à l'endroit voulu",
+     "Copier avec Ctrl+C"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Les chiffres vont encore changer chaque semaine",
+     "Les chiffres sont définitifs, on veut pouvoir corriger la mise en forme",
+     "Le tableau doit garder exactement son apparence, sans être modifié"
+    ],
+    "droite": [
+     "Avec liaison",
+     "Collage simple",
+     "En image"
+    ],
+    "paires": [
+     0,
+     1,
+     2
     ],
     "points": 2
    }

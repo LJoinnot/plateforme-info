@@ -1,0 +1,128 @@
+{
+ "titre": "Où brancher quoi ?",
+ "enonce": "<p>Voici une carte mère vue de dessus.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "e1",
+   "type": "etiqueter",
+   "consigne": "Légende les emplacements.",
+   "schema": "medias/emplacements.svg",
+   "zones": [
+    {
+     "id": "cpu",
+     "x": 26.2,
+     "y": 25.5
+    },
+    {
+     "id": "ram",
+     "x": 45.6,
+     "y": 26.7
+    },
+    {
+     "id": "m2",
+     "x": 35.6,
+     "y": 49.1
+    },
+    {
+     "id": "x16",
+     "x": 36.9,
+     "y": 62.9
+    },
+    {
+     "id": "x1",
+     "x": 20.0,
+     "y": 76.2
+    },
+    {
+     "id": "sata",
+     "x": 81.9,
+     "y": 69.3
+    }
+   ],
+   "etiquettes": [
+    "Support du processeur",
+    "Fentes de mémoire vive",
+    "Port M.2",
+    "Port PCI Express x16",
+    "Port PCI Express x1",
+    "Prises SATA",
+    "Prise HDMI"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "points": 3,
+   "astuce": "x16 est le plus long des ports, x1 le plus court. La prise HDMI est à l'arrière, pas ici."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quelle carte d'extension répond au besoin ?",
+   "gauche": [
+    "Jouer à des jeux en 3D",
+    "Connecter une tour au Wi-Fi",
+    "Enregistrer l'image d'une console",
+    "Brancher une guitare et un micro de studio",
+    "Ajouter une deuxième prise RJ45"
+   ],
+   "droite": [
+    "Carte graphique",
+    "Carte Wi-Fi",
+    "Carte d'acquisition vidéo",
+    "Carte son",
+    "Carte réseau"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans quel emplacement ?",
+   "categories": [
+    "PCI Express x16",
+    "PCI Express x1",
+    "M.2"
+   ],
+   "elements": [
+    "Carte graphique",
+    "Carte son",
+    "Carte réseau",
+    "SSD NVMe"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une carte son x1 peut-elle fonctionner dans un port x16 libre ?",
+   "choix": [
+    "Non, il faut la même longueur",
+    "Oui, une carte courte va dans un port plus long",
+    "Oui, mais seulement sans pilote"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

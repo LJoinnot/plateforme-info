@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-19.2";
+var VERSION_API = "2026-12-25.8";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -5736,7 +5736,8 @@ function competencesDeLigne(exId, detailJson, cumul) {
   detail.forEach(function (d) {
     var t = taches.filter(function (x) { return (d.i && x.id === d.i) || (!d.i && (x.cell === d.c || x.plage === d.c)); })[0];
     if (!t) return;
-    var k = estExerciceWeb(exId) ? WebEngine.competence(t) : estExerciceTheorie(exId) ? TheorieEngine.competence(t) : CalcEngine.competence(t);
+    var theorie = estExerciceTheorie(exId) || (estExerciceWeb(exId) && !t.selecteur && TheorieEngine.connait(t.type)); // un chapitre web peut utiliser les activités théoriques
+    var k = estExerciceWeb(exId) && !theorie ? WebEngine.competence(t) : theorie ? TheorieEngine.competence(t) : CalcEngine.competence(t);
     var c = cumul[k] || (cumul[k] = { ok: 0, total: 0 });
     c.total++;
     if (d.ok) c.ok++;
@@ -6526,9 +6527,9 @@ function carteComplete(c) {
   var r = carteResume(c);
   r.theorie = c.theorie;
   if (c.exemple) r.exemple = c.exemple;
-  if (c.defi && c.app === "web") r.defi = { consigne: c.defi.consigne, projet: c.defi.projet, medias: c.defi.medias || null,
+  if (c.defi && c.app === "web" && !estWebTheorie(c.defi)) r.defi = { consigne: c.defi.consigne, projet: c.defi.projet, medias: c.defi.medias || null,
     taches: c.defi.taches.map(function (t) { return { id: t.id, consigne: t.consigne, points: t.points }; }) };
-  else if (c.defi && estAppTheorie(c.app)) r.defi = { consigne: c.defi.consigne, taches: c.defi.taches.map(TheorieEngine.publique) }; // Theorie.gs
+  else if (c.defi && (estAppTheorie(c.app) || estWebTheorie(c.defi))) r.defi = { consigne: c.defi.consigne, moteur: "theorie", taches: c.defi.taches.map(TheorieEngine.publique) }; // Theorie.gs
   else if (c.defi) r.defi = { consigne: c.defi.consigne, grille: c.defi.grille, outils: !!c.defi.outils, largeurs: c.defi.largeurs || null,
     taches: c.defi.taches.map(function (t) { return { id: t.id, cell: t.cell, plage: t.plage, type: t.type || "formule", points: t.points }; }) };
   return r;
@@ -6624,7 +6625,7 @@ function actionCarteDefi(req) {
   var col = u.role === "eleve" ? collectionDe(u.code).cartes : null;
   if (col && !col[c.id]) throw new ErreurUtilisateur("Tu n'as pas encore cette carte.");
   var correction;
-  if (c.app === "web") correction = corrigerWeb(c.defi.taches, req.projet); // Web.gs
+  if (c.app === "web") correction = corrigerExerciceWeb(c.defi, req); // Web.gs
   else if (estAppTheorie(c.app)) correction = corrigerTheorie(c.defi.taches, req.reponses); // Theorie.gs
   else {
     var reponses = nettoyerReponses(req.reponses, c.defi.taches);
@@ -8976,6 +8977,658 @@ var WEB_ENTRAINEMENTS = {
     "type": "valide"
    }
   ]
+ },
+ "web-08-e1": {
+  "titre": "L'octet à interrupteurs",
+  "module": "web-08",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "bits",
+    "attendu": 5,
+    "nbits": 8,
+    "poids": true,
+    "somme": true,
+    "points": 1
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "attendu": 20,
+    "nbits": 8,
+    "poids": true,
+    "somme": true,
+    "points": 1
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "attendu": 100,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 2
+   },
+   {
+    "id": "b4",
+    "type": "bits",
+    "attendu": 255,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 1
+   },
+   {
+    "id": "b5",
+    "type": "bits",
+    "attendu": 130,
+    "nbits": 8,
+    "poids": false,
+    "somme": false,
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 65,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n3",
+    "type": "nombre",
+    "attendu": 256,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "web-08-e2": {
+  "titre": "Binaire et hexadécimal",
+  "module": "web-08",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "A",
+     "C",
+     "E",
+     "F"
+    ],
+    "droite": [
+     "10",
+     "12",
+     "14",
+     "15"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 1
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "3",
+     "8",
+     "A",
+     "F"
+    ],
+    "droite": [
+     "0011",
+     "1000",
+     "1010",
+     "1111"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 28,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 255,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "20",
+     "0x20",
+     "#20"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "acceptes": [
+     "F0",
+     "0xF0",
+     "#F0"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "texte",
+    "acceptes": [
+     "1001"
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "10 en hexadécimal",
+     "FF en hexadécimal",
+     "111 en binaire",
+     "11111 en binaire",
+     "10 en décimal"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "web-09-e1": {
+  "titre": "Le mélangeur de lumière",
+  "module": "web-09",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "couleur",
+    "attendu": [
+     255,
+     255,
+     0
+    ],
+    "tolerance": 5,
+    "hexa": true,
+    "points": 1
+   },
+   {
+    "id": "c2",
+    "type": "couleur",
+    "attendu": [
+     0,
+     255,
+     255
+    ],
+    "tolerance": 5,
+    "hexa": true,
+    "points": 1
+   },
+   {
+    "id": "c3",
+    "type": "couleur",
+    "attendu": [
+     255,
+     128,
+     0
+    ],
+    "tolerance": 30,
+    "cible": "#ff8000",
+    "hexa": false,
+    "points": 2
+   },
+   {
+    "id": "c4",
+    "type": "couleur",
+    "attendu": [
+     51,
+     102,
+     204
+    ],
+    "tolerance": 0,
+    "hexa": true,
+    "points": 2
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "#FF0080",
+     "FF0080"
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "#FFFFFF",
+     "#000000",
+     "#00FF00",
+     "#777777",
+     "#FF00FF"
+    ],
+    "droite": [
+     "Blanc",
+     "Noir",
+     "Vert",
+     "Gris",
+     "Magenta"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "web-09-e2": {
+  "titre": "La palette du club",
+  "module": "web-09",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "style",
+    "libelle": "la page <body>",
+    "selecteur": "body",
+    "propriete": "background-color",
+    "valeur": "#101040",
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "style",
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "propriete": "color",
+    "valeur": "#ffcc00",
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "style",
+    "libelle": "les paragraphes",
+    "selecteur": "p:not(.alerte)",
+    "propriete": "color",
+    "valeur": "#ffffff",
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "style",
+    "libelle": "l'alerte",
+    "selecteur": ".alerte",
+    "propriete": "color",
+    "valeur": "#ff8080",
+    "points": 1
+   }
+  ]
+ },
+ "web-09-e3": {
+  "titre": "Quelle image pour quel usage ?",
+  "module": "web-09",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Le nombre de pixels, largeur × hauteur",
+     "Le nombre de pixels par pouce",
+     "La façon d'enregistrer l'image : .jpg, .png, .svg…",
+     "Les nombres qui représentent chaque pixel"
+    ],
+    "droite": [
+     "Définition",
+     "Résolution",
+     "Format",
+     "Codage"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 480000,
+    "tolerance": 0,
+    "unite": "pixels",
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 1440000,
+    "tolerance": 0,
+    "unite": "octets",
+    "points": 1
+   },
+   {
+    "id": "n3",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "pouces",
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "JPEG",
+     "PNG",
+     "SVG",
+     "GIF"
+    ],
+    "elements": [
+     "Photo des vacances",
+     "Capture d'écran bien nette",
+     "Détourage d'un personnage sur fond transparent, avec 16 millions de couleurs",
+     "Logo affiché en petit et sur une bâche géante",
+     "Petite animation en boucle"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle gagne des détails",
+     "Elle devient floue ou pixelisée",
+     "Son format change"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e1": {
+  "titre": "Le détective des caractères",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "ASCII",
+     "ISO 8859-1",
+     "ISO 8859-15",
+     "UTF-8"
+    ],
+    "droite": [
+     "128 caractères, sans accent",
+     "1 octet, avec é et ç, mais sans €",
+     "1 octet, avec € et œ",
+     "1 à 4 octets, toutes les écritures"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "attendu": 65,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 68,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le clavier est en anglais",
+     "Un fichier UTF-8 est lu comme de l'ISO 8859-1",
+     "La police de caractères manque"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "ASCII suffit",
+     "ASCII ne suffit pas"
+    ],
+    "elements": [
+     "Bonjour",
+     "robot-42",
+     "élève",
+     "ça va",
+     "12 €"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "octets",
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e2": {
+  "titre": "Réparer les accents",
+  "module": "web-10",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "attribut",
+    "libelle": "la balise <meta charset>",
+    "selecteur": "head > meta[charset]",
+    "nom": "charset",
+    "motif": "^utf-8$",
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "contient": "Bibliothèque de l'école",
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "texte",
+    "libelle": "le paragraphe",
+    "selecteur": "p",
+    "contient": "à tous les élèves, de 8 h à 16 h",
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "texte",
+    "libelle": "le lien",
+    "selecteur": "a",
+    "contient": "réseau des bibliothèques",
+    "points": 1
+   },
+   {
+    "id": "t5",
+    "type": "attribut",
+    "libelle": "le lien",
+    "selecteur": "a",
+    "nom": "href",
+    "motif": "^https://www\\.bibliotheque\\.exemple/?$",
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e3": {
+  "titre": "Relatif ou absolu ?",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Lien relatif",
+     "Lien absolu",
+     "Ne marchera pas en ligne"
+    ],
+    "elements": [
+     "pages/agenda.html",
+     "../index.html",
+     "https://www.musee.exemple",
+     "https://meteo.exemple/demain.html",
+     "C:/Documents/logo.svg"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "../images/logo.svg"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "acceptes": [
+     "membres.html",
+     "./membres.html"
+    ],
+    "points": 1
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Ils sont plus colorés",
+     "Ils continuent de marcher si on déplace tout le site",
+     "Ils sont obligatoires en HTML"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Une recette expliquée étape par étape",
+     "Le site de l'école, avec un menu",
+     "Une encyclopédie des animaux aux articles liés entre eux"
+    ],
+    "droite": [
+     "Linéaire",
+     "Hiérarchique",
+     "En réseau"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Créer les dossiers et les fichiers",
+     "Tester tous les liens",
+     "Dessiner l'arbre du site",
+     "Lister les pages nécessaires",
+     "Écrire le menu et les liens"
+    ],
+    "ordre": [
+     3,
+     2,
+     0,
+     4,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
  }
 };
 
@@ -8993,6 +9646,10 @@ var TAILLE_MAX_CELLULE = 45000; // une cellule du classeur contient au plus 50 0
 var SOURCE_WEB = { source: "vide", erreurs: [] };
 var TAILLE_MAX_PROJET = 200000; // caractères (tous les fichiers du projet de l'élève)
 
+// Certains chapitres du module (bases de numération, couleurs, encodage) utilisent les activités du moteur théorique au lieu de
+// l'éditeur de code : leurs exercices portent moteur: "theorie" et l'élève envoie « reponses » au lieu de « projet ».
+function estWebTheorie(ex) { return !!ex && ex.moteur === "theorie"; }
+function corrigerExerciceWeb(ex, req) { return estWebTheorie(ex) ? corrigerTheorie(ex.taches, req.reponses) : corrigerWeb(ex.taches, req.projet); } // Theorie.gs
 function estExerciceWeb(exId) { return /^web-/.test(String(exId || "")); }
 function ongletProgression(exId) { return ONGLETS_MODULES[moduleDe(exId)].progression; } // Code.gs : un onglet par module
 
@@ -9024,7 +9681,7 @@ function chargerExercicesWeb() {
   } else SOURCE_WEB = { source: Object.keys(f).length || Object.keys(so).length ? "classeur" : "vide", erreurs: erreurs };
   WEB_FORMATIFS = f; WEB_SOMMATIFS = so;
   // Les épreuves HTML/CSS rejoignent la liste commune des sommatifs (un seul sommatif actif à la fois, choisi par le professeur)
-  Object.keys(so).forEach(function (id) { var e = {}; Object.keys(so[id]).forEach(function (k) { e[k] = so[id][k]; }); e.moteur = "web"; SOMMATIFS[id] = e; });
+  Object.keys(so).forEach(function (id) { var e = {}; Object.keys(so[id]).forEach(function (k) { e[k] = so[id][k]; }); e.moteur = estWebTheorie(so[id]) ? "theorie" : "web"; SOMMATIFS[id] = e; });
 }
 
 /** Écrit des formatifs HTML/CSS dans l'onglet « Web - Corrigés » (appelé par le fichier privé Import-corriges-web.gs). */
@@ -9079,6 +9736,7 @@ function corrigerWeb(taches, projet) {
 }
 
 function exigerCorrigeWeb(ex) {
+  if (estWebTheorie(ex)) return exigerCorrigeTheorie(ex); // Theorie.gs
   var manque = ex.taches.some(function (t) { return !t.type; });
   if (manque) throw new ErreurUtilisateur("Les corrigés de cet exercice ne sont pas encore dans le classeur : préviens ton professeur (onglet « Web - Corrigés »).");
 }
@@ -9095,7 +9753,7 @@ function actionWebFormatifSoumettre(req) {
   var ex = WEB_FORMATIFS[req.exId];
   if (!ex) throw new ErreurUtilisateur("Exercice inconnu, ou corrigé pas encore dans le classeur (onglet « Web - Corrigés »).");
   exigerCorrigeWeb(ex);
-  var correction = corrigerWeb(ex.taches, req.projet);
+  var correction = corrigerExerciceWeb(ex, req);
   var idEnvoi = idEnvoiPropre(req.idEnvoi);
   return avecEleve(u, function () {
     var deja = u.role === "eleve" ? ligneEnvoi(ONGLETS.WEB_FORMATIF, COL.FORMATIF_ID, idEnvoi) : null;
@@ -9143,7 +9801,7 @@ function actionWebEntrainementValider(req) {
   var u = exigerEleve(req);
   var ex = typeof WEB_ENTRAINEMENTS !== "undefined" ? WEB_ENTRAINEMENTS[String(req.exId || "")] : null;
   if (!ex) throw new ErreurUtilisateur("Entraînement inconnu.");
-  var correction = corrigerWeb(ex.taches, req.projet);
+  var correction = corrigerExerciceWeb(ex, req);
   var reussi = correction.total === correction.max;
   if (u.role !== "eleve") return { ok: true, enregistre: false, reussi: reussi, score: correction.total, max: correction.max, gains: [], remediation: [] };
   var idEnvoi = idEnvoiPropre(req.idEnvoi);
@@ -9215,6 +9873,11 @@ function projetPourCellule(projet) {
  *   reseau        depart (réseau de départ), palette[] (appareils ajoutables), verifs[]  réponse : réseau { appareils, cables }
  *                 Le réseau est SIMULÉ par AstroReseau (modules/reseau/js/moteur/astro-reseau.js, AstroReseau.gs) :
  *                 câbles, adresses, routage, DHCP, DNS ; les vérifications font de vrais « ping ».
+ *   bits          nbits (8), poids? (afficher 128, 64…), somme? (afficher le total), attendu (nombre)   réponse : [0 ou 1 par bit]
+ *   couleur       cible? (« #rrggbb » à imiter), hexa? (afficher le code), attendu [r, v, b], tolerance   réponse : [r, v, b]
+ *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
+ *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
+ *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -9224,7 +9887,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, couleur: 1, recherche: 1, reglages: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -9326,6 +9989,104 @@ function projetPourCellule(projet) {
     return false;
   }
 
+
+  // ---------------------------------------------------------------------------
+  // Moteur de recherche simulé : tous les mots demandés, « expression exacte », -mot exclu, +mot obligatoire (forme exacte),
+  // * remplace un mot dans une expression (ou la fin d'un mot), OU entre deux mots (ET est facultatif), et les options avancées.
+  // ---------------------------------------------------------------------------
+  function motsDe(s) { return normaliser(s).replace(/[^a-z0-9*]+/g, " ").trim().split(" ").filter(Boolean); }
+  function sansPluriel(m) { return m.length > 3 ? m.replace(/[sx]$/, "") : m; }
+  function nettoyerRecherche(v) {
+    v = v && typeof v === "object" ? v : { requete: v };
+    return { requete: String(v.requete == null ? "" : v.requete).slice(0, 200), site: String(v.site || "").slice(0, 60), depuis: Math.max(0, Math.min(9999, entier(v.depuis) || 0)), format: String(v.format || "").slice(0, 10) };
+  }
+  function lireRequete(q) {
+    var s = String(q || "").replace(/[«»“”]/g, '"').replace(/[−–]/g, "-"), termes = [], re = /([+-]?)"([^"]*)"|(\S+)/g, m, ou = false;
+    while ((m = re.exec(s))) {
+      var t = null;
+      if (m[2] !== undefined) t = { genre: "expression", mots: motsDe(m[2]) };
+      else {
+        var brut = m[3];
+        if (/^(OU|OR|ou)$/.test(brut)) { if (termes.length) ou = true; continue; }
+        if (/^(ET|AND|et)$/.test(brut)) continue;
+        var signe = /^[+-]./.test(brut) ? brut.charAt(0) : "";
+        t = { genre: "mot", mots: motsDe(signe ? brut.slice(1) : brut) };
+        m[1] = signe;
+        if (t.mots.length > 1) t.genre = "expression";
+      }
+      if (!t.mots.length) continue;
+      t.exclu = m[1] === "-"; t.obligatoire = m[1] === "+"; t.etoile = t.mots.some(function (x) { return x.indexOf("*") >= 0; });
+      if (ou && !t.exclu && termes.length) { t.ou = true; termes[termes.length - 1].push(t); } else termes.push([t]);
+      ou = false;
+    }
+    return termes; // liste de groupes : un groupe = des termes reliés par OU
+  }
+  function motCorrespond(cherche, mot, exact) {
+    if (cherche === "*") return true;
+    if (cherche.indexOf("*") >= 0) return mot.indexOf(cherche.split("*")[0]) === 0;
+    return exact ? cherche === mot : sansPluriel(cherche) === sansPluriel(mot);
+  }
+  function termePresent(t, mots) {
+    var exact = t.genre === "expression" || t.obligatoire;
+    for (var i = 0; i + t.mots.length <= mots.length; i++) {
+      var ok = true;
+      for (var j = 0; j < t.mots.length && ok; j++) ok = motCorrespond(t.mots[j], mots[i + j], exact);
+      if (ok) return true;
+    }
+    return false;
+  }
+  function domaine(adresse) { return String(adresse || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]; }
+  /** Indices des pages trouvées, dans l'ordre (les titres qui contiennent les mots d'abord). */
+  function chercher(pages, rep) {
+    var r = nettoyerRecherche(rep), groupes = lireRequete(r.requete), site = domaine(r.site).replace(/^\./, "");
+    if (!groupes.some(function (g) { return g.some(function (t) { return !t.exclu; }); })) return [];
+    return tableau(pages).map(function (p, i) {
+      var titre = motsDe(p.titre), tout = titre.concat(motsDe(p.texte)), score = 0;
+      var d = domaine(p.adresse);
+      if (site && d !== site && d.slice(-site.length - 1) !== "." + site) return null;
+      if (r.depuis && Number(p.annee) < r.depuis) return null;
+      if (r.format && String(p.format || "page") !== r.format) return null;
+      var ok = groupes.every(function (g) {
+        if (g[0].exclu) return !termePresent(g[0], tout);
+        return g.some(function (t) { var la = termePresent(t, tout); if (la && termePresent(t, titre)) score++; return la; });
+      });
+      return ok ? { i: i, score: score } : null;
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score || a.i - b.i; }).map(function (x) { return x.i; });
+  }
+  function verifierRecherche(v, t, rep) {
+    var r = nettoyerRecherche(rep), trouvees = chercher(t.pages, r);
+    var termes = [].concat.apply([], lireRequete(r.requete));
+    switch (v.type) {
+      case "trouve": return trouvees.indexOf(v.page) >= 0;
+      case "exclut": return trouvees.length > 0 && trouvees.indexOf(v.page) < 0;
+      case "max": return trouvees.length > 0 && trouvees.length <= v.valeur;
+      case "min": return trouvees.length >= v.valeur;
+      case "operateur": return termes.some(function (x) {
+        return v.op === "guillemets" ? x.genre === "expression" : v.op === "moins" ? x.exclu : v.op === "plus" ? x.obligatoire : v.op === "ou" ? !!x.ou : v.op === "etoile" ? x.etoile : false;
+      });
+      case "expression": return termes.some(function (x) { return x.genre === "expression" && !x.exclu && x.mots.join(" ") === motsDe(v.valeur).join(" "); });
+      case "option": return v.option === "depuis" ? r.depuis >= (v.valeur || 1) : v.option === "site" ? domaine(r.site) === domaine(v.valeur) : r.format === v.valeur;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Réglages simulés (compte, navigateur) : interrupteurs (true / false) et listes de choix (texte)
+  // ---------------------------------------------------------------------------
+  function optionsReglages(t) { return [].concat.apply([], tableau(t.groupes).map(function (g) { return tableau(g.options); })); }
+  function nettoyerReglages(t, rep) {
+    var r = {};
+    rep = rep && typeof rep === "object" ? rep : {};
+    optionsReglages(t).forEach(function (o) {
+      var v = rep[o.id];
+      r[o.id] = v === undefined || v === null ? o.depart : o.choix ? (o.choix.indexOf(String(v)) >= 0 ? String(v) : o.depart) : v === true || v === "true";
+    });
+    return r;
+  }
+  function verifierReglages(v, t, rep) {
+    var x = nettoyerReglages(t, rep)[v.id];
+    return v.type === "parmi" ? tableau(v.valeurs).indexOf(x) >= 0 : x === v.valeur;
+  }
 
   // ---------------------------------------------------------------------------
   // Frappe (module Clavier) : précision = 1 − distance d'édition / longueur du modèle
@@ -9742,12 +10503,34 @@ function projetPourCellule(projet) {
         if (!r.ok) r.message = tx ? "Ce n'est pas la réponse attendue." : "Écris ta réponse.";
         break;
       }
-      case "configurateur": case "explorateur": case "processus": {
+      case "bits": {
+        var nb = Number(t.nbits) || 8, bits = tableau(reponse), valeur = 0, allumes = 0;
+        for (var kb = 0; kb < nb; kb++) { var bit = entier(bits[kb]) === 1 ? 1 : 0; valeur = valeur * 2 + bit; allumes += bit; }
+        r.ok = valeur === Number(t.attendu) && bits.length > 0;
+        if (!r.ok) r.message = !allumes ? "Tous les bits sont encore à 0." : detail ? "Tes interrupteurs donnent " + valeur + (valeur > Number(t.attendu) ? " : c'est trop grand." : " : c'est trop petit.") : "Ce n'est pas le bon nombre.";
+        partiel = false;
+        break;
+      }
+      case "couleur": {
+        var tc = tableau(t.attendu), rc = tableau(reponse).map(entier), tolc = Number(t.tolerance) || 0, NOMS_C = ["rouge", "vert", "bleu"];
+        total = 3;
+        tc.forEach(function (x, k2) {
+          var ec = (rc[k2] === undefined || rc[k2] === null ? 0 : rc[k2]) - x;
+          if (Math.abs(ec) <= tolc) bons++; else rates.push(NOMS_C[k2] + (detail ? (ec > 0 ? " (trop fort)" : " (trop faible)") : ""));
+        });
+        r.ok = bons === 3 && rc.length === 3;
+        if (!rc.some(function (x) { return x; })) bons = 0; // projecteurs éteints : rien n'a été réglé
+        if (!r.ok) r.message = !rc.some(function (x) { return x; }) ? "Les trois lampes sont encore éteintes." : "À régler : " + liste(rates) + ".";
+        break;
+      }
+      case "configurateur": case "explorateur": case "processus": case "recherche": case "reglages": {
         var verifs = tableau(t.verifs);
         total = verifs.length;
         var verifier = function (v, rep) {
           if (t.type === "configurateur") return verifierConfig(v, t, rep && typeof rep === "object" ? rep : {});
           if (t.type === "explorateur") return verifierExplorateur(v, nettoyerFichiers(rep));
+          if (t.type === "recherche") return verifierRecherche(v, t, rep);
+          if (t.type === "reglages") return verifierReglages(v, t, rep);
           var fermes = tableau(rep && rep.fermes).map(String);
           return v.type === "ferme" ? fermes.indexOf(String(v.id)) >= 0 : v.type === "garde" ? fermes.indexOf(String(v.id)) < 0 : false;
         };
@@ -9899,12 +10682,15 @@ function projetPourCellule(projet) {
       else if (t.type === "diaporama") propres[t.id] = nettoyerDiaporama(v);
       else if (t.type === "programme") propres[t.id] = { code: String(v && typeof v === "object" ? v.code || "" : v).slice(0, 20000) };
       else if (t.type === "reseau") propres[t.id] = root.AstroReseau ? root.AstroReseau.nettoyer(v) : { appareils: [], cables: [] };
+      else if (t.type === "recherche") propres[t.id] = nettoyerRecherche(v);
+      else if (t.type === "reglages") propres[t.id] = nettoyerReglages(t, v);
       else propres[t.id] = tableau(v).slice(0, 60).map(entier);
     });
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", bits: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
   var TheorieEngine = {
@@ -9922,7 +10708,11 @@ function projetPourCellule(projet) {
     normaliserRaccourci: normaliserRaccourci,
     normaliser: normaliser,
     lireNombre: lireNombre,
+    chercher: chercher,
+    lireRequete: lireRequete,
+    nettoyerReglages: nettoyerReglages,
     competence: competence,
+    connait: connait,
     champsSolution: function () { return CHAMPS_SOLUTION.slice(); },
   };
 
@@ -13145,6 +13935,433 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "mat-06-e1": {
+  "titre": "Où brancher quoi ?",
+  "module": "mat-06",
+  "taches": [
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/emplacements.svg",
+    "zones": [
+     {
+      "id": "cpu",
+      "x": 26.2,
+      "y": 25.5
+     },
+     {
+      "id": "ram",
+      "x": 45.6,
+      "y": 26.7
+     },
+     {
+      "id": "m2",
+      "x": 35.6,
+      "y": 49.1
+     },
+     {
+      "id": "x16",
+      "x": 36.9,
+      "y": 62.9
+     },
+     {
+      "id": "x1",
+      "x": 20,
+      "y": 76.2
+     },
+     {
+      "id": "sata",
+      "x": 81.9,
+      "y": 69.3
+     }
+    ],
+    "etiquettes": [
+     "Support du processeur",
+     "Fentes de mémoire vive",
+     "Port M.2",
+     "Port PCI Express x16",
+     "Port PCI Express x1",
+     "Prises SATA",
+     "Prise HDMI"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Jouer à des jeux en 3D",
+     "Connecter une tour au Wi-Fi",
+     "Enregistrer l'image d'une console",
+     "Brancher une guitare et un micro de studio",
+     "Ajouter une deuxième prise RJ45"
+    ],
+    "droite": [
+     "Carte graphique",
+     "Carte Wi-Fi",
+     "Carte d'acquisition vidéo",
+     "Carte son",
+     "Carte réseau"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "PCI Express x16",
+     "PCI Express x1",
+     "M.2"
+    ],
+    "elements": [
+     "Carte graphique",
+     "Carte son",
+     "Carte réseau",
+     "SSD NVMe"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Non, il faut la même longueur",
+     "Oui, une carte courte va dans un port plus long",
+     "Oui, mais seulement sans pilote"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "mat-06-e2": {
+  "titre": "Le bon composant",
+  "module": "mat-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Connectique",
+     "Technologie",
+     "Encombrement"
+    ],
+    "elements": [
+     "Se branche en SATA",
+     "Port M.2 nécessaire",
+     "Plateaux magnétiques qui tournent",
+     "Puces de mémoire",
+     "Longueur : 31 cm",
+     "Format 2,5 pouces"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Oui, elle sera juste plus rapide",
+     "Non, l'encoche et la génération sont différentes",
+     "Oui, avec un pilote"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 40,
+    "tolerance": 0,
+    "unite": "secondes",
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "secondes",
+    "points": 1
+   },
+   {
+    "id": "k1",
+    "type": "configurateur",
+    "colonnes": [
+     {
+      "attr": "prise",
+      "libelle": "Connectique"
+     },
+     {
+      "attr": "vitesse",
+      "libelle": "Vitesse",
+      "unite": "Mo/s"
+     },
+     {
+      "attr": "go",
+      "libelle": "Capacité",
+      "unite": "Go"
+     }
+    ],
+    "categories": [
+     {
+      "id": "stockage",
+      "nom": "Stockage",
+      "options": [
+       {
+        "id": "hdd",
+        "nom": "Disque dur",
+        "prise": "SATA",
+        "vitesse": 150,
+        "go": 2000,
+        "prix": 55
+       },
+       {
+        "id": "sata",
+        "nom": "SSD 2,5 pouces",
+        "prise": "SATA",
+        "vitesse": 550,
+        "go": 500,
+        "prix": 45
+       },
+       {
+        "id": "nvme",
+        "nom": "SSD NVMe",
+        "prise": "M.2",
+        "vitesse": 3500,
+        "go": 500,
+        "prix": 55
+       }
+      ]
+     },
+     {
+      "id": "ram",
+      "nom": "Mémoire vive",
+      "options": [
+       {
+        "id": "d48",
+        "nom": "DIMM DDR4",
+        "prise": "DDR4",
+        "go": 8,
+        "prix": 25
+       },
+       {
+        "id": "d416",
+        "nom": "DIMM DDR4",
+        "prise": "DDR4",
+        "go": 16,
+        "prix": 45
+       },
+       {
+        "id": "d516",
+        "nom": "DIMM DDR5",
+        "prise": "DDR5",
+        "go": 16,
+        "prix": 40
+       },
+       {
+        "id": "so16",
+        "nom": "SO-DIMM DDR4 (portable)",
+        "prise": "DDR4 courte",
+        "go": 16,
+        "prix": 40
+       }
+      ]
+     },
+     {
+      "id": "carte",
+      "nom": "Carte d'extension",
+      "options": [
+       {
+        "id": "son",
+        "nom": "Carte son",
+        "prise": "PCI Express x1",
+        "prix": 30
+       },
+       {
+        "id": "wifi",
+        "nom": "Carte Wi-Fi",
+        "prise": "PCI Express x1",
+        "prix": 30
+       },
+       {
+        "id": "gpu",
+        "nom": "Carte graphique",
+        "prise": "PCI Express x16",
+        "prix": 220
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "parmi",
+      "message": "Ce n'est pas le stockage le plus rapide.",
+      "categorie": "stockage",
+      "options": [
+       "nvme"
+      ]
+     },
+     {
+      "type": "parmi",
+      "message": "Cette mémoire ne convient pas : regarde la génération, le format et la capacité.",
+      "categorie": "ram",
+      "options": [
+       "d416"
+      ]
+     },
+     {
+      "type": "parmi",
+      "message": "Cette carte n'apporte pas le Wi-Fi.",
+      "categorie": "carte",
+      "options": [
+       "wifi"
+      ]
+     },
+     {
+      "type": "max",
+      "message": "Le budget de 150 € est dépassé.",
+      "attr": "prix",
+      "valeur": 150
+     }
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "mat-07-e1": {
+  "titre": "Les gestes dans l'ordre",
+  "module": "mat-07",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Retirer le panneau de côté",
+     "Enregistrer son travail et éteindre par le menu",
+     "Toucher le métal du boîtier, puis prendre la carte",
+     "Appuyer quelques secondes sur le bouton de démarrage",
+     "Mettre l'interrupteur sur 0 et débrancher le secteur"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bon geste",
+     "À ne pas faire"
+    ],
+    "elements": [
+     "Tenir la carte par les bords",
+     "Porter un bracelet antistatique",
+     "Photographier les câbles avant de les débrancher",
+     "Travailler sur le tapis du salon",
+     "Forcer pour faire entrer une barrette",
+     "Ouvrir le bloc d'alimentation",
+     "Toucher les contacts dorés"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Toucher le métal du boîtier",
+     "Débrancher le câble secteur",
+     "Attendre quelques minutes",
+     "Appuyer sur le bouton de démarrage, PC débranché"
+    ],
+    "droite": [
+     "Évacuer l'électricité statique du corps",
+     "Éviter l'électrocution",
+     "Laisser refroidir le radiateur",
+     "Vider le courant resté dans les composants"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Oui",
+     "Non, il faut une étincelle visible"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Dans l'ordre inverse du montage",
+     "Au hasard",
+     "En commençant par la carte mère"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "log-01-e1": {
   "titre": "Matériel ou logiciel ?",
   "module": "log-01",
@@ -13955,6 +15172,879 @@ var THEORIE_ENTRAINEMENTS = {
      3
     ],
     "points": 2
+   }
+  ]
+ },
+ "log-06-e1": {
+  "titre": "Les outils du navigateur",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/navigateur.svg",
+    "zones": [
+     {
+      "id": "onglets",
+      "x": 17,
+      "y": 11.8
+     },
+     {
+      "id": "adresse",
+      "x": 65,
+      "y": 21
+     },
+     {
+      "id": "favori",
+      "x": 72.9,
+      "y": 21
+     },
+     {
+      "id": "extensions",
+      "x": 80.6,
+      "y": 21
+     },
+     {
+      "id": "barre",
+      "x": 85,
+      "y": 30.4
+     }
+    ],
+    "etiquettes": [
+     "Onglets",
+     "Barre d'adresse",
+     "Ajouter aux favoris",
+     "Extensions",
+     "Barre de favoris",
+     "Moteur de recherche"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Il faut être en ligne",
+     "Possible hors ligne"
+    ],
+    "elements": [
+     "Envoyer un e-mail",
+     "Faire une recherche sur le web",
+     "Regarder une vidéo en direct",
+     "Relire un document enregistré sur le PC",
+     "Écouter un morceau déjà téléchargé"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "r1",
+    "type": "reglages",
+    "cadre": "AstroNav — Effacer les données de navigation",
+    "groupes": [
+     {
+      "titre": "Période",
+      "options": [
+       {
+        "id": "periode",
+        "nom": "Effacer les données de",
+        "depart": "la dernière heure",
+        "choix": [
+         "la dernière heure",
+         "toute la journée",
+         "les 7 derniers jours"
+        ]
+       }
+      ]
+     },
+     {
+      "titre": "Que faut-il effacer ?",
+      "options": [
+       {
+        "id": "historique",
+        "nom": "Historique",
+        "depart": false,
+        "aide": "les pages visitées"
+       },
+       {
+        "id": "cookies",
+        "nom": "Cookies",
+        "depart": false,
+        "aide": "ils te gardent connecté aux sites"
+       },
+       {
+        "id": "motsdepasse",
+        "nom": "Mots de passe enregistrés",
+        "depart": false
+       },
+       {
+        "id": "favoris",
+        "nom": "Favoris",
+        "depart": false,
+        "aide": "les adresses retenues par la bibliothèque"
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "egal",
+      "message": "La période ne couvre pas toute la journée.",
+      "id": "periode",
+      "valeur": "toute la journée"
+     },
+     {
+      "type": "egal",
+      "message": "L'historique n'est pas effacé.",
+      "id": "historique",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Les cookies te laissent connecté : il faut les effacer.",
+      "id": "cookies",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Tes mots de passe resteraient sur l'ordinateur.",
+      "id": "motsdepasse",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Les favoris de la bibliothèque doivent rester.",
+      "id": "favoris",
+      "valeur": false
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Ta visite, aux yeux des sites et de l'école",
+     "L'historique et les cookies, sur cet ordinateur, une fois la fenêtre fermée",
+     "Les fichiers que tu as téléchargés"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "log-06-e2": {
+  "titre": "Mission recherche",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "operateur",
+      "message": "Utilise le signe moins, collé au mot à exclure.",
+      "op": "moins"
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur la planète Mercure a disparu des résultats.",
+      "page": 0
+     },
+     {
+      "type": "exclut",
+      "message": "Il reste la page sur le métal.",
+      "page": 1
+     },
+     {
+      "type": "exclut",
+      "message": "Il reste la page qui vend un thermomètre.",
+      "page": 4
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r2",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "expression",
+      "message": "Mets l'expression « système solaire » entre guillemets.",
+      "valeur": "système solaire"
+     },
+     {
+      "type": "trouve",
+      "message": "La bonne page n'est pas dans les résultats.",
+      "page": 0
+     },
+     {
+      "type": "max",
+      "message": "Il reste trop de résultats : ajoute le mot demandé.",
+      "valeur": 1
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r3",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": false,
+    "verifs": [
+     {
+      "type": "operateur",
+      "message": "Relie les deux mots avec OU, en majuscules.",
+      "op": "ou"
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur Mars manque.",
+      "page": 5
+     },
+     {
+      "type": "trouve",
+      "message": "La page sur le dieu romain manque.",
+      "page": 2
+     },
+     {
+      "type": "exclut",
+      "message": "La page sur le métal ne devrait pas apparaître.",
+      "page": 1
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "r4",
+    "type": "recherche",
+    "pages": [
+     {
+      "titre": "Mercure, la planète la plus proche du Soleil",
+      "adresse": "https://astronomie.exemple/mercure",
+      "texte": "Mercure est la plus petite planète du système solaire. Une année y dure 88 jours.",
+      "annee": 2025
+     },
+     {
+      "titre": "Mercure (métal) : danger",
+      "adresse": "https://chimie.exemple/mercure",
+      "texte": "Le mercure est un métal liquide et toxique, utilisé autrefois dans le thermomètre.",
+      "annee": 2022
+     },
+     {
+      "titre": "Mercure, dieu romain du commerce",
+      "adresse": "https://mythologie.exemple/mercure",
+      "texte": "Mercure est le messager des dieux romains, avec ses sandales ailées.",
+      "annee": 2019
+     },
+     {
+      "titre": "Mission vers la planète Mercure",
+      "adresse": "https://astronomie.exemple/missions/mercure",
+      "texte": "Une sonde étudie la planète Mercure. Le document présente la mission et son calendrier.",
+      "annee": 2026,
+      "format": "pdf"
+     },
+     {
+      "titre": "Ancien thermomètre au mercure à vendre",
+      "adresse": "https://brocante.exemple/thermometre",
+      "texte": "Thermomètre de collection, très bon état.",
+      "annee": 2024
+     },
+     {
+      "titre": "Mars, la planète rouge",
+      "adresse": "https://astronomie.exemple/mars",
+      "texte": "Mars est une planète rocheuse. La sonde a trouvé des traces d'eau.",
+      "annee": 2024
+     },
+     {
+      "titre": "Les planètes du système solaire",
+      "adresse": "https://ecole.exemple/planetes",
+      "texte": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune : huit planètes tournent autour du Soleil.",
+      "annee": 2018
+     }
+    ],
+    "avancee": true,
+    "verifs": [
+     {
+      "type": "option",
+      "message": "Choisis le format PDF.",
+      "option": "format",
+      "valeur": "pdf"
+     },
+     {
+      "type": "option",
+      "message": "Choisis une date : depuis 2025.",
+      "option": "depuis",
+      "valeur": 2025
+     },
+     {
+      "type": "trouve",
+      "message": "Le document sur la mission n'est pas dans les résultats.",
+      "page": 3
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Une citation, mot pour mot",
+     "Écarter les pages sur un jeu vidéo du même nom",
+     "Accepter deux orthographes",
+     "Remplacer un mot oublié dans une phrase"
+    ],
+    "droite": [
+     "\" \"",
+     "-",
+     "OU",
+     "*"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "log-06-e3": {
+  "titre": "Fiable ou pas fiable ?",
+  "module": "log-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bon signe",
+     "Mauvais signe"
+    ],
+    "elements": [
+     "L'auteur est nommé et professeur de biologie",
+     "La page a été mise à jour ce mois-ci",
+     "Les sources sont citées en bas de page",
+     "Aucun auteur, aucun contact",
+     "Le titre est en majuscules : « ILS VOUS MENTENT !!! »",
+     "La page vend le produit dont elle vante les effets"
+    ],
+    "solution": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "L'article sur les téléphones date de 2009",
+     "Le texte est signé « Anonyme »",
+     "L'article sur le chocolat est payé par un fabricant de chocolat",
+     "L'adresse est journal-info-officiel.gratuit.exemple au lieu de journal.exemple"
+    ],
+    "droite": [
+     "Quand ?",
+     "Qui ?",
+     "Pourquoi ?",
+     "Où ?"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les informations sont vraies",
+     "La connexion entre toi et le site est chiffrée",
+     "Le site appartient à l'État"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Trois sites qui recopient mot pour mot le même article",
+     "Une encyclopédie et le site d'un musée, écrits par des personnes différentes",
+     "Le nombre de « j'aime » sous la vidéo",
+     "La place de la page dans les résultats"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Ouvrir plusieurs pages et les comparer",
+     "Choisir 2 ou 3 mots-clés",
+     "Noter les sources utilisées",
+     "Définir ce que je cherche",
+     "Lire la liste des résultats et l'ajuster"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "log-07-e1": {
+  "titre": "Quel droit est en jeu ?",
+  "module": "log-07",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Théo publie une photo de Lina sans lui demander",
+     "Un camarade diffuse l'adresse et le numéro de téléphone de Sam",
+     "Un site revend le dessin d'une artiste sans son accord",
+     "Un club refuse d'enlever une photo alors que Noa ne veut plus y figurer",
+     "Un moteur affiche toujours un article dépassé, au nom d'une personne qui a demandé son effacement"
+    ],
+    "droite": [
+     "Droit à l'image",
+     "Droit à la vie privée",
+     "Droit à la propriété",
+     "Droit de retrait",
+     "Droit à l'oubli"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Liberté d'expression",
+     "Modération",
+     "Puni par la loi"
+    ],
+    "elements": [
+     "Écrire une critique négative d'un film",
+     "Publier un dessin qui se moque d'un ministre",
+     "Un forum supprime les messages hors sujet",
+     "Une plateforme ferme un compte qui envoie des arnaques",
+     "Menacer quelqu'un dans les commentaires",
+     "Appeler à la haine contre un groupe de personnes"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Rien : elle est sur Internet",
+     "Citer son auteur",
+     "Payer l'auteur",
+     "Attendre 70 ans"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "de la modération",
+     "de la censure",
+     "du droit à l'oubli",
+     "un droit d'usage"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Voir, modifier et partager le code du programme",
+     "Seulement essayer le programme 30 jours",
+     "Dire qu'on a écrit le programme soi-même"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "log-07-e2": {
+  "titre": "Régler un compte",
+  "module": "log-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "reglages",
+    "cadre": "Compte de Lina — Confidentialité",
+    "groupes": [
+     {
+      "titre": "Qui peut me voir ?",
+      "options": [
+       {
+        "id": "profil",
+        "nom": "Visibilité du profil",
+        "depart": "tout le monde",
+        "choix": [
+         "tout le monde",
+         "mes amis",
+         "moi seulement"
+        ]
+       },
+       {
+        "id": "messages",
+        "nom": "Qui peut m'envoyer un message ?",
+        "depart": "tout le monde",
+        "choix": [
+         "tout le monde",
+         "mes amis",
+         "personne"
+        ]
+       },
+       {
+        "id": "moteurs",
+        "nom": "Apparaître dans les moteurs de recherche",
+        "depart": true
+       }
+      ]
+     },
+     {
+      "titre": "Mes données",
+      "options": [
+       {
+        "id": "position",
+        "nom": "Partager ma position",
+        "depart": true,
+        "aide": "les autres voient où tu te trouves"
+       },
+       {
+        "id": "pub",
+        "nom": "Publicité personnalisée",
+        "depart": true,
+        "aide": "d'après ce que tu regardes"
+       }
+      ]
+     },
+     {
+      "titre": "Sécurité",
+      "options": [
+       {
+        "id": "double",
+        "nom": "Double authentification",
+        "depart": false,
+        "aide": "un code en plus du mot de passe"
+       },
+       {
+        "id": "alerte",
+        "nom": "M'avertir d'une connexion inconnue",
+        "depart": true
+       }
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "egal",
+      "message": "Son profil doit être visible par ses amis.",
+      "id": "profil",
+      "valeur": "mes amis"
+     },
+     {
+      "type": "egal",
+      "message": "Seuls ses amis peuvent lui écrire.",
+      "id": "messages",
+      "valeur": "mes amis"
+     },
+     {
+      "type": "egal",
+      "message": "Son profil apparaît encore dans les moteurs de recherche.",
+      "id": "moteurs",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "Sa position est encore partagée.",
+      "id": "position",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "La publicité utilise encore ses habitudes.",
+      "id": "pub",
+      "valeur": false
+     },
+     {
+      "type": "egal",
+      "message": "La double authentification n'est pas activée.",
+      "id": "double",
+      "valeur": true
+     },
+     {
+      "type": "egal",
+      "message": "Garde l'alerte de connexion inconnue : elle la protège.",
+      "id": "alerte",
+      "valeur": true
+     }
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Tu vas chercher une feuille à l'imprimante, deux minutes",
+     "Le cours est fini, tu pars",
+     "Tu quittes ta messagerie sur l'ordinateur d'un ami",
+     "La session d'un camarade est restée ouverte"
+    ],
+    "droite": [
+     "Verrouiller la session",
+     "Fermer la session",
+     "Cliquer sur « Se déconnecter »",
+     "La fermer sans rien lire"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Tout utilisateur",
+     "Administrateur seulement"
+    ],
+    "elements": [
+     "Changer son propre mot de passe",
+     "Créer un document",
+     "Installer un logiciel pour tous",
+     "Créer un compte pour un nouvel élève",
+     "Supprimer le compte d'un autre"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "Ton binôme, qui rédige avec toi",
+     "Ta grand-mère, pour qu'elle voie le résultat",
+     "Une personne que tu ne connais pas"
+    ],
+    "droite": [
+     "Modification",
+     "Lecture seule",
+     "Aucun accès"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 1
    }
   ]
  },
@@ -16204,6 +18294,125 @@ var THEORIE_ENTRAINEMENTS = {
      0,
      2,
      3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "dia-06-e1": {
+  "titre": "Du tableur au document",
+  "module": "dia-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Traitement de texte",
+     "Tableur",
+     "Présentation"
+    ],
+    "elements": [
+     "Écrire la lettre aux parents",
+     "Rédiger le rapport de la fête",
+     "Additionner les recettes de chaque stand",
+     "Trier les participants par classe",
+     "Montrer les résultats à toute l'école sur grand écran"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "d1",
+    "type": "document",
+    "depart": "<p>Rapport de la fête</p><p>Voici ce que chaque stand a vendu :</p>",
+    "verifs": [
+     {
+      "type": "tableau",
+      "message": "Il faut un tableau de 4 lignes et 2 colonnes.",
+      "lignes": 4,
+      "colonnes": 2
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 1, colonne 1 : on attend « Stand ».",
+      "ligne": 0,
+      "colonne": 0,
+      "texte": "Stand"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 2, colonne 2 : on attend « 120 ».",
+      "ligne": 1,
+      "colonne": 1,
+      "texte": "120"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 4, colonne 1 : on attend « Boissons ».",
+      "ligne": 3,
+      "colonne": 0,
+      "texte": "Boissons"
+     },
+     {
+      "type": "ligneTableau",
+      "message": "La première ligne n'est pas en gras.",
+      "ligne": 0,
+      "prop": "g",
+      "valeur": true
+     },
+     {
+      "type": "contient",
+      "message": "La phrase d'introduction a disparu.",
+      "texte": "Voici ce que chaque stand a vendu",
+      "garde": true
+     }
+    ],
+    "points": 4,
+    "html": "<p>Voici le tableau préparé dans le tableur. Sélectionne-le à la souris, copie-le avec <kbd>Ctrl</kbd>+<kbd>C</kbd>, clique dans le document, puis colle avec <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p><table><tr><th>Stand</th><th>Ventes</th></tr><tr><td>Crêpes</td><td>120</td></tr><tr><td>Tombola</td><td>85</td></tr><tr><td>Boissons</td><td>210</td></tr></table>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Passer au document avec Alt+Tab",
+     "Coller avec Ctrl+V",
+     "Sélectionner les cellules dans le tableur",
+     "Cliquer à l'endroit voulu",
+     "Copier avec Ctrl+C"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Les chiffres vont encore changer chaque semaine",
+     "Les chiffres sont définitifs, on veut pouvoir corriger la mise en forme",
+     "Le tableau doit garder exactement son apparence, sans être modifié"
+    ],
+    "droite": [
+     "Avec liaison",
+     "Collage simple",
+     "En image"
+    ],
+    "paires": [
+     0,
+     1,
+     2
     ],
     "points": 2
    }
@@ -27790,6 +29999,234 @@ CARTES.push(
     theorie: "En 1989, au laboratoire européen de physique près de Genève, Tim Berners-Lee propose le Web : des pages reliées par des liens, avec HTTP et HTML. Le premier site ouvre en 1991.",
     exemple: { etapes: ["1989 : l'idée", "HTTP + HTML", "1991 : le premier site"] },
     defi: defiTheorie_("Quiz.", [tQcm_("Qui a inventé le Web ?", ["Tim Berners-Lee", "Ada Lovelace", "Alan Turing"], [0])]) }
+);
+
+
+// ===== CartesComplements3.gs =====
+/**
+ * CartesComplements3.gs — Séries de cartes des chapitres ajoutés en 3e pour couvrir le référentiel (unités 0, 1 et 3) :
+ * recherche et sécurité des comptes (log-06, log-07), extensions et montage (mat-06, mat-07), combiner les logiciels (dia-06),
+ * bases, couleurs, images et caractères (web-08 à web-10).
+ * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
+ * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
+ */
+function tBits_(consigne, attendu) { return { type: "bits", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
+function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
+function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
+function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }
+var MEDIAS_WEB_ = "modules/html-css/contenu/medias/";
+
+SERIES_CARTES.push(
+  { id: "log-recherche", app: "log", module: "log-06", nom: "Chercher et vérifier", icone: "🔎", legendaire: "log-croiser" },
+  { id: "log-comptes", app: "log", module: "log-07", nom: "Mes comptes, mes droits", icone: "🛂", legendaire: "log-oubli" },
+  { id: "mat-extensions", app: "mat", module: "mat-06", nom: "Extensions et comparaisons", icone: "🧩", legendaire: "mat-norme" },
+  { id: "mat-atelier", app: "mat", module: "mat-07", nom: "L'atelier de montage", icone: "🪛", legendaire: "mat-statique" },
+  { id: "dia-ensemble", app: "dia", module: "dia-06", nom: "Les logiciels en équipe", icone: "🤝", legendaire: "dia-presse-papiers" },
+  { id: "web-bases", app: "web", module: "web-08", nom: "Compter en 2, 10 et 16", icone: "🔢", legendaire: "web-leibniz" },
+  { id: "web-lumiere", app: "web", module: "web-09", nom: "Lumière et pixels", icone: "🌈", legendaire: "web-seize-millions" },
+  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" }
+);
+CARTES.push(
+  // ---------------------------------------------------------------- Chercher et vérifier (log-06)
+  { id: "log-mots-cles", app: "log", serie: "log-recherche", rarete: "commune", nom: "Les mots-clés", icone: "🔑",
+    theorie: "Un moteur de recherche compare tes mots à ceux des pages. Trois ou quatre mots précis suffisent : pas de phrase entière, pas de petits mots comme « le » ou « est-ce que ».",
+    exemple: { etapes: ["« Est-ce que le loup vit en Belgique ? »", "loup Belgique habitat"] },
+    defi: defiTheorie_("Choisis bien.", [tQcm_("Quelle recherche est la plus efficace ?", ["je voudrais savoir quand on a construit le beffroi", "beffroi date construction", "beffroi"], [1])]) },
+  { id: "log-guillemets", app: "log", serie: "log-recherche", rarete: "commune", nom: "Les guillemets", icone: "❝",
+    theorie: "Entre guillemets, les mots doivent se suivre exactement dans cet ordre. Idéal pour un nom, un titre ou une citation.",
+    exemple: { etapes: ["chat noir : les deux mots, n'importe où", "\"chat noir\" : l'expression exacte"] },
+    defi: defiTheorie_("L'expression exacte.", [tSaisie_("Écris la recherche de l'expression exacte : petit prince", ["\"petit prince\"", "« petit prince »", "«petit prince»"])]) },
+  { id: "log-moins", app: "log", serie: "log-recherche", rarete: "peu-commune", nom: "Le signe moins", icone: "➖",
+    theorie: "Un moins collé devant un mot écarte les pages qui le contiennent. « OU » élargit : l'un des deux mots suffit. L'étoile remplace un mot oublié.",
+    exemple: { etapes: ["jaguar -voiture : seulement l'animal", "vélo OU bicyclette : l'un ou l'autre"] },
+    defi: defiTheorie_("Le bon opérateur.", [tAssocier_("Associe.", [["Exclure un mot", "-"], ["L'un ou l'autre", "OU"], ["Remplacer un mot oublié", "*"], ["Expression exacte", "\" \""]])]) },
+  { id: "log-navigateur", app: "log", serie: "log-recherche", rarete: "rare", nom: "Navigateur ou moteur ?", icone: "🧭",
+    theorie: "Le navigateur est le programme qui affiche les pages. Le moteur de recherche est un site qui trouve des pages. Favoris, historique et extensions appartiennent au navigateur.",
+    exemple: { schema: MEDIAS_LOG_ + "navigateur.svg", allumer: "#n-favori", etapes: ["Navigateur : programme", "Moteur : site web"] },
+    defi: defiTheorie_("Ne les confonds pas.", [tClasser_("À qui est-ce ?", ["Navigateur", "Moteur de recherche"], [["Les favoris", 0], ["L'historique des pages", 0], ["La liste de résultats", 1], ["Les extensions", 0]])]) },
+  { id: "log-source", app: "log", serie: "log-recherche", rarete: "epique", nom: "Qui, quand, où, pourquoi ?", icone: "🕵️",
+    theorie: "Quatre questions avant de croire une page : qui l'écrit ? quand ? où est-elle publiée ? pourquoi, pour informer ou pour vendre ? Une page sans auteur ni date mérite ta méfiance.",
+    exemple: { schema: MEDIAS_LOG_ + "fiabilite.svg", allumer: "#f-qui", etapes: ["Qui ?", "Quand ?", "Où ?", "Pourquoi ?"] },
+    defi: defiTheorie_("Mène l'enquête.", [tAssocier_("Quelle question se poser ?", [["La page n'est pas signée", "Qui ?"], ["L'article a douze ans", "Quand ?"], ["Le site vend le produit qu'il conseille", "Pourquoi ?"]])]) },
+  { id: "log-croiser", app: "log", serie: "log-recherche", rarete: "legendaire", nom: "Croiser les sources", icone: "⚖️",
+    theorie: "Journalistes et scientifiques ne se contentent jamais d'une source : ils en cherchent au moins deux, indépendantes. Dix sites qui recopient la même phrase ne comptent que pour une seule source.",
+    exemple: { schema: MEDIAS_LOG_ + "fiabilite.svg", allumer: "#f-croiser", etapes: ["Source 1", "Source 2, indépendante", "Elles sont d'accord : je peux m'y fier"] },
+    defi: defiTheorie_("Compte les sources.", [tNombre_("Cinq blogs recopient mot pour mot un même article. Combien de sources indépendantes cela fait-il ?", 1)]) },
+  // ---------------------------------------------------------------- Mes comptes, mes droits (log-07)
+  { id: "log-session", app: "log", serie: "log-comptes", rarete: "commune", nom: "La session", icone: "🚪",
+    theorie: "Ouvrir une session, c'est entrer dans son compte : on retrouve ses fichiers et ses réglages. Sur un PC partagé, on la ferme en partant.",
+    exemple: { etapes: ["J'ouvre ma session", "Je travaille", "Je ferme ma session"] },
+    defi: defiTheorie_("Au CDI.", [tQcm_("Tu quittes un ordinateur de l'école. Que fais-tu ?", ["Je baisse l'écran", "Je ferme ma session", "Je laisse tout ouvert pour demain"], [1])]) },
+  { id: "log-admin", app: "log", serie: "log-comptes", rarete: "commune", nom: "L'administrateur", icone: "👑",
+    theorie: "L'administrateur peut installer des programmes, créer des comptes et changer les réglages de tous. L'utilisateur standard ne modifie que son espace : c'est plus sûr pour tous les jours.",
+    exemple: { etapes: ["Administrateur : tout l'ordinateur", "Standard : seulement son espace"] },
+    defi: defiTheorie_("Qui peut le faire ?", [tClasser_("Qui peut le faire ?", ["Tout utilisateur", "Administrateur"], [["Créer un dossier dans ses documents", 0], ["Créer un compte pour un autre", 1], ["Installer un programme pour tous", 1], ["Changer son fond d'écran", 0]])]) },
+  { id: "log-droits-acces", app: "log", serie: "log-comptes", rarete: "peu-commune", nom: "Lire ou modifier ?", icone: "🔐",
+    theorie: "Chaque fichier a un propriétaire. Il décide qui peut le lire et qui peut le modifier. On donne à chacun le droit nécessaire, pas plus.",
+    exemple: { etapes: ["Propriétaire : décide", "Modification : peut changer", "Lecture : peut seulement voir"] },
+    defi: defiTheorie_("Le bon droit.", [tClasser_("Quel droit donner ?", ["Lecture", "Modification"], [["Le public qui consulte l'affiche", 0], ["Le camarade qui écrit la moitié du texte", 1], ["La classe qui reçoit la correction", 0]])]) },
+  { id: "log-image", app: "log", serie: "log-comptes", rarete: "rare", nom: "Le droit à l'image", icone: "📸",
+    theorie: "On ne publie pas la photo d'une personne reconnaissable sans son accord. Pour un jeune, celui des parents compte aussi. Et chacun peut changer d'avis et demander le retrait.",
+    exemple: { etapes: ["Je demande", "J'attends le oui", "Je publie… ou pas"] },
+    defi: defiTheorie_("Avant de publier.", [tQcm_("Tu as pris une photo drôle de ton ami. Peux-tu la publier ?", ["Oui, je suis l'auteur de la photo", "Non, pas sans son accord", "Oui, si je retire son nom"], [1])]) },
+  { id: "log-moderation", app: "log", serie: "log-comptes", rarete: "epique", nom: "Dire, modérer, censurer", icone: "🗣️",
+    theorie: "La liberté d'expression a des limites : insultes, menaces, haine et diffamation sont interdites. Modérer, c'est faire respecter ces règles. Censurer, c'est empêcher une opinion autorisée.",
+    exemple: { etapes: ["Opinion : permise", "Insulte, menace : interdites", "Modérer n'est pas censurer"] },
+    defi: defiTheorie_("Permis ou interdit ?", [tClasser_("Est-ce permis en ligne ?", ["Permis", "Interdit"], [["« Je n'ai pas aimé ce film »", 0], ["Menacer quelqu'un", 1], ["Critiquer poliment une décision", 0], ["Appeler à la haine", 1]])]) },
+  { id: "log-oubli", app: "log", serie: "log-comptes", rarete: "legendaire", nom: "Le droit à l'oubli", icone: "🌫️",
+    theorie: "En 2014, la justice européenne reconnaît qu'on peut demander à un moteur de retirer un résultat dépassé sur soi. Depuis 2018, le règlement européen sur les données (RGPD) renforce le droit à l'effacement.",
+    exemple: { etapes: ["2014 : décision de la Cour de justice", "2018 : le RGPD s'applique", "Je demande au site, puis à l'autorité"] },
+    defi: defiTheorie_("Remonte le temps.", [tOrdonner_("Dans quel ordre agir pour faire retirer une photo ?", ["Garder une preuve : capture et adresse", "Demander le retrait à la personne ou au site", "Sans réponse, s'adresser à l'autorité de protection des données"], [1, 2, 0])]) },
+  // ---------------------------------------------------------------- Extensions et comparaisons (mat-06)
+  { id: "mat-extension", app: "mat", serie: "mat-extensions", rarete: "commune", nom: "La carte d'extension", icone: "🧩",
+    theorie: "Une carte qu'on enfiche dans la carte mère pour ajouter une fonction ou en améliorer une : image, son, réseau, Wi-Fi…",
+    exemple: { schema: MEDIAS_MAT_ + "emplacements.svg", allumer: "#m-x1", etapes: ["Un port libre", "La carte", "Un pilote, et ça marche"] },
+    defi: defiTheorie_("La bonne carte.", [tAssocier_("Associe.", [["Jouer en 3D", "Carte graphique"], ["Se passer de câble réseau", "Carte Wi-Fi"], ["Enregistrer un instrument", "Carte son"]])]) },
+  { id: "mat-pilote", app: "mat", serie: "mat-extensions", rarete: "commune", nom: "Le pilote", icone: "🧑‍✈️",
+    theorie: "Le pilote est le petit programme qui apprend au système à utiliser un matériel. Sans lui, une carte bien montée reste muette.",
+    exemple: { etapes: ["Carte montée", "Pilote installé", "Le système la reconnaît"] },
+    defi: defiTheorie_("Carte muette.", [tQcm_("La carte est bien branchée, mais le système l'ignore. Que manque-t-il sans doute ?", ["Le pilote", "Un écran plus grand", "Une vis"], [0])]) },
+  { id: "mat-pcie", app: "mat", serie: "mat-extensions", rarete: "peu-commune", nom: "Le port PCI Express", icone: "🔌",
+    theorie: "Le port long, x16, reçoit la carte graphique. Le port court, x1, reçoit son, réseau ou Wi-Fi. Une carte courte va dans un port long, jamais l'inverse.",
+    exemple: { schema: MEDIAS_MAT_ + "emplacements.svg", allumer: "#m-x16", etapes: ["x16 : carte graphique", "x1 : son, réseau, Wi-Fi"] },
+    defi: defiTheorie_("Court ou long ?", [tClasser_("Quel port ?", ["x16", "x1"], [["Carte graphique", 0], ["Carte son", 1], ["Carte réseau", 1]])]) },
+  { id: "mat-comparer", app: "mat", serie: "mat-extensions", rarete: "rare", nom: "Trois critères", icone: "📏",
+    theorie: "Pour comparer deux composants : la connectique (quelle prise ?), la technologie (comment ça marche, à quelle vitesse ?) et l'encombrement (est-ce que ça rentre ?).",
+    exemple: { schema: MEDIAS_MAT_ + "stockages.svg", allumer: "#d-ssd", etapes: ["Connectique", "Technologie", "Encombrement"] },
+    defi: defiTheorie_("Le bon critère.", [tAssocier_("Associe.", [["Port M.2", "Connectique"], ["Plateaux qui tournent", "Technologie"], ["31 cm de long", "Encombrement"]])]) },
+  { id: "mat-nvme", app: "mat", serie: "mat-extensions", rarete: "epique", nom: "La barrette éclair", icone: "⚡",
+    theorie: "Un SSD NVMe se couche dans le port M.2 et dépasse 3 000 Mo/s. Un SSD SATA atteint environ 550 Mo/s et un disque dur 150 Mo/s.",
+    exemple: { schema: MEDIAS_MAT_ + "stockages.svg", allumer: "#d-m2", etapes: ["Disque dur : 150 Mo/s", "SSD SATA : 550 Mo/s", "SSD NVMe : 3 000 Mo/s et plus"] },
+    defi: defiTheorie_("Du plus lent au plus rapide.", [tOrdonner_("Range du plus lent au plus rapide.", ["Disque dur", "SSD SATA", "SSD NVMe"], [2, 0, 1])]) },
+  { id: "mat-norme", app: "mat", serie: "mat-extensions", rarete: "legendaire", nom: "La force des normes", icone: "🏛️",
+    theorie: "Pourquoi la carte d'un fabricant va-t-elle dans la carte mère d'un autre ? Parce qu'ils suivent la même norme. Avec les ports d'extension ouverts des années 1980, chacun a pu composer son ordinateur.",
+    exemple: { etapes: ["Même forme de port", "Mêmes signaux", "Des pièces de marques différentes"] },
+    defi: defiTheorie_("À quoi sert une norme ?", [tQcm_("Que permet une norme comme PCI Express ?", ["Assembler des pièces de fabricants différents", "Rendre toutes les cartes identiques", "Se passer d'électricité"], [0])]) },
+  // ---------------------------------------------------------------- L'atelier de montage (mat-07)
+  { id: "mat-courant", app: "mat", serie: "mat-atelier", rarete: "commune", nom: "Couper le courant", icone: "🔌",
+    theorie: "Avant d'ouvrir : éteindre par le menu, débrancher le secteur, puis appuyer quelques secondes sur le bouton de démarrage pour vider le courant restant.",
+    exemple: { etapes: ["Éteindre", "Débrancher", "Vider le courant", "Ouvrir"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Éteindre par le menu", "Débrancher le secteur", "Appuyer sur le bouton de démarrage", "Ouvrir le boîtier"], [2, 0, 3, 1])]) },
+  { id: "mat-bords", app: "mat", serie: "mat-atelier", rarete: "commune", nom: "Tenir par les bords", icone: "🤏",
+    theorie: "On tient une carte par ses bords, sans toucher les contacts dorés ni les puces. On la pose sur son sachet antistatique.",
+    exemple: { etapes: ["Par les bords", "Jamais les contacts", "Sur le sachet"] },
+    defi: defiTheorie_("Où mettre les doigts ?", [tQcm_("Comment tenir une barrette de mémoire ?", ["Par les contacts dorés", "Par les bords", "Par les puces"], [1])]) },
+  { id: "mat-encoche", app: "mat", serie: "mat-atelier", rarete: "peu-commune", nom: "L'encoche", icone: "🧷",
+    theorie: "L'encoche d'une barrette ou d'une carte n'est pas au milieu : la pièce n'entre que dans un sens. Si ça force, c'est le mauvais sens ou le mauvais modèle.",
+    exemple: { etapes: ["Je repère l'encoche", "J'aligne", "J'appuie jusqu'au clic"] },
+    defi: defiTheorie_("Ça coince !", [tQcm_("La barrette refuse d'entrer. Que fais-tu ?", ["Je force", "Je vérifie le sens et le modèle", "Je coupe l'encoche"], [1])]) },
+  { id: "mat-alim-fermee", app: "mat", serie: "mat-atelier", rarete: "rare", nom: "Le bloc interdit", icone: "⛔",
+    theorie: "L'alimentation transforme le courant de la prise. Ses condensateurs peuvent rester chargés, même débranchés : on la remplace entière, on ne l'ouvre jamais.",
+    exemple: { etapes: ["En panne ?", "Je remplace le bloc entier", "Je ne l'ouvre jamais"] },
+    defi: defiTheorie_("Danger ou pas ?", [tClasser_("Peut-on le faire soi-même, PC débranché ?", ["Oui", "Jamais"], [["Ajouter une barrette de mémoire", 0], ["Ouvrir le bloc d'alimentation", 1], ["Remplacer un disque", 0]])]) },
+  { id: "mat-inverse", app: "mat", serie: "mat-atelier", rarete: "epique", nom: "Le chemin à l'envers", icone: "🔄",
+    theorie: "On démonte dans l'ordre inverse du montage : ce qui est posé en dernier sort en premier. Une photo avant chaque étape, et le remontage devient facile.",
+    exemple: { schema: MEDIAS_MAT_ + "boitier-iso.svg", etapes: ["Panneau", "Câbles et carte graphique", "Disques et mémoire", "Carte mère en dernier"] },
+    defi: defiTheorie_("Démonte la tour.", [tOrdonner_("Remets le démontage dans l'ordre.", ["Retirer le panneau", "Débrancher les câbles internes", "Retirer la carte graphique", "Retirer la carte mère"], [3, 1, 0, 2])]) },
+  { id: "mat-statique", app: "mat", serie: "mat-atelier", rarete: "legendaire", nom: "La foudre invisible", icone: "🌩️",
+    theorie: "En marchant sur un tapis, ton corps peut atteindre des milliers de volts. Tu ne sens rien sous 3 000 volts environ, mais une puce peut mourir bien avant. Touche le métal du boîtier !",
+    exemple: { etapes: ["Je marche : je me charge", "Je touche le métal", "Je peux prendre le composant"] },
+    defi: defiTheorie_("Protège les puces.", [tClasser_("Protège ou menace les puces ?", ["Protège", "Menace"], [["Bracelet antistatique relié au boîtier", 0], ["Pull en laine et tapis", 1], ["Toucher le métal du boîtier", 0]])]) },
+  // ---------------------------------------------------------------- Les logiciels en équipe (dia-06)
+  { id: "dia-bon-outil", app: "dia", serie: "dia-ensemble", rarete: "commune", nom: "Le bon outil", icone: "🧰",
+    theorie: "Calculer : tableur. Rédiger : traitement de texte. Montrer à un public : présentation. Un vrai projet utilise souvent les trois.",
+    exemple: { etapes: ["Tableur : calculer", "Texte : rédiger", "Présentation : montrer"] },
+    defi: defiTheorie_("Répartis le travail.", [tAssocier_("Associe.", [["Calculer un budget", "Tableur"], ["Écrire un rapport", "Traitement de texte"], ["Parler devant la classe", "Présentation"]])]) },
+  { id: "dia-copier-tableau", app: "dia", serie: "dia-ensemble", rarete: "commune", nom: "Le tableau voyageur", icone: "🚚",
+    theorie: "On sélectionne les cellules dans le tableur, Ctrl+C, puis Ctrl+V dans le texte ou la diapositive. Inutile de tout retaper, et aucune faute de recopie.",
+    exemple: { etapes: ["Sélectionner", "Ctrl+C", "Changer de logiciel", "Ctrl+V"] },
+    defi: defiTheorie_("Fais voyager le tableau.", [tOrdonner_("Remets dans l'ordre.", ["Sélectionner les cellules", "Copier", "Ouvrir le document", "Coller"], [3, 1, 0, 2])]) },
+  { id: "dia-copie-figee", app: "dia", serie: "dia-ensemble", rarete: "peu-commune", nom: "La copie figée", icone: "🧊",
+    theorie: "Un tableau collé est une simple copie. Si les nombres changent dans le tableur, la copie ne bouge pas : il faut recoller, ou coller avec une liaison.",
+    exemple: { etapes: ["Je colle", "Le tableur change", "La copie reste ancienne"] },
+    defi: defiTheorie_("Mise à jour ?", [tQcm_("Tu corriges un nombre dans le tableur. Et le tableau déjà collé dans le rapport ?", ["Il se corrige tout seul", "Il garde l'ancien nombre : je recolle", "Il disparaît"], [1])]) },
+  { id: "dia-trois-chiffres", app: "dia", serie: "dia-ensemble", rarete: "rare", nom: "Trois chiffres, pas trente", icone: "3️⃣",
+    theorie: "Le grand tableau va dans le rapport, que l'on lit tranquillement. Sur la diapositive, on garde trois chiffres clés ou un graphique, lisibles du fond de la classe.",
+    exemple: { etapes: ["Rapport : tableau complet", "Diapositive : l'essentiel"] },
+    defi: defiTheorie_("Où le mettre ?", [tClasser_("Où le placer ?", ["Rapport", "Diapositive"], [["Tableau de 30 lignes", 0], ["Un graphique simple", 1], ["Un chiffre en très grand", 1]])]) },
+  { id: "dia-secours", app: "dia", serie: "dia-ensemble", rarete: "epique", nom: "Le dossier du projet", icone: "🗃️",
+    theorie: "Un dossier par projet, des noms de fichiers clairs, une copie ailleurs, et un PDF pour ce que l'on remet : tout le monde retrouve tout, même le jour J.",
+    exemple: { etapes: ["enquete-resultats", "enquete-rapport", "enquete-expose", "Une copie de secours"] },
+    defi: defiTheorie_("Un nom clair.", [tQcm_("Quel est le meilleur nom de fichier ?", ["doc1-final-final2", "enquete-cantine-rapport", "truc"], [1])]) },
+  { id: "dia-presse-papiers", app: "dia", serie: "dia-ensemble", rarete: "legendaire", nom: "L'inventeur du copier-coller", icone: "✂️",
+    theorie: "Dans les années 1970, l'informaticien Larry Tesler met au point le couper-copier-coller avec son équipe. Le nom vient des rédactions, où l'on découpait le papier aux ciseaux pour le coller ailleurs.",
+    exemple: { etapes: ["Avant : ciseaux et colle", "Années 1970 : couper, copier, coller", "Aujourd'hui : partout"] },
+    defi: defiTheorie_("Couper ou copier ?", [tAssocier_("Associe.", [["Couper", "Le texte quitte sa place"], ["Copier", "Le texte reste, un double est mémorisé"], ["Coller", "Le texte mémorisé apparaît"]])]) },
+  // ---------------------------------------------------------------- Compter en 2, 10 et 16 (web-08)
+  { id: "web-bit", app: "web", serie: "web-bases", rarete: "commune", nom: "Le bit", icone: "💡",
+    theorie: "Un bit vaut 0 ou 1 : le courant ne passe pas, ou il passe. C'est la plus petite information d'un ordinateur.",
+    exemple: { etapes: ["0 : éteint", "1 : allumé", "8 bits : un octet"] },
+    defi: defiWebTheorie_("Allume !", [tBits_("Écris 3 en binaire.", 3)]) },
+  { id: "web-octet", app: "web", serie: "web-bases", rarete: "commune", nom: "L'octet", icone: "🎛️",
+    theorie: "Huit bits côte à côte. Leurs poids : 128, 64, 32, 16, 8, 4, 2, 1. Un octet va de 0 à 255.",
+    exemple: { etapes: ["00000000 = 0", "00001010 = 8 + 2 = 10", "11111111 = 255"] },
+    defi: defiWebTheorie_("Règle l'octet.", [tBits_("Écris 40 en binaire.", 40)]) },
+  { id: "web-hexa", app: "web", serie: "web-bases", rarete: "peu-commune", nom: "L'hexadécimal", icone: "🅰️",
+    theorie: "La base 16 compte de 0 à 9, puis A = 10, B = 11, C = 12, D = 13, E = 14 et F = 15. Après F vient 10, qui vaut seize.",
+    exemple: { etapes: ["9 = 9", "A = 10", "F = 15", "10 = 16"] },
+    defi: defiWebTheorie_("Des lettres qui comptent.", [tNombre_("Combien vaut 1A (hexadécimal) en décimal ?", 26)]) },
+  { id: "web-quatre-bits", app: "web", serie: "web-bases", rarete: "rare", nom: "Paquets de quatre", icone: "📦",
+    theorie: "Un chiffre hexadécimal remplace exactement quatre bits. On coupe l'octet en deux et on traduit chaque moitié.",
+    exemple: { etapes: ["11010011", "1101 | 0011", "D | 3", "D3"] },
+    defi: defiWebTheorie_("Coupe et traduis.", [tSaisie_("Écris 11100101 (binaire) en hexadécimal.", ["E5", "0xE5", "#E5"])]) },
+  { id: "web-divise", app: "web", serie: "web-bases", rarete: "epique", nom: "Diviser par seize", icone: "➗",
+    theorie: "Du décimal vers l'hexadécimal : on divise par 16. Le quotient donne le premier chiffre, le reste donne le second. 200 ÷ 16 = 12 (C), reste 8 : C8.",
+    exemple: { etapes: ["200 ÷ 16 = 12, reste 8", "12 = C", "200 = C8"] },
+    defi: defiWebTheorie_("À toi de diviser.", [tSaisie_("Écris 165 (décimal) en hexadécimal.", ["A5", "0xA5", "#A5"])]) },
+  { id: "web-leibniz", app: "web", serie: "web-bases", rarete: "legendaire", nom: "Leibniz et le binaire", icone: "📜",
+    theorie: "En 1703, le philosophe Leibniz publie un article sur le calcul avec 0 et 1. Personne n'en a l'usage… jusqu'aux ordinateurs, plus de deux siècles plus tard.",
+    exemple: { etapes: ["1703 : l'article de Leibniz", "Années 1930-1940 : les premiers calculateurs binaires", "Aujourd'hui : partout"] },
+    defi: defiWebTheorie_("Compte comme Leibniz.", [tOrdonner_("Range du plus petit au plus grand.", ["1", "10", "11", "100"], [3, 1, 0, 2])]) },
+  // ---------------------------------------------------------------- Lumière et pixels (web-09)
+  { id: "web-pixel", app: "web", serie: "web-lumiere", rarete: "commune", nom: "Le pixel", icone: "🟥",
+    theorie: "Le plus petit point d'une image ou d'un écran. Chacun mélange trois lumières : rouge, verte et bleue.",
+    exemple: { schema: MEDIAS_WEB_ + "definition.svg", allumer: "#p-8", etapes: ["Rouge", "Vert", "Bleu"] },
+    defi: defiWebTheorie_("Un seul pixel.", [tCouleur_("Allume seulement le vert, à fond.", [0, 255, 0], 5)]) },
+  { id: "web-additive", app: "web", serie: "web-lumiere", rarete: "commune", nom: "La synthèse additive", icone: "🔦",
+    theorie: "Avec la lumière, on additionne : rouge + vert = jaune, rouge + bleu = magenta, vert + bleu = cyan, et les trois donnent du blanc.",
+    exemple: { schema: MEDIAS_WEB_ + "synthese-additive.svg", allumer: "#a-jaune", etapes: ["R + V = jaune", "R + B = magenta", "V + B = cyan"] },
+    defi: defiWebTheorie_("Additionne les lumières.", [tCouleur_("Fais du magenta vif.", [255, 0, 255], 5)]) },
+  { id: "web-definition", app: "web", serie: "web-lumiere", rarete: "peu-commune", nom: "La définition", icone: "🔲",
+    theorie: "Le nombre de pixels d'une image : largeur × hauteur. Agrandir une image n'ajoute aucun détail, elle devient seulement floue.",
+    exemple: { schema: MEDIAS_WEB_ + "definition.svg", allumer: "#p-32", etapes: ["8 × 8 = 64", "16 × 16 = 256", "32 × 32 = 1 024"] },
+    defi: defiWebTheorie_("Compte les pixels.", [tNombre_("Combien de pixels dans une image de 200 × 100 ?", 20000, "pixels")]) },
+  { id: "web-resolution", app: "web", serie: "web-lumiere", rarete: "rare", nom: "La résolution", icone: "🖨️",
+    theorie: "Le nombre de pixels par pouce (2,54 cm). Pour imprimer net, il en faut environ 300. Taille imprimée = pixels ÷ résolution.",
+    exemple: { etapes: ["1 200 pixels", "÷ 300 ppp", "= 4 pouces, environ 10 cm"] },
+    defi: defiWebTheorie_("Prêt à imprimer ?", [tNombre_("Quelle largeur imprimée, en pouces, pour 1 800 pixels à 300 ppp ?", 6, "pouces")]) },
+  { id: "web-formats-image", app: "web", serie: "web-lumiere", rarete: "epique", nom: "Le bon format", icone: "🖼️",
+    theorie: "Photo : JPEG. Capture d'écran ou fond transparent : PNG. Logo net à toutes les tailles : SVG, fait de formes et non de pixels. Petite animation : GIF.",
+    exemple: { etapes: ["Photo : JPEG", "Transparence : PNG", "Logo : SVG", "Animation : GIF"] },
+    defi: defiWebTheorie_("Choisis le format.", [tAssocier_("Associe.", [["Photo de classe", "JPEG"], ["Logo agrandi sur une bâche", "SVG"], ["Capture d'écran", "PNG"], ["Petite animation", "GIF"]])]) },
+  { id: "web-seize-millions", app: "web", serie: "web-lumiere", rarete: "legendaire", nom: "16 millions de couleurs", icone: "🎆",
+    theorie: "Un octet par lumière : 256 × 256 × 256 = 16 777 216 couleurs. C'est plus que ce que l'œil sait distinguer, et tout tient dans six chiffres après un dièse.",
+    exemple: { etapes: ["Rouge : 00 à FF", "Vert : 00 à FF", "Bleu : 00 à FF", "#RRVVBB"] },
+    defi: defiWebTheorie_("Une couleur parmi des millions.", [tCouleur_("Affiche exactement #8040C0.", [128, 64, 192])]) },
+  // ---------------------------------------------------------------- Caractères et liens (web-10)
+  { id: "web-ascii", app: "web", serie: "web-caracteres", rarete: "commune", nom: "ASCII", icone: "🔤",
+    theorie: "Le premier grand code de caractères, en 1963 : 128 caractères sur 7 bits. A vaut 65, B vaut 66… mais il n'y a aucun accent.",
+    exemple: { etapes: ["A = 65", "B = 66", "a = 97", "é = absent !"] },
+    defi: defiWebTheorie_("Le numéro d'une lettre.", [tNombre_("A vaut 65. Combien vaut E ?", 69)]) },
+  { id: "web-meta-charset", app: "web", serie: "web-caracteres", rarete: "commune", nom: "Annoncer le code", icone: "📣",
+    theorie: "<meta charset=\"UTF-8\"> au début de <head> dit au navigateur comment lire les caractères. Le fichier doit aussi être enregistré en UTF-8.",
+    exemple: { etapes: ["Fichier enregistré en UTF-8", "Balise meta charset", "Accents corrects"] },
+    defi: defiWebTheorie_("Au bon endroit.", [tQcm_("Où place-t-on la balise meta charset ?", ["À la fin de <body>", "Au début de <head>", "Dans le fichier CSS"], [1])]) },
+  { id: "web-charabia", app: "web", serie: "web-caracteres", rarete: "peu-commune", nom: "Ã© : le charabia", icone: "👾",
+    theorie: "En UTF-8, é occupe deux octets. Lus comme de l'ISO 8859-1, ils donnent deux lettres : Ã et ©. Le fichier est bon, c'est la lecture qui est fausse.",
+    exemple: { schema: MEDIAS_WEB_ + "encodage.svg", allumer: "#c-faux", etapes: ["é", "C3 A9", "Ã ©"] },
+    defi: defiWebTheorie_("Traduis le charabia.", [tSaisie_("Quel mot se cache derrière « cafÃ© » ?", ["café"])]) },
+  { id: "web-absolu", app: "web", serie: "web-caracteres", rarete: "rare", nom: "Relatif ou absolu", icone: "🧭",
+    theorie: "Dans ton site : un lien relatif, qui part de la page actuelle. Vers un autre site : un lien absolu, l'adresse complète avec https://",
+    exemple: { etapes: ["pages/agenda.html : relatif", "../index.html : relatif", "https://… : absolu"] },
+    defi: defiWebTheorie_("Range les liens.", [tClasser_("Quel type de lien ?", ["Relatif", "Absolu"], [["contact.html", 0], ["https://www.musee.exemple", 1], ["../images/logo.svg", 0]])]) },
+  { id: "web-structures", app: "web", serie: "web-caracteres", rarete: "epique", nom: "Le plan du site", icone: "🗺️",
+    theorie: "Linéaire : page après page. Hiérarchique : un accueil, des rubriques, un menu. En réseau : chaque page mène à beaucoup d'autres. On dessine le plan avant de coder.",
+    exemple: { schema: MEDIAS_WEB_ + "structures-site.svg", allumer: "#s-hierarchique", etapes: ["Linéaire", "Hiérarchique", "En réseau"] },
+    defi: defiWebTheorie_("Quel plan ?", [tAssocier_("Associe.", [["Mode d'emploi en 8 étapes", "Linéaire"], ["Site d'une école", "Hiérarchique"], ["Encyclopédie", "En réseau"]])]) },
+  { id: "web-unicode", app: "web", serie: "web-caracteres", rarete: "legendaire", nom: "Un numéro pour chaque signe", icone: "🌍",
+    theorie: "Unicode donne un numéro à chaque signe de toutes les écritures : plus de 150 000, hiéroglyphes et émojis compris. UTF-8, imaginé en 1992, les range dans 1 à 4 octets.",
+    exemple: { etapes: ["A : 1 octet", "é : 2 octets", "€ : 3 octets", "🚀 : 4 octets"] },
+    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) }
 );
 
 

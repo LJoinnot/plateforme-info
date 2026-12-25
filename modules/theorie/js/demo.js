@@ -8,13 +8,15 @@
 //   diaporama   : le logiciel de présentation AstroDiapo joue une suite d'actions (diapositives, texte, ruban, transitions, animations) ;
 //   programme   : l'atelier de programmation (blocs ou Python) montre un programme, l'écrit, l'exécute, appuie sur les boutons de la carte ;
 //   reseau      : l'atelier AstroRéseau pose des appareils, tire des câbles, règle les adresses et tape des commandes (les paquets voyagent).
+//   activite    : une activité interactive (octet, mélangeur de couleurs, moteur de recherche, réglages) change de valeur étape par étape.
 // Mouvement réduit (réglage du système) : pauses raccourcies, pas d'animation CSS.
 import { el, chargerCss } from "../../../noyau/js/outils.js";
 import { ClavierVirtuel, touchesPour, doigtDe, NOMS_DOIGTS, RANGEE_DE_REPOS } from "../../clavier/js/clavier-virtuel.js";
 import { AstroTexte } from "../../traitement-texte/js/astrotexte.js";
 import { AstroDiapo } from "../../presentations/js/astrodiapo.js";
 import { facteurDemo } from "../../../noyau/js/vitesse-demo.js";
-import { insererSchema } from "./activites.js";
+import { insererSchema, creerActivite } from "./activites.js";
+import { chargerScript } from "../../../noyau/js/outils.js";
 import { Explorateur } from "./explorateur.js";
 import { Gestionnaire } from "./processus.js";
 
@@ -74,6 +76,12 @@ export class Demo {
       await chargerMoteurReseau();
       this.sim = new AtelierReseau({ depart: d.depart || { appareils: [], cables: [] } }, { lectureSeule: true });
       this.scene.append(this.sim.noeud);
+    } else if (d.type === "activite") {
+      await chargerScript("modules/theorie/js/moteur/theorie-engine.js");
+      this.sim = creerActivite(d.tache);
+      this.sim.verrouiller(true);
+      this.scene.append(this.sim.noeud);
+      await this.sim.monter();
     }
   }
 
@@ -105,9 +113,21 @@ export class Demo {
       else if (this.demo.type === "diaporama") await this.actionDiaporama(pas, signal);
       else if (this.demo.type === "programme") await this.actionProgramme(pas, signal);
       else if (this.demo.type === "reseau") await this.actionReseau(pas, signal);
+      else if (this.demo.type === "activite") await this.actionActivite(pas, signal);
       await attendre(pas.pause || 2600);
     }
     if (!signal.annule) this.scene.querySelectorAll(".demo-allume").forEach((n) => n.classList.remove("demo-allume"));
+  }
+
+  // Activité : { valeur } remplace la réponse affichée ; { taper } écrit une requête lettre par lettre dans le moteur de recherche
+  async actionActivite(p, signal) {
+    if (p.valeur !== undefined) this.sim.restaurer(p.valeur);
+    if (p.taper === undefined) return;
+    for (let i = 1; i <= p.taper.length; i++) {
+      if (signal.annule) return;
+      this.sim.restaurer({ requete: p.taper.slice(0, i) });
+      await attendre(70);
+    }
   }
 
   async actionExplorateur(p) {

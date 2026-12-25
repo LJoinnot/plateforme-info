@@ -30,9 +30,14 @@ const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "m
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
   for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "Réseau"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
 });
-t("56 formatifs et 10 sommatifs privés", () => {
-  assert.strictEqual(Object.keys(FORMATIFS).length, 56);
-  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "sec-eval-s1", "txt-eval-s1"]);
+// Sources privées chargées (une planète dont la source n'est pas donnée à corriges-theorie.js n'est pas vérifiée ici)
+const PREFIXES = [...new Set(Object.keys(FORMATIFS).map((id) => id.slice(0, 3)))];
+t("chaque formatif et chaque sommatif des catalogues a son corrigé privé, et inversement", () => {
+  for (const p of ["mat", "log", "cla", "txt", "dia"]) assert.ok(PREFIXES.includes(p), "source privée absente : " + p);
+  const etapes = PREFIXES.flatMap((p) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", DOSSIER[p], "catalogue.json"), "utf8")).modules.flatMap((m) => m.etapes));
+  const ids = (type) => etapes.filter((e) => e.type === type).map((e) => e.id).sort();
+  assert.deepStrictEqual(Object.keys(FORMATIFS).sort(), ids("formatif"));
+  assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ids("sommatif"));
 });
 for (const [id, ex] of Object.entries(FORMATIFS)) {
   t(`${id} : énoncé public identique au corrigé, sans solution`, () => {
@@ -54,12 +59,13 @@ for (const [id, ex] of Object.entries(FORMATIFS)) {
     assert.strictEqual(r.score, r.max); assert.strictEqual(r.essai, 2);
   });
 }
+const nbFormatifs = (p) => Object.keys(FORMATIFS).filter((id) => id.startsWith(p + "-")).length; // deux copies par formatif : vide, puis parfaite
 t("lignes dans « Matériel - Formatif » et « Logiciels - Formatif », pas ailleurs", () => {
-  assert.strictEqual(gas.rows("Matériel - Formatif").length, 10);
-  assert.strictEqual(gas.rows("Logiciels - Formatif").length, 10);
-  assert.strictEqual(gas.rows("Clavier - Formatif").length, 10);
-  assert.strictEqual(gas.rows("Texte - Formatif").length, 10);
-  assert.strictEqual(gas.rows("Diapo - Formatif").length, 10);
+  assert.strictEqual(gas.rows("Matériel - Formatif").length, 2 * nbFormatifs("mat"));
+  assert.strictEqual(gas.rows("Logiciels - Formatif").length, 2 * nbFormatifs("log"));
+  assert.strictEqual(gas.rows("Clavier - Formatif").length, 2 * nbFormatifs("cla"));
+  assert.strictEqual(gas.rows("Texte - Formatif").length, 2 * nbFormatifs("txt"));
+  assert.strictEqual(gas.rows("Diapo - Formatif").length, 2 * nbFormatifs("dia"));
   assert.strictEqual(gas.rows("Tableur - Formatif").length, 0);
   assert.strictEqual(gas.rows("Web - Formatif").length, 0);
 });
@@ -109,18 +115,19 @@ t("défi de carte : énoncé sans solution, raté puis réussi = shiny", () => {
   const ok = gas.post({ action: "carte.defi", code: eleve, carteId: id, reponses: reponsesParfaites(c.defi.taches, E) });
   assert.strictEqual(ok.valide, true, JSON.stringify(ok)); assert.strictEqual(ok.shiny, true);
 });
+const nbCartes = (app) => C.CARTES.filter((c) => c.app === app).length;
 t("parchemin : les albums Matériel et Logiciels comptent (modules ouverts le 13/12)", () => {
   const albums = C.albumsParchemin(eleve);
-  for (const app of ["mat", "log"]) { const a = albums.find((x) => x.id === app); assert.ok(a && a.total === 24, JSON.stringify(albums)); }
+  for (const app of ["mat", "log"]) { const a = albums.find((x) => x.id === app); assert.ok(a && a.total === nbCartes(a.id), JSON.stringify(albums)); }
 });
 t("parchemin : les albums Clavier et Traitement de texte comptent (modules ouverts le 14/12)", () => {
   const albums = C.albumsParchemin(eleve);
-  for (const app of ["cla", "txt"]) { const a = albums.find((x) => x.id === app); assert.ok(a && a.total === 24, JSON.stringify(albums)); }
+  for (const app of ["cla", "txt"]) { const a = albums.find((x) => x.id === app); assert.ok(a && a.total === nbCartes(a.id), JSON.stringify(albums)); }
 });
 
 t("parchemin : l'album Présentations compte (module ouvert le 14/12)", () => {
   const albums = C.albumsParchemin(eleve);
-  const a = albums.find((x) => x.id === "dia"); assert.ok(a && a.total === 24, JSON.stringify(albums));
+  const a = albums.find((x) => x.id === "dia"); assert.ok(a && a.total === nbCartes(a.id), JSON.stringify(albums));
 });
 t("entraînement Sécurité : la corbeille de départ est connue du serveur (restaurer, puis vider)", () => {
   const ex = J(C.THEORIE_ENTRAINEMENTS["sec-04-e2"]);
@@ -156,7 +163,7 @@ gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 for (const [idS, S] of Object.entries(SOMMATIFS)) {
   const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", res: "Réseau" }[idS.slice(0, 3)];
-  const a = importer("Leroy" + idS.slice(0, 3), "Sam"), b = importer("Noel" + idS.slice(0, 3), "Ana");
+  const a = importer("Leroy" + idS.replace("-eval-", ""), "Sam"), b = importer("Noel" + idS.replace("-eval-", ""), "Ana");
   t(`${idS} : pas dans le dépôt, proposé au professeur, 20 points`, () => {
     assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", DOSSIER[idS.slice(0, 3)], idS + ".json")));
     assert.ok(gas.post({ action: "admin.etat", code: prof }).sommatifs.some((x) => x.id === idS));

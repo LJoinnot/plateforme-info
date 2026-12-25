@@ -1,0 +1,88 @@
+{
+ "titre": "L'octet à interrupteurs",
+ "enonce": "<p>Allume les bons bits. Le total s'affiche pour t'aider dans les premiers exercices.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Écris 5 en binaire.",
+   "attendu": 5,
+   "nbits": 8,
+   "poids": true,
+   "somme": true,
+   "points": 1,
+   "astuce": "4 + 1."
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "consigne": "Écris 20 en binaire.",
+   "attendu": 20,
+   "nbits": 8,
+   "poids": true,
+   "somme": true,
+   "points": 1,
+   "astuce": "16 + 4."
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "consigne": "Écris 100 en binaire. (Cette fois, le total est caché.)",
+   "attendu": 100,
+   "nbits": 8,
+   "poids": true,
+   "somme": false,
+   "points": 2,
+   "astuce": "64 rentre dans 100, il reste 36. Puis 32, il reste 4."
+  },
+  {
+   "id": "b4",
+   "type": "bits",
+   "consigne": "Écris 255 en binaire.",
+   "attendu": 255,
+   "nbits": 8,
+   "poids": true,
+   "somme": false,
+   "points": 1
+  },
+  {
+   "id": "b5",
+   "type": "bits",
+   "consigne": "Écris 130 en binaire, sans l'aide des poids.",
+   "attendu": 130,
+   "nbits": 8,
+   "poids": false,
+   "somme": false,
+   "points": 2,
+   "astuce": "Les poids : 128, 64, 32, 16, 8, 4, 2, 1."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien vaut 00001010 en décimal ?",
+   "attendu": 10,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "8 + 2."
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Combien vaut 01000001 en décimal ?",
+   "attendu": 65,
+   "tolerance": 0,
+   "points": 1
+  },
+  {
+   "id": "n3",
+   "type": "nombre",
+   "consigne": "Combien de valeurs différentes peut prendre un octet ?",
+   "attendu": 256,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "De 0 à 255, sans oublier le zéro."
+  }
+ ],
+ "moteur": "theorie"
+}

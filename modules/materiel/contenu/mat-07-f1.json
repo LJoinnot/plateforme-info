@@ -1,0 +1,78 @@
+{
+ "titre": "Formatif : remplacer la mémoire vive",
+ "enonce": "<p>L'ordinateur de l'accueil manque de mémoire. Tu remplaces ses deux barrettes.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets toute l'opération dans l'ordre.",
+   "elements": [
+    "Aligner l'encoche et enfoncer les nouvelles barrettes",
+    "Débrancher le câble secteur",
+    "Refermer, rebrancher et vérifier la quantité de mémoire",
+    "Éteindre l'ordinateur par le menu",
+    "Ouvrir les loquets et retirer les anciennes barrettes",
+    "Ouvrir le boîtier et toucher son métal"
+   ],
+   "partiel": true,
+   "points": 3
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Que protège chaque précaution ?",
+   "categories": [
+    "La personne",
+    "Le composant"
+   ],
+   "elements": [
+    "Débrancher le secteur avant d'ouvrir",
+    "Ne jamais ouvrir le bloc d'alimentation",
+    "Laisser refroidir le radiateur",
+    "Porter un bracelet antistatique",
+    "Tenir la barrette par les bords",
+    "Utiliser le sachet antistatique"
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "La nouvelle barrette ne s'enfonce pas. Que fais-tu ?",
+   "choix": [
+    "J'appuie plus fort",
+    "Je vérifie le sens de l'encoche et la génération de la mémoire",
+    "Je lime l'encoche",
+    "Je la mets dans le port de la carte graphique"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Tout est remonté, mais rien ne s'allume. Quel est le premier geste ?",
+   "choix": [
+    "Secouer la tour",
+    "Couper le courant, puis vérifier les câbles et les pièces",
+    "Ouvrir l'alimentation",
+    "Racheter un processeur"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Que fais-tu des anciennes barrettes, encore bonnes ou non ?",
+   "choix": [
+    "À la poubelle",
+    "Réutilisation ou recyclage",
+    "Avec le verre"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

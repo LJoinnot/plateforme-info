@@ -1,0 +1,122 @@
+{
+ "titre": "Les bases 2, 10 et 16",
+ "sections": [
+  {
+   "titre": "Compter en base 10",
+   "html": "<p>Tu comptes en <strong>base 10</strong> (décimal) : dix chiffres, de 0 à 9. Quand on arrive à 9, on remet 0 et on ajoute 1 à gauche. Chaque place vaut <strong>10 fois plus</strong> que celle de droite :</p><table><tr><th>100</th><th>10</th><th>1</th></tr><tr><td>2</td><td>0</td><td>5</td></tr></table><p>205 = 2 × 100 + 0 × 10 + 5 × 1</p>"
+  },
+  {
+   "titre": "La base 2 : le binaire",
+   "html": "<p>Dans un ordinateur, le courant passe ou ne passe pas : il n'y a que deux états, <strong>1</strong> et <strong>0</strong>. Il compte donc en <strong>base 2</strong> (binaire). Chaque place vaut <strong>2 fois plus</strong> que celle de droite :</p><table><tr><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr></table><p>1011 en binaire = 8 + 2 + 1 = <strong>11</strong></p><ul><li>Un chiffre binaire s'appelle un <strong>bit</strong>.</li><li>8 bits forment un <strong>octet</strong> : de 0 (<code>00000000</code>) à 255 (<code>11111111</code>), soit 256 valeurs.</li></ul>"
+  },
+  {
+   "titre": "La base 16 : l'hexadécimal",
+   "html": "<p>Le binaire est long à lire. On le raccourcit avec la <strong>base 16</strong> (hexadécimal). Il faut seize chiffres : après 9, on utilise des lettres.</p><table><tr><th>0 à 9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>comme d'habitude</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr></table><p>Chaque place vaut <strong>16 fois plus</strong> : <code>2F</code> = 2 × 16 + 15 = <strong>47</strong>.</p><p class=\"encadre\">Un chiffre hexadécimal = exactement 4 bits. Deux chiffres = un octet, de 00 à FF (255).</p>"
+  },
+  {
+   "titre": "Dire dans quelle base on écrit",
+   "html": "<p><code>10</code> vaut dix en décimal, deux en binaire et seize en hexadécimal ! On précise donc la base :</p><ul><li>en petit, à droite : 1010<sub>2</sub>, 10<sub>10</sub>, A<sub>16</sub> ;</li><li>en CSS, un dièse annonce une couleur en hexadécimal : <code>#ff8800</code> ;</li><li>en programmation, on écrit souvent <code>0b1010</code> (binaire) et <code>0xA</code> (hexadécimal).</li></ul>"
+  },
+  {
+   "titre": "Où les rencontre-t-on ?",
+   "html": "<ul><li><strong>Binaire</strong> : tout ce que l'ordinateur stocke (textes, images, sons, programmes).</li><li><strong>Hexadécimal</strong> : les couleurs du web, les adresses des cartes réseau, les codes des caractères.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "Compter avec huit interrupteurs",
+  "tache": {
+   "id": "demo",
+   "type": "bits",
+   "nbits": 8,
+   "somme": true
+  },
+  "etapes": [
+   {
+    "texte": "Un octet : huit interrupteurs. Tous à 0, il vaut 0.",
+    "pause": 3000
+   },
+   {
+    "texte": "On allume le dernier : 1.",
+    "valeur": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "texte": "Pour 2, on ne peut pas écrire « 2 » : on passe à la place suivante.",
+    "valeur": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "3, c'est 2 + 1.",
+    "valeur": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "texte": "4 : de nouveau une place plus loin.",
+    "valeur": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "texte": "Et 11 ? 8 + 2 + 1.",
+    "valeur": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Tout allumé : 255, la plus grande valeur d'un octet.",
+    "valeur": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "pause": 3400
+   }
+  ]
+ }
+}

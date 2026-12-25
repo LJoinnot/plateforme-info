@@ -142,14 +142,73 @@
    ]
   },
   {
+   "id": "mat-06",
+   "titre": "Le matériel 6 — Cartes d'extension et comparaisons",
+   "description": "Ajouter une fonction avec une carte d'extension ; comparer deux composants : connectique, technologie, encombrement.",
+   "etapes": [
+    {
+     "id": "mat-06-l1",
+     "type": "lecon",
+     "titre": "Les cartes d'extension"
+    },
+    {
+     "id": "mat-06-l2",
+     "type": "lecon",
+     "titre": "Comparer deux composants"
+    },
+    {
+     "id": "mat-06-e1",
+     "type": "entrainement",
+     "titre": "Où brancher quoi ?"
+    },
+    {
+     "id": "mat-06-e2",
+     "type": "entrainement",
+     "titre": "Le bon composant"
+    },
+    {
+     "id": "mat-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'atelier de mise à niveau"
+    }
+   ]
+  },
+  {
+   "id": "mat-07",
+   "titre": "Le matériel 7 — Monter et démonter en sécurité",
+   "description": "Couper le courant, éviter l'électricité statique, faire les gestes dans le bon ordre.",
+   "etapes": [
+    {
+     "id": "mat-07-l1",
+     "type": "lecon",
+     "titre": "Avant d'ouvrir la tour"
+    },
+    {
+     "id": "mat-07-e1",
+     "type": "entrainement",
+     "titre": "Les gestes dans l'ordre"
+    },
+    {
+     "id": "mat-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : remplacer la mémoire vive"
+    }
+   ]
+  },
+  {
    "id": "mat-eval",
    "titre": "Évaluation sommative",
-   "description": "L'évaluation reprend tout le parcours : entrée-traitement-sortie, unités, composants de la tour, périphériques et prises, choix d'un ordinateur. Ton professeur l'ouvre quand toute la classe est prête.",
+   "description": "L'évaluation reprend tout le parcours : entrée-traitement-sortie, unités, composants de la tour, périphériques et prises, choix d'un ordinateur. Ton professeur l'ouvre quand toute la classe est prête. L'évaluation 2 porte sur les chapitres 6 et 7 : cartes d'extension, comparaison de composants, montage en sécurité.",
    "etapes": [
     {
      "id": "mat-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : le matériel"
+    },
+    {
+     "id": "mat-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : extensions et montage"
     }
    ]
   }

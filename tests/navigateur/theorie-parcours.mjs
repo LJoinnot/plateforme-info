@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const E = require("../../modules/theorie/js/moteur/theorie-engine.js");
 const { reponsesParfaites } = require("../aide-theorie.js");
 const B = process.env.BASE || "http://localhost:8080/?demo";
-const SOURCES = (process.env.THEORIE_FORMATIFS || "/mnt/project-files/corriges/theorie-formatifs.json,/mnt/project-files/corriges/clavier-texte-formatifs.json,/mnt/project-files/corriges/presentations-formatifs.json").split(",");
+const SOURCES = (process.env.THEORIE_FORMATIFS || "/mnt/project-files/corriges/theorie-formatifs.json,/mnt/project-files/corriges/clavier-texte-formatifs.json,/mnt/project-files/corriges/presentations-formatifs.json,/mnt/project-files/corriges/complements3/complements3-formatifs.json").split(",");
 const CAPTURES = process.env.CAPTURES || "";
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--no-sandbox"], protocolTimeout: 120000 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

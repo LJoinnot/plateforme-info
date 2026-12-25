@@ -1,0 +1,107 @@
+{
+ "titre": "Quel droit est en jeu ?",
+ "enonce": "<p>Chaque situation touche un droit. Retrouve lequel.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel droit n'est pas respecté ?",
+   "gauche": [
+    "Théo publie une photo de Lina sans lui demander",
+    "Un camarade diffuse l'adresse et le numéro de téléphone de Sam",
+    "Un site revend le dessin d'une artiste sans son accord",
+    "Un club refuse d'enlever une photo alors que Noa ne veut plus y figurer",
+    "Un moteur affiche toujours un article dépassé, au nom d'une personne qui a demandé son effacement"
+   ],
+   "droite": [
+    "Droit à l'image",
+    "Droit à la vie privée",
+    "Droit à la propriété",
+    "Droit de retrait",
+    "Droit à l'oubli"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3,
+   "astuce": "Droit de retrait : je retire l'accord que j'avais donné."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Liberté d'expression, modération ou acte puni par la loi ?",
+   "categories": [
+    "Liberté d'expression",
+    "Modération",
+    "Puni par la loi"
+   ],
+   "elements": [
+    "Écrire une critique négative d'un film",
+    "Publier un dessin qui se moque d'un ministre",
+    "Un forum supprime les messages hors sujet",
+    "Une plateforme ferme un compte qui envoie des arnaques",
+    "Menacer quelqu'un dans les commentaires",
+    "Appeler à la haine contre un groupe de personnes"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Tu trouves une photo sous licence CC BY. Que dois-tu faire pour l'utiliser dans ton exposé ?",
+   "choix": [
+    "Rien : elle est sur Internet",
+    "Citer son auteur",
+    "Payer l'auteur",
+    "Attendre 70 ans"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "BY signifie « par » : on dit par qui la photo a été faite."
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un gouvernement interdit à un journal de publier un article qui le dérange. C'est…",
+   "choix": [
+    "de la modération",
+    "de la censure",
+    "du droit à l'oubli",
+    "un droit d'usage"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Que permet une licence open source ?",
+   "choix": [
+    "Voir, modifier et partager le code du programme",
+    "Seulement essayer le programme 30 jours",
+    "Dire qu'on a écrit le programme soi-même"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

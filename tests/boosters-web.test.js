@@ -11,6 +11,10 @@ const imp = gas.post({ action: "admin.eleves.importer", code: prof, liste: "Dupo
 const C = gas.context;
 const [cam, lea] = imp.messages.map((m) => C.trouverUtilisateur(m.code).code);
 const W = C.WebEngine;
+const E = require("../modules/theorie/js/moteur/theorie-engine.js");
+const { reponsesParfaites } = require("./aide-theorie.js");
+const J = (x) => JSON.parse(JSON.stringify(x));
+const theorie = (c) => c.defi.moteur === "theorie"; // défis de théorie (bases, couleurs, images, caractères)
 const WEB = C.CARTES.filter((c) => c.app === "web");
 
 // Une solution de référence par défi : on part du projet de départ et on le modifie.
@@ -49,9 +53,9 @@ const SOLUTIONS = {
   "web-css-1996": (p) => ({ "index.html": p["index.html"].replace(' style="color: navy"', ""), "style.css": "h1 { color: navy; }\n" }),
 };
 
-t("catalogue web : 4 séries, une légendaire chacune, aucun nom de marque", () => {
+t("catalogue web : 7 séries, une légendaire chacune, aucun nom de marque", () => {
   const series = C.SERIES_CARTES.filter((s) => s.app === "web");
-  assert.strictEqual(series.length, 4);
+  assert.strictEqual(series.length, 7);
   series.forEach((s) => assert.strictEqual(C.carteParId(s.legendaire).rarete, "legendaire"));
   const MARQUES = /chrome|firefox|edge|safari|opera|google|microsoft|apple|mozilla|netscape|vs ?code|visual studio|notepad|dreamweaver|cern/i;
   WEB.forEach((c) => {
@@ -62,7 +66,12 @@ t("catalogue web : 4 séries, une légendaire chacune, aucun nom de marque", () 
 });
 
 t("chaque défi web : raté au départ, réussi par sa solution de référence", () => {
-  WEB.forEach((c) => {
+  WEB.filter(theorie).forEach((c) => {
+    const taches = J(c.defi.taches), r = E.gradeAll(taches, reponsesParfaites(taches, E));
+    assert.strictEqual(r.score, r.max, "défi " + c.id + " : " + JSON.stringify(r.details));
+    assert.strictEqual(E.gradeAll(taches, {}).score, 0, "défi " + c.id + " réussi à vide");
+  });
+  WEB.filter((c) => !theorie(c)).forEach((c) => {
     const sol = SOLUTIONS[c.id];
     assert.ok(sol, "solution manquante " + c.id);
     const depart = W.gradeAll(c.defi.taches, { projet: c.defi.projet });
@@ -78,6 +87,8 @@ t("le navigateur reçoit le défi web sans les valeurs attendues", () => {
   assert.ok(c.defi.projet["index.html"]);
   assert.deepStrictEqual(Object.keys(c.defi.taches[0]).sort(), ["consigne", "id", "points"]);
   assert.strictEqual(JSON.stringify(c.defi).includes("\"red\""), false);
+  const b = e.cartes.find((x) => x.id === "web-octet").defi;
+  assert.strictEqual(b.moteur, "theorie"); assert.ok(b.taches[0].type === "bits" && b.taches[0].attendu === undefined, JSON.stringify(b));
 });
 
 t("entraînement web réussi : booster qui ne contient QUE des cartes web", () => {
@@ -110,7 +121,7 @@ t("booster du tableur : jamais de carte web", () => {
 
 t("défi de carte web réussi : la carte devient shiny ; raté : rien", () => {
   const col = gas.post({ action: "boosters.etat", code: cam }).collection;
-  const id = Object.keys(col).find((k) => C.carteParId(k).app === "web" && !col[k].shiny);
+  const id = Object.keys(col).find((k) => C.carteParId(k).app === "web" && !theorie(C.carteParId(k)) && !col[k].shiny);
   const c = C.carteParId(id);
   const rate = gas.post({ action: "carte.defi", code: cam, carteId: id, projet: c.defi.projet });
   assert.strictEqual(rate.valide, false);
@@ -119,6 +130,13 @@ t("défi de carte web réussi : la carte devient shiny ; raté : rien", () => {
   assert.strictEqual(ok.valide, true, JSON.stringify(ok));
   assert.strictEqual(ok.shiny, true);
   assert.strictEqual(ok.album.collection[id].shiny, true);
+});
+
+t("défi de théorie d'une carte web : corrigé par le serveur, shiny", () => {
+  const c = C.carteParId("web-octet"), rep = reponsesParfaites(J(c.defi.taches), E);
+  const r = gas.post({ action: "carte.defi", code: prof, carteId: c.id, reponses: rep });
+  assert.strictEqual(r.valide, true, JSON.stringify(r));
+  assert.strictEqual(gas.post({ action: "carte.defi", code: prof, carteId: c.id, reponses: {} }).valide, false);
 });
 
 t("le parchemin compte aussi l'album HTML/CSS", () => {

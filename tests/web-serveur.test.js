@@ -7,14 +7,18 @@ const path = require("path");
 const H = require("../tools/gas-harness.js");
 let n = 0; function t(name, fn) { try { fn(); n++; } catch (e) { console.error("ÉCHEC:", name, "\n ", e.stack); process.exitCode = 1; } }
 
-const SOURCE = process.env.WEB_FORMATIFS || "/mnt/project-files/corriges/web-formatifs.json";
-if (!fs.existsSync(path.join(__dirname, "..", "apps-script", "html-css", "WebExercices.gs")) || !fs.existsSync(SOURCE)) {
+const E = require("../modules/theorie/js/moteur/theorie-engine.js");
+const { reponsesParfaites } = require("./aide-theorie.js");
+// Sources privées : les mêmes que celles données à tools/corriges-web.js (séparées par des virgules dans WEB_FORMATIFS)
+const SOURCES = (process.env.WEB_FORMATIFS || "/mnt/project-files/corriges/web-formatifs.json,/mnt/project-files/corriges/complements3/complements3-web-formatifs.json").split(",");
+if (!fs.existsSync(path.join(__dirname, "..", "apps-script", "html-css", "WebExercices.gs")) || !SOURCES.every((f) => fs.existsSync(f))) {
   console.log("web-serveur : corrigés privés absents (node tools/corriges-web.js <web-formatifs.json>), tests sautés.");
   process.exit(0);
 }
-const toute = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
+const toute = Object.assign({}, ...SOURCES.map((f) => JSON.parse(fs.readFileSync(f, "utf8"))));
 const source = Object.fromEntries(Object.entries(toute).filter(([, e]) => e.type !== "sommatif"));
 const sommatifs = Object.fromEntries(Object.entries(toute).filter(([, e]) => e.type === "sommatif"));
+const theorie = (ex) => ex.moteur === "theorie"; // activités de théorie du module web : des réponses au lieu d'un projet
 const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", "html-css", "contenu", id + ".json"), "utf8"));
 
 const gas = H();
@@ -30,19 +34,21 @@ t("énoncés publics sans critères de correction", () => {
   for (const id of Object.keys(source)) {
     const ex = publics(id);
     assert.strictEqual(ex.type, "formatif");
+    if (theorie(source[id])) { assert.strictEqual(ex.moteur, "theorie"); assert.deepStrictEqual(ex.taches, source[id].taches.map(E.publique), id); continue; }
     ex.taches.forEach((x) => assert.deepStrictEqual(Object.keys(x).sort(), ["consigne", "id", "points"], id + " " + x.id));
     assert.ok(!JSON.stringify(ex).includes("selecteur"), id);
   }
 });
 for (const [id, ex] of Object.entries(source)) {
   t(`${id} : projet de départ non validé`, () => {
-    const r = gas.post({ action: "formatif.soumettre", code: eleve, exId: id, projet: publics(id).projet });
+    const r = gas.post({ action: "formatif.soumettre", code: eleve, exId: id, ...(theorie(ex) ? { reponses: {} } : { projet: publics(id).projet }) });
     assert.strictEqual(r.ok, true, r.erreur); assert.strictEqual(r.valide, false);
     assert.ok(r.resultats.some((x) => !x.ok && x.message), "conseils");
     assert.ok(!JSON.stringify(r).includes("selecteur"), "aucun critère renvoyé");
+    for (const c of E.champsSolution()) assert.ok(!JSON.stringify(r).includes(`"${c}":`), c);
   });
   t(`${id} : solution de référence validée`, () => {
-    const r = gas.post({ action: "formatif.soumettre", code: eleve, exId: id, projet: ex.solution });
+    const r = gas.post({ action: "formatif.soumettre", code: eleve, exId: id, ...(theorie(ex) ? { reponses: reponsesParfaites(ex.taches, E, id) } : { projet: ex.solution }) });
     assert.strictEqual(r.ok, true, r.erreur);
     assert.strictEqual(r.valide, true, JSON.stringify(r.resultats.filter((x) => !x.ok)));
     assert.strictEqual(r.score, r.max); assert.strictEqual(r.essai, 2);
@@ -88,6 +94,12 @@ t("entraînement réussi : « reussi » renvoyé dans les activités", () => {
   const r = gas.post({ action: "entrainement.valider", code: eleve, exId: "web-01-e1", projet: p });
   assert.strictEqual(r.reussi, true, JSON.stringify(r)); assert.strictEqual(r.activites["web-01-e1"].etat, "reussi");
 });
+t("entraînement de théorie du module web : réponses recorrigées par le serveur", () => {
+  const ex = publics("web-08-e1");
+  assert.strictEqual(gas.post({ action: "entrainement.valider", code: eleve, exId: "web-08-e1", reponses: {} }).reussi, false);
+  const r = gas.post({ action: "entrainement.valider", code: eleve, exId: "web-08-e1", reponses: reponsesParfaites(ex.taches, E, "web-08-e1") });
+  assert.strictEqual(r.reussi, true, JSON.stringify(r)); assert.strictEqual(r.activites["web-08-e1"].etat, "reussi");
+});
 t("leçon vue : « Web - Progression »", () => {
   gas.post({ action: "progression.enregistrer", code: eleve, exId: "web-01-l1", type: "lecon", etat: "vue" });
   assert.ok(gas.rows("Web - Progression").some((l) => l[5] === "web-01-l1" && l[7] === "vue"));
@@ -105,7 +117,7 @@ t("onglet « Web - Corrigés » prioritaire sur les corrigés locaux", () => {
 // ---------------------------------------------------------------------------
 // Sommatif HTML/CSS : onglets « Web - Sommatif », « Web - Brouillons », « Web - Connexions sommatif »
 // ---------------------------------------------------------------------------
-const [idS, S] = Object.entries(sommatifs)[0];
+const [idS, S] = Object.entries(sommatifs).find(([, x]) => !theorie(x));
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 t("sommatif web : énoncé pas dans le dépôt", () => assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", "html-css", "contenu", idS + ".json"))));
@@ -165,5 +177,33 @@ t("sommatif web : autoriser à recommencer", () => {
   assert.strictEqual(r.ok, true, r.erreur);
   assert.ok(!gas.rows("Web - Sommatif").some((x) => normal(x[1]) === normal(eleveT)));
 });
+// Sommatifs de théorie du module web (bases, couleurs, images, caractères) : mêmes onglets « Web - … », moteur théorie
+for (const [id, ex] of Object.entries(sommatifs).filter(([, x]) => theorie(x))) {
+  const [a, b] = ["Petit;Eva", "Grand;Tim"].map((x) => gas.post({ action: "admin.eleves.importer", code: prof, liste: "Nom;Prénom;Classe\n" + x + ";3TID\n" }).messages[0].code);
+  t(`${id} : ouverture, énoncé sans solution, 20 points`, () => {
+    assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", "html-css", "contenu", id + ".json")));
+    const r = gas.post({ action: "admin.config", code: prof, changements: { SommatifActif: id, EtatSommatif: "OUVERT", FinSommatif: fin() } });
+    assert.strictEqual(r.ok, true, r.erreur);
+    const o = gas.post({ action: "sommatif.ouvrir", code: a });
+    assert.strictEqual(o.ok, true, o.erreur); assert.strictEqual(o.moteur, "theorie");
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(o.taches)), JSON.parse(JSON.stringify(ex.taches.map(E.publique))));
+    assert.strictEqual(ex.taches.reduce((s, x) => s + x.points, 0), 20);
+  });
+  t(`${id} : brouillon, copie parfaite 20/20, copie vide 0`, () => {
+    const rep = reponsesParfaites(ex.taches, E, id);
+    assert.strictEqual(gas.post({ action: "sommatif.sauver", code: a, exId: id, reponses: rep }).enregistre, true);
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(gas.post({ action: "sommatif.ouvrir", code: a }).brouillon.reponses)), rep);
+    const r = gas.post({ action: "sommatif.rendre", code: a, exId: id, reponses: rep });
+    assert.strictEqual(r.enregistre, true, JSON.stringify(r)); assert.ok(r.score === undefined, "aucun score à l'élève");
+    gas.post({ action: "sommatif.ouvrir", code: b }); gas.post({ action: "sommatif.rendre", code: b, exId: id, reponses: {} });
+    const notes = gas.rows("Web - Sommatif").filter((x) => x[5] === id).map((x) => x[6]);
+    assert.deepStrictEqual(notes, [20, 0]);
+  });
+  t(`${id} : résultats publiés avec le détail`, () => {
+    gas.post({ action: "admin.publication", code: prof, exId: id, classe: "3TID", publier: true });
+    const s = gas.post({ action: "resultats", code: a }).sommatif.find((x) => x.exId === id);
+    assert.ok(s); assert.strictEqual(s.moteur, "theorie"); assert.ok(s.details.length === ex.taches.length && s.details.every((d) => d.ok && d.consigne));
+  });
+}
 function normal(c) { return String(c).replace(/[^A-Za-z0-9]/g, "").toUpperCase(); }
 console.log(n + " tests serveur HTML/CSS réussis");

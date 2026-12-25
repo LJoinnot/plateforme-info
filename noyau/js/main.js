@@ -95,7 +95,18 @@ async function moduleOuvert(id, u) {
   const m = reg && reg.modules.find((x) => x.id === id);
   return !!m && m.etat === "actif";
 }
+// Les chapitres « bases, couleurs, encodage » du module web utilisent les vues et les activités du noyau théorique (moteur: "theorie").
+const MODULE_WEB = { id: "html-css", app: "web", route: "#/web", titre: "HTML et CSS", contenu: "modules/html-css/contenu/" };
+async function webTheorie(param, id) {
+  if (param === "defi") { const e = album.etat() || await album.charger(); const c = e && e.cartes.find((x) => x.id === id); return !!(c && c.defi && c.defi.moteur === "theorie"); }
+  const e = await contexteWeb.etape(id);
+  return !!(e && e.etape.moteur === "theorie");
+}
 async function vueWeb(param, id) {
+  if (["lecon", "exercice", "defi"].includes(param) && await webTheorie(param, id)) {
+    const vues = await import(`../../modules/theorie/js/vues/${param}.js`);
+    return (vues.vueLecon || vues.vueExercice || vues.vueDefi)(id, contexteWeb, MODULE_WEB);
+  }
   if (param === "lecon") return vueLeconWeb(id, contexteWeb);
   if (param === "exercice") return vueExerciceWeb(id, contexteWeb);
   if (param === "album") return vueAlbum(contexteWeb, { app: "web" });

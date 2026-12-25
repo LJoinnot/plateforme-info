@@ -1,0 +1,71 @@
+{
+ "titre": "Peut-on croire cette page ?",
+ "sections": [
+  {
+   "titre": "Tout le monde peut publier",
+   "html": "<p>N'importe qui peut créer un site, une vidéo ou un compte. Une page bien présentée, ou la première dans les résultats, n'est donc pas forcément vraie. Une image ou un texte peut aussi être fabriqué par une intelligence artificielle.</p><p>Avant d'utiliser une information, on interroge sa <strong>source</strong> : l'endroit d'où elle vient.</p>"
+  },
+  {
+   "titre": "Quatre questions à poser",
+   "html": "<table><tr><th>Question</th><th>Bon signe</th><th>Mauvais signe</th></tr><tr><td><strong>Qui ?</strong> l'auteur</td><td>un nom, un métier, une page « À propos »</td><td>anonyme, aucun contact</td></tr><tr><td><strong>Quand ?</strong> la date</td><td>une date récente, des mises à jour</td><td>aucune date, information dépassée</td></tr><tr><td><strong>Où ?</strong> l'adresse du site</td><td>administration, université, musée, encyclopédie, journal reconnu</td><td>adresse bizarre qui imite un site connu</td></tr><tr><td><strong>Pourquoi ?</strong> le but</td><td>informer, avec des sources citées</td><td>vendre, faire peur, faire cliquer, se moquer</td></tr></table>"
+  },
+  {
+   "titre": "Croiser les sources",
+   "html": "<p><strong>Croiser</strong>, c'est vérifier la même information dans au moins <strong>deux sources différentes</strong>, qui ne se recopient pas l'une l'autre.</p><p class=\"encadre\">Dix sites qui ont copié la même phrase ne font qu'une seule source.</p>"
+  },
+  {
+   "titre": "L'adresse donne des indices",
+   "html": "<ul><li>Le <strong>nom de domaine</strong> dit à qui est le site : dans <code>https://www.musee.exemple/loup</code>, c'est <code>musee.exemple</code>.</li><li>La fin de l'adresse donne un indice : <code>.be</code> (Belgique), <code>.org</code> (souvent une association), <code>.com</code> (souvent commercial). Ce n'est pas une garantie.</li><li>Le <strong>cadenas https</strong> dit que la connexion est chiffrée, <em>pas</em> que le contenu est vrai.</li></ul>"
+  },
+  {
+   "titre": "Citer ses sources",
+   "html": "<p>Dans un travail, on indique d'où viennent les informations : auteur, titre de la page, adresse, date de consultation.</p><p><em>Exemple : M. Lambert, « Le loup gris », https://nature.exemple/animaux/loup-gris, consulté le 12 mars.</em></p>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "L'enquête sur une page",
+  "fichier": "medias/fiabilite.svg",
+  "etapes": [
+   {
+    "texte": "Une page a l'air intéressante. Quatre questions avant de la croire.",
+    "allumer": []
+   },
+   {
+    "texte": "QUI l'a écrite ? Un auteur nommé, qui connaît le sujet, c'est bon signe.",
+    "allumer": [
+     "#f-qui"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "QUAND ? En science ou en actualité, une page de 2009 peut être dépassée.",
+    "allumer": [
+     "#f-quand"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "OÙ ? L'adresse dit à qui appartient le site.",
+    "allumer": [
+     "#f-ou"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "POURQUOI ? Informer, ce n'est pas la même chose que vendre.",
+    "allumer": [
+     "#f-pourquoi"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Et on croise toujours avec une deuxième source indépendante.",
+    "allumer": [
+     "#f-croiser"
+    ],
+    "pause": 3400
+   }
+  ]
+ }
+}

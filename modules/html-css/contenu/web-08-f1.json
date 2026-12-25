@@ -1,0 +1,62 @@
+{
+ "titre": "Formatif : le code du coffre",
+ "enonce": "<p>Le coffre du club d'informatique s'ouvre avec des nombres écrits dans trois bases.</p>",
+ "type": "formatif",
+ "moteur": "theorie",
+ "taches": [
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Premier verrou : règle les interrupteurs sur 42.",
+   "nbits": 8,
+   "poids": true,
+   "somme": false,
+   "points": 2
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "consigne": "Deuxième verrou : règle les interrupteurs sur 201, sans les poids.",
+   "nbits": 8,
+   "poids": false,
+   "somme": false,
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le ticket indique 00110011 en binaire. Quel numéro décimal est-ce ?",
+   "points": 1
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "L'étiquette porte 3E en hexadécimal. Quel numéro décimal est-ce ?",
+   "points": 1
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Écris 10101111 (binaire) en hexadécimal.",
+   "points": 1
+  },
+  {
+   "id": "t2",
+   "type": "texte",
+   "consigne": "Écris 100 (décimal) en hexadécimal.",
+   "points": 1
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi utilise-t-on l'hexadécimal plutôt que le binaire dans le code CSS ?",
+   "choix": [
+    "L'ordinateur compte en base 16",
+    "C'est plus court et facile à convertir : un chiffre pour 4 bits",
+    "Il permet des nombres plus grands que 255 par octet"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

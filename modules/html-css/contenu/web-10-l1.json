@@ -1,0 +1,69 @@
+{
+ "titre": "Le code des caractères",
+ "sections": [
+  {
+   "titre": "Une lettre = un nombre",
+   "html": "<p>L'ordinateur ne stocke que des nombres. Un <strong>code de caractères</strong> (ou <em>encodage</em>) est un tableau qui donne un numéro à chaque caractère.</p><table><tr><th>Caractère</th><th>Numéro</th><th>En binaire</th></tr><tr><td>A</td><td>65</td><td>01000001</td></tr><tr><td>B</td><td>66</td><td>01000010</td></tr><tr><td>a</td><td>97</td><td>01100001</td></tr><tr><td>0 (le chiffre)</td><td>48</td><td>00110000</td></tr><tr><td>espace</td><td>32</td><td>00100000</td></tr></table>"
+  },
+  {
+   "titre": "ASCII, le premier",
+   "html": "<p><strong>ASCII</strong> (1963) a <strong>128</strong> caractères, sur 7 bits : les lettres anglaises, les chiffres, la ponctuation. Mais <strong>aucun accent</strong> : pas de é, de ç ni de €.</p>"
+  },
+  {
+   "titre": "Les codes ISO, puis UTF-8",
+   "html": "<table><tr><th>Code</th><th>Taille d'un caractère</th><th>Ce qu'il contient</th></tr><tr><td><strong>ASCII</strong></td><td>7 bits</td><td>128 caractères, sans accent</td></tr><tr><td><strong>ISO 8859-1</strong> (Latin-1)</td><td>1 octet</td><td>les accents d'Europe de l'Ouest, mais pas € ni œ</td></tr><tr><td><strong>ISO 8859-15</strong> (Latin-9)</td><td>1 octet</td><td>comme le précédent, avec € et œ</td></tr><tr><td><strong>UTF-8</strong></td><td>de 1 à 4 octets</td><td>toutes les écritures du monde et les émojis 🚀</td></tr></table><p>En UTF-8, les lettres sans accent prennent 1 octet (comme en ASCII), <code>é</code> en prend 2, <code>€</code> en prend 3 et un émoji 4.</p><p class=\"encadre\">Aujourd'hui, une seule règle : <strong>tout en UTF-8</strong>. C'est le code de presque tous les sites.</p>"
+  },
+  {
+   "titre": "Quand les accents se cassent",
+   "html": "<p>Le fichier est écrit avec un code, et lu avec un autre : le texte devient du charabia.</p><table><tr><th>Tu vois…</th><th>Que s'est-il passé ?</th></tr><tr><td><code>Ã©</code> à la place de <code>é</code></td><td>un fichier UTF-8 est lu comme de l'ISO 8859-1</td></tr><tr><td><code>�</code> à la place de <code>é</code></td><td>un fichier ISO 8859-1 est lu comme de l'UTF-8</td></tr></table>"
+  },
+  {
+   "titre": "Réparer",
+   "html": "<ol><li>Dans l'éditeur, enregistre le fichier en <strong>UTF-8</strong>.</li><li>Annonce ce code au navigateur, tout au début de <code>&lt;head&gt;</code> : <code>&lt;meta charset=\"UTF-8\"&gt;</code></li><li>Si le charabia est déjà enregistré dans le texte, corrige les mots.</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Le voyage d'un é",
+  "fichier": "medias/encodage.svg",
+  "etapes": [
+   {
+    "texte": "Tu tapes la lettre é dans ton éditeur.",
+    "allumer": [
+     "#c-lettre"
+    ]
+   },
+   {
+    "texte": "En UTF-8, elle est enregistrée sur deux octets : C3 et A9, en hexadécimal.",
+    "allumer": [
+     "#c-octets",
+     "#c-f1"
+    ],
+    "pause": 3600
+   },
+   {
+    "texte": "Le navigateur lit le fichier en UTF-8 : il retrouve é. Tout va bien.",
+    "allumer": [
+     "#c-bon",
+     "#c-f2"
+    ],
+    "pause": 3400
+   },
+   {
+    "texte": "S'il croit lire de l'ISO 8859-1, il prend chaque octet pour une lettre : Ã, puis ©.",
+    "allumer": [
+     "#c-faux",
+     "#c-f3"
+    ],
+    "pause": 4000
+   },
+   {
+    "texte": "D'où la balise <meta charset=\"UTF-8\"> : elle annonce le bon code.",
+    "allumer": [
+     "#c-regle"
+    ],
+    "pause": 3600
+   }
+  ]
+ }
+}

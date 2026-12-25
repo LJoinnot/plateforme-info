@@ -1,0 +1,94 @@
+{
+ "titre": "Faire travailler les logiciels ensemble",
+ "sections": [
+  {
+   "titre": "Le bon outil pour chaque tâche",
+   "html": "<table><tr><th>Tu veux…</th><th>Logiciel</th><th>Fichier</th></tr><tr><td>écrire une lettre, un rapport</td><td>traitement de texte</td><td><code>.odt</code>, <code>.docx</code></td></tr><tr><td>calculer, trier, compter</td><td>tableur</td><td><code>.ods</code>, <code>.xlsx</code></td></tr><tr><td>parler devant un public</td><td>présentation</td><td><code>.odp</code>, <code>.pptx</code></td></tr><tr><td>envoyer un document qu'on ne modifie plus</td><td>exporter en PDF</td><td><code>.pdf</code></td></tr></table><p class=\"encadre\">Un même projet en utilise souvent plusieurs : les calculs dans le tableur, le rapport dans le traitement de texte, l'exposé dans la présentation.</p>"
+  },
+  {
+   "titre": "Copier-coller d'un logiciel à l'autre",
+   "html": "<ol><li>Dans le tableur, sélectionne les cellules utiles.</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd> : la sélection est gardée dans le <strong>presse-papiers</strong>.</li><li>Va dans le document avec <kbd>Alt</kbd>+<kbd>Tab</kbd> et clique à l'endroit voulu.</li><li><kbd>Ctrl</kbd>+<kbd>V</kbd> : le tableau est collé, avec ses lignes et ses colonnes.</li><li>Vérifie la mise en forme : en-tête en gras, largeur, police du document.</li></ol>"
+  },
+  {
+   "titre": "Trois façons de coller",
+   "html": "<table><tr><th>Collage</th><th>Si le tableur change ensuite…</th><th>À choisir quand…</th></tr><tr><td><strong>Simple</strong> (tableau)</td><td>rien ne change dans le document</td><td>les chiffres sont définitifs</td></tr><tr><td><strong>Avec liaison</strong></td><td>le document peut se mettre à jour ; il a besoin du fichier du tableur</td><td>les chiffres évoluent encore</td></tr><tr><td><strong>En image</strong></td><td>rien ne change, et on ne peut plus corriger le texte</td><td>l'apparence ne doit pas bouger</td></tr></table><p>On trouve ces choix dans <strong>Collage spécial</strong> (<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>V</kbd> dans beaucoup de logiciels).</p>"
+  },
+  {
+   "titre": "Dans une présentation",
+   "html": "<ul><li>Ne colle jamais un grand tableau : garde 3 ou 4 lignes, les plus importantes.</li><li>Agrandis le texte : 18 points au minimum pour le fond de la classe.</li><li>Ajoute le titre qui dit ce qu'il faut retenir : « Les ventes ont doublé ».</li><li>Indique la source : « Source : enquête de la classe, mars ».</li></ul>"
+  },
+  {
+   "titre": "Taille et format des fichiers",
+   "html": "<p>Chaque image collée alourdit le fichier. Avant d'envoyer par e-mail, regarde sa taille : au-delà d'environ 20 Mo, beaucoup de messageries refusent la pièce jointe. On réduit les images ou on partage un lien.</p>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "Un projet, trois logiciels",
+  "tache": {
+   "id": "demo",
+   "type": "classer",
+   "categories": [
+    "Tableur",
+    "Traitement de texte",
+    "Présentation"
+   ],
+   "elements": [
+    "Compter les réponses de l'enquête",
+    "Calculer les pourcentages",
+    "Rédiger le rapport",
+    "Coller le petit tableau des résultats dans le rapport",
+    "Montrer trois chiffres à la classe"
+   ]
+  },
+  "etapes": [
+   {
+    "texte": "La classe a fait une enquête. Quel logiciel pour chaque étape ?",
+    "pause": 3000
+   },
+   {
+    "texte": "On compte et on calcule dans le tableur.",
+    "valeur": [
+     0,
+     0,
+     null,
+     null,
+     null
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "On rédige dans le traitement de texte…",
+    "valeur": [
+     0,
+     0,
+     1,
+     null,
+     null
+    ]
+   },
+   {
+    "texte": "… et on y colle le tableau, copié depuis le tableur.",
+    "valeur": [
+     0,
+     0,
+     1,
+     1,
+     null
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Pour l'exposé, trois chiffres en grand suffisent : c'est la présentation.",
+    "valeur": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "pause": 3200
+   }
+  ]
+ }
+}

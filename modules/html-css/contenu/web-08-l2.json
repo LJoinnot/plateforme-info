@@ -1,0 +1,101 @@
+{
+ "titre": "Convertir d'une base à l'autre",
+ "sections": [
+  {
+   "titre": "Du binaire au décimal",
+   "html": "<p>Écris les poids au-dessus des bits, puis additionne ceux qui sont à 1.</p><table><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table><p>64 + 8 + 4 + 1 = <strong>77</strong></p>"
+  },
+  {
+   "titre": "Du décimal au binaire",
+   "html": "<p>Pars du plus grand poids : est-ce qu'il rentre ? Oui : 1, et on le retire. Non : 0.</p><p>Exemple : <strong>77</strong></p><ul><li>128 ? non → 0</li><li>64 ? oui → 1, il reste 13</li><li>32 ? non → 0 ; 16 ? non → 0</li><li>8 ? oui → 1, il reste 5</li><li>4 ? oui → 1, il reste 1</li><li>2 ? non → 0 ; 1 ? oui → 1</li></ul><p>77 = <code>01001101</code></p>"
+  },
+  {
+   "titre": "Entre binaire et hexadécimal",
+   "html": "<p>Coupe l'octet en deux paquets de <strong>4 bits</strong>. Chaque paquet donne un chiffre hexadécimal.</p><table><tr><th>0100</th><th>1101</th></tr><tr><td>4</td><td>13 = D</td></tr></table><p><code>01001101</code> = <code>4D</code>. Dans l'autre sens, on remplace chaque chiffre par ses 4 bits.</p>"
+  },
+  {
+   "titre": "Entre décimal et hexadécimal",
+   "html": "<ul><li><strong>Décimal → hexadécimal</strong> : divise par 16. Le quotient est le premier chiffre, le reste est le second. 77 ÷ 16 = 4, reste 13 (D) → <code>4D</code>.</li><li><strong>Hexadécimal → décimal</strong> : premier chiffre × 16, plus le second. <code>4D</code> = 4 × 16 + 13 = 77.</li></ul><p class=\"encadre\">À retenir : FF = 255, 80 = 128, 10 = 16, 00 = 0.</p>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "77 en binaire, pas à pas",
+  "tache": {
+   "id": "demo",
+   "type": "bits",
+   "nbits": 8,
+   "somme": true
+  },
+  "etapes": [
+   {
+    "texte": "On veut écrire 77. 128 est trop grand : 0.",
+    "pause": 3000
+   },
+   {
+    "texte": "64 rentre dans 77. On l'allume, il reste 13.",
+    "valeur": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "32 et 16 sont trop grands pour 13 : 0 et 0.",
+    "pause": 3000
+   },
+   {
+    "texte": "8 rentre dans 13. Il reste 5.",
+    "valeur": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "4 rentre dans 5. Il reste 1.",
+    "valeur": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "2 est trop grand, 1 convient. Il reste 0 : c'est fini !",
+    "valeur": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "0100 et 1101 : en hexadécimal, 4 et D. 77 s'écrit 4D.",
+    "pause": 3800
+   }
+  ]
+ }
+}
