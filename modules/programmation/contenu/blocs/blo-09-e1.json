@@ -1,0 +1,472 @@
+{
+ "titre": "Préparer la mission",
+ "enonce": "<p>Avant de toucher au rover, l'équipe Orion prépare son projet : objectifs, ressources, répartition et planning.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans quelle phase du projet se fait chaque activité ?",
+   "categories": [
+    "1. Préparation",
+    "2. Développement",
+    "3. Clôture"
+   ],
+   "elements": [
+    "Fixer l'objectif final",
+    "Programmer le rover",
+    "Présenter le rover à la classe",
+    "Répartir les tâches",
+    "Tester sur la piste et corriger",
+    "Faire le bilan du projet"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel objectif final est précis et vérifiable ?",
+   "choix": [
+    "Faire le meilleur rover possible",
+    "Bien travailler en équipe",
+    "À la séance 6, le rover s'arrête seul à moins de 15 cm de l'obstacle"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Objectif final ou objectif opérationnel ?",
+   "categories": [
+    "Objectif final",
+    "Objectif opérationnel"
+   ],
+   "elements": [
+    "À la séance 6, livrer un rover qui roule seul jusqu'au quai et s'arrête devant l'obstacle",
+    "Le rover est monté et ses capteurs répondent",
+    "Le rover s'arrête à moins de 15 cm d'un obstacle",
+    "La présentation est prête"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "c3",
+   "type": "classer",
+   "consigne": "De quelle ressource s'agit-il ?",
+   "categories": [
+    "Ressource humaine",
+    "Ressource matérielle",
+    "Temps"
+   ],
+   "elements": [
+    "Tom, qui sait monter un robot",
+    "Le rover et ses piles",
+    "Les 6 séances du projet",
+    "Léa, qui programme vite",
+    "La piste d'essai"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "projet",
+   "consigne": "Répartis les tâches. Chaque tâche a un seul responsable, qui possède l'atout utile quand il y en a un. La charge doit être équilibrée : pas plus d'une séance d'écart entre le membre le plus chargé et le moins chargé.",
+   "points": 3,
+   "membres": [
+    {
+     "id": "lea",
+     "nom": "Léa",
+     "icone": "👩‍🚀",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🧑‍🔧",
+     "atouts": [
+      "mécanique",
+      "programmation"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "rédaction",
+      "dessin"
+     ]
+    },
+    {
+     "id": "noa",
+     "nom": "Noa",
+     "icone": "🧑‍💼",
+     "atouts": [
+      "organisation",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Monter le rover",
+     "duree": 1,
+     "atout": "mécanique"
+    },
+    {
+     "id": "b",
+     "nom": "Dessiner le logigramme",
+     "duree": 1,
+     "atout": "logique"
+    },
+    {
+     "id": "c",
+     "nom": "Programmer la route jusqu'au quai",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Programmer l'arrêt devant l'obstacle",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Tester sur la piste et corriger",
+     "duree": 1,
+     "apres": [
+      "c",
+      "d"
+     ]
+    },
+    {
+     "id": "f",
+     "nom": "Préparer la présentation",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "g",
+     "nom": "Présenter le rover à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "e",
+      "f"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "attribuees",
+     "message": "Il reste des tâches sans responsable."
+    },
+    {
+     "type": "atouts",
+     "message": "Un responsable n'a pas l'atout utile à sa tâche : regarde les atouts sous chaque prénom."
+    },
+    {
+     "type": "equilibre",
+     "message": "La charge n'est pas équilibrée : regarde les jauges de l'équipe.",
+     "ecart": 1
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "tom",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "b": {
+      "phase": null,
+      "qui": "lea",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "c": {
+      "phase": null,
+      "qui": "lea",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "d": {
+      "phase": null,
+      "qui": "tom",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "e": {
+      "phase": null,
+      "qui": "noa",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "f": {
+      "phase": null,
+      "qui": "ines",
+      "seance": null,
+      "etat": "afaire"
+     },
+     "g": {
+      "phase": null,
+      "qui": "noa",
+      "seance": null,
+      "etat": "afaire"
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "qui"
+   ],
+   "seances": 6,
+   "vues": [
+    "taches"
+   ],
+   "nomProjet": "Mission rover",
+   "astuce": "Deux membres savent programmer : partage entre eux les deux tâches de programmation. La tâche sans atout particulier peut aller au membre le moins chargé.",
+   "html": "<div class='cahier-charges'><p><strong>La mission de l'équipe Orion</strong></p><p>En 6 séances, livrer un rover qui roule seul jusqu'au quai, s'arrête à moins de 15 cm de l'obstacle sans le toucher, et le présenter à la classe.</p></div>"
+  },
+  {
+   "id": "p2",
+   "type": "projet",
+   "consigne": "Les responsables sont choisis : établis le planning. Une tâche ne commence qu'après la fin de celles qu'elle attend (⛓), personne ne mène deux tâches à la même séance, et tout doit être fini à la séance 6.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "lea",
+     "nom": "Léa",
+     "icone": "👩‍🚀",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🧑‍🔧",
+     "atouts": [
+      "mécanique",
+      "programmation"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "rédaction",
+      "dessin"
+     ]
+    },
+    {
+     "id": "noa",
+     "nom": "Noa",
+     "icone": "🧑‍💼",
+     "atouts": [
+      "organisation",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Monter le rover",
+     "duree": 1,
+     "atout": "mécanique"
+    },
+    {
+     "id": "b",
+     "nom": "Dessiner le logigramme",
+     "duree": 1,
+     "atout": "logique"
+    },
+    {
+     "id": "c",
+     "nom": "Programmer la route jusqu'au quai",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Programmer l'arrêt devant l'obstacle",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Tester sur la piste et corriger",
+     "duree": 1,
+     "apres": [
+      "c",
+      "d"
+     ]
+    },
+    {
+     "id": "f",
+     "nom": "Préparer la présentation",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "g",
+     "nom": "Présenter le rover à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "e",
+      "f"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "planifie",
+     "message": "Il reste des tâches hors du planning."
+    },
+    {
+     "type": "ordre",
+     "message": "Une tâche commence avant la fin d'une tâche qu'elle attend (⛓)."
+    },
+    {
+     "type": "sansChevauchement",
+     "message": "Un membre a deux tâches à la même séance : regarde le tableau « Qui travaille à chaque séance ? »."
+    },
+    {
+     "type": "delai",
+     "message": "Le projet dépasse la séance 6.",
+     "max": 6
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "tom",
+      "seance": 1,
+      "etat": "afaire"
+     },
+     "b": {
+      "phase": null,
+      "qui": "lea",
+      "seance": 1,
+      "etat": "afaire"
+     },
+     "c": {
+      "phase": null,
+      "qui": "lea",
+      "seance": 2,
+      "etat": "afaire"
+     },
+     "d": {
+      "phase": null,
+      "qui": "tom",
+      "seance": 2,
+      "etat": "afaire"
+     },
+     "e": {
+      "phase": null,
+      "qui": "noa",
+      "seance": 4,
+      "etat": "afaire"
+     },
+     "f": {
+      "phase": null,
+      "qui": "ines",
+      "seance": 1,
+      "etat": "afaire"
+     },
+     "g": {
+      "phase": null,
+      "qui": "noa",
+      "seance": 5,
+      "etat": "afaire"
+     }
+    },
+    "journal": []
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "tom"
+     },
+     "b": {
+      "qui": "lea"
+     },
+     "c": {
+      "qui": "lea"
+     },
+     "d": {
+      "qui": "tom"
+     },
+     "e": {
+      "qui": "noa"
+     },
+     "f": {
+      "qui": "ines"
+     },
+     "g": {
+      "qui": "noa"
+     }
+    },
+    "journal": []
+   },
+   "seances": 6,
+   "vues": [
+    "planning"
+   ],
+   "nomProjet": "Mission rover",
+   "astuce": "Commence par les tâches qui n'attendent rien (A, B, F). Une tâche de 2 séances occupe aussi la séance suivante.",
+   "html": "<div class='cahier-charges'><p><strong>La mission de l'équipe Orion</strong></p><p>En 6 séances, livrer un rover qui roule seul jusqu'au quai, s'arrête à moins de 15 cm de l'obstacle sans le toucher, et le présenter à la classe.</p></div>"
+  }
+ ]
+}

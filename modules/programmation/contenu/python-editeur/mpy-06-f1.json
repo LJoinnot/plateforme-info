@@ -1,0 +1,221 @@
+{
+ "titre": "Formatif : la mission drone de l'équipe Sirius",
+ "enonce": "<p>Une autre équipe, la même mission. Écris ta partie du programme, puis tiens les traces du projet.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle trace permet de retrouver le programme tel qu'il était avant-hier ?",
+   "choix": [
+    "Le journal de bord",
+    "L'historique des versions",
+    "Les commentaires du code"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "L'équipe peut-elle l'utiliser dans sa présentation ?",
+   "categories": [
+    "Oui, en citant l'auteur",
+    "Non, pas sans autorisation"
+   ],
+   "elements": [
+    "Une musique sous licence libre : réutilisation permise si l'on cite l'auteur",
+    "Une photo trouvée en ligne, sans aucune indication",
+    "Un extrait d'un film sorti cette année",
+    "Le logo de l'équipe, dessiné par Rose"
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Maya a écrit decoller() et tour_des_balises(). Écris ta partie, rentrer(), qui ramène le drone de la balise 3 jusqu'à sa piste et le pose. Écris aussi le programme principal : il appelle les trois fonctions dans le bon ordre.",
+   "langage": "makecode",
+   "points": 3,
+   "depart": "# Mission drone, équipe Sirius : chacun écrit sa fonction.\ndef decoller():            # Maya : terminé et testé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Maya : terminé et testé\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # À TOI : revenir se poser sur la piste de départ\n    pass\n\n# Programme principal : à écrire\n",
+   "monde": {
+    "espace": {
+     "l": 300,
+     "h": 300,
+     "depart": {
+      "x": 50,
+      "y": 250
+     },
+     "plafond": 220,
+     "balises": [
+      {
+       "id": "b1",
+       "nom": "Balise 1",
+       "x": 200,
+       "y": 250,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b2",
+       "nom": "Balise 2",
+       "x": 200,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b3",
+       "nom": "Balise 3",
+       "x": 50,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      }
+     ],
+     "piste": {
+      "x": 50,
+      "y": 250,
+      "r": 30
+     }
+    },
+    "duree": 40000
+   }
+  },
+  {
+   "id": "p2",
+   "type": "projet",
+   "consigne": "Fais le point d'équipe : mets à jour l'état de chaque tâche. Dans le journal de bord, note le problème d'Ilyes (genre « Problème rencontré », tâche B) et la source de la photo de Rose (genre « Source utilisée », tâche D : auteur, origine, licence).",
+   "points": 4,
+   "membres": [
+    {
+     "id": "maya",
+     "nom": "Maya",
+     "icone": "👩‍✈️",
+     "atouts": [
+      "programmation",
+      "expression orale"
+     ]
+    },
+    {
+     "id": "ilyes",
+     "nom": "Ilyes",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation",
+      "tests"
+     ]
+    },
+    {
+     "id": "rose",
+     "nom": "Rose",
+     "icone": "👩‍🎓",
+     "atouts": [
+      "rédaction",
+      "recherche"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Programmer decoller() et tour_des_balises()",
+     "duree": 2,
+     "atout": "programmation"
+    },
+    {
+     "id": "b",
+     "nom": "Programmer rentrer()",
+     "duree": 1,
+     "atout": "programmation"
+    },
+    {
+     "id": "c",
+     "nom": "Assembler et tester",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Chercher des images libres",
+     "duree": 1,
+     "atout": "recherche"
+    },
+    {
+     "id": "e",
+     "nom": "Monter la présentation",
+     "duree": 2,
+     "atout": "rédaction",
+     "apres": [
+      "d"
+     ]
+    },
+    {
+     "id": "f",
+     "nom": "Présenter le vol à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "c",
+      "e"
+     ]
+    }
+   ],
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "maya",
+      "seance": 1
+     },
+     "b": {
+      "qui": "ilyes",
+      "seance": 1
+     },
+     "c": {
+      "qui": "ilyes",
+      "seance": 3
+     },
+     "d": {
+      "qui": "rose",
+      "seance": 1
+     },
+     "e": {
+      "qui": "rose",
+      "seance": 2
+     },
+     "f": {
+      "qui": "maya",
+      "seance": 4
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 5,
+   "vues": [
+    "taches",
+    "journal"
+   ],
+   "nomProjet": "Mission drone",
+   "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 3</strong></p><ul><li>Maya : « decoller() et tour_des_balises() sont écrites et testées. »</li><li>Ilyes : « rentrer() est commencée, mais le drone se pose à côté de la piste. L'assemblage n'a pas commencé. »</li><li>Rose : « J'ai trouvé les images et commencé la présentation. La photo du drone vient de la photothèque de l'Agence : auteur N. Peeters, licence libre, auteur à citer. »</li></ul></div>"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "À la fin du projet, l'équipe analyse sa démarche. Quelle remarque en fait partie ?",
+   "choix": [
+    "Le drone se pose à 10 cm du centre de la piste",
+    "Le drone passe par les trois balises",
+    "Nous avons assemblé trop tard : la prochaine fois, on assemble dès la séance 2"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

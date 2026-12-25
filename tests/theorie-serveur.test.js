@@ -30,8 +30,8 @@ const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "m
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
   for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "Réseau"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
 });
-t("56 formatifs et 10 sommatifs privés", () => {
-  assert.strictEqual(Object.keys(FORMATIFS).length, 56);
+t("61 formatifs et 10 sommatifs privés", () => {
+  assert.strictEqual(Object.keys(FORMATIFS).length, 61);
   assert.deepStrictEqual(Object.keys(SOMMATIFS).sort(), ["blo-eval-s1", "cla-eval-s1", "dia-eval-s1", "log-eval-s1", "mat-eval-s1", "mpy-eval-s1", "pyt-eval-s1", "res-eval-s1", "sec-eval-s1", "txt-eval-s1"]);
 });
 for (const [id, ex] of Object.entries(FORMATIFS)) {

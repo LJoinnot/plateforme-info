@@ -21,6 +21,30 @@ import { Gestionnaire } from "./processus.js";
 const reduit = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const attendre = (ms) => new Promise((ok) => setTimeout(ok, reduit() ? Math.min(ms, 400) : ms * facteurDemo()));
 
+// Simulateurs branchés par leur module (galaxie des 4e, compléments du référentiel) : chaque fabrique rend un simulateur verrouillé
+// qui sait jouer une étape tout seul : jouerPas(pas, signal, attendre).
+import { chargerScript } from "../../../noyau/js/outils.js";
+const moteurTheorie = () => chargerScript("modules/theorie/js/moteur/theorie-engine.js");
+const DEMOS_EXTERNES = {
+  systeme: async (d) => {
+    await Promise.all([chargerCss("modules/securite/css/systeme.css"), moteurTheorie()]);
+    const { AstroSysteme } = await import("../../securite/js/astrosysteme.js");
+    return new AstroSysteme(d, { lectureSeule: true });
+  },
+  logigramme: async (d) => {
+    await Promise.all([chargerCss("modules/programmation/css/logigramme.css"), chargerCss("modules/programmation/css/programmation.css"), moteurTheorie()]);
+    const { Logigramme } = await import("../../programmation/js/logigramme.js");
+    const g = new Logigramme(d, { lectureSeule: true });
+    await g.monter();
+    return g;
+  },
+  projet: async (d) => {
+    await chargerCss("modules/programmation/css/projet.css");
+    const { TableauProjet } = await import("../../programmation/js/projet.js");
+    return new TableauProjet(d, { lectureSeule: true });
+  },
+};
+
 export class Demo {
   constructor(hote, demo, { base = "" } = {}) {
     this.hote = hote;
@@ -37,6 +61,7 @@ export class Demo {
     this.scene.innerHTML = "";
     if (this.sim && this.sim.detruire) this.sim.detruire();
     this.sim = null;
+    if (DEMOS_EXTERNES[d.type]) { this.sim = await DEMOS_EXTERNES[d.type](d); this.scene.append(this.sim.noeud); return; }
     if (d.type === "schema") {
       await this.chargerSchema(d.fichier);
     } else if (d.type === "explorateur") {
@@ -91,6 +116,7 @@ export class Demo {
     for (const pas of this.demo.etapes) {
       if (signal.annule) return;
       this.legende.textContent = pas.texte || "";
+      if (this.sim && this.sim.jouerPas) await this.sim.jouerPas(pas, signal, attendre);
       if (this.demo.type === "schema") {
         if (pas.fichier && pas.fichier !== this.fichierCourant) await this.chargerSchema(pas.fichier); // changement de schéma en cours de route
         this.scene.querySelectorAll(".demo-allume").forEach((n) => n.classList.remove("demo-allume"));

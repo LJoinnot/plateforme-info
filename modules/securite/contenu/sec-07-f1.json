@@ -1,0 +1,189 @@
+{
+ "titre": "Formatif : le poste de l'équipage",
+ "enonce": "<p>Un nouvel ordinateur partagé arrive à bord. À toi de créer les profils et de régler les droits.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel type de compte pour chaque besoin ?",
+   "categories": [
+    "Administrateur",
+    "Standard",
+    "Invité"
+   ],
+   "elements": [
+    "Installer un logiciel pour tout l'équipage",
+    "Écrire son rapport de mission, chaque jour",
+    "Supprimer le compte d'un ancien membre",
+    "Consulter la météo spatiale pendant cinq minutes"
+   ],
+   "points": 2
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Crée le compte « Iris » : standard, avec un mot de passe solide. Le compte « Pilote » n'a pas besoin d'être administrateur : passe-le en standard, puis bloque-lui les clés USB.",
+   "points": 4,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Pilote",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "comptes"
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Règle les droits. Dans Journal : Iris peut lire et écrire. Dans Medical : seule la docteure Vega peut lire et écrire, Iris et Pilote ne doivent même pas pouvoir lire. Les Plans restent lisibles par tous.",
+   "points": 5,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Iris",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Pilote",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Station/": {
+      "Tous": "L"
+     }
+    },
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "fichiers"
+   ],
+   "fichiers": {
+    "Station/": {},
+    "Station/Journal/": {},
+    "Station/Journal/journal-de-bord.odt": {
+     "taille": "212 Ko"
+    },
+    "Station/Plans/": {},
+    "Station/Plans/plan-de-vol.pdf": {
+     "taille": "2,4 Mo"
+    },
+    "Station/Medical/": {},
+    "Station/Medical/dossiers.ods": {
+     "taille": "96 Ko"
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "type": "systeme",
+   "consigne": "En ligne de commande : donne à Pilote la lecture et l'exécution (RX) sur C:\\Station\\Plans, puis retire toutes les entrées de l'ancien compte « Zed » sur ce dossier.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Pilote",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Zed",
+      "role": "standard",
+      "mdp": 1
+     }
+    ],
+    "droits": {
+     "Station/Plans/": {
+      "Zed": "LE"
+     }
+    },
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "terminal"
+   ],
+   "fichiers": {
+    "Station/": {},
+    "Station/Journal/": {},
+    "Station/Journal/journal-de-bord.odt": {
+     "taille": "212 Ko"
+    },
+    "Station/Plans/": {},
+    "Station/Plans/plan-de-vol.pdf": {
+     "taille": "2,4 Mo"
+    },
+    "Station/Medical/": {},
+    "Station/Medical/dossiers.ods": {
+     "taille": "96 Ko"
+    }
+   }
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Sur un même fichier, un refus et une autorisation se contredisent. Qui gagne ?",
+   "choix": [
+    "L'autorisation",
+    "Le réglage le plus récent",
+    "Le refus"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Pourquoi supprimer le compte d'une personne qui a quitté l'équipage ?",
+   "choix": [
+    "Un compte oublié peut encore servir à entrer",
+    "Pour gagner de la place à l'écran",
+    "Parce que son mot de passe s'efface tout seul"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

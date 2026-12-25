@@ -1,0 +1,455 @@
+{
+ "titre": "Construis ton logigramme",
+ "enonce": "<p>À toi de dessiner : pose les symboles sur les flèches avec le bouton +, puis exécute la traduction pour tester ton plan sur la carte.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle forme pour chaque étape ?",
+   "categories": [
+    "Rectangle : une action",
+    "Parallélogramme : entrée ou sortie",
+    "Losange : un test"
+   ],
+   "elements": [
+    "score ← score + 1",
+    "Lire la température",
+    "température > 30 ?",
+    "Afficher l'icône « cœur »",
+    "n ← 0",
+    "n > 0 ?"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Le détecteur de surchauffe du moteur. La carte lit la température, encore et encore : au-dessus de 30 °C, elle affiche l'icône « crâne », sinon l'icône « cœur ». Construis le logigramme, puis teste-le avec le curseur de température.",
+   "langage": "makecode",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire la température",
+     "py": "t = input.temperature()",
+     "genre": "es"
+    },
+    {
+     "id": "t30",
+     "texte": "température > 30 ?",
+     "py": "t > 30",
+     "genre": "test"
+    },
+    {
+     "id": "t30b",
+     "texte": "température < 30 ?",
+     "py": "t < 30",
+     "genre": "test"
+    },
+    {
+     "id": "crane",
+     "texte": "Afficher l'icône « crâne »",
+     "py": "basic.show_icon(IconNames.SKULL)",
+     "genre": "es"
+    },
+    {
+     "id": "coeur",
+     "texte": "Afficher l'icône « cœur »",
+     "py": "basic.show_icon(IconNames.HEART)",
+     "genre": "es"
+    },
+    {
+     "id": "zero",
+     "texte": "température ← 0",
+     "py": "t = 0",
+     "genre": "action"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "affichages",
+     "message": "À 35 °C, il faut l'icône « crâne ».",
+     "attendu": [
+      "SKULL"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 35
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 20 °C, il faut l'icône « cœur ».",
+     "attendu": [
+      "HEART"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 20
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 30 °C pile, la réponse à « température > 30 ? » est Non : il faut le cœur.",
+     "attendu": [
+      "HEART"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 30
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "symboles",
+     "message": "La carte doit surveiller sans arrêt : il faut la boucle « toujours ».",
+     "symbole": "toujours",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "toujours",
+      "v": "",
+      "corps": [
+       {
+        "k": "es",
+        "v": "lire"
+       },
+       {
+        "k": "si",
+        "v": "t30",
+        "oui": [
+         {
+          "k": "es",
+          "v": "crane"
+         }
+        ],
+        "non": [
+         {
+          "k": "es",
+          "v": "coeur"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "points": 3,
+   "symboles": [
+    "action",
+    "es",
+    "si",
+    "tantque",
+    "toujours"
+   ],
+   "capteurs": [
+    "temperature"
+   ],
+   "astuce": "Commence par la boucle « toujours ». Dedans : une entrée (lire la température), puis un losange avec un affichage dans chaque branche."
+  },
+  {
+   "id": "l2",
+   "type": "logigramme",
+   "consigne": "Le compte à rebours. La carte affiche 3, puis 2, puis 1, et enfin l'icône « oui ». Utilise une variable n et une boucle « tant que ».",
+   "langage": "makecode",
+   "banque": [
+    {
+     "id": "init",
+     "texte": "n ← 3",
+     "py": "n = 3",
+     "genre": "action"
+    },
+    {
+     "id": "t0",
+     "texte": "n > 0 ?",
+     "py": "n > 0",
+     "genre": "test"
+    },
+    {
+     "id": "t3",
+     "texte": "n < 3 ?",
+     "py": "n < 3",
+     "genre": "test"
+    },
+    {
+     "id": "aff",
+     "texte": "Afficher le nombre n",
+     "py": "basic.show_number(n)",
+     "genre": "es"
+    },
+    {
+     "id": "moins",
+     "texte": "n ← n − 1",
+     "py": "n -= 1",
+     "genre": "action"
+    },
+    {
+     "id": "plus",
+     "texte": "n ← n + 1",
+     "py": "n += 1",
+     "genre": "action"
+    },
+    {
+     "id": "oui",
+     "texte": "Afficher l'icône « oui »",
+     "py": "basic.show_icon(IconNames.YES)",
+     "genre": "es"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "affichages",
+     "message": "La carte doit afficher 3, 2, 1 puis l'icône « oui », et rien d'autre.",
+     "attendu": [
+      "3",
+      "2",
+      "1",
+      "YES"
+     ],
+     "exact": true,
+     "scenario": {
+      "duree": 9000
+     }
+    },
+    {
+     "type": "symboles",
+     "message": "Il faut une boucle « tant que… ».",
+     "symbole": "tantque",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "action",
+      "v": "init"
+     },
+     {
+      "k": "tantque",
+      "v": "t0",
+      "corps": [
+       {
+        "k": "es",
+        "v": "aff"
+       },
+       {
+        "k": "action",
+        "v": "moins"
+       }
+      ]
+     },
+     {
+      "k": "es",
+      "v": "oui"
+     }
+    ]
+   },
+   "points": 2,
+   "astuce": "D'abord n ← 3. Dans la boucle : afficher n, puis n ← n − 1. L'icône « oui » vient après la boucle."
+  },
+  {
+   "id": "l3",
+   "type": "logigramme",
+   "consigne": "Le thermomètre de la serre a trois niveaux. En dessous de 10 °C : l'icône « triste ». Au-dessus de 30 °C : l'icône « crâne ». Entre les deux : l'icône « content ». La carte recommence sans fin.",
+   "langage": "makecode",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire la température",
+     "py": "t = input.temperature()",
+     "genre": "es"
+    },
+    {
+     "id": "t10",
+     "texte": "température < 10 ?",
+     "py": "t < 10",
+     "genre": "test"
+    },
+    {
+     "id": "t30",
+     "texte": "température > 30 ?",
+     "py": "t > 30",
+     "genre": "test"
+    },
+    {
+     "id": "triste",
+     "texte": "Afficher l'icône « triste »",
+     "py": "basic.show_icon(IconNames.SAD)",
+     "genre": "es"
+    },
+    {
+     "id": "crane",
+     "texte": "Afficher l'icône « crâne »",
+     "py": "basic.show_icon(IconNames.SKULL)",
+     "genre": "es"
+    },
+    {
+     "id": "content",
+     "texte": "Afficher l'icône « content »",
+     "py": "basic.show_icon(IconNames.HAPPY)",
+     "genre": "es"
+    },
+    {
+     "id": "zero",
+     "texte": "température ← 10",
+     "py": "t = 10",
+     "genre": "action"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "affichages",
+     "message": "À 5 °C, il faut l'icône « triste ».",
+     "attendu": [
+      "SAD"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 5
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 35 °C, il faut l'icône « crâne ».",
+     "attendu": [
+      "SKULL"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 35
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 20 °C, il faut l'icône « content ».",
+     "attendu": [
+      "HAPPY"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 20
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 10 °C pile et à 30 °C pile, il faut l'icône « content ».",
+     "attendu": [
+      "HAPPY"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 10
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "À 30 °C pile, il faut l'icône « content ».",
+     "attendu": [
+      "HAPPY"
+     ],
+     "scenario": {
+      "capteurs": {
+       "temperature": 30
+      },
+      "duree": 2500
+     }
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "toujours",
+      "v": "",
+      "corps": [
+       {
+        "k": "es",
+        "v": "lire"
+       },
+       {
+        "k": "si",
+        "v": "t10",
+        "oui": [
+         {
+          "k": "es",
+          "v": "triste"
+         }
+        ],
+        "non": [
+         {
+          "k": "si",
+          "v": "t30",
+          "oui": [
+           {
+            "k": "es",
+            "v": "crane"
+           }
+          ],
+          "non": [
+           {
+            "k": "es",
+            "v": "content"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "points": 4,
+   "symboles": [
+    "action",
+    "es",
+    "si",
+    "tantque",
+    "toujours"
+   ],
+   "capteurs": [
+    "temperature"
+   ],
+   "astuce": "Trois cas : deux losanges. Le second se place dans la branche Non du premier."
+  }
+ ]
+}

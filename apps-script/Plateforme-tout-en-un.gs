@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-19.2";
+var VERSION_API = "2026-12-25.9";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -9243,6 +9243,8 @@ function projetPourCellule(projet) {
     return noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1];
   }
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
+  // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
+  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -9677,6 +9679,230 @@ function projetPourCellule(projet) {
   }
 
   // ---------------------------------------------------------------------------
+  // Galaxie des 4e, compléments du référentiel officiel (unités 4, 5 et 8)
+  //   systeme    : ordinateur simulé (comptes, droits d'accès, fonctions limitées, certificats, empreintes de fichiers) ;
+  //   projet     : tableau de bord d'un projet d'équipe (phases, responsables, planning, avancement, journal de bord) ;
+  //   logigramme : logigramme construit par l'élève, traduit en Python puis corrigé comme un programme.
+  // ---------------------------------------------------------------------------
+  /** Conditions d'un simulateur : celles qui sont déjà vraies au départ ne rapportent rien, les casser coûte la moitié des points. */
+  function noterConditions(r, verifs, verifier, reponse, depart, partiel) {
+    var bons = 0, rates = [], actions = 0, actionsOk = 0, gardeRate = false;
+    verifs.forEach(function (v) {
+      var ok = !!verifier(v, reponse), dejaVrai = !!verifier(v, depart);
+      if (ok) bons++; else rates.push(v.message || "Une condition n'est pas remplie.");
+      if (dejaVrai) { if (!ok) gardeRate = true; } else { actions++; if (ok) actionsOk++; }
+    });
+    r.ok = verifs.length > 0 && bons === verifs.length;
+    if (r.ok) { r.score = r.points; return r; }
+    r.message = !rates.length ? "Aucune condition à vérifier." : rates.length === 1 ? rates[0] : rates[0] + " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)";
+    r.score = partiel && actions ? arrondiDemi(r.points * actionsOk / actions * (gardeRate ? 0.5 : 1)) : 0;
+    if (r.score >= r.points) r.score = r.points - 0.5;
+    if (r.score < 0) r.score = 0;
+    return r;
+  }
+
+  // --- Système : comptes, droits d'accès (Lecture, Écriture, eXécution), fonctions limitées, certificats, empreintes
+  function lettresDroits(x) { var s = String(x == null ? "" : x).toUpperCase(), o = ""; ["L", "E", "X"].forEach(function (c) { if (s.indexOf(c) >= 0) o += c; }); return o; }
+  /** « LE/X » : lecture et écriture autorisées, exécution refusée. */
+  function lireDroits(s) { var p = String(s == null ? "" : s).split("/"); return { a: lettresDroits(p[0]), r: lettresDroits(p[1]) }; }
+  function ecrireDroits(d) { return d.a + (d.r ? "/" + d.r : ""); }
+  function nettoyerSysteme(v) {
+    v = v && typeof v === "object" ? v : {};
+    var texte = function (x, n) { return String(x == null ? "" : x).slice(0, n); };
+    var objet = function (x) { return x && typeof x === "object" && !tableau(x).length ? x : {}; };
+    var comptes = [], vus = {};
+    tableau(v.comptes).slice(0, 12).forEach(function (c) {
+      if (!c || typeof c !== "object") return;
+      var nom = texte(c.nom, 24).replace(/\s+/g, " ").trim(), cle = normaliser(nom);
+      if (!nom || vus[cle] || cle === "tous") return;
+      vus[cle] = 1;
+      comptes.push({ nom: nom, role: c.role === "admin" || c.role === "invite" ? c.role : "standard", mdp: Math.max(0, Math.min(2, entier(c.mdp) || 0)) });
+    });
+    var droits = {};
+    Object.keys(objet(v.droits)).slice(0, 60).forEach(function (ch) {
+      var e = objet(v.droits[ch]), propre = {}, n = 0;
+      Object.keys(e).slice(0, 14).forEach(function (qui) { var d = ecrireDroits(lireDroits(e[qui])); if (d) { propre[texte(qui, 24)] = d; n++; } });
+      if (n) droits[texte(ch, 120)] = propre;
+    });
+    var limites = {};
+    Object.keys(objet(v.limites)).slice(0, 14).forEach(function (qui) {
+      var l = tableau(v.limites[qui]).slice(0, 10).map(function (x) { return texte(x, 24); });
+      if (l.length) limites[texte(qui, 24)] = l;
+    });
+    var certificats = {};
+    Object.keys(objet(v.certificats)).slice(0, 20).forEach(function (id) { certificats[texte(id, 40)] = v.certificats[id] === "personnel" ? "personnel" : "racine"; });
+    var chemins = function (l) { var o = []; tableau(l).slice(0, 40).forEach(function (x) { x = texte(x, 120); if (o.indexOf(x) < 0) o.push(x); }); return o; };
+    return { comptes: comptes, droits: droits, limites: limites, certificats: certificats, supprimes: chemins(v.supprimes), empreintes: chemins(v.empreintes) };
+  }
+  function compteSysteme(etat, nom) { var cle = normaliser(nom); return tableau(etat && etat.comptes).filter(function (c) { return normaliser(c.nom) === cle; })[0] || null; }
+  /** Droits effectifs d'un compte sur un fichier ou un dossier : les droits du chemin et de ses dossiers parents s'additionnent
+   *  (ceux du compte et ceux de « Tous »), un refus l'emporte toujours ; un administrateur garde tous les droits. */
+  function droitsEffectifs(etat, nom, chemin) {
+    var c = compteSysteme(etat, nom);
+    if (!c) return "";
+    if (c.role === "admin") return "LEX";
+    var a = "", refus = "", droits = (etat && etat.droits) || {}, cles = [normaliser(c.nom), "tous"];
+    var parties = String(chemin).replace(/\/$/, "").split("/"), dossier = /\/$/.test(String(chemin)), cumul = "";
+    parties.forEach(function (p, i) {
+      cumul += p + (i < parties.length - 1 || dossier ? "/" : "");
+      var e = droits[cumul];
+      if (e) Object.keys(e).forEach(function (k) { if (cles.indexOf(normaliser(k)) >= 0) { var d = lireDroits(e[k]); a += d.a; refus += d.r; } });
+    });
+    return ["L", "E", "X"].filter(function (x) { return a.indexOf(x) >= 0 && refus.indexOf(x) < 0; }).join("");
+  }
+  function fonctionBloquee(etat, nom, fonction) {
+    var c = compteSysteme(etat, nom), l = (etat && etat.limites) || {};
+    if (!c || c.role === "admin") return false;
+    return Object.keys(l).some(function (k) { return normaliser(k) === normaliser(c.nom) && tableau(l[k]).indexOf(fonction) >= 0; });
+  }
+  function verifierSysteme(v, etat) {
+    etat = etat || {};
+    var c = v.nom || v.qui ? compteSysteme(etat, v.nom || v.qui) : null;
+    switch (v.type) {
+      case "compte": return !!c && (!v.role || c.role === v.role) && (v.mdp === undefined || c.mdp >= v.mdp);
+      case "pasCompte": return !c;
+      case "admins": { var n = tableau(etat.comptes).filter(function (x) { return x.role === "admin"; }).length; return n >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || n <= v.max); }
+      case "droit": {
+        if (!c) return false;
+        var eff = droitsEffectifs(etat, c.nom, v.chemin), voulu = lettresDroits(v.peut).split("");
+        return v.attendu === false ? voulu.every(function (x) { return eff.indexOf(x) < 0; }) : voulu.every(function (x) { return eff.indexOf(x) >= 0; });
+      }
+      case "limite": return !!c && fonctionBloquee(etat, c.nom, v.fonction) === (v.bloque !== false);
+      case "certificat": return !!(etat.certificats || {})[v.id] && (!v.magasin || etat.certificats[v.id] === v.magasin);
+      case "pasCertificat": return !(etat.certificats || {})[v.id];
+      case "supprime": return tableau(etat.supprimes).indexOf(v.chemin) >= 0;
+      case "present": return tableau(etat.supprimes).indexOf(v.chemin) < 0;
+      case "empreinte": return tableau(etat.empreintes).indexOf(v.chemin) >= 0;
+    }
+    return false;
+  }
+
+  // --- Projet d'équipe : chaque tâche a une phase (0 préparation, 1 développement, 2 clôture), un responsable, une séance de début, un état
+  var ETATS_PROJET = ["afaire", "encours", "fini"];
+  function nettoyerProjet(v) {
+    v = v && typeof v === "object" ? v : {};
+    var taches = {}, src = v.taches && typeof v.taches === "object" ? v.taches : {};
+    Object.keys(src).slice(0, 40).forEach(function (id) {
+      var x = src[id];
+      if (!x || typeof x !== "object") return;
+      var ph = entier(x.phase), se = entier(x.seance);
+      taches[String(id).slice(0, 30)] = { phase: ph === null || ph < 0 || ph > 2 ? null : ph, qui: String(x.qui == null ? "" : x.qui).slice(0, 30),
+        seance: se === null || se < 1 || se > 40 ? null : se, etat: ETATS_PROJET.indexOf(x.etat) >= 0 ? x.etat : "afaire" };
+    });
+    var journal = tableau(v.journal).slice(0, 30).filter(function (n) { return n && typeof n === "object"; }).map(function (n) {
+      return { genre: String(n.genre || "").slice(0, 20), tache: String(n.tache || "").slice(0, 30), texte: String(n.texte || "").slice(0, 300) };
+    });
+    return { taches: taches, journal: journal };
+  }
+  /** Charge de chaque membre (somme des durées de ses tâches) : { idMembre: périodes }. */
+  function chargesProjet(t, etat) {
+    var charges = {}, e = (etat && etat.taches) || {};
+    tableau(t.membres).forEach(function (m) { charges[m.id] = 0; });
+    tableau(t.taches).forEach(function (x) { var q = (e[x.id] || {}).qui; if (charges[q] !== undefined) charges[q] += Number(x.duree) || 1; });
+    return charges;
+  }
+  function verifierProjet(v, etat, t) {
+    var taches = tableau(t.taches), membres = tableau(t.membres), e = (etat && etat.taches) || {};
+    var de = function (id) { return e[id] || {}; };
+    var membre = function (id) { return membres.filter(function (m) { return m.id === id; })[0] || null; };
+    var debut = function (x) { var s = de(x.id).seance; return s === undefined ? null : s; };
+    var fin = function (x) { return debut(x) === null ? null : debut(x) + (Number(x.duree) || 1) - 1; };
+    var tache = function (id) { return taches.filter(function (x) { return x.id === id; })[0] || null; };
+    var toutes = function (f) { return taches.length > 0 && taches.every(f); };
+    switch (v.type) {
+      case "phase": return de(v.tache).phase === v.phase;
+      case "responsable": return tableau(v.parmi).indexOf(de(v.tache).qui) >= 0;
+      case "attribuees": return toutes(function (x) { return !!membre(de(x.id).qui); });
+      case "atouts": return toutes(function (x) { var m = membre(de(x.id).qui); return !!m && (!x.atout || tableau(m.atouts).indexOf(x.atout) >= 0); });
+      case "equilibre": {
+        if (!toutes(function (x) { return !!membre(de(x.id).qui); })) return false;
+        var ch = chargesProjet(t, etat), vals = Object.keys(ch).map(function (k) { return ch[k]; });
+        return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= (v.ecart === undefined ? 1 : v.ecart);
+      }
+      case "etat": return de(v.tache).etat === v.etat;
+      case "planifie": return toutes(function (x) { return debut(x) !== null; });
+      case "ordre": return toutes(function (x) { return debut(x) !== null && tableau(x.apres).every(function (p) { var avant = tache(p); return !avant || (fin(avant) !== null && debut(x) > fin(avant)); }); });
+      case "delai": return toutes(function (x) { return fin(x) !== null && fin(x) <= v.max; });
+      case "sansChevauchement": return toutes(function (x) { return debut(x) !== null; }) && taches.every(function (x, i) {
+        return taches.every(function (y, j) { return j <= i || !de(x.id).qui || de(x.id).qui !== de(y.id).qui || fin(x) < debut(y) || fin(y) < debut(x); });
+      });
+      case "note": return tableau(etat && etat.journal).some(function (n) { return n.genre === v.genre && (!v.tache || n.tache === v.tache) && normaliser(n.texte).length >= (v.longueur || 8); });
+    }
+    return false;
+  }
+
+  // --- Logigramme : arbre de symboles { k: "action"|"es"|"si"|"tantque"|"toujours", v: id du texte choisi dans la banque, oui, non, corps }
+  //     (« toujours » : boucle sans fin, sans texte, pour les programmes d'une carte ou d'un robot)
+  function nettoyerLogigramme(v) {
+    var reste = 60;
+    var bloc = function (l, prof) {
+      var o = [];
+      tableau(l).forEach(function (x) {
+        if (!x || typeof x !== "object" || reste <= 0 || prof > 5) return;
+        reste--;
+        var k = x.k === "es" || x.k === "si" || x.k === "tantque" || x.k === "toujours" ? x.k : "action", n = { k: k, v: String(x.v == null ? "" : x.v).slice(0, 30) };
+        if (k === "si") { n.oui = bloc(x.oui, prof + 1); n.non = bloc(x.non, prof + 1); }
+        if (k === "tantque" || k === "toujours") n.corps = bloc(x.corps, prof + 1);
+        o.push(n);
+      });
+      return o;
+    };
+    return { arbre: bloc(v && typeof v === "object" ? v.arbre : null, 0) };
+  }
+  /** Traduit un logigramme en Python. Rend { code, noeuds, incomplet (symboles sans texte ou au texte impossible), formes (symboles dont
+   *  la forme ne va pas avec le texte : une entrée ou une sortie dans un rectangle, un traitement dans un parallélogramme), compte }. */
+  function compilerLogigramme(t, arbre) {
+    var banque = {}, lignes = [], bilan = { code: "", noeuds: 0, incomplet: 0, formes: 0, compte: { action: 0, es: 0, si: 0, tantque: 0, toujours: 0 } };
+    tableau(t.banque).forEach(function (b) { banque[b.id] = b; });
+    var carte = t.langage === "makecode", boucles = [];
+    var bloc = function (l, retrait) {
+      var n = 0;
+      tableau(l).forEach(function (x) {
+        if (!x || typeof x !== "object") return;
+        var b = banque[x.v], test = x.k === "si" || x.k === "tantque";
+        bilan.noeuds++;
+        if (bilan.compte[x.k] !== undefined) bilan.compte[x.k]++;
+        if (x.k === "toujours") {
+          n++;
+          if (!carte) { lignes.push(retrait + "while True:"); if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass"); return; }
+          // Carte ou robot : la boucle sans fin est la fonction « toujours » de l'éditeur (elle laisse la main entre deux tours)
+          var nom = "on_forever" + (boucles.length ? boucles.length + 1 : ""), debut = lignes.length;
+          lignes.push(retrait + "def " + nom + "():");
+          if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass");
+          boucles.push({ debut: debut, fin: lignes.length, retrait: retrait + "    " });
+          lignes.push(retrait + "basic.forever(" + nom + ")");
+          return;
+        }
+        if (!b || (b.genre === "test") !== test) { bilan.incomplet++; return; }
+        n++;
+        if (!test && b.genre !== x.k) bilan.formes++;
+        if (x.k === "si") {
+          lignes.push(retrait + "if " + b.py + ":");
+          if (!bloc(x.oui, retrait + "    ")) lignes.push(retrait + "    pass");
+          if (tableau(x.non).length) { lignes.push(retrait + "else:"); if (!bloc(x.non, retrait + "    ")) lignes.push(retrait + "    pass"); }
+        } else if (x.k === "tantque") {
+          lignes.push(retrait + "while " + b.py + ":");
+          if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass");
+        } else String(b.py).split("\n").forEach(function (ligne) { lignes.push(retrait + ligne); });
+      });
+      return n;
+    };
+    bloc(arbre, "");
+    // Une variable créée hors de la boucle « toujours » et modifiée dedans doit y être déclarée « global », comme le fait l'éditeur
+    var affectee = function (ligne) { var m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:[+\-*\/]?=)(?!=)/.exec(ligne); return m ? m[1] : null; };
+    var dans = function (i) { return boucles.some(function (bc) { return i > bc.debut && i < bc.fin; }); };
+    var dehors = {};
+    lignes.forEach(function (l, i) { var v = affectee(l); if (v && !dans(i)) dehors[v] = 1; });
+    boucles.slice().reverse().forEach(function (bc) {
+      var noms = [];
+      lignes.slice(bc.debut + 1, bc.fin).forEach(function (l) { var v = affectee(l); if (v && dehors[v] && noms.indexOf(v) < 0) noms.push(v); });
+      if (noms.length) lignes.splice(bc.debut + 1, 0, bc.retrait + "global " + noms.join(", "));
+    });
+    bilan.code = lignes.join("\n");
+    return bilan;
+  }
+
+  // ---------------------------------------------------------------------------
   // Correction d'une tâche
   // ---------------------------------------------------------------------------
   function gradeTask(t, reponse, opts) {
@@ -9769,6 +9995,43 @@ function projetPourCellule(projet) {
           if (r.score < 0) r.score = 0;
           return r;
         }
+        break;
+      }
+      // Galaxie des 4e, compléments du référentiel : système simulé, projet d'équipe, logigramme à construire
+      case "systeme": {
+        var departS = nettoyerSysteme(t.depart);
+        return noterConditions(r, tableau(t.verifs), verifierSysteme, reponse && typeof reponse === "object" ? nettoyerSysteme(reponse) : departS, departS, partiel);
+      }
+      case "projet": {
+        var departP = nettoyerProjet(t.depart);
+        return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
+      }
+      case "logigramme": {
+        var APL = root.AstroPython;
+        if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
+        var cl = compilerLogigramme(t, nettoyerLogigramme(reponse).arbre);
+        if (!cl.noeuds) { r.message = "Le logigramme est vide : ajoute des symboles entre Début et Fin."; break; }
+        if (cl.incomplet) { r.message = cl.incomplet === 1 ? "Un symbole n'a pas encore de texte." : cl.incomplet + " symboles n'ont pas encore de texte."; break; }
+        // « formes » et « symboles » se lisent sur le dessin ; tout le reste se vérifie en exécutant le programme traduit
+        var dessinL = [], autresL = [];
+        tableau(t.verifs).forEach(function (v) { (v.type === "formes" || v.type === "symboles" ? dessinL : autresL).push(v); });
+        var resL = dessinL.map(function (v) {
+          var nb = v.symbole === "tout" || !v.symbole ? cl.noeuds : cl.compte[v.symbole] || 0;
+          return { ok: v.type === "formes" ? cl.formes === 0 : nb >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || nb <= v.max), message: v.message || "Le logigramme n'a pas la forme attendue.", garde: !!v.garde, detail: "" };
+        });
+        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL }, { code: cl.code }, { detail: detail });
+        if (autresL.length && !tableau(vl.resultats).length) { r.message = vl.message || "Le logigramme ne peut pas être exécuté."; r.erreur = vl.erreur || ""; break; }
+        resL = resL.concat(tableau(vl.resultats));
+        var enfreintL = 0;
+        resL.forEach(function (x) {
+          if (x.garde) { if (!x.ok) { enfreintL++; rates.push(x.message); } return; }
+          total++;
+          if (x.ok) bons++; else rates.push(x.message + (detail && x.detail ? " (" + x.detail + ")" : ""));
+        });
+        r.ok = total > 0 && bons === total && !enfreintL;
+        if (enfreintL) bons = bons / 2;
+        r.erreur = vl.erreur || "";
+        if (!r.ok) r.message = rates.length === 1 ? rates[0] : detail ? rates[0] + " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : rates.length + " point(s) sur " + resL.length + " à revoir, dont : " + rates[0];
         break;
       }
       case "frappe": {
@@ -9888,6 +10151,9 @@ function projetPourCellule(projet) {
       var v = reponses[t.id];
       if (v === undefined || v === null) return;
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
+      else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
+      else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
+      else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
         var c = {};
@@ -9925,6 +10191,12 @@ function projetPourCellule(projet) {
     competence: competence,
     champsSolution: function () { return CHAMPS_SOLUTION.slice(); },
   };
+
+  // Galaxie des 4e, compléments du référentiel : compétences et outils partagés avec les simulateurs du navigateur
+  COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
+  TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
+  TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
+  TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };
 
   root.TheorieEngine = TheorieEngine;
   if (typeof module !== "undefined" && module.exports) module.exports = TheorieEngine;
@@ -11604,8 +11876,7 @@ function projetPourCellule(projet) {
   Machine.prototype.donnerSaisie = function (texte) {
     var f = this.attenteSaisie;
     if (!f) return;
-    this.attenteSaisie = null; f.saisie = false; f.envoi = String(texte); f.reveil = this.t;
-    this.ecrireSortie(String(texte) + "\n", true);
+    this.attenteSaisie = null; f.saisie = false; f.envoi = String(texte); f.reveil = this.t; // input() affiche lui-même la valeur à sa reprise
   };
 
   // =====================================================================================================
@@ -18076,6 +18347,453 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "blo-05-e3": {
+  "titre": "Construis ton logigramme",
+  "module": "blo-05",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Rectangle : une action",
+     "Parallélogramme : entrée ou sortie",
+     "Losange : un test"
+    ],
+    "elements": [
+     "score ← score + 1",
+     "Lire la température",
+     "température > 30 ?",
+     "Afficher l'icône « cœur »",
+     "n ← 0",
+     "n > 0 ?"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "makecode",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire la température",
+      "py": "t = input.temperature()",
+      "genre": "es"
+     },
+     {
+      "id": "t30",
+      "texte": "température > 30 ?",
+      "py": "t > 30",
+      "genre": "test"
+     },
+     {
+      "id": "t30b",
+      "texte": "température < 30 ?",
+      "py": "t < 30",
+      "genre": "test"
+     },
+     {
+      "id": "crane",
+      "texte": "Afficher l'icône « crâne »",
+      "py": "basic.show_icon(IconNames.SKULL)",
+      "genre": "es"
+     },
+     {
+      "id": "coeur",
+      "texte": "Afficher l'icône « cœur »",
+      "py": "basic.show_icon(IconNames.HEART)",
+      "genre": "es"
+     },
+     {
+      "id": "zero",
+      "texte": "température ← 0",
+      "py": "t = 0",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "affichages",
+      "message": "À 35 °C, il faut l'icône « crâne ».",
+      "attendu": [
+       "SKULL"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 35
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 20 °C, il faut l'icône « cœur ».",
+      "attendu": [
+       "HEART"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 20
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 30 °C pile, la réponse à « température > 30 ? » est Non : il faut le cœur.",
+      "attendu": [
+       "HEART"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 30
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "symboles",
+      "message": "La carte doit surveiller sans arrêt : il faut la boucle « toujours ».",
+      "symbole": "toujours",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "toujours",
+       "v": "",
+       "corps": [
+        {
+         "k": "es",
+         "v": "lire"
+        },
+        {
+         "k": "si",
+         "v": "t30",
+         "oui": [
+          {
+           "k": "es",
+           "v": "crane"
+          }
+         ],
+         "non": [
+          {
+           "k": "es",
+           "v": "coeur"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "points": 3,
+    "symboles": [
+     "action",
+     "es",
+     "si",
+     "tantque",
+     "toujours"
+    ],
+    "capteurs": [
+     "temperature"
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "makecode",
+    "banque": [
+     {
+      "id": "init",
+      "texte": "n ← 3",
+      "py": "n = 3",
+      "genre": "action"
+     },
+     {
+      "id": "t0",
+      "texte": "n > 0 ?",
+      "py": "n > 0",
+      "genre": "test"
+     },
+     {
+      "id": "t3",
+      "texte": "n < 3 ?",
+      "py": "n < 3",
+      "genre": "test"
+     },
+     {
+      "id": "aff",
+      "texte": "Afficher le nombre n",
+      "py": "basic.show_number(n)",
+      "genre": "es"
+     },
+     {
+      "id": "moins",
+      "texte": "n ← n − 1",
+      "py": "n -= 1",
+      "genre": "action"
+     },
+     {
+      "id": "plus",
+      "texte": "n ← n + 1",
+      "py": "n += 1",
+      "genre": "action"
+     },
+     {
+      "id": "oui",
+      "texte": "Afficher l'icône « oui »",
+      "py": "basic.show_icon(IconNames.YES)",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "affichages",
+      "message": "La carte doit afficher 3, 2, 1 puis l'icône « oui », et rien d'autre.",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "YES"
+      ],
+      "exact": true,
+      "scenario": {
+       "duree": 9000
+      }
+     },
+     {
+      "type": "symboles",
+      "message": "Il faut une boucle « tant que… ».",
+      "symbole": "tantque",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "init"
+      },
+      {
+       "k": "tantque",
+       "v": "t0",
+       "corps": [
+        {
+         "k": "es",
+         "v": "aff"
+        },
+        {
+         "k": "action",
+         "v": "moins"
+        }
+       ]
+      },
+      {
+       "k": "es",
+       "v": "oui"
+      }
+     ]
+    },
+    "points": 2
+   },
+   {
+    "id": "l3",
+    "type": "logigramme",
+    "langage": "makecode",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire la température",
+      "py": "t = input.temperature()",
+      "genre": "es"
+     },
+     {
+      "id": "t10",
+      "texte": "température < 10 ?",
+      "py": "t < 10",
+      "genre": "test"
+     },
+     {
+      "id": "t30",
+      "texte": "température > 30 ?",
+      "py": "t > 30",
+      "genre": "test"
+     },
+     {
+      "id": "triste",
+      "texte": "Afficher l'icône « triste »",
+      "py": "basic.show_icon(IconNames.SAD)",
+      "genre": "es"
+     },
+     {
+      "id": "crane",
+      "texte": "Afficher l'icône « crâne »",
+      "py": "basic.show_icon(IconNames.SKULL)",
+      "genre": "es"
+     },
+     {
+      "id": "content",
+      "texte": "Afficher l'icône « content »",
+      "py": "basic.show_icon(IconNames.HAPPY)",
+      "genre": "es"
+     },
+     {
+      "id": "zero",
+      "texte": "température ← 10",
+      "py": "t = 10",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "affichages",
+      "message": "À 5 °C, il faut l'icône « triste ».",
+      "attendu": [
+       "SAD"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 5
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 35 °C, il faut l'icône « crâne ».",
+      "attendu": [
+       "SKULL"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 35
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 20 °C, il faut l'icône « content ».",
+      "attendu": [
+       "HAPPY"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 20
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 10 °C pile et à 30 °C pile, il faut l'icône « content ».",
+      "attendu": [
+       "HAPPY"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 10
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "À 30 °C pile, il faut l'icône « content ».",
+      "attendu": [
+       "HAPPY"
+      ],
+      "scenario": {
+       "capteurs": {
+        "temperature": 30
+       },
+       "duree": 2500
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "toujours",
+       "v": "",
+       "corps": [
+        {
+         "k": "es",
+         "v": "lire"
+        },
+        {
+         "k": "si",
+         "v": "t10",
+         "oui": [
+          {
+           "k": "es",
+           "v": "triste"
+          }
+         ],
+         "non": [
+          {
+           "k": "si",
+           "v": "t30",
+           "oui": [
+            {
+             "k": "es",
+             "v": "crane"
+            }
+           ],
+           "non": [
+            {
+             "k": "es",
+             "v": "content"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "points": 4,
+    "symboles": [
+     "action",
+     "es",
+     "si",
+     "tantque",
+     "toujours"
+    ],
+    "capteurs": [
+     "temperature"
+    ]
+   }
+  ]
+ },
  "blo-06-e1": {
   "titre": "Compose ta musique",
   "module": "blo-06",
@@ -19928,6 +20646,1062 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "blo-09-e1": {
+  "titre": "Préparer la mission",
+  "module": "blo-09",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "1. Préparation",
+     "2. Développement",
+     "3. Clôture"
+    ],
+    "elements": [
+     "Fixer l'objectif final",
+     "Programmer le rover",
+     "Présenter le rover à la classe",
+     "Répartir les tâches",
+     "Tester sur la piste et corriger",
+     "Faire le bilan du projet"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Faire le meilleur rover possible",
+     "Bien travailler en équipe",
+     "À la séance 6, le rover s'arrête seul à moins de 15 cm de l'obstacle"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Objectif final",
+     "Objectif opérationnel"
+    ],
+    "elements": [
+     "À la séance 6, livrer un rover qui roule seul jusqu'au quai et s'arrête devant l'obstacle",
+     "Le rover est monté et ses capteurs répondent",
+     "Le rover s'arrête à moins de 15 cm d'un obstacle",
+     "La présentation est prête"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "c3",
+    "type": "classer",
+    "categories": [
+     "Ressource humaine",
+     "Ressource matérielle",
+     "Temps"
+    ],
+    "elements": [
+     "Tom, qui sait monter un robot",
+     "Le rover et ses piles",
+     "Les 6 séances du projet",
+     "Léa, qui programme vite",
+     "La piste d'essai"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "projet",
+    "points": 3,
+    "membres": [
+     {
+      "id": "lea",
+      "nom": "Léa",
+      "icone": "👩‍🚀",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🧑‍🔧",
+      "atouts": [
+       "mécanique",
+       "programmation"
+      ]
+     },
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "rédaction",
+       "dessin"
+      ]
+     },
+     {
+      "id": "noa",
+      "nom": "Noa",
+      "icone": "🧑‍💼",
+      "atouts": [
+       "organisation",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Monter le rover",
+      "duree": 1,
+      "atout": "mécanique"
+     },
+     {
+      "id": "b",
+      "nom": "Dessiner le logigramme",
+      "duree": 1,
+      "atout": "logique"
+     },
+     {
+      "id": "c",
+      "nom": "Programmer la route jusqu'au quai",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Programmer l'arrêt devant l'obstacle",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "e",
+      "nom": "Tester sur la piste et corriger",
+      "duree": 1,
+      "apres": [
+       "c",
+       "d"
+      ]
+     },
+     {
+      "id": "f",
+      "nom": "Préparer la présentation",
+      "duree": 2,
+      "atout": "rédaction"
+     },
+     {
+      "id": "g",
+      "nom": "Présenter le rover à la classe",
+      "duree": 1,
+      "atout": "expression orale",
+      "apres": [
+       "e",
+       "f"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "attribuees",
+      "message": "Il reste des tâches sans responsable."
+     },
+     {
+      "type": "atouts",
+      "message": "Un responsable n'a pas l'atout utile à sa tâche : regarde les atouts sous chaque prénom."
+     },
+     {
+      "type": "equilibre",
+      "message": "La charge n'est pas équilibrée : regarde les jauges de l'équipe.",
+      "ecart": 1
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "tom",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "b": {
+       "phase": null,
+       "qui": "lea",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "c": {
+       "phase": null,
+       "qui": "lea",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "d": {
+       "phase": null,
+       "qui": "tom",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "e": {
+       "phase": null,
+       "qui": "noa",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "f": {
+       "phase": null,
+       "qui": "ines",
+       "seance": null,
+       "etat": "afaire"
+      },
+      "g": {
+       "phase": null,
+       "qui": "noa",
+       "seance": null,
+       "etat": "afaire"
+      }
+     },
+     "journal": []
+    },
+    "champs": [
+     "qui"
+    ],
+    "seances": 6,
+    "vues": [
+     "taches"
+    ],
+    "nomProjet": "Mission rover",
+    "html": "<div class='cahier-charges'><p><strong>La mission de l'équipe Orion</strong></p><p>En 6 séances, livrer un rover qui roule seul jusqu'au quai, s'arrête à moins de 15 cm de l'obstacle sans le toucher, et le présenter à la classe.</p></div>"
+   },
+   {
+    "id": "p2",
+    "type": "projet",
+    "points": 4,
+    "membres": [
+     {
+      "id": "lea",
+      "nom": "Léa",
+      "icone": "👩‍🚀",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🧑‍🔧",
+      "atouts": [
+       "mécanique",
+       "programmation"
+      ]
+     },
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "rédaction",
+       "dessin"
+      ]
+     },
+     {
+      "id": "noa",
+      "nom": "Noa",
+      "icone": "🧑‍💼",
+      "atouts": [
+       "organisation",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Monter le rover",
+      "duree": 1,
+      "atout": "mécanique"
+     },
+     {
+      "id": "b",
+      "nom": "Dessiner le logigramme",
+      "duree": 1,
+      "atout": "logique"
+     },
+     {
+      "id": "c",
+      "nom": "Programmer la route jusqu'au quai",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Programmer l'arrêt devant l'obstacle",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "e",
+      "nom": "Tester sur la piste et corriger",
+      "duree": 1,
+      "apres": [
+       "c",
+       "d"
+      ]
+     },
+     {
+      "id": "f",
+      "nom": "Préparer la présentation",
+      "duree": 2,
+      "atout": "rédaction"
+     },
+     {
+      "id": "g",
+      "nom": "Présenter le rover à la classe",
+      "duree": 1,
+      "atout": "expression orale",
+      "apres": [
+       "e",
+       "f"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "planifie",
+      "message": "Il reste des tâches hors du planning."
+     },
+     {
+      "type": "ordre",
+      "message": "Une tâche commence avant la fin d'une tâche qu'elle attend (⛓)."
+     },
+     {
+      "type": "sansChevauchement",
+      "message": "Un membre a deux tâches à la même séance : regarde le tableau « Qui travaille à chaque séance ? »."
+     },
+     {
+      "type": "delai",
+      "message": "Le projet dépasse la séance 6.",
+      "max": 6
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "tom",
+       "seance": 1,
+       "etat": "afaire"
+      },
+      "b": {
+       "phase": null,
+       "qui": "lea",
+       "seance": 1,
+       "etat": "afaire"
+      },
+      "c": {
+       "phase": null,
+       "qui": "lea",
+       "seance": 2,
+       "etat": "afaire"
+      },
+      "d": {
+       "phase": null,
+       "qui": "tom",
+       "seance": 2,
+       "etat": "afaire"
+      },
+      "e": {
+       "phase": null,
+       "qui": "noa",
+       "seance": 4,
+       "etat": "afaire"
+      },
+      "f": {
+       "phase": null,
+       "qui": "ines",
+       "seance": 1,
+       "etat": "afaire"
+      },
+      "g": {
+       "phase": null,
+       "qui": "noa",
+       "seance": 5,
+       "etat": "afaire"
+      }
+     },
+     "journal": []
+    },
+    "depart": {
+     "taches": {
+      "a": {
+       "qui": "tom"
+      },
+      "b": {
+       "qui": "lea"
+      },
+      "c": {
+       "qui": "lea"
+      },
+      "d": {
+       "qui": "tom"
+      },
+      "e": {
+       "qui": "noa"
+      },
+      "f": {
+       "qui": "ines"
+      },
+      "g": {
+       "qui": "noa"
+      }
+     },
+     "journal": []
+    },
+    "seances": 6,
+    "vues": [
+     "planning"
+    ],
+    "nomProjet": "Mission rover",
+    "html": "<div class='cahier-charges'><p><strong>La mission de l'équipe Orion</strong></p><p>En 6 séances, livrer un rover qui roule seul jusqu'au quai, s'arrête à moins de 15 cm de l'obstacle sans le toucher, et le présenter à la classe.</p></div>"
+   }
+  ]
+ },
+ "blo-09-e2": {
+  "titre": "Mener la mission jusqu'au bout",
+  "module": "blo-09",
+  "taches": [
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "makecode",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire la distance de l'obstacle",
+      "py": "d = rover.distance()",
+      "genre": "es"
+     },
+     {
+      "id": "t20",
+      "texte": "distance < 20 ?",
+      "py": "d < 20",
+      "genre": "test"
+     },
+     {
+      "id": "t20b",
+      "texte": "distance > 20 ?",
+      "py": "d > 20",
+      "genre": "test"
+     },
+     {
+      "id": "stop",
+      "texte": "Arrêter le rover",
+      "py": "rover.arreter()",
+      "genre": "action"
+     },
+     {
+      "id": "go",
+      "texte": "Avancer à 40 %",
+      "py": "rover.avancer(40)",
+      "genre": "action"
+     },
+     {
+      "id": "oui",
+      "texte": "Afficher l'icône « oui »",
+      "py": "basic.show_icon(IconNames.YES)",
+      "genre": "es"
+     },
+     {
+      "id": "recule",
+      "texte": "Reculer à 40 %",
+      "py": "rover.reculer(40)",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "rover",
+      "message": "Le rover ne s'arrête pas près de l'obstacle.",
+      "zone": "pres-du-mur",
+      "arret": true,
+      "scenario": {
+       "arene": {
+        "l": 220,
+        "h": 150,
+        "depart": {
+         "x": 20,
+         "y": 75,
+         "cap": 0
+        },
+        "murs": [
+         {
+          "x": 170,
+          "y": 20,
+          "l": 10,
+          "h": 110
+         }
+        ],
+        "zones": [
+         {
+          "id": "pres-du-mur",
+          "nom": "Stop ici",
+          "x": 150,
+          "y": 75,
+          "r": 13
+         }
+        ]
+       },
+       "duree": 12000
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "Une fois arrêté, le rover doit afficher l'icône « oui ».",
+      "attendu": [
+       "YES"
+      ],
+      "scenario": {
+       "arene": {
+        "l": 220,
+        "h": 150,
+        "depart": {
+         "x": 20,
+         "y": 75,
+         "cap": 0
+        },
+        "murs": [
+         {
+          "x": 170,
+          "y": 20,
+          "l": 10,
+          "h": 110
+         }
+        ],
+        "zones": [
+         {
+          "id": "pres-du-mur",
+          "nom": "Stop ici",
+          "x": 150,
+          "y": 75,
+          "r": 13
+         }
+        ]
+       },
+       "duree": 12000
+      }
+     },
+     {
+      "type": "rover",
+      "message": "Avec l'obstacle plus près, le rover ne s'arrête pas devant lui.",
+      "zone": "pres-du-mur",
+      "arret": true,
+      "sansCollision": true,
+      "scenario": {
+       "arene": {
+        "l": 220,
+        "h": 150,
+        "depart": {
+         "x": 20,
+         "y": 75,
+         "cap": 0
+        },
+        "murs": [
+         {
+          "x": 120,
+          "y": 20,
+          "l": 10,
+          "h": 110
+         }
+        ],
+        "zones": [
+         {
+          "id": "pres-du-mur",
+          "nom": "Stop ici",
+          "x": 100,
+          "y": 75,
+          "r": 13
+         }
+        ]
+       },
+       "duree": 12000
+      }
+     },
+     {
+      "type": "symboles",
+      "message": "Le rover doit surveiller l'obstacle sans arrêt : il faut la boucle « toujours ».",
+      "symbole": "toujours",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "rover",
+      "message": "Le rover touche l'obstacle.",
+      "sansCollision": true,
+      "garde": true,
+      "scenario": {
+       "arene": {
+        "l": 220,
+        "h": 150,
+        "depart": {
+         "x": 20,
+         "y": 75,
+         "cap": 0
+        },
+        "murs": [
+         {
+          "x": 170,
+          "y": 20,
+          "l": 10,
+          "h": 110
+         }
+        ],
+        "zones": [
+         {
+          "id": "pres-du-mur",
+          "nom": "Stop ici",
+          "x": 150,
+          "y": 75,
+          "r": 13
+         }
+        ]
+       },
+       "duree": 12000
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "toujours",
+       "v": "",
+       "corps": [
+        {
+         "k": "es",
+         "v": "lire"
+        },
+        {
+         "k": "si",
+         "v": "t20",
+         "oui": [
+          {
+           "k": "action",
+           "v": "stop"
+          },
+          {
+           "k": "es",
+           "v": "oui"
+          }
+         ],
+         "non": [
+          {
+           "k": "action",
+           "v": "go"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "points": 4,
+    "symboles": [
+     "action",
+     "es",
+     "si",
+     "tantque",
+     "toujours"
+    ],
+    "monde": {
+     "arene": {
+      "l": 220,
+      "h": 150,
+      "depart": {
+       "x": 20,
+       "y": 75,
+       "cap": 0
+      },
+      "murs": [
+       {
+        "x": 170,
+        "y": 20,
+        "l": 10,
+        "h": 110
+       }
+      ],
+      "zones": [
+       {
+        "id": "pres-du-mur",
+        "nom": "Stop ici",
+        "x": 150,
+        "y": 75,
+        "r": 13
+       }
+      ]
+     },
+     "duree": 12000
+    }
+   },
+   {
+    "id": "p1",
+    "type": "projet",
+    "points": 4,
+    "membres": [
+     {
+      "id": "lea",
+      "nom": "Léa",
+      "icone": "👩‍🚀",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🧑‍🔧",
+      "atouts": [
+       "mécanique",
+       "programmation"
+      ]
+     },
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "rédaction",
+       "dessin"
+      ]
+     },
+     {
+      "id": "noa",
+      "nom": "Noa",
+      "icone": "🧑‍💼",
+      "atouts": [
+       "organisation",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Monter le rover",
+      "duree": 1,
+      "atout": "mécanique"
+     },
+     {
+      "id": "b",
+      "nom": "Dessiner le logigramme",
+      "duree": 1,
+      "atout": "logique"
+     },
+     {
+      "id": "c",
+      "nom": "Programmer la route jusqu'au quai",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Programmer l'arrêt devant l'obstacle",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "e",
+      "nom": "Tester sur la piste et corriger",
+      "duree": 1,
+      "apres": [
+       "c",
+       "d"
+      ]
+     },
+     {
+      "id": "f",
+      "nom": "Préparer la présentation",
+      "duree": 2,
+      "atout": "rédaction"
+     },
+     {
+      "id": "g",
+      "nom": "Présenter le rover à la classe",
+      "duree": 1,
+      "atout": "expression orale",
+      "apres": [
+       "e",
+       "f"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "etat",
+      "message": "Le montage du rover est terminé.",
+      "tache": "a",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "Le logigramme est terminé.",
+      "tache": "b",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "La route jusqu'au quai est en cours.",
+      "tache": "c",
+      "etat": "encours"
+     },
+     {
+      "type": "etat",
+      "message": "L'arrêt devant l'obstacle est terminé.",
+      "tache": "d",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "La présentation est en cours.",
+      "tache": "f",
+      "etat": "encours"
+     },
+     {
+      "type": "etat",
+      "message": "Les tests n'ont pas commencé : la tâche E reste « à faire ».",
+      "tache": "e",
+      "etat": "afaire"
+     },
+     {
+      "type": "etat",
+      "message": "La présentation à la classe n'a pas encore eu lieu.",
+      "tache": "g",
+      "etat": "afaire"
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « Problème rencontré » liée à la tâche C.",
+      "genre": "probleme",
+      "tache": "c",
+      "longueur": 10
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « État d'avancement ».",
+      "genre": "avancement",
+      "longueur": 10
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "tom",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "phase": null,
+       "qui": "lea",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "c": {
+       "phase": null,
+       "qui": "lea",
+       "seance": 2,
+       "etat": "encours"
+      },
+      "d": {
+       "phase": null,
+       "qui": "tom",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "e": {
+       "phase": null,
+       "qui": "noa",
+       "seance": 4,
+       "etat": "afaire"
+      },
+      "f": {
+       "phase": null,
+       "qui": "ines",
+       "seance": 1,
+       "etat": "encours"
+      },
+      "g": {
+       "phase": null,
+       "qui": "noa",
+       "seance": 5,
+       "etat": "afaire"
+      }
+     },
+     "journal": [
+      {
+       "genre": "probleme",
+       "tache": "c",
+       "texte": "Le rover dévie vers la gauche sur la route du quai."
+      },
+      {
+       "genre": "avancement",
+       "tache": "",
+       "texte": "Séance 4 : 3 tâches terminées sur 7, 2 en cours."
+      }
+     ]
+    },
+    "depart": {
+     "taches": {
+      "a": {
+       "qui": "tom",
+       "seance": 1
+      },
+      "b": {
+       "qui": "lea",
+       "seance": 1
+      },
+      "c": {
+       "qui": "lea",
+       "seance": 2
+      },
+      "d": {
+       "qui": "tom",
+       "seance": 2
+      },
+      "e": {
+       "qui": "noa",
+       "seance": 4
+      },
+      "f": {
+       "qui": "ines",
+       "seance": 1
+      },
+      "g": {
+       "qui": "noa",
+       "seance": 5
+      }
+     },
+     "journal": []
+    },
+    "champs": [
+     "etat"
+    ],
+    "seances": 6,
+    "vues": [
+     "taches",
+     "journal"
+    ],
+    "nomProjet": "Mission rover",
+    "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 4</strong></p><ul><li>Tom : « Le rover est monté et testé depuis la séance 1. L'arrêt devant l'obstacle est programmé et testé aussi. »</li><li>Léa : « Le logigramme est fini. La route jusqu'au quai n'est pas terminée : le rover dévie vers la gauche, je cherche encore. »</li><li>Inès : « J'ai commencé la présentation, il me reste les photos. »</li><li>Noa : « Rien de mon côté : j'attends le programme pour tester. »</li></ul></div>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle fait le point, adapte le planning et s'entraide",
+     "Elle ne dit rien et espère rattraper le retard",
+     "Elle supprime les tests pour gagner du temps"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Faire le bilan : réussites et points à améliorer",
+     "Vérifier le rover face à l'objectif final",
+     "Ranger le matériel et archiver les fichiers",
+     "Présenter le rover à la classe"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Bilan du produit",
+     "Bilan de la démarche"
+    ],
+    "elements": [
+     "Le rover s'arrête à 12 cm de l'obstacle : objectif atteint",
+     "On a testé trop tard : la prochaine fois, on teste dès la séance 2",
+     "Le rover dévie encore un peu vers la gauche",
+     "Le journal de bord a aidé Tom à reprendre après son absence"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
  "mpy-01-e1": {
   "titre": "Lire un programme en Python",
   "module": "mpy-01",
@@ -21378,6 +23152,871 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "mpy-06-e1": {
+  "titre": "Coder à plusieurs, garder des traces",
+  "module": "mpy-06",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Tout le monde voit la même version, à jour, et l'historique garde la trace des changements",
+     "Parce qu'on y travaille plus vite sans se parler",
+     "Pour que le professeur ne voie pas les erreurs"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Le journal de bord",
+     "L'historique des versions",
+     "Les commentaires du code"
+    ],
+    "elements": [
+     "Pourquoi a-t-on abandonné la balise 4 ?",
+     "Qui a modifié le programme hier, et quoi ?",
+     "À quoi sert cette fonction ?",
+     "Retrouver le programme d'avant le bug",
+     "Quel problème a bloqué la séance 3 ?"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "makecode",
+    "verifs": [
+     {
+      "type": "drone",
+      "message": "Le drone ne passe pas par les trois balises, dans l'ordre.",
+      "balises": [
+       "b1",
+       "b2",
+       "b3"
+      ],
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     },
+     {
+      "type": "drone",
+      "message": "Le drone ne se pose pas sur sa piste : à la fin de ta fonction, il doit être sur la balise 3 et regarder vers la gauche, comme le prévoit rentrer().",
+      "pose": true,
+      "surPiste": {
+       "x": 50,
+       "y": 250,
+       "r": 30
+      },
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Garde le nom de fonction convenu avec l'équipe : tour_des_balises.",
+      "contient": "def:tour_des_balises",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "drone",
+      "message": "Le drone s'est écrasé.",
+      "sansCrash": true,
+      "garde": true,
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "# Mission drone, équipe Vega : chacun écrit sa fonction.\ndef decoller():            # Jade : terminé et testé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # À TOI : passer par les balises 1, 2 et 3\n    pass\n\ndef rentrer():             # Jade : terminé et testé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nrentrer()\n",
+    "monde": {
+     "espace": {
+      "l": 300,
+      "h": 300,
+      "depart": {
+       "x": 50,
+       "y": 250
+      },
+      "plafond": 220,
+      "balises": [
+       {
+        "id": "b1",
+        "nom": "Balise 1",
+        "x": 200,
+        "y": 250,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b2",
+        "nom": "Balise 2",
+        "x": 200,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b3",
+        "nom": "Balise 3",
+        "x": 50,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       }
+      ],
+      "piste": {
+       "x": 50,
+       "y": 250,
+       "r": 30
+      }
+     },
+     "duree": 40000
+    }
+   },
+   {
+    "id": "p2",
+    "type": "projet",
+    "points": 4,
+    "membres": [
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍✈️",
+      "atouts": [
+       "programmation",
+       "tests"
+      ]
+     },
+     {
+      "id": "hugo",
+      "nom": "Hugo",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "lina",
+      "nom": "Lina",
+      "icone": "👩‍🎓",
+      "atouts": [
+       "rédaction",
+       "recherche"
+      ]
+     },
+     {
+      "id": "enzo",
+      "nom": "Enzo",
+      "icone": "🧑‍🎤",
+      "atouts": [
+       "organisation",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Écrire le cahier des charges du vol",
+      "duree": 1,
+      "atout": "organisation"
+     },
+     {
+      "id": "b",
+      "nom": "Programmer decoller() et rentrer()",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "a"
+      ]
+     },
+     {
+      "id": "c",
+      "nom": "Programmer tour_des_balises()",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "a"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Assembler et tester le programme",
+      "duree": 1,
+      "atout": "tests",
+      "apres": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "id": "e",
+      "nom": "Chercher les images et la musique",
+      "duree": 1,
+      "atout": "recherche"
+     },
+     {
+      "id": "f",
+      "nom": "Monter la présentation",
+      "duree": 2,
+      "atout": "rédaction",
+      "apres": [
+       "e"
+      ]
+     },
+     {
+      "id": "g",
+      "nom": "Présenter le vol à la classe",
+      "duree": 1,
+      "atout": "expression orale",
+      "apres": [
+       "d",
+       "f"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "etat",
+      "message": "Le cahier des charges est terminé.",
+      "tache": "a",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "decoller() et rentrer() sont terminées.",
+      "tache": "b",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "tour_des_balises() est en cours.",
+      "tache": "c",
+      "etat": "encours"
+     },
+     {
+      "type": "etat",
+      "message": "Les images et la musique sont trouvées : terminé.",
+      "tache": "e",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "Le montage de la présentation est en cours.",
+      "tache": "f",
+      "etat": "encours"
+     },
+     {
+      "type": "etat",
+      "message": "L'assemblage n'a pas commencé.",
+      "tache": "d",
+      "etat": "afaire"
+     },
+     {
+      "type": "etat",
+      "message": "La présentation à la classe n'a pas eu lieu.",
+      "tache": "g",
+      "etat": "afaire"
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « Problème rencontré » liée à la tâche C.",
+      "genre": "probleme",
+      "tache": "c",
+      "longueur": 10
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « État d'avancement ».",
+      "genre": "avancement",
+      "longueur": 10
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "enzo",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "phase": null,
+       "qui": "jade",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "c": {
+       "phase": null,
+       "qui": "hugo",
+       "seance": 2,
+       "etat": "encours"
+      },
+      "d": {
+       "phase": null,
+       "qui": "jade",
+       "seance": 4,
+       "etat": "afaire"
+      },
+      "e": {
+       "phase": null,
+       "qui": "lina",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "f": {
+       "phase": null,
+       "qui": "lina",
+       "seance": 2,
+       "etat": "encours"
+      },
+      "g": {
+       "phase": null,
+       "qui": "enzo",
+       "seance": 5,
+       "etat": "afaire"
+      }
+     },
+     "journal": [
+      {
+       "genre": "probleme",
+       "tache": "c",
+       "texte": "Séance 4, Hugo : le drone passe les balises 1 et 2 mais rate la 3."
+      },
+      {
+       "genre": "avancement",
+       "tache": "",
+       "texte": "Séance 4 : 3 tâches terminées sur 7, 2 en cours, 1 séance de retard."
+      }
+     ]
+    },
+    "depart": {
+     "taches": {
+      "a": {
+       "qui": "enzo",
+       "seance": 1
+      },
+      "b": {
+       "qui": "jade",
+       "seance": 2
+      },
+      "c": {
+       "qui": "hugo",
+       "seance": 2
+      },
+      "d": {
+       "qui": "jade",
+       "seance": 4
+      },
+      "e": {
+       "qui": "lina",
+       "seance": 1
+      },
+      "f": {
+       "qui": "lina",
+       "seance": 2
+      },
+      "g": {
+       "qui": "enzo",
+       "seance": 5
+      }
+     },
+     "journal": []
+    },
+    "champs": [
+     "etat"
+    ],
+    "seances": 6,
+    "vues": [
+     "taches",
+     "journal",
+     "planning"
+    ],
+    "nomProjet": "Mission drone",
+    "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 4</strong></p><ul><li>Enzo : « Le cahier des charges est écrit et validé. »</li><li>Jade : « decoller() et rentrer() sont écrites et testées. Je n'ai pas commencé l'assemblage : il me manque la fonction de Hugo. »</li><li>Hugo : « tour_des_balises() n'est pas finie : le drone passe les balises 1 et 2, mais rate la 3. »</li><li>Lina : « Les images et la musique sont trouvées. J'ai commencé à monter la présentation. »</li></ul></div>"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Elle attend son retour sans rien faire",
+     "Elle lit le journal de bord et l'état des tâches dans l'espace partagé",
+     "Elle réécrit tout son programme depuis le début"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "mpy-06-e2": {
+  "titre": "Droit d'auteur, présentation et bilan",
+  "module": "mpy-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, en citant l'auteur",
+     "Non, pas sans autorisation"
+    ],
+    "elements": [
+     "Une photo sous licence libre : réutilisation permise si l'on cite l'auteur",
+     "Une image trouvée en ligne, sans aucune indication",
+     "Le dernier tube d'une chanteuse célèbre, en musique de fond",
+     "Le plan de vol dessiné par Lina, de l'équipe",
+     "Dix lignes de code publiées sous licence libre"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "La réutiliser sans rien indiquer",
+     "Rien du tout : NC veut dire « non copiable »",
+     "La réutiliser en citant l'auteur, mais pas pour gagner de l'argent"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Elle indique la source et la licence, en commentaire dans le code et dans le journal",
+     "Elle ne dit rien : dix lignes, ce n'est pas grave",
+     "Elle change le nom des variables pour que cela ne se voie pas"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Raconter une difficulté et sa solution",
+     "Présenter l'équipe et l'objectif du projet",
+     "Citer les sources, puis répondre aux questions",
+     "Faire la démonstration : le vol du drone",
+     "Expliquer l'organisation : qui a fait quoi"
+    ],
+    "ordre": [
+     1,
+     3,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "projet",
+    "points": 4,
+    "membres": [
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍✈️",
+      "atouts": [
+       "programmation",
+       "tests"
+      ]
+     },
+     {
+      "id": "hugo",
+      "nom": "Hugo",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "lina",
+      "nom": "Lina",
+      "icone": "👩‍🎓",
+      "atouts": [
+       "rédaction",
+       "recherche"
+      ]
+     },
+     {
+      "id": "enzo",
+      "nom": "Enzo",
+      "icone": "🧑‍🎤",
+      "atouts": [
+       "organisation",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Écrire le cahier des charges du vol",
+      "duree": 1,
+      "atout": "organisation"
+     },
+     {
+      "id": "b",
+      "nom": "Programmer decoller() et rentrer()",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "a"
+      ]
+     },
+     {
+      "id": "c",
+      "nom": "Programmer tour_des_balises()",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "a"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Assembler et tester le programme",
+      "duree": 1,
+      "atout": "tests",
+      "apres": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "id": "e",
+      "nom": "Chercher les images et la musique",
+      "duree": 1,
+      "atout": "recherche"
+     },
+     {
+      "id": "f",
+      "nom": "Monter la présentation",
+      "duree": 2,
+      "atout": "rédaction",
+      "apres": [
+       "e"
+      ]
+     },
+     {
+      "id": "g",
+      "nom": "Présenter le vol à la classe",
+      "duree": 1,
+      "atout": "expression orale",
+      "apres": [
+       "d",
+       "f"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "etat",
+      "message": "Le montage de la présentation est terminé.",
+      "tache": "f",
+      "etat": "fini"
+     },
+     {
+      "type": "etat",
+      "message": "La présentation à la classe a eu lieu : terminé.",
+      "tache": "g",
+      "etat": "fini"
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « Source utilisée » liée à la tâche F (auteur, origine, licence).",
+      "genre": "source",
+      "tache": "f",
+      "longueur": 20
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « Bilan du projet » (le produit, puis la démarche).",
+      "genre": "bilan",
+      "longueur": 20
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "enzo",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "phase": null,
+       "qui": "jade",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "c": {
+       "phase": null,
+       "qui": "hugo",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "d": {
+       "phase": null,
+       "qui": "jade",
+       "seance": 4,
+       "etat": "fini"
+      },
+      "e": {
+       "phase": null,
+       "qui": "lina",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "f": {
+       "phase": null,
+       "qui": "lina",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "g": {
+       "phase": null,
+       "qui": "enzo",
+       "seance": 5,
+       "etat": "fini"
+      }
+     },
+     "journal": [
+      {
+       "genre": "source",
+       "tache": "f",
+       "texte": "Photo de couverture : K. Lambert, photothèque de l'Agence, licence libre, auteur à citer."
+      },
+      {
+       "genre": "bilan",
+       "tache": "",
+       "texte": "Produit conforme à l'objectif. Démarche : tests trop tardifs, on testera dès la première fonction."
+      }
+     ]
+    },
+    "depart": {
+     "taches": {
+      "a": {
+       "qui": "enzo",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "qui": "jade",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "c": {
+       "qui": "hugo",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "d": {
+       "qui": "jade",
+       "seance": 4,
+       "etat": "fini"
+      },
+      "e": {
+       "qui": "lina",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "f": {
+       "qui": "lina",
+       "seance": 2,
+       "etat": "encours"
+      },
+      "g": {
+       "qui": "enzo",
+       "seance": 5
+      }
+     },
+     "journal": []
+    },
+    "champs": [
+     "etat"
+    ],
+    "seances": 6,
+    "vues": [
+     "taches",
+     "journal"
+    ],
+    "nomProjet": "Mission drone",
+    "html": "<div class='cahier-charges'><p><strong>Fin de la séance 6</strong></p><ul><li>Lina : « La présentation est montée. Sa photo de couverture vient de la photothèque de l'Agence : auteur K. Lambert, licence libre, auteur à citer. »</li><li>Enzo : « La présentation à la classe a eu lieu : le drone a passé les trois balises et s'est posé sur sa piste. »</li><li>Toute l'équipe : « Le produit est conforme à l'objectif. Côté démarche, nous avons testé trop tard : la prochaine fois, on teste dès la première fonction écrite. »</li></ul></div>"
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "Bilan du produit",
+     "Bilan de la démarche"
+    ],
+    "elements": [
+     "Le drone passe par les trois balises",
+     "Nous avons testé trop tard",
+     "L'atterrissage se fait à 20 cm du centre de la piste",
+     "Le journal de bord nous a aidés quand Hugo était absent"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
  "pyt-01-e1": {
   "titre": "print et les variables",
   "module": "pyt-01",
@@ -22675,6 +25314,748 @@ var THEORIE_ENTRAINEMENTS = {
      2
     ],
     "points": 1
+   }
+  ]
+ },
+ "pyt-07-e1": {
+  "titre": "Les bibliothèques de fonctions",
+  "module": "pyt-07",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Donner à la machine une suite d'ordres qu'elle exécute un par un, dans l'ordre",
+     "Décrire le résultat voulu et laisser la machine deviner les étapes",
+     "Dessiner l'écran du programme avant de l'écrire"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 26,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>carburant = 40\ncarburant = carburant // 3\ncarburant = carburant * 2\nprint(carburant)</code></pre>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Intégrée : toujours disponible",
+     "Dans une bibliothèque : import d'abord"
+    ],
+    "elements": [
+     "print()",
+     "math.sqrt()",
+     "len()",
+     "random.choice()",
+     "input()",
+     "math.ceil()"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "random.randint(1, 6)",
+     "math.sqrt(81)",
+     "math.floor(7.9)",
+     "math.ceil(7.1)"
+    ],
+    "droite": [
+     "Un entier au hasard, de 1 à 6",
+     "9.0",
+     "7",
+     "8"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 49, il faut 7.0.",
+      "attendu": [
+       "7.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "49"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 144, il faut 12.0.",
+      "attendu": [
+       "12.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "144"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise math.sqrt(…), après import math.",
+      "contient": "appel:math.sqrt",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "import math\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Pour 13 passagers, il faut 3 navettes.",
+      "attendu": [
+       "3"
+      ],
+      "scenario": {
+       "entrees": [
+        "13"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 12 passagers, 2 navettes suffisent.",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 1 passager, il faut quand même 1 navette.",
+      "attendu": [
+       "1"
+      ],
+      "scenario": {
+       "entrees": [
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise math.ceil(…) : l'arrondi vers le haut.",
+      "contient": "appel:math.ceil",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "import math\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Quand le dé donne 6, il faut afficher 6 puis « Rejoue ! ».",
+      "attendu": [
+       "6",
+       "Rejoue !"
+      ],
+      "scenario": {
+       "graine": 7
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Quand le dé donne 2, il faut afficher 2, et rien d'autre.",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "graine": 1
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Quand le dé donne 5, il faut afficher 5, et rien d'autre.",
+      "attendu": [
+       "5"
+      ],
+      "scenario": {
+       "graine": 3
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise random.randint(1, 6), après import random.",
+      "contient": "appel:random.randint",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "import random\n"
+   }
+  ]
+ },
+ "pyt-07-e2": {
+  "titre": "Du cahier des charges au logigramme",
+  "module": "pyt-07",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Entrée",
+     "Sortie",
+     "Règle"
+    ],
+    "elements": [
+     "Le poids du bagage",
+     "Le message « Accepté »",
+     "5 crédits par kg au-dessus de 20",
+     "Le prix du supplément",
+     "Au-dessus de 30 kg, le bagage est refusé"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     2
+    ],
+    "points": 2,
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Écrire le programme",
+     "Lire le cahier des charges",
+     "Corriger, puis refaire tous les essais",
+     "Dessiner le logigramme",
+     "Tester avec le jeu d'essais",
+     "Repérer les entrées, les sorties et les règles"
+    ],
+    "ordre": [
+     1,
+     5,
+     3,
+     0,
+     4,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "python",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire l'âge",
+      "py": "age = int(input(\"Âge ? \"))",
+      "genre": "es"
+     },
+     {
+      "id": "t12",
+      "texte": "âge ≥ 12 ?",
+      "py": "age >= 12",
+      "genre": "test"
+     },
+     {
+      "id": "t12b",
+      "texte": "âge > 12 ?",
+      "py": "age > 12",
+      "genre": "test"
+     },
+     {
+      "id": "oui",
+      "texte": "Afficher « Accès autorisé »",
+      "py": "print(\"Accès autorisé\")",
+      "genre": "es"
+     },
+     {
+      "id": "non",
+      "texte": "Afficher « Accès refusé »",
+      "py": "print(\"Accès refusé\")",
+      "genre": "es"
+     },
+     {
+      "id": "calc",
+      "texte": "âge ← âge + 12",
+      "py": "age = age + 12",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 15 ans, l'accès est autorisé.",
+      "attendu": [
+       "Accès autorisé"
+      ],
+      "scenario": {
+       "entrees": [
+        "15"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 9 ans, l'accès est refusé.",
+      "attendu": [
+       "Accès refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 12 ans pile, l'accès est autorisé : « à partir de 12 ans ».",
+      "attendu": [
+       "Accès autorisé"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "es",
+       "v": "lire"
+      },
+      {
+       "k": "si",
+       "v": "t12",
+       "oui": [
+        {
+         "k": "es",
+         "v": "oui"
+        }
+       ],
+       "non": [
+        {
+         "k": "es",
+         "v": "non"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 3,
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le badge du simulateur de vol</strong></p><ul><li>Le programme demande l'âge du visiteur (un nombre entier).</li><li>À partir de 12 ans, il affiche « Accès autorisé ».</li><li>Sinon, il affiche « Accès refusé ».</li></ul></div>"
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "python",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire n",
+      "py": "n = int(input(\"Départ ? \"))",
+      "genre": "es"
+     },
+     {
+      "id": "t0",
+      "texte": "n > 0 ?",
+      "py": "n > 0",
+      "genre": "test"
+     },
+     {
+      "id": "t0b",
+      "texte": "n < 0 ?",
+      "py": "n < 0",
+      "genre": "test"
+     },
+     {
+      "id": "aff",
+      "texte": "Afficher n",
+      "py": "print(n)",
+      "genre": "es"
+     },
+     {
+      "id": "moins",
+      "texte": "n ← n − 1",
+      "py": "n = n - 1",
+      "genre": "action"
+     },
+     {
+      "id": "plus",
+      "texte": "n ← n + 1",
+      "py": "n = n + 1",
+      "genre": "action"
+     },
+     {
+      "id": "fin",
+      "texte": "Afficher « Décollage ! »",
+      "py": "print(\"Décollage !\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "En partant de 3, il faut afficher 3, 2, 1 puis « Décollage ! ».",
+      "attendu": [
+       "3",
+       "2",
+       "1",
+       "Décollage !"
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "En partant de 1, il faut afficher 1 puis « Décollage ! ».",
+      "attendu": [
+       "1",
+       "Décollage !"
+      ],
+      "scenario": {
+       "entrees": [
+        "1"
+       ]
+      }
+     },
+     {
+      "type": "symboles",
+      "message": "Il faut une boucle : « tant que… ».",
+      "symbole": "tantque",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "es",
+       "v": "lire"
+      },
+      {
+       "k": "tantque",
+       "v": "t0",
+       "corps": [
+        {
+         "k": "es",
+         "v": "aff"
+        },
+        {
+         "k": "action",
+         "v": "moins"
+        }
+       ]
+      },
+      {
+       "k": "es",
+       "v": "fin"
+      }
+     ]
+    },
+    "points": 2,
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le compte à rebours</strong></p><ul><li>Le programme demande le nombre de départ.</li><li>Il affiche ce nombre, puis le suivant en descendant, jusqu'à 1.</li><li>Ensuite, il affiche « Décollage ! ».</li></ul></div>"
+   },
+   {
+    "id": "l3",
+    "type": "logigramme",
+    "langage": "python",
+    "banque": [
+     {
+      "id": "lire",
+      "texte": "Lire le poids",
+      "py": "poids = int(input(\"Poids ? \"))",
+      "genre": "es"
+     },
+     {
+      "id": "t20",
+      "texte": "poids ≤ 20 ?",
+      "py": "poids <= 20",
+      "genre": "test"
+     },
+     {
+      "id": "t30",
+      "texte": "poids ≤ 30 ?",
+      "py": "poids <= 30",
+      "genre": "test"
+     },
+     {
+      "id": "t20b",
+      "texte": "poids ≥ 20 ?",
+      "py": "poids >= 20",
+      "genre": "test"
+     },
+     {
+      "id": "ok",
+      "texte": "Afficher « Accepté »",
+      "py": "print(\"Accepté\")",
+      "genre": "es"
+     },
+     {
+      "id": "sup",
+      "texte": "Afficher « Supplément »",
+      "py": "print(\"Supplément\")",
+      "genre": "es"
+     },
+     {
+      "id": "prix",
+      "texte": "prix ← (poids − 20) × 5",
+      "py": "prix = (poids - 20) * 5",
+      "genre": "action"
+     },
+     {
+      "id": "affprix",
+      "texte": "Afficher le prix",
+      "py": "print(prix)",
+      "genre": "es"
+     },
+     {
+      "id": "refus",
+      "texte": "Afficher « Refusé »",
+      "py": "print(\"Refusé\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Un bagage de 12 kg est accepté.",
+      "attendu": [
+       "Accepté"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "20 kg pile : accepté (« jusqu'à 20 kg compris »).",
+      "attendu": [
+       "Accepté"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 25 kg : « Supplément » puis 25.",
+      "attendu": [
+       "Supplément",
+       "25"
+      ],
+      "scenario": {
+       "entrees": [
+        "25"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "30 kg pile : « Supplément » puis 50.",
+      "attendu": [
+       "Supplément",
+       "50"
+      ],
+      "scenario": {
+       "entrees": [
+        "30"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Un bagage de 31 kg est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "31"
+       ]
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "es",
+       "v": "lire"
+      },
+      {
+       "k": "si",
+       "v": "t20",
+       "oui": [
+        {
+         "k": "es",
+         "v": "ok"
+        }
+       ],
+       "non": [
+        {
+         "k": "si",
+         "v": "t30",
+         "oui": [
+          {
+           "k": "es",
+           "v": "sup"
+          },
+          {
+           "k": "action",
+           "v": "prix"
+          },
+          {
+           "k": "es",
+           "v": "affprix"
+          }
+         ],
+         "non": [
+          {
+           "k": "es",
+           "v": "refus"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "points": 5,
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Un bagage de 12 kg est accepté.",
+      "attendu": [
+       "Accepté"
+      ],
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "20 kg pile : accepté.",
+      "attendu": [
+       "Accepté"
+      ],
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 21 kg : « Supplément » puis 5.",
+      "attendu": [
+       "Supplément",
+       "5"
+      ],
+      "scenario": {
+       "entrees": [
+        "21"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 30 kg : « Supplément » puis 50.",
+      "attendu": [
+       "Supplément",
+       "50"
+      ],
+      "scenario": {
+       "entrees": [
+        "30"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Un bagage de 31 kg est refusé.",
+      "attendu": [
+       "Refusé"
+      ],
+      "scenario": {
+       "entrees": [
+        "31"
+       ]
+      }
+     }
+    ],
+    "points": 5,
+    "depart": "",
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
    }
   ]
  },
@@ -23994,6 +27375,1486 @@ var THEORIE_ENTRAINEMENTS = {
      1
     ],
     "points": 1
+   }
+  ]
+ },
+ "sec-07-e1": {
+  "titre": "Créer et régler des profils",
+  "module": "sec-07",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Identifiant",
+     "Authentification",
+     "Rôle",
+     "Espace personnel"
+    ],
+    "droite": [
+     "Le nom d'utilisateur : il dit qui tu es",
+     "Le mot de passe ou l'empreinte digitale : la preuve que c'est toi",
+     "Administrateur, standard ou invité : ce que tu as le droit de faire",
+     "Tes documents et tes réglages"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Administrateur",
+     "Standard",
+     "Invité"
+    ],
+    "elements": [
+     "La technicienne qui installe les logiciels de la salle",
+     "Un élève qui suit le cours chaque semaine",
+     "Un visiteur qui consulte un horaire cinq minutes",
+     "Un professeur qui prépare ses cours",
+     "La personne qui crée les comptes des autres"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "s1",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "compte",
+      "message": "Le compte Mila n'existe pas encore.",
+      "nom": "Mila"
+     },
+     {
+      "type": "compte",
+      "message": "Mila doit avoir un compte standard.",
+      "nom": "Mila",
+      "role": "standard"
+     },
+     {
+      "type": "compte",
+      "message": "Le mot de passe de Mila n'est pas assez solide : au moins 12 caractères, de trois sortes.",
+      "nom": "Mila",
+      "mdp": 2
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Mila",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "comptes"
+    ],
+    "fonctions": false
+   },
+   {
+    "id": "s2",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Zed",
+       "role": "standard",
+       "mdp": 1
+      },
+      {
+       "nom": "Stagiaire",
+       "role": "admin",
+       "mdp": 0
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "pasCompte",
+      "message": "Le compte de Zed existe toujours.",
+      "nom": "Zed"
+     },
+     {
+      "type": "compte",
+      "message": "Stagiaire est toujours administrateur.",
+      "nom": "Stagiaire",
+      "role": "standard"
+     },
+     {
+      "type": "compte",
+      "message": "Stagiaire n'a pas encore de mot de passe solide.",
+      "nom": "Stagiaire",
+      "mdp": 2
+     },
+     {
+      "type": "compte",
+      "message": "Le compte de Mme Vega doit rester en place.",
+      "nom": "Vega"
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Stagiaire",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "comptes"
+    ],
+    "fonctions": false
+   },
+   {
+    "id": "s3",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Visiteur",
+       "role": "invite",
+       "mdp": 0
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "limite",
+      "message": "L'invite de commandes est encore autorisée au Visiteur.",
+      "qui": "Visiteur",
+      "fonction": "terminal"
+     },
+     {
+      "type": "limite",
+      "message": "Les paramètres du système sont encore autorisés au Visiteur.",
+      "qui": "Visiteur",
+      "fonction": "parametres"
+     },
+     {
+      "type": "limite",
+      "message": "Les clés USB sont encore autorisées au Visiteur.",
+      "qui": "Visiteur",
+      "fonction": "usb"
+     },
+     {
+      "type": "limite",
+      "message": "La caméra du Visiteur doit rester autorisée.",
+      "qui": "Visiteur",
+      "fonction": "camera",
+      "bloque": false
+     },
+     {
+      "type": "limite",
+      "message": "Ne bloque rien à Mme Vega.",
+      "qui": "Vega",
+      "fonction": "terminal",
+      "bloque": false
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Visiteur",
+       "role": "invite",
+       "mdp": 0
+      }
+     ],
+     "droits": {},
+     "limites": {
+      "Visiteur": [
+       "terminal",
+       "parametres",
+       "usb"
+      ]
+     },
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "comptes"
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le compte standard est plus rapide",
+     "Le compte administrateur coûte plus cher",
+     "Si un programme piégé se lance, il n'aura pas tous les droits"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le mot de passe finit par être connu de toute l'école",
+     "On ne sait plus qui a fait quoi",
+     "Chacun peut lire ou effacer le travail des autres",
+     "L'ordinateur démarre moins vite"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "sec-07-e2": {
+  "titre": "Qui peut lire, qui peut modifier ?",
+  "module": "sec-07",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Lecture",
+     "Écriture",
+     "Exécution"
+    ],
+    "elements": [
+     "Ouvrir un PDF pour le lire",
+     "Corriger une faute dans un texte",
+     "Lancer un jeu",
+     "Supprimer une photo",
+     "Copier un fichier sur sa clé",
+     "Démarrer un programme d'installation"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "s1",
+    "type": "systeme",
+    "points": 4,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "droit",
+      "message": "Léa ne peut pas encore lire le dossier Cours.",
+      "qui": "Léa",
+      "chemin": "Partage/Cours/",
+      "peut": "L",
+      "attendu": true
+     },
+     {
+      "type": "droit",
+      "message": "Tom ne peut pas encore lire le dossier Cours.",
+      "qui": "Tom",
+      "chemin": "Partage/Cours/",
+      "peut": "L",
+      "attendu": true
+     },
+     {
+      "type": "droit",
+      "message": "Mme Vega doit pouvoir lire et modifier le dossier Cours.",
+      "qui": "Vega",
+      "chemin": "Partage/Cours/",
+      "peut": "LE",
+      "attendu": true
+     },
+     {
+      "type": "droit",
+      "message": "Léa ne doit pas pouvoir modifier les cours.",
+      "qui": "Léa",
+      "chemin": "Partage/Cours/",
+      "peut": "E",
+      "attendu": false
+     },
+     {
+      "type": "droit",
+      "message": "Tom ne doit pas pouvoir modifier les cours.",
+      "qui": "Tom",
+      "chemin": "Partage/Cours/",
+      "peut": "E",
+      "attendu": false
+     },
+     {
+      "type": "droit",
+      "message": "Les élèves ne doivent rien voir du dossier Notes.",
+      "qui": "Léa",
+      "chemin": "Partage/Notes/",
+      "peut": "L",
+      "attendu": false
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/Cours/": {
+       "Léa": "L",
+       "Tom": "L",
+       "Vega": "LE"
+      }
+     },
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "fichiers"
+    ],
+    "fichiers": {
+     "Partage/": {},
+     "Partage/Cours/": {},
+     "Partage/Cours/lecon-securite.pdf": {
+      "taille": "1,2 Mo"
+     },
+     "Partage/Cours/exercices.odt": {
+      "taille": "84 Ko"
+     },
+     "Partage/Travaux/": {},
+     "Partage/Travaux/expose-lea.odp": {
+      "taille": "3,1 Mo"
+     },
+     "Partage/Travaux/expose-tom.odp": {
+      "taille": "2,7 Mo"
+     },
+     "Partage/Notes/": {},
+     "Partage/Notes/bulletins.ods": {
+      "taille": "56 Ko"
+     }
+    }
+   },
+   {
+    "id": "s2",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/": {
+       "Tous": "L"
+      },
+      "Partage/Notes/": {
+       "Vega": "LE"
+      }
+     },
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "droit",
+      "message": "Léa peut encore lire les bulletins.",
+      "qui": "Léa",
+      "chemin": "Partage/Notes/bulletins.ods",
+      "peut": "L",
+      "attendu": false
+     },
+     {
+      "type": "droit",
+      "message": "Tom peut encore lire les bulletins.",
+      "qui": "Tom",
+      "chemin": "Partage/Notes/bulletins.ods",
+      "peut": "L",
+      "attendu": false
+     },
+     {
+      "type": "droit",
+      "message": "Mme Vega ne peut plus lire et modifier les bulletins !",
+      "qui": "Vega",
+      "chemin": "Partage/Notes/bulletins.ods",
+      "peut": "LE",
+      "attendu": true
+     },
+     {
+      "type": "droit",
+      "message": "Les élèves doivent toujours pouvoir lire le dossier Cours.",
+      "qui": "Léa",
+      "chemin": "Partage/Cours/",
+      "peut": "L",
+      "attendu": true
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/": {
+       "Tous": "L"
+      },
+      "Partage/Notes/": {
+       "Vega": "LE",
+       "Léa": "/L",
+       "Tom": "/L"
+      }
+     },
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "fichiers"
+    ],
+    "fichiers": {
+     "Partage/": {},
+     "Partage/Cours/": {},
+     "Partage/Cours/lecon-securite.pdf": {
+      "taille": "1,2 Mo"
+     },
+     "Partage/Cours/exercices.odt": {
+      "taille": "84 Ko"
+     },
+     "Partage/Travaux/": {},
+     "Partage/Travaux/expose-lea.odp": {
+      "taille": "3,1 Mo"
+     },
+     "Partage/Travaux/expose-tom.odp": {
+      "taille": "2,7 Mo"
+     },
+     "Partage/Notes/": {},
+     "Partage/Notes/bulletins.ods": {
+      "taille": "56 Ko"
+     }
+    }
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "R",
+     "W",
+     "RX",
+     "F"
+    ],
+    "droite": [
+     "Lecture",
+     "Écriture",
+     "Lecture et exécution",
+     "Contrôle total"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "s3",
+    "type": "systeme",
+    "points": 2,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Noa",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/Cours/": {
+       "Vega": "LE",
+       "Léa": "L",
+       "Tom": "L"
+      }
+     },
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "droit",
+      "message": "Noa ne peut pas encore lire le dossier Cours.",
+      "qui": "Noa",
+      "chemin": "Partage/Cours/",
+      "peut": "L",
+      "attendu": true
+     },
+     {
+      "type": "droit",
+      "message": "Noa ne doit pas pouvoir modifier les cours.",
+      "qui": "Noa",
+      "chemin": "Partage/Cours/",
+      "peut": "E",
+      "attendu": false
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Noa",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/Cours/": {
+       "Vega": "LE",
+       "Léa": "L",
+       "Tom": "L",
+       "Noa": "L"
+      }
+     },
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "terminal"
+    ],
+    "fichiers": {
+     "Partage/": {},
+     "Partage/Cours/": {},
+     "Partage/Cours/lecon-securite.pdf": {
+      "taille": "1,2 Mo"
+     },
+     "Partage/Cours/exercices.odt": {
+      "taille": "84 Ko"
+     },
+     "Partage/Travaux/": {},
+     "Partage/Travaux/expose-lea.odp": {
+      "taille": "3,1 Mo"
+     },
+     "Partage/Travaux/expose-tom.odp": {
+      "taille": "2,7 Mo"
+     },
+     "Partage/Notes/": {},
+     "Partage/Notes/bulletins.ods": {
+      "taille": "56 Ko"
+     }
+    }
+   },
+   {
+    "id": "s4",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      }
+     ],
+     "droits": {
+      "Partage/Travaux/": {
+       "Tous": "LE"
+      }
+     },
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "compte",
+      "message": "Le compte Sam n'existe pas : net user Sam MotDePasse /add",
+      "nom": "Sam"
+     },
+     {
+      "type": "compte",
+      "message": "Sam doit avoir un mot de passe : net user Sam MotDePasse /add",
+      "nom": "Sam",
+      "mdp": 1
+     },
+     {
+      "type": "droit",
+      "message": "Sam peut encore écrire dans Travaux.",
+      "qui": "Sam",
+      "chemin": "Partage/Travaux/",
+      "peut": "E",
+      "attendu": false
+     },
+     {
+      "type": "droit",
+      "message": "Sam doit pouvoir lire les exposés.",
+      "qui": "Sam",
+      "chemin": "Partage/Travaux/",
+      "peut": "L",
+      "attendu": true
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      },
+      {
+       "nom": "Vega",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Léa",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Tom",
+       "role": "standard",
+       "mdp": 2
+      },
+      {
+       "nom": "Sam",
+       "role": "standard",
+       "mdp": 1
+      }
+     ],
+     "droits": {
+      "Partage/Travaux/": {
+       "Tous": "LE",
+       "Sam": "/E"
+      }
+     },
+     "limites": {},
+     "certificats": {},
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "terminal"
+    ],
+    "fichiers": {
+     "Partage/": {},
+     "Partage/Cours/": {},
+     "Partage/Cours/lecon-securite.pdf": {
+      "taille": "1,2 Mo"
+     },
+     "Partage/Cours/exercices.odt": {
+      "taille": "84 Ko"
+     },
+     "Partage/Travaux/": {},
+     "Partage/Travaux/expose-lea.odp": {
+      "taille": "3,1 Mo"
+     },
+     "Partage/Travaux/expose-tom.odp": {
+      "taille": "2,7 Mo"
+     },
+     "Partage/Notes/": {},
+     "Partage/Notes/bulletins.ods": {
+      "taille": "56 Ko"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Léa a la lecture, héritée du dossier parent",
+     "Léa a l'écriture, puis on la lui a retirée",
+     "Léa est administratrice"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Oui : l'autorisation était là en premier",
+     "Non : le refus l'emporte",
+     "Oui, mais une seule fois"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "sec-08-e1": {
+  "titre": "La carte d'identité du site",
+  "module": "sec-08",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Délivré à",
+     "Délivré par",
+     "Valide du… au…",
+     "Empreinte"
+    ],
+    "droite": [
+     "Le site ou l'organisme que le certificat identifie",
+     "L'autorité de certification qui s'en porte garante",
+     "La période pendant laquelle on peut s'y fier",
+     "Le numéro de contrôle qui permet de reconnaître ce certificat"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Prouver que le site est bien celui qu'il prétend être",
+     "Permettre de chiffrer la connexion",
+     "Garantir que le site ne contient aucune arnaque",
+     "Accélérer l'affichage des pages"
+    ],
+    "bonnes": [
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Je peux continuer",
+     "Je m'arrête"
+    ],
+    "elements": [
+     "Cadenas fermé et nom de domaine exact",
+     "« Certificat expiré »",
+     "« Autorité de certification inconnue »",
+     "« Le certificat est émis pour un autre site »",
+     "Cadenas fermé sur le site de ma banque, dont j'ai tapé l'adresse moi-même"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Choisir le magasin des autorités racines de confiance",
+     "Recevoir le fichier du certificat d'une personne de confiance",
+     "Confirmer l'installation",
+     "Comparer son empreinte avec celle donnée par le responsable",
+     "Ouvrir le certificat : « délivré à », « délivré par », dates"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "s1",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {
+      "asc": "racine"
+     }
+    },
+    "verifs": [
+     {
+      "type": "certificat",
+      "message": "Le certificat de l'école n'est pas installé dans les autorités racines de confiance.",
+      "id": "ecole",
+      "magasin": "racine"
+     },
+     {
+      "type": "pasCertificat",
+      "message": "Tu as installé le certificat dont l'empreinte ne correspond pas !",
+      "id": "faux"
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {
+      "asc": "racine",
+      "ecole": "racine"
+     },
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "certificats"
+    ],
+    "certificats": [
+     {
+      "id": "asc",
+      "nom": "Autorité Stellaire de Confiance",
+      "emetteur": "Autorité Stellaire de Confiance",
+      "debut": "01/01/2020",
+      "fin": "31/12/2039",
+      "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+      "systeme": true
+     },
+     {
+      "id": "ecole",
+      "nom": "École Orion, autorité interne",
+      "emetteur": "École Orion, autorité interne",
+      "debut": "01/09/2026",
+      "fin": "31/08/2031",
+      "empreinte": "c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2",
+      "fichier": "ecole-orion-autorite.cer"
+     },
+     {
+      "id": "faux",
+      "nom": "Ecole Orion, autorite interne",
+      "emetteur": "Ecole Orion, autorite interne",
+      "debut": "20/12/2026",
+      "fin": "20/12/2027",
+      "empreinte": "5d8bf648db63eb8ade325297a593abd2894d8a22ac00e7613edb84de1faacd8b",
+      "fichier": "ecole-orion-autorite-NOUVEAU.cer"
+     }
+    ],
+    "sites": [
+     {
+      "adresse": "https://intranet.ecole-orion.example",
+      "autorite": "ecole"
+     },
+     {
+      "adresse": "https://www.astro-banque.example",
+      "autorite": "asc"
+     }
+    ],
+    "date": "15 janvier 2027",
+    "html": "<p>Empreinte affichée par M. Kepler : <code class='empreinte-consigne'>c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2</code></p>"
+   },
+   {
+    "id": "s2",
+    "type": "systeme",
+    "points": 2,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {
+      "asc": "racine",
+      "ecole": "racine",
+      "pirate": "racine"
+     }
+    },
+    "verifs": [
+     {
+      "type": "pasCertificat",
+      "message": "L'autorité inconnue est toujours installée.",
+      "id": "pirate"
+     },
+     {
+      "type": "certificat",
+      "message": "Le certificat de l'école doit rester installé.",
+      "id": "ecole"
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {
+      "asc": "racine",
+      "ecole": "racine"
+     },
+     "supprimes": [],
+     "empreintes": []
+    },
+    "vues": [
+     "certificats"
+    ],
+    "certificats": [
+     {
+      "id": "asc",
+      "nom": "Autorité Stellaire de Confiance",
+      "emetteur": "Autorité Stellaire de Confiance",
+      "debut": "01/01/2020",
+      "fin": "31/12/2039",
+      "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+      "systeme": true
+     },
+     {
+      "id": "ecole",
+      "nom": "École Orion, autorité interne",
+      "emetteur": "École Orion, autorité interne",
+      "debut": "01/09/2026",
+      "fin": "31/08/2031",
+      "empreinte": "c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2",
+      "fichier": "ecole-orion-autorite.cer"
+     },
+     {
+      "id": "pirate",
+      "nom": "Super Sécurité Gratuite",
+      "emetteur": "Super Sécurité Gratuite",
+      "debut": "02/01/2027",
+      "fin": "02/01/2047",
+      "empreinte": "a003c2518ba775aa854903f9099ac6f13e98ed41d411a5eeba07d6bd79c1b305"
+     }
+    ],
+    "sites": [
+     {
+      "adresse": "https://intranet.ecole-orion.example",
+      "autorite": "ecole"
+     },
+     {
+      "adresse": "https://www.astro-banque.example",
+      "autorite": "asc"
+     }
+    ],
+    "date": "15 janvier 2027"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "L'ordinateur deviendrait beaucoup plus lent",
+     "Il pourrait se faire passer pour n'importe quel site sans que le navigateur alerte",
+     "Le certificat prendrait toute la place du disque"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Que c'est le vrai site d'Astro-Banque",
+     "Que le site est honnête",
+     "Seulement que la connexion avec gagner-vite.top est chiffrée"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "sec-08-e2": {
+  "titre": "L'empreinte ne ment pas",
+  "module": "sec-08",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Leur contenu est identique",
+     "Ils portent le même nom",
+     "Ils ont été créés le même jour"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "change d'un seul caractère",
+     "devient complètement différente",
+     "ne change pas"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 64,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "s1",
+    "type": "systeme",
+    "points": 3,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "empreinte",
+      "message": "Tu n'as pas calculé l'empreinte de astrodraw-setup.exe.",
+      "chemin": "Téléchargements/astrodraw-setup.exe"
+     },
+     {
+      "type": "empreinte",
+      "message": "Tu n'as pas calculé l'empreinte de astrodraw-setup (1).exe.",
+      "chemin": "Téléchargements/astrodraw-setup (1).exe"
+     },
+     {
+      "type": "supprime",
+      "message": "La copie modifiée est toujours là.",
+      "chemin": "Téléchargements/astrodraw-setup (1).exe"
+     },
+     {
+      "type": "present",
+      "message": "Tu as supprimé le bon fichier !",
+      "chemin": "Téléchargements/astrodraw-setup.exe"
+     },
+     {
+      "type": "present",
+      "message": "La notice n'avait rien à se reprocher.",
+      "chemin": "Téléchargements/notice.pdf"
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {},
+     "supprimes": [
+      "Téléchargements/astrodraw-setup (1).exe"
+     ],
+     "empreintes": [
+      "Téléchargements/astrodraw-setup.exe",
+      "Téléchargements/astrodraw-setup (1).exe"
+     ]
+    },
+    "vues": [
+     "fichiers"
+    ],
+    "fichiers": {
+     "Téléchargements/": {},
+     "Téléchargements/astrodraw-setup.exe": {
+      "taille": "48,2 Mo",
+      "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+     },
+     "Téléchargements/astrodraw-setup (1).exe": {
+      "taille": "48,2 Mo",
+      "empreinte": "a99bae9af0b93594dba9a631073cc0e85291689e099238bbee84c6577932d3dc"
+     },
+     "Téléchargements/notice.pdf": {
+      "taille": "640 Ko"
+     }
+    },
+    "annonce": {
+     "titre": "Site officiel d'AstroDraw, page « Télécharger »",
+     "lignes": [
+      {
+       "nom": "astrodraw-setup.exe (version 4.2)",
+       "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+      }
+     ]
+    },
+    "suppression": true
+   },
+   {
+    "id": "s2",
+    "type": "systeme",
+    "points": 4,
+    "depart": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {}
+    },
+    "verifs": [
+     {
+      "type": "empreinte",
+      "message": "Tu n'as pas calculé l'empreinte de pilote-radio.zip.",
+      "chemin": "Mises-a-jour/pilote-radio.zip"
+     },
+     {
+      "type": "empreinte",
+      "message": "Tu n'as pas calculé l'empreinte de navigation-v2.zip.",
+      "chemin": "Mises-a-jour/navigation-v2.zip"
+     },
+     {
+      "type": "empreinte",
+      "message": "Tu n'as pas calculé l'empreinte de cartes-stellaires.zip.",
+      "chemin": "Mises-a-jour/cartes-stellaires.zip"
+     },
+     {
+      "type": "supprime",
+      "message": "Le fichier modifié est toujours là.",
+      "chemin": "Mises-a-jour/navigation-v2.zip"
+     },
+     {
+      "type": "present",
+      "message": "pilote-radio.zip était intact.",
+      "chemin": "Mises-a-jour/pilote-radio.zip"
+     },
+     {
+      "type": "present",
+      "message": "cartes-stellaires.zip était intact.",
+      "chemin": "Mises-a-jour/cartes-stellaires.zip"
+     }
+    ],
+    "solution": {
+     "comptes": [
+      {
+       "nom": "Capitaine",
+       "role": "admin",
+       "mdp": 2
+      }
+     ],
+     "droits": {},
+     "limites": {},
+     "certificats": {},
+     "supprimes": [
+      "Mises-a-jour/navigation-v2.zip"
+     ],
+     "empreintes": [
+      "Mises-a-jour/pilote-radio.zip",
+      "Mises-a-jour/navigation-v2.zip",
+      "Mises-a-jour/cartes-stellaires.zip"
+     ]
+    },
+    "vues": [
+     "terminal"
+    ],
+    "fichiers": {
+     "Mises-a-jour/": {},
+     "Mises-a-jour/pilote-radio.zip": {
+      "taille": "3,4 Mo",
+      "empreinte": "2808a021645a4130380482dc0d4b78ef34934460ce7582ed36ac2252f1873a66"
+     },
+     "Mises-a-jour/navigation-v2.zip": {
+      "taille": "12,6 Mo",
+      "empreinte": "3032f2ea7d756c6a7eb0394063838a39be0ba53681f5252f8a1dafe3ecf6aeec"
+     },
+     "Mises-a-jour/cartes-stellaires.zip": {
+      "taille": "27,9 Mo",
+      "empreinte": "a60b90f798d601889d086100aba6a3d8826a242782be36a76b017cfa702403a9"
+     }
+    },
+    "suppression": true,
+    "html": "<table><tr><th>Fichier</th><th>Empreinte SHA-256 officielle</th></tr><tr><td>pilote-radio.zip</td><td><code class='empreinte-consigne'>2808a021645a4130380482dc0d4b78ef34934460ce7582ed36ac2252f1873a66</code></td></tr><tr><td>navigation-v2.zip</td><td><code class='empreinte-consigne'>991e8d76acc6f8ebc0b79d6b85dc8bdb3bdafc1c86cabf0e4a2a5df3dd97143a</code></td></tr><tr><td>cartes-stellaires.zip</td><td><code class='empreinte-consigne'>a60b90f798d601889d086100aba6a3d8826a242782be36a76b017cfa702403a9</code></td></tr></table>"
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Empreinte (intégrité)",
+     "Chiffrement (confidentialité)"
+    ],
+    "elements": [
+     "Vérifier qu'un téléchargement n'a pas été modifié",
+     "Rendre un message illisible sans la clé",
+     "Repérer un fichier abîmé pendant une copie",
+     "Protéger le contenu d'une clé USB perdue",
+     "Impossible de revenir au fichier de départ",
+     "On retrouve le texte avec la bonne clé"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
    }
   ]
  },
@@ -27057,23 +31918,28 @@ SERIES_CARTES.push(
   {"id": "blo-ondes", "app": "blo", "module": "blo-06", "nom": "Musique et radio", "icone": "🎵", "legendaire": "blo-hertz"},
   {"id": "blo-rover", "app": "blo", "module": "blo-07", "nom": "Le rover", "icone": "🚙", "legendaire": "blo-premier-rover"},
   {"id": "blo-drone", "app": "blo", "module": "blo-08", "nom": "Le drone", "icone": "🚁", "legendaire": "blo-mars"},
+  {"id": "blo-projet", "app": "blo", "module": "blo-09", "nom": "Le projet d'équipe", "icone": "🤝", "legendaire": "blo-station"},
   {"id": "mpy-traduction", "app": "mpy", "module": "mpy-01", "nom": "Des blocs au texte", "icone": "🔤", "legendaire": "mpy-hopper"},
   {"id": "mpy-logique", "app": "mpy", "module": "mpy-02", "nom": "Python : la logique", "icone": "🐍", "legendaire": "mpy-boucle-infinie"},
   {"id": "mpy-donnees", "app": "mpy", "module": "mpy-03", "nom": "Textes, nombres et listes", "icone": "🧮", "legendaire": "mpy-boite-noire"},
   {"id": "mpy-radio", "app": "mpy", "module": "mpy-04", "nom": "Fonctions et radio", "icone": "📡", "legendaire": "mpy-morse"},
   {"id": "mpy-autonome", "app": "mpy", "module": "mpy-05", "nom": "Robots autonomes", "icone": "🛰️", "legendaire": "mpy-robot"},
+  {"id": "mpy-equipe", "app": "mpy", "module": "mpy-06", "nom": "Le projet à plusieurs", "icone": "🛰️", "legendaire": "mpy-mille-mains"},
   {"id": "pyt-bases", "app": "pyt", "module": "pyt-01", "nom": "Les bases de Python", "icone": "🐍", "legendaire": "pyt-guido"},
   {"id": "pyt-conditions", "app": "pyt", "module": "pyt-02", "nom": "Les conditions", "icone": "🔀", "legendaire": "pyt-boole"},
   {"id": "pyt-controle", "app": "pyt", "module": "pyt-03", "nom": "Conditions et boucles", "icone": "🔁", "legendaire": "pyt-dichotomie"},
   {"id": "pyt-listes", "app": "pyt", "module": "pyt-04", "nom": "Les listes", "icone": "📋", "legendaire": "pyt-hamilton"},
   {"id": "pyt-fonctions", "app": "pyt", "module": "pyt-05", "nom": "Fonctions et textes", "icone": "🔣", "legendaire": "pyt-turing"},
   {"id": "pyt-projets", "app": "pyt", "module": "pyt-06", "nom": "Mini-projets", "icone": "🧩", "legendaire": "pyt-zen"},
+  {"id": "pyt-methode", "app": "pyt", "module": "pyt-07", "nom": "De l'idée au programme", "icone": "🗺️", "legendaire": "pyt-piles-incluses"},
   {"id": "sec-mdp", "app": "sec", "module": "sec-01", "nom": "Mots de passe", "icone": "🔑", "legendaire": "sec-123456"},
   {"id": "sec-pieges", "app": "sec", "module": "sec-02", "nom": "Hameçonnage", "icone": "🎣", "legendaire": "sec-mitnick"},
   {"id": "sec-maliciels", "app": "sec", "module": "sec-03", "nom": "Maliciels", "icone": "🦠", "legendaire": "sec-morris"},
   {"id": "sec-fichiers", "app": "sec", "module": "sec-04", "nom": "Fichiers et droits", "icone": "📁", "legendaire": "sec-film-sauve"},
   {"id": "sec-donnees", "app": "sec", "module": "sec-05", "nom": "Données et vie privée", "icone": "🛡️", "legendaire": "sec-enigma"},
-  {"id": "sec-reagir", "app": "sec", "module": "sec-06", "nom": "Réseaux et bons réflexes", "icone": "🧯", "legendaire": "sec-premier-message"}
+  {"id": "sec-reagir", "app": "sec", "module": "sec-06", "nom": "Réseaux et bons réflexes", "icone": "🧯", "legendaire": "sec-premier-message"},
+  {"id": "sec-profils", "app": "sec", "module": "sec-07", "nom": "Profils et droits", "icone": "👤", "legendaire": "sec-droits-commande"},
+  {"id": "sec-confiance", "app": "sec", "module": "sec-08", "nom": "Certificats et empreintes", "icone": "🔏", "legendaire": "sec-avalanche"}
 );
 CARTES.push(
   { id: "blo-microcontroleur", app: "blo", serie: "blo-carte", rarete: "commune", nom: "Le microcontrôleur", icone: "🧠",
@@ -27268,6 +32134,30 @@ CARTES.push(
     theorie: "En 2021, le petit hélicoptère Ingenuity a fait le premier vol motorisé sur une autre planète, sur Mars, où l'air est 100 fois moins épais que sur Terre.",
     exemple: { etapes: ["2021", "Mars", "Air 100 fois moins épais"] },
     defi: defiTheorie_("Quiz.", [tQcm_("Sur quelle planète un hélicoptère a-t-il volé en 2021 ?", ["Mars", "Vénus", "Jupiter"], [0])]) },
+  { id: "blo-trois-phases", app: "blo", serie: "blo-projet", rarete: "commune", nom: "Les trois phases", icone: "🧭",
+    theorie: "Tout projet traverse trois phases. Préparation : on fixe les objectifs et on s'organise. Développement : on réalise et on teste. Clôture : on présente et on fait le bilan.",
+    exemple: { etapes: ["1. Préparation", "2. Développement", "3. Clôture"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets les phases dans l'ordre.", ["Préparation", "Développement", "Clôture"], [2, 0, 1])]) },
+  { id: "blo-objectif-final", app: "blo", serie: "blo-projet", rarete: "commune", nom: "L'objectif final", icone: "🎯",
+    theorie: "L'objectif final décrit le produit attendu. Il est précis et vérifiable : le dernier jour, on doit pouvoir dire « réussi » ou « pas réussi ». On le découpe en objectifs opérationnels, à cocher un à un.",
+    exemple: { etapes: ["Précis", "Vérifiable", "Découpé en étapes"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel objectif est vérifiable ?", ["Faire un beau rover", "Travailler sérieusement", "Le rover s'arrête à moins de 15 cm de l'obstacle"], [2])]) },
+  { id: "blo-ressources", app: "blo", serie: "blo-projet", rarete: "peu-commune", nom: "Les ressources", icone: "🧰",
+    theorie: "Avant de se lancer, l'équipe compte ses ressources. Humaines : les membres et leurs atouts. Matérielles : le rover, la carte, les piles, la piste. Et le temps : le nombre de séances.",
+    exemple: { etapes: ["Humaines", "Matérielles", "Le temps"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quelle ressource ?", ["Humaine", "Matérielle"], [["Une élève qui programme bien", 0], ["Le rover", 1], ["Un élève bricoleur", 0], ["Les piles", 1]])]) },
+  { id: "blo-responsable", app: "blo", serie: "blo-projet", rarete: "rare", nom: "Un responsable par tâche", icone: "🙋",
+    theorie: "Si tout le monde est responsable, personne ne l'est. Chaque tâche a un seul responsable, choisi selon ses atouts, et la charge reste équilibrée entre les membres de l'équipe.",
+    exemple: { etapes: ["Un seul responsable", "Selon les atouts", "Charge équilibrée"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi un seul responsable par tâche ?", ["Pour savoir qui répond de la tâche", "Pour interdire aux autres d'aider", "Pour aller moins vite"], [0])]) },
+  { id: "blo-planning", app: "blo", serie: "blo-projet", rarete: "epique", nom: "Le planning", icone: "📅",
+    theorie: "Le planning dit quelle tâche se fait à quelle séance. Certaines tâches en attendent d'autres, d'autres avancent en parallèle. Une personne ne mène qu'une tâche à la fois, et l'on garde une marge.",
+    exemple: { etapes: ["L'ordre des tâches", "En parallèle si possible", "Une marge pour l'imprévu"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Une tâche de 2 séances commence à la séance 3. À quelle séance la suivante peut-elle commencer, au plus tôt ?", 5, "")]) },
+  { id: "blo-station", app: "blo", serie: "blo-projet", rarete: "legendaire", nom: "Un projet à 15 pays", icone: "🛰️",
+    theorie: "La Station spatiale internationale est un projet d'équipe géant : 15 pays, dont la Belgique, et plus de 40 vols pour l'assembler pièce par pièce, de 1998 à 2011. Sans planning partagé, rien ne s'emboîte.",
+    exemple: { etapes: ["15 pays partenaires", "Plus de 40 vols d'assemblage", "De 1998 à 2011"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Combien de pays ont construit ensemble la Station spatiale internationale ?", ["2", "15", "50"], [1])]) },
   { id: "mpy-point", app: "mpy", serie: "mpy-traduction", rarete: "commune", nom: "Le point", icone: "•",
     theorie: "basic.show_number(5) : le point sépare la famille (basic, input, music, led, radio) de la commande. Les parenthèses contiennent les valeurs.",
     exemple: { etapes: ["famille.commande(valeurs)", "basic, input, music, led, radio"] },
@@ -27388,6 +32278,30 @@ CARTES.push(
     theorie: "Le mot « robot » apparaît en 1920 dans une pièce de théâtre de l'écrivain tchèque Karel Čapek. Il vient de « robota » : le travail forcé.",
     exemple: { etapes: ["1920", "Théâtre", "robota = travail"] },
     defi: defiTheorie_("Quiz.", [tQcm_("D'où vient le mot robot ?", ["D'une pièce de théâtre tchèque", "D'un film américain", "D'un dictionnaire latin"], [0])]) },
+  { id: "mpy-espace-partage", app: "mpy", serie: "mpy-equipe", rarete: "commune", nom: "L'espace partagé", icone: "☁️",
+    theorie: "Un outil collaboratif est un espace en ligne où toute l'équipe travaille sur les mêmes fichiers : une seule version de référence, toujours à jour, accessible à chacun.",
+    exemple: { etapes: ["Les mêmes fichiers", "Une seule version", "Toujours à jour"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est l'avantage d'un espace partagé ?", ["Chacun garde sa propre copie", "Il n'y a plus besoin de se parler", "Tout le monde voit la même version, à jour"], [2])]) },
+  { id: "mpy-journal", app: "mpy", serie: "mpy-equipe", rarete: "commune", nom: "Le journal de bord", icone: "📓",
+    theorie: "Le journal de bord est la mémoire du projet : l'avancement, les problèmes, les décisions. Une bonne note est datée, dit qui écrit et reste précise.",
+    exemple: { etapes: ["Datée", "Signée", "Précise"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quelle note de journal est la plus utile ?", ["Séance 3, Hugo : le drone rate la balise 3", "Ça marche pas", "On verra demain"], [0])]) },
+  { id: "mpy-historique", app: "mpy", serie: "mpy-equipe", rarete: "peu-commune", nom: "L'historique des versions", icone: "🕰️",
+    theorie: "L'outil garde chaque version d'un fichier : qui l'a modifié, quand, et ce qui a changé. Une erreur ? On retrouve la version d'avant en deux clics.",
+    exemple: { etapes: ["Qui ?", "Quand ?", "Revenir en arrière"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Quelle trace pour quel besoin ?", [["Historique des versions", "Retrouver le programme d'hier"], ["Journal de bord", "Savoir ce que l'équipe a décidé"], ["Commentaire du code", "Comprendre une fonction"]])]) },
+  { id: "mpy-avancement", app: "mpy", serie: "mpy-equipe", rarete: "rare", nom: "L'état d'avancement", icone: "📈",
+    theorie: "À faire, en cours, terminé : chaque tâche a son état, et « terminé » veut dire « testé ». Un retard se dit tout de suite : l'équipe peut encore s'entraider ou adapter le planning.",
+    exemple: { etapes: ["À faire", "En cours", "Terminé = testé"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets les états dans l'ordre.", ["À faire", "En cours", "Terminé"], [1, 2, 0])]) },
+  { id: "mpy-droit-auteur", app: "mpy", serie: "mpy-equipe", rarete: "epique", nom: "Le droit d'auteur", icone: "©️",
+    theorie: "Toute création a un auteur, protégé par la loi. Sans indication, on ne réutilise pas sans son accord. Avec une licence libre, on peut, en respectant ses conditions. Et l'on cite toujours ses sources.",
+    exemple: { etapes: ["Sans indication : non", "Licence libre : oui, sous conditions", "Toujours citer"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Peut-on l'utiliser ?", ["Oui, en citant l'auteur", "Non, pas sans accord"], [["Photo sous licence libre", 0], ["Image sans aucune indication", 1], ["Dessin fait par l'équipe", 0], ["Chanson d'une star", 1]])]) },
+  { id: "mpy-mille-mains", app: "mpy", serie: "mpy-equipe", rarete: "legendaire", nom: "Des milliers de mains", icone: "🌍",
+    theorie: "Les plus grands logiciels libres sont écrits par des milliers de personnes qui ne se sont jamais rencontrées. Leur secret : un dépôt de code partagé, un historique complet et des règles communes.",
+    exemple: { etapes: ["Des milliers d'auteurs", "Un dépôt partagé", "Un historique complet"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Comment des milliers de personnes écrivent-elles le même logiciel ?", ["En s'envoyant des disquettes", "Avec un dépôt partagé et un historique des versions", "En recopiant le code à la main"], [1])]) },
   { id: "pyt-print", app: "pyt", serie: "pyt-bases", rarete: "commune", nom: "print", icone: "🖨️",
     theorie: "print(\"Bonjour\") écrit une ligne dans la console. Plusieurs valeurs séparées par des virgules s'affichent séparées par des espaces.",
     exemple: { etapes: ["print(\"Bonjour\")", "print(\"a\", 3) → a 3"] },
@@ -27532,6 +32446,30 @@ CARTES.push(
     theorie: "Tape import this dans Python : un poème caché apparaît. Ses 19 principes guident les programmeurs, comme « Simple vaut mieux que complexe » et « La lisibilité compte ».",
     exemple: { etapes: ["import this", "19 principes", "La lisibilité compte"] },
     defi: defiTheorie_("Quiz.", [tQcm_("Quelle ligne affiche le poème caché de Python ?", ["print(zen)", "import this", "help(poeme)"], [1])]) },
+  { id: "pyt-imperatif", app: "pyt", serie: "pyt-methode", rarete: "commune", nom: "La programmation impérative", icone: "📣",
+    theorie: "Un programme impératif est une suite d'ordres que la machine exécute un par un, dans l'ordre. Chaque ordre modifie l'état du programme : ses variables, ce qui est affiché.",
+    exemple: { etapes: ["Des ordres", "Dans l'ordre", "L'état change"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("x = 4, puis x = x * 3, puis x = x - 2. Que vaut x ?", 10, "")]) },
+  { id: "pyt-trois-structures", app: "pyt", serie: "pyt-methode", rarete: "commune", nom: "Trois structures", icone: "🧱",
+    theorie: "Séquence, alternative, répétition : avec ces trois structures de contrôle, on écrit n'importe quel programme. En Python : des lignes qui se suivent, if et else, for et while.",
+    exemple: { etapes: ["Séquence", "Alternative : if", "Répétition : for, while"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["Séquence", "Des lignes qui se suivent"], ["Alternative", "if … else"], ["Répétition", "while, for"]])]) },
+  { id: "pyt-bibliotheque", app: "pyt", serie: "pyt-methode", rarete: "peu-commune", nom: "Les bibliothèques", icone: "📚",
+    theorie: "Une bibliothèque range des fonctions déjà écrites et testées. On la charge avec import, puis on écrit bibliothèque.fonction(arguments) : random.randint(1, 6), math.sqrt(49).",
+    exemple: { etapes: ["import", "bibliothèque.fonction()", "Ne pas réinventer la roue"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que renvoie math.sqrt(49) ?", ["7.0", "49", "2401"], [0])]) },
+  { id: "pyt-cahier-charges", app: "pyt", serie: "pyt-methode", rarete: "rare", nom: "Le cahier des charges", icone: "📋",
+    theorie: "Le cahier des charges décrit ce que le programme doit faire, pas comment. On y repère les entrées, les sorties et les règles, avant d'écrire la moindre ligne.",
+    exemple: { etapes: ["Les entrées", "Les sorties", "Les règles"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Entrée ou sortie ?", ["Entrée", "Sortie"], [["Le poids du bagage", 0], ["Le message « Accepté »", 1], ["L'âge du visiteur", 0], ["Le prix à payer", 1]])]) },
+  { id: "pyt-jeu-essais", app: "pyt", serie: "pyt-methode", rarete: "epique", nom: "Le jeu d'essais", icone: "🧪",
+    theorie: "Avant de dire « ça marche », on prépare des entrées choisies et la sortie attendue pour chacune : des cas normaux, et surtout les valeurs limites, là où se cachent les bugs.",
+    exemple: { etapes: ["Cas normaux", "Valeurs limites", "Sortie attendue"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("« Au-dessus de 30 : alerte. » Quelle valeur faut-il absolument tester ?", ["1000", "Aucune, si le programme démarre", "30, la valeur limite"], [2])]) },
+  { id: "pyt-piles-incluses", app: "pyt", serie: "pyt-methode", rarete: "legendaire", nom: "« Piles incluses »", icone: "🔋",
+    theorie: "La devise de Python : « piles incluses ». Dès l'installation, le langage arrive avec plus de 200 bibliothèques prêtes à l'emploi : hasard, mathématiques, dates, fichiers, Internet…",
+    exemple: { etapes: ["Plus de 200 bibliothèques", "Rien à installer", "import, et c'est parti"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Que veut dire « piles incluses » pour Python ?", ["Il arrive avec de nombreuses bibliothèques prêtes à l'emploi", "L'ordinateur n'a pas besoin de courant", "Les programmes sont déjà écrits"], [0])]) },
   { id: "sec-longueur", app: "sec", serie: "sec-mdp", rarete: "commune", nom: "La longueur", icone: "📏",
     theorie: "Chaque caractère de plus multiplie le nombre de possibilités. Un mot de passe de 12 caractères variés résiste des siècles ; un de 6, quelques secondes.",
     exemple: { etapes: ["12 caractères minimum", "Longueur > complexité"] },
@@ -27675,7 +32613,55 @@ CARTES.push(
   { id: "sec-premier-message", app: "sec", serie: "sec-reagir", rarete: "legendaire", nom: "LO : le premier message", icone: "🌐",
     theorie: "Le 29 octobre 1969, le tout premier message envoyé sur l'ancêtre d'Internet devait être « LOGIN ». Le système a planté après deux lettres : le premier message du réseau fut donc « LO ».",
     exemple: { etapes: ["29 octobre 1969", "« LOGIN » prévu", "« LO » reçu"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quel fut le premier message envoyé sur l'ancêtre d'Internet ?", ["LO", "HELLO", "SOS"], [0])]) }
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel fut le premier message envoyé sur l'ancêtre d'Internet ?", ["LO", "HELLO", "SOS"], [0])]) },
+  { id: "sec-profil", app: "sec", serie: "sec-profils", rarete: "commune", nom: "Le profil utilisateur", icone: "👤",
+    theorie: "Sur un ordinateur partagé, chacun a son profil : un identifiant qui dit qui tu es, un mot de passe qui le prouve, un espace personnel et un rôle qui fixe ce que tu peux faire.",
+    exemple: { etapes: ["Identifiant", "Authentification", "Espace personnel", "Rôle"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["Identifiant", "Dit qui tu es"], ["Mot de passe", "Prouve que c'est toi"], ["Rôle", "Fixe ce que tu peux faire"]])]) },
+  { id: "sec-roles", app: "sec", serie: "sec-profils", rarete: "commune", nom: "Trois rôles", icone: "🎭",
+    theorie: "Administrateur : tout régler, y compris les droits des autres. Standard : travailler tous les jours sans toucher à la sécurité. Invité : le strict minimum, sans rien garder.",
+    exemple: { etapes: ["Administrateur", "Standard", "Invité"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Quel rôle faut-il ?", ["Administrateur", "Standard"], [["Créer un compte", 0], ["Écrire un exposé", 1], ["Régler les droits d'un dossier", 0], ["Lire ses messages", 1]])]) },
+  { id: "sec-lex", app: "sec", serie: "sec-profils", rarete: "peu-commune", nom: "Lecture, écriture, exécution", icone: "📖",
+    theorie: "Trois droits de base sur chaque fichier : le lire, le modifier, le lancer. Sur un dossier : voir ce qu'il contient, y créer ou supprimer des fichiers, le traverser.",
+    exemple: { etapes: ["Lecture : ouvrir", "Écriture : modifier", "Exécution : lancer"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe chaque droit.", [["Lecture", "Ouvrir le fichier"], ["Écriture", "Modifier le fichier"], ["Exécution", "Lancer le programme"]])]) },
+  { id: "sec-heritage", app: "sec", serie: "sec-profils", rarete: "rare", nom: "L'héritage des droits", icone: "🌳",
+    theorie: "Les droits d'un dossier descendent dans tout ce qu'il contient : on règle le dossier, pas chaque fichier. Et quand un droit est à la fois autorisé et refusé, le refus l'emporte toujours.",
+    exemple: { etapes: ["Le dossier décide", "Les fichiers héritent", "Le refus l'emporte"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un droit est autorisé par le dossier parent, mais refusé sur le fichier. Résultat ?", ["Autorisé : le dossier parent décide", "Refusé : le refus l'emporte", "Cela dépend de l'heure"], [1])]) },
+  { id: "sec-fonctions-limitees", app: "sec", serie: "sec-profils", rarete: "epique", nom: "Des fonctions verrouillées", icone: "🚧",
+    theorie: "Un administrateur peut bloquer des fonctions pour un compte : l'invite de commandes, les paramètres, les clés USB, la boutique d'applications, la caméra. C'est le principe des ordinateurs de l'école et du contrôle parental.",
+    exemple: { etapes: ["Invite de commandes", "Clés USB", "Boutique d'applications"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi bloquer les clés USB sur les ordinateurs de l'école ?", ["Pour économiser l'électricité", "Parce que les clés sont trop lentes", "Pour qu'un virus n'entre pas et que des données ne sortent pas"], [2])]) },
+  { id: "sec-droits-commande", app: "sec", serie: "sec-profils", rarete: "legendaire", nom: "Les droits en une ligne", icone: "⌨️",
+    theorie: "En ligne de commande, une ligne suffit pour régler des droits : accorder (grant), refuser (deny) ou retirer (remove). Pour cent dossiers, on garde les commandes dans un fichier et on les rejoue.",
+    exemple: { etapes: ["/grant : accorder", "/deny : refuser", "/remove : retirer"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe chaque option.", [["/grant", "Accorder un droit"], ["/deny", "Refuser un droit"], ["/remove", "Retirer une entrée"]])]) },
+  { id: "sec-certificat", app: "sec", serie: "sec-confiance", rarete: "commune", nom: "Le certificat de sécurité", icone: "📜",
+    theorie: "C'est la carte d'identité d'un site : à qui il appartient, qui l'a délivré, jusqu'à quand il est valable. Grâce à lui, le navigateur sait à qui il parle et chiffre la connexion.",
+    exemple: { etapes: ["Délivré à", "Délivré par", "Valable jusqu'au"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("À quoi sert le certificat d'un site ?", ["À prouver son identité et à chiffrer la connexion", "À accélérer la connexion", "À bloquer les publicités"], [0])]) },
+  { id: "sec-autorite", app: "sec", serie: "sec-confiance", rarete: "commune", nom: "L'autorité de certification", icone: "🏛️",
+    theorie: "Un certificat est signé par une autorité de certification, comme une carte d'identité l'est par la commune. Ton ordinateur garde la liste des autorités auxquelles il fait confiance.",
+    exemple: { etapes: ["Elle vérifie", "Elle signe", "L'ordinateur lui fait confiance"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Le site demande un certificat", "L'autorité vérifie son identité", "L'autorité signe le certificat", "Le navigateur vérifie la signature"], [2, 0, 3, 1])]) },
+  { id: "sec-installer-certificat", app: "sec", serie: "sec-confiance", rarete: "peu-commune", nom: "Installer un certificat", icone: "📥",
+    theorie: "Installer le certificat d'une autorité, c'est dire à l'ordinateur : « fais confiance à tout ce qu'elle signe ». On ne le fait que pour une autorité connue, après avoir vérifié l'empreinte du certificat.",
+    exemple: { etapes: ["Une autorité connue", "L'empreinte vérifiée", "Jamais pour un site inconnu"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Un site inconnu te demande d'installer son certificat. Que fais-tu ?", ["J'accepte, c'est plus sûr", "Je refuse", "J'accepte, puis je redémarre"], [1])]) },
+  { id: "sec-hachage", app: "sec", serie: "sec-confiance", rarete: "rare", nom: "L'empreinte d'un fichier", icone: "🧬",
+    theorie: "Une fonction de hachage calcule l'empreinte d'un fichier : 64 caractères avec SHA-256. Un seul caractère modifié dans le fichier, et l'empreinte change complètement.",
+    exemple: { etapes: ["Un fichier, une empreinte", "64 caractères en SHA-256", "Un rien la change"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de caractères compte une empreinte SHA-256 écrite en hexadécimal ?", 64, "")]) },
+  { id: "sec-integrite", app: "sec", serie: "sec-confiance", rarete: "epique", nom: "Vérifier l'intégrité", icone: "✅",
+    theorie: "Après un téléchargement, on calcule l'empreinte du fichier et on la compare à celle que publie l'éditeur. Identiques : le fichier est intact. Différentes : il est abîmé ou modifié, on ne l'ouvre pas.",
+    exemple: { etapes: ["Calculer", "Comparer", "Différentes : on jette"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Remets dans l'ordre.", ["Télécharger le fichier", "Calculer son empreinte", "Comparer avec l'empreinte publiée", "Ouvrir le fichier si elles sont identiques"], [1, 3, 0, 2])]) },
+  { id: "sec-avalanche", app: "sec", serie: "sec-confiance", rarete: "legendaire", nom: "L'effet d'avalanche", icone: "🏔️",
+    theorie: "Change une seule lettre d'un texte : environ la moitié des 256 bits de son empreinte SHA-256 basculent. Impossible de prévoir l'empreinte d'un fichier modifié, ou de retrouver le fichier à partir de l'empreinte.",
+    exemple: { etapes: ["Une lettre change", "La moitié des bits bascule", "Sens unique"] },
+    defi: defiTheorie_("Calcule.", [tNombre_("Combien de bits compte une empreinte SHA-256 ?", 256, "bits")]) }
 );
 
 

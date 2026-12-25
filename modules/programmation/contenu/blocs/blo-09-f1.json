@@ -1,0 +1,265 @@
+{
+ "titre": "Formatif : le rover de l'équipe Pulsar",
+ "enonce": "<p>Une nouvelle équipe se lance. Aide-la à préparer, à planifier et à suivre son projet.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans quelle phase du projet se fait chaque activité ?",
+   "categories": [
+    "1. Préparation",
+    "2. Développement",
+    "3. Clôture"
+   ],
+   "elements": [
+    "Lister le matériel nécessaire",
+    "Monter le rover",
+    "Faire le bilan de la démarche",
+    "Établir le planning",
+    "Corriger le programme",
+    "Présenter le produit"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Lequel de ces objectifs est un objectif final précis et vérifiable ?",
+   "choix": [
+    "Avoir un rover qui marche bien",
+    "À la séance 5, le rover suit la piste jusqu'au hangar sans en sortir",
+    "Finir le plus vite possible"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Pourquoi donner un seul responsable à chaque tâche ?",
+   "choix": [
+    "Parce que les autres n'ont pas le droit d'aider",
+    "Pour que le professeur sache qui punir",
+    "Pour savoir qui répond de la tâche, même s'il se fait aider"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "projet",
+   "consigne": "Répartis les tâches de l'équipe Pulsar (un responsable par tâche, avec l'atout utile, charge équilibrée à une séance près), puis établis le planning : ordre respecté (⛓), une tâche à la fois par personne, tout fini à la séance 5.",
+   "points": 6,
+   "membres": [
+    {
+     "id": "sam",
+     "nom": "Sam",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍🔧",
+     "atouts": [
+      "mécanique",
+      "dessin"
+     ]
+    },
+    {
+     "id": "malik",
+     "nom": "Malik",
+     "icone": "🧑‍🏫",
+     "atouts": [
+      "rédaction",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Monter le rover",
+     "duree": 1,
+     "atout": "mécanique"
+    },
+    {
+     "id": "b",
+     "nom": "Écrire le logigramme",
+     "duree": 1,
+     "atout": "logique"
+    },
+    {
+     "id": "c",
+     "nom": "Programmer le rover",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Tester et corriger",
+     "duree": 1,
+     "apres": [
+      "c"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Dessiner les affiches",
+     "duree": 2,
+     "atout": "dessin"
+    },
+    {
+     "id": "f",
+     "nom": "Présenter à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "d",
+      "e"
+     ]
+    }
+   ],
+   "champs": [
+    "qui"
+   ],
+   "seances": 5,
+   "vues": [
+    "taches",
+    "planning"
+   ],
+   "nomProjet": "Mission hangar",
+   "html": "<div class='cahier-charges'><p><strong>La mission de l'équipe Pulsar</strong></p><p>En 5 séances, livrer un rover qui suit la piste jusqu'au hangar, et le présenter à la classe avec deux affiches.</p></div>"
+  },
+  {
+   "id": "p2",
+   "type": "projet",
+   "consigne": "Fais le point d'équipe : mets à jour l'état de chaque tâche, puis note dans le journal de bord le problème rencontré par Sam (genre « Problème rencontré », tâche C).",
+   "points": 4,
+   "membres": [
+    {
+     "id": "sam",
+     "nom": "Sam",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍🔧",
+     "atouts": [
+      "mécanique",
+      "dessin"
+     ]
+    },
+    {
+     "id": "malik",
+     "nom": "Malik",
+     "icone": "🧑‍🏫",
+     "atouts": [
+      "rédaction",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Monter le rover",
+     "duree": 1,
+     "atout": "mécanique"
+    },
+    {
+     "id": "b",
+     "nom": "Écrire le logigramme",
+     "duree": 1,
+     "atout": "logique"
+    },
+    {
+     "id": "c",
+     "nom": "Programmer le rover",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Tester et corriger",
+     "duree": 1,
+     "apres": [
+      "c"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Dessiner les affiches",
+     "duree": 2,
+     "atout": "dessin"
+    },
+    {
+     "id": "f",
+     "nom": "Présenter à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "d",
+      "e"
+     ]
+    }
+   ],
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "zoe",
+      "seance": 1
+     },
+     "b": {
+      "qui": "sam",
+      "seance": 1
+     },
+     "c": {
+      "qui": "sam",
+      "seance": 2
+     },
+     "d": {
+      "qui": "malik",
+      "seance": 4
+     },
+     "e": {
+      "qui": "zoe",
+      "seance": 2
+     },
+     "f": {
+      "qui": "malik",
+      "seance": 5
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 5,
+   "vues": [
+    "taches",
+    "journal"
+   ],
+   "nomProjet": "Mission hangar",
+   "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 4</strong></p><ul><li>Zoé : « Le rover est monté et testé. Les deux affiches sont finies. »</li><li>Sam : « Le logigramme est fini. Le programme n'est pas terminé : le rover quitte la piste dans le virage. »</li><li>Malik : « Je n'ai pas encore pu tester, ni préparer la présentation. »</li></ul></div>"
+  }
+ ]
+}

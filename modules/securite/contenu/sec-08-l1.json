@@ -1,0 +1,149 @@
+{
+ "titre": "La confiance, ça se vérifie",
+ "sections": [
+  {
+   "titre": "À qui est-ce que je parle ?",
+   "html": "<p>Le chiffrement empêche un curieux de lire ce que tu envoies à un site. Mais si tu es en train de parler, bien chiffré, à un <strong>imposteur</strong> ? Un faux site peut copier le logo, les couleurs, presque l'adresse…</p><p>Il manque donc une preuve : que le site est bien <strong>celui qu'il prétend être</strong>. Cette preuve, c'est son <strong>certificat de sécurité</strong>, la carte d'identité numérique du site.</p>"
+  },
+  {
+   "titre": "Le certificat de sécurité",
+   "html": "<p>Un certificat contient :</p><table><tr><th>Champ</th><th>Ce qu'il dit</th></tr><tr><td><strong>Délivré à</strong></td><td>le site ou l'organisme que le certificat identifie</td></tr><tr><td><strong>Délivré par</strong></td><td>l'<strong>autorité de certification</strong> qui a vérifié cette identité et s'en porte garante</td></tr><tr><td><strong>Valide du… au…</strong></td><td>la période pendant laquelle on peut s'y fier</td></tr><tr><td><strong>Clé publique</strong></td><td>la clé qui sert à chiffrer la connexion avec ce site</td></tr><tr><td><strong>Empreinte</strong></td><td>le « numéro de contrôle » qui permet de reconnaître ce certificat précis</td></tr></table><p>Son rôle est double : <strong>prouver l'identité</strong> du site et <strong>permettre le chiffrement</strong> (le « s » de https et le cadenas).</p><p>Pourquoi croire l'autorité ? Parce que ton système et ton navigateur sont livrés avec une liste d'<strong>autorités racines de confiance</strong>. Un certificat signé par l'une d'elles est accepté ; les autres déclenchent une alerte. C'est la <strong>chaîne de confiance</strong>.</p>"
+  },
+  {
+   "titre": "Quand le navigateur alerte",
+   "html": "<ul><li>« <strong>Certificat expiré</strong> » : la date de validité est dépassée ;</li><li>« <strong>Le certificat est émis pour un autre site</strong> » : le nom ne correspond pas à l'adresse ;</li><li>« <strong>Autorité de certification inconnue</strong> » : personne de confiance ne garantit ce site.</li></ul><p>Dans les trois cas : on <strong>s'arrête</strong>. On ne clique pas sur « continuer quand même », surtout pas pour taper un mot de passe ou payer.</p><p>Attention : le cadenas prouve que tu parles bien au site écrit dans l'adresse, et que personne n'écoute. Il ne dit <strong>pas</strong> que ce site est honnête : un escroc peut obtenir un certificat pour <em>son</em> site. Il faut donc toujours lire le <strong>nom de domaine</strong>.</p>"
+  },
+  {
+   "titre": "Installer un certificat",
+   "html": "<p>Une école ou une entreprise a parfois sa <strong>propre autorité</strong>, pour son intranet ou son Wi-Fi. Elle n'est pas dans la liste livrée avec le système : il faut l'<strong>installer</strong>.</p><ol><li>recevoir le fichier du certificat (<code>.cer</code> ou <code>.crt</code>) d'une <strong>personne de confiance</strong> : le technicien, pas un courriel inconnu ;</li><li>l'ouvrir et lire « délivré à », « délivré par » et les dates ;</li><li><strong>comparer son empreinte</strong> avec celle que le responsable t'a communiquée ;</li><li>choisir le magasin « <strong>Autorités de certification racines de confiance</strong> » ;</li><li>confirmer.</li></ol><p>En ligne de commande : <code>certutil -addstore Root ecole.cer</code></p><p><strong>Danger :</strong> installer une autorité, c'est lui faire confiance pour <em>tous</em> les sites. Celui qui te fait installer la sienne peut ensuite se faire passer pour ta banque ou ta messagerie sans que le navigateur réagisse. On n'installe jamais un certificat « pour débloquer une vidéo » ou parce qu'un site le demande.</p>"
+  },
+  {
+   "titre": "L'empreinte d'un fichier",
+   "html": "<p>Une <strong>fonction de hachage</strong> transforme n'importe quel fichier en une courte suite de caractères : son <strong>empreinte</strong> (on dit aussi « hachage » ou « somme de contrôle »). Avec l'algorithme <strong>SHA-256</strong>, elle fait toujours 64 caractères hexadécimaux, que le fichier pèse 1 Ko ou 10 Go.</p><ul><li>le même fichier donne <strong>toujours</strong> la même empreinte ;</li><li>un seul octet changé, et l'empreinte est <strong>complètement différente</strong> ;</li><li>on ne peut pas retrouver le fichier à partir de l'empreinte : ce n'est pas du chiffrement.</li></ul><p>Elle sert à vérifier l'<strong>intégrité</strong> d'un fichier. Les éditeurs sérieux publient l'empreinte de leurs programmes : après le téléchargement, on calcule celle du fichier reçu et on <strong>compare</strong>.</p><table><tr><th>Résultat</th><th>Conclusion</th></tr><tr><td>Empreintes identiques</td><td>le fichier est intact, c'est bien celui de l'éditeur</td></tr><tr><td>Empreintes différentes</td><td>le fichier a été abîmé pendant le transfert, ou modifié par quelqu'un : on ne l'ouvre pas</td></tr></table><p>En ligne de commande : <code>certutil -hashfile fichier.exe SHA256</code> (sur d'autres systèmes : <code>sha256sum fichier</code>).</p>"
+  },
+  {
+   "titre": "Intégrité, confidentialité : ne pas confondre",
+   "html": "<table><tr><th>Outil</th><th>Pilier protégé</th><th>Question posée</th></tr><tr><td><strong>Chiffrement</strong></td><td>confidentialité</td><td>qui peut lire ?</td></tr><tr><td><strong>Empreinte</strong></td><td>intégrité</td><td>le fichier a-t-il changé ?</td></tr><tr><td><strong>Certificat</strong></td><td>identité (et confidentialité)</td><td>à qui est-ce que je parle ?</td></tr><tr><td><strong>Sauvegarde</strong></td><td>disponibilité</td><td>puis-je retrouver mes données ?</td></tr></table><p>Les anciens algorithmes d'empreinte MD5 et SHA-1 ne sont plus sûrs : on a réussi à fabriquer deux fichiers différents qui ont la même empreinte. On utilise aujourd'hui SHA-256 ou plus.</p>"
+  }
+ ],
+ "demo": {
+  "type": "systeme",
+  "titre": "Certificat et empreinte : on vérifie avant de faire confiance",
+  "session": "Capitaine",
+  "vues": [
+   "certificats",
+   "fichiers",
+   "terminal"
+  ],
+  "certificats": [
+   {
+    "id": "asc",
+    "nom": "Autorité Stellaire de Confiance",
+    "emetteur": "Autorité Stellaire de Confiance",
+    "debut": "01/01/2020",
+    "fin": "31/12/2039",
+    "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+    "systeme": true
+   },
+   {
+    "id": "ecole",
+    "nom": "École Orion, autorité interne",
+    "emetteur": "École Orion, autorité interne",
+    "debut": "01/09/2026",
+    "fin": "31/08/2031",
+    "empreinte": "c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2",
+    "fichier": "ecole-orion-autorite.cer"
+   }
+  ],
+  "sites": [
+   {
+    "adresse": "https://intranet.ecole-orion.example",
+    "autorite": "ecole"
+   },
+   {
+    "adresse": "https://www.astro-banque.example",
+    "autorite": "asc"
+   }
+  ],
+  "fichiers": {
+   "Téléchargements/": {},
+   "Téléchargements/astrodraw-setup.exe": {
+    "taille": "48,2 Mo",
+    "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+   },
+   "Téléchargements/astrodraw-setup (1).exe": {
+    "taille": "48,2 Mo",
+    "empreinte": "a99bae9af0b93594dba9a631073cc0e85291689e099238bbee84c6577932d3dc"
+   },
+   "Téléchargements/notice.pdf": {
+    "taille": "640 Ko"
+   }
+  },
+  "annonce": {
+   "titre": "Site officiel d'AstroDraw, page « Télécharger »",
+   "lignes": [
+    {
+     "nom": "astrodraw-setup.exe (version 4.2)",
+     "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+    }
+   ]
+  },
+  "date": "15 janvier 2027",
+  "depart": {
+   "comptes": [
+    {
+     "nom": "Capitaine",
+     "role": "admin",
+     "mdp": 2
+    }
+   ],
+   "droits": {},
+   "limites": {},
+   "certificats": {
+    "asc": "racine"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Le navigateur refuse l'intranet de l'école : il ne connaît pas l'autorité qui a signé son certificat.",
+    "action": "onglet",
+    "valeur": "certificats",
+    "pause": 4200
+   },
+   {
+    "texte": "Le technicien nous a remis le certificat de l'autorité de l'école. On l'ouvre : délivré à qui, par qui, valable jusqu'à quand, et quelle empreinte ?",
+    "action": "certificat",
+    "id": "ecole",
+    "pause": 5200
+   },
+   {
+    "texte": "L'empreinte est bien celle que le technicien a affichée au tableau : on installe le certificat dans les autorités racines de confiance.",
+    "action": "installer",
+    "id": "ecole",
+    "pause": 4200
+   },
+   {
+    "texte": "Le navigateur fait maintenant confiance à l'intranet : cadenas fermé.",
+    "action": "onglet",
+    "valeur": "certificats",
+    "pause": 3600
+   },
+   {
+    "texte": "Autre vérification : ce programme téléchargé est-il intact ? On calcule son empreinte SHA-256…",
+    "action": "empreinte",
+    "chemin": "Téléchargements/astrodraw-setup.exe",
+    "pause": 4600
+   },
+   {
+    "texte": "… et on la compare à celle du site officiel, affichée au-dessus. Identiques : le fichier n'a pas été modifié.",
+    "pause": 4200
+   },
+   {
+    "texte": "La même vérification en ligne de commande, sur la seconde copie : l'empreinte est différente. Ce fichier-là, on ne l'ouvre pas !",
+    "action": "commande",
+    "commande": "certutil -hashfile \"C:\\Téléchargements\\astrodraw-setup (1).exe\" SHA256",
+    "pause": 5600
+   }
+  ]
+ }
+}

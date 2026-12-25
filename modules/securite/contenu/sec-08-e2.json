@@ -1,0 +1,253 @@
+{
+ "titre": "L'empreinte ne ment pas",
+ "enonce": "<p>Vérifie l'intégrité de fichiers avant de les ouvrir.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Deux fichiers ont exactement la même empreinte SHA-256. Que peut-on en conclure ?",
+   "choix": [
+    "Leur contenu est identique",
+    "Ils portent le même nom",
+    "Ils ont été créés le même jour"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "On change une seule lettre dans un rapport de 300 pages. Son empreinte…",
+   "choix": [
+    "change d'un seul caractère",
+    "devient complètement différente",
+    "ne change pas"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien de caractères hexadécimaux compte une empreinte SHA-256 ?",
+   "attendu": 64,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "256 bits, et 4 bits par caractère hexadécimal."
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Tu as téléchargé deux fois le programme d'installation d'AstroDraw : une fois depuis le site officiel, une fois par un lien reçu sur un forum. Calcule l'empreinte des deux fichiers, compare-les à celle que publie le site officiel, puis supprime la copie qui a été modifiée.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "empreinte",
+     "message": "Tu n'as pas calculé l'empreinte de astrodraw-setup.exe.",
+     "chemin": "Téléchargements/astrodraw-setup.exe"
+    },
+    {
+     "type": "empreinte",
+     "message": "Tu n'as pas calculé l'empreinte de astrodraw-setup (1).exe.",
+     "chemin": "Téléchargements/astrodraw-setup (1).exe"
+    },
+    {
+     "type": "supprime",
+     "message": "La copie modifiée est toujours là.",
+     "chemin": "Téléchargements/astrodraw-setup (1).exe"
+    },
+    {
+     "type": "present",
+     "message": "Tu as supprimé le bon fichier !",
+     "chemin": "Téléchargements/astrodraw-setup.exe"
+    },
+    {
+     "type": "present",
+     "message": "La notice n'avait rien à se reprocher.",
+     "chemin": "Téléchargements/notice.pdf"
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {},
+    "supprimes": [
+     "Téléchargements/astrodraw-setup (1).exe"
+    ],
+    "empreintes": [
+     "Téléchargements/astrodraw-setup.exe",
+     "Téléchargements/astrodraw-setup (1).exe"
+    ]
+   },
+   "vues": [
+    "fichiers"
+   ],
+   "fichiers": {
+    "Téléchargements/": {},
+    "Téléchargements/astrodraw-setup.exe": {
+     "taille": "48,2 Mo",
+     "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+    },
+    "Téléchargements/astrodraw-setup (1).exe": {
+     "taille": "48,2 Mo",
+     "empreinte": "a99bae9af0b93594dba9a631073cc0e85291689e099238bbee84c6577932d3dc"
+    },
+    "Téléchargements/notice.pdf": {
+     "taille": "640 Ko"
+    }
+   },
+   "annonce": {
+    "titre": "Site officiel d'AstroDraw, page « Télécharger »",
+    "lignes": [
+     {
+      "nom": "astrodraw-setup.exe (version 4.2)",
+      "empreinte": "0885d0b47a84e8d19020688c4981accab4cf186492839a08b7a46873b45a1a60"
+     }
+    ]
+   },
+   "suppression": true,
+   "astuce": "Choisis un fichier, puis « Calculer l'empreinte SHA-256 ». Celui dont l'empreinte diffère de l'empreinte officielle doit partir."
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Trois mises à jour sont arrivées par radio. En ligne de commande, calcule l'empreinte SHA-256 de chacune avec certutil, compare avec la liste officielle, et supprime avec del celle qui ne correspond pas.",
+   "points": 4,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "empreinte",
+     "message": "Tu n'as pas calculé l'empreinte de pilote-radio.zip.",
+     "chemin": "Mises-a-jour/pilote-radio.zip"
+    },
+    {
+     "type": "empreinte",
+     "message": "Tu n'as pas calculé l'empreinte de navigation-v2.zip.",
+     "chemin": "Mises-a-jour/navigation-v2.zip"
+    },
+    {
+     "type": "empreinte",
+     "message": "Tu n'as pas calculé l'empreinte de cartes-stellaires.zip.",
+     "chemin": "Mises-a-jour/cartes-stellaires.zip"
+    },
+    {
+     "type": "supprime",
+     "message": "Le fichier modifié est toujours là.",
+     "chemin": "Mises-a-jour/navigation-v2.zip"
+    },
+    {
+     "type": "present",
+     "message": "pilote-radio.zip était intact.",
+     "chemin": "Mises-a-jour/pilote-radio.zip"
+    },
+    {
+     "type": "present",
+     "message": "cartes-stellaires.zip était intact.",
+     "chemin": "Mises-a-jour/cartes-stellaires.zip"
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {},
+    "supprimes": [
+     "Mises-a-jour/navigation-v2.zip"
+    ],
+    "empreintes": [
+     "Mises-a-jour/pilote-radio.zip",
+     "Mises-a-jour/navigation-v2.zip",
+     "Mises-a-jour/cartes-stellaires.zip"
+    ]
+   },
+   "vues": [
+    "terminal"
+   ],
+   "fichiers": {
+    "Mises-a-jour/": {},
+    "Mises-a-jour/pilote-radio.zip": {
+     "taille": "3,4 Mo",
+     "empreinte": "2808a021645a4130380482dc0d4b78ef34934460ce7582ed36ac2252f1873a66"
+    },
+    "Mises-a-jour/navigation-v2.zip": {
+     "taille": "12,6 Mo",
+     "empreinte": "3032f2ea7d756c6a7eb0394063838a39be0ba53681f5252f8a1dafe3ecf6aeec"
+    },
+    "Mises-a-jour/cartes-stellaires.zip": {
+     "taille": "27,9 Mo",
+     "empreinte": "a60b90f798d601889d086100aba6a3d8826a242782be36a76b017cfa702403a9"
+    }
+   },
+   "suppression": true,
+   "astuce": "cd Mises-a-jour, puis certutil -hashfile pilote-radio.zip SHA256 pour chaque fichier, et del pour le mauvais.",
+   "html": "<table><tr><th>Fichier</th><th>Empreinte SHA-256 officielle</th></tr><tr><td>pilote-radio.zip</td><td><code class='empreinte-consigne'>2808a021645a4130380482dc0d4b78ef34934460ce7582ed36ac2252f1873a66</code></td></tr><tr><td>navigation-v2.zip</td><td><code class='empreinte-consigne'>991e8d76acc6f8ebc0b79d6b85dc8bdb3bdafc1c86cabf0e4a2a5df3dd97143a</code></td></tr><tr><td>cartes-stellaires.zip</td><td><code class='empreinte-consigne'>a60b90f798d601889d086100aba6a3d8826a242782be36a76b017cfa702403a9</code></td></tr></table>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Empreinte ou chiffrement ?",
+   "categories": [
+    "Empreinte (intégrité)",
+    "Chiffrement (confidentialité)"
+   ],
+   "elements": [
+    "Vérifier qu'un téléchargement n'a pas été modifié",
+    "Rendre un message illisible sans la clé",
+    "Repérer un fichier abîmé pendant une copie",
+    "Protéger le contenu d'une clé USB perdue",
+    "Impossible de revenir au fichier de départ",
+    "On retrouve le texte avec la bonne clé"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3
+  }
+ ]
+}

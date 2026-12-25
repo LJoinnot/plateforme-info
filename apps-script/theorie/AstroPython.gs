@@ -1670,8 +1670,7 @@
   Machine.prototype.donnerSaisie = function (texte) {
     var f = this.attenteSaisie;
     if (!f) return;
-    this.attenteSaisie = null; f.saisie = false; f.envoi = String(texte); f.reveil = this.t;
-    this.ecrireSortie(String(texte) + "\n", true);
+    this.attenteSaisie = null; f.saisie = false; f.envoi = String(texte); f.reveil = this.t; // input() affiche lui-même la valeur à sa reprise
   };
 
   // =====================================================================================================

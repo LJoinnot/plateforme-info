@@ -1,0 +1,138 @@
+{
+ "titre": "À chacun son profil",
+ "sections": [
+  {
+   "titre": "Un ordinateur, plusieurs profils",
+   "html": "<p>Un ordinateur sert souvent à plusieurs personnes : la famille à la maison, des centaines d'élèves à l'école. Chacune y a son <strong>profil utilisateur</strong> (on dit aussi « compte » ou « session ») :</p><ul><li>un <strong>identifiant</strong> : le nom d'utilisateur, qui dit <em>qui</em> tu es ;</li><li>une <strong>authentification</strong> : mot de passe, code, empreinte digitale… qui <em>prouve</em> que c'est bien toi ;</li><li>un <strong>espace personnel</strong> : tes documents, ton bureau, tes réglages ;</li><li>un <strong>rôle</strong>, qui fixe ce que tu as le droit de faire.</li></ul><table><tr><th>Rôle</th><th>Ce qu'il peut faire</th><th>Pour qui ?</th></tr><tr><td><strong>Administrateur</strong></td><td>tout : installer, supprimer, créer des comptes, régler les droits des autres</td><td>la personne responsable de l'ordinateur, et seulement quand c'est nécessaire</td></tr><tr><td><strong>Standard</strong></td><td>utiliser les programmes et ses propres fichiers, sans toucher aux réglages de sécurité</td><td>tout le monde, tous les jours</td></tr><tr><td><strong>Invité</strong></td><td>le strict minimum, sans rien garder</td><td>quelqu'un qui emprunte l'ordinateur un moment</td></tr></table><p>Pourquoi ne pas tout partager sur un seul compte ? Avec des profils séparés, tes fichiers restent à toi (<strong>confidentialité</strong>), une erreur ou un virus ne touche que ton espace, et on sait <strong>qui a fait quoi</strong>.</p>"
+  },
+  {
+   "titre": "Créer un profil",
+   "html": "<p>C'est le travail d'un <strong>administrateur</strong>. Trois décisions à prendre :</p><ol><li>le <strong>nom d'utilisateur</strong> : il identifie UNE personne. Un compte par personne : pas de compte « classe » dont trente élèves connaissent le mot de passe ;</li><li>le <strong>type de compte</strong> : standard par défaut. Administrateur seulement pour la personne qui gère l'ordinateur ;</li><li>l'<strong>authentification</strong> : un mot de passe solide (long, varié, unique), parfois complété par un code, une empreinte digitale ou une clé de sécurité.</li></ol><p>Quand quelqu'un quitte l'école ou l'entreprise, son compte est <strong>désactivé ou supprimé</strong> : un compte oublié est une porte restée ouverte.</p><p>Le <strong>principe du moindre privilège</strong> : chacun reçoit les droits dont il a besoin, pas un de plus. Même l'administrateur travaille au quotidien avec un compte standard.</p>"
+  },
+  {
+   "titre": "Lecture, écriture, exécution",
+   "html": "<p>Pour chaque fichier et chaque dossier, le système tient une liste : <em>qui</em> a <em>quel droit</em>. Il y a trois droits de base :</p><table><tr><th>Droit</th><th>Sur un fichier</th><th>Sur un dossier</th></tr><tr><td><strong>Lecture</strong></td><td>l'ouvrir, le copier</td><td>voir la liste de ce qu'il contient</td></tr><tr><td><strong>Écriture</strong><br>(modification)</td><td>le modifier, le renommer, le supprimer</td><td>y créer, renommer ou supprimer des fichiers</td></tr><tr><td><strong>Exécution</strong></td><td>le lancer, si c'est un programme</td><td>le traverser pour atteindre ce qu'il contient</td></tr></table><p>Trois règles à retenir :</p><ul><li>l'<strong>héritage</strong> : les droits d'un dossier descendent dans tout ce qu'il contient. On règle donc le dossier, pas chaque fichier ;</li><li>chaque droit peut être <strong>autorisé</strong> ou <strong>refusé</strong>, et <strong>le refus l'emporte toujours</strong> ;</li><li>sans autorisation, pas d'accès : ce qui n'est pas permis est interdit.</li></ul><p>On peut donner un droit à un compte précis ou à un <strong>groupe</strong> (« Tous les utilisateurs », « Élèves », « Professeurs »), ce qui évite de recommencer pour chaque personne. Attention : refuser quelque chose à « Tous les utilisateurs », c'est le refuser aussi à ceux qui en ont besoin !</p>"
+  },
+  {
+   "titre": "Des droits différents pour chacun",
+   "html": "<p>Sur le serveur d'une école, trois dossiers, trois réglages :</p><table><tr><th>Dossier</th><th>Professeurs</th><th>Élèves</th></tr><tr><td><strong>Cours</strong></td><td>lecture et écriture</td><td>lecture seule</td></tr><tr><td><strong>Travaux</strong></td><td>lecture</td><td>lecture et écriture, chacun dans son dossier</td></tr><tr><td><strong>Notes</strong></td><td>lecture et écriture</td><td>aucun accès</td></tr></table><p>Ce tableau s'appelle une <strong>matrice des droits</strong>. On l'écrit <em>avant</em> de toucher à l'ordinateur : pour chaque dossier, qui doit lire, qui doit modifier, qui ne doit rien voir ?</p><p>Ensuite on règle, puis on <strong>contrôle</strong> : les « accès effectifs » montrent ce que chaque compte peut vraiment faire, héritage et refus compris.</p>"
+  },
+  {
+   "titre": "Limiter des fonctions du système",
+   "html": "<p>Les droits ne concernent pas que les fichiers. Un administrateur peut aussi <strong>bloquer des fonctions</strong> du système pour un compte :</p><ul><li>l'<strong>invite de commandes</strong> et les <strong>paramètres du système</strong>, pour que rien ne soit déréglé ;</li><li>les <strong>clés USB</strong>, pour qu'un virus n'entre pas et que des données ne sortent pas ;</li><li>la <strong>boutique d'applications</strong>, pour qu'on n'installe pas n'importe quoi ;</li><li>la <strong>caméra</strong> et le <strong>micro</strong>, pour protéger la vie privée.</li></ul><p>C'est ce qui se passe sur les ordinateurs de l'école, d'une bibliothèque ou d'un magasin. À la maison, le <strong>contrôle parental</strong> fonctionne de la même façon : temps d'écran, sites filtrés, achats soumis à l'accord d'un parent.</p><p>Sur un téléphone, tu fais déjà ce réglage toi-même, application par application : cette appli a-t-elle vraiment besoin de ta position, de tes contacts, de ton micro ?</p>"
+  },
+  {
+   "titre": "Les mêmes réglages en ligne de commande",
+   "html": "<p>Tout ce qui se règle dans les fenêtres se règle aussi en <strong>ligne de commande</strong>. C'est plus rapide pour dix dossiers ou cent comptes, on peut garder les commandes dans un fichier pour les rejouer, et on peut les lancer à distance. Dans l'invite de commandes des PC de l'école :</p><table><tr><th>Commande</th><th>Ce qu'elle fait</th></tr><tr><td><code>whoami</code></td><td>affiche le compte de la session</td></tr><tr><td><code>net user</code></td><td>liste les comptes</td></tr><tr><td><code>net user Noa MotDePasse /add</code></td><td>crée le compte Noa</td></tr><tr><td><code>net user Noa * /add</code></td><td>crée le compte Noa en demandant le mot de passe sans l'afficher à l'écran</td></tr><tr><td><code>net user Noa /delete</code></td><td>supprime le compte Noa</td></tr><tr><td><code>net localgroup Administrateurs Noa /add</code></td><td>fait de Noa un administrateur</td></tr><tr><td><code>icacls C:\\Partage\\Cours</code></td><td>affiche les droits du dossier</td></tr><tr><td><code>icacls C:\\Partage\\Cours /grant Noa:(R)</code></td><td>autorise la lecture à Noa</td></tr><tr><td><code>icacls C:\\Partage\\Notes /deny Noa:(R)</code></td><td>refuse la lecture à Noa</td></tr><tr><td><code>icacls C:\\Partage\\Cours /remove Noa</code></td><td>retire les entrées de Noa</td></tr></table><p>Les lettres de <code>icacls</code> : <code>R</code> lecture (<em>read</em>), <code>W</code> écriture (<em>write</em>), <code>RX</code> lecture et exécution, <code>M</code> modification (lecture, écriture, exécution), <code>F</code> contrôle total. Dans la réponse, <code>(I)</code> signale un droit hérité du dossier parent et <code>(DENY)</code> un refus.</p><p>D'autres systèmes ont leurs propres commandes (<code>chmod</code>, <code>chown</code>) et notent les trois droits <code>r</code>, <code>w</code>, <code>x</code> : les idées sont exactement les mêmes.</p>"
+  }
+ ],
+ "demo": {
+  "type": "systeme",
+  "titre": "Un nouveau profil et ses droits",
+  "session": "Capitaine",
+  "fichiers": {
+   "Partage/": {},
+   "Partage/Cours/": {},
+   "Partage/Cours/lecon-securite.pdf": {
+    "taille": "1,2 Mo"
+   },
+   "Partage/Cours/exercices.odt": {
+    "taille": "84 Ko"
+   },
+   "Partage/Travaux/": {},
+   "Partage/Travaux/expose-lea.odp": {
+    "taille": "3,1 Mo"
+   },
+   "Partage/Travaux/expose-tom.odp": {
+    "taille": "2,7 Mo"
+   },
+   "Partage/Notes/": {},
+   "Partage/Notes/bulletins.ods": {
+    "taille": "56 Ko"
+   }
+  },
+  "depart": {
+   "comptes": [
+    {
+     "nom": "Capitaine",
+     "role": "admin",
+     "mdp": 2
+    },
+    {
+     "nom": "Vega",
+     "role": "standard",
+     "mdp": 2
+    },
+    {
+     "nom": "Léa",
+     "role": "standard",
+     "mdp": 2
+    }
+   ],
+   "droits": {
+    "Partage/": {
+     "Tous": "L"
+    }
+   },
+   "limites": {},
+   "certificats": {}
+  },
+  "etapes": [
+   {
+    "texte": "Voici l'ordinateur partagé de la station. Trois comptes : Capitaine (administrateur), Vega et Léa.",
+    "action": "onglet",
+    "valeur": "comptes",
+    "pause": 3600
+   },
+   {
+    "texte": "Un nouvel élève arrive : on lui crée SON profil. Un compte standard, avec un mot de passe solide.",
+    "action": "creer",
+    "nom": "Noa",
+    "role": "standard",
+    "mdp": 2,
+    "pause": 3800
+   },
+   {
+    "texte": "Sur cet ordinateur, on lui bloque l'invite de commandes : il n'en a pas besoin.",
+    "action": "limite",
+    "nom": "Noa",
+    "fonction": "terminal",
+    "pause": 3600
+   },
+   {
+    "texte": "Passons aux fichiers. Le dossier Partage donne la lecture à tous : ce droit descend dans tout ce qu'il contient.",
+    "action": "fichier",
+    "chemin": "Partage/Cours/",
+    "pause": 4200
+   },
+   {
+    "texte": "Mme Vega doit pouvoir modifier les cours : on lui autorise la lecture et l'écriture.",
+    "action": "droit",
+    "chemin": "Partage/Cours/",
+    "qui": "Vega",
+    "droits": "LE",
+    "pause": 4200
+   },
+   {
+    "texte": "Les notes ne regardent pas les élèves : on refuse la lecture à Léa. Le refus l'emporte sur l'autorisation héritée.",
+    "action": "droit",
+    "chemin": "Partage/Notes/",
+    "qui": "Léa",
+    "droits": "/L",
+    "pause": 4600
+   },
+   {
+    "texte": "La même chose en une ligne de commande : on refuse aussi la lecture à Noa.",
+    "action": "commande",
+    "commande": "icacls C:\\Partage\\Notes /deny Noa:(R)",
+    "pause": 3800
+   },
+   {
+    "texte": "Et on contrôle : icacls affiche qui a quel droit sur le dossier.",
+    "action": "commande",
+    "commande": "icacls C:\\Partage\\Notes",
+    "pause": 5000
+   }
+  ]
+ }
+}
