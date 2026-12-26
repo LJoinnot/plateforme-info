@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.1";
+var VERSION_API = "2026-12-26.3";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4255,6 +4255,7 @@ var CONFIG_DEFAUT = [
   ["CodeEpreuve", "OUI", "OUI = pour commencer l'épreuve, l'élève tape le code de 4 caractères affiché dans le panneau enseignant ; il change toutes les 3 minutes"],
   ["PublierResultats", "NON", "Ancien réglage (OUI = tout est publié). Remplacé par ResultatsPublies"],
   ["ResultatsPublies", "", "Résultats publiés, épreuve par épreuve et classe par classe (ex. S1:3TTi, S2:*). Réglé depuis le panneau enseignant"],
+  ["PlanetesOuvertes", "", "Planètes visibles des élèves (identifiants séparés par des virgules ; vide = réglage du site, aucune = tout est masqué). Réglé depuis le panneau enseignant"],
   ["PenaliteIndice", "0.5", "Points retirés quand un élève débloque un indice au formatif"],
   ["EssaisMaxFormatif", "5", "Nombre d'essais permis par formatif (0 = illimité). Le panneau enseignant peut en accorder d'autres à un élève"],
   ["BoostersActifs", "OUI", "OUI = les entraînements et formatifs réussis rapportent des boosters de cartes à collectionner"],
@@ -4319,7 +4320,7 @@ var ACTIONS = {
   "connexion": actionConnexion,
   "deconnexion": actionDeconnexion,
   // Vérification légère (toutes les minutes) : une session coupée ailleurs se voit tout de suite, sans lire le classeur.
-  "session": function (r) { exigerEleve(r); return { ok: true }; },
+  "session": function (r) { exigerEleve(r); return { ok: true, planetes: planetesOuvertes(lireConfig()) }; },
   "formatif.soumettre": actionFormatifSoumettre,
   "formatif.indice": actionFormatifIndice,
   "progression.enregistrer": actionProgressionEnregistrer,
@@ -4694,6 +4695,23 @@ function actionAdminPublication(req) {
   });
 }
 
+// Planètes (modules) que le professeur met à disposition des élèves : identifiants de modules/modules.json.
+// null = aucun choix enregistré : le site applique l'état de son registre.
+function planetesOuvertes(cfg) {
+  var v = String(cfg.PlanetesOuvertes === undefined ? "" : cfg.PlanetesOuvertes).trim();
+  if (!v) return null;
+  if (/^aucune$/i.test(v)) return [];
+  return v.toLowerCase().split(/[,;\s]+/).filter(function (x) { return /^[a-z0-9-]+$/.test(x); });
+}
+// Album de cartes de chaque planète (préfixe des exercices).
+var ALBUM_PLANETE = { clavier: "cla", materiel: "mat", logiciels: "log", cmd: "cmd", "traitement-texte": "txt", tableur: "calc", presentations: "dia", "html-css": "web",
+  blocs: "blo", "python-editeur": "mpy", python: "pyt", securite: "sec", csharp: "csh", unity: "uni", reseau: "res", poo: "poo" };
+/** L'album appartient-il à une planète que le professeur a masquée ? (false tant qu'aucun choix n'est enregistré) */
+function albumMasque(app, ouvertes) {
+  if (!ouvertes) return false;
+  return Object.keys(ALBUM_PLANETE).some(function (id) { return ALBUM_PLANETE[id] === app && ouvertes.indexOf(id) < 0; });
+}
+
 function finSommatif(cfg) {
   if (!cfg.FinSommatif) return null;
   var fin = cfg.FinSommatif instanceof Date ? cfg.FinSommatif : new Date(cfg.FinSommatif);
@@ -4893,7 +4911,7 @@ function formaterCode(c) { return c.length === 8 ? c.slice(0, 4) + "-" + c.slice
 // ============================================================================
 function actionConnexion(req) {
   var u = req.jeton && !req.code ? exigerEleve({ jeton: req.jeton, poste: req.poste, action: "rafraichir" }) : exigerEleve(req);
-  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe };
+  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe, planetes: planetesOuvertes(lireConfig()) };
   // Nouvelle connexion avec le code : nouveau jeton. Rafraîchissement avec le jeton : on garde le même.
   if (!u.jeton) { reponse.jeton = ouvrirSession(u, req); reponse.idLocal = idLocalPour(u.code); }
   if (u.role === "eleve") { reponse.progression = progressionFormatif(u.code); reponse.activites = progressionActivites(u.code); reponse.essaisMax = parseInt(lireConfig().EssaisMaxFormatif, 10) || 0; reponse.remediation = remediationEleve(u.code); }
@@ -5621,6 +5639,7 @@ function actionAdminEtat(req) {
       PublierResultats: String(cfg.PublierResultats || "NON"),
       ResultatsPublies: publications(cfg),
       UrlSite: String(cfg.UrlSite || ""),
+      PlanetesOuvertes: planetesOuvertes(cfg),
       EssaisMaxFormatif: String(cfg.EssaisMaxFormatif === undefined ? "5" : cfg.EssaisMaxFormatif),
     },
     formatifs: Object.keys(FORMATIFS).map(function (k) { return { id: k, titre: FORMATIFS[k].titre }; }),
@@ -5885,7 +5904,7 @@ function purgerDonnees() {
 
 function actionAdminConfig(req) {
   exigerProf(req);
-  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1 };
+  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1, PlanetesOuvertes: 1 };
   var changements = req.changements || {};
   var cfg = lireConfig();
   var ouvrir = changements.EtatSommatif !== undefined && String(changements.EtatSommatif).toUpperCase() === "OUVERT";
@@ -5905,6 +5924,10 @@ function actionAdminConfig(req) {
       if (k === "PublierResultats" || k === "CodeEpreuve") v = String(v).toUpperCase() === "OUI" ? "OUI" : "NON";
       if (k === "SommatifActif" && !SOMMATIFS[v]) throw new ErreurUtilisateur("Épreuve inconnue : " + v);
       if (k === "FinSommatif") v = v ? new Date(v) : "";
+      if (k === "PlanetesOuvertes") {
+        if (!Array.isArray(v)) throw new ErreurUtilisateur("Liste de planètes illisible.");
+        v = v.map(String).filter(function (x, i, l) { return /^[a-z0-9-]{2,40}$/.test(x) && l.indexOf(x) === i; }).join(", ") || "aucune";
+      }
       if (k === "EssaisMaxFormatif") v = String(Math.max(0, Math.min(50, parseInt(v, 10) || 0)));
       ecrireConfig(k, v);
     });
@@ -7480,9 +7503,9 @@ function cartesCmd(code, partie) {
 
 /** Progression de chaque album : [{ id, nom, shiny, total }]. */
 function albumsParchemin(code, partieCmd) {
-  var col = collectionDe(code).cartes, parApp = {};
+  var col = collectionDe(code).cartes, parApp = {}, ouvertes = planetesOuvertes(lireConfig());
   CARTES.forEach(function (c) {
-    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0) return;
+    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0 || albumMasque(c.app, ouvertes)) return; // planète masquée par le professeur : ses cartes ne sont pas exigées
     var a = parApp[c.app] || (parApp[c.app] = { id: c.app, nom: NOMS_ALBUMS[c.app] || c.app, shiny: 0, total: 0 });
     a.total++;
     if (col[c.id] && col[c.id].shiny) a.shiny++;
@@ -7490,7 +7513,7 @@ function albumsParchemin(code, partieCmd) {
   var cmd = cartesCmd(code, partieCmd), nCmd = 0;
   CMD_CARTES.forEach(function (id) { if (cmd[id] && cmd[id].shiny === true) nCmd++; });
   var albums = Object.keys(parApp).map(function (k) { return parApp[k]; });
-  albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
+  if (!albumMasque("cmd", ouvertes)) albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
   return albums;
 }
 
@@ -7502,9 +7525,9 @@ function verifierParchemin(u, partieCmd) {
   if (!u || u.role !== "eleve" || parcheminDebloque(u)) return false;
   try {
     var cmd = cartesCmd(u.code, partieCmd);
-    for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
+    if (!albumMasque("cmd", planetesOuvertes(lireConfig()))) for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
     var albums = albumsParchemin(u.code, partieCmd);
-    if (!albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
+    if (!albums.length || !albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
     PropertiesService.getScriptProperties().setProperty(cleParchemin(u.code), new Date().toISOString());
     journaliser("parchemin", u.code, "Parchemin débloqué : toutes les cartes shiny");
     return true;
@@ -13473,7 +13496,7 @@ function projetPourCellule(projet) {
  *   { type: "sortie", scenario?: { entrees }, attendu: [lignes], contient?, exact?, ignorerCasse? }
  *   { type: "variable", nom, typ?, valeur?, scenario? }            variable du programme principal à la fin
  *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
- *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
+ *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"commentaire:Nom"|"appel:Console.ReadLine"…, min?, max? }
  *   { type: "sansErreur", scenario? }
  *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
  *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
@@ -13512,6 +13535,20 @@ function projetPourCellule(projet) {
   /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
   var REG = null;
 
+  /** Compte « commentaire:Nom » : une vraie phrase (4 mots, pas du code mis de côté) juste au-dessus de la méthode ou en tête de son corps. */
+  function commentees(source, methodes, compte) {
+    if (!methodes.length) return;
+    var js = decouper(source), co = js.comm, plein = {};
+    js.forEach(function (j) { plein[j.l] = true; });
+    methodes.forEach(function (x) {
+      var t = [], l = x.j.l - 1;
+      for (; l > 0 && !plein[l]; l--) if (co[l]) t.push(co[l]);
+      for (l = x.j.l; l <= x.j.l + 2; l++) if (co[l]) t.push(co[l]);
+      t = t.filter(function (y) { return !/[;{}]\s*$/.test(y) && !/^Écris ton programme ici/.test(y); }).join(" ").replace(/<[^>]*>/g, " ");
+      if ((t.match(/[A-Za-zÀ-ÿ0-9']+/g) || []).length >= 4) compte["commentaire:" + x.nom] = 1;
+    });
+  }
+
   // =====================================================================================================
   // Découpage en jetons
   // =====================================================================================================
@@ -13524,6 +13561,7 @@ function projetPourCellule(projet) {
 
   function decouper(src, ligne0, col0) {
     var i = 0, l = ligne0 || 1, debutLigne = -(col0 || 0), jetons = [], n = src.length;
+    jetons.comm = {}; // commentaires, par ligne
     function err(code, msg, conseil, d) { return new ErreurCs(code, msg, l, (d === undefined ? i : d) - debutLigne + 1, i - debutLigne + 2, conseil); }
     function echappement() { // i est sur la barre oblique inverse
       var c = src[i + 1];
@@ -13540,12 +13578,12 @@ function projetPourCellule(projet) {
       var c = src[i], d = i;
       if (c === "\n") { i++; l++; debutLigne = i; continue; }
       if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
-      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; jetons.comm[l] = src.slice(d, i).replace(/^\/+/, "").trim(); continue; }
       if (c === "/" && src[i + 1] === "*") {
         var lc = l, cc = i - debutLigne + 1; i += 2;
         while (i < n && !(src[i] === "*" && src[i + 1] === "/")) { if (src[i] === "\n") { l++; debutLigne = i + 1; } i++; }
         if (i >= n) throw new ErreurCs("CS1035", "Fin de fichier trouvée, '*/' attendu", lc, cc, cc + 2, "Un commentaire /* … doit se terminer par */.");
-        i += 2; continue;
+        i += 2; src.slice(d + 2, i - 2).split("\n").forEach(function (t, k) { jetons.comm[lc + k] = t.replace(/^[\s*]+/, "").trim(); }); continue;
       }
       if (c === "#" && /^\s*$/.test(src.slice(Math.max(0, debutLigne), i))) { while (i < n && src[i] !== "\n") i++; continue; } // #region…
       if (/[“”„«»‘’]/.test(c)) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "Utilise les guillemets droits du clavier : \" pour un texte, ' pour un seul caractère.", d); }
@@ -14533,6 +14571,12 @@ function projetPourCellule(projet) {
       if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
       return null;
     },
+    /** Une fonction locale static ne voit ni les variables ni les fonctions non static de ce qui l'entoure. */
+    horsStatic: function (nom, prof, j, quoi) {
+      for (var c = this.ctx, i = 0; i < prof; c = c.parent, i++) if (c.meth && c.meth.stat)
+        return this.err("CS8421", "Une fonction locale statique ne peut pas contenir de référence à '" + nom + "'", j, quoi === "m" ? "Ajoute static devant " + nom + " aussi." : "« " + nom + " » n'appartient pas à " + c.meth.nom + " : donne-lui sa valeur en paramètre.");
+      return null;
+    },
     methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
       if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
@@ -14898,6 +14942,7 @@ function projetPourCellule(projet) {
       if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
       var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
       if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
+      if (prof > 0) { var hs = this.horsStatic(nom, prof, e.j, "v"); if (hs) return hs; }
       if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
       if (prof === 0) {
         if (!this.fl.mort && !this.fl.s.has(v.id)) {
@@ -14992,6 +15037,7 @@ function projetPourCellule(projet) {
         var v = r.v, c = v.case, prof = r.prof;
         if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
         if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
+        if (prof > 0) { var hs = this.horsStatic(e.nom, prof, e.j, "v"); if (hs) return hs; }
         if (lit || (prof === -1 && !v.stat)) { var lu = this.exNom(e); if (lu.t === "erreur") return lu; }
         v.assigne = true; if (prof === 0) this.fl.s.add(v.id);
         if (prof === -1) return { t: v.t, ecrire: function (fr, x) { m.champs[c] = x; }, modifier: function (fr, g, avant) { var a = m.champs[c], n = g(a); m.champs[c] = n; return avant ? n : a; } };
@@ -15186,6 +15232,7 @@ function projetPourCellule(projet) {
       while (f.k === "paren") f = f.e;
       if (f.k === "nom") {
         nom = f.nom; var loc = this.methodesDe(nom); args = this.lireArgs(e.args);
+        if (loc && loc.prof > 0 && !loc.l[0].stat) { var hs = this.horsStatic(nom, loc.prof, f.j, "m"); if (hs) return hs; }
         if (loc) return this.appelUtilisateur(loc.l, args, e, loc.prof);
         if (this.chercher(nom)) return this.err("CS0149", "Nom de méthode attendu : '" + nom + "' est une variable", f.j, "Pour lire une case, utilise des crochets : " + nom + "[0].");
         var p = proche(nom, this.noms("m"));
@@ -16085,7 +16132,7 @@ function projetPourCellule(projet) {
         arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
       }
       if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
-      c.programme(arbre); this.compte = c.compte;
+      c.programme(arbre); this.compte = c.compte; commentees(String(code), c.toutesMethodes, this.compte);
       this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
     } catch (e) { if (!(e instanceof ErreurCs)) throw e; this.erreurs = [e]; }
     if (this.erreurs.length) this.erreur = this.erreurs[0];
@@ -37183,7 +37230,8 @@ var THEORIE_ENTRAINEMENTS = {
        "entrees": [
         "nord"
        ]
-      }
+      },
+      "garde": true
      },
      {
       "type": "sortie",
@@ -37241,7 +37289,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 5,
+    "points": 4,
     "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
    },
    {
@@ -39553,6 +39601,240 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-08-e4": {
+  "titre": "La portée des variables",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Existe ici",
+     "N'existe pas ici"
+    ],
+    "elements": [
+     "energie",
+     "i",
+     "niveau",
+     "bilan"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int energie = 80;\nstring bilan = \"\";\nfor (int i = 0; i &lt; 3; i++)\n{\n    int niveau = energie - i * 10;\n    bilan += niveau + \" \";\n}\n// ICI</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, il faut « Alerte rouge ».",
+      "attendu": [
+       "Alerte rouge"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « Tout va bien ».",
+      "attendu": [
+       "Tout va bien"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul Console.WriteLine, après le if … else.",
+      "contient": "appel:Console.WriteLine",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 3,
+    "depart": "int niveau = int.Parse(Console.ReadLine());\nif (niveau < 20)\n{\n    string message = \"Alerte rouge\";\n}\nelse\n{\n    string message = \"Tout va bien\";\n}\nConsole.WriteLine(message);\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut une seule ligne : « Total : 30 ».",
+      "attendu": [
+       "Total : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde le tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] caisses = { 12, 8, 5, 5 };\nfor (int i = 0; i < caisses.Length; i++)\n{\n    int total = 0;\n    total += caisses[i];\n    if (i == caisses.Length - 1) Console.WriteLine($\"Total : {total}\");\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 7,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void Changer(int x)\n{\n    x = x + 100;\n    int y = x;\n}\n\nint x = 7;\nChanger(x);\nConsole.WriteLine(x);</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Restant(5, 40) doit renvoyer 35.",
+      "nom": "Restant",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         5,
+         40
+        ],
+        "retour": 35
+       },
+       {
+        "args": [
+         0,
+         12
+        ],
+        "retour": 12
+       },
+       {
+        "args": [
+         3,
+         3
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Reste : 35 ».",
+      "attendu": [
+       "Reste : 35"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "int stock = 40;\n\nstatic int Restant(int prises)\n{\n    return stock - prises;\n}\n\nConsole.WriteLine($\"Reste : {Restant(5)}\");\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Soigner(50) doit renvoyer 80, et le résultat ne dépasse jamais 100.",
+      "nom": "Soigner",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         50
+        ],
+        "retour": 80
+       },
+       {
+        "args": [
+         70
+        ],
+        "retour": 100
+       },
+       {
+        "args": [
+         95
+        ],
+        "retour": 100
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 30
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Vie : 80 ».",
+      "attendu": [
+       "Vie : 80"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "static void Soigner(int vie)\n{\n    vie += 30;\n}\n\nint vie = 50;\nSoigner(vie);\nConsole.WriteLine($\"Vie : {vie}\");\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS0103",
+     "CS0128",
+     "CS0165",
+     "CS8421"
+    ],
+    "droite": [
+     "Le nom n'existe pas à cet endroit",
+     "Déclarée deux fois dans le même bloc",
+     "Lue avant d'avoir reçu une valeur",
+     "Variable du programme lue dans une méthode static"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
  "csh-09-e1": {
   "titre": "Fonctions sur un tableau",
   "module": "csh-09",
@@ -41281,9 +41563,15 @@ var THEORIE_ENTRAINEMENTS = {
         "retour": false
        }
       ]
+     },
+     {
+      "type": "structure",
+      "message": "Il manque une phrase de commentaire juste au-dessus de Installer.",
+      "contient": "commentaire:Installer",
+      "min": 1
      }
     ],
-    "points": 2,
+    "points": 3,
     "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
    },
    {
@@ -41321,7 +41609,8 @@ var THEORIE_ENTRAINEMENTS = {
        "Soir : 50 %",
        "Nuit : 25 %"
       ],
-      "exact": true
+      "exact": true,
+      "garde": true
      },
      {
       "type": "fonction",
@@ -41364,7 +41653,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 2,
+    "points": 1,
     "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
    }
   ]
@@ -60686,6 +60975,7 @@ SERIES_CARTES.push(
   {"id": "csh-tableaux", "app": "csh", "module": "csh-06", "nom": "Tableaux", "icone": "🗃️", "legendaire": "csh-zero"},
   {"id": "csh-grilles", "app": "csh", "module": "csh-07", "nom": "Deux dimensions", "icone": "🔲", "legendaire": "csh-oxo"},
   {"id": "csh-methodes", "app": "csh", "module": "csh-08", "nom": "Procédures et fonctions", "icone": "🧰", "legendaire": "csh-wheeler"},
+  {"id": "csh-zones", "app": "csh", "module": "csh-08", "nom": "Portée des variables", "icone": "🫧", "legendaire": "csh-algol"},
   {"id": "csh-algos", "app": "csh", "module": "csh-09", "nom": "Méthodes et tableaux", "icone": "🧠", "legendaire": "csh-hoare"},
   {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"},
   {"id": "csh-methode", "app": "csh", "module": "csh-10", "nom": "Méthode de travail", "icone": "📐", "legendaire": "csh-lovelace"}
@@ -60883,6 +61173,30 @@ CARTES.push(
     theorie: "Vers 1950, à Cambridge, David Wheeler et ses collègues rangent des morceaux de programme réutilisables sur des rubans perforés, dans une armoire. Les ancêtres de tes méthodes !",
     exemple: { etapes: ["Vers 1950", "Rubans perforés", "Écrire une fois, réutiliser"] },
     defi: defiTheorie_("Quiz.", [tQcm_("Où étaient rangées les premières « méthodes » réutilisables ?", ["Sur des rubans perforés", "Sur des cartes mémoire", "Dans un nuage"], [0])]) },
+  { id: "csh-accolades", app: "csh", serie: "csh-zones", rarete: "commune", nom: "Née entre accolades", icone: "🐣",
+    theorie: "Une variable vit de sa déclaration jusqu'à l'accolade } qui ferme son bloc. Le bloc intérieur voit l'extérieur, jamais l'inverse.",
+    exemple: { etapes: ["Elle naît à la déclaration", "Elle vit dans son bloc", "} : elle disparaît"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Une variable est déclarée dans un if. Où existe-t-elle ?", ["Dans tout le programme", "Dans le bloc de ce if", "Dans le else aussi"], [1])]) },
+  { id: "csh-i-ephemere", app: "csh", serie: "csh-zones", rarete: "commune", nom: "Le i éphémère", icone: "🦋",
+    theorie: "Déclaré dans l'en-tête du for, i n'existe que pendant la boucle. Une autre boucle peut donc reprendre le même nom juste après.",
+    exemple: { etapes: ["for (int i = 0; …)", "Après la boucle : plus de i", "Le nom est de nouveau libre"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Après for (int i = 0; i < 5; i++) { … }, on affiche i. Que se passe-t-il ?", ["5 s'affiche", "4 s'affiche", "Erreur : i n'existe plus"], [2])]) },
+  { id: "csh-compteur-noye", app: "csh", serie: "csh-zones", rarete: "peu-commune", nom: "Le total amnésique", icone: "🐠",
+    theorie: "Un total déclaré DANS la boucle est recréé à chaque tour : il oublie tout. Déclare-le avant la boucle, affiche-le après.",
+    exemple: { etapes: ["Avant : int total = 0;", "Pendant : total += x;", "Après : on affiche"] },
+    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre écrire une somme ?", ["Déclarer total à 0", "Ouvrir la boucle", "Ajouter la valeur", "Fermer la boucle", "Afficher total"], [2, 0, 4, 1, 3])]) },
+  { id: "csh-cloison", app: "csh", serie: "csh-zones", rarete: "rare", nom: "La cloison étanche", icone: "🚪",
+    theorie: "Une méthode static ne voit pas les variables du programme principal : CS8421. Les valeurs entrent par les paramètres et sortent par return.",
+    exemple: { etapes: ["Entrée : paramètre", "Sortie : return", "Sinon : CS8421"] },
+    defi: defiTheorie_("Classe.", [tClasser_("Pour une méthode, entrée ou sortie ?", ["Entrée", "Sortie"], [["Le paramètre int n", 0], ["return n * 2;", 1], ["La valeur donnée à l'appel", 0], ["Le résultat rangé dans x", 1]])]) },
+  { id: "csh-partagee", app: "csh", serie: "csh-zones", rarete: "epique", nom: "La variable partagée", icone: "🍪",
+    theorie: "Déclarée static dans la classe, une variable est visible partout. Comme une boîte à biscuits commune : pratique, mais quand elle est vide, impossible de savoir qui s'est servi.",
+    exemple: { etapes: ["Visible partout", "Modifiable partout", "Erreurs difficiles à trouver"] },
+    defi: defiTheorie_("Quiz.", [tQcm_("Quel est le danger d'une variable partagée ?", ["Toutes les méthodes peuvent la changer", "Elle est effacée à chaque tour", "Elle ne contient que du texte"], [0])]) },
+  { id: "csh-algol", app: "csh", serie: "csh-zones", rarete: "legendaire", nom: "L'idée de 1960", icone: "🏛️",
+    theorie: "En 1960, le langage ALGOL 60 popularise les blocs, entre begin et end, chacun avec ses propres variables. Les accolades de C# en sont les héritières.",
+    exemple: { etapes: ["1960 : ALGOL 60", "begin … end", "Aujourd'hui : { … }"] },
+    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["begin", "{"], ["end", "}"], ["1960", "ALGOL 60"]])]) },
   { id: "csh-tab-param", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Un tableau en paramètre", icone: "📦",
     theorie: "static int Somme(int[] t) accepte un tableau de n'importe quelle taille. À l'appel, on donne juste son nom, sans crochets : Somme(notes).",
     exemple: { etapes: ["int[] t", "Toutes les tailles", "Somme(notes)"] },

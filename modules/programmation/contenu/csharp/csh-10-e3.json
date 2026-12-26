@@ -141,7 +141,7 @@
   {
    "id": "p2",
    "type": "programme",
-   "consigne": "Le programme d'un collègue ne respecte pas le cahier des charges : il accepte une place déjà prise et s'arrête sur une exception pour une place inexistante. Corrige Installer, puis ajoute un commentaire qui explique son rôle.",
+   "consigne": "Le programme d'un collègue ne respecte pas le cahier des charges : il accepte une place déjà prise et s'arrête sur une exception pour une place inexistante. Corrige Installer, puis ajoute au-dessus d'elle un commentaire (une phrase) qui explique son rôle.",
    "langage": "csharp",
    "verifs": [
     {
@@ -266,9 +266,15 @@
        "retour": false
       }
      ]
+    },
+    {
+     "type": "structure",
+     "message": "Il manque une phrase de commentaire juste au-dessus de Installer.",
+     "contient": "commentaire:Installer",
+     "min": 1
     }
    ],
-   "points": 2,
+   "points": 3,
    "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n",
    "astuce": "Les limites d'abord, la place prise ensuite."
   },
@@ -310,7 +316,8 @@
       "Soir : 50 %",
       "Nuit : 25 %"
      ],
-     "exact": true
+     "exact": true,
+     "garde": true
     },
     {
      "type": "fonction",
@@ -353,7 +360,7 @@
      "garde": true
     }
    ],
-   "points": 2,
+   "points": 1,
    "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n",
    "astuce": "prises * 100 / total : multiplier d'abord, à cause de la division entière."
   }

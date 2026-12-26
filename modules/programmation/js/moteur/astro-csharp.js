@@ -29,7 +29,7 @@
  *   { type: "sortie", scenario?: { entrees }, attendu: [lignes], contient?, exact?, ignorerCasse? }
  *   { type: "variable", nom, typ?, valeur?, scenario? }            variable du programme principal à la fin
  *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
- *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
+ *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"commentaire:Nom"|"appel:Console.ReadLine"…, min?, max? }
  *   { type: "sansErreur", scenario? }
  *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
  *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
@@ -68,6 +68,20 @@
   /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
   var REG = null;
 
+  /** Compte « commentaire:Nom » : une vraie phrase (4 mots, pas du code mis de côté) juste au-dessus de la méthode ou en tête de son corps. */
+  function commentees(source, methodes, compte) {
+    if (!methodes.length) return;
+    var js = decouper(source), co = js.comm, plein = {};
+    js.forEach(function (j) { plein[j.l] = true; });
+    methodes.forEach(function (x) {
+      var t = [], l = x.j.l - 1;
+      for (; l > 0 && !plein[l]; l--) if (co[l]) t.push(co[l]);
+      for (l = x.j.l; l <= x.j.l + 2; l++) if (co[l]) t.push(co[l]);
+      t = t.filter(function (y) { return !/[;{}]\s*$/.test(y) && !/^Écris ton programme ici/.test(y); }).join(" ").replace(/<[^>]*>/g, " ");
+      if ((t.match(/[A-Za-zÀ-ÿ0-9']+/g) || []).length >= 4) compte["commentaire:" + x.nom] = 1;
+    });
+  }
+
   // =====================================================================================================
   // Découpage en jetons
   // =====================================================================================================
@@ -80,6 +94,7 @@
 
   function decouper(src, ligne0, col0) {
     var i = 0, l = ligne0 || 1, debutLigne = -(col0 || 0), jetons = [], n = src.length;
+    jetons.comm = {}; // commentaires, par ligne
     function err(code, msg, conseil, d) { return new ErreurCs(code, msg, l, (d === undefined ? i : d) - debutLigne + 1, i - debutLigne + 2, conseil); }
     function echappement() { // i est sur la barre oblique inverse
       var c = src[i + 1];
@@ -96,12 +111,12 @@
       var c = src[i], d = i;
       if (c === "\n") { i++; l++; debutLigne = i; continue; }
       if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
-      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; jetons.comm[l] = src.slice(d, i).replace(/^\/+/, "").trim(); continue; }
       if (c === "/" && src[i + 1] === "*") {
         var lc = l, cc = i - debutLigne + 1; i += 2;
         while (i < n && !(src[i] === "*" && src[i + 1] === "/")) { if (src[i] === "\n") { l++; debutLigne = i + 1; } i++; }
         if (i >= n) throw new ErreurCs("CS1035", "Fin de fichier trouvée, '*/' attendu", lc, cc, cc + 2, "Un commentaire /* … doit se terminer par */.");
-        i += 2; continue;
+        i += 2; src.slice(d + 2, i - 2).split("\n").forEach(function (t, k) { jetons.comm[lc + k] = t.replace(/^[\s*]+/, "").trim(); }); continue;
       }
       if (c === "#" && /^\s*$/.test(src.slice(Math.max(0, debutLigne), i))) { while (i < n && src[i] !== "\n") i++; continue; } // #region…
       if (/[“”„«»‘’]/.test(c)) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "Utilise les guillemets droits du clavier : \" pour un texte, ' pour un seul caractère.", d); }
@@ -1089,6 +1104,12 @@
       if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
       return null;
     },
+    /** Une fonction locale static ne voit ni les variables ni les fonctions non static de ce qui l'entoure. */
+    horsStatic: function (nom, prof, j, quoi) {
+      for (var c = this.ctx, i = 0; i < prof; c = c.parent, i++) if (c.meth && c.meth.stat)
+        return this.err("CS8421", "Une fonction locale statique ne peut pas contenir de référence à '" + nom + "'", j, quoi === "m" ? "Ajoute static devant " + nom + " aussi." : "« " + nom + " » n'appartient pas à " + c.meth.nom + " : donne-lui sa valeur en paramètre.");
+      return null;
+    },
     methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
       if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
@@ -1454,6 +1475,7 @@
       if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
       var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
       if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
+      if (prof > 0) { var hs = this.horsStatic(nom, prof, e.j, "v"); if (hs) return hs; }
       if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
       if (prof === 0) {
         if (!this.fl.mort && !this.fl.s.has(v.id)) {
@@ -1548,6 +1570,7 @@
         var v = r.v, c = v.case, prof = r.prof;
         if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
         if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
+        if (prof > 0) { var hs = this.horsStatic(e.nom, prof, e.j, "v"); if (hs) return hs; }
         if (lit || (prof === -1 && !v.stat)) { var lu = this.exNom(e); if (lu.t === "erreur") return lu; }
         v.assigne = true; if (prof === 0) this.fl.s.add(v.id);
         if (prof === -1) return { t: v.t, ecrire: function (fr, x) { m.champs[c] = x; }, modifier: function (fr, g, avant) { var a = m.champs[c], n = g(a); m.champs[c] = n; return avant ? n : a; } };
@@ -1742,6 +1765,7 @@
       while (f.k === "paren") f = f.e;
       if (f.k === "nom") {
         nom = f.nom; var loc = this.methodesDe(nom); args = this.lireArgs(e.args);
+        if (loc && loc.prof > 0 && !loc.l[0].stat) { var hs = this.horsStatic(nom, loc.prof, f.j, "m"); if (hs) return hs; }
         if (loc) return this.appelUtilisateur(loc.l, args, e, loc.prof);
         if (this.chercher(nom)) return this.err("CS0149", "Nom de méthode attendu : '" + nom + "' est une variable", f.j, "Pour lire une case, utilise des crochets : " + nom + "[0].");
         var p = proche(nom, this.noms("m"));
@@ -2641,7 +2665,7 @@
         arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
       }
       if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
-      c.programme(arbre); this.compte = c.compte;
+      c.programme(arbre); this.compte = c.compte; commentees(String(code), c.toutesMethodes, this.compte);
       this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
     } catch (e) { if (!(e instanceof ErreurCs)) throw e; this.erreurs = [e]; }
     if (this.erreurs.length) this.erreur = this.erreurs[0];

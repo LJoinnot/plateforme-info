@@ -1,0 +1,68 @@
+{
+ "titre": "Qui voit quoi ? La portée",
+ "sections": [
+  {
+   "titre": "Une variable a une zone de vie",
+   "html": "<p>La <strong>portée</strong> d'une variable, c'est la partie du programme où elle existe. La règle tient en une phrase : une variable vit <strong>de sa déclaration jusqu'à l'accolade } qui ferme son bloc</strong>.</p><pre class=\"code-lecon\"><code>int energie = 40;\nif (energie &lt; 50)\n{\n    string message = \"Recharge\";      // message naît ici\n    Console.WriteLine(message);\n}                                     // … et disparaît ici\nConsole.WriteLine(energie);           // correct\nConsole.WriteLine(message);           // CS0103 : message n'existe plus</code></pre><p>Le bloc intérieur voit ce qui l'entoure. L'inverse est faux : de l'extérieur, on ne voit pas dans le bloc.</p>"
+  },
+  {
+   "titre": "Trois zones à connaître",
+   "html": "<table><tr><th>Déclarée…</th><th>Elle existe…</th></tr><tr><td>dans un bloc <code>{ }</code> (if, while…)</td><td>jusqu'à la fin de ce bloc</td></tr><tr><td>dans l'en-tête d'un <code>for</code></td><td>pendant la boucle seulement</td></tr><tr><td>dans une méthode, ou comme paramètre</td><td>dans cette méthode seulement</td></tr></table><p>Pour garder une valeur après le bloc, on déclare la variable <strong>avant</strong>.</p>"
+  },
+  {
+   "titre": "Le compteur remis à zéro",
+   "html": "<pre class=\"code-lecon\"><code>for (int i = 0; i &lt; 3; i++)\n{\n    int total = 0;       // un total tout neuf à chaque tour !\n    total += 10;\n}</code></pre><p>À chaque tour, le bloc recommence : <code>total</code> est recréé, puis perdu. Un accumulateur se déclare <strong>avant</strong> la boucle. Si tu le déclares dedans et l'affiches après, le compilateur t'arrête ; si tu l'affiches dedans, il ne dit rien et le résultat est faux.</p>"
+  },
+  {
+   "titre": "Les méthodes sont étanches",
+   "html": "<pre class=\"code-lecon\"><code>static int Double(int n)\n{\n    int r = n * 2;       // r et n : seulement ici\n    return r;\n}\n\nint r = 5;               // un autre r, sans aucun lien\nint d = Double(r);\nConsole.WriteLine(r);    // toujours 5</code></pre><p>Deux méthodes peuvent utiliser le même nom : ce sont deux variables différentes. Une information <strong>entre</strong> par un paramètre et <strong>sort</strong> par <code>return</code>. Une méthode <code>static</code> qui essaie de lire une variable du programme principal est refusée : <strong>CS8421</strong>.</p>"
+  },
+  {
+   "titre": "Une variable pour toute la classe",
+   "html": "<pre class=\"code-lecon\"><code>class Program\n{\n    static int vies = 3;            // visible dans toutes les méthodes\n\n    static void Perdre() { vies--; }\n\n    static void Main()\n    {\n        Perdre();\n        Console.WriteLine(vies);    // 2\n    }\n}</code></pre><p>Déclarée dans la classe, à côté des méthodes, une variable <code>static</code> est <strong>partagée</strong> (on dit aussi : globale). C'est tentant, mais n'importe quelle méthode peut la changer, et une erreur devient difficile à retrouver. Préfère les paramètres et <code>return</code>.</p>"
+  },
+  {
+   "titre": "Les messages du compilateur",
+   "html": "<table><tr><th>Code</th><th>Ce que tu as fait</th><th>Que faire ?</th></tr><tr><td>CS0103</td><td>utilisé un nom hors de sa portée</td><td>déclarer avant le bloc</td></tr><tr><td>CS0128</td><td>déclaré deux fois dans le même bloc</td><td>enlever le type la 2e fois</td></tr><tr><td>CS0136</td><td>redéclaré dans un bloc intérieur</td><td>changer de nom, ou enlever le type</td></tr><tr><td>CS0165</td><td>lu une variable sans valeur</td><td>lui donner une valeur au départ</td></tr><tr><td>CS8421</td><td>lu une variable du programme dans une méthode static</td><td>la passer en paramètre</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Un total qui disparaît",
+  "langage": "csharp",
+  "depart": "for (int i = 1; i <= 3; i++)\n{\n    int total = 0;\n    total += i * 10;\n}\nConsole.WriteLine($\"Total : {total}\");\n",
+  "etapes": [
+   {
+    "texte": "On veut additionner 10, 20 et 30. Le total est déclaré DANS la boucle.",
+    "pause": 3600
+   },
+   {
+    "texte": "▶ Exécuter : CS0103. Après l'accolade }, total n'existe plus.",
+    "action": "executer",
+    "pause": 4600
+   },
+   {
+    "texte": "Mauvaise idée : afficher dans la boucle. Ça compile, mais…",
+    "action": "code",
+    "valeur": "for (int i = 1; i <= 3; i++)\n{\n    int total = 0;\n    total += i * 10;\n    Console.WriteLine($\"Total : {total}\");\n}\n",
+    "pause": 3200
+   },
+   {
+    "texte": "… 10, 20, 30 : total repart de zéro à chaque tour. Rien n'est additionné.",
+    "action": "executer",
+    "pause": 4600
+   },
+   {
+    "texte": "La bonne place : AVANT la boucle. Il vit alors plus longtemps qu'elle.",
+    "action": "code",
+    "valeur": "int total = 0;\nfor (int i = 1; i <= 3; i++)\n{\n    total += i * 10;\n}\nConsole.WriteLine($\"Total : {total}\");\n",
+    "pause": 3800
+   },
+   {
+    "texte": "Total : 60. Une seule ligne a changé de place.",
+    "action": "executer",
+    "pause": 4200
+   }
+  ]
+ }
+}
