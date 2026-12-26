@@ -186,6 +186,15 @@ test("commentaire placé sur une méthode", () => {
   assert.strictEqual(n("// Écris ton programme ici\n" + f), 0); assert.strictEqual(n("// ma fonction\n" + f), 0); assert.strictEqual(n("// int a = F(3) + F(4);\n" + f), 0);
   assert.strictEqual(n("int z = 1; // une variable qui ne sert pas\n" + f + " Console.WriteLine(z);"), 0); assert.strictEqual(n('string u = "// pas un vrai commentaire du tout";\n' + f + " Console.Write(u);"), 0);
 });
+test("entraînements : le programme de départ, laissé tel quel, ne rapporte aucun point", () => {
+  const fs = require("fs"), path = require("path"), dossier = path.join(__dirname, "../modules/programmation/contenu/csharp"), avant = global.AstroCsharp; global.AstroCsharp = Cs;
+  const E = require("../modules/theorie/js/moteur/theorie-engine.js"), gratuits = []; let nb = 0;
+  for (const f of fs.readdirSync(dossier).filter((x) => /-e\d+\.json$/.test(x))) for (const t of JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8")).taches) {
+    if (t.type !== "programme") continue;
+    nb++; if (E.gradeTask(t, { code: t.depart || "" }).score) gratuits.push(f + "/" + t.id);
+  }
+  global.AstroCsharp = avant; assert.ok(nb > 50); assert.deepStrictEqual(gratuits, []);
+});
 test("compatible avec Apps Script : pas de champ de classe, de ?. ni de littéral 10n", () => {
   const s = require("fs").readFileSync(require.resolve("../modules/programmation/js/moteur/astro-csharp.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.ok(!/\?\.[a-zA-Z(\[]/.test(s.replace(/"[^"]*"/g, '""')) && !/[^\w"]\d+n\b/.test(s.replace(/"[^"]*"/g, '""')));

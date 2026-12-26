@@ -36573,7 +36573,8 @@ var THEORIE_ENTRAINEMENTS = {
        "entrees": [
         "nord"
        ]
-      }
+      },
+      "garde": true
      },
      {
       "type": "sortie",
@@ -36631,7 +36632,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 5,
+    "points": 4,
     "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
    },
    {
@@ -40951,7 +40952,8 @@ var THEORIE_ENTRAINEMENTS = {
        "Soir : 50 %",
        "Nuit : 25 %"
       ],
-      "exact": true
+      "exact": true,
+      "garde": true
      },
      {
       "type": "fonction",
@@ -40994,7 +40996,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 2,
+    "points": 1,
     "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
    }
   ]

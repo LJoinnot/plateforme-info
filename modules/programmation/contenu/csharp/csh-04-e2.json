@@ -19,7 +19,8 @@
       "entrees": [
        "nord"
       ]
-     }
+     },
+     "garde": true
     },
     {
      "type": "sortie",
@@ -77,7 +78,7 @@
      "garde": true
     }
    ],
-   "points": 5,
+   "points": 4,
    "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n",
    "astuce": "Deux case l'un sous l'autre partagent le même code."
   },

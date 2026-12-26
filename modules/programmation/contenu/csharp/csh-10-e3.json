@@ -316,7 +316,8 @@
       "Soir : 50 %",
       "Nuit : 25 %"
      ],
-     "exact": true
+     "exact": true,
+     "garde": true
     },
     {
      "type": "fonction",
@@ -359,7 +360,7 @@
      "garde": true
     }
    ],
-   "points": 2,
+   "points": 1,
    "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n",
    "astuce": "prises * 100 / total : multiplier d'abord, à cause de la division entière."
   }
