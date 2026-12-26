@@ -303,3 +303,30 @@ export function blocActivite(t, n, opts = {}) {
 // Galaxie des 4e, compléments du référentiel (unités 4, 5 et 8) : types d'activité ajoutés ici, à part des deux listes ci-dessus
 Object.assign(TYPES, { systeme: activiteSysteme, logigramme: activiteLogigramme, projet: activiteProjet });
 Object.assign(CSS_TYPES, { systeme: "modules/securite/css/systeme.css", logigramme: "modules/programmation/css/logigramme.css", projet: "modules/programmation/css/projet.css" });
+
+// Planète Projet des 5e (unité 9) : canevas du cahier des charges, tableau d'équipe avec Gantt, contrôle d'un produit, chantier à conduire
+// Fabriques chargées à la demande : ces fichiers importent eux-mêmes ce module (melanger), et la plupart des exercices ne s'en servent pas.
+for (const [type, fichier, nom] of [["canevas", "canevas", "activiteCanevas"], ["espace", "espace", "activiteEspace"], ["recette", "recette", "activiteRecette"], ["chantier", "chantier", "activiteChantier"]]) {
+  CSS_TYPES[type] = "modules/projet/css/projet5.css";
+  TYPES[type] = (t, opts) => {
+    const hote = el("div", {});
+    let vrai = null, attente = {};
+    const api = {
+      noeud: hote,
+      monter: async () => {
+        await chargerCss(CSS_TYPES[type]);
+        const m = await import(`../../projet/js/${fichier}.js`);
+        vrai = m[nom](t, opts); hote.replaceChildren(vrai.noeud);
+        if (attente.valeur !== undefined) vrai.restaurer(attente.valeur);
+        if (attente.verrou) vrai.verrouiller(true);
+        if (attente.record) api.atelier.montrerRecord(attente.record);
+      },
+      valeur: () => (vrai ? vrai.valeur() : attente.valeur === undefined ? null : attente.valeur),
+      restaurer: (v) => { if (vrai) vrai.restaurer(v); else attente.valeur = v; },
+      verrouiller: (oui) => { if (vrai) vrai.verrouiller(oui); else attente.verrou = oui; },
+      detruire: () => { if (vrai && vrai.detruire) vrai.detruire(); },
+      atelier: { montrerRecord: (m) => { if (!vrai) attente.record = m; else if (vrai.atelier) vrai.atelier.montrerRecord(m); } },
+    };
+    return api;
+  };
+}

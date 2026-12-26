@@ -40693,5 +40693,3318 @@ var THEORIE_ENTRAINEMENTS = {
     "points": 5
    }
   ]
+ },
+ "prj-01-e1": {
+  "titre": "Dans quelle phase sommes-nous ?",
+  "module": "prj-01",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Refaire l'exercice 4 pour s'entraîner",
+     "Créer un site pour le club de robotique avant le tournoi de mai",
+     "Relever ses messages tous les matins",
+     "Mettre à jour l'antivirus chaque semaine"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "1. Préparer",
+     "2. Développer",
+     "3. Clôturer"
+    ],
+    "elements": [
+     "Écrire le cahier des charges",
+     "Programmer le formulaire d'inscription",
+     "Présenter le site au club",
+     "Répartir les tâches",
+     "Noter l'état d'avancement",
+     "Discuter de ce qui a fonctionné",
+     "Tester le menu dès qu'il est prêt",
+     "Demander au club ce dont il a besoin"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "points": 4
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Réaliser et tester les pages",
+     "Comprendre le besoin du club",
+     "Faire le bilan",
+     "Établir le planning",
+     "Contrôler le site avec le cahier des charges",
+     "Écrire le cahier des charges"
+    ],
+    "ordre": [
+     1,
+     5,
+     3,
+     0,
+     4,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "À choisir les membres de l'équipe",
+     "À rien, il est terminé depuis longtemps",
+     "À vérifier que le produit fait ce qui était prévu",
+     "À noter les absences"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "La programmer sans rien dire",
+     "Recommencer tout le projet",
+     "Supprimer le planning",
+     "En discuter ensemble, vérifier les délais, puis noter la décision dans le cahier des charges"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-01-e2": {
+  "titre": "Reconnaître les composantes",
+  "module": "prj-01",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Contexte",
+     "Objectif final",
+     "Public cible",
+     "Délais",
+     "Limites",
+     "Ressources humaines"
+    ],
+    "droite": [
+     "Pourquoi ce projet ?",
+     "Quel produit sera livré ?",
+     "Pour qui ?",
+     "Pour quand ?",
+     "Que ne fera-t-on pas ?",
+     "Qui travaille, avec quels atouts ?"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "points": 3
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Objectifs",
+     "Cadre",
+     "Ressources"
+    ],
+    "elements": [
+     "Objectif final",
+     "Public cible",
+     "Ressources documentaires",
+     "Délais",
+     "Objectifs opérationnels",
+     "Ressources matérielles",
+     "Limites",
+     "Ressources humaines"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     1,
+     0,
+     2,
+     1,
+     2
+    ],
+    "points": 4
+   },
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "le site du club de robotique",
+    "rubriques": [
+     {
+      "id": "contexte",
+      "nom": "Contexte",
+      "icone": "🌍",
+      "aide": "pourquoi ce projet ?"
+     },
+     {
+      "id": "final",
+      "nom": "Objectif final",
+      "icone": "🎯",
+      "aide": "le produit terminé"
+     },
+     {
+      "id": "public",
+      "nom": "Public cible",
+      "icone": "👥",
+      "aide": "pour qui ?"
+     },
+     {
+      "id": "delais",
+      "nom": "Délais",
+      "icone": "⏳",
+      "aide": "pour quand ?"
+     },
+     {
+      "id": "humaines",
+      "nom": "Ressources humaines",
+      "icone": "🧑‍🚀",
+      "aide": "qui, avec quels atouts ?"
+     },
+     {
+      "id": "materielles",
+      "nom": "Ressources matérielles",
+      "icone": "🖥️",
+      "aide": "matériel et logiciels"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "Le club reçoit chaque semaine les mêmes questions sur les horaires"
+     },
+     {
+      "id": "f2",
+      "texte": "Un site de cinq pages avec horaires, photos et inscription"
+     },
+     {
+      "id": "f3",
+      "texte": "Les élèves de 1re et 2e année et leurs parents"
+     },
+     {
+      "id": "f4",
+      "texte": "En ligne avant le tournoi du 12 mai"
+     },
+     {
+      "id": "f5",
+      "texte": "Inès dessine, Noé programme, Zoé rédige"
+     },
+     {
+      "id": "f6",
+      "texte": "Deux ordinateurs de la salle 204 et un appareil photo"
+     },
+     {
+      "id": "f7",
+      "texte": "Il faudra que ce soit bien"
+     }
+    ],
+    "solution": {
+     "f1": "contexte",
+     "f2": "final",
+     "f3": "public",
+     "f4": "delais",
+     "f5": "humaines",
+     "f6": "materielles",
+     "f7": ""
+    },
+    "points": 4
+   }
+  ]
+ },
+ "prj-01-e3": {
+  "titre": "Ton premier chantier",
+  "module": "prj-01",
+  "taches": [
+   {
+    "id": "g1",
+    "type": "chantier",
+    "nomProjet": "la page d'accueil du club",
+    "membres": [
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme",
+       "rédaction"
+      ]
+     },
+     {
+      "id": "noe",
+      "nom": "Noé",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "t",
+      "nom": "Rédiger les textes",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "l",
+      "nom": "Dessiner le logo",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "p",
+      "nom": "Programmer la page",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "t"
+      ]
+     }
+    ],
+    "seances": 9,
+    "evenements": [],
+    "points": 5,
+    "medailles": {
+     "or": 5,
+     "argent": 6
+    },
+    "solution": {
+     "tours": [
+      {
+       "ines": "t",
+       "noe": "l"
+      },
+      {
+       "ines": "l",
+       "noe": "t"
+      },
+      {
+       "ines": "l",
+       "noe": "p"
+      },
+      {
+       "ines": "p",
+       "noe": "p"
+      },
+      {
+       "ines": "p"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un regard neuf voit des défauts que l'auteur ne remarque plus",
+     "Pour que l'auteur puisse partir plus tôt",
+     "Parce que l'auteur n'a pas le droit d'ouvrir son fichier",
+     "Pour faire durer le projet"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Elle ne sera jamais terminée",
+     "Elle prend plus de temps",
+     "Elle n'a pas besoin de test",
+     "Elle disparaît du cahier des charges"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-02-e1": {
+  "titre": "Pourquoi ? Quoi ?",
+  "module": "prj-02",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Nous allons programmer une application en C#.",
+     "Le projet sera noté sur 20.",
+     "L'application affichera l'étagère d'un livre.",
+     "Chaque semaine, une dizaine d'élèves ne trouvent pas un livre pourtant présent ; la bibliothécaire passe deux heures à chercher à leur place."
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Une application qui permet aux élèves de savoir sur quelle étagère se trouve un livre",
+     "Travailler sérieusement pendant dix séances",
+     "Utiliser un tableau à deux dimensions",
+     "Rendre la bibliothèque meilleure"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Contexte",
+     "Objectif final",
+     "Choix technique"
+    ],
+    "elements": [
+     "La bibliothécaire perd deux heures par semaine",
+     "Une application de recherche de livres pour les élèves",
+     "Stocker les titres dans un tableau",
+     "Les étagères ont été réorganisées en septembre",
+     "Écrire une méthode Chercher()"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "C'est trop facile",
+     "Ce n'est pas un produit que quelqu'un pourra utiliser",
+     "C'est interdit par le règlement",
+     "C'est une ressource matérielle"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-02-e2": {
+  "titre": "La chasse aux objectifs flous",
+  "module": "prj-02",
+  "taches": [
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "la borne de la cantine",
+    "rubriques": [
+     {
+      "id": "operationnels",
+      "nom": "Objectifs opérationnels",
+      "icone": "🪜",
+      "aide": "les étapes vérifiables"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "Le total affiché est égal à la somme des prix"
+     },
+     {
+      "id": "f2",
+      "texte": "La borne est agréable"
+     },
+     {
+      "id": "f3",
+      "texte": "Une commande vide est refusée avec un message"
+     },
+     {
+      "id": "f4",
+      "texte": "L'élève commande en moins de deux minutes"
+     },
+     {
+      "id": "f5",
+      "texte": "Le programme est bien écrit"
+     },
+     {
+      "id": "f6",
+      "texte": "Chaque commande reçoit un numéro de ticket différent"
+     },
+     {
+      "id": "f7",
+      "texte": "Tout le monde sera content"
+     }
+    ],
+    "solution": {
+     "f1": "operationnels",
+     "f2": "",
+     "f3": "operationnels",
+     "f4": "operationnels",
+     "f5": "",
+     "f6": "operationnels",
+     "f7": ""
+    },
+    "points": 4
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "« Le site est lisible »",
+     "« Le menu fonctionne »",
+     "« Le quiz est assez long »",
+     "« Le chargement est rapide »"
+    ],
+    "droite": [
+     "Le texte a une taille d'au moins 16 pixels sur toutes les pages",
+     "Chaque lien du menu ouvre la page qui porte son nom",
+     "Le quiz contient 30 questions",
+     "La page s'affiche en moins de 3 secondes"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 4
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il est trop facile",
+     "Il ne parle pas du public",
+     "Il mélange plusieurs résultats : il faut en faire trois objectifs",
+     "Il n'a aucun défaut"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Le meilleur score reste affiché après une partie",
+     "Le code est moderne",
+     "Le joueur perd une vie quand le surveillant le touche",
+     "Le personnage est sympathique"
+    ],
+    "bonnes": [
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-02-e3": {
+  "titre": "Du but aux étapes",
+  "module": "prj-02",
+  "taches": [
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "Quiz des sciences",
+    "rubriques": [
+     {
+      "id": "contexte",
+      "nom": "Contexte",
+      "icone": "🌍",
+      "aide": "pourquoi ce projet ?"
+     },
+     {
+      "id": "final",
+      "nom": "Objectif final",
+      "icone": "🎯",
+      "aide": "le produit terminé"
+     },
+     {
+      "id": "operationnels",
+      "nom": "Objectifs opérationnels",
+      "icone": "🪜",
+      "aide": "les étapes vérifiables"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "Un quiz qui aide les élèves de 2e à réviser les sciences"
+     },
+     {
+      "id": "f2",
+      "texte": "Le score s'affiche après chaque réponse"
+     },
+     {
+      "id": "f3",
+      "texte": "Deux élèves sur trois disent réviser sans savoir s'ils ont compris"
+     },
+     {
+      "id": "f4",
+      "texte": "Une mauvaise réponse affiche la correction"
+     },
+     {
+      "id": "f5",
+      "texte": "Les professeurs de sciences demandent un outil utilisable à la maison"
+     },
+     {
+      "id": "f6",
+      "texte": "Les 30 questions sont tirées dans un ordre différent à chaque partie"
+     },
+     {
+      "id": "f7",
+      "texte": "On aimerait avoir une bonne note"
+     }
+    ],
+    "solution": {
+     "f1": "final",
+     "f2": "operationnels",
+     "f3": "contexte",
+     "f4": "operationnels",
+     "f5": "contexte",
+     "f6": "operationnels",
+     "f7": ""
+    },
+    "points": 4
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le logo de l'équipe est en couleurs",
+     "L'application démarre avec une musique",
+     "Le nom des programmeurs apparaît à la fin",
+     "La recherche d'un titre présent affiche son étagère"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "La recherche ignore les majuscules et les minuscules",
+     "Les élèves perdent du temps à chercher leurs livres",
+     "Vérifier que « astérix » et « ASTÉRIX » donnent la même étagère",
+     "Une application qui indique l'étagère d'un livre"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-03-e1": {
+  "titre": "Poser le cadre",
+  "module": "prj-03",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Public cible",
+     "Limites",
+     "Délais"
+    ],
+    "elements": [
+     "Les élèves de 1re année",
+     "Pas de version en anglais",
+     "Prêt pour le 27 mars",
+     "Les parents, souvent sur téléphone",
+     "Budget de 0 €",
+     "Huit séances et deux de marge"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Enfants qui apprennent à lire",
+     "Personnes qui voient mal",
+     "Professeurs pressés",
+     "Joueurs débutants"
+    ],
+    "droite": [
+     "Consignes dites à voix haute et grandes images",
+     "Fort contraste et textes agrandissables",
+     "Le résultat utile dès le premier écran",
+     "Un niveau d'essai sans surveillant"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 4
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1,
+    "unite": "séances"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 8,
+    "tolerance": 0,
+    "points": 1,
+    "unite": "séances"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "D'accord, on supprime les tests pour gagner du temps",
+     "D'accord, sans changer le planning",
+     "C'est hors des limites fixées : on note l'idée pour une prochaine version",
+     "On arrête le projet"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-03-e2": {
+  "titre": "Ai-je le droit ?",
+  "module": "prj-03",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, tel quel",
+     "Oui, en citant l'auteur",
+     "Non, sans autorisation"
+    ],
+    "elements": [
+     "Un dessin que tu as fait",
+     "Une image CC BY",
+     "La musique d'un film récent",
+     "Un tableau peint en 1650",
+     "Une icône CC BY-SA",
+     "La photo d'un magazine"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "BY",
+     "NC",
+     "ND",
+     "SA"
+    ],
+    "droite": [
+     "Citer l'auteur",
+     "Pas d'utilisation commerciale",
+     "Pas de modification",
+     "Partager sous la même licence"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Oui, si tu cites l'auteur",
+     "Oui, si le jeu est gratuit",
+     "Oui, sans condition",
+     "Non : ND interdit de diffuser une version modifiée"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "« Couloir », M. Dubois, licence CC BY 4.0, avec l'adresse de la page",
+     "Image trouvée sur Internet",
+     "Merci au moteur de recherche",
+     "Photo : couloir.png"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "Rien, puisque tu as pris la photo",
+     "Son accord, et celui de ses parents s'il est trop jeune",
+     "Changer la couleur de ses cheveux",
+     "Attendre la fin du projet"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q4",
+    "type": "qcm",
+    "choix": [
+     "Poser sa boisson loin du clavier",
+     "Faire une pause pour les yeux toutes les 20 minutes",
+     "Copier le projet à un second endroit après chaque séance",
+     "Garder une seule version nommée « final »"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-03-e3": {
+  "titre": "Faire l'inventaire",
+  "module": "prj-03",
+  "taches": [
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "Panique à la cantine",
+    "rubriques": [
+     {
+      "id": "public",
+      "nom": "Public cible",
+      "icone": "👥",
+      "aide": "pour qui ?"
+     },
+     {
+      "id": "limites",
+      "nom": "Limites",
+      "icone": "🚧",
+      "aide": "ce qu'on ne fera pas"
+     },
+     {
+      "id": "delais",
+      "nom": "Délais",
+      "icone": "⏳",
+      "aide": "pour quand ?"
+     },
+     {
+      "id": "documentaires",
+      "nom": "Ressources documentaires",
+      "icone": "📚",
+      "aide": "cours, aides, médias"
+     },
+     {
+      "id": "humaines",
+      "nom": "Ressources humaines",
+      "icone": "🧑‍🚀",
+      "aide": "qui, avec quels atouts ?"
+     },
+     {
+      "id": "materielles",
+      "nom": "Ressources matérielles",
+      "icone": "🖥️",
+      "aide": "matériel et logiciels"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "Enfants de 10 à 12 ans en visite"
+     },
+     {
+      "id": "f2",
+      "texte": "Pas de mode à deux joueurs"
+     },
+     {
+      "id": "f3",
+      "texte": "Dix séances jusqu'aux portes ouvertes"
+     },
+     {
+      "id": "f4",
+      "texte": "Sami programme, Jade dessine, Tom compose les sons"
+     },
+     {
+      "id": "f5",
+      "texte": "Documentation du moteur de jeu et cours de C#"
+     },
+     {
+      "id": "f6",
+      "texte": "Trois ordinateurs avec le moteur de jeu installé"
+     },
+     {
+      "id": "f7",
+      "texte": "La chanson d'un groupe connu, sans autorisation"
+     },
+     {
+      "id": "f8",
+      "texte": "Un micro prêté par l'école"
+     },
+     {
+      "id": "f9",
+      "texte": "Sons de couverts sous licence libre"
+     },
+     {
+      "id": "f10",
+      "texte": "N'importe qui"
+     }
+    ],
+    "solution": {
+     "f1": "public",
+     "f2": "limites",
+     "f3": "delais",
+     "f4": "humaines",
+     "f5": "documentaires",
+     "f6": "materielles",
+     "f7": "",
+     "f8": "materielles",
+     "f9": "documentaires",
+     "f10": ""
+    },
+    "points": 5
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le jour de la présentation",
+     "Quand la première tâche est terminée",
+     "Pendant la préparation, avant de planifier les tâches",
+     "Ce n'est pas nécessaire"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-04-e1": {
+  "titre": "Le canevas complet",
+  "module": "prj-04",
+  "taches": [
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "la borne de la cantine",
+    "rubriques": [
+     {
+      "id": "contexte",
+      "nom": "Contexte",
+      "icone": "🌍",
+      "aide": "pourquoi ce projet ?"
+     },
+     {
+      "id": "final",
+      "nom": "Objectif final",
+      "icone": "🎯",
+      "aide": "le produit terminé"
+     },
+     {
+      "id": "operationnels",
+      "nom": "Objectifs opérationnels",
+      "icone": "🪜",
+      "aide": "les étapes vérifiables"
+     },
+     {
+      "id": "public",
+      "nom": "Public cible",
+      "icone": "👥",
+      "aide": "pour qui ?"
+     },
+     {
+      "id": "limites",
+      "nom": "Limites",
+      "icone": "🚧",
+      "aide": "ce qu'on ne fera pas"
+     },
+     {
+      "id": "delais",
+      "nom": "Délais",
+      "icone": "⏳",
+      "aide": "pour quand ?"
+     },
+     {
+      "id": "documentaires",
+      "nom": "Ressources documentaires",
+      "icone": "📚",
+      "aide": "cours, aides, médias"
+     },
+     {
+      "id": "humaines",
+      "nom": "Ressources humaines",
+      "icone": "🧑‍🚀",
+      "aide": "qui, avec quels atouts ?"
+     },
+     {
+      "id": "materielles",
+      "nom": "Ressources matérielles",
+      "icone": "🖥️",
+      "aide": "matériel et logiciels"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "La file dure vingt minutes chaque midi"
+     },
+     {
+      "id": "f2",
+      "texte": "Une borne qui permet de commander un repas et de recevoir un ticket"
+     },
+     {
+      "id": "f3",
+      "texte": "Une commande vide est refusée"
+     },
+     {
+      "id": "f4",
+      "texte": "Le total tient compte de la remise de 10 % dès 10 €"
+     },
+     {
+      "id": "f5",
+      "texte": "Les élèves et le personnel de l'école"
+     },
+     {
+      "id": "f6",
+      "texte": "Pas de paiement en ligne"
+     },
+     {
+      "id": "f7",
+      "texte": "Fonctionnelle avant les congés d'hiver"
+     },
+     {
+      "id": "f8",
+      "texte": "Liste des plats et des prix fournie par la cantine"
+     },
+     {
+      "id": "f9",
+      "texte": "Zoé programme, Noé teste, le cuisinier répond aux questions"
+     },
+     {
+      "id": "f10",
+      "texte": "Un écran tactile prêté par l'école"
+     },
+     {
+      "id": "f11",
+      "texte": "Une borne vraiment géniale"
+     },
+     {
+      "id": "f12",
+      "texte": "Le logo d'une chaîne de restaurants, copié sans demander"
+     }
+    ],
+    "solution": {
+     "f1": "contexte",
+     "f2": "final",
+     "f3": "operationnels",
+     "f4": "operationnels",
+     "f5": "public",
+     "f6": "limites",
+     "f7": "delais",
+     "f8": "documentaires",
+     "f9": "humaines",
+     "f10": "materielles",
+     "f11": "",
+     "f12": ""
+    },
+    "points": 8
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle cherche l'information qui manque avant de commencer",
+     "Elle supprime la rubrique",
+     "Elle écrit « rien » et passe à la suite",
+     "Elle attend la clôture"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-04-e2": {
+  "titre": "L'inspecteur des cahiers",
+  "module": "prj-04",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Public : enfants de 6 ans. Objectif : lire dix pages de règles.",
+     "Délai : trois séances. Objectif : huit niveaux.",
+     "Limite : ordinateurs seulement. Public : parents sur téléphone.",
+     "Objectif : une bande-son. Ressources humaines : personne ne sait en faire."
+    ],
+    "droite": [
+     "Expliquer les règles par une courte animation",
+     "Se limiter à un niveau réussi",
+     "Rendre les pages lisibles sur petit écran",
+     "Utiliser des musiques sous licence libre"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 4
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le mot « adolescents » est interdit",
+     "« Agréable » ne se vérifie pas : il faut décrire un essai",
+     "Il manque une photo",
+     "Tout est parfait"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À corriger avant de commencer",
+     "Sans gravité"
+    ],
+    "elements": [
+     "Aucun délai n'est indiqué",
+     "Le titre est écrit en bleu",
+     "Deux objectifs se contredisent",
+     "Personne n'est inscrit en ressources humaines",
+     "Les rubriques sont écrites à la main"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Tous les membres de l'équipe",
+     "La personne qui demande le projet",
+     "Les concurrents",
+     "Les futurs employeurs"
+    ],
+    "bonnes": [
+     0,
+     1
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-04-e3": {
+  "titre": "Prépare ton propre projet",
+  "module": "prj-04",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Convient",
+     "À revoir"
+    ],
+    "elements": [
+     "Un jeu dans l'école, avec un niveau et un score",
+     "Un système d'exploitation complet",
+     "Un site Web pour le club photo",
+     "Un exposé oral sur les volcans, sans rien réaliser",
+     "Une application qui gère les prêts de la bibliothèque",
+     "Un robot humanoïde qui marche et parle"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Relire pour chercher les contradictions",
+     "Écarter ce qui est vague, interdit ou hors sujet",
+     "Faire accepter le cahier",
+     "Lister toutes les idées",
+     "Compléter les rubriques vides",
+     "Ranger le reste dans les rubriques"
+    ],
+    "ordre": [
+     3,
+     1,
+     5,
+     4,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Prendre la plus compliquée",
+     "Faire les deux à moitié",
+     "Comparer le besoin, la durée et les ressources de chacune",
+     "Laisser décider la personne qui parle le plus fort"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Dans l'album",
+     "Dans le sommatif",
+     "Dans la boutique",
+     "Dans « Mon projet d'équipe »"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-05-e1": {
+  "titre": "Qui fait quoi ?",
+  "module": "prj-05",
+  "taches": [
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Faire le jeu",
+     "Le jeu",
+     "Programmer l'ouverture de la porte avec trois clés",
+     "Que tout fonctionne"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Objectif opérationnel",
+     "Tâche"
+    ],
+    "elements": [
+     "Le score augmente de 10 points par clé",
+     "Programmer le calcul du score",
+     "Une partie dure moins de cinq minutes",
+     "Dessiner le décor de la cantine",
+     "Rédiger les règles du jeu"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "espace",
+    "points": 4,
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "programmation",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "plan",
+      "nom": "Dessiner le plan de la cantine",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "perso",
+      "nom": "Programmer le déplacement",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "cles",
+      "nom": "Programmer les clés et la porte",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "perso"
+      ]
+     },
+     {
+      "id": "sons",
+      "nom": "Enregistrer les sons",
+      "duree": 1,
+      "atout": "son"
+     },
+     {
+      "id": "regles",
+      "nom": "Écrire les règles du jeu",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "decor",
+      "nom": "Dessiner le décor",
+      "duree": 2,
+      "atout": "graphisme",
+      "apres": [
+       "plan"
+      ]
+     }
+    ],
+    "seances": 6,
+    "verifs": [
+     {
+      "type": "attribuees",
+      "message": "Chaque tâche doit avoir un responsable."
+     },
+     {
+      "type": "atouts",
+      "message": "Un responsable n'a pas l'atout utile à sa tâche."
+     },
+     {
+      "type": "equilibre",
+      "message": "La charge est mal répartie : plus d'une séance d'écart.",
+      "ecart": 1
+     },
+     {
+      "type": "testeurs",
+      "message": "Chaque tâche doit être testée par quelqu'un d'autre que son responsable."
+     }
+    ],
+    "solution": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "jade",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "cles": {
+       "qui": "sami",
+       "testeur": "tom",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "tom",
+       "seance": null,
+       "etat": "afaire",
+       "rappel": null
+      }
+     },
+     "journal": []
+    },
+    "vues": [
+     "tableau"
+    ],
+    "champs": [
+     "qui",
+     "testeur"
+    ],
+    "nomProjet": "Panique à la cantine"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Elle la garde telle quelle",
+     "Elle la supprime",
+     "Elle la confie à trois responsables",
+     "Elle la découpe en plusieurs tâches plus courtes"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-05-e2": {
+  "titre": "Le planning sans collision",
+  "module": "prj-05",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 4,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "espace",
+    "points": 5,
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "programmation",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "plan",
+      "nom": "Dessiner le plan de la cantine",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "perso",
+      "nom": "Programmer le déplacement",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "cles",
+      "nom": "Programmer les clés et la porte",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "perso"
+      ]
+     },
+     {
+      "id": "sons",
+      "nom": "Enregistrer les sons",
+      "duree": 1,
+      "atout": "son"
+     },
+     {
+      "id": "regles",
+      "nom": "Écrire les règles du jeu",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "decor",
+      "nom": "Dessiner le décor",
+      "duree": 2,
+      "atout": "graphisme",
+      "apres": [
+       "plan"
+      ]
+     }
+    ],
+    "seances": 6,
+    "verifs": [
+     {
+      "type": "planifie",
+      "message": "Chaque tâche doit avoir une séance de départ."
+     },
+     {
+      "type": "ordre",
+      "message": "Une tâche commence avant la fin de celle qu'elle attend."
+     },
+     {
+      "type": "sansChevauchement",
+      "message": "Quelqu'un mène deux tâches pendant la même séance."
+     },
+     {
+      "type": "delai",
+      "message": "Le travail doit être fini à la séance 5.",
+      "max": 5
+     }
+    ],
+    "solution": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "",
+       "seance": 1,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "",
+       "seance": 2,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "cles": {
+       "qui": "tom",
+       "testeur": "",
+       "seance": 4,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "",
+       "seance": 1,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "",
+       "seance": 2,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "",
+       "seance": 2,
+       "etat": "afaire",
+       "rappel": null
+      }
+     },
+     "journal": []
+    },
+    "depart": {
+     "taches": {
+      "plan": {
+       "qui": "jade"
+      },
+      "perso": {
+       "qui": "sami"
+      },
+      "cles": {
+       "qui": "tom"
+      },
+      "sons": {
+       "qui": "tom"
+      },
+      "regles": {
+       "qui": "tom"
+      },
+      "decor": {
+       "qui": "jade"
+      }
+     },
+     "journal": []
+    },
+    "vues": [
+     "gantt"
+    ],
+    "champs": [
+     "seance"
+    ],
+    "jalons": [
+     {
+      "seance": 3,
+      "nom": "plan et déplacement prêts"
+     },
+     {
+      "seance": 6,
+      "nom": "jeu complet"
+     }
+    ],
+    "nomProjet": "Panique à la cantine"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Les clés et la porte sont retardées aussi",
+     "Aucune",
+     "Les sons sont retardés",
+     "Le plan doit être refait"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "À la dernière séance",
+     "Au début, pour avoir le temps de réagir",
+     "Après la présentation",
+     "Nulle part"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-05-e3": {
+  "titre": "Chantier : la course aux portes ouvertes",
+  "module": "prj-05",
+  "taches": [
+   {
+    "id": "g1",
+    "type": "chantier",
+    "nomProjet": "Panique à la cantine",
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "programmation",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "plan",
+      "nom": "Dessiner le plan",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "perso",
+      "nom": "Programmer le déplacement",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "cles",
+      "nom": "Programmer les clés",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "perso"
+      ]
+     },
+     {
+      "id": "sons",
+      "nom": "Enregistrer les sons",
+      "duree": 1,
+      "atout": "son"
+     },
+     {
+      "id": "decor",
+      "nom": "Dessiner le décor",
+      "duree": 2,
+      "atout": "graphisme",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "regles",
+      "nom": "Écrire les règles",
+      "duree": 1,
+      "atout": "rédaction"
+     }
+    ],
+    "seances": 10,
+    "evenements": [
+     {
+      "seance": 4,
+      "type": "absent",
+      "qui": "jade",
+      "texte": "Jade est malade : elle sera absente à cette séance."
+     }
+    ],
+    "points": 6,
+    "medailles": {
+     "or": 6,
+     "argent": 7
+    },
+    "solution": {
+     "tours": [
+      {
+       "sami": "plan",
+       "jade": "plan",
+       "tom": "sons"
+      },
+      {
+       "sami": "sons",
+       "jade": "plan",
+       "tom": "regles"
+      },
+      {
+       "sami": "perso",
+       "jade": "decor",
+       "tom": "perso"
+      },
+      {
+       "sami": "regles",
+       "tom": "perso"
+      },
+      {
+       "sami": "cles",
+       "jade": "decor",
+       "tom": "cles"
+      },
+      {
+       "sami": "decor",
+       "jade": "cles",
+       "tom": "cles"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Attendre son retour sans rien faire",
+     "Supprimer ses tâches",
+     "Réorganiser les tâches de la séance et noter la décision",
+     "Lui reprocher le retard"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-06-e1": {
+  "titre": "Le tableau dit la vérité",
+  "module": "prj-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "espace",
+    "points": 4,
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "programmation",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "plan",
+      "nom": "Dessiner le plan de la cantine",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "perso",
+      "nom": "Programmer le déplacement",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "cles",
+      "nom": "Programmer les clés et la porte",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "perso"
+      ]
+     },
+     {
+      "id": "sons",
+      "nom": "Enregistrer les sons",
+      "duree": 1,
+      "atout": "son"
+     },
+     {
+      "id": "regles",
+      "nom": "Écrire les règles du jeu",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "decor",
+      "nom": "Dessiner le décor",
+      "duree": 2,
+      "atout": "graphisme",
+      "apres": [
+       "plan"
+      ]
+     }
+    ],
+    "seances": 6,
+    "verifs": [
+     {
+      "type": "etat",
+      "message": "Le plan a été testé et validé.",
+      "tache": "plan",
+      "etat": "fait"
+     },
+     {
+      "type": "etat",
+      "message": "Le déplacement est fini mais pas encore validé.",
+      "tache": "perso",
+      "etat": "entest"
+     },
+     {
+      "type": "etat",
+      "message": "Les sons ont été validés.",
+      "tache": "sons",
+      "etat": "fait"
+     },
+     {
+      "type": "etat",
+      "message": "Le décor est en train d'être dessiné.",
+      "tache": "decor",
+      "etat": "encours"
+     },
+     {
+      "type": "etat",
+      "message": "Personne n'a commencé les clés.",
+      "tache": "cles",
+      "etat": "afaire",
+      "garde": true
+     },
+     {
+      "type": "etat",
+      "message": "Personne n'a commencé les règles.",
+      "tache": "regles",
+      "etat": "afaire",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 1,
+       "etat": "fait",
+       "rappel": null
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "tom",
+       "seance": 2,
+       "etat": "entest",
+       "rappel": null
+      },
+      "cles": {
+       "qui": "tom",
+       "testeur": "sami",
+       "seance": 4,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 1,
+       "etat": "fait",
+       "rappel": null
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 5,
+       "etat": "afaire",
+       "rappel": null
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 2,
+       "etat": "encours",
+       "rappel": null
+      }
+     },
+     "journal": []
+    },
+    "depart": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 1
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "tom",
+       "seance": 2
+      },
+      "cles": {
+       "qui": "tom",
+       "testeur": "sami",
+       "seance": 4
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 1
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 5
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 2
+      }
+     },
+     "journal": []
+    },
+    "vues": [
+     "tableau"
+    ],
+    "champs": [
+     "etat"
+    ],
+    "nomProjet": "Panique à la cantine"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 25,
+    "tolerance": 0,
+    "points": 1,
+    "unite": "%"
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 65,
+    "tolerance": 0,
+    "points": 1,
+    "unite": "%"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle passe dans « Fait »",
+     "Elle revient dans « En cours », avec une note",
+     "Elle est supprimée",
+     "Elle reste là jusqu'à la fin"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "En commencer une cinquième",
+     "Tout mettre dans « Fait »",
+     "En finir une avant d'en commencer une autre",
+     "Changer d'équipe"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-06-e2": {
+  "titre": "Le journal de bord",
+  "module": "prj-06",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Utile",
+     "À préciser"
+    ],
+    "elements": [
+     "« Le score reste à 0 quand on ramasse la 2e clé »",
+     "« Ça ne marche pas »",
+     "« Sons : 4 sur 6 enregistrés »",
+     "« On a bien avancé »",
+     "« Décision : un seul niveau, pour tenir le délai »"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "« Porte dessinée par M. Dubois, licence CC BY »",
+     "« 3 enfants sur 5 n'ont pas compris la règle des clés »",
+     "« Déplacement fini, décor à moitié »",
+     "« Nous gardons un seul niveau »"
+    ],
+    "droite": [
+     "Source utilisée",
+     "Résultat d'un test",
+     "État d'avancement",
+     "Décision de l'équipe"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 4
+   },
+   {
+    "id": "p1",
+    "type": "espace",
+    "points": 4,
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "programmation",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "plan",
+      "nom": "Dessiner le plan de la cantine",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "perso",
+      "nom": "Programmer le déplacement",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "plan"
+      ]
+     },
+     {
+      "id": "cles",
+      "nom": "Programmer les clés et la porte",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "perso"
+      ]
+     },
+     {
+      "id": "sons",
+      "nom": "Enregistrer les sons",
+      "duree": 1,
+      "atout": "son"
+     },
+     {
+      "id": "regles",
+      "nom": "Écrire les règles du jeu",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "decor",
+      "nom": "Dessiner le décor",
+      "duree": 2,
+      "atout": "graphisme",
+      "apres": [
+       "plan"
+      ]
+     }
+    ],
+    "seances": 6,
+    "verifs": [
+     {
+      "type": "rappel",
+      "message": "Il manque le rappel des clés, à la séance 3 au plus tard.",
+      "tache": "cles",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "type": "rappel",
+      "message": "Il manque le rappel des règles à la séance 3.",
+      "tache": "regles",
+      "min": 3,
+      "max": 3
+     },
+     {
+      "type": "note",
+      "message": "Il manque une note « Problème rencontré » sur la tâche B, d'au moins 20 caractères.",
+      "genre": "probleme",
+      "tache": "perso",
+      "longueur": 20
+     },
+     {
+      "type": "note",
+      "message": "Il manque un état d'avancement d'au moins 20 caractères.",
+      "genre": "avancement",
+      "longueur": 20
+     }
+    ],
+    "solution": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 1,
+       "etat": "fait",
+       "rappel": null
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "tom",
+       "seance": 2,
+       "etat": "encours",
+       "rappel": null
+      },
+      "cles": {
+       "qui": "tom",
+       "testeur": "sami",
+       "seance": 4,
+       "etat": "afaire",
+       "rappel": 3
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 1,
+       "etat": "fait",
+       "rappel": null
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 5,
+       "etat": "afaire",
+       "rappel": 3
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 2,
+       "etat": "encours",
+       "rappel": null
+      }
+     },
+     "journal": [
+      {
+       "genre": "probleme",
+       "tache": "perso",
+       "texte": "Le personnage traverse le mur du fond de la cantine."
+      },
+      {
+       "genre": "avancement",
+       "tache": "",
+       "texte": "Plan et sons faits, déplacement en cours, décor à moitié."
+      }
+     ]
+    },
+    "depart": {
+     "taches": {
+      "plan": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 1,
+       "etat": "fait"
+      },
+      "perso": {
+       "qui": "sami",
+       "testeur": "tom",
+       "seance": 2,
+       "etat": "encours"
+      },
+      "cles": {
+       "qui": "tom",
+       "testeur": "sami",
+       "seance": 4
+      },
+      "sons": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 1,
+       "etat": "fait"
+      },
+      "regles": {
+       "qui": "tom",
+       "testeur": "jade",
+       "seance": 5
+      },
+      "decor": {
+       "qui": "jade",
+       "testeur": "sami",
+       "seance": 2,
+       "etat": "encours"
+      }
+     },
+     "journal": []
+    },
+    "vues": [
+     "gantt",
+     "journal"
+    ],
+    "champs": [
+     "rappel"
+    ],
+    "aujourdhui": 3,
+    "nomProjet": "Panique à la cantine"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Pour remplir le disque",
+     "Pour montrer qu'on a beaucoup travaillé",
+     "Parce que les fichiers récents sont interdits",
+     "Pour revenir en arrière si une modification casse tout"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-06-e3": {
+  "titre": "Chantier : la semaine des imprévus",
+  "module": "prj-06",
+  "taches": [
+   {
+    "id": "g1",
+    "type": "chantier",
+    "nomProjet": "la borne de la cantine",
+    "membres": [
+     {
+      "id": "zoe",
+      "nom": "Zoé",
+      "icone": "👩‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "noe",
+      "nom": "Noé",
+      "icone": "🧑‍🎨",
+      "atouts": [
+       "graphisme",
+       "programmation"
+      ]
+     },
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍🏫",
+      "atouts": [
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "menu",
+      "nom": "Rédiger la liste des plats",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "ecran",
+      "nom": "Dessiner les écrans",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "panier",
+      "nom": "Programmer le panier",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "menu"
+      ]
+     },
+     {
+      "id": "ticket",
+      "nom": "Programmer le ticket",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "panier"
+      ]
+     },
+     {
+      "id": "aide",
+      "nom": "Écrire le mode d'emploi",
+      "duree": 2,
+      "atout": "rédaction",
+      "apres": [
+       "ecran"
+      ]
+     }
+    ],
+    "seances": 12,
+    "evenements": [
+     {
+      "seance": 3,
+      "type": "absent",
+      "qui": "zoe",
+      "texte": "Zoé participe à un tournoi : elle est absente à cette séance."
+     },
+     {
+      "seance": 5,
+      "type": "retour",
+      "tache": "panier",
+      "plus": 2,
+      "texte": "Le cuisinier demande une remise : le panier demande une séance de travail en plus."
+     }
+    ],
+    "points": 6,
+    "medailles": {
+     "or": 8,
+     "argent": 9
+    },
+    "solution": {
+     "tours": [
+      {
+       "zoe": "menu",
+       "noe": "ecran",
+       "ines": "menu"
+      },
+      {
+       "zoe": "ecran",
+       "noe": "menu",
+       "ines": "menu"
+      },
+      {
+       "noe": "panier",
+       "ines": "aide"
+      },
+      {
+       "zoe": "panier",
+       "noe": "panier",
+       "ines": "aide"
+      },
+      {
+       "zoe": "panier",
+       "noe": "aide",
+       "ines": "panier"
+      },
+      {
+       "zoe": "panier",
+       "ines": "panier"
+      },
+      {
+       "zoe": "ticket",
+       "noe": "ticket",
+       "ines": "ticket"
+      },
+      {
+       "noe": "ticket",
+       "ines": "ticket"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Réduire un objectif secondaire avec l'accord du demandeur",
+     "Supprimer tous les tests",
+     "Cacher le retard au professeur",
+     "Utiliser la marge prévue"
+    ],
+    "bonnes": [
+     0,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Elle modifie le planning",
+     "Il explique le problème à la réunion éclair",
+     "Elle note la décision dans le journal",
+     "L'équipe cherche une solution ensemble"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-07-e1": {
+  "titre": "Testeur de la borne",
+  "module": "prj-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "recette",
+    "nomProjet": "la borne de la cantine",
+    "produit": {
+     "type": "borne",
+     "titre": "La borne de la cantine",
+     "articles": [
+      {
+       "icone": "🥪",
+       "nom": "Sandwich",
+       "prix": 3.5
+      },
+      {
+       "icone": "🥤",
+       "nom": "Jus de fruits",
+       "prix": 1.2,
+       "calcul": 1.5
+      },
+      {
+       "icone": "🍎",
+       "nom": "Fruit",
+       "prix": 0.8
+      }
+     ],
+     "remise": {
+      "seuil": 10,
+      "taux": 10
+     },
+     "max": 5,
+     "refuseVide": false,
+     "annule": true,
+     "ticket": 41,
+     "pas": 1
+    },
+    "criteres": [
+     {
+      "id": "k1",
+      "texte": "Le total affiché est la somme exacte des prix."
+     },
+     {
+      "id": "k2",
+      "texte": "Dès 10 €, une remise de 10 % est appliquée."
+     },
+     {
+      "id": "k3",
+      "texte": "On ne peut pas commander plus de 5 exemplaires du même article."
+     },
+     {
+      "id": "k4",
+      "texte": "Une commande vide est refusée avec un message."
+     },
+     {
+      "id": "k5",
+      "texte": "« Tout annuler » remet toutes les quantités à 0."
+     },
+     {
+      "id": "k6",
+      "texte": "Chaque commande reçoit un numéro de ticket différent."
+     }
+    ],
+    "constats": [
+     "Un jus de fruits seul compte 1,50 € au lieu de 1,20 €.",
+     "Un ticket est donné alors que le panier est vide.",
+     "La remise n'est jamais appliquée.",
+     "On peut commander 6 fruits.",
+     "Deux commandes ont le même numéro."
+    ],
+    "solution": {
+     "k1": {
+      "v": "non",
+      "c": 0
+     },
+     "k2": {
+      "v": "ok",
+      "c": null
+     },
+     "k3": {
+      "v": "ok",
+      "c": null
+     },
+     "k4": {
+      "v": "non",
+      "c": 1
+     },
+     "k5": {
+      "v": "ok",
+      "c": null
+     },
+     "k6": {
+      "v": "ok",
+      "c": null
+     }
+    },
+    "points": 6
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10.8,
+    "tolerance": 0,
+    "points": 1,
+    "unite": "€"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Commander 2 exemplaires",
+     "Commander un article de chaque sorte",
+     "Commander 5 exemplaires, puis essayer d'en ajouter un 6e",
+     "Lire le programme"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-07-e2": {
+  "titre": "Testeur du jeu",
+  "module": "prj-07",
+  "taches": [
+   {
+    "id": "r1",
+    "type": "recette",
+    "nomProjet": "Panique à la cantine",
+    "produit": {
+     "type": "jeu",
+     "plan": [
+      "#########",
+      "#J..C...#",
+      "#.##.##.#",
+      "#...S...#",
+      "#.##.##.#",
+      "#C..C..P#",
+      "#########"
+     ],
+     "cles": 2,
+     "annonce": 3,
+     "points": 10,
+     "vies": 3,
+     "victoire": "Gagné ! Tu as quitté la cantine.",
+     "garde": 20
+    },
+    "criteres": [
+     {
+      "id": "k1",
+      "texte": "La porte ne s'ouvre qu'avec 3 clés."
+     },
+     {
+      "id": "k2",
+      "texte": "Chaque clé rapporte 10 points."
+     },
+     {
+      "id": "k3",
+      "texte": "Le joueur perd une vie quand le surveillant le touche."
+     },
+     {
+      "id": "k4",
+      "texte": "Les quatre directions répondent correctement."
+     },
+     {
+      "id": "k5",
+      "texte": "« Nouvelle partie » remet le score à 0."
+     },
+     {
+      "id": "k6",
+      "texte": "Un message de victoire apparaît à la sortie."
+     }
+    ],
+    "constats": [
+     "La porte s'ouvre déjà avec 2 clés.",
+     "Une clé rapporte 5 points.",
+     "La nouvelle partie commence avec 20 points.",
+     "Le bouton du haut fait descendre le personnage.",
+     "Le surveillant traverse les murs."
+    ],
+    "solution": {
+     "k1": {
+      "v": "non",
+      "c": 0
+     },
+     "k2": {
+      "v": "ok",
+      "c": null
+     },
+     "k3": {
+      "v": "ok",
+      "c": null
+     },
+     "k4": {
+      "v": "ok",
+      "c": null
+     },
+     "k5": {
+      "v": "non",
+      "c": 2
+     },
+     "k6": {
+      "v": "ok",
+      "c": null
+     }
+    },
+    "points": 6
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "« La porte ne s'ouvre qu'avec 3 clés »",
+     "« Le joueur perd une vie »",
+     "« Le score repart à 0 »"
+    ],
+    "droite": [
+     "Tenter de sortir avec 2 clés, puis avec 3",
+     "Se laisser toucher et compter les cœurs",
+     "Marquer des points, puis recommencer une partie"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "« La porte est nulle »",
+     "« Il y a un bug quelque part »",
+     "« J'ai perdu »",
+     "« Avec 2 clés ramassées, la porte s'ouvre et la partie est gagnée »"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-07-e3": {
+  "titre": "Le contrôle du projet entier",
+  "module": "prj-07",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Planification",
+     "Répartition des tâches",
+     "État d'avancement",
+     "Ressources matérielles"
+    ],
+    "elements": [
+     "Le jeu a été livré deux séances trop tard",
+     "Sami a fait 7 séances de travail, Tom 2",
+     "Le journal n'a plus été rempli après la séance 4",
+     "Le micro n'était pas réservé",
+     "La marge a suffi pour absorber une absence",
+     "Le tableau était mis à jour à chaque séance"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     2
+    ],
+    "points": 4
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Objectifs opérationnels",
+     "Planification",
+     "Répartition des tâches",
+     "État d'avancement"
+    ],
+    "droite": [
+     "La fiche de contrôle du produit",
+     "Le diagramme de Gantt comparé aux dates réelles",
+     "Le nombre de séances de travail par membre",
+     "Le journal de bord"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 4
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle le dit clairement et explique ce qui manque",
+     "Elle l'efface du cahier des charges",
+     "Elle espère que personne ne le remarquera",
+     "Elle annule la présentation"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Noter le verdict et le constat",
+     "Les transformer en critères",
+     "Corriger, puis refaire l'essai",
+     "Reprendre les objectifs du cahier des charges",
+     "Essayer le produit"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "prj-08-e1": {
+  "titre": "À qui parles-tu ?",
+  "module": "prj-08",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Le jury est dans la salle et veut voir le jeu fonctionner",
+     "La borne sera utilisée sans personne pour aider",
+     "Le correspondant étranger regardera quand il aura le temps",
+     "Les visiteurs passent dix secondes devant le stand",
+     "Le site du club doit proposer le jeu au téléchargement"
+    ],
+    "droite": [
+     "Démonstration en direct",
+     "Notice d'utilisation",
+     "Vidéo courte",
+     "Affiche",
+     "Page Web"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 5
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Le bilan",
+     "La démonstration du produit",
+     "Les questions du public",
+     "Le besoin de départ",
+     "Le déroulement du projet"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Avoir écrit un long texte",
+     "Avoir préparé des captures d'écran ou une courte vidéo",
+     "Avoir invité moins de monde",
+     "Avoir choisi une belle police"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "À garder",
+     "À éviter"
+    ],
+    "elements": [
+     "Montrer le jeu dès la première minute",
+     "Lire quinze lignes de programme",
+     "Faire jouer un volontaire",
+     "Projeter un paragraphe entier",
+     "Expliquer les règles avec des images"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 3
+   }
+  ]
+ },
+ "prj-08-e2": {
+  "titre": "Le bilan et le diaporama",
+  "module": "prj-08",
+  "taches": [
+   {
+    "id": "v1",
+    "type": "canevas",
+    "nomProjet": "Panique à la cantine",
+    "rubriques": [
+     {
+      "id": "plus",
+      "nom": "Ce qui a fonctionné",
+      "icone": "👍",
+      "aide": "un fait précis"
+     },
+     {
+      "id": "moins",
+      "nom": "Ce qui devrait être amélioré",
+      "icone": "🔧",
+      "aide": "un défaut du produit ou de la méthode"
+     },
+     {
+      "id": "idee",
+      "nom": "Prochaine version",
+      "icone": "💡",
+      "aide": "une idée hors du cahier actuel"
+     }
+    ],
+    "fiches": [
+     {
+      "id": "f1",
+      "texte": "La réunion de cinq minutes a évité deux doublons"
+     },
+     {
+      "id": "f2",
+      "texte": "Le planning ne comptait aucune marge pour les tests"
+     },
+     {
+      "id": "f3",
+      "texte": "4 enfants sur 5 ont fini le niveau sans aide"
+     },
+     {
+      "id": "f4",
+      "texte": "Prévoir un mode à deux joueurs"
+     },
+     {
+      "id": "f5",
+      "texte": "Les sources des sons ont été notées trop tard"
+     },
+     {
+      "id": "f6",
+      "texte": "Jade n'est pas douée"
+     },
+     {
+      "id": "f7",
+      "texte": "C'était sympa"
+     }
+    ],
+    "solution": {
+     "f1": "plus",
+     "f2": "moins",
+     "f3": "plus",
+     "f4": "idee",
+     "f5": "moins",
+     "f6": "",
+     "f7": ""
+    },
+    "points": 4
+   },
+   {
+    "id": "d1",
+    "type": "diaporama",
+    "points": 4,
+    "depart": {
+     "theme": "neutre",
+     "diapos": [
+      {
+       "disp": "titre",
+       "titre": "Panique à la cantine",
+       "sousTitre": "Sami, Jade et Tom"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "nbDiapos",
+      "message": "Il faut exactement deux diapositives.",
+      "n": 2
+     },
+     {
+      "type": "titreDiapo",
+      "message": "La deuxième diapositive doit s'appeler « Notre bilan ».",
+      "diapo": 1,
+      "texte": "Notre bilan"
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Tests croisés réussis ».",
+      "texte": "Tests croisés réussis",
+      "niv": 0
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Marge trop courte ».",
+      "texte": "Marge trop courte",
+      "niv": 0
+     },
+     {
+      "type": "titreDiapo",
+      "message": "La première diapositive doit garder son titre.",
+      "diapo": 0,
+      "texte": "Panique à la cantine",
+      "garde": true
+     }
+    ]
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Le micro n'était pas libre le jour prévu",
+     "Deux membres ont programmé la même partie",
+     "Le public n'a pas compris le but du jeu"
+    ],
+    "droite": [
+     "Réserver le matériel pendant la préparation",
+     "Attribuer un seul responsable par tâche",
+     "Faire essayer le jeu plus tôt à des enfants"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "« Tom est lent »",
+     "« Tout est parfait, rien à changer »",
+     "« Les sons ont pris trois séances au lieu d'une ; il faudra mieux estimer »",
+     "« Ce n'est pas notre faute »"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "prj-08-e3": {
+  "titre": "Le grand chantier",
+  "module": "prj-08",
+  "taches": [
+   {
+    "id": "g1",
+    "type": "chantier",
+    "nomProjet": "le site de la radio",
+    "membres": [
+     {
+      "id": "sami",
+      "nom": "Sami",
+      "icone": "🧑‍💻",
+      "atouts": [
+       "programmation"
+      ]
+     },
+     {
+      "id": "jade",
+      "nom": "Jade",
+      "icone": "👩‍🎨",
+      "atouts": [
+       "graphisme",
+       "rédaction"
+      ]
+     },
+     {
+      "id": "tom",
+      "nom": "Tom",
+      "icone": "🎧",
+      "atouts": [
+       "son",
+       "rédaction"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "maq",
+      "nom": "Dessiner la maquette",
+      "duree": 1,
+      "atout": "graphisme"
+     },
+     {
+      "id": "txt",
+      "nom": "Rédiger les textes",
+      "duree": 1,
+      "atout": "rédaction"
+     },
+     {
+      "id": "emi",
+      "nom": "Enregistrer une émission",
+      "duree": 2,
+      "atout": "son"
+     },
+     {
+      "id": "pag",
+      "nom": "Programmer les pages",
+      "duree": 2,
+      "atout": "programmation",
+      "apres": [
+       "maq"
+      ]
+     },
+     {
+      "id": "lec",
+      "nom": "Programmer le lecteur audio",
+      "duree": 1,
+      "atout": "programmation",
+      "apres": [
+       "pag",
+       "emi"
+      ]
+     },
+     {
+      "id": "fin",
+      "nom": "Mettre en ligne",
+      "duree": 1,
+      "apres": [
+       "lec",
+       "txt"
+      ]
+     }
+    ],
+    "seances": 13,
+    "evenements": [
+     {
+      "seance": 3,
+      "type": "absent",
+      "qui": "tom",
+      "texte": "Tom est en sortie scolaire à cette séance."
+     },
+     {
+      "seance": 4,
+      "type": "retour",
+      "tache": "emi",
+      "plus": 1,
+      "texte": "Un fichier audio est abîmé : il faut refaire une partie de l'enregistrement."
+     }
+    ],
+    "points": 6,
+    "medailles": {
+     "or": 9,
+     "argent": 10
+    },
+    "solution": {
+     "tours": [
+      {
+       "sami": "emi",
+       "jade": "maq",
+       "tom": "txt"
+      },
+      {
+       "sami": "maq",
+       "jade": "txt",
+       "tom": "emi"
+      },
+      {
+       "sami": "pag",
+       "jade": "emi"
+      },
+      {
+       "sami": "emi",
+       "jade": "pag",
+       "tom": "pag"
+      },
+      {
+       "jade": "emi",
+       "tom": "pag"
+      },
+      {
+       "sami": "lec",
+       "jade": "lec",
+       "tom": "lec"
+      },
+      {
+       "jade": "lec",
+       "tom": "lec"
+      },
+      {
+       "sami": "fin",
+       "jade": "fin",
+       "tom": "fin"
+      },
+      {
+       "jade": "fin",
+       "tom": "fin"
+      }
+     ]
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Dès que le programme démarre une fois",
+     "Le produit et sa notice sont remis au demandeur",
+     "Le bilan est écrit",
+     "Les fichiers sont sauvegardés avec la liste des sources"
+    ],
+    "bonnes": [
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
  }
 };

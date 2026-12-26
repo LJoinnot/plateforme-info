@@ -25,6 +25,7 @@ const PLANETES = {
   // Galaxie des 5e
   csharp: { nom: "Forteresse Do Dièse", palette: ["#f3e8ff", "#c084fc", "#7e22ce", "#3b0764"], motif: "blocs", anneau: "#facc15" },
   unity: { nom: "Chantier Orbital", palette: ["#ecfccb", "#a3e635", "#4d7c0f", "#1a2e05"], motif: "blocs", anneau: "#fb923c" },
+  projet: { nom: "Tour de Contrôle", palette: ["#ffedd5", "#fb923c", "#c2410c", "#431407"], motif: "grille", anneau: "#22d3ee" },
   // Galaxie des 6e
   reseau: { nom: "Nébuleuse Réseau", palette: ["#e0f2fe", "#38bdf8", "#0369a1", "#082f49"], motif: "lignes", anneau: "#a78bfa" },
   poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs", anneau: "#f59e0b" },
@@ -46,10 +47,10 @@ const DISPO_4E = {
   large: { l: 320, h: 230, rayon: 16, pos: { blocs: [14, 50], "python-editeur": [46, 28], python: [82, 24], securite: [58, 74] } },
   etroite: { l: 180, h: 380, rayon: 15, pos: { blocs: [50, 9], "python-editeur": [27, 42], python: [27, 80], securite: [73, 58] } },
 };
-// Galaxie des 5e : le C# au départ, puis la création d'un jeu.
+// Galaxie des 5e : le C# au départ, puis la création d'un jeu et la conduite du projet.
 const DISPO_5E = {
-  large: { l: 320, h: 230, rayon: 19, pos: { csharp: [26, 50], unity: [70, 45] } },
-  etroite: { l: 180, h: 380, rayon: 17, pos: { csharp: [50, 20], unity: [50, 64] } },
+  large: { l: 320, h: 230, rayon: 18, pos: { csharp: [20, 50], projet: [62, 24], unity: [72, 74] } },
+  etroite: { l: 180, h: 380, rayon: 16, pos: { csharp: [50, 12], projet: [27, 56], unity: [73, 74] } },
 };
 // Galaxie des 6e : le Réseau au départ, puis la programmation orientée objet et le projet.
 const DISPO_6E = {

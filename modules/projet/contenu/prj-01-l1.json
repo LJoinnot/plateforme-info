@@ -1,0 +1,49 @@
+{
+ "titre": "Un projet, trois phases",
+ "sections": [
+  {
+   "titre": "Qu'est-ce qu'un projet ?",
+   "html": "<p>Refaire un exercice du cours n'est pas un projet. Un <strong>projet</strong> a quatre caractéristiques :</p><ul><li>il produit quelque chose de <strong>nouveau</strong> : un jeu, un site, une application ;</li><li>il a un <strong>début</strong> et une <strong>fin</strong> ;</li><li>il se fait avec des <strong>moyens limités</strong> : du temps, des personnes, du matériel ;</li><li>il répond à un <strong>besoin</strong> : quelqu'un va utiliser le résultat.</li></ul><p>Tu vas choisir l'objet de ton projet, dans la programmation ou la technologie du Web. La méthode, elle, reste la même pour tous les projets, y compris dans les entreprises.</p>"
+  },
+  {
+   "titre": "Les trois phases",
+   "html": "<table><tr><th>Phase</th><th>Ce que l'équipe fait</th><th>Ce qui existe à la fin</th></tr><tr><td><strong>1. Préparer</strong></td><td>comprendre le besoin, écrire le cahier des charges, découper le travail, le répartir et le planifier</td><td>un cahier des charges et un planning acceptés par tous</td></tr><tr><td><strong>2. Développer</strong></td><td>réaliser les tâches, les tester une à une, consigner l'état d'avancement, corriger le planning</td><td>un produit qui fonctionne et des traces du travail</td></tr><tr><td><strong>3. Clôturer</strong></td><td>contrôler le produit avec le cahier des charges, le présenter, faire le bilan</td><td>un produit contrôlé, une présentation, un bilan</td></tr></table><p>Sauter la première phase est l'erreur la plus fréquente : on programme tout de suite, puis on découvre à mi-chemin que chacun imaginait un produit différent.</p>"
+  },
+  {
+   "titre": "Le cahier des charges, fil rouge du projet",
+   "html": "<p>Le <strong>cahier des charges</strong> est le document qui décrit ce qui doit être réalisé, pour qui, dans quelles limites et avec quels moyens. Il sert trois fois :</p><ol><li>pendant la préparation, il met <strong>tout le monde d'accord</strong> ;</li><li>pendant le développement, il aide à <strong>choisir</strong> : cette idée fait-elle partie du projet ?</li><li>à la clôture, il sert de <strong>liste de contrôle</strong> : le produit fait-il ce qui était prévu ?</li></ol><p>Il peut évoluer, mais jamais en cachette : l'équipe décide ensemble et note la décision.</p>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Les trois phases d'un projet",
+  "fichier": "medias/phases.svg",
+  "etapes": [
+   {
+    "texte": "D'abord, on prépare : cahier des charges, tâches, planning, répartition.",
+    "allumer": [
+     "#preparer"
+    ]
+   },
+   {
+    "texte": "Ensuite, on développe : chaque tâche est réalisée, testée et suivie.",
+    "allumer": [
+     "#developper"
+    ]
+   },
+   {
+    "texte": "Enfin, on clôture : contrôle, présentation et bilan.",
+    "allumer": [
+     "#cloturer"
+    ]
+   },
+   {
+    "texte": "Le cahier des charges relie les trois phases. Écrit au début, il sert encore le dernier jour.",
+    "allumer": [
+     "#cahier",
+     "#liens"
+    ]
+   }
+  ]
+ }
+}

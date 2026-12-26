@@ -66,6 +66,9 @@
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
   // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
   MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
+  // Planète Projet des 5e (unité 9) : canevas, tableau d'équipe, contrôle du produit et chantier, corrigés par AstroProjet (astro-projet.js, AstroProjet.gs)
+  var TYPES_PROJET5 = { canevas: "Rédiger un cahier des charges", espace: "Planifier et suivre un projet", recette: "Contrôler un produit", chantier: "Conduire un projet" };
+  Object.keys(TYPES_PROJET5).forEach(function (k) { MULTI[k] = 1; });
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -947,6 +950,10 @@
         var departP = nettoyerProjet(t.depart);
         return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
       }
+      case "canevas": case "espace": case "recette": case "chantier": {
+        if (!root.AstroProjet) { r.message = "Le moteur de projet n'est pas chargé."; break; }
+        return root.AstroProjet.noter(t, reponse, r, { detail: detail, partiel: partiel, noterConditions: noterConditions });
+      }
       case "logigramme": {
         var APL = root.AstroPython;
         if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
@@ -1123,6 +1130,7 @@
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
       else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
       else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
+      else if (TYPES_PROJET5[t.type]) propres[t.id] = root.AstroProjet ? root.AstroProjet.nettoyer(t, v) : {};
       else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
@@ -1173,6 +1181,7 @@
 
   // Galaxie des 4e, compléments du référentiel : compétences et outils partagés avec les simulateurs du navigateur
   COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
+  Object.keys(TYPES_PROJET5).forEach(function (k) { COMPETENCES[k] = TYPES_PROJET5[k]; });
   TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
   TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
   TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };

@@ -1,0 +1,139 @@
+{
+ "titre": "Contrôler le produit avec le cahier des charges",
+ "sections": [
+  {
+   "titre": "Du cahier à la fiche de contrôle",
+   "html": "<p>À la clôture, on ne demande pas « est-ce que ça te plaît ? » mais « est-ce que <strong>chaque objectif</strong> est atteint ? ». On transforme les objectifs opérationnels en <strong>critères</strong>, puis on essaie le produit.</p><table><tr><th>Critère</th><th>Essai</th><th>Verdict</th><th>Constat</th></tr><tr><td>La porte s'ouvre avec 3 clés</td><td>essayer avec 0, 1, 2, puis 3 clés</td><td>✘ non conforme</td><td>elle s'ouvre déjà avec 2 clés</td></tr><tr><td>10 points par clé</td><td>ramasser une clé, lire le score</td><td>✔ conforme</td><td></td></tr></table>"
+  },
+  {
+   "titre": "Bien essayer",
+   "html": "<p>Un bon testeur ne se contente pas du cas facile :</p><ul><li>le cas <strong>normal</strong> : une commande de deux articles ;</li><li>les <strong>limites</strong> : exactement 10 €, exactement 5 exemplaires ;</li><li>les <strong>erreurs</strong> : une commande vide, un champ oublié.</li></ul><p>Le constat décrit <strong>ce que l'on a fait</strong> et <strong>ce que l'on a vu</strong>. « Ça bugge » n'aide pas à corriger.</p>"
+  },
+  {
+   "titre": "Les sept points à vérifier",
+   "html": "<p>Le produit n'est pas seul en cause : on vérifie aussi la mise en œuvre du projet.</p><table><tr><th>Point</th><th>Question</th></tr><tr><td>Objectif final</td><td>Le produit livré est-il celui qui était prévu ?</td></tr><tr><td>Objectifs opérationnels</td><td>Lesquels sont atteints, en partie, pas du tout ?</td></tr><tr><td>Ressources humaines</td><td>Les atouts de chacun ont-ils été bien utilisés ?</td></tr><tr><td>Ressources matérielles</td><td>Le matériel était-il suffisant et disponible ?</td></tr><tr><td>Planification</td><td>Les délais ont-ils été tenus ?</td></tr><tr><td>Répartition des tâches</td><td>La charge était-elle équitable ?</td></tr><tr><td>État d'avancement</td><td>Les traces étaient-elles tenues à jour ?</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "id": "demo",
+  "type": "recette",
+  "consigne": "",
+  "nomProjet": "la borne de la cantine",
+  "produit": {
+   "type": "borne",
+   "titre": "La borne de la cantine",
+   "articles": [
+    {
+     "icone": "🥪",
+     "nom": "Sandwich",
+     "prix": 3.5
+    },
+    {
+     "icone": "🥤",
+     "nom": "Jus de fruits",
+     "prix": 1.2
+    },
+    {
+     "icone": "🍎",
+     "nom": "Fruit",
+     "prix": 0.8
+    }
+   ],
+   "remise": {
+    "seuil": 10,
+    "taux": 10
+   },
+   "max": 5,
+   "refuseVide": false,
+   "annule": true,
+   "ticket": 41,
+   "pas": 1
+  },
+  "criteres": [
+   {
+    "id": "k1",
+    "texte": "« Tout annuler » remet toutes les quantités à 0."
+   },
+   {
+    "id": "k2",
+    "texte": "Une commande vide est refusée avec un message."
+   },
+   {
+    "id": "k3",
+    "texte": "Dès 10 €, une remise de 10 % est appliquée."
+   }
+  ],
+  "constats": [
+   "Un ticket est donné alors que le panier est vide.",
+   "Le total reste à 0 €."
+  ],
+  "solution": {
+   "k1": {
+    "v": "ok",
+    "c": null
+   },
+   "k2": {
+    "v": "non",
+    "c": 0
+   },
+   "k3": {
+    "v": "ok",
+    "c": null
+   }
+  },
+  "points": 4,
+  "titre": "Essayer, juger, constater",
+  "etapes": [
+   {
+    "action": "cliquer",
+    "cible": [
+     "[data-plus='0']",
+     "[data-plus='1']"
+    ],
+    "texte": "Le testeur ajoute deux articles."
+   },
+   {
+    "action": "cliquer",
+    "cible": [
+     "[data-geste='annuler']"
+    ],
+    "texte": "Il annule : toutes les quantités reviennent à 0."
+   },
+   {
+    "action": "juger",
+    "critere": "k1",
+    "v": "ok",
+    "texte": "Le premier critère est conforme."
+   },
+   {
+    "action": "cliquer",
+    "cible": [
+     "[data-geste='commander']"
+    ],
+    "texte": "Et une commande vide ? Il essaie."
+   },
+   {
+    "action": "juger",
+    "critere": "k2",
+    "v": "non",
+    "c": 0,
+    "texte": "Un ticket est donné pour rien : non conforme, avec un constat précis."
+   },
+   {
+    "action": "cliquer",
+    "cible": [
+     "[data-plus='0']",
+     "[data-plus='0']",
+     "[data-plus='0']"
+    ],
+    "texte": "Trois sandwichs coûtent 10,50 €. Avec 10 % de remise : 9,45 €."
+   },
+   {
+    "action": "juger",
+    "critere": "k3",
+    "v": "ok",
+    "texte": "La remise est appliquée : conforme."
+   }
+  ]
+ }
+}

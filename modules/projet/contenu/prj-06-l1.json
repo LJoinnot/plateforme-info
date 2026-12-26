@@ -1,0 +1,184 @@
+{
+ "titre": "Le tableau à quatre colonnes",
+ "sections": [
+  {
+   "titre": "À faire, En cours, En test, Fait",
+   "html": "<p>Pendant le développement, chaque tâche avance dans un tableau de quatre colonnes :</p><table><tr><th>Colonne</th><th>Ce que cela veut dire</th></tr><tr><td><strong>À faire</strong></td><td>la tâche est prévue, personne n'a commencé</td></tr><tr><td><strong>En cours</strong></td><td>le responsable y travaille</td></tr><tr><td><strong>En test</strong></td><td>le responsable a fini ; le testeur essaie</td></tr><tr><td><strong>Fait</strong></td><td>le testeur a validé : on n'y touche plus</td></tr></table><p>Si le testeur trouve un défaut, la carte <strong>revient</strong> dans « En cours », avec une note qui explique le problème.</p>"
+  },
+  {
+   "titre": "Les règles du jeu",
+   "html": "<ul><li><strong>Une carte ne saute pas « En test ».</strong> Une tâche terminée mais non testée n'est pas faite.</li><li><strong>Une tâche en cours par personne.</strong> Trois tâches commencées valent moins qu'une tâche finie.</li><li><strong>Le tableau dit la vérité.</strong> On le met à jour au début et à la fin de chaque séance.</li></ul>"
+  },
+  {
+   "titre": "Mesurer l'avancement",
+   "html": "<p>L'<strong>avancement</strong> se calcule avec les tâches vraiment faites :</p><p><strong>avancement = séances de travail des tâches faites ÷ séances de travail prévues × 100</strong></p><p>Exemple : 8 séances de travail prévues. Le plan (1) et les sons (1) sont faits : 2 ÷ 8 × 100 = 25 %. Le décor « presque fini » compte pour zéro. C'est sévère, mais « presque fini » peut durer longtemps.</p>"
+  }
+ ],
+ "demo": {
+  "type": "espace",
+  "id": "demo",
+  "titre": "Faire avancer les cartes",
+  "nomProjet": "Panique à la cantine",
+  "membres": [
+   {
+    "id": "sami",
+    "nom": "Sami",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation"
+    ]
+   },
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍🎨",
+    "atouts": [
+     "graphisme"
+    ]
+   },
+   {
+    "id": "tom",
+    "nom": "Tom",
+    "icone": "🎧",
+    "atouts": [
+     "son",
+     "programmation",
+     "rédaction"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "plan",
+    "nom": "Dessiner le plan de la cantine",
+    "duree": 1,
+    "atout": "graphisme"
+   },
+   {
+    "id": "perso",
+    "nom": "Programmer le déplacement",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "plan"
+    ]
+   },
+   {
+    "id": "cles",
+    "nom": "Programmer les clés et la porte",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "perso"
+    ]
+   },
+   {
+    "id": "sons",
+    "nom": "Enregistrer les sons",
+    "duree": 1,
+    "atout": "son"
+   },
+   {
+    "id": "regles",
+    "nom": "Écrire les règles du jeu",
+    "duree": 1,
+    "atout": "rédaction"
+   },
+   {
+    "id": "decor",
+    "nom": "Dessiner le décor",
+    "duree": 2,
+    "atout": "graphisme",
+    "apres": [
+     "plan"
+    ]
+   }
+  ],
+  "seances": 6,
+  "vues": [
+   "tableau"
+  ],
+  "champs": [
+   "etat"
+  ],
+  "depart": {
+   "taches": {
+    "plan": {
+     "qui": "jade",
+     "testeur": "sami",
+     "seance": 1
+    },
+    "perso": {
+     "qui": "sami",
+     "testeur": "tom",
+     "seance": 2
+    },
+    "cles": {
+     "qui": "tom",
+     "testeur": "sami",
+     "seance": 4
+    },
+    "sons": {
+     "qui": "tom",
+     "testeur": "jade",
+     "seance": 1
+    },
+    "regles": {
+     "qui": "tom",
+     "testeur": "jade",
+     "seance": 5
+    },
+    "decor": {
+     "qui": "jade",
+     "testeur": "sami",
+     "seance": 2
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "etat",
+    "valeur": "encours",
+    "texte": "Séance 1 : Jade commence le plan."
+   },
+   {
+    "action": "regler",
+    "tache": "sons",
+    "champ": "etat",
+    "valeur": "encours",
+    "texte": "En même temps, Tom enregistre les sons."
+   },
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "etat",
+    "valeur": "entest",
+    "texte": "Le plan est fini : Sami le teste."
+   },
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "etat",
+    "valeur": "encours",
+    "texte": "Sami trouve un couloir sans issue : la carte revient en cours."
+   },
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "etat",
+    "valeur": "entest",
+    "texte": "Jade corrige : nouveau test."
+   },
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "etat",
+    "valeur": "fait",
+    "texte": "Tout va bien : le plan est fait. L'avancement augmente."
+   }
+  ]
+ }
+}

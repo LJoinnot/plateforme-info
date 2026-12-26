@@ -1,0 +1,86 @@
+{
+ "titre": "L'inspecteur des cahiers",
+ "enonce": "<p>Un cahier des charges peut être complet et pourtant impossible à réaliser. Trouve les problèmes.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque contradiction à la meilleure correction.",
+   "gauche": [
+    "Public : enfants de 6 ans. Objectif : lire dix pages de règles.",
+    "Délai : trois séances. Objectif : huit niveaux.",
+    "Limite : ordinateurs seulement. Public : parents sur téléphone.",
+    "Objectif : une bande-son. Ressources humaines : personne ne sait en faire."
+   ],
+   "droite": [
+    "Expliquer les règles par une courte animation",
+    "Se limiter à un niveau réussi",
+    "Rendre les pages lisibles sur petit écran",
+    "Utiliser des musiques sous licence libre"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le cahier dit : « public : adolescents ; objectif opérationnel : jeu agréable ». Quelle remarque est la plus utile ?",
+   "choix": [
+    "Le mot « adolescents » est interdit",
+    "« Agréable » ne se vérifie pas : il faut décrire un essai",
+    "Il manque une photo",
+    "Tout est parfait"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Le cahier est-il prêt ? Classe ces remarques.",
+   "categories": [
+    "À corriger avant de commencer",
+    "Sans gravité"
+   ],
+   "elements": [
+    "Aucun délai n'est indiqué",
+    "Le titre est écrit en bleu",
+    "Deux objectifs se contredisent",
+    "Personne n'est inscrit en ressources humaines",
+    "Les rubriques sont écrites à la main"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Qui doit accepter le cahier des charges avant le développement ? Coche toutes les bonnes réponses.",
+   "choix": [
+    "Tous les membres de l'équipe",
+    "La personne qui demande le projet",
+    "Les concurrents",
+    "Les futurs employeurs"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

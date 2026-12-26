@@ -1,0 +1,150 @@
+{
+ "titre": "Le canevas complet",
+ "enonce": "<p>Les idées de l'équipe sont en vrac. Construis le cahier des charges entier.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "La cantine veut une borne de commande. Range toutes les fiches et écarte les deux qui ne servent pas.",
+   "nomProjet": "la borne de la cantine",
+   "rubriques": [
+    {
+     "id": "contexte",
+     "nom": "Contexte",
+     "icone": "🌍",
+     "aide": "pourquoi ce projet ?"
+    },
+    {
+     "id": "final",
+     "nom": "Objectif final",
+     "icone": "🎯",
+     "aide": "le produit terminé"
+    },
+    {
+     "id": "operationnels",
+     "nom": "Objectifs opérationnels",
+     "icone": "🪜",
+     "aide": "les étapes vérifiables"
+    },
+    {
+     "id": "public",
+     "nom": "Public cible",
+     "icone": "👥",
+     "aide": "pour qui ?"
+    },
+    {
+     "id": "limites",
+     "nom": "Limites",
+     "icone": "🚧",
+     "aide": "ce qu'on ne fera pas"
+    },
+    {
+     "id": "delais",
+     "nom": "Délais",
+     "icone": "⏳",
+     "aide": "pour quand ?"
+    },
+    {
+     "id": "documentaires",
+     "nom": "Ressources documentaires",
+     "icone": "📚",
+     "aide": "cours, aides, médias"
+    },
+    {
+     "id": "humaines",
+     "nom": "Ressources humaines",
+     "icone": "🧑‍🚀",
+     "aide": "qui, avec quels atouts ?"
+    },
+    {
+     "id": "materielles",
+     "nom": "Ressources matérielles",
+     "icone": "🖥️",
+     "aide": "matériel et logiciels"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "La file dure vingt minutes chaque midi"
+    },
+    {
+     "id": "f2",
+     "texte": "Une borne qui permet de commander un repas et de recevoir un ticket"
+    },
+    {
+     "id": "f3",
+     "texte": "Une commande vide est refusée"
+    },
+    {
+     "id": "f4",
+     "texte": "Le total tient compte de la remise de 10 % dès 10 €"
+    },
+    {
+     "id": "f5",
+     "texte": "Les élèves et le personnel de l'école"
+    },
+    {
+     "id": "f6",
+     "texte": "Pas de paiement en ligne"
+    },
+    {
+     "id": "f7",
+     "texte": "Fonctionnelle avant les congés d'hiver"
+    },
+    {
+     "id": "f8",
+     "texte": "Liste des plats et des prix fournie par la cantine"
+    },
+    {
+     "id": "f9",
+     "texte": "Zoé programme, Noé teste, le cuisinier répond aux questions"
+    },
+    {
+     "id": "f10",
+     "texte": "Un écran tactile prêté par l'école"
+    },
+    {
+     "id": "f11",
+     "texte": "Une borne vraiment géniale"
+    },
+    {
+     "id": "f12",
+     "texte": "Le logo d'une chaîne de restaurants, copié sans demander"
+    }
+   ],
+   "solution": {
+    "f1": "contexte",
+    "f2": "final",
+    "f3": "operationnels",
+    "f4": "operationnels",
+    "f5": "public",
+    "f6": "limites",
+    "f7": "delais",
+    "f8": "documentaires",
+    "f9": "humaines",
+    "f10": "materielles",
+    "f11": "",
+    "f12": ""
+   },
+   "points": 8,
+   "astuce": "Commence par les fiches évidentes. Pour une fiche difficile, relis la petite question sous chaque rubrique."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une rubrique reste vide à la fin. Que fait l'équipe ?",
+   "choix": [
+    "Elle cherche l'information qui manque avant de commencer",
+    "Elle supprime la rubrique",
+    "Elle écrit « rien » et passe à la suite",
+    "Elle attend la clôture"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

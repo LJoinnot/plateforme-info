@@ -1,0 +1,234 @@
+{
+ "titre": "Le planning sans collision",
+ "enonce": "<p>Les responsables sont connus. Place les tâches dans le diagramme de Gantt.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le plan dure 1 séance, puis le déplacement 2 séances, puis les clés et la porte 1 séance. Ces tâches s'attendent l'une l'autre. À la fin de quelle séance, au plus tôt, seront-elles terminées ?",
+   "attendu": 4,
+   "tolerance": 0,
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Planifie les six tâches. Une tâche commence après la fin de celles qu'elle attend ⛓, personne ne mène deux tâches à la même séance, et tout est fini à la séance 5 pour garder une séance de marge.",
+   "points": 5,
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "programmation",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "plan",
+     "nom": "Dessiner le plan de la cantine",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "perso",
+     "nom": "Programmer le déplacement",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "cles",
+     "nom": "Programmer les clés et la porte",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "perso"
+     ]
+    },
+    {
+     "id": "sons",
+     "nom": "Enregistrer les sons",
+     "duree": 1,
+     "atout": "son"
+    },
+    {
+     "id": "regles",
+     "nom": "Écrire les règles du jeu",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "decor",
+     "nom": "Dessiner le décor",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "plan"
+     ]
+    }
+   ],
+   "seances": 6,
+   "verifs": [
+    {
+     "type": "planifie",
+     "message": "Chaque tâche doit avoir une séance de départ."
+    },
+    {
+     "type": "ordre",
+     "message": "Une tâche commence avant la fin de celle qu'elle attend."
+    },
+    {
+     "type": "sansChevauchement",
+     "message": "Quelqu'un mène deux tâches pendant la même séance."
+    },
+    {
+     "type": "delai",
+     "message": "Le travail doit être fini à la séance 5.",
+     "max": 5
+    }
+   ],
+   "solution": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "",
+      "seance": 1,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "",
+      "seance": 2,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "cles": {
+      "qui": "tom",
+      "testeur": "",
+      "seance": 4,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "",
+      "seance": 1,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "",
+      "seance": 2,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "",
+      "seance": 2,
+      "etat": "afaire",
+      "rappel": null
+     }
+    },
+    "journal": []
+   },
+   "depart": {
+    "taches": {
+     "plan": {
+      "qui": "jade"
+     },
+     "perso": {
+      "qui": "sami"
+     },
+     "cles": {
+      "qui": "tom"
+     },
+     "sons": {
+      "qui": "tom"
+     },
+     "regles": {
+      "qui": "tom"
+     },
+     "decor": {
+      "qui": "jade"
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "gantt"
+   ],
+   "champs": [
+    "seance"
+   ],
+   "jalons": [
+    {
+     "seance": 3,
+     "nom": "plan et déplacement prêts"
+    },
+    {
+     "seance": 6,
+     "nom": "jeu complet"
+    }
+   ],
+   "nomProjet": "Panique à la cantine",
+   "astuce": "Commence par la chaîne plan, déplacement, clés. Place ensuite les autres tâches de Jade et de Tom, l'une après l'autre."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le déplacement prend une séance de retard. Quelle est la conséquence ?",
+   "choix": [
+    "Les clés et la porte sont retardées aussi",
+    "Aucune",
+    "Les sons sont retardés",
+    "Le plan doit être refait"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Où placer une tâche risquée, que personne n'a jamais faite ?",
+   "choix": [
+    "À la dernière séance",
+    "Au début, pour avoir le temps de réagir",
+    "Après la présentation",
+    "Nulle part"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

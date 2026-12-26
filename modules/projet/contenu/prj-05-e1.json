@@ -1,0 +1,219 @@
+{
+ "titre": "Qui fait quoi ?",
+ "enonce": "<p>Le cahier des charges est accepté. Découpe le travail, puis partage-le.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Laquelle est une bonne tâche ?",
+   "choix": [
+    "Faire le jeu",
+    "Le jeu",
+    "Programmer l'ouverture de la porte avec trois clés",
+    "Que tout fonctionne"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "Un verbe, un résultat à montrer, une à trois séances."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Objectif opérationnel ou tâche ?",
+   "categories": [
+    "Objectif opérationnel",
+    "Tâche"
+   ],
+   "elements": [
+    "Le score augmente de 10 points par clé",
+    "Programmer le calcul du score",
+    "Une partie dure moins de cinq minutes",
+    "Dessiner le décor de la cantine",
+    "Rédiger les règles du jeu"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Répartis les tâches du jeu. Chaque tâche a un responsable qui possède l'atout utile 🎯, et un testeur qui n'est pas le responsable. La charge doit être équilibrée : une séance d'écart au plus entre deux membres.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "programmation",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "plan",
+     "nom": "Dessiner le plan de la cantine",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "perso",
+     "nom": "Programmer le déplacement",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "cles",
+     "nom": "Programmer les clés et la porte",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "perso"
+     ]
+    },
+    {
+     "id": "sons",
+     "nom": "Enregistrer les sons",
+     "duree": 1,
+     "atout": "son"
+    },
+    {
+     "id": "regles",
+     "nom": "Écrire les règles du jeu",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "decor",
+     "nom": "Dessiner le décor",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "plan"
+     ]
+    }
+   ],
+   "seances": 6,
+   "verifs": [
+    {
+     "type": "attribuees",
+     "message": "Chaque tâche doit avoir un responsable."
+    },
+    {
+     "type": "atouts",
+     "message": "Un responsable n'a pas l'atout utile à sa tâche."
+    },
+    {
+     "type": "equilibre",
+     "message": "La charge est mal répartie : plus d'une séance d'écart.",
+     "ecart": 1
+    },
+    {
+     "type": "testeurs",
+     "message": "Chaque tâche doit être testée par quelqu'un d'autre que son responsable."
+    }
+   ],
+   "solution": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "jade",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "cles": {
+      "qui": "sami",
+      "testeur": "tom",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "tom",
+      "seance": null,
+      "etat": "afaire",
+      "rappel": null
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "tableau"
+   ],
+   "champs": [
+    "qui",
+    "testeur"
+   ],
+   "nomProjet": "Panique à la cantine",
+   "astuce": "Seule Jade a l'atout graphisme : commence par elle. Les sons et les règles vont à Tom. Compare ensuite les charges avant de donner la programmation."
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Une tâche est estimée à sept séances. Que fait l'équipe ?",
+   "choix": [
+    "Elle la garde telle quelle",
+    "Elle la supprime",
+    "Elle la confie à trois responsables",
+    "Elle la découpe en plusieurs tâches plus courtes"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}

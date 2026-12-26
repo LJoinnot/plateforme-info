@@ -1,0 +1,183 @@
+{
+ "titre": "Garder des traces et réagir",
+ "sections": [
+  {
+   "titre": "Le journal de bord",
+   "html": "<p>Le <strong>journal de bord</strong> garde la mémoire du projet. Une note est <strong>datée</strong>, <strong>signée</strong> et <strong>précise</strong> :</p><table><tr><th>Genre</th><th>Exemple</th></tr><tr><td>État d'avancement</td><td>« Déplacement terminé, clés commencées, décor à moitié. »</td></tr><tr><td>Problème rencontré</td><td>« Le personnage traverse le mur du fond quand il court. »</td></tr><tr><td>Décision de l'équipe</td><td>« Nous abandonnons le deuxième niveau pour tenir le délai. »</td></tr><tr><td>Résultat d'un test</td><td>« La porte s'ouvre avec 2 clés au lieu de 3. »</td></tr><tr><td>Source utilisée</td><td>« Son de vaisselle, auteur L. Maes, licence CC BY. »</td></tr></table><p>« On a bien travaillé » n'aide personne : qu'est-ce qui est fait ? qu'est-ce qui reste ?</p>"
+  },
+  {
+   "titre": "Les autres traces",
+   "html": "<p>Garde aussi les <strong>versions</strong> du projet (<em>cantine_v03</em>, <em>cantine_v04</em>), des <strong>captures d'écran</strong> et les comptes rendus. Ces traces servent à revenir en arrière après une erreur, à répartir justement le mérite et à préparer la présentation.</p>"
+  },
+  {
+   "titre": "Rappels et réunion éclair",
+   "html": "<p>Un <strong>rappel</strong> prévient l'équipe avant une échéance : réserver le projecteur, demander une autorisation, terminer une tâche.</p><p>Au début de chaque séance, une <strong>réunion de cinq minutes</strong> suffit. Chacun répond à trois questions : qu'ai-je fini ? que vais-je faire ? qu'est-ce qui me bloque ?</p>"
+  },
+  {
+   "titre": "Quand le retard arrive",
+   "html": "<p>Compare l'état réel au planning. En cas de retard, l'équipe choisit ensemble :</p><ol><li><strong>réorganiser</strong> : déplacer une tâche, aider le membre bloqué ;</li><li><strong>utiliser la marge</strong> ;</li><li><strong>réduire</strong> un objectif secondaire, avec l'accord de la personne qui demande le projet ;</li><li><strong>demander</strong> un délai, le plus tôt possible.</li></ol><p>Supprimer les tests n'est jamais une bonne solution : les défauts seront découverts par le public.</p>"
+  }
+ ],
+ "demo": {
+  "type": "espace",
+  "id": "demo",
+  "titre": "Rappels et journal",
+  "nomProjet": "Panique à la cantine",
+  "membres": [
+   {
+    "id": "sami",
+    "nom": "Sami",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation"
+    ]
+   },
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍🎨",
+    "atouts": [
+     "graphisme"
+    ]
+   },
+   {
+    "id": "tom",
+    "nom": "Tom",
+    "icone": "🎧",
+    "atouts": [
+     "son",
+     "programmation",
+     "rédaction"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "plan",
+    "nom": "Dessiner le plan de la cantine",
+    "duree": 1,
+    "atout": "graphisme"
+   },
+   {
+    "id": "perso",
+    "nom": "Programmer le déplacement",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "plan"
+    ]
+   },
+   {
+    "id": "cles",
+    "nom": "Programmer les clés et la porte",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "perso"
+    ]
+   },
+   {
+    "id": "sons",
+    "nom": "Enregistrer les sons",
+    "duree": 1,
+    "atout": "son"
+   },
+   {
+    "id": "regles",
+    "nom": "Écrire les règles du jeu",
+    "duree": 1,
+    "atout": "rédaction"
+   },
+   {
+    "id": "decor",
+    "nom": "Dessiner le décor",
+    "duree": 2,
+    "atout": "graphisme",
+    "apres": [
+     "plan"
+    ]
+   }
+  ],
+  "seances": 6,
+  "aujourdhui": 3,
+  "vues": [
+   "gantt",
+   "journal"
+  ],
+  "champs": [
+   "rappel"
+  ],
+  "depart": {
+   "taches": {
+    "plan": {
+     "qui": "jade",
+     "testeur": "sami",
+     "seance": 1,
+     "etat": "fait"
+    },
+    "perso": {
+     "qui": "sami",
+     "testeur": "tom",
+     "seance": 2,
+     "etat": "encours"
+    },
+    "cles": {
+     "qui": "tom",
+     "testeur": "sami",
+     "seance": 4
+    },
+    "sons": {
+     "qui": "tom",
+     "testeur": "jade",
+     "seance": 1,
+     "etat": "fait"
+    },
+    "regles": {
+     "qui": "tom",
+     "testeur": "jade",
+     "seance": 5
+    },
+    "decor": {
+     "qui": "jade",
+     "testeur": "sami",
+     "seance": 2,
+     "etat": "encours"
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "action": "regler",
+    "tache": "cles",
+    "champ": "rappel",
+    "valeur": 3,
+    "texte": "Les clés commencent à la séance 4 : on pose un rappel à la séance 3."
+   },
+   {
+    "action": "note",
+    "genre": "avancement",
+    "tache": "",
+    "note": "Séance 3 : plan et sons faits, déplacement et décor en cours. Avancement 25 %.",
+    "texte": "L'état d'avancement dit ce qui est fait et ce qui reste.",
+    "pause": 3200
+   },
+   {
+    "action": "note",
+    "genre": "probleme",
+    "tache": "perso",
+    "note": "Le personnage traverse le mur du fond quand il court.",
+    "texte": "Un problème : la note décrit exactement ce qui se passe.",
+    "pause": 3200
+   },
+   {
+    "action": "note",
+    "genre": "decision",
+    "tache": "perso",
+    "note": "Tom aide Sami au début de la séance 4, les clés commencent ensuite.",
+    "texte": "Une décision : tout le monde pourra la relire.",
+    "pause": 3200
+   }
+  ]
+ }
+}

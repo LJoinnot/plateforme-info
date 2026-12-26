@@ -1,0 +1,267 @@
+{
+ "titre": "Le tableau dit la vérité",
+ "enonce": "<p>Séance 3 : l'équipe fait le point. Mets le tableau à jour d'après ce que chacun raconte.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Écoute l'équipe et place les cartes. Jade : « Sami a testé et validé mon plan. Je dessine le décor. » Sami : « J'ai fini le déplacement, Tom est en train de l'essayer. » Tom : « Jade a validé les sons. » Les autres tâches n'ont pas commencé.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "programmation",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "plan",
+     "nom": "Dessiner le plan de la cantine",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "perso",
+     "nom": "Programmer le déplacement",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "cles",
+     "nom": "Programmer les clés et la porte",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "perso"
+     ]
+    },
+    {
+     "id": "sons",
+     "nom": "Enregistrer les sons",
+     "duree": 1,
+     "atout": "son"
+    },
+    {
+     "id": "regles",
+     "nom": "Écrire les règles du jeu",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "decor",
+     "nom": "Dessiner le décor",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "plan"
+     ]
+    }
+   ],
+   "seances": 6,
+   "verifs": [
+    {
+     "type": "etat",
+     "message": "Le plan a été testé et validé.",
+     "tache": "plan",
+     "etat": "fait"
+    },
+    {
+     "type": "etat",
+     "message": "Le déplacement est fini mais pas encore validé.",
+     "tache": "perso",
+     "etat": "entest"
+    },
+    {
+     "type": "etat",
+     "message": "Les sons ont été validés.",
+     "tache": "sons",
+     "etat": "fait"
+    },
+    {
+     "type": "etat",
+     "message": "Le décor est en train d'être dessiné.",
+     "tache": "decor",
+     "etat": "encours"
+    },
+    {
+     "type": "etat",
+     "message": "Personne n'a commencé les clés.",
+     "tache": "cles",
+     "etat": "afaire",
+     "garde": true
+    },
+    {
+     "type": "etat",
+     "message": "Personne n'a commencé les règles.",
+     "tache": "regles",
+     "etat": "afaire",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 1,
+      "etat": "fait",
+      "rappel": null
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "tom",
+      "seance": 2,
+      "etat": "entest",
+      "rappel": null
+     },
+     "cles": {
+      "qui": "tom",
+      "testeur": "sami",
+      "seance": 4,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 1,
+      "etat": "fait",
+      "rappel": null
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 5,
+      "etat": "afaire",
+      "rappel": null
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 2,
+      "etat": "encours",
+      "rappel": null
+     }
+    },
+    "journal": []
+   },
+   "depart": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 1
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "tom",
+      "seance": 2
+     },
+     "cles": {
+      "qui": "tom",
+      "testeur": "sami",
+      "seance": 4
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 1
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 5
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 2
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "tableau"
+   ],
+   "champs": [
+    "etat"
+   ],
+   "nomProjet": "Panique à la cantine",
+   "astuce": "« Fini » par son auteur ne veut pas dire « Fait » : la carte passe d'abord par « En test »."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le projet compte 8 séances de travail. Les tâches faites en représentent 2. Quel est l'avancement ?",
+   "attendu": 25,
+   "tolerance": 0,
+   "points": 1,
+   "unite": "%"
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Un autre projet compte 20 séances de travail. Les tâches faites en représentent 13. Quel est l'avancement ?",
+   "attendu": 65,
+   "tolerance": 0,
+   "points": 1,
+   "unite": "%"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le testeur découvre un défaut dans une tâche « En test ». Où va la carte ?",
+   "choix": [
+    "Elle passe dans « Fait »",
+    "Elle revient dans « En cours », avec une note",
+    "Elle est supprimée",
+    "Elle reste là jusqu'à la fin"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un membre a quatre tâches « En cours ». Quel conseil lui donner ?",
+   "choix": [
+    "En commencer une cinquième",
+    "Tout mettre dans « Fait »",
+    "En finir une avant d'en commencer une autre",
+    "Changer d'équipe"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

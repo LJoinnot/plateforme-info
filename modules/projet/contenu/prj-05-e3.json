@@ -1,0 +1,151 @@
+{
+ "titre": "Chantier : la course aux portes ouvertes",
+ "enonce": "<p>Planifier, c'est bien. Tenir le planning, c'est mieux. Conduis le projet jusqu'à la livraison.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "g1",
+   "type": "chantier",
+   "consigne": "Livre le jeu avant les portes ouvertes. Attention à l'absence annoncée en cours de route. Vise l'or.",
+   "nomProjet": "Panique à la cantine",
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "programmation",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "plan",
+     "nom": "Dessiner le plan",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "perso",
+     "nom": "Programmer le déplacement",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "cles",
+     "nom": "Programmer les clés",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "perso"
+     ]
+    },
+    {
+     "id": "sons",
+     "nom": "Enregistrer les sons",
+     "duree": 1,
+     "atout": "son"
+    },
+    {
+     "id": "decor",
+     "nom": "Dessiner le décor",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "regles",
+     "nom": "Écrire les règles",
+     "duree": 1,
+     "atout": "rédaction"
+    }
+   ],
+   "seances": 10,
+   "evenements": [
+    {
+     "seance": 4,
+     "type": "absent",
+     "qui": "jade",
+     "texte": "Jade est malade : elle sera absente à cette séance."
+    }
+   ],
+   "points": 6,
+   "medailles": {
+    "or": 6,
+    "argent": 7
+   },
+   "solution": {
+    "tours": [
+     {
+      "sami": "plan",
+      "jade": "plan",
+      "tom": "sons"
+     },
+     {
+      "sami": "sons",
+      "jade": "plan",
+      "tom": "regles"
+     },
+     {
+      "sami": "perso",
+      "jade": "decor",
+      "tom": "perso"
+     },
+     {
+      "sami": "regles",
+      "tom": "perso"
+     },
+     {
+      "sami": "cles",
+      "jade": "decor",
+      "tom": "cles"
+     },
+     {
+      "sami": "decor",
+      "jade": "cles",
+      "tom": "cles"
+     }
+    ]
+   },
+   "astuce": "Le plan bloque deux autres tâches : il passe en premier. Garde toujours quelqu'un pour tester dès qu'une tâche est prête."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Jade est absente. Quelle est la meilleure réaction de l'équipe ?",
+   "choix": [
+    "Attendre son retour sans rien faire",
+    "Supprimer ses tâches",
+    "Réorganiser les tâches de la séance et noter la décision",
+    "Lui reprocher le retard"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

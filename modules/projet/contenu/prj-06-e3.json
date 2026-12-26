@@ -1,0 +1,178 @@
+{
+ "titre": "Chantier : la semaine des imprévus",
+ "enonce": "<p>Rien ne se passe comme prévu. À toi de garder le cap.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "g1",
+   "type": "chantier",
+   "consigne": "Livre la borne de la cantine malgré une absence et un changement demandé par le cuisinier.",
+   "nomProjet": "la borne de la cantine",
+   "membres": [
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍🎨",
+     "atouts": [
+      "graphisme",
+      "programmation"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🏫",
+     "atouts": [
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "menu",
+     "nom": "Rédiger la liste des plats",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "ecran",
+     "nom": "Dessiner les écrans",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "panier",
+     "nom": "Programmer le panier",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "menu"
+     ]
+    },
+    {
+     "id": "ticket",
+     "nom": "Programmer le ticket",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "panier"
+     ]
+    },
+    {
+     "id": "aide",
+     "nom": "Écrire le mode d'emploi",
+     "duree": 2,
+     "atout": "rédaction",
+     "apres": [
+      "ecran"
+     ]
+    }
+   ],
+   "seances": 12,
+   "evenements": [
+    {
+     "seance": 3,
+     "type": "absent",
+     "qui": "zoe",
+     "texte": "Zoé participe à un tournoi : elle est absente à cette séance."
+    },
+    {
+     "seance": 5,
+     "type": "retour",
+     "tache": "panier",
+     "plus": 2,
+     "texte": "Le cuisinier demande une remise : le panier demande une séance de travail en plus."
+    }
+   ],
+   "points": 6,
+   "medailles": {
+    "or": 8,
+    "argent": 9
+   },
+   "solution": {
+    "tours": [
+     {
+      "zoe": "menu",
+      "noe": "ecran",
+      "ines": "menu"
+     },
+     {
+      "zoe": "ecran",
+      "noe": "menu",
+      "ines": "menu"
+     },
+     {
+      "noe": "panier",
+      "ines": "aide"
+     },
+     {
+      "zoe": "panier",
+      "noe": "panier",
+      "ines": "aide"
+     },
+     {
+      "zoe": "panier",
+      "noe": "aide",
+      "ines": "panier"
+     },
+     {
+      "zoe": "panier",
+      "ines": "panier"
+     },
+     {
+      "zoe": "ticket",
+      "noe": "ticket",
+      "ines": "ticket"
+     },
+     {
+      "noe": "ticket",
+      "ines": "ticket"
+     }
+    ]
+   },
+   "astuce": "Noé peut remplacer Zoé en programmation. Finis et teste vite ce qui bloque les autres."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Deux séances de retard à mi-parcours. Quelles réactions sont acceptables ? Coche-les toutes.",
+   "choix": [
+    "Réduire un objectif secondaire avec l'accord du demandeur",
+    "Supprimer tous les tests",
+    "Cacher le retard au professeur",
+    "Utiliser la marge prévue"
+   ],
+   "bonnes": [
+    0,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Un membre est bloqué depuis une séance. Remets la réaction de l'équipe dans l'ordre.",
+   "elements": [
+    "Elle modifie le planning",
+    "Il explique le problème à la réunion éclair",
+    "Elle note la décision dans le journal",
+    "L'équipe cherche une solution ensemble"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

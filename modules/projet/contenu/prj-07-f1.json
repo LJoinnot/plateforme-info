@@ -1,0 +1,150 @@
+{
+ "titre": "Formatif : le contrôle du site du club photo",
+ "enonce": "<p>Le site du club photo est livré. Contrôle-le avec son cahier des charges.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "recette",
+   "consigne": "Visite toutes les pages et remplis la fiche de contrôle.",
+   "nomProjet": "le site du club photo",
+   "produit": {
+    "type": "site",
+    "adresse": "clubphoto.ecole.example",
+    "titre": "Club photo",
+    "menu": [
+     [
+      "Accueil",
+      0
+     ],
+     [
+      "Photos",
+      1
+     ],
+     [
+      "Horaires",
+      1
+     ],
+     [
+      "Contact",
+      3
+     ]
+    ],
+    "pages": [
+     {
+      "titre": "Bienvenue au club photo",
+      "chemin": "/",
+      "textes": [
+       "Chaque mardi, on apprend à regarder."
+      ]
+     },
+     {
+      "titre": "Photos",
+      "chemin": "/photos",
+      "textes": [
+       "Nos images préférées."
+      ],
+      "images": [
+       {
+        "dessin": "🌉",
+        "credit": "Le pont, Zoé, 5e B"
+       },
+       {
+        "dessin": "🌳",
+        "credit": ""
+       }
+      ]
+     },
+     {
+      "titre": "Horaires",
+      "chemin": "/horaires",
+      "textes": [
+       "Mardi, de 12 h 15 à 13 h, local 118."
+      ]
+     },
+     {
+      "titre": "Contact",
+      "chemin": "/contact",
+      "textes": [
+       "Une question ? Écris-nous."
+      ],
+      "formulaire": true
+     }
+    ],
+    "exige": [
+     "nom",
+     "mel",
+     "texte"
+    ],
+    "exigeMel": false,
+    "merci": "Merci, ton message est envoyé.",
+    "pied": "Site réalisé par le club photo."
+   },
+   "criteres": [
+    {
+     "id": "k1",
+     "texte": "Chaque lien du menu ouvre la page qui porte son nom."
+    },
+    {
+     "id": "k2",
+     "texte": "Chaque image est accompagnée du nom de son auteur."
+    },
+    {
+     "id": "k3",
+     "texte": "Un formulaire incomplet est refusé avec un message."
+    },
+    {
+     "id": "k4",
+     "texte": "Une adresse électronique sans @ est refusée."
+    },
+    {
+     "id": "k5",
+     "texte": "Un message de remerciement apparaît après l'envoi."
+    },
+    {
+     "id": "k6",
+     "texte": "Le pied de page dit qui a réalisé le site."
+    }
+   ],
+   "constats": [
+    "Le lien « Horaires » ouvre la page Photos.",
+    "La deuxième image n'a pas de nom d'auteur.",
+    "Le message part avec l'adresse « zoe ».",
+    "Le formulaire vide est envoyé.",
+    "La page Contact n'existe pas."
+   ],
+   "points": 6
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque point du projet à la question à se poser.",
+   "gauche": [
+    "Objectif final",
+    "Ressources humaines",
+    "Planification",
+    "Répartition des tâches"
+   ],
+   "droite": [
+    "A-t-on livré le site prévu ?",
+    "Les atouts de chacun ont-ils servi ?",
+    "A-t-on tenu les délais ?",
+    "La charge était-elle équitable ?"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quels essais testent les limites d'une borne qui accepte 1 à 5 articles ? Coche-les tous.",
+   "choix": [
+    "6 articles",
+    "3 articles, trois fois de suite",
+    "0 article",
+    "5 articles"
+   ],
+   "points": 2,
+   "multiple": true
+  }
+ ]
+}

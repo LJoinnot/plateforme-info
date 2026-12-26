@@ -36,7 +36,7 @@ function raccourciAlbum(u, app = "calc") {
   return lien;
 }
 
-// opts (autres modules, ex. HTML et CSS) : { titre, lien(etape) → href, sansRaccourcis, album (app de l'album à proposer) }
+// opts (autres modules, ex. HTML et CSS) : { titre, lien(etape) → href, sansRaccourcis, album (app de l'album à proposer), raccourcis[{ id, href, titre, texte, texteProf }] }
 export async function vueAccueil(ctx, opts = {}) {
   const u = session.get();
   const cat = await ctx.catalogue();
@@ -51,7 +51,7 @@ export async function vueAccueil(ctx, opts = {}) {
     raccourciAlbum(u),
     u.role === "prof" ? el("a", { className: "carte raccourci", href: "#/prof" }, el("strong", {}, "⚙️ Panneau enseignant"), el("span", {}, "Élèves, épreuves, publication")) : null,
   ));
-  if (opts.album) noeud.append(el("div", { className: "raccourcis" }, raccourciAlbum(u, opts.album)));
+  if (opts.album) noeud.append(el("div", { className: "raccourcis" }, ...(opts.raccourcis || []).map((r) => el("a", { className: "carte raccourci", href: r.href, id: r.id }, el("strong", {}, r.titre), el("span", {}, u.role === "prof" ? r.texteProf : r.texte))), raccourciAlbum(u, opts.album)));
   if (u.role === "eleve" && !opts.sansRaccourcis) {
     const panneau = panneauRemediation(remediation.liste(), { naviguer: ctx.naviguer });
     if (panneau) noeud.append(panneau);

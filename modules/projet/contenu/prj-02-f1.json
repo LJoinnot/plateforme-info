@@ -1,0 +1,110 @@
+{
+ "titre": "Formatif : l'appli des casiers",
+ "enonce": "<p>Les élèves oublient le numéro et l'horaire d'accès de leur casier. Une équipe prépare une application. Aide-la à formuler son projet.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Complète cette partie du canevas et écarte les fiches inutilisables.",
+   "nomProjet": "l'appli des casiers",
+   "rubriques": [
+    {
+     "id": "contexte",
+     "nom": "Contexte",
+     "icone": "🌍",
+     "aide": "pourquoi ce projet ?"
+    },
+    {
+     "id": "final",
+     "nom": "Objectif final",
+     "icone": "🎯",
+     "aide": "le produit terminé"
+    },
+    {
+     "id": "operationnels",
+     "nom": "Objectifs opérationnels",
+     "icone": "🪜",
+     "aide": "les étapes vérifiables"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Le secrétariat reçoit quinze demandes par jour au sujet des casiers"
+    },
+    {
+     "id": "f2",
+     "texte": "Une application qui donne à chaque élève le numéro et l'horaire de son casier"
+    },
+    {
+     "id": "f3",
+     "texte": "Un code élève inconnu affiche un message d'erreur"
+    },
+    {
+     "id": "f4",
+     "texte": "L'horaire du jour s'affiche en moins de 2 secondes"
+    },
+    {
+     "id": "f5",
+     "texte": "L'application sera au top"
+    },
+    {
+     "id": "f6",
+     "texte": "Depuis septembre, l'accès aux casiers est limité à trois moments de la journée"
+    },
+    {
+     "id": "f7",
+     "texte": "Le bouton Retour ramène toujours à l'écran d'accueil"
+    },
+    {
+     "id": "f8",
+     "texte": "Nous serons très motivés"
+    }
+   ],
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle reformulation rend « l'application est facile à utiliser » vérifiable ?",
+   "choix": [
+    "9 élèves sur 10 trouvent leur casier sans aide au premier essai",
+    "L'application est vraiment très facile à utiliser",
+    "L'application est plus facile que les autres",
+    "Les boutons sont jolis"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Vérifiable ou à réécrire ?",
+   "categories": [
+    "Vérifiable",
+    "À réécrire"
+   ],
+   "elements": [
+    "La liste contient les 320 casiers",
+    "L'écran est clair",
+    "Le programme refuse un numéro négatif",
+    "Les élèves aiment l'application"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Laquelle de ces phrases est un choix technique, et non un objectif ?",
+   "choix": [
+    "Afficher l'horaire du jour",
+    "Ranger les numéros de casier dans un tableau",
+    "Prévenir quand le code est inconnu",
+    "Aider les élèves à retrouver leur casier"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

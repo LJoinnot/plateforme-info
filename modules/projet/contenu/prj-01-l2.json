@@ -1,0 +1,103 @@
+{
+ "titre": "Les composantes du cahier des charges",
+ "sections": [
+  {
+   "titre": "Quatre grandes parties",
+   "html": "<p>Un <strong>canevas</strong> est un modèle à remplir. Celui de ce cours a quatre parties et neuf rubriques :</p><table><tr><th>Partie</th><th>Rubriques</th><th>La question posée</th></tr><tr><td><strong>Contexte</strong></td><td>contexte</td><td>Pourquoi ce projet ? Quel besoin, quel problème ?</td></tr><tr><td><strong>Objectifs</strong></td><td>objectif final, objectifs opérationnels</td><td>Quel produit ? Par quelles étapes vérifiables ?</td></tr><tr><td><strong>Cadre</strong></td><td>public cible, limites, délais</td><td>Pour qui ? Jusqu'où ? Pour quand ?</td></tr><tr><td><strong>Ressources</strong></td><td>documentaires, humaines, matérielles</td><td>Avec quelles informations, quelles personnes, quel matériel ?</td></tr></table>"
+  },
+  {
+   "titre": "Un exemple suivi dans toute la planète",
+   "html": "<p>Quatre élèves préparent le jeu <strong>« Panique à la cantine »</strong>. Voici le début de leur cahier des charges :</p><ul><li><strong>Contexte</strong> : à la journée portes ouvertes, les visiteurs passent vite devant la salle informatique. L'école veut les retenir avec un jeu créé par des élèves.</li><li><strong>Objectif final</strong> : un jeu jouable au clavier où un élève récupère trois clés dans la cantine sans être vu du surveillant.</li><li><strong>Public cible</strong> : enfants de 10 à 12 ans en visite.</li><li><strong>Délais</strong> : prêt le vendredi avant les portes ouvertes, soit dix séances de deux heures.</li></ul>"
+  },
+  {
+   "titre": "Et le reste ?",
+   "html": "<p>Le cahier des charges dit <em>quoi</em>, <em>pour qui</em> et <em>avec quoi</em>. Deux documents le complètent :</p><ul><li>la <strong>planification</strong> : quelles tâches, dans quel ordre, faites par qui et quand ;</li><li>l'<strong>état d'avancement</strong> : où en est chaque tâche aujourd'hui.</li></ul><p>À la fin, tu vérifieras <strong>sept points</strong> : objectif final, objectifs opérationnels, ressources humaines, ressources matérielles, planification, répartition des tâches et état d'avancement.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Ranger les idées dans le canevas",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "contexte",
+    "nom": "Contexte",
+    "icone": "🌍",
+    "aide": "pourquoi ce projet ?"
+   },
+   {
+    "id": "final",
+    "nom": "Objectif final",
+    "icone": "🎯",
+    "aide": "le produit terminé"
+   },
+   {
+    "id": "public",
+    "nom": "Public cible",
+    "icone": "👥",
+    "aide": "pour qui ?"
+   },
+   {
+    "id": "delais",
+    "nom": "Délais",
+    "icone": "⏳",
+    "aide": "pour quand ?"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "Un jeu jouable au clavier où l'on récupère trois clés"
+   },
+   {
+    "id": "b",
+    "texte": "Les visiteurs passent trop vite devant la salle informatique"
+   },
+   {
+    "id": "c",
+    "texte": "Enfants de 10 à 12 ans"
+   },
+   {
+    "id": "d",
+    "texte": "Dix séances, jusqu'aux portes ouvertes"
+   },
+   {
+    "id": "e",
+    "texte": "Ce sera un super jeu"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "contexte",
+    "texte": "Un problème constaté : c'est le contexte."
+   },
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "final",
+    "texte": "Le produit terminé, décrit en une phrase : l'objectif final."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "public",
+    "texte": "À qui s'adresse le jeu ? Au public cible."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "delais",
+    "texte": "Le temps disponible : les délais."
+   },
+   {
+    "action": "poser",
+    "fiche": "e",
+    "rubrique": "",
+    "texte": "« Un super jeu » ne dit rien de précis : on écarte cette fiche."
+   }
+  ]
+ }
+}

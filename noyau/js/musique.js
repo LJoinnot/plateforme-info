@@ -123,13 +123,19 @@ const AMBIANCES = {
     chip: { tempo: 108, basse: [0, 4, 1, 3],
       melodies: [[5, -1, 7, -1, 8, -1, 7, 5, 3, -1, 5, -1, -1, -1, 2, -1], [4, -1, 5, 7, -1, 5, 4, -1, 2, -1, 4, -1, 5, -1, -1, -1], [6, -1, 5, -1, 4, -1, 3, -1, 4, 5, 6, -1, 8, -1, -1, -1], [7, -1, 5, -1, 3, 5, -1, 6, 5, -1, -1, -1, 3, -1, -1, -1]],
       bruit: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0] } },
+  "tour-de-controle": { // Projet (5e) : mineur dorien, basse régulière comme un compte à rebours
+    gamme: [146.83, 174.61, 196.0, 220.0, 246.94, 293.66, 349.23, 392.0, 440.0, 493.88],
+    accords: [[0, 3, 5], [2, 4, 7], [1, 3, 6], [0, 2, 5]], filtre: 2100,
+    chip: { tempo: 96, basse: [0, 2, 1, 0],
+      melodies: [[5, -1, -1, 6, 7, -1, 6, -1, 5, -1, 3, -1, -1, -1, 4, -1], [7, -1, 8, -1, 7, -1, 6, -1, 4, -1, -1, 5, 6, -1, -1, -1], [6, -1, 5, -1, 3, -1, 5, 6, 8, -1, 7, -1, 6, -1, -1, -1], [5, -1, 3, 4, 5, -1, 7, -1, 5, -1, -1, -1, 0, -1, -1, -1]],
+      bruit: [1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0] } },
 };
 // Les boucles 8 bits ont la durée d'une mesure de 16 doubles-croches
 Object.values(AMBIANCES).forEach((a) => { if (a.chip) a.dureeAccord = 16 * 60 / a.chip.tempo / 4; });
 // Ambiance par défaut de chaque contexte (si l'élève n'a pas choisi la sienne dans la boutique)
 const PAR_DEFAUT = { tableur: "station-calme", web: "atelier-orbital", materiel: "forge-douce", logiciels: "flux-systeme", clavier: "touches-lunaires", "traitement-texte": "plume-calme", presentations: "projecteur-doux", boutique: "station-calme",
   blocs: "pixel-orbite", "python-editeur": "code-cosmique", python: "serpent-stellaire", securite: "bouclier-quantique",
-  csharp: "forteresse-diese", reseau: "nebuleuse-reseau", poo: "forge-objets", unity: "chantier-orbital" };
+  csharp: "forteresse-diese", reseau: "nebuleuse-reseau", poo: "forge-objets", unity: "chantier-orbital", projet: "tour-de-controle" };
 
 let ctx = null, sortie = null, filtre = null, echo = null;
 let ambianceVoulue = null, ambianceJouee = null, minuteur = null, pas = 0;

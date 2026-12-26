@@ -1,0 +1,116 @@
+{
+ "titre": "Ton premier chantier",
+ "enonce": "<p>Conduis un petit projet, séance par séance. À chaque séance, donne une tâche à chacun, puis joue la séance. Une tâche terminée doit encore être testée par quelqu'un d'autre que son auteur.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "g1",
+   "type": "chantier",
+   "consigne": "Livre la page d'accueil du club le plus vite possible. Tu peux annuler des séances et recommencer autant que tu veux pour gagner une meilleure médaille.",
+   "nomProjet": "la page d'accueil du club",
+   "membres": [
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme",
+      "rédaction"
+     ]
+    },
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "t",
+     "nom": "Rédiger les textes",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "l",
+     "nom": "Dessiner le logo",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "p",
+     "nom": "Programmer la page",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "t"
+     ]
+    }
+   ],
+   "seances": 9,
+   "evenements": [],
+   "points": 5,
+   "medailles": {
+    "or": 5,
+    "argent": 6
+   },
+   "solution": {
+    "tours": [
+     {
+      "ines": "t",
+      "noe": "l"
+     },
+     {
+      "ines": "l",
+      "noe": "t"
+     },
+     {
+      "ines": "l",
+      "noe": "p"
+     },
+     {
+      "ines": "p",
+      "noe": "p"
+     },
+     {
+      "ines": "p"
+     }
+    ]
+   },
+   "astuce": "Regarde ce qui attend autre chose : la page ne commence que lorsque les textes sont faits, donc testés. Ils passent en premier."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi une tâche est-elle testée par une autre personne que son auteur ?",
+   "choix": [
+    "Un regard neuf voit des défauts que l'auteur ne remarque plus",
+    "Pour que l'auteur puisse partir plus tôt",
+    "Parce que l'auteur n'a pas le droit d'ouvrir son fichier",
+    "Pour faire durer le projet"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Pourquoi une tâche confiée à quelqu'un qui n'a pas l'atout utile pose-t-elle problème dans le planning ?",
+   "choix": [
+    "Elle ne sera jamais terminée",
+    "Elle prend plus de temps",
+    "Elle n'a pas besoin de test",
+    "Elle disparaît du cahier des charges"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "titre": "Découper et répartir le travail",
+ "sections": [
+  {
+   "titre": "De l'objectif aux tâches",
+   "html": "<p>Un objectif opérationnel dit <em>quel résultat</em> on veut. Une <strong>tâche</strong> dit <em>ce qu'il faut faire</em> pour l'obtenir. Une bonne tâche :</p><ul><li>commence par un <strong>verbe</strong> : dessiner, programmer, rédiger, tester ;</li><li>produit un résultat que l'on peut <strong>montrer</strong> ;</li><li>dure <strong>une à trois séances</strong>. Plus longue, on la découpe ;</li><li>a un <strong>responsable</strong> et un <strong>testeur</strong>.</li></ul><p>« Faire le jeu » n'est pas une tâche : c'est tout le projet.</p>"
+  },
+  {
+   "titre": "Répartir équitablement",
+   "html": "<p>Trois règles pour répartir :</p><ol><li><strong>Un seul responsable par tâche.</strong> Il peut se faire aider, mais on sait à qui poser la question.</li><li><strong>Des atouts bien utilisés.</strong> La personne à l'aise en dessin dessine, sauf si elle est déjà surchargée. Un projet est aussi l'occasion d'apprendre.</li><li><strong>Une charge équilibrée.</strong> Compte les séances de travail de chacun et compare.</li></ol><p>Quand tu travailles seul, la règle change peu : tu notes tes tâches de la même façon et tu demandes à un camarade de tester.</p>"
+  },
+  {
+   "titre": "Le testeur n'est pas l'auteur",
+   "html": "<p>L'auteur connaît son travail et l'utilise toujours de la « bonne » manière. Une autre personne essaie ce que l'auteur n'a pas imaginé. C'est pourquoi chaque tâche a un testeur <strong>différent</strong> du responsable.</p><p>Dans l'outil, chaque carte de tâche affiche le responsable, le testeur, la durée et les atouts utiles.</p>"
+  }
+ ],
+ "demo": {
+  "type": "espace",
+  "id": "demo",
+  "titre": "Répartir les tâches",
+  "nomProjet": "Panique à la cantine",
+  "membres": [
+   {
+    "id": "sami",
+    "nom": "Sami",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation"
+    ]
+   },
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍🎨",
+    "atouts": [
+     "graphisme"
+    ]
+   },
+   {
+    "id": "tom",
+    "nom": "Tom",
+    "icone": "🎧",
+    "atouts": [
+     "son",
+     "programmation",
+     "rédaction"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "plan",
+    "nom": "Dessiner le plan de la cantine",
+    "duree": 1,
+    "atout": "graphisme"
+   },
+   {
+    "id": "perso",
+    "nom": "Programmer le déplacement",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "plan"
+    ]
+   },
+   {
+    "id": "cles",
+    "nom": "Programmer les clés et la porte",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "perso"
+    ]
+   },
+   {
+    "id": "sons",
+    "nom": "Enregistrer les sons",
+    "duree": 1,
+    "atout": "son"
+   }
+  ],
+  "seances": 6,
+  "vues": [
+   "tableau"
+  ],
+  "champs": [
+   "qui",
+   "testeur"
+  ],
+  "etapes": [
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "qui",
+    "valeur": "jade",
+    "texte": "Le plan demande du graphisme : Jade en est responsable."
+   },
+   {
+    "action": "regler",
+    "tache": "perso",
+    "champ": "qui",
+    "valeur": "sami",
+    "texte": "Deux séances de programmation pour Sami."
+   },
+   {
+    "action": "regler",
+    "tache": "cles",
+    "champ": "qui",
+    "valeur": "tom",
+    "texte": "Tom sait aussi programmer : on évite de surcharger Sami."
+   },
+   {
+    "action": "regler",
+    "tache": "sons",
+    "champ": "qui",
+    "valeur": "tom",
+    "texte": "Les sons sont pour Tom."
+   },
+   {
+    "action": "regler",
+    "tache": "perso",
+    "champ": "testeur",
+    "valeur": "jade",
+    "texte": "Chaque tâche reçoit un testeur différent de son responsable."
+   },
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "testeur",
+    "valeur": "sami",
+    "texte": "Regarde la charge de chacun en haut : elle est équilibrée."
+   }
+  ]
+ }
+}

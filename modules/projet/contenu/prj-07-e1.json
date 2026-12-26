@@ -1,0 +1,129 @@
+{
+ "titre": "Testeur de la borne",
+ "enonce": "<p>La borne de la cantine est terminée… d'après son auteur. À toi de la contrôler.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "recette",
+   "consigne": "Essaie la borne, puis donne un verdict pour chaque critère du cahier des charges. Pour un critère non conforme, choisis le constat qui correspond.",
+   "nomProjet": "la borne de la cantine",
+   "produit": {
+    "type": "borne",
+    "titre": "La borne de la cantine",
+    "articles": [
+     {
+      "icone": "🥪",
+      "nom": "Sandwich",
+      "prix": 3.5
+     },
+     {
+      "icone": "🥤",
+      "nom": "Jus de fruits",
+      "prix": 1.2,
+      "calcul": 1.5
+     },
+     {
+      "icone": "🍎",
+      "nom": "Fruit",
+      "prix": 0.8
+     }
+    ],
+    "remise": {
+     "seuil": 10,
+     "taux": 10
+    },
+    "max": 5,
+    "refuseVide": false,
+    "annule": true,
+    "ticket": 41,
+    "pas": 1
+   },
+   "criteres": [
+    {
+     "id": "k1",
+     "texte": "Le total affiché est la somme exacte des prix."
+    },
+    {
+     "id": "k2",
+     "texte": "Dès 10 €, une remise de 10 % est appliquée."
+    },
+    {
+     "id": "k3",
+     "texte": "On ne peut pas commander plus de 5 exemplaires du même article."
+    },
+    {
+     "id": "k4",
+     "texte": "Une commande vide est refusée avec un message."
+    },
+    {
+     "id": "k5",
+     "texte": "« Tout annuler » remet toutes les quantités à 0."
+    },
+    {
+     "id": "k6",
+     "texte": "Chaque commande reçoit un numéro de ticket différent."
+    }
+   ],
+   "constats": [
+    "Un jus de fruits seul compte 1,50 € au lieu de 1,20 €.",
+    "Un ticket est donné alors que le panier est vide.",
+    "La remise n'est jamais appliquée.",
+    "On peut commander 6 fruits.",
+    "Deux commandes ont le même numéro."
+   ],
+   "solution": {
+    "k1": {
+     "v": "non",
+     "c": 0
+    },
+    "k2": {
+     "v": "ok",
+     "c": null
+    },
+    "k3": {
+     "v": "ok",
+     "c": null
+    },
+    "k4": {
+     "v": "non",
+     "c": 1
+    },
+    "k5": {
+     "v": "ok",
+     "c": null
+    },
+    "k6": {
+     "v": "ok",
+     "c": null
+    }
+   },
+   "points": 6,
+   "astuce": "Essaie chaque article seul, puis une grosse commande, puis une commande vide."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le prix normal d'une commande est de 12 €. Quel total la borne doit-elle afficher avec la remise de 10 % ?",
+   "attendu": 10.8,
+   "tolerance": 0,
+   "points": 1,
+   "unite": "€"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel essai vérifie le mieux « 5 exemplaires au maximum » ?",
+   "choix": [
+    "Commander 2 exemplaires",
+    "Commander un article de chaque sorte",
+    "Commander 5 exemplaires, puis essayer d'en ajouter un 6e",
+    "Lire le programme"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}
