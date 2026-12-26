@@ -5,14 +5,19 @@
 //   t.taches  = [{ id, nom, duree (en séances), atout (compétence utile), apres: [ids des tâches à finir avant] }]
 //   t.vues    = parmi taches, planning, journal ; t.champs = parmi phase, qui, etat (réglages visibles dans la vue des tâches)
 //   t.seances = nombre de séances du planning ; t.depart = état de départ ; t.genres = genres de notes proposés au journal
-// Réponse : { taches: { id: { phase: 0|1|2|null, qui, seance, etat: afaire|encours|fini } }, journal: [{ genre, tache, texte }] }
+//   t.controle = { titre, cahier: [{ id, texte }], produit: { langage, code, monde, capteurs } } : vue « Contrôle final ». L'élève lance le
+//   produit de l'équipe dans le simulateur (programme en lecture seule), puis donne son verdict pour chaque exigence du cahier des charges.
+// Réponse : { taches: { id: { phase: 0|1|2|null, qui, seance, etat: afaire|encours|fini } }, journal: [{ genre, tache, texte }],
+//             controle: { idExigence: "ok" | "ko" } (seulement s'il y a un contrôle, et dès le premier verdict) }
 // (corrigée par TheorieEngine, type « projet »). Tout se fait au clic ou au clavier.
-import { el } from "../../../noyau/js/outils.js";
+import { el, chargerCss } from "../../../noyau/js/outils.js";
+import { Atelier } from "./atelier.js";
 
 export const PHASES = ["Préparation", "Développement", "Clôture"];
 const ETATS = [["afaire", "À faire"], ["encours", "En cours"], ["fini", "Terminé"]];
 const GENRES = [["avancement", "📈 État d'avancement"], ["probleme", "⚠️ Problème rencontré"], ["decision", "🤝 Décision de l'équipe"], ["source", "©️ Source utilisée"], ["bilan", "🔎 Bilan du projet"]];
-const VUES = { taches: "📋 Tâches", planning: "📅 Planning", journal: "📓 Journal de bord" };
+const VUES = { taches: "📋 Tâches", planning: "📅 Planning", journal: "📓 Journal de bord", controle: "✅ Contrôle final" };
+const VERDICTS = [["ok", "✅ Respectée"], ["ko", "❌ Non respectée"]];
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const copie = (x) => JSON.parse(JSON.stringify(x));
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
@@ -22,7 +27,8 @@ export class TableauProjet {
     this.t = t; this.onChange = onChange; this.lectureSeule = lectureSeule; this.verrou = lectureSeule;
     this.membres = t.membres || []; this.taches = t.taches || [];
     this.champs = t.champs || ["phase", "qui", "etat"];
-    this.vues = (Array.isArray(t.vues) ? t.vues : Object.keys(VUES)).filter((v) => VUES[v]);
+    this.controle = t.controle && Array.isArray(t.controle.cahier) && t.controle.cahier.length ? t.controle : null;
+    this.vues = (Array.isArray(t.vues) ? t.vues : Object.keys(VUES)).filter((v) => VUES[v] && (v !== "controle" || this.controle));
     this.seances = Math.max(1, Math.min(12, Number(t.seances) || 6));
     this.genres = GENRES.filter(([g]) => !t.genres || t.genres.includes(g));
     this.vue = this.vues[0];
@@ -33,9 +39,19 @@ export class TableauProjet {
     this.onglets = el("div", { className: "gt-onglets proj-onglets", role: "tablist" });
     this.corps = el("div", { className: "proj-corps" });
     this.statut = el("div", { className: "expl-statut", role: "status" });
+    // Le produit à contrôler garde sa place hors de la zone redessinée : son simulateur ne doit pas être reconstruit à chaque clic
+    this.atelier = null; this.montage = null;
+    this.zoneProduit = el("div", { className: "proj-produit", hidden: true });
+    if (this.controle && this.vues.includes("controle")) {
+      const p = this.controle.produit || {};
+      this.atelier = new Atelier({ langage: p.langage || "makecode", depart: p.code || "", monde: p.monde || {}, capteurs: p.capteurs }, { lectureSeule: true });
+      this.zoneProduit.append(
+        el("p", { className: "proj-aide" }, "Lance le produit de l'équipe, observe-le et relis son programme. Chaque exigence du cahier des charges est-elle respectée ? Donne ton verdict, point par point."),
+        el("p", { className: "proj-produit-titre" }, "🔎 Le produit à contrôler : " + (this.controle.titre || "le programme de l'équipe")), this.atelier.noeud);
+    }
     this.noeud = el("div", { className: "fenetre proj" + (lectureSeule ? " proj-lecture" : "") },
       el("div", { className: "fenetre-barre" }, el("span", { className: "fenetre-titre" }, "🛰️ " + (t.nomProjet || "Tableau de mission") + " · espace de l'équipe"), this.avancement),
-      this.equipe, this.onglets, this.corps, el("div", { className: "gt-pied proj-pied" }, this.statut));
+      this.equipe, this.onglets, this.zoneProduit, this.corps, el("div", { className: "gt-pied proj-pied" }, this.statut));
     this.dire("Tout ce que l'équipe règle ici est enregistré et visible par tous ses membres.");
     this.dessiner();
   }
@@ -48,9 +64,20 @@ export class TableauProjet {
       taches[x.id] = { phase: [0, 1, 2].includes(d.phase) ? d.phase : null, qui: this.membres.some((m) => m.id === d.qui) ? d.qui : "", seance: Number.isInteger(d.seance) && d.seance >= 1 && d.seance <= this.seances ? d.seance : null, etat: ETATS.some(([e]) => e === d.etat) ? d.etat : "afaire" };
     });
     const journal = (Array.isArray(v && v.journal) ? v.journal : []).filter((n) => n && typeof n === "object").slice(0, 30).map((n) => ({ genre: String(n.genre || ""), tache: String(n.tache || ""), texte: String(n.texte || "").slice(0, 300) }));
-    return { taches, journal };
+    if (!this.controle) return { taches, journal };
+    const verdicts = (v && typeof v === "object" && v.controle) || {}, controle = {};
+    this.controle.cahier.forEach((x) => { if (verdicts[x.id] === "ok" || verdicts[x.id] === "ko") controle[x.id] = verdicts[x.id]; });
+    return { taches, journal, controle };
   }
-  valeur() { return copie(this.etat); }
+  /** Sans verdict, la réponse garde la forme d'un tableau sans contrôle (comme le moteur de correction). */
+  valeur() { const e = copie(this.etat); if (e.controle && !Object.keys(e.controle).length) delete e.controle; return e; }
+  /** Prépare le simulateur du produit à contrôler (une seule fois, quand la vue « Contrôle final » s'affiche). */
+  monter(tout) {
+    if (!this.atelier || (!tout && this.vue !== "controle")) return Promise.resolve();
+    this.montage = this.montage || chargerCss("modules/programmation/css/programmation.css").then(() => this.atelier.monter());
+    return this.montage;
+  }
+  detruire() { if (this.atelier) this.atelier.detruire(); }
   restaurer(v) { if (v && typeof v === "object") { this.etat = this.completer(v); this.dessiner(); } }
   verrouiller(oui) { this.verrou = oui || this.lectureSeule; this.dessiner(); }
   reinitialiser() { this.etat = this.completer(this.t.depart); this.brouillon.texte = ""; this.dire("Le tableau est revenu à son état de départ."); this.dessiner(); }
@@ -82,13 +109,26 @@ export class TableauProjet {
     return true;
   }
   supprimerNote(i) { if (this.verrou) return; this.etat.journal.splice(i, 1); this.dire("Note supprimée."); this.change(); }
+  /** Verdict du contrôle final pour une exigence : « ok », « ko », ou rien pour l'effacer (second clic sur le même bouton). */
+  juger(id, verdict) {
+    const x = this.controle && this.controle.cahier.find((y) => y.id === id);
+    if (!x || this.verrou) return;
+    const c = { ...this.etat.controle };
+    if (c[id] === verdict || !verdict) delete c[id]; else c[id] = verdict;
+    this.etat = this.completer({ ...this.etat, controle: c });
+    const n = this.controle.cahier.indexOf(x) + 1, v = this.etat.controle[id];
+    this.dire(v ? `Exigence ${n} : ${v === "ok" ? "respectée" : "non respectée"}.` : `Exigence ${n} : verdict effacé.`);
+    this.change();
+  }
 
   // ------------------------------------------------------------------ dessin
   dessiner() {
     // Le dessin est refait à chaque réglage : on rend ensuite le focus à la même commande (clavier)
     const actif = this.noeud && this.noeud.contains(document.activeElement) ? document.activeElement : null, d = actif ? actif.dataset : {};
     const hote = actif && actif.closest("[data-tache]");
-    const cle = d.seance && hote ? `[data-tache="${hote.dataset.tache}"] [data-seance="${d.seance}"]` : d.champ ? `[data-champ="${d.champ}"]` + (d.tache ? `[data-tache="${d.tache}"]` : "") : d.vue ? `[data-vue="${d.vue}"]` : "";
+    const exigence = actif && actif.closest("[data-exigence]");
+    const cle = d.verdict && exigence ? `[data-exigence="${exigence.dataset.exigence}"] [data-verdict="${d.verdict}"]`
+      : d.seance && hote ? `[data-tache="${hote.dataset.tache}"] [data-seance="${d.seance}"]` : d.champ ? `[data-champ="${d.champ}"]` + (d.tache ? `[data-tache="${d.tache}"]` : "") : d.vue ? `[data-vue="${d.vue}"]` : "";
     this.redessiner();
     const suite = cle && this.noeud.querySelector(cle);
     if (suite && !suite.disabled) suite.focus({ preventScroll: true });
@@ -100,7 +140,9 @@ export class TableauProjet {
     this.onglets.hidden = this.vues.length < 2;
     this.onglets.replaceChildren(...this.vues.map((v) => el("button", { type: "button", role: "tab", className: "gt-onglet" + (v === this.vue ? " actif" : ""), "aria-selected": String(v === this.vue), dataset: { vue: v },
       onclick: () => { this.vue = v; this.dessiner(); } }, VUES[v])));
-    this.corps.replaceChildren(...{ taches: () => this.vueTaches(), planning: () => this.vuePlanning(), journal: () => this.vueJournal() }[this.vue]().filter(Boolean));
+    this.zoneProduit.hidden = this.vue !== "controle";
+    if (this.vue === "controle" && this.noeud.isConnected) this.monter();
+    this.corps.replaceChildren(...{ taches: () => this.vueTaches(), planning: () => this.vuePlanning(), journal: () => this.vueJournal(), controle: () => this.vueControle() }[this.vue]().filter(Boolean));
   }
   dessinerEquipe() {
     const ch = this.charges(), max = Math.max(1, ...Object.values(ch)), total = this.taches.reduce((s, x) => s + (Number(x.duree) || 1), 0);
@@ -177,8 +219,19 @@ export class TableauProjet {
     return [notes, formulaire];
   }
 
+  /** Contrôle final : la fiche de contrôle, une ligne par exigence du cahier des charges (le produit est affiché juste au-dessus). */
+  vueControle() {
+    const cahier = this.controle.cahier, verdicts = this.etat.controle, faits = cahier.filter((x) => verdicts[x.id]).length;
+    return [el("p", { className: "proj-produit-titre" }, "📋 La fiche de contrôle : le cahier des charges, point par point"),
+      el("ol", { className: "proj-exigences" }, ...cahier.map((x, i) => el("li", { className: "proj-exigence" + (verdicts[x.id] ? " proj-verdict-" + verdicts[x.id] : ""), dataset: { exigence: x.id } },
+        el("div", { className: "proj-tache-titre" }, el("span", { className: "proj-lettre", "aria-hidden": "true" }, String(i + 1)), el("strong", {}, x.texte)),
+        el("div", { className: "proj-verdicts", role: "group", "aria-label": `Verdict pour l'exigence ${i + 1}` }, ...VERDICTS.map(([v, nom]) =>
+          el("button", { type: "button", className: "proj-verdict" + (verdicts[x.id] === v ? " actif" : ""), disabled: this.verrou, "aria-pressed": String(verdicts[x.id] === v), dataset: { verdict: v }, onclick: () => this.juger(x.id, v) }, nom)))))),
+      el("p", { className: "proj-aide proj-controle-bilan" }, `${pluriel(faits, "exigence")} contrôlée${faits > 1 ? "s" : ""} sur ${cahier.length}.` + (faits === cahier.length ? " Contrôle terminé : le bilan du produit peut s'écrire." : ""))];
+  }
+
   // ------------------------------------------------------------------ démonstrations des leçons
-  /** Étape : { action: onglet (valeur) | regler (tache, champ, valeur) | note (genre, tache, texte) }. */
+  /** Étape : { action: onglet (valeur) | regler (tache, champ, valeur) | note (genre, tache, texte) | lancer (le produit) | verdict (exigence, verdict) }. */
   async jouerPas(p, signal, attendre) {
     const montrer = (vue) => { if (this.vues.includes(vue) && this.vue !== vue) { this.vue = vue; this.dessiner(); } };
     const pointer = (sel) => { const n = this.noeud.querySelector(sel); if (n) { n.classList.add("proj-pointe"); n.scrollIntoView && n.scrollIntoView({ block: "nearest" }); } };
@@ -186,8 +239,13 @@ export class TableauProjet {
     try {
       if (p.action === "onglet") montrer(p.valeur);
       else if (p.action === "regler") { montrer(p.champ === "seance" ? "planning" : "taches"); this.regler(p.tache, p.champ, p.valeur); }
-      else if (p.action === "note") { montrer("journal"); this.etat.journal.push({ genre: p.genre, tache: p.tache || "", texte: String(p.texte || "") }); this.dire("Note ajoutée au journal de bord : toute l'équipe peut la lire."); }
+      else if (p.action === "note") { montrer("journal"); this.etat.journal.push({ genre: p.genre, tache: p.tache || "", texte: String(p.note || p.texte || "") }); this.dire("Note ajoutée au journal de bord : toute l'équipe peut la lire."); }
+      else if (p.action === "lancer" && this.atelier) { montrer("controle"); await this.monter(true); this.atelier.lancer(); this.dire("Le produit est lancé : on observe, sans rien corriger pour l'instant."); }
+      else if (p.action === "verdict" && this.controle) { montrer("controle"); this.juger(p.exigence, p.verdict); }
     } finally { this.verrou = libre; this.dessiner(); }
+    // Le vol se regarde en entier, quelle que soit la vitesse de la démonstration : on attend la fin du programme (une minute au plus)
+    if (p.action === "lancer" && this.atelier) for (let i = 0; i < 300 && this.atelier.noeud.classList.contains("en-cours") && !(signal && signal.annule); i++) await new Promise((ok) => setTimeout(ok, 200));
+    if (p.action === "verdict") pointer(`.proj-exigence[data-exigence="${p.exigence}"]`);
     if (p.action === "regler") pointer(p.champ === "seance" ? `.proj-ligne[data-tache="${p.tache}"]` : `.proj-tache[data-tache="${p.tache}"]`);
     if (p.action === "note") pointer(".proj-note:last-child");
   }
@@ -196,5 +254,5 @@ export class TableauProjet {
 /** Fabrique pour activites.js (type « projet »). */
 export function activiteProjet(t, opts) {
   const p = new TableauProjet(t, { onChange: opts.onChange });
-  return { noeud: p.noeud, valeur: () => p.valeur(), restaurer: (v) => p.restaurer(v), verrouiller: (oui) => p.verrouiller(oui), reinitialiser: () => p.reinitialiser(), projet: p };
+  return { noeud: p.noeud, valeur: () => p.valeur(), restaurer: (v) => p.restaurer(v), verrouiller: (oui) => p.verrouiller(oui), reinitialiser: () => p.reinitialiser(), monter: () => p.monter(), detruire: () => p.detruire(), projet: p };
 }

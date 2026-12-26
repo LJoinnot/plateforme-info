@@ -23,7 +23,8 @@
      "type": "structure",
      "message": "Il faut utiliser « toujours ».",
      "contient": "appel:basic.forever",
-     "min": 1
+     "min": 1,
+     "garde": true
     },
     {
      "type": "structure",
@@ -72,7 +73,8 @@
      "type": "leds",
      "message": "L'écran n'est pas effacé à la fin.",
      "allumees": [],
-     "exactes": true
+     "exactes": true,
+     "garde": true
     }
    ],
    "points": 2,

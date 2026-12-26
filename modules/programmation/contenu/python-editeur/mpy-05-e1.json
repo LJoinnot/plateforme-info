@@ -13,6 +13,7 @@
      "type": "rover",
      "message": "Le rover touche un mur.",
      "sansCollision": true,
+     "garde": true,
      "scenario": {
       "arene": {
        "l": 220,

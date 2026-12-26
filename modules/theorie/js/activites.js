@@ -303,3 +303,7 @@ export function blocActivite(t, n, opts = {}) {
 // Galaxie des 4e, compléments du référentiel (unités 4, 5 et 8) : types d'activité ajoutés ici, à part des deux listes ci-dessus
 Object.assign(TYPES, { systeme: activiteSysteme, logigramme: activiteLogigramme, projet: activiteProjet });
 Object.assign(CSS_TYPES, { systeme: "modules/securite/css/systeme.css", logigramme: "modules/programmation/css/logigramme.css", projet: "modules/programmation/css/projet.css" });
+// … et plan de sauvegarde avec son banc d'essai (stratégie de sauvegarde, unité 8)
+import { activiteSauvegarde } from "../../securite/js/sauvegarde.js";
+Object.assign(TYPES, { sauvegarde: activiteSauvegarde });
+Object.assign(CSS_TYPES, { sauvegarde: "modules/securite/css/sauvegarde.css" });

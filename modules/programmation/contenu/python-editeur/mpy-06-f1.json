@@ -206,6 +206,122 @@
    "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 3</strong></p><ul><li>Maya : « decoller() et tour_des_balises() sont écrites et testées. »</li><li>Ilyes : « rentrer() est commencée, mais le drone se pose à côté de la piste. L'assemblage n'a pas commencé. »</li><li>Rose : « J'ai trouvé les images et commencé la présentation. La photo du drone vient de la photothèque de l'Agence : auteur N. Peeters, licence libre, auteur à citer. »</li></ul></div>"
   },
   {
+   "id": "p3",
+   "type": "projet",
+   "consigne": "Une autre équipe, Polaris, te demande de contrôler son produit avant de le rendre. Lance le vol, lis les mesures et donne ton verdict pour chacune des quatre exigences.",
+   "points": 2,
+   "membres": [
+    {
+     "id": "lou",
+     "nom": "Lou",
+     "icone": "👩‍✈️",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "sam",
+     "nom": "Sam",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "tests"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Programmer l'aller-retour",
+     "duree": 2,
+     "atout": "programmation"
+    },
+    {
+     "id": "b",
+     "nom": "Contrôler le produit",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "a"
+     ]
+    }
+   ],
+   "controle": {
+    "titre": "le programme de l'équipe Polaris",
+    "cahier": [
+     {
+      "id": "a",
+      "texte": "Après le décollage, le drone monte jusqu'à 120 cm d'altitude."
+     },
+     {
+      "id": "b",
+      "texte": "Il rejoint la balise, à 2 mètres de sa piste."
+     },
+     {
+      "id": "c",
+      "texte": "Il fait demi-tour et revient se poser sur sa piste."
+     },
+     {
+      "id": "d",
+      "texte": "Une fois le drone posé, la carte affiche une coche (✔)."
+     }
+    ],
+    "produit": {
+     "langage": "makecode",
+     "code": "# Mission aller-retour, équipe Polaris : version livrée\ndrone.armer()\ndrone.decoller()\ndrone.monter(20)\ndrone.avancer(200)\ndrone.pivoter(180)\ndrone.avancer(200)\ndrone.atterrir()\nbasic.show_icon(IconNames.HEART)\n",
+     "monde": {
+      "espace": {
+       "l": 300,
+       "h": 200,
+       "depart": {
+        "x": 50,
+        "y": 100
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise",
+         "x": 250,
+         "y": 100,
+         "z": 120,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 100,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    }
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "lou",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "qui": "sam",
+      "seance": 3,
+      "etat": "encours"
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 3,
+   "vues": [
+    "controle"
+   ],
+   "nomProjet": "Mission aller-retour"
+  },
+  {
    "id": "q2",
    "type": "qcm",
    "consigne": "À la fin du projet, l'équipe analyse sa démarche. Quelle remarque en fait partie ?",

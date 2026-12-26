@@ -205,7 +205,7 @@ function reponseParfaite(t, E) {
     case "explorateur": return etatExplorateur(t);
     case "processus": return { fermes: t.verifs.filter((v) => v.type === "ferme").map((v) => v.id) };
     // Galaxie des 4e, compléments du référentiel : la réponse de référence accompagne les critères (champ « solution »)
-    case "systeme": case "projet": case "logigramme": return JSON.parse(JSON.stringify(t.solution));
+    case "systeme": case "projet": case "logigramme": case "sauvegarde": return JSON.parse(JSON.stringify(t.solution));
     case "frappe": return { texte: t.modele, duree: 5 };
     case "raccourci": case "touche": return t.acceptes[0];
     case "document": return documentParfait(t);

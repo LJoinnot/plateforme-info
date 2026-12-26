@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.12";
+var VERSION_API = "2026-12-26.7";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -9908,6 +9908,8 @@ function projetPourCellule(projet) {
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
+ *   sauvegarde    donnees[{ id, nom, taille }], supports[{ id, nom, lieu, capacite, prix, rythmes[], … }], sinistres?[], verifs[]
+ *                 réponse : { copies: { idDonnee: { idSupport: jours entre deux copies } } } (voir « Plan de sauvegarde » plus bas)
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -9937,7 +9939,7 @@ function projetPourCellule(projet) {
   }
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
   // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
-  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
+  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1; MULTI.sauvegarde = 1;
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -10583,7 +10585,12 @@ function projetPourCellule(projet) {
     var journal = tableau(v.journal).slice(0, 30).filter(function (n) { return n && typeof n === "object"; }).map(function (n) {
       return { genre: String(n.genre || "").slice(0, 20), tache: String(n.tache || "").slice(0, 30), texte: String(n.texte || "").slice(0, 300) };
     });
-    return { taches: taches, journal: journal };
+    var propre = { taches: taches, journal: journal };
+    // Contrôle final (tâches qui ont un cahier des charges à contrôler) : un verdict par exigence, « ok » (respectée) ou « ko »
+    var controle = {}, verdicts = v.controle && typeof v.controle === "object" ? v.controle : {}, nb = 0;
+    Object.keys(verdicts).slice(0, 20).forEach(function (id) { if (id && (verdicts[id] === "ok" || verdicts[id] === "ko")) { controle[String(id).slice(0, 30)] = verdicts[id]; nb++; } });
+    if (nb) propre.controle = controle;
+    return propre;
   }
   /** Charge de chaque membre (somme des durées de ses tâches) : { idMembre: périodes }. */
   function chargesProjet(t, etat) {
@@ -10618,6 +10625,130 @@ function projetPourCellule(projet) {
         return taches.every(function (y, j) { return j <= i || !de(x.id).qui || de(x.id).qui !== de(y.id).qui || fin(x) < debut(y) || fin(y) < debut(x); });
       });
       case "note": return tableau(etat && etat.journal).some(function (n) { return n.genre === v.genre && (!v.tache || n.tache === v.tache) && normaliser(n.texte).length >= (v.longueur || 8); });
+      case "controle": return ((etat && etat.controle) || {})[v.exigence] === v.verdict;
+    }
+    return false;
+  }
+
+  // --- Plan de sauvegarde : pour chaque donnée, sur quels supports la copier, et à quel rythme (quoi, où, quand).
+  //   t.donnees   = [{ id, nom, icone, taille (Go), change (jours entre deux modifications : 1, 7, 30 ; rien = ne change plus),
+  //                    precieux (false : se retélécharge), note }]
+  //   t.supports  = [{ id, nom, icone, lieu ("sur place" | "ailleurs" | "en ligne"), capacite (Go), prix (crédits), rythmes [jours permis],
+  //                    branche (toujours relié à l'ordinateur), miroir (synchronisation : tout changement, même un effacement,
+  //                    est recopié aussitôt), versions (garde les anciennes versions) }]
+  //   t.sinistres = parmi erreur (fichier effacé ou écrasé), panne (disque de l'ordinateur), rancon (rançongiciel),
+  //                 lieu (incendie, inondation, vol : tout ce qui est sur place disparaît). Par défaut : les quatre.
+  //   Réponse : { copies: { idDonnee: { idSupport: jours entre deux copies (0 en continu, 1 chaque jour, 7 chaque semaine, 30 chaque mois) } } }
+  //   Après un sinistre, une donnée se récupère sur le support épargné dont la copie est la plus récente : au pire, on perd
+  //   le travail fait depuis cette copie (le rythme du support, en jours). Une donnée est récupérée « à temps » si cette perte
+  //   ne dépasse pas le rythme auquel elle change (un mois pour une donnée qui ne change plus).
+  var RYTHMES_SAUVEGARDE = [0, 1, 7, 30], SINISTRES_SAUVEGARDE = ["erreur", "panne", "rancon", "lieu"];
+  /** Plan reçu, nettoyé. Avec l'activité « t » : seulement ses données et ses supports, dans leur ordre, aux rythmes que
+   *  chaque support permet (c'est ainsi que la page range le plan : brouillon et réponse se comparent tels quels). */
+  function nettoyerSauvegarde(v, t) {
+    var src = v && typeof v === "object" && v.copies && typeof v.copies === "object" ? v.copies : {}, copies = {};
+    var rythme = function (x, permis) { var j = entier(x); return j !== null && RYTHMES_SAUVEGARDE.indexOf(j) >= 0 && (!permis || tableau(permis).indexOf(j) >= 0) ? j : null; };
+    if (t && t.donnees && t.supports) {
+      tableau(t.donnees).forEach(function (d) {
+        var e = src[d.id], propre = {}, n = 0;
+        if (!e || typeof e !== "object") return;
+        tableau(t.supports).forEach(function (sup) { var j = rythme(e[sup.id], sup.rythmes); if (j !== null) { propre[sup.id] = j; n++; } });
+        if (n) copies[d.id] = propre;
+      });
+      return { copies: copies };
+    }
+    Object.keys(src).slice(0, 16).forEach(function (d) {
+      var e = src[d], propre = {}, n = 0;
+      if (!d || !e || typeof e !== "object") return;
+      Object.keys(e).slice(0, 10).forEach(function (sup) {
+        var j = rythme(e[sup]);
+        if (sup && j !== null) { propre[String(sup).slice(0, 30)] = j; n++; }
+      });
+      if (n) copies[String(d).slice(0, 30)] = propre;
+    });
+    return { copies: copies };
+  }
+  function lieuSupport(sup) { return sup.lieu === "ailleurs" || sup.lieu === "en ligne" ? sup.lieu : "sur place"; }
+  /** Le support est-il perdu, lui aussi, dans ce sinistre ? */
+  function supportDetruit(sup, sinistre) {
+    if (sinistre === "erreur") return !!sup.miroir && !sup.versions;
+    if (sinistre === "rancon") return (!!sup.branche || !!sup.miroir) && !sup.versions;
+    if (sinistre === "lieu") return lieuSupport(sup) === "sur place";
+    return false; // panne du disque : seul l'ordinateur est touché
+  }
+  /** Une vraie sauvegarde garde l'état d'hier : un simple miroir (synchronisation sans anciennes versions) n'en est pas une. */
+  function vraieSauvegarde(sup) { return !(sup.miroir && !sup.versions); }
+  /** Règle 3-2-1 pour les copies d'une donnée ([{ support, jours }]) : avec l'original, trois exemplaires, donc deux vraies
+   *  sauvegardes au moins, dont une hors du lieu de l'ordinateur. Rend { copies (vraies sauvegardes), ailleurs, ok }. */
+  function regle321(copies) {
+    var vraies = tableau(copies).filter(function (c) { return vraieSauvegarde(c.support); });
+    var ailleurs = vraies.some(function (c) { return lieuSupport(c.support) !== "sur place"; });
+    return { copies: vraies.length, ailleurs: ailleurs, ok: vraies.length >= 2 && ailleurs };
+  }
+  function sinistresSauvegarde(t) {
+    var l = tableau(t.sinistres).filter(function (x) { return SINISTRES_SAUVEGARDE.indexOf(x) >= 0; });
+    return l.length ? l : SINISTRES_SAUVEGARDE.slice();
+  }
+  /** Bilan d'un plan : { copies: { donnee: [{ support, jours }] }, charges: { support: Go }, pleins: [supports trop remplis],
+   *  utilises: [supports], cout (crédits), pertes: { donnee: { sinistre: jours perdus, ou null si tout est perdu } } }. */
+  function bilanSauvegarde(t, etat) {
+    var donnees = tableau(t.donnees), supports = tableau(t.supports), copies = (etat && etat.copies) || {}, sinistres = sinistresSauvegarde(t);
+    var b = { copies: {}, charges: {}, pleins: [], utilises: [], cout: 0, pertes: {} };
+    donnees.forEach(function (d) {
+      b.copies[d.id] = [];
+      supports.forEach(function (sup) {
+        var j = (copies[d.id] || {})[sup.id];
+        if (j === undefined || j === null || RYTHMES_SAUVEGARDE.indexOf(j) < 0) return;
+        if (tableau(sup.rythmes).length && tableau(sup.rythmes).indexOf(j) < 0) return; // rythme que ce support ne permet pas
+        b.copies[d.id].push({ support: sup, jours: j });
+      });
+    });
+    supports.forEach(function (sup) {
+      var charge = 0, utilise = false;
+      donnees.forEach(function (d) {
+        b.copies[d.id].forEach(function (c) { if (c.support === sup) { charge += Number(d.taille) || 0; utilise = true; } });
+      });
+      b.charges[sup.id] = Math.round(charge * 10) / 10;
+      if (!utilise) return;
+      b.utilises.push(sup.id);
+      b.cout += Number(sup.prix) || 0;
+      if (b.charges[sup.id] > (Number(sup.capacite) || 0)) b.pleins.push(sup.id);
+    });
+    donnees.forEach(function (d) {
+      b.pertes[d.id] = {};
+      sinistres.forEach(function (x) {
+        var mieux = null;
+        b.copies[d.id].forEach(function (c) { if (!supportDetruit(c.support, x) && (mieux === null || c.jours < mieux)) mieux = c.jours; });
+        b.pertes[d.id][x] = mieux;
+      });
+    });
+    return b;
+  }
+  /** Vérifications : survit (donnee, sinistre, perte : jours perdus au plus ; par défaut le rythme auquel la donnée change),
+   *  regle321 (donnee : deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur ; un miroir ne compte pas), copie / pasCopie (donnee, support, lieu, jours),
+   *  budget (max), capacite. « donnee » : un identifiant, une liste, ou rien pour toutes les données irremplaçables ;
+   *  « sinistre » : un identifiant, une liste, ou rien pour tous ceux de l'activité. */
+  function verifierSauvegarde(v, etat, t) {
+    var b = bilanSauvegarde(t, etat);
+    var choisis = function (x, tous) { return x === undefined || x === null || x === "tous" || x === "toutes" ? tous : tableau(x).length ? x : [x]; };
+    var donnees = choisis(v.donnee, tableau(t.donnees).filter(function (d) { return d.precieux !== false; }).map(function (d) { return d.id; }));
+    var change = {};
+    tableau(t.donnees).forEach(function (d) { change[d.id] = Number(d.change) || 30; });
+    var sinistres = choisis(v.sinistre, sinistresSauvegarde(t));
+    var vise = function (c) { return (!v.support || c.support.id === v.support) && (!v.lieu || lieuSupport(c.support) === v.lieu); };
+    var copiesDe = function (d) { return b.copies[d] || []; };
+    switch (v.type) {
+      case "survit": {
+        return donnees.length > 0 && donnees.every(function (d) {
+          var p = b.pertes[d], max = v.perte === undefined ? change[d] : v.perte;
+          return !!p && sinistres.every(function (x) { return p[x] !== null && p[x] !== undefined && p[x] <= max; });
+        });
+      }
+      case "regle321": return donnees.length > 0 && donnees.every(function (d) { return regle321(copiesDe(d)).ok; });
+      case "copie": return donnees.length > 0 && donnees.every(function (d) { return copiesDe(d).some(function (c) { return vise(c) && (v.jours === undefined || c.jours <= v.jours); }); });
+      case "pasCopie": return donnees.every(function (d) { return !copiesDe(d).some(vise); });
+      case "budget": return b.cout <= (v.max === undefined ? Number(t.budget) || 0 : v.max);
+      case "capacite": return b.pleins.length === 0;
     }
     return false;
   }
@@ -10819,6 +10950,13 @@ function projetPourCellule(projet) {
         var departP = nettoyerProjet(t.depart);
         return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
       }
+      case "sauvegarde": {
+        var departB = nettoyerSauvegarde(t.depart, t), planB = reponse && typeof reponse === "object" ? nettoyerSauvegarde(reponse, t) : departB;
+        noterConditions(r, tableau(t.verifs), function (v, e) { return verifierSauvegarde(v, e, t); }, planB, departB, partiel);
+        // Mission budget : le plan le moins cher qui tient face à tous les sinistres gagne la meilleure médaille
+        if (r.ok && t.medailles) { r.cout = bilanSauvegarde(t, planB).cout; r.medaille = r.cout <= t.medailles.or ? "or" : r.cout <= t.medailles.argent ? "argent" : "bronze"; }
+        return r;
+      }
       case "logigramme": {
         var APL = root.AstroPython;
         if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
@@ -10995,6 +11133,7 @@ function projetPourCellule(projet) {
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
       else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
       else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
+      else if (t.type === "sauvegarde") propres[t.id] = nettoyerSauvegarde(v, t);
       else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
@@ -11047,6 +11186,8 @@ function projetPourCellule(projet) {
   COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
   TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
   TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
+  COMPETENCES.sauvegarde = "Sauvegarder ses données";
+  TheorieEngine.sauvegarde = { nettoyer: nettoyerSauvegarde, bilan: bilanSauvegarde, verifier: verifierSauvegarde, detruit: supportDetruit, lieu: lieuSupport, sinistres: sinistresSauvegarde, regle321: regle321, RYTHMES: RYTHMES_SAUVEGARDE };
   TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };
 
   root.TheorieEngine = TheorieEngine;
@@ -12771,7 +12912,28 @@ function projetPourCellule(projet) {
     return compte;
   }
 
-  var ETIQUETTES_STRUCTURE = { "for": "une boucle for", "while": "une boucle while", "if": "une condition if", "elif": "un elif", "else": "un else", def: "une fonction (def)", "return-valeur": "un return qui renvoie une valeur", "for-range": "une boucle for … in range(…)", "def-params": "une fonction avec paramètre(s)", fstring: "une f-string", "e:liste": "une liste", and: "« and »", or: "« or »", "e:not": "« not »", global: "« global »", "e:comprehension": "une liste en compréhension" };
+  /** Nombre de commentaires utiles d'un programme : un « # » hors d'une chaîne de caractères, suivi d'au moins trois mots. */
+  function compterCommentaires(code) {
+    var n = 0, i = 0, L = code.length, c, q, fin, mots;
+    while (i < L) {
+      c = code[i];
+      if (c === "'" || c === '"') {
+        q = code.substr(i, 3) === c + c + c ? c + c + c : c;
+        i += q.length;
+        while (i < L && code.substr(i, q.length) !== q) { if (q.length === 1 && code[i] === "\n") break; if (code[i] === "\\") i++; i++; }
+        i += q.length;
+      } else if (c === "#") {
+        fin = code.indexOf("\n", i);
+        if (fin < 0) fin = L;
+        mots = code.slice(i + 1, fin).match(/[A-Za-z\u00C0-\u00FF]{2,}/g);
+        if (mots && mots.length >= 3) n++;
+        i = fin;
+      } else i++;
+    }
+    return n;
+  }
+
+  var ETIQUETTES_STRUCTURE = { "for": "une boucle for", "while": "une boucle while", "if": "une condition if", "elif": "un elif", "else": "un else", def: "une fonction (def)", "return-valeur": "un return qui renvoie une valeur", "for-range": "une boucle for … in range(…)", "def-params": "une fonction avec paramètre(s)", fstring: "une f-string", "e:liste": "une liste", and: "« and »", or: "« or »", "e:not": "« not »", global: "« global »", "e:comprehension": "une liste en compréhension", commentaire: "un commentaire (# suivi d'une courte phrase)" };
 
   function normLigne(s, opts) {
     var t = String(s).replace(/\s+$/, "");
@@ -12790,7 +12952,7 @@ function projetPourCellule(projet) {
    *   { type: "radio", scenario?, envoye: [valeurs] }
    *   { type: "rover", scenario: { arene… }, zone?: id, avant?: ms, sansCollision?: true, ligneMin?: %, arret?: true, distanceMin? }
    *   { type: "drone", scenario: { espace… }, balises?: [ids], pose?: true, sansCrash?: true, altitudeMin?: cm }
-   *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"…, min?: 1, max? }
+   *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"|"commentaire"…, min?: 1, max? }
    *   { type: "fonction", nom: "carre", appels: [{ args: [3], retour: 9 }, …] }
    *   { type: "globale", nom, valeur, scenario? }
    *   { type: "sansErreur", scenario? }
@@ -12806,6 +12968,7 @@ function projetPourCellule(projet) {
     if (!code.trim()) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
     if (erreurSyntaxe) return { ok: false, resultats: [], erreur: erreurSyntaxe.texte(), message: "Le programme ne démarre pas. " + erreurSyntaxe.texte() };
     var struct = structure(ast);
+    struct.commentaire = compterCommentaires(code); // « commentaire » : les commentaires ne font pas partie de l'arbre du programme
     function lancer(sc) {
       var k = JSON.stringify(sc || {});
       if (!cache[k]) cache[k] = executer(code, { mode: mode, scenario: sc || {}, maxPas: opts.maxPas || 1500000 });
@@ -12968,7 +13131,7 @@ function projetPourCellule(projet) {
     verifier: verifier,
     tempsMission: tempsMission,
     medailleDe: medailleDe,
-    structure: function (code) { return structure(analyser(code)); },
+    structure: function (code) { var s = structure(analyser(code)); s.commentaire = compterCommentaires(code); return s; },
     enTexte: enTexte,
     ICONES: ICONES, FLECHES: FLECHES, POLICE: POLICE, NOTES: NOTES,
     ETIQUETTES_STRUCTURE: ETIQUETTES_STRUCTURE,
@@ -23335,7 +23498,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "structure",
       "message": "Il faut utiliser « toujours ».",
       "contient": "appel:basic.forever",
-      "min": 1
+      "min": 1,
+      "garde": true
      },
      {
       "type": "structure",
@@ -23383,7 +23547,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "leds",
       "message": "L'écran n'est pas effacé à la fin.",
       "allumees": [],
-      "exactes": true
+      "exactes": true,
+      "garde": true
      }
     ],
     "points": 2,
@@ -24659,7 +24824,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "structure",
       "message": "La flèche qui remonte est une boucle sans fin : il faut « toujours ».",
       "contient": "appel:basic.forever",
-      "min": 1
+      "min": 1,
+      "garde": true
      },
      {
       "type": "structure",
@@ -24950,7 +25116,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "structure",
       "message": "Garde la boucle « pour ».",
       "contient": "for-range",
-      "min": 1
+      "min": 1,
+      "garde": true
      }
     ],
     "points": 2,
@@ -25943,6 +26110,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover ne s'arrête pas à la fin.",
       "arret": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 200,
@@ -26056,6 +26224,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover touche le mur.",
       "sansCollision": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 220,
@@ -26260,6 +26429,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover touche un mur.",
       "sansCollision": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 200,
@@ -26301,6 +26471,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover ne s'arrête pas à la fin.",
       "arret": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 200,
@@ -26445,6 +26616,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover touche le mur.",
       "sansCollision": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 240,
@@ -26874,6 +27046,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "drone",
       "message": "Le drone s'est écrasé.",
       "sansCrash": true,
+      "garde": true,
       "scenario": {
        "espace": {
         "l": 400,
@@ -27092,6 +27265,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "drone",
       "message": "Le drone s'est écrasé.",
       "sansCrash": true,
+      "garde": true,
       "scenario": {
        "espace": {
         "l": 400,
@@ -27236,6 +27410,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "drone",
       "message": "Le drone s'est écrasé.",
       "sansCrash": true,
+      "garde": true,
       "scenario": {
        "espace": {
         "l": 400,
@@ -28486,7 +28661,8 @@ var THEORIE_ENTRAINEMENTS = {
          "bouton": "A"
         }
        ]
-      }
+      },
+      "garde": true
      }
     ],
     "points": 2,
@@ -29395,6 +29571,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "rover",
       "message": "Le rover touche un mur.",
       "sansCollision": true,
+      "garde": true,
       "scenario": {
        "arene": {
         "l": 220,
@@ -29730,6 +29907,7 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "drone",
       "message": "Le drone s'est écrasé.",
       "sansCrash": true,
+      "garde": true,
       "scenario": {
        "espace": {
         "l": 300,
@@ -30708,6 +30886,618 @@ var THEORIE_ENTRAINEMENTS = {
      1
     ],
     "points": 2
+   }
+  ]
+ },
+ "mpy-06-e3": {
+  "titre": "Le contrôle final",
+  "module": "mpy-06",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Lancer le produit et observer, sans rien corriger",
+     "Corriger les écarts, puis tout recontrôler",
+     "Relire le cahier des charges, exigence par exigence",
+     "Noter le verdict de chaque exigence",
+     "Prévoir un essai pour chaque exigence"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "En lançant le produit",
+     "En mesurant",
+     "En lisant le programme"
+    ],
+    "elements": [
+     "Le drone passe par les trois balises",
+     "Le drone se pose à moins de 30 cm du centre de la piste",
+     "Chaque fonction porte le nom de son auteur",
+     "La carte affiche un cœur à la fin du vol",
+     "Le vol dure moins de 20 secondes",
+     "Le programme est découpé en fonctions"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "projet",
+    "points": 5,
+    "membres": [
+     {
+      "id": "noe",
+      "nom": "Noé",
+      "icone": "🧑‍✈️",
+      "atouts": [
+       "programmation",
+       "tests"
+      ]
+     },
+     {
+      "id": "ines",
+      "nom": "Inès",
+      "icone": "👩‍💻",
+      "atouts": [
+       "programmation",
+       "logique"
+      ]
+     },
+     {
+      "id": "sacha",
+      "nom": "Sacha",
+      "icone": "🧑‍🎓",
+      "atouts": [
+       "rédaction",
+       "expression orale"
+      ]
+     }
+    ],
+    "taches": [
+     {
+      "id": "a",
+      "nom": "Programmer decoller() et rentrer()",
+      "duree": 1,
+      "atout": "programmation"
+     },
+     {
+      "id": "b",
+      "nom": "Programmer tour_des_balises()",
+      "duree": 2,
+      "atout": "programmation"
+     },
+     {
+      "id": "c",
+      "nom": "Assembler le programme",
+      "duree": 1,
+      "atout": "tests",
+      "apres": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "d",
+      "nom": "Préparer la présentation",
+      "duree": 2,
+      "atout": "rédaction"
+     },
+     {
+      "id": "e",
+      "nom": "Contrôler le produit et faire le bilan",
+      "duree": 1,
+      "atout": "tests",
+      "apres": [
+       "c"
+      ]
+     }
+    ],
+    "verifs": [
+     {
+      "type": "controle",
+      "message": "Exigence 1 : regarde le début du vol.",
+      "exigence": "l1",
+      "verdict": "ok"
+     },
+     {
+      "type": "controle",
+      "message": "Exigence 2 : suis le drone d'une balise à l'autre.",
+      "exigence": "l2",
+      "verdict": "ok"
+     },
+     {
+      "type": "controle",
+      "message": "Exigence 3 : où est le drone à la fin du programme ?",
+      "exigence": "l3",
+      "verdict": "ko"
+     },
+     {
+      "type": "controle",
+      "message": "Exigence 4 : où est le drone quand le cœur s'affiche ?",
+      "exigence": "l4",
+      "verdict": "ko"
+     },
+     {
+      "type": "controle",
+      "message": "Exigence 5 : relis le programme, fonction par fonction.",
+      "exigence": "l5",
+      "verdict": "ok"
+     },
+     {
+      "type": "note",
+      "message": "Le journal n'a pas de note « Bilan du projet » liée à la tâche E.",
+      "genre": "bilan",
+      "tache": "e",
+      "longueur": 20
+     }
+    ],
+    "solution": {
+     "taches": {
+      "a": {
+       "phase": null,
+       "qui": "noe",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "phase": null,
+       "qui": "ines",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "c": {
+       "phase": null,
+       "qui": "noe",
+       "seance": 3,
+       "etat": "fini"
+      },
+      "d": {
+       "phase": null,
+       "qui": "sacha",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "e": {
+       "phase": null,
+       "qui": "ines",
+       "seance": 4,
+       "etat": "encours"
+      }
+     },
+     "journal": [
+      {
+       "genre": "bilan",
+       "tache": "e",
+       "texte": "Contrôle final : 3 exigences sur 5. Le drone ne revient pas se poser : rentrer() n'est jamais appelée."
+      }
+     ],
+     "controle": {
+      "l1": "ok",
+      "l2": "ok",
+      "l3": "ko",
+      "l4": "ko",
+      "l5": "ok"
+     }
+    },
+    "controle": {
+     "titre": "le programme de l'équipe Lyra",
+     "cahier": [
+      {
+       "id": "l1",
+       "texte": "Le drone décolle de sa piste."
+      },
+      {
+       "id": "l2",
+       "texte": "Il passe par les balises 1, 2 et 3, dans cet ordre."
+      },
+      {
+       "id": "l3",
+       "texte": "Il revient se poser sur sa piste de départ."
+      },
+      {
+       "id": "l4",
+       "texte": "La carte affiche un cœur, mais seulement quand le drone est posé."
+      },
+      {
+       "id": "l5",
+       "texte": "Le programme est découpé en trois fonctions, qui portent chacune le nom de leur auteur."
+      }
+     ],
+     "produit": {
+      "langage": "makecode",
+      "code": "# Mission drone, équipe Lyra : version livrée à la séance 4\ndef decoller():            # Noé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Inès\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # Noé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nbasic.show_icon(IconNames.HEART)\n",
+      "monde": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     }
+    },
+    "depart": {
+     "taches": {
+      "a": {
+       "qui": "noe",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "b": {
+       "qui": "ines",
+       "seance": 1,
+       "etat": "fini"
+      },
+      "c": {
+       "qui": "noe",
+       "seance": 3,
+       "etat": "fini"
+      },
+      "d": {
+       "qui": "sacha",
+       "seance": 2,
+       "etat": "fini"
+      },
+      "e": {
+       "qui": "ines",
+       "seance": 4,
+       "etat": "encours"
+      }
+     },
+     "journal": []
+    },
+    "champs": [
+     "etat"
+    ],
+    "seances": 4,
+    "vues": [
+     "controle",
+     "journal"
+    ],
+    "nomProjet": "Mission drone"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "makecode",
+    "verifs": [
+     {
+      "type": "drone",
+      "message": "Le drone ne revient pas se poser sur sa piste de départ.",
+      "pose": true,
+      "surPiste": {
+       "x": 50,
+       "y": 250,
+       "r": 30
+      },
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le programme principal doit appeler rentrer().",
+      "contient": "appel:rentrer",
+      "min": 1
+     },
+     {
+      "type": "drone",
+      "message": "Le drone ne passe plus par les trois balises, dans l'ordre.",
+      "balises": [
+       "b1",
+       "b2",
+       "b3"
+      ],
+      "garde": true,
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     },
+     {
+      "type": "affichages",
+      "message": "La carte doit toujours afficher un cœur à la fin.",
+      "attendu": [
+       "HEART"
+      ],
+      "garde": true,
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     },
+     {
+      "type": "drone",
+      "message": "Le drone s'est écrasé.",
+      "sansCrash": true,
+      "garde": true,
+      "scenario": {
+       "espace": {
+        "l": 300,
+        "h": 300,
+        "depart": {
+         "x": 50,
+         "y": 250
+        },
+        "plafond": 220,
+        "balises": [
+         {
+          "id": "b1",
+          "nom": "Balise 1",
+          "x": 200,
+          "y": 250,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b2",
+          "nom": "Balise 2",
+          "x": 200,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         },
+         {
+          "id": "b3",
+          "nom": "Balise 3",
+          "x": 50,
+          "y": 100,
+          "z": 80,
+          "r": 25
+         }
+        ],
+        "piste": {
+         "x": 50,
+         "y": 250,
+         "r": 30
+        }
+       },
+       "duree": 40000
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "# Mission drone, équipe Lyra : version livrée à la séance 4\ndef decoller():            # Noé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Inès\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # Noé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nbasic.show_icon(IconNames.HEART)\n",
+    "monde": {
+     "espace": {
+      "l": 300,
+      "h": 300,
+      "depart": {
+       "x": 50,
+       "y": 250
+      },
+      "plafond": 220,
+      "balises": [
+       {
+        "id": "b1",
+        "nom": "Balise 1",
+        "x": 200,
+        "y": 250,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b2",
+        "nom": "Balise 2",
+        "x": 200,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b3",
+        "nom": "Balise 3",
+        "x": 50,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       }
+      ],
+      "piste": {
+       "x": 50,
+       "y": 250,
+       "r": 30
+      }
+     },
+     "duree": 40000
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Seulement l'exigence corrigée",
+     "Toutes les exigences : une correction peut casser ce qui marchait",
+     "Rien : puisqu'on a corrigé, c'est bon"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Elle coche « respectée » : personne ne le verra",
+     "Elle retire l'exigence du cahier des charges",
+     "Elle le signale dans son bilan et pendant la présentation"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
    }
   ]
  },
@@ -32753,6 +33543,342 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "pyt-07-e3": {
+  "titre": "Corriger, commenter, améliorer",
+  "module": "pyt-07",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Erreur de syntaxe",
+     "Erreur d'exécution",
+     "Erreur de logique"
+    ],
+    "elements": [
+     "Il manque les deux-points à la fin d'un if",
+     "Le programme s'arrête : division par zéro",
+     "Le programme affiche 15.0 alors que la moyenne vaut 25.0, sans aucun message",
+     "Une parenthèse n'est pas refermée",
+     "Le programme s'arrête : int() a reçu le texte « douze »",
+     "La boucle fait un tour de trop, sans aucun message"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "SyntaxError",
+     "ZeroDivisionError",
+     "ValueError",
+     "IndexError",
+     "NameError"
+    ],
+    "droite": [
+     "Une ligne mal écrite : deux-points, parenthèse, guillemet",
+     "Une division par zéro",
+     "int() a reçu un texte qui n'est pas un nombre",
+     "Une position qui n'existe pas dans la liste",
+     "Un nom jamais créé, ou mal tapé"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec une pression de 2, il faut « Sas fermé ».",
+      "attendu": [
+       "Sas fermé"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec une pression de 5, il faut « Sas ouvert ».",
+      "attendu": [
+       "Sas ouvert"
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "pression = int(input(\"Pression ? \"))\nif pression < 3\n    print(\"Sas fermé\")\nelse:\n    print(\"Sas ouvert\"\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12 rations et un équipage de 0, il faut « Personne à bord ».",
+      "attendu": [
+       "Personne à bord"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "0"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 12 rations pour 3 personnes, il faut toujours afficher 4.",
+      "attendu": [
+       "4"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "3"
+       ]
+      },
+      "garde": true
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 5 rations pour 2 personnes, il faut toujours afficher 2.",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "5",
+        "2"
+       ]
+      },
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "rations = int(input(\"Rations ? \"))\nequipage = int(input(\"Équipage ? \"))\nprint(rations // equipage)\n"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec les relevés 18, 35, 30 et 42, il faut afficher 2.",
+      "attendu": [
+       "2"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "18",
+        "35",
+        "30",
+        "42"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec les relevés 30 et 12, il faut afficher 0 : 30 pile n'est pas au-dessus de 30.",
+      "attendu": [
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "2",
+        "30",
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec les relevés 31, 40 et 50, il faut afficher 3.",
+      "attendu": [
+       "3"
+      ],
+      "scenario": {
+       "entrees": [
+        "3",
+        "31",
+        "40",
+        "50"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "n = int(input(\"Combien de relevés ? \"))\nalertes = 0\nfor i in range(n):\n    releve = int(input(\"Relevé ? \"))\n    if releve >= 30:\n        alertes = 1\nprint(alertes)\n",
+    "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le compteur d'alertes</strong></p><ul><li>Le programme demande le nombre de relevés, puis chaque relevé de température (des nombres entiers).</li><li>Il compte les alertes : les relevés strictement au-dessus de 30 °C.</li><li>À la fin, il affiche le nombre d'alertes.</li></ul></div>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "# on retire 25 à reserve",
+     "# une journée consomme 25 litres d'eau",
+     "# calcul"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Il faut au moins trois commentaires utiles : une courte phrase après #.",
+      "contient": "commentaire",
+      "min": 3
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme ne doit pas changer : avec 100 litres, il affiche 4 puis 0.",
+      "attendu": [
+       "4",
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "100"
+       ]
+      },
+      "garde": true
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme ne doit pas changer : avec 60 litres, il affiche 2 puis 10.",
+      "attendu": [
+       "2",
+       "10"
+      ],
+      "scenario": {
+       "entrees": [
+        "60"
+       ]
+      },
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "reserve = int(input(\"Réserve ? \"))\njours = 0\nwhile reserve >= 25:\n    reserve = reserve - 25\n    jours = jours + 1\nprint(jours)\nprint(reserve)\n"
+   },
+   {
+    "id": "p5",
+    "type": "programme",
+    "langage": "python",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec −5 puis 100 : « Valeur refusée », puis 4 et 0.",
+      "attendu": [
+       "Valeur refusée",
+       "4",
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "-5",
+        "100"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 900 puis 60 : « Valeur refusée », puis 2 et 10.",
+      "attendu": [
+       "Valeur refusée",
+       "2",
+       "10"
+      ],
+      "scenario": {
+       "entrees": [
+        "900",
+        "60"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec −1, 501 puis 25 : deux refus, puis 1 et 0. Il faut redemander tant que la valeur est impossible.",
+      "attendu": [
+       "Valeur refusée",
+       "Valeur refusée",
+       "1",
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "-1",
+        "501",
+        "25"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "500 litres pile sont acceptés : 20 puis 0.",
+      "attendu": [
+       "20",
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "500"
+       ]
+      },
+      "garde": true
+     },
+     {
+      "type": "sortie",
+      "message": "0 litre est accepté : 0 puis 0.",
+      "attendu": [
+       "0",
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "0"
+       ]
+      },
+      "garde": true
+     }
+    ],
+    "points": 3,
+    "depart": "# Combien de jours la réserve d'eau de la serre tient-elle ?\nreserve = int(input(\"Réserve ? \"))\njours = 0\n# Chaque journée consomme 25 litres : on compte les journées complètes\nwhile reserve >= 25:\n    reserve = reserve - 25\n    jours = jours + 1\nprint(jours)      # le nombre de journées complètes\nprint(reserve)    # les litres qui restent à la fin\n"
+   }
+  ]
+ },
  "sec-01-e1": {
   "titre": "Fort ou faible ?",
   "module": "sec-01",
@@ -32839,6 +33965,31 @@ var THEORIE_ENTRAINEMENTS = {
      1
     ],
     "points": 1
+   },
+   {
+    "id": "c3",
+    "type": "classer",
+    "categories": [
+     "Empreinte digitale + code de secours",
+     "Mot de passe solide + deuxième preuve",
+     "Badge + code secret",
+     "Session invitée, sans mot de passe"
+    ],
+    "elements": [
+     "Déverrouiller ton téléphone, cent fois par jour",
+     "Ouvrir ta messagerie, qui sert à réinitialiser tous tes autres comptes",
+     "Entrer dans la salle des serveurs de l'école",
+     "Consulter l'horaire des bus sur la borne de la bibliothèque",
+     "Payer en ligne avec la carte de la famille"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     1
+    ],
+    "points": 3
    }
   ]
  },
@@ -33589,6 +34740,462 @@ var THEORIE_ENTRAINEMENTS = {
     ],
     "bonnes": [
      0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "sec-04-e3": {
+  "titre": "Ton plan de sauvegarde",
+  "module": "sec-04",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Oui, en priorité",
+     "Non : ça se retrouve"
+    ],
+    "elements": [
+     "Les photos du voyage scolaire",
+     "Un jeu acheté en ligne",
+     "Ton travail de fin d'année, presque terminé",
+     "Le programme de traitement de texte",
+     "Les dessins que tu as faits toi-même",
+     "Un film disponible sur ta plateforme de vidéo"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "L'exposé que tu rédiges tous les soirs",
+     "Le carnet de recettes complété chaque dimanche",
+     "Les photos de l'an dernier, déjà triées"
+    ],
+    "droite": [
+     "Chaque jour, automatiquement",
+     "Chaque semaine",
+     "Une fois par mois, c'est bien assez"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "v1",
+    "type": "sauvegarde",
+    "points": 3,
+    "donnees": [
+     {
+      "id": "expose",
+      "nom": "Exposé de sciences, en cours",
+      "icone": "📝",
+      "taille": 0.5,
+      "change": 1
+     },
+     {
+      "id": "photos",
+      "nom": "Photos de famille",
+      "icone": "📷",
+      "taille": 40
+     }
+    ],
+    "supports": [
+     {
+      "id": "disque",
+      "nom": "Disque externe toujours branché",
+      "icone": "💽",
+      "lieu": "sur place",
+      "capacite": 500,
+      "prix": 60,
+      "rythmes": [
+       1,
+       7,
+       30
+      ],
+      "branche": true
+     },
+     {
+      "id": "tiroir",
+      "nom": "Disque externe rangé dans un tiroir",
+      "icone": "🗄️",
+      "lieu": "sur place",
+      "capacite": 250,
+      "prix": 50,
+      "rythmes": [
+       7,
+       30
+      ],
+      "manuel": true
+     }
+    ],
+    "verifs": [
+     {
+      "type": "survit",
+      "message": "L'exposé change chaque jour : après un sinistre, Léa ne doit pas perdre plus d'une journée de travail.",
+      "donnee": "expose"
+     },
+     {
+      "type": "survit",
+      "message": "Les photos ne se récupèrent pas dans tous les cas.",
+      "donnee": "photos"
+     },
+     {
+      "type": "capacite",
+      "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+     }
+    ],
+    "solution": {
+     "copies": {
+      "expose": {
+       "disque": 1
+      },
+      "photos": {
+       "disque": 30
+      }
+     }
+    },
+    "sinistres": [
+     "erreur",
+     "panne"
+    ],
+    "nomPlan": "Le poste de Léa"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle est effacée aussi, presque aussitôt",
+     "Elle reste intacte pendant un an",
+     "Elle est mise de côté sur une clé USB"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "v2",
+    "type": "sauvegarde",
+    "points": 4,
+    "donnees": [
+     {
+      "id": "expose",
+      "nom": "Exposé de sciences, en cours",
+      "icone": "📝",
+      "taille": 0.5,
+      "change": 1
+     },
+     {
+      "id": "photos",
+      "nom": "Photos de famille",
+      "icone": "📷",
+      "taille": 40
+     },
+     {
+      "id": "jeux",
+      "nom": "Jeux installés",
+      "icone": "🎮",
+      "taille": 120,
+      "precieux": false
+     }
+    ],
+    "supports": [
+     {
+      "id": "disque",
+      "nom": "Disque externe toujours branché",
+      "icone": "💽",
+      "lieu": "sur place",
+      "capacite": 500,
+      "prix": 60,
+      "rythmes": [
+       1,
+       7,
+       30
+      ],
+      "branche": true
+     },
+     {
+      "id": "tiroir",
+      "nom": "Disque externe rangé dans un tiroir",
+      "icone": "🗄️",
+      "lieu": "sur place",
+      "capacite": 250,
+      "prix": 50,
+      "rythmes": [
+       7,
+       30
+      ],
+      "manuel": true
+     },
+     {
+      "id": "mamie",
+      "nom": "Disque externe gardé chez mamie",
+      "icone": "🏡",
+      "lieu": "ailleurs",
+      "capacite": 250,
+      "prix": 50,
+      "rythmes": [
+       30
+      ],
+      "manuel": true,
+      "note": "On n'y passe qu'une fois par mois."
+     },
+     {
+      "id": "nuage",
+      "nom": "Espace de sauvegarde en ligne",
+      "icone": "☁️",
+      "lieu": "en ligne",
+      "capacite": 20,
+      "prix": 40,
+      "rythmes": [
+       1,
+       7,
+       30
+      ],
+      "branche": true,
+      "versions": true
+     },
+     {
+      "id": "sync",
+      "nom": "Dossier synchronisé en ligne",
+      "icone": "🔁",
+      "lieu": "en ligne",
+      "capacite": 15,
+      "prix": 0,
+      "rythmes": [
+       0
+      ],
+      "miroir": true
+     }
+    ],
+    "verifs": [
+     {
+      "type": "survit",
+      "message": "L'exposé ne se récupère pas à temps dans tous les cas : il change chaque jour.",
+      "donnee": "expose"
+     },
+     {
+      "type": "survit",
+      "message": "Les photos ne se récupèrent pas dans tous les cas.",
+      "donnee": "photos"
+     },
+     {
+      "type": "regle321",
+      "message": "Règle 3-2-1 : chaque donnée irremplaçable doit avoir deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur. Un simple miroir ne compte pas."
+     },
+     {
+      "type": "capacite",
+      "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+     }
+    ],
+    "solution": {
+     "copies": {
+      "expose": {
+       "tiroir": 7,
+       "nuage": 1
+      },
+      "photos": {
+       "tiroir": 30,
+       "mamie": 30
+      }
+     }
+    },
+    "regle321": true,
+    "medailles": {
+     "or": 140,
+     "argent": 150
+    },
+    "nomPlan": "La maison de Léa"
+   },
+   {
+    "id": "q2",
+    "type": "qcm",
+    "choix": [
+     "Un cambriolage",
+     "La panne du disque de l'ordinateur",
+     "Un fichier effacé par erreur",
+     "Un rançongiciel"
+    ],
+    "bonnes": [
+     0,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "v3",
+    "type": "sauvegarde",
+    "points": 4,
+    "donnees": [
+     {
+      "id": "journal",
+      "nom": "Journal de bord",
+      "icone": "📓",
+      "taille": 1,
+      "change": 1
+     },
+     {
+      "id": "mesures",
+      "nom": "Mesures scientifiques",
+      "icone": "🔬",
+      "taille": 30,
+      "change": 7
+     },
+     {
+      "id": "plans",
+      "nom": "Plans de la station",
+      "icone": "📐",
+      "taille": 8
+     },
+     {
+      "id": "films",
+      "nom": "Films de la soirée cinéma",
+      "icone": "🎬",
+      "taille": 200,
+      "precieux": false
+     }
+    ],
+    "supports": [
+     {
+      "id": "baie",
+      "nom": "Baie de disques du module, toujours reliée",
+      "icone": "🗄️",
+      "lieu": "sur place",
+      "capacite": 300,
+      "prix": 80,
+      "rythmes": [
+       1,
+       7,
+       30
+      ],
+      "branche": true
+     },
+     {
+      "id": "coffre",
+      "nom": "Cartouche rangée au coffre de la station",
+      "icone": "📼",
+      "lieu": "sur place",
+      "capacite": 100,
+      "prix": 30,
+      "rythmes": [
+       7,
+       30
+      ],
+      "manuel": true
+     },
+     {
+      "id": "lune",
+      "nom": "Cartouche confiée à la navette de la base lunaire",
+      "icone": "🚀",
+      "lieu": "ailleurs",
+      "capacite": 100,
+      "prix": 30,
+      "rythmes": [
+       30
+      ],
+      "manuel": true,
+      "note": "La navette ne passe qu'une fois par mois."
+     },
+     {
+      "id": "terre",
+      "nom": "Centre de données de la Terre",
+      "icone": "🌍",
+      "lieu": "en ligne",
+      "capacite": 35,
+      "prix": 60,
+      "rythmes": [
+       1,
+       7,
+       30
+      ],
+      "branche": true,
+      "versions": true
+     },
+     {
+      "id": "miroir",
+      "nom": "Miroir sur l'ordinateur voisin",
+      "icone": "🔁",
+      "lieu": "sur place",
+      "capacite": 10,
+      "prix": 0,
+      "rythmes": [
+       0
+      ],
+      "miroir": true
+     }
+    ],
+    "verifs": [
+     {
+      "type": "survit",
+      "message": "Le journal de bord change chaque jour : il ne se récupère pas à temps dans tous les cas.",
+      "donnee": "journal"
+     },
+     {
+      "type": "survit",
+      "message": "Les mesures changent chaque semaine : elles ne se récupèrent pas à temps dans tous les cas.",
+      "donnee": "mesures"
+     },
+     {
+      "type": "survit",
+      "message": "Les plans de la station ne se récupèrent pas dans tous les cas.",
+      "donnee": "plans"
+     },
+     {
+      "type": "regle321",
+      "message": "Règle 3-2-1 : chaque donnée irremplaçable doit avoir deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur. Un simple miroir ne compte pas."
+     },
+     {
+      "type": "capacite",
+      "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+     }
+    ],
+    "solution": {
+     "copies": {
+      "journal": {
+       "coffre": 7,
+       "terre": 1
+      },
+      "mesures": {
+       "coffre": 7,
+       "terre": 7
+      },
+      "plans": {
+       "coffre": 30,
+       "lune": 30
+      }
+     }
+    },
+    "regle321": true,
+    "medailles": {
+     "or": 120,
+     "argent": 170
+    },
+    "nomPlan": "La station Orion"
+   },
+   {
+    "id": "q3",
+    "type": "qcm",
+    "choix": [
+     "En regardant si le disque clignote",
+     "En restaurant un fichier depuis chaque support, pour vérifier qu'il s'ouvre et qu'il est récent",
+     "On ne peut le savoir que le jour de la panne"
+    ],
+    "bonnes": [
+     1
     ],
     "points": 1
    }
@@ -61441,14 +63048,14 @@ function actionTheorieEntrainementValider(req) {
 }
 
 // Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms)
-// et missions budget du réseau (tâches « reseau » avec medailles = { or, argent } en crédits) :
+// et missions budget du réseau et des plans de sauvegarde (tâches « reseau » ou « sauvegarde » avec medailles = { or, argent } en crédits) :
 // le serveur REJOUE le programme (temps virtuel : le résultat ne dépend pas du PC) avant d'inscrire la médaille au profil
 // de l'Académie. Chaque niveau (bronze, argent, or) rapporte une seule fois ; aucun effet sur les notes.
 function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau" || x.type === "sauvegarde") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});

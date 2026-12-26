@@ -36,6 +36,8 @@
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
+ *   sauvegarde    donnees[{ id, nom, taille }], supports[{ id, nom, lieu, capacite, prix, rythmes[], … }], sinistres?[], verifs[]
+ *                 réponse : { copies: { idDonnee: { idSupport: jours entre deux copies } } } (voir « Plan de sauvegarde » plus bas)
  *
  * Les champs de solution (bonnes, paires, solution, ordre, attendu, tolerance, acceptes, verifs) ne sont publics que pour
  * les entraînements (sans enjeu). Pour les formatifs et les sommatifs, ils ne vivent que dans les onglets cachés
@@ -65,7 +67,7 @@
   }
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
   // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
-  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
+  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1; MULTI.sauvegarde = 1;
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -711,7 +713,12 @@
     var journal = tableau(v.journal).slice(0, 30).filter(function (n) { return n && typeof n === "object"; }).map(function (n) {
       return { genre: String(n.genre || "").slice(0, 20), tache: String(n.tache || "").slice(0, 30), texte: String(n.texte || "").slice(0, 300) };
     });
-    return { taches: taches, journal: journal };
+    var propre = { taches: taches, journal: journal };
+    // Contrôle final (tâches qui ont un cahier des charges à contrôler) : un verdict par exigence, « ok » (respectée) ou « ko »
+    var controle = {}, verdicts = v.controle && typeof v.controle === "object" ? v.controle : {}, nb = 0;
+    Object.keys(verdicts).slice(0, 20).forEach(function (id) { if (id && (verdicts[id] === "ok" || verdicts[id] === "ko")) { controle[String(id).slice(0, 30)] = verdicts[id]; nb++; } });
+    if (nb) propre.controle = controle;
+    return propre;
   }
   /** Charge de chaque membre (somme des durées de ses tâches) : { idMembre: périodes }. */
   function chargesProjet(t, etat) {
@@ -746,6 +753,130 @@
         return taches.every(function (y, j) { return j <= i || !de(x.id).qui || de(x.id).qui !== de(y.id).qui || fin(x) < debut(y) || fin(y) < debut(x); });
       });
       case "note": return tableau(etat && etat.journal).some(function (n) { return n.genre === v.genre && (!v.tache || n.tache === v.tache) && normaliser(n.texte).length >= (v.longueur || 8); });
+      case "controle": return ((etat && etat.controle) || {})[v.exigence] === v.verdict;
+    }
+    return false;
+  }
+
+  // --- Plan de sauvegarde : pour chaque donnée, sur quels supports la copier, et à quel rythme (quoi, où, quand).
+  //   t.donnees   = [{ id, nom, icone, taille (Go), change (jours entre deux modifications : 1, 7, 30 ; rien = ne change plus),
+  //                    precieux (false : se retélécharge), note }]
+  //   t.supports  = [{ id, nom, icone, lieu ("sur place" | "ailleurs" | "en ligne"), capacite (Go), prix (crédits), rythmes [jours permis],
+  //                    branche (toujours relié à l'ordinateur), miroir (synchronisation : tout changement, même un effacement,
+  //                    est recopié aussitôt), versions (garde les anciennes versions) }]
+  //   t.sinistres = parmi erreur (fichier effacé ou écrasé), panne (disque de l'ordinateur), rancon (rançongiciel),
+  //                 lieu (incendie, inondation, vol : tout ce qui est sur place disparaît). Par défaut : les quatre.
+  //   Réponse : { copies: { idDonnee: { idSupport: jours entre deux copies (0 en continu, 1 chaque jour, 7 chaque semaine, 30 chaque mois) } } }
+  //   Après un sinistre, une donnée se récupère sur le support épargné dont la copie est la plus récente : au pire, on perd
+  //   le travail fait depuis cette copie (le rythme du support, en jours). Une donnée est récupérée « à temps » si cette perte
+  //   ne dépasse pas le rythme auquel elle change (un mois pour une donnée qui ne change plus).
+  var RYTHMES_SAUVEGARDE = [0, 1, 7, 30], SINISTRES_SAUVEGARDE = ["erreur", "panne", "rancon", "lieu"];
+  /** Plan reçu, nettoyé. Avec l'activité « t » : seulement ses données et ses supports, dans leur ordre, aux rythmes que
+   *  chaque support permet (c'est ainsi que la page range le plan : brouillon et réponse se comparent tels quels). */
+  function nettoyerSauvegarde(v, t) {
+    var src = v && typeof v === "object" && v.copies && typeof v.copies === "object" ? v.copies : {}, copies = {};
+    var rythme = function (x, permis) { var j = entier(x); return j !== null && RYTHMES_SAUVEGARDE.indexOf(j) >= 0 && (!permis || tableau(permis).indexOf(j) >= 0) ? j : null; };
+    if (t && t.donnees && t.supports) {
+      tableau(t.donnees).forEach(function (d) {
+        var e = src[d.id], propre = {}, n = 0;
+        if (!e || typeof e !== "object") return;
+        tableau(t.supports).forEach(function (sup) { var j = rythme(e[sup.id], sup.rythmes); if (j !== null) { propre[sup.id] = j; n++; } });
+        if (n) copies[d.id] = propre;
+      });
+      return { copies: copies };
+    }
+    Object.keys(src).slice(0, 16).forEach(function (d) {
+      var e = src[d], propre = {}, n = 0;
+      if (!d || !e || typeof e !== "object") return;
+      Object.keys(e).slice(0, 10).forEach(function (sup) {
+        var j = rythme(e[sup]);
+        if (sup && j !== null) { propre[String(sup).slice(0, 30)] = j; n++; }
+      });
+      if (n) copies[String(d).slice(0, 30)] = propre;
+    });
+    return { copies: copies };
+  }
+  function lieuSupport(sup) { return sup.lieu === "ailleurs" || sup.lieu === "en ligne" ? sup.lieu : "sur place"; }
+  /** Le support est-il perdu, lui aussi, dans ce sinistre ? */
+  function supportDetruit(sup, sinistre) {
+    if (sinistre === "erreur") return !!sup.miroir && !sup.versions;
+    if (sinistre === "rancon") return (!!sup.branche || !!sup.miroir) && !sup.versions;
+    if (sinistre === "lieu") return lieuSupport(sup) === "sur place";
+    return false; // panne du disque : seul l'ordinateur est touché
+  }
+  /** Une vraie sauvegarde garde l'état d'hier : un simple miroir (synchronisation sans anciennes versions) n'en est pas une. */
+  function vraieSauvegarde(sup) { return !(sup.miroir && !sup.versions); }
+  /** Règle 3-2-1 pour les copies d'une donnée ([{ support, jours }]) : avec l'original, trois exemplaires, donc deux vraies
+   *  sauvegardes au moins, dont une hors du lieu de l'ordinateur. Rend { copies (vraies sauvegardes), ailleurs, ok }. */
+  function regle321(copies) {
+    var vraies = tableau(copies).filter(function (c) { return vraieSauvegarde(c.support); });
+    var ailleurs = vraies.some(function (c) { return lieuSupport(c.support) !== "sur place"; });
+    return { copies: vraies.length, ailleurs: ailleurs, ok: vraies.length >= 2 && ailleurs };
+  }
+  function sinistresSauvegarde(t) {
+    var l = tableau(t.sinistres).filter(function (x) { return SINISTRES_SAUVEGARDE.indexOf(x) >= 0; });
+    return l.length ? l : SINISTRES_SAUVEGARDE.slice();
+  }
+  /** Bilan d'un plan : { copies: { donnee: [{ support, jours }] }, charges: { support: Go }, pleins: [supports trop remplis],
+   *  utilises: [supports], cout (crédits), pertes: { donnee: { sinistre: jours perdus, ou null si tout est perdu } } }. */
+  function bilanSauvegarde(t, etat) {
+    var donnees = tableau(t.donnees), supports = tableau(t.supports), copies = (etat && etat.copies) || {}, sinistres = sinistresSauvegarde(t);
+    var b = { copies: {}, charges: {}, pleins: [], utilises: [], cout: 0, pertes: {} };
+    donnees.forEach(function (d) {
+      b.copies[d.id] = [];
+      supports.forEach(function (sup) {
+        var j = (copies[d.id] || {})[sup.id];
+        if (j === undefined || j === null || RYTHMES_SAUVEGARDE.indexOf(j) < 0) return;
+        if (tableau(sup.rythmes).length && tableau(sup.rythmes).indexOf(j) < 0) return; // rythme que ce support ne permet pas
+        b.copies[d.id].push({ support: sup, jours: j });
+      });
+    });
+    supports.forEach(function (sup) {
+      var charge = 0, utilise = false;
+      donnees.forEach(function (d) {
+        b.copies[d.id].forEach(function (c) { if (c.support === sup) { charge += Number(d.taille) || 0; utilise = true; } });
+      });
+      b.charges[sup.id] = Math.round(charge * 10) / 10;
+      if (!utilise) return;
+      b.utilises.push(sup.id);
+      b.cout += Number(sup.prix) || 0;
+      if (b.charges[sup.id] > (Number(sup.capacite) || 0)) b.pleins.push(sup.id);
+    });
+    donnees.forEach(function (d) {
+      b.pertes[d.id] = {};
+      sinistres.forEach(function (x) {
+        var mieux = null;
+        b.copies[d.id].forEach(function (c) { if (!supportDetruit(c.support, x) && (mieux === null || c.jours < mieux)) mieux = c.jours; });
+        b.pertes[d.id][x] = mieux;
+      });
+    });
+    return b;
+  }
+  /** Vérifications : survit (donnee, sinistre, perte : jours perdus au plus ; par défaut le rythme auquel la donnée change),
+   *  regle321 (donnee : deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur ; un miroir ne compte pas), copie / pasCopie (donnee, support, lieu, jours),
+   *  budget (max), capacite. « donnee » : un identifiant, une liste, ou rien pour toutes les données irremplaçables ;
+   *  « sinistre » : un identifiant, une liste, ou rien pour tous ceux de l'activité. */
+  function verifierSauvegarde(v, etat, t) {
+    var b = bilanSauvegarde(t, etat);
+    var choisis = function (x, tous) { return x === undefined || x === null || x === "tous" || x === "toutes" ? tous : tableau(x).length ? x : [x]; };
+    var donnees = choisis(v.donnee, tableau(t.donnees).filter(function (d) { return d.precieux !== false; }).map(function (d) { return d.id; }));
+    var change = {};
+    tableau(t.donnees).forEach(function (d) { change[d.id] = Number(d.change) || 30; });
+    var sinistres = choisis(v.sinistre, sinistresSauvegarde(t));
+    var vise = function (c) { return (!v.support || c.support.id === v.support) && (!v.lieu || lieuSupport(c.support) === v.lieu); };
+    var copiesDe = function (d) { return b.copies[d] || []; };
+    switch (v.type) {
+      case "survit": {
+        return donnees.length > 0 && donnees.every(function (d) {
+          var p = b.pertes[d], max = v.perte === undefined ? change[d] : v.perte;
+          return !!p && sinistres.every(function (x) { return p[x] !== null && p[x] !== undefined && p[x] <= max; });
+        });
+      }
+      case "regle321": return donnees.length > 0 && donnees.every(function (d) { return regle321(copiesDe(d)).ok; });
+      case "copie": return donnees.length > 0 && donnees.every(function (d) { return copiesDe(d).some(function (c) { return vise(c) && (v.jours === undefined || c.jours <= v.jours); }); });
+      case "pasCopie": return donnees.every(function (d) { return !copiesDe(d).some(vise); });
+      case "budget": return b.cout <= (v.max === undefined ? Number(t.budget) || 0 : v.max);
+      case "capacite": return b.pleins.length === 0;
     }
     return false;
   }
@@ -947,6 +1078,13 @@
         var departP = nettoyerProjet(t.depart);
         return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
       }
+      case "sauvegarde": {
+        var departB = nettoyerSauvegarde(t.depart, t), planB = reponse && typeof reponse === "object" ? nettoyerSauvegarde(reponse, t) : departB;
+        noterConditions(r, tableau(t.verifs), function (v, e) { return verifierSauvegarde(v, e, t); }, planB, departB, partiel);
+        // Mission budget : le plan le moins cher qui tient face à tous les sinistres gagne la meilleure médaille
+        if (r.ok && t.medailles) { r.cout = bilanSauvegarde(t, planB).cout; r.medaille = r.cout <= t.medailles.or ? "or" : r.cout <= t.medailles.argent ? "argent" : "bronze"; }
+        return r;
+      }
       case "logigramme": {
         var APL = root.AstroPython;
         if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
@@ -1123,6 +1261,7 @@
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
       else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
       else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
+      else if (t.type === "sauvegarde") propres[t.id] = nettoyerSauvegarde(v, t);
       else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
@@ -1175,6 +1314,8 @@
   COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
   TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
   TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
+  COMPETENCES.sauvegarde = "Sauvegarder ses données";
+  TheorieEngine.sauvegarde = { nettoyer: nettoyerSauvegarde, bilan: bilanSauvegarde, verifier: verifierSauvegarde, detruit: supportDetruit, lieu: lieuSupport, sinistres: sinistresSauvegarde, regle321: regle321, RYTHMES: RYTHMES_SAUVEGARDE };
   TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };
 
   root.TheorieEngine = TheorieEngine;

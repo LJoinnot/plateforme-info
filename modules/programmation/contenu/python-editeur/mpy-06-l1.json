@@ -186,17 +186,19 @@
     "pause": 3800
    },
    {
-    "texte": "Séance 3, Hugo : le drone rate la balise 3, il pivote dans le mauvais sens.",
+    "texte": "Il est bloqué. Il le note dans le journal de bord : une note datée, signée et précise.",
     "action": "note",
     "genre": "probleme",
     "tache": "c",
+    "note": "Séance 3, Hugo : le drone rate la balise 3, il pivote dans le mauvais sens.",
     "pause": 5200
    },
    {
-    "texte": "Séance 3 : Jade aide Hugo sur tour_des_balises() jusqu'à la fin de la séance.",
+    "texte": "L'équipe décide : Jade a fini sa partie, elle aide Hugo. La décision est notée, elle aussi.",
     "action": "note",
     "genre": "decision",
     "tache": "c",
+    "note": "Séance 3 : Jade aide Hugo sur tour_des_balises() jusqu'à la fin de la séance.",
     "pause": 5000
    },
    {
@@ -214,10 +216,11 @@
     "pause": 4200
    },
    {
-    "texte": "Photo du drone : K. Lambert, photothèque de l'Agence, licence libre (auteur à citer).",
+    "texte": "Lina utilise une photo trouvée en ligne : elle note sa source et sa licence. C'est le droit d'auteur.",
     "action": "note",
     "genre": "source",
     "tache": "f",
+    "note": "Photo du drone : K. Lambert, photothèque de l'Agence, licence libre (auteur à citer).",
     "pause": 5400
    }
   ]

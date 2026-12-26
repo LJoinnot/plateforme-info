@@ -1,0 +1,189 @@
+{
+ "titre": "Bâtir sa stratégie de sauvegarde",
+ "sections": [
+  {
+   "titre": "Sauvegarder, ça se décide",
+   "html": "<p>Copier un dossier sur une clé « quand on y pense », ce n'est pas une stratégie : le jour de la panne, la copie date de trois mois, ou la clé a disparu. Une <strong>stratégie de sauvegarde</strong> répond d'avance à trois questions :</p><table><tr><th>Question</th><th>Ce qu'on décide</th></tr><tr><td><strong>Quoi ?</strong></td><td>quelles données méritent une copie, et lesquelles n'en ont pas besoin</td></tr><tr><td><strong>Où ?</strong></td><td>sur quels supports, et dans quels lieux</td></tr><tr><td><strong>À quel rythme ?</strong></td><td>chaque jour, chaque semaine, chaque mois</td></tr></table><p>Une bonne stratégie est écrite, automatique autant que possible, et <strong>testée</strong>.</p>"
+  },
+  {
+   "titre": "Quoi ? Trier ses données",
+   "html": "<table><tr><th>La donnée est…</th><th>Exemples</th><th>On la sauvegarde ?</th></tr><tr><td><strong>irremplaçable</strong></td><td>tes photos, tes travaux, tes créations, les papiers de la famille</td><td><strong>oui, en priorité</strong> : personne ne peut les refaire à ta place</td></tr><tr><td><strong>retrouvable</strong></td><td>les programmes, les jeux, les films et la musique achetés en ligne</td><td>non : ils se réinstallent ou se retéléchargent</td></tr><tr><td><strong>sensible</strong></td><td>mots de passe, documents d'identité, données médicales</td><td>oui, mais sur un support <strong>chiffré</strong></td></tr></table><p>La place et l'argent sont limités : on commence toujours par ce qui est irremplaçable. Sauvegarder 120 Go de jeux, c'est remplir son disque pour rien.</p>"
+  },
+  {
+   "titre": "Où ? Comparer les supports",
+   "html": "<p>Pour chaque support, trois questions : est-il <strong>sur place</strong> ou ailleurs ? Reste-t-il <strong>relié</strong> à l'ordinateur ? Garde-t-il les <strong>anciennes versions</strong> ?</p><table><tr><th>Support</th><th>Ses atouts</th><th>Ses faiblesses</th></tr><tr><td><strong>Disque externe toujours branché</strong></td><td>grande capacité, copie automatique chaque jour</td><td>sur place et relié : un rançongiciel, un incendie ou un vol l'emportent avec l'ordinateur</td></tr><tr><td><strong>Disque externe débranché et rangé</strong></td><td>hors d'atteinte des maliciels</td><td>copie lancée à la main, donc moins souvent ; toujours sur place</td></tr><tr><td><strong>Disque gardé dans un autre lieu</strong></td><td>survit à un incendie ou à un vol</td><td>on n'y passe pas tous les jours : copie rare</td></tr><tr><td><strong>Espace de sauvegarde en ligne</strong></td><td>hors de chez toi, automatique, garde les anciennes versions</td><td>place limitée ou payante ; dépend de ta connexion et de la solidité de ton compte</td></tr><tr><td><strong>Dossier synchronisé</strong></td><td>tes fichiers te suivent sur tous tes appareils</td><td>recopie <em>tout</em> aussitôt, y compris un effacement ou des fichiers chiffrés par un rançongiciel</td></tr><tr><td><strong>Clé USB</strong></td><td>pratique pour transporter</td><td>petite, fragile, se perd : pas un support de sauvegarde sérieux</td></tr></table><p>À retenir : <strong>la synchronisation n'est pas une sauvegarde</strong>. Un miroir répète tes erreurs à la seconde ; une vraie sauvegarde garde l'état d'hier.</p>"
+  },
+  {
+   "titre": "À quel rythme ?",
+   "html": "<p>La bonne question : <strong>combien de jours de travail suis-je prêt à refaire ?</strong> Si la dernière copie a une semaine, une panne te coûte, au pire, une semaine de travail.</p><table><tr><th>La donnée change…</th><th>Exemple</th><th>Rythme de sauvegarde</th></tr><tr><td>chaque jour</td><td>l'exposé que tu rédiges cette semaine</td><td>chaque jour, automatiquement</td></tr><tr><td>chaque semaine</td><td>le carnet de recettes de la famille</td><td>chaque semaine</td></tr><tr><td>plus du tout</td><td>les photos de l'an dernier</td><td>une copie par mois suffit largement</td></tr></table><p>La règle : <strong>on sauvegarde au rythme où la donnée change</strong>. Et l'on <strong>automatise</strong> : une sauvegarde qu'il faut penser à lancer finit toujours par être oubliée. Les supports que l'on branche à la main servent donc aux copies espacées.</p>"
+  },
+  {
+   "titre": "Quatre sinistres pour éprouver un plan",
+   "html": "<table><tr><th>Sinistre</th><th>Ce qui est perdu</th><th>Ce qui sauve</th></tr><tr><td><strong>Fichier effacé ou écrasé par erreur</strong></td><td>l'original, et son miroir synchronisé</td><td>toute vraie sauvegarde, l'historique des versions</td></tr><tr><td><strong>Panne du disque</strong></td><td>tout ce que contenait l'ordinateur</td><td>n'importe quelle copie faite ailleurs que sur ce disque</td></tr><tr><td><strong>Rançongiciel</strong></td><td>l'ordinateur et tout ce qui lui est relié</td><td>un support débranché, ou un espace en ligne qui garde les anciennes versions</td></tr><tr><td><strong>Incendie, inondation, vol</strong></td><td>tout ce qui se trouve sur place</td><td>une copie dans un autre lieu, ou en ligne</td></tr></table><p>Aucun support ne résiste à tout… sauf si on les <strong>combine</strong>. C'est le sens de la règle 3-2-1 : <strong>3</strong> exemplaires de chaque donnée (l'original et deux sauvegardes), sur <strong>2</strong> supports différents, dont <strong>1</strong> hors de chez toi. Un miroir synchronisé ne compte pas : ce n'est pas une sauvegarde.</p>"
+  },
+  {
+   "titre": "Une sauvegarde non testée n'existe pas",
+   "html": "<p>Le jour du sinistre, il est trop tard pour découvrir que la copie est vide ou illisible. Une ou deux fois par an :</p><ol><li><strong>restaure</strong> un fichier au hasard depuis chaque support ;</li><li>vérifie qu'il s'ouvre et qu'il est récent ;</li><li>relis ton plan : y a-t-il de nouvelles données à protéger ?</li></ol><p>Dernier point : un support qui quitte la maison (disque chez un proche, espace en ligne) contient <em>toutes</em> tes données. On le protège par un <strong>chiffrement</strong>, ou par un compte solide avec double authentification.</p><div class='encadre'><strong>Le plan de Léa, en trois lignes.</strong> Exposé en cours : espace en ligne et disque branché, chaque jour. Photos de famille : disque de la maison et disque chez mamie, chaque mois. Jeux : rien, ils se retéléchargent.</div>"
+  }
+ ],
+ "demo": {
+  "type": "sauvegarde",
+  "titre": "Le plan de Léa à l'épreuve des sinistres",
+  "nomPlan": "Le plan de sauvegarde de Léa",
+  "donnees": [
+   {
+    "id": "expose",
+    "nom": "Exposé de sciences, en cours",
+    "icone": "📝",
+    "taille": 0.5,
+    "change": 1
+   },
+   {
+    "id": "photos",
+    "nom": "Photos de famille",
+    "icone": "📷",
+    "taille": 40
+   },
+   {
+    "id": "jeux",
+    "nom": "Jeux installés",
+    "icone": "🎮",
+    "taille": 120,
+    "precieux": false
+   }
+  ],
+  "supports": [
+   {
+    "id": "disque",
+    "nom": "Disque externe toujours branché",
+    "icone": "💽",
+    "lieu": "sur place",
+    "capacite": 500,
+    "prix": 60,
+    "rythmes": [
+     1,
+     7,
+     30
+    ],
+    "branche": true
+   },
+   {
+    "id": "mamie",
+    "nom": "Disque externe gardé chez mamie",
+    "icone": "🏡",
+    "lieu": "ailleurs",
+    "capacite": 250,
+    "prix": 50,
+    "rythmes": [
+     30
+    ],
+    "manuel": true,
+    "note": "On n'y passe qu'une fois par mois."
+   },
+   {
+    "id": "nuage",
+    "nom": "Espace de sauvegarde en ligne",
+    "icone": "☁️",
+    "lieu": "en ligne",
+    "capacite": 20,
+    "prix": 40,
+    "rythmes": [
+     1,
+     7,
+     30
+    ],
+    "branche": true,
+    "versions": true
+   },
+   {
+    "id": "sync",
+    "nom": "Dossier synchronisé en ligne",
+    "icone": "🔁",
+    "lieu": "en ligne",
+    "capacite": 15,
+    "prix": 0,
+    "rythmes": [
+     0
+    ],
+    "miroir": true
+   }
+  ],
+  "regle321": true,
+  "etapes": [
+   {
+    "texte": "Les données de Léa : un exposé qu'elle modifie chaque jour, ses photos de famille, ses jeux. Et quatre supports possibles. Pour l'instant, aucune copie.",
+    "pause": 5200
+   },
+   {
+    "texte": "Premier réflexe : le dossier synchronisé. Il est gratuit et recopie l'exposé en continu.",
+    "action": "copier",
+    "donnee": "expose",
+    "support": "sync",
+    "jours": 0,
+    "pause": 4400
+   },
+   {
+    "texte": "Mais Léa efface son exposé par erreur… et l'effacement est recopié aussitôt. La synchronisation n'est pas une sauvegarde !",
+    "action": "sinistre",
+    "id": "erreur",
+    "pause": 5600
+   },
+   {
+    "texte": "Une vraie sauvegarde : l'espace en ligne garde les anciennes versions. Une copie chaque jour, puisque l'exposé change chaque jour.",
+    "action": "copier",
+    "donnee": "expose",
+    "support": "nuage",
+    "jours": 1,
+    "pause": 5200
+   },
+   {
+    "texte": "Cette fois, l'exposé effacé se récupère : au pire, Léa refait le travail d'une journée.",
+    "action": "sinistre",
+    "id": "erreur",
+    "pause": 4800
+   },
+   {
+    "texte": "Les photos ne changent plus : une copie par mois suffit. Mais 40 Go ne tiennent pas dans l'espace en ligne. Il faut un disque.",
+    "action": "copier",
+    "donnee": "photos",
+    "support": "disque",
+    "jours": 30,
+    "pause": 5200
+   },
+   {
+    "texte": "Un cambriolage : l'ordinateur ET le disque posé à côté disparaissent. Les photos sont perdues.",
+    "action": "sinistre",
+    "id": "lieu",
+    "pause": 5600
+   },
+   {
+    "texte": "Il faut une copie dans un autre lieu : un second disque, gardé chez mamie et mis à jour chaque mois.",
+    "action": "copier",
+    "donnee": "photos",
+    "support": "mamie",
+    "jours": 30,
+    "pause": 5000
+   },
+   {
+    "texte": "Le même cambriolage ne fait plus peur : les photos reviennent de chez mamie, l'exposé de l'espace en ligne.",
+    "action": "sinistre",
+    "id": "lieu",
+    "pause": 5200
+   },
+   {
+    "texte": "Dernier essai, le rançongiciel : le dossier synchronisé est chiffré, mais l'espace en ligne et le disque de mamie tiennent bon. Les jeux ? Ils se retéléchargent : inutile de leur donner de la place.",
+    "action": "sinistre",
+    "id": "rancon",
+    "pause": 6400
+   },
+   {
+    "texte": "Dernier réglage : une seconde vraie sauvegarde pour l'exposé, chaque jour, sur le disque branché. L'original, le disque, l'espace en ligne : la règle 3-2-1 est respectée.",
+    "action": "copier",
+    "donnee": "expose",
+    "support": "disque",
+    "jours": 1,
+    "pause": 6400
+   }
+  ]
+ }
+}

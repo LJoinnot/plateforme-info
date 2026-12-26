@@ -43,8 +43,15 @@ const DEMOS_EXTERNES = {
   projet: async (d) => {
     await chargerCss("modules/programmation/css/projet.css");
     const { TableauProjet } = await import("../../programmation/js/projet.js");
-    return new TableauProjet(d, { lectureSeule: true });
+    const p = new TableauProjet(d, { lectureSeule: true });
+    await p.monter(true); // le produit à contrôler, s'il y en a un (vue « Contrôle final »)
+    return p;
   },
+};
+DEMOS_EXTERNES.sauvegarde = async (d) => {
+  await Promise.all([chargerCss("modules/securite/css/sauvegarde.css"), moteurTheorie()]);
+  const { PlanSauvegarde } = await import("../../securite/js/sauvegarde.js");
+  return new PlanSauvegarde(d, { lectureSeule: true });
 };
 
 export class Demo {

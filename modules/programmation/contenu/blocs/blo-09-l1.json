@@ -212,10 +212,11 @@
     "pause": 4200
    },
    {
-    "texte": "Séance 2 : rover monté, les deux moteurs et le capteur de distance répondent.",
+    "texte": "Et tout se note dans le journal de bord : c'est la mémoire du projet.",
     "action": "note",
     "genre": "avancement",
     "tache": "a",
+    "note": "Séance 2 : rover monté, les deux moteurs et le capteur de distance répondent.",
     "pause": 4800
    }
   ]

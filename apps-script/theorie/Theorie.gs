@@ -169,14 +169,14 @@ function actionTheorieEntrainementValider(req) {
 }
 
 // Missions chronométrées (entraînements du rover et du drone, tâches « programme » avec medailles = { or, argent } en ms)
-// et missions budget du réseau (tâches « reseau » avec medailles = { or, argent } en crédits) :
+// et missions budget du réseau et des plans de sauvegarde (tâches « reseau » ou « sauvegarde » avec medailles = { or, argent } en crédits) :
 // le serveur REJOUE le programme (temps virtuel : le résultat ne dépend pas du PC) avant d'inscrire la médaille au profil
 // de l'Académie. Chaque niveau (bronze, argent, or) rapporte une seule fois ; aucun effet sur les notes.
 function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau" || x.type === "sauvegarde") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});

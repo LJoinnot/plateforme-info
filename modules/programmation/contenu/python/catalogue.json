@@ -166,7 +166,7 @@
   {
    "id": "pyt-07",
    "titre": "Python 7 — Du cahier des charges au programme",
-   "description": "La programmation impérative, les bibliothèques de fonctions, le logigramme écrit en entier, le jeu d'essais.",
+   "description": "La programmation impérative, les bibliothèques de fonctions, le logigramme écrit en entier, le jeu d'essais, puis corriger, commenter et améliorer un programme.",
    "etapes": [
     {
      "id": "pyt-07-l1",
@@ -184,6 +184,16 @@
      "titre": "Du cahier des charges au logigramme"
     },
     {
+     "id": "pyt-07-l2",
+     "type": "lecon",
+     "titre": "Relire, corriger, améliorer"
+    },
+    {
+     "id": "pyt-07-e3",
+     "type": "entrainement",
+     "titre": "Corriger, commenter, améliorer"
+    },
+    {
      "id": "pyt-07-f1",
      "type": "formatif",
      "titre": "Formatif : l'arrosage de la serre"
@@ -193,12 +203,17 @@
   {
    "id": "pyt-eval",
    "titre": "Évaluation — Python",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Les sommatifs, ouverts par ton professeur. Le premier porte sur l'ensemble du langage ; le second sur le programme fiable : saisies vérifiées, erreurs corrigées, code commenté.",
    "etapes": [
     {
      "id": "pyt-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : l'ordinateur de bord"
+    },
+    {
+     "id": "pyt-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : le programme fiable"
     }
    ]
   }

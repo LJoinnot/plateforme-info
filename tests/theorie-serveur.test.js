@@ -186,6 +186,57 @@ if (fs.existsSync(fichierRes)) {
     });
   }
 }
+// ---------------------------------------------------------------------------- Programmes de départ (galaxie des 4e)
+// Formatifs et sommatifs : rendre le programme de départ sans y toucher ne rapporte aucun point (une vérification déjà vraie au départ
+// est une garde). Les programmes en blocs déjà posés se traduisent dans le navigateur : tests/navigateur/galaxie4.mjs les contrôle.
+if (["blo", "mpy", "pyt"].every((p) => PREFIXES.includes(p))) t("galaxie des 4e : le programme de départ d'une épreuve ne rapporte aucun point", () => {
+  const BLOCS_VIDES = "def on_forever():\n    pass\nbasic.forever(on_forever)\n"; // espace de travail par défaut (« au démarrage » et « toujours », vides)
+  const parDefaut = (d) => !!(d && d.blocks && d.blocks.blocks.length && d.blocks.blocks.every((b) => /^mb_(au_demarrage|toujours)$/.test(b.type) && !b.inputs && !b.next));
+  let vus = 0;
+  for (const [id, ex] of [...Object.entries(FORMATIFS), ...Object.entries(SOMMATIFS)]) {
+    if (!/^(blo|mpy|pyt|sec)-/.test(id)) continue;
+    for (const x of (ex.taches || []).filter((y) => y.type === "programme")) {
+      const depart = x.langage === "blocs" ? (parDefaut(x.depart) ? BLOCS_VIDES : "") : typeof x.depart === "string" ? x.depart : "";
+      if (!depart.trim()) continue;
+      vus++;
+      const r = E.gradeTask(x, { code: depart });
+      assert.ok(!r.ok && r.score === 0, `${id}/${x.id} : le programme de départ rapporte ${r.score} point(s) sur ${x.points}`);
+      assert.ok(x.verifs.some((v) => !v.garde), `${id}/${x.id} : aucune vérification ne compte`);
+    }
+  }
+  assert.ok(vus >= 20, vus + " programmes de départ contrôlés");
+});
+// ---------------------------------------------------------------------------- Missions budget (plan de sauvegarde, galaxie des 4e)
+// Le serveur recalcule le coût du plan envoyé (les supports utilisés) avant d'inscrire la médaille. Le plan de référence
+// accompagne les critères de l'entraînement (champ « solution »).
+{
+  const plans = [];
+  for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "sauvegarde") plans.push([exId, x]); });
+  t("missions budget des plans de sauvegarde : au moins deux, seuils or < argent", () => {
+    assert.ok(plans.length >= 2);
+    plans.forEach(([id, x]) => assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id));
+  });
+  const archiviste = importer("Budget", "Sacha");
+  for (const [exId, x] of plans) {
+    t(`${exId}/${x.id} : médaille d'or pour le plan de référence, moins bien pour un plan plus cher, comptée une fois`, () => {
+      const r = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: x.solution });
+      assert.ok(r.ok && r.reussi && r.enregistre && r.medaille === "or" && r.cout === x.medailles.or && r.temps === null, JSON.stringify(r));
+      // Le même plan, avec en plus une copie de la plus petite donnée sur un support payant encore inutilisé
+      const utilises = new Set(Object.values(x.solution.copies).flatMap((c) => Object.keys(c)));
+      const petite = x.donnees.filter((d) => d.precieux !== false).sort((a, b) => a.taille - b.taille)[0];
+      const enPlus = x.supports.find((s) => !utilises.has(s.id) && s.prix > 0 && s.capacite >= petite.taille);
+      const cher = JSON.parse(JSON.stringify(x.solution));
+      cher.copies[petite.id][enPlus.id] = enPlus.rythmes[0];
+      const r2 = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: cher });
+      assert.ok(r2.reussi && r2.medaille !== "or" && r2.cout === r.cout + enPlus.prix, JSON.stringify(r2));
+      // Un plan qui ne protège rien, même déclaré gratuit et en or, ne gagne rien
+      const triche = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: { copies: {}, cout: 0, medaille: "or" }, medaille: "or", cout: 0 });
+      assert.ok(triche.ok && !triche.reussi && triche.medaille === null && triche.cout === null, JSON.stringify(triche));
+      const encore = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: x.solution });
+      assert.deepStrictEqual({ cristaux: encore.gains.cristaux, credits: encore.gains.credits }, { cristaux: 0, credits: 0 }, "rejouer ne rapporte rien de plus");
+    });
+  }
+}
 // ---------------------------------------------------------------------------- Sommatifs
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();

@@ -16,6 +16,25 @@
    "multiple": false
   },
   {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Le programme de l'arrosage est écrit de façon impérative. Qu'est-ce que cela veut dire ?",
+   "choix": [
+    "Il est obligatoire de le tester avant de le rendre",
+    "La machine choisit elle-même l'ordre des instructions",
+    "C'est une suite d'ordres que la machine exécute un par un, dans l'ordre où ils sont écrits"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Suis ce programme ligne par ligne, comme le fait la machine : note l'état après chaque instruction. Quel nombre affiche-t-il ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>eau = 50\neau = eau - 20\neau = eau * 3\neau = eau + 5\nprint(eau)</code></pre>"
+  },
+  {
    "id": "c1",
    "type": "classer",
    "consigne": "Range chaque élément du cahier des charges.",
