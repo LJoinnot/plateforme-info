@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.3";
+var VERSION_API = "2026-12-26.5";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4255,7 +4255,6 @@ var CONFIG_DEFAUT = [
   ["CodeEpreuve", "OUI", "OUI = pour commencer l'épreuve, l'élève tape le code de 4 caractères affiché dans le panneau enseignant ; il change toutes les 3 minutes"],
   ["PublierResultats", "NON", "Ancien réglage (OUI = tout est publié). Remplacé par ResultatsPublies"],
   ["ResultatsPublies", "", "Résultats publiés, épreuve par épreuve et classe par classe (ex. S1:3TTi, S2:*). Réglé depuis le panneau enseignant"],
-  ["PlanetesOuvertes", "", "Planètes visibles des élèves (identifiants séparés par des virgules ; vide = réglage du site, aucune = tout est masqué). Réglé depuis le panneau enseignant"],
   ["PenaliteIndice", "0.5", "Points retirés quand un élève débloque un indice au formatif"],
   ["EssaisMaxFormatif", "5", "Nombre d'essais permis par formatif (0 = illimité). Le panneau enseignant peut en accorder d'autres à un élève"],
   ["BoostersActifs", "OUI", "OUI = les entraînements et formatifs réussis rapportent des boosters de cartes à collectionner"],
@@ -4320,7 +4319,7 @@ var ACTIONS = {
   "connexion": actionConnexion,
   "deconnexion": actionDeconnexion,
   // Vérification légère (toutes les minutes) : une session coupée ailleurs se voit tout de suite, sans lire le classeur.
-  "session": function (r) { exigerEleve(r); return { ok: true, planetes: planetesOuvertes(lireConfig()) }; },
+  "session": function (r) { exigerEleve(r); return { ok: true }; },
   "formatif.soumettre": actionFormatifSoumettre,
   "formatif.indice": actionFormatifIndice,
   "progression.enregistrer": actionProgressionEnregistrer,
@@ -4695,23 +4694,6 @@ function actionAdminPublication(req) {
   });
 }
 
-// Planètes (modules) que le professeur met à disposition des élèves : identifiants de modules/modules.json.
-// null = aucun choix enregistré : le site applique l'état de son registre.
-function planetesOuvertes(cfg) {
-  var v = String(cfg.PlanetesOuvertes === undefined ? "" : cfg.PlanetesOuvertes).trim();
-  if (!v) return null;
-  if (/^aucune$/i.test(v)) return [];
-  return v.toLowerCase().split(/[,;\s]+/).filter(function (x) { return /^[a-z0-9-]+$/.test(x); });
-}
-// Album de cartes de chaque planète (préfixe des exercices).
-var ALBUM_PLANETE = { clavier: "cla", materiel: "mat", logiciels: "log", cmd: "cmd", "traitement-texte": "txt", tableur: "calc", presentations: "dia", "html-css": "web",
-  blocs: "blo", "python-editeur": "mpy", python: "pyt", securite: "sec", csharp: "csh", unity: "uni", reseau: "res", poo: "poo" };
-/** L'album appartient-il à une planète que le professeur a masquée ? (false tant qu'aucun choix n'est enregistré) */
-function albumMasque(app, ouvertes) {
-  if (!ouvertes) return false;
-  return Object.keys(ALBUM_PLANETE).some(function (id) { return ALBUM_PLANETE[id] === app && ouvertes.indexOf(id) < 0; });
-}
-
 function finSommatif(cfg) {
   if (!cfg.FinSommatif) return null;
   var fin = cfg.FinSommatif instanceof Date ? cfg.FinSommatif : new Date(cfg.FinSommatif);
@@ -4911,7 +4893,7 @@ function formaterCode(c) { return c.length === 8 ? c.slice(0, 4) + "-" + c.slice
 // ============================================================================
 function actionConnexion(req) {
   var u = req.jeton && !req.code ? exigerEleve({ jeton: req.jeton, poste: req.poste, action: "rafraichir" }) : exigerEleve(req);
-  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe, planetes: planetesOuvertes(lireConfig()) };
+  var reponse = { ok: true, role: u.role, prenom: u.prenom, nom: u.nom, classe: u.classe };
   // Nouvelle connexion avec le code : nouveau jeton. Rafraîchissement avec le jeton : on garde le même.
   if (!u.jeton) { reponse.jeton = ouvrirSession(u, req); reponse.idLocal = idLocalPour(u.code); }
   if (u.role === "eleve") { reponse.progression = progressionFormatif(u.code); reponse.activites = progressionActivites(u.code); reponse.essaisMax = parseInt(lireConfig().EssaisMaxFormatif, 10) || 0; reponse.remediation = remediationEleve(u.code); }
@@ -5639,7 +5621,6 @@ function actionAdminEtat(req) {
       PublierResultats: String(cfg.PublierResultats || "NON"),
       ResultatsPublies: publications(cfg),
       UrlSite: String(cfg.UrlSite || ""),
-      PlanetesOuvertes: planetesOuvertes(cfg),
       EssaisMaxFormatif: String(cfg.EssaisMaxFormatif === undefined ? "5" : cfg.EssaisMaxFormatif),
     },
     formatifs: Object.keys(FORMATIFS).map(function (k) { return { id: k, titre: FORMATIFS[k].titre }; }),
@@ -5904,7 +5885,7 @@ function purgerDonnees() {
 
 function actionAdminConfig(req) {
   exigerProf(req);
-  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1, PlanetesOuvertes: 1 };
+  var permis = { SommatifActif: 1, EtatSommatif: 1, FinSommatif: 1, CodeEpreuve: 1, PublierResultats: 1, UrlSite: 1, EssaisMaxFormatif: 1 };
   var changements = req.changements || {};
   var cfg = lireConfig();
   var ouvrir = changements.EtatSommatif !== undefined && String(changements.EtatSommatif).toUpperCase() === "OUVERT";
@@ -5924,10 +5905,6 @@ function actionAdminConfig(req) {
       if (k === "PublierResultats" || k === "CodeEpreuve") v = String(v).toUpperCase() === "OUI" ? "OUI" : "NON";
       if (k === "SommatifActif" && !SOMMATIFS[v]) throw new ErreurUtilisateur("Épreuve inconnue : " + v);
       if (k === "FinSommatif") v = v ? new Date(v) : "";
-      if (k === "PlanetesOuvertes") {
-        if (!Array.isArray(v)) throw new ErreurUtilisateur("Liste de planètes illisible.");
-        v = v.map(String).filter(function (x, i, l) { return /^[a-z0-9-]{2,40}$/.test(x) && l.indexOf(x) === i; }).join(", ") || "aucune";
-      }
       if (k === "EssaisMaxFormatif") v = String(Math.max(0, Math.min(50, parseInt(v, 10) || 0)));
       ecrireConfig(k, v);
     });
@@ -7503,9 +7480,9 @@ function cartesCmd(code, partie) {
 
 /** Progression de chaque album : [{ id, nom, shiny, total }]. */
 function albumsParchemin(code, partieCmd) {
-  var col = collectionDe(code).cartes, parApp = {}, ouvertes = planetesOuvertes(lireConfig());
+  var col = collectionDe(code).cartes, parApp = {};
   CARTES.forEach(function (c) {
-    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0 || albumMasque(c.app, ouvertes)) return; // planète masquée par le professeur : ses cartes ne sont pas exigées
+    if (ALBUMS_HORS_PARCHEMIN.indexOf(c.app) >= 0) return;
     var a = parApp[c.app] || (parApp[c.app] = { id: c.app, nom: NOMS_ALBUMS[c.app] || c.app, shiny: 0, total: 0 });
     a.total++;
     if (col[c.id] && col[c.id].shiny) a.shiny++;
@@ -7513,7 +7490,7 @@ function albumsParchemin(code, partieCmd) {
   var cmd = cartesCmd(code, partieCmd), nCmd = 0;
   CMD_CARTES.forEach(function (id) { if (cmd[id] && cmd[id].shiny === true) nCmd++; });
   var albums = Object.keys(parApp).map(function (k) { return parApp[k]; });
-  if (!albumMasque("cmd", ouvertes)) albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
+  albums.push({ id: "cmd", nom: NOMS_ALBUMS.cmd, shiny: nCmd, total: CMD_CARTES.length });
   return albums;
 }
 
@@ -7525,9 +7502,9 @@ function verifierParchemin(u, partieCmd) {
   if (!u || u.role !== "eleve" || parcheminDebloque(u)) return false;
   try {
     var cmd = cartesCmd(u.code, partieCmd);
-    if (!albumMasque("cmd", planetesOuvertes(lireConfig()))) for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
+    for (var i = 0; i < CMD_CARTES.length; i++) if (!(cmd[CMD_CARTES[i]] && cmd[CMD_CARTES[i]].shiny === true)) return false;
     var albums = albumsParchemin(u.code, partieCmd);
-    if (!albums.length || !albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
+    if (!albums.every(function (a) { return a.total > 0 && a.shiny >= a.total; })) return false;
     PropertiesService.getScriptProperties().setProperty(cleParchemin(u.code), new Date().toISOString());
     journaliser("parchemin", u.code, "Parchemin débloqué : toutes les cartes shiny");
     return true;
@@ -8152,36 +8129,8 @@ function actionParcheminEtat(req) {
     return n(a) === n(b);
   }
 
-  // Pages HTML du projet, déjà analysées (gardées avec la page corrigée : une tâche « tout le site » les relit plusieurs fois)
-  function pagesDuSite(page) {
-    if (!page.site) page.site = Object.keys(page.projet).filter(function (c) { return /\.html?$/i.test(c); }).sort().map(function (c) { return c === page.chemin ? page : analyser({ projet: page.projet, page: c }); });
-    return page.site;
-  }
-  // Pages du site vers lesquelles mènent les liens <a> d'une page (selecteur : seulement ceux du menu, par exemple)
-  function pagesLiees(p, selecteur) {
-    var out = [];
-    p.liens.forEach(function (l) {
-      if (l.element.tag !== "a" || l.externe || l.cible == null || (selecteur && !correspond(l.element, selecteur))) return;
-      var c = Object.prototype.hasOwnProperty.call(p.projet, l.cible) ? l.cible : l.cible.replace(/\/?$/, "/") + "index.html";
-      if (/\.html?$/i.test(c) && Object.prototype.hasOwnProperty.call(p.projet, c) && out.indexOf(c) < 0) out.push(c);
-    });
-    return out.sort();
-  }
-
   // Une tâche : { id, type, selecteur, …, points, consigne, competence }
-  // portee "toutes" : la tâche doit être réussie sur chaque page du site (au moins « pages » pages) ; "une" : sur au moins une page.
   function gradeTask(t, page) {
-    if (t.portee) {
-      var seule = {}; Object.keys(t).forEach(function (k) { if (k !== "portee") seule[k] = t[k]; });
-      var site = pagesDuSite(page), notes = site.map(function (p) { return gradeTask(seule, p); });
-      var ratees = site.filter(function (p, k) { return !notes[k].ok; });
-      var res = { id: t.id, points: t.points || 1, ok: false, message: "" };
-      if (site.length < (t.pages || 1)) res.message = "Ton site n'a que " + site.length + " page" + (site.length > 1 ? "s" : "") + " : il en faut au moins " + t.pages + ".";
-      else if (t.portee === "une") { res.ok = ratees.length < site.length; res.message = res.ok ? "" : "Aucune page du site ne convient. " + (notes[0] ? notes[0].message : ""); }
-      else { res.ok = ratees.length === 0; res.message = res.ok ? "" : ratees[0].chemin + " : " + notes[site.indexOf(ratees[0])].message; }
-      res.score = res.ok ? res.points : 0;
-      return res;
-    }
     var els = t.selecteur ? selectionner(page, t.selecteur, t.etats ? { etats: true } : null) : [];
     var r = { id: t.id, points: t.points || 1, ok: false, message: "" };
     var nom = t.libelle || t.selecteur;
@@ -8303,49 +8252,6 @@ function actionParcheminEtat(req) {
         r.ok = en.length === 0; r.message = r.ok ? "" : "Évite l'attribut style=\"…\" (ligne " + en[0].ligne + ") : la mise en forme va dans le CSS.";
         break;
       }
-      // --- Tâches sur le site entier (concevoir un site à partir d'une demande : l'élève choisit ses pages et leurs noms)
-      case "nbPages": {
-        var nbp = pagesDuSite(page).length;
-        r.ok = nbp >= (t.min || 1) && (!t.max || nbp <= t.max);
-        r.message = r.ok ? "" : "Ton site a " + nbp + " page" + (nbp > 1 ? "s" : "") + " : il en faut " + (nbp < (t.min || 1) ? "au moins " + t.min : "au maximum " + t.max) + ".";
-        break;
-      }
-      case "menuCommun": {
-        // Le même menu (liens dans « selecteur », par défaut <nav>) sur chaque page, avec l'accueil et au moins « min » pages
-        var sm = pagesDuSite(page), menus = sm.map(function (p) { return pagesLiees(p, t.selecteur || "nav a"); }), minM = t.min || 2;
-        var vide = menus.findIndex(function (m) { return !m.length; }), autre = menus.findIndex(function (m) { return m.join("|") !== (menus[0] || []).join("|"); });
-        if (sm.length < minM) r.message = "Il faut au moins " + minM + " pages pour faire un menu.";
-        else if (vide >= 0) r.message = sm[vide].chemin + " : je ne trouve pas de menu <nav> avec des liens qui marchent.";
-        else if (autre >= 0) r.message = "Le menu de " + sm[autre].chemin + " ne mène pas aux mêmes pages que celui de " + sm[0].chemin + ".";
-        else if (menus[0].indexOf("index.html") < 0) r.message = "Le menu ne permet pas de revenir à l'accueil (index.html).";
-        else if (menus[0].length < minM) r.message = "Le menu mène à " + menus[0].length + " page(s) : il en faut au moins " + minM + ".";
-        else r.ok = true;
-        break;
-      }
-      case "accessible": {
-        // Chaque page s'atteint depuis l'accueil en « max » clics au plus
-        var sa = pagesDuSite(page), dist = { "index.html": 0 }, file = ["index.html"], maxC = t.max || 3;
-        while (file.length) {
-          var ici = file.shift(), pi2 = sa.filter(function (p) { return p.chemin === ici; })[0];
-          if (pi2) pagesLiees(pi2).forEach(function (c) { if (dist[c] === undefined) { dist[c] = dist[ici] + 1; file.push(c); } });
-        }
-        var loin = sa.filter(function (p) { return dist[p.chemin] === undefined || dist[p.chemin] > maxC; });
-        r.ok = sa.length >= (t.min || 2) && !loin.length;
-        r.message = r.ok ? "" : loin.length ? (dist[loin[0].chemin] === undefined ? "Aucun chemin de liens ne mène de l'accueil à " + loin[0].chemin + "." : loin[0].chemin + " est à plus de " + maxC + " clics de l'accueil.") : "Il faut au moins " + (t.min || 2) + " pages reliées.";
-        break;
-      }
-      case "liensValides": {
-        var morts = page.liens.filter(function (l) { return !l.externe && !existe(page.projet, l.cible); });
-        r.ok = !morts.length && page.liens.some(function (l) { return l.element.tag === "a"; });
-        r.message = r.ok ? "" : morts.length ? "« " + morts[0].valeur + " » ne mène à aucun fichier." : "Cette page n'a aucun lien.";
-        break;
-      }
-      case "nomsFichiers": {
-        var mal = Object.keys(page.projet).filter(function (c) { return !/^[a-z0-9_.\/-]+$/.test(c); });
-        r.ok = !mal.length && pagesDuSite(page).length >= (t.min || 1);
-        r.message = r.ok ? "" : mal.length ? "« " + mal[0] + " » : écris les noms de fichiers et de dossiers en minuscules, sans espace ni accent." : "Crée d'abord les pages du site.";
-        break;
-      }
       default:
         r.message = "Type de tâche inconnu : " + t.type;
     }
@@ -8439,7 +8345,6 @@ function actionParcheminEtat(req) {
     if (t.competence) return t.competence;
     if (t.type === "doctype" || t.type === "valide" || t.type === "ordre" || t.type === "parent") return "Structure HTML";
     if (t.type === "lienCss") return "Relier le CSS";
-    if (/^(nbPages|menuCommun|accessible|liensValides|nomsFichiers)$/.test(t.type)) return "Concevoir un site";
     if (t.type === "attribut") return /^(src|alt)$/.test(t.nom) ? "Images" : t.nom === "href" ? "Liens" : "Attributs";
     if (t.type === "element" || t.type === "texte") return "Balises HTML";
     if (t.type === "style" || t.type === "regle" || t.type === "sansStyleEnLigne") {
@@ -9751,377 +9656,6 @@ var WEB_ENTRAINEMENTS = {
     "points": 2
    }
   ]
- },
- "web-10-e4": {
-  "titre": "Dessiner l'arbre d'un site",
-  "module": "web-10",
-  "moteur": "theorie",
-  "taches": [
-   {
-    "id": "a1",
-    "type": "arbre",
-    "pages": [
-     "Matchs",
-     "Accueil",
-     "Contact",
-     "Équipe"
-    ],
-    "solution": [
-     1,
-     -1,
-     1,
-     1
-    ],
-    "points": 2
-   },
-   {
-    "id": "a2",
-    "type": "arbre",
-    "pages": [
-     "Cantine",
-     "Options",
-     "Accueil",
-     "Informatique",
-     "Vie à l'école",
-     "Clubs",
-     "Contact",
-     "Sciences"
-    ],
-    "solution": [
-     4,
-     2,
-     -1,
-     1,
-     2,
-     4,
-     2,
-     1
-    ],
-    "points": 3
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 2,
-    "tolerance": 0,
-    "unite": "clics",
-    "points": 1
-   },
-   {
-    "id": "a3",
-    "type": "arbre",
-    "pages": [
-     "soupes.html",
-     "index.html",
-     "brouillon.html",
-     "recettes.html",
-     "tartes.html",
-     "astuces.html"
-    ],
-    "solution": [
-     3,
-     -1,
-     null,
-     1,
-     3,
-     1
-    ],
-    "points": 3,
-    "html": "<table><tr><th>Dans la page…</th><th>… il y a des liens vers</th></tr><tr><td>index.html</td><td>recettes.html, astuces.html</td></tr><tr><td>recettes.html</td><td>tartes.html, soupes.html</td></tr></table>"
-   },
-   {
-    "id": "a4",
-    "type": "arbre",
-    "pages": [
-     "Chapitre 2",
-     "Fin",
-     "Accueil",
-     "Chapitre 1"
-    ],
-    "solution": [
-     3,
-     0,
-     -1,
-     2
-    ],
-    "points": 2
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Toutes les pages, même les plus petites",
-     "L'accueil et les rubriques, juste sous l'accueil",
-     "Seulement la dernière page"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   }
-  ]
- },
- "web-11-e1": {
-  "titre": "Comprendre une demande",
-  "module": "web-11",
-  "moteur": "theorie",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "But",
-     "Public",
-     "Contenu",
-     "Contrainte"
-    ],
-    "elements": [
-     "Faire connaître la ludothèque",
-     "Les familles du quartier",
-     "Les heures d'ouverture",
-     "La liste des jeux",
-     "Six pages au maximum",
-     "En vert et blanc",
-     "Pour le 1er mars"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     2,
-     3,
-     3,
-     3
-    ],
-    "points": 3
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Quelles sont vos heures d'ouverture exactes ?",
-     "De quelle couleur voulez-vous le site ?",
-     "Combien de pages au maximum ?"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "a1",
-    "type": "arbre",
-    "pages": [
-     "Nos jeux",
-     "Jeux de plateau",
-     "Accueil",
-     "Météo du jour",
-     "Contact",
-     "Jeux de cartes",
-     "Infos pratiques"
-    ],
-    "solution": [
-     2,
-     0,
-     -1,
-     null,
-     2,
-     0,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "a2",
-    "type": "associer",
-    "gauche": [
-     "Accueil",
-     "Nos jeux",
-     "Les couleurs du site",
-     "La photo de la salle"
-    ],
-    "droite": [
-     "index.html",
-     "pages/nos-jeux.html",
-     "css/style.css",
-     "images/salle.jpg"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 2
-   },
-   {
-    "id": "a3",
-    "type": "associer",
-    "gauche": [
-     "Le menu",
-     "Les prix par durée de prêt",
-     "La liste des jeux",
-     "La photo"
-    ],
-    "droite": [
-     "<nav>",
-     "<table>",
-     "<ul>",
-     "<img>"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 2
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Copier le modèle et remplir chaque page",
-     "Lire la demande et poser des questions",
-     "Contrôler le site avec la demande sous les yeux",
-     "Coder une page modèle et la tester",
-     "Choisir les pages et dessiner l'arbre"
-    ],
-    "ordre": [
-     1,
-     4,
-     3,
-     0,
-     2
-    ],
-    "partiel": true,
-    "points": 2
-   }
-  ]
- },
- "web-11-e2": {
-  "titre": "À toi de concevoir : le refuge de montagne",
-  "module": "web-11",
-  "taches": [
-   {
-    "id": "t1",
-    "type": "nbPages",
-    "min": 4,
-    "points": 1
-   },
-   {
-    "id": "t2",
-    "type": "nomsFichiers",
-    "min": 4,
-    "points": 1
-   },
-   {
-    "id": "t3",
-    "type": "menuCommun",
-    "min": 4,
-    "points": 1
-   },
-   {
-    "id": "t4",
-    "type": "element",
-    "portee": "toutes",
-    "pages": 4,
-    "libelle": "<h1>",
-    "selecteur": "h1",
-    "min": 1,
-    "max": 1,
-    "points": 1
-   },
-   {
-    "id": "t5",
-    "type": "lienCss",
-    "portee": "toutes",
-    "pages": 4,
-    "points": 1
-   },
-   {
-    "id": "t6",
-    "type": "element",
-    "portee": "une",
-    "libelle": "<table> avec des en-têtes",
-    "selecteur": "table th",
-    "min": 2,
-    "points": 1
-   },
-   {
-    "id": "t7",
-    "type": "texte",
-    "portee": "une",
-    "libelle": "le tableau",
-    "selecteur": "table",
-    "motif": "24[\\s\\S]*62|62[\\s\\S]*24",
-    "points": 1
-   },
-   {
-    "id": "t8",
-    "type": "element",
-    "portee": "une",
-    "libelle": "les éléments <li> de la liste",
-    "selecteur": "li:not(nav li)",
-    "min": 3,
-    "points": 1
-   },
-   {
-    "id": "t9",
-    "type": "texte",
-    "portee": "une",
-    "libelle": "la page",
-    "selecteur": "body",
-    "contient": "refuge@troislacs.exemple",
-    "points": 1
-   },
-   {
-    "id": "t10",
-    "type": "chemin",
-    "portee": "une",
-    "libelle": "l'image",
-    "selecteur": "img[alt]",
-    "attribut": "src",
-    "vers": "images/refuge.svg",
-    "points": 1
-   },
-   {
-    "id": "t11",
-    "type": "style",
-    "portee": "toutes",
-    "pages": 4,
-    "libelle": "la page <body>",
-    "selecteur": "body",
-    "propriete": "background-color",
-    "different": [
-     "transparent",
-     "#ffffff"
-    ],
-    "sansEnLigne": true,
-    "points": 1
-   },
-   {
-    "id": "t12",
-    "type": "style",
-    "portee": "toutes",
-    "pages": 4,
-    "libelle": "le titre <h1>",
-    "selecteur": "h1",
-    "propriete": "color",
-    "different": [
-     "#000000"
-    ],
-    "sansEnLigne": true,
-    "points": 1
-   },
-   {
-    "id": "t13",
-    "type": "valide",
-    "portee": "toutes",
-    "pages": 4,
-    "points": 1
-   }
-  ]
  }
 };
 
@@ -10371,8 +9905,6 @@ function projetPourCellule(projet) {
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
  *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
- *   arbre         pages[] (noms), solution[] (indice de la page parente, ou liste d'indices acceptés ; -1 : tout en haut ; null : page intruse, à ne pas placer)
- *                 réponse : [indice de la page parente, -1 ou null par page] — l'arbre d'un site dessiné par l'élève
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
@@ -10385,7 +9917,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1, arbre: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -11247,22 +10779,6 @@ function projetPourCellule(projet) {
         if (!r.ok) r.message = !rc.some(function (x) { return x; }) ? "Les trois lampes sont encore éteintes." : "À régler : " + liste(rates) + ".";
         break;
       }
-      case "arbre": {
-        // Une page intruse placée dans l'arbre coûte la moitié des points gagnés ; ne pas la placer ne rapporte rien.
-        var solA = tableau(t.solution), repA = tableau(reponse).map(entier), intruses = 0, placees = 0;
-        solA.forEach(function (s, k3) {
-          var pa = repA[k3] === undefined ? null : repA[k3];
-          if (pa !== null) placees++;
-          if (s === null) { if (pa !== null) { intruses++; rates.push("« " + t.pages[k3] + " » (cette page n'a pas sa place dans le site)"); } return; }
-          total++;
-          if (Object.prototype.toString.call(s) === "[object Array]" ? s.indexOf(pa) >= 0 : pa === s) bons++;
-          else rates.push("« " + t.pages[k3] + " »" + (pa === null ? " (pas encore placée)" : ""));
-        });
-        r.ok = total > 0 && bons === total && !intruses;
-        if (!r.ok) r.message = !placees ? "Ton arbre est vide : place d'abord la page tout en haut." : detail ? "À revoir : " + liste(rates) + "." : rates.length + " page" + (rates.length > 1 ? "s" : "") + " à revoir dans ton arbre.";
-        if (intruses) bons = bons / 2;
-        break;
-      }
       case "configurateur": case "explorateur": case "processus": case "recherche": case "reglages": {
         var verifs = tableau(t.verifs);
         total = verifs.length;
@@ -11500,7 +11016,7 @@ function projetPourCellule(projet) {
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils", arbre: "Dessiner le plan d'un site" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
@@ -13496,7 +13012,7 @@ function projetPourCellule(projet) {
  *   { type: "sortie", scenario?: { entrees }, attendu: [lignes], contient?, exact?, ignorerCasse? }
  *   { type: "variable", nom, typ?, valeur?, scenario? }            variable du programme principal à la fin
  *   { type: "fonction", nom, params?: ["int"…], retour?: "int"|"void", appels: [{ args, retour?, sortie?, apres?: { "0": valeur } }] }
- *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"commentaire:Nom"|"appel:Console.ReadLine"…, min?, max? }
+ *   { type: "structure", contient: "for"|"while"|"methode:Nom"|"appel:Console.ReadLine"…, min?, max? }
  *   { type: "sansErreur", scenario? }
  *   { type: "classe", nom, genre?, parent?, abstraite?, interfaces?, membres?: [{ g: "attribut"|"propriete"|"champ"|"methode"|"constructeur", nom, t?, params?, acces?, stat? }] }
  *   { type: "test", code, attendu: [lignes], scenario? }           le programme principal est remplacé par « code », avec les classes de l'élève
@@ -13535,20 +13051,6 @@ function projetPourCellule(projet) {
   /** Registre des types du programme en cours (option « objets ») : { types, m, suites } ; null pour le C# des 5e. */
   var REG = null;
 
-  /** Compte « commentaire:Nom » : une vraie phrase (4 mots, pas du code mis de côté) juste au-dessus de la méthode ou en tête de son corps. */
-  function commentees(source, methodes, compte) {
-    if (!methodes.length) return;
-    var js = decouper(source), co = js.comm, plein = {};
-    js.forEach(function (j) { plein[j.l] = true; });
-    methodes.forEach(function (x) {
-      var t = [], l = x.j.l - 1;
-      for (; l > 0 && !plein[l]; l--) if (co[l]) t.push(co[l]);
-      for (l = x.j.l; l <= x.j.l + 2; l++) if (co[l]) t.push(co[l]);
-      t = t.filter(function (y) { return !/[;{}]\s*$/.test(y) && !/^Écris ton programme ici/.test(y); }).join(" ").replace(/<[^>]*>/g, " ");
-      if ((t.match(/[A-Za-zÀ-ÿ0-9']+/g) || []).length >= 4) compte["commentaire:" + x.nom] = 1;
-    });
-  }
-
   // =====================================================================================================
   // Découpage en jetons
   // =====================================================================================================
@@ -13561,7 +13063,6 @@ function projetPourCellule(projet) {
 
   function decouper(src, ligne0, col0) {
     var i = 0, l = ligne0 || 1, debutLigne = -(col0 || 0), jetons = [], n = src.length;
-    jetons.comm = {}; // commentaires, par ligne
     function err(code, msg, conseil, d) { return new ErreurCs(code, msg, l, (d === undefined ? i : d) - debutLigne + 1, i - debutLigne + 2, conseil); }
     function echappement() { // i est sur la barre oblique inverse
       var c = src[i + 1];
@@ -13578,12 +13079,12 @@ function projetPourCellule(projet) {
       var c = src[i], d = i;
       if (c === "\n") { i++; l++; debutLigne = i; continue; }
       if (/\s/.test(c) || c === "\ufeff") { i++; continue; }
-      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; jetons.comm[l] = src.slice(d, i).replace(/^\/+/, "").trim(); continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
       if (c === "/" && src[i + 1] === "*") {
         var lc = l, cc = i - debutLigne + 1; i += 2;
         while (i < n && !(src[i] === "*" && src[i + 1] === "/")) { if (src[i] === "\n") { l++; debutLigne = i + 1; } i++; }
         if (i >= n) throw new ErreurCs("CS1035", "Fin de fichier trouvée, '*/' attendu", lc, cc, cc + 2, "Un commentaire /* … doit se terminer par */.");
-        i += 2; src.slice(d + 2, i - 2).split("\n").forEach(function (t, k) { jetons.comm[lc + k] = t.replace(/^[\s*]+/, "").trim(); }); continue;
+        i += 2; continue;
       }
       if (c === "#" && /^\s*$/.test(src.slice(Math.max(0, debutLigne), i))) { while (i < n && src[i] !== "\n") i++; continue; } // #region…
       if (/[“”„«»‘’]/.test(c)) { i++; throw err("CS1056", "Caractère '" + c + "' inattendu", "Utilise les guillemets droits du clavier : \" pour un texte, ' pour un seul caractère.", d); }
@@ -14571,12 +14072,6 @@ function projetPourCellule(projet) {
       if (this.classe && this.classe.champs[nom]) return { v: this.classe.champs[nom], prof: -1 };
       return null;
     },
-    /** Une fonction locale static ne voit ni les variables ni les fonctions non static de ce qui l'entoure. */
-    horsStatic: function (nom, prof, j, quoi) {
-      for (var c = this.ctx, i = 0; i < prof; c = c.parent, i++) if (c.meth && c.meth.stat)
-        return this.err("CS8421", "Une fonction locale statique ne peut pas contenir de référence à '" + nom + "'", j, quoi === "m" ? "Ajoute static devant " + nom + " aussi." : "« " + nom + " » n'appartient pas à " + c.meth.nom + " : donne-lui sa valeur en paramètre.");
-      return null;
-    },
     methodesDe: function (nom) { // fonctions locales puis méthodes de la classe
       for (var c = this.ctx, prof = 0; c; c = c.parent, prof++) for (var i = c.portees.length - 1; i >= 0; i--) if (c.portees[i].m[nom]) return { l: c.portees[i].m[nom], prof: prof };
       if (this.m.objets) { var lm = this.classe ? this.methodesK(this.classe, nom) : []; return lm.length ? { l: lm, prof: -1 } : null; }
@@ -14942,7 +14437,6 @@ function projetPourCellule(projet) {
       if (r.membre) return this.accesImplicite(r.v, e.j, true, false);
       var v = r.v, c = v.case, prof = r.prof, nom = v.nom; v.lu = true;
       if (v.estCst) { this.n("const-lue"); var k = v.cst; return k === undefined ? { t: "erreur", f: RIEN } : { t: v.t, f: function () { return k; }, cst: k }; }
-      if (prof > 0) { var hs = this.horsStatic(nom, prof, e.j, "v"); if (hs) return hs; }
       if (prof === -1) { if (!v.stat) return this.err("CS0120", "Une référence d'objet est requise pour le champ non statique '" + nom + "'", e.j, "Ajoute static devant la déclaration de " + nom + "."); return { t: v.t, f: function () { return m.champs[c]; } }; }
       if (prof === 0) {
         if (!this.fl.mort && !this.fl.s.has(v.id)) {
@@ -15037,7 +14531,6 @@ function projetPourCellule(projet) {
         var v = r.v, c = v.case, prof = r.prof;
         if (v.estCst) return this.err("CS0131", "La partie gauche d'une assignation doit être une variable : '" + e.nom + "' est une constante", e.j, "Une constante ne change jamais. Enlève const si la valeur doit évoluer.");
         if (v.ro) return this.err("CS1656", "Impossible d'assigner à '" + e.nom + "', car il s'agit d'une variable d'itération foreach", e.j, "Dans un foreach, on lit seulement. Pour modifier les cases, utilise for et t[i].");
-        if (prof > 0) { var hs = this.horsStatic(e.nom, prof, e.j, "v"); if (hs) return hs; }
         if (lit || (prof === -1 && !v.stat)) { var lu = this.exNom(e); if (lu.t === "erreur") return lu; }
         v.assigne = true; if (prof === 0) this.fl.s.add(v.id);
         if (prof === -1) return { t: v.t, ecrire: function (fr, x) { m.champs[c] = x; }, modifier: function (fr, g, avant) { var a = m.champs[c], n = g(a); m.champs[c] = n; return avant ? n : a; } };
@@ -15232,7 +14725,6 @@ function projetPourCellule(projet) {
       while (f.k === "paren") f = f.e;
       if (f.k === "nom") {
         nom = f.nom; var loc = this.methodesDe(nom); args = this.lireArgs(e.args);
-        if (loc && loc.prof > 0 && !loc.l[0].stat) { var hs = this.horsStatic(nom, loc.prof, f.j, "m"); if (hs) return hs; }
         if (loc) return this.appelUtilisateur(loc.l, args, e, loc.prof);
         if (this.chercher(nom)) return this.err("CS0149", "Nom de méthode attendu : '" + nom + "' est une variable", f.j, "Pour lire une case, utilise des crochets : " + nom + "[0].");
         var p = proche(nom, this.noms("m"));
@@ -16132,7 +15624,7 @@ function projetPourCellule(projet) {
         arbre.instr = arbre.instr.filter(function (s) { return s.k === "fonction"; }).concat(essai.instr); arbre.classes = arbre.classes.concat(essai.classes);
       }
       if (!arbre.instr.length && !arbre.classes.length) { this.vide = true; return; }
-      c.programme(arbre); this.compte = c.compte; commentees(String(code), c.toutesMethodes, this.compte);
+      c.programme(arbre); this.compte = c.compte;
       this.erreurs = c.erreurs.sort(function (a, b) { return a.ligne - b.ligne || a.col - b.col; }); this.avertissements = c.avert.sort(function (a, b) { return a.ligne - b.ligne; });
     } catch (e) { if (!(e instanceof ErreurCs)) throw e; this.erreurs = [e]; }
     if (this.erreurs.length) this.erreur = this.erreurs[0];
@@ -16512,16 +16004,20 @@ function projetPourCellule(projet) {
  * Réseau : { appareils: [appareil], cables: [câble] }
  *   appareil : { id, type, nom, x, y (0 à 100, position sur le plan), cfg }
  *     type : pc, portable, serveur (une carte réseau « eth0 », ou « wifi0 » pour le portable)
- *            switch (8 ports p1…p8), hub (4 ports), ap (point d'accès : 4 ports + sans-fil), routeur (3 interfaces g0, g1, g2)
+ *            switch (8 ports p1…p8), hub (4 ports), ap (point d'accès : 4 ports + sans-fil), routeur (3 interfaces g0, g1, g2),
+ *            modem (prise « eth0 » vers le routeur + prise « ligne » vers la ligne du fournisseur : il convertit, sans adresse)
  *     cfg d'un hôte : { mode: "statique" | "dhcp", ip, masque, passerelle, dns }
  *       + services d'un serveur : { dhcp: { debut, fin, masque, passerelle, dns }, dns: [{ nom, ip }], web: true }
- *     cfg d'un routeur : { interfaces: { g0: { ip, masque }, … }, routes: [{ reseau, masque, via }], dhcp: { debut, fin, masque, passerelle, dns } }
- *   câble : { a, pa, b, pb, type: "droit" | "croise" | "fibre" | "wifi" } (pa, pb : ports ; choisis tout seuls s'ils manquent)
+ *     cfg d'un routeur : { interfaces: { g0: { ip, masque }, … }, routes: [{ reseau, masque, via }], dhcp: { debut, fin, masque, passerelle, dns },
+ *                          nat: true (traduit les adresses privées en son adresse publique), internet: true (routeur d'Internet :
+ *                          il ne transporte jamais un paquet destiné à une adresse privée) }
+ *   câble : { a, pa, b, pb, type: "droit" | "croise" | "fibre" | "wifi" | "ligne" } (pa, pb : ports ; choisis tout seuls s'ils manquent)
  *
  * Règles du simulateur (comme le vrai matériel ancien, sans détection automatique) :
  *   - câble droit entre appareils de familles différentes (hôte, routeur ou point d'accès ↔ switch ou hub) ;
  *   - câble croisé entre appareils de la même famille (PC ↔ PC, switch ↔ switch, PC ↔ routeur) ;
- *   - fibre entre deux équipements réseau (switch, routeur) ; sans-fil entre un portable et un point d'accès.
+ *   - fibre entre deux équipements réseau (switch, routeur) ; sans-fil entre un portable et un point d'accès ;
+ *   - ligne (téléphone, câble coaxial) entre la prise « ligne » de deux modems (chez l'abonné et chez le fournisseur).
  *   Un mauvais câble = lien éteint (rouge sur le plan).
  *
  * Activité « reseau » : { depart: réseau de départ, palette: [types ajoutables], verifs: [vérification] }   réponse : réseau
@@ -16535,11 +16031,11 @@ function projetPourCellule(projet) {
   "use strict";
 
   var HOTES = { pc: 1, portable: 1, serveur: 1 };
-  var NIVEAU2 = { "switch": 1, hub: 1, ap: 1 };
-  var PORTS = { pc: ["eth0"], portable: ["wifi0", "eth0"], serveur: ["eth0"], "switch": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"], hub: ["p1", "p2", "p3", "p4"], ap: ["p1", "p2", "p3", "p4", "wifi"], routeur: ["g0", "g1", "g2"] };
-  var NOMS_TYPES = { pc: "PC", portable: "Portable", serveur: "Serveur", "switch": "Switch", hub: "Hub", ap: "Point d'accès", routeur: "Routeur" };
-  var TYPES_CABLES = { droit: 1, croise: 1, fibre: 1, wifi: 1 };
-  var NOMS_CABLES = { droit: "câble droit", croise: "câble croisé", fibre: "fibre optique", wifi: "liaison sans fil" };
+  var NIVEAU2 = { "switch": 1, hub: 1, ap: 1, modem: 1 };
+  var PORTS = { pc: ["eth0"], portable: ["wifi0", "eth0"], serveur: ["eth0"], "switch": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"], hub: ["p1", "p2", "p3", "p4"], ap: ["p1", "p2", "p3", "p4", "wifi"], routeur: ["g0", "g1", "g2"], modem: ["eth0", "ligne"] };
+  var NOMS_TYPES = { pc: "PC", portable: "Portable", serveur: "Serveur", "switch": "Switch", hub: "Hub", ap: "Point d'accès", routeur: "Routeur", modem: "Modem" };
+  var TYPES_CABLES = { droit: 1, croise: 1, fibre: 1, wifi: 1, ligne: 1 };
+  var NOMS_CABLES = { droit: "câble droit", croise: "câble croisé", fibre: "fibre optique", wifi: "liaison sans fil", ligne: "ligne du fournisseur" };
 
   function tableau(v) { return Object.prototype.toString.call(v) === "[object Array]" ? v : []; }
   function texte(v, n) { return String(v == null ? "" : v).slice(0, n || 60); }
@@ -16603,6 +16099,8 @@ function projetPourCellule(projet) {
       PORTS.routeur.forEach(function (p) { var i = c.interfaces && c.interfaces[p]; if (i) r.interfaces[p] = { ip: texte(i.ip, 20), masque: texte(i.masque, 20) }; });
       r.routes = tableau(c.routes).slice(0, 10).map(function (x) { return { reseau: texte(x && x.reseau, 20), masque: texte(x && x.masque, 20), via: texte(x && x.via, 20) }; });
       if (c.dhcp && typeof c.dhcp === "object") r.dhcp = nettoyerDhcp(c.dhcp);
+      if (c.nat) r.nat = true;
+      if (c.internet) r.internet = true;
       return r;
     }
     if (type === "switch") {
@@ -16658,12 +16156,13 @@ function projetPourCellule(projet) {
     var parId = {};
     appareils.forEach(function (a) { parId[a.id] = a; });
     var occupes = {}, cables = [];
-    function libre(id, voulu, wifi) {
-      var ports = PORTS[parId[id].type];
-      if (voulu && ports.indexOf(voulu) >= 0 && !occupes[id + ":" + voulu]) return voulu;
+    function sorte(p) { return p.indexOf("wifi") === 0 ? "wifi" : p === "ligne" ? "ligne" : ""; }
+    function libre(id, voulu, genre) {
+      var ports = PORTS[parId[id].type], wifi = genre === "wifi";
+      if (voulu && ports.indexOf(voulu) >= 0 && sorte(voulu) === genre && !occupes[id + ":" + voulu]) return voulu;
       for (var i = 0; i < ports.length; i++) {
-        var p = ports[i], estWifi = p.indexOf("wifi") === 0;
-        if (wifi !== estWifi) continue;
+        var p = ports[i];
+        if (sorte(p) !== genre) continue;
         if (p === "wifi" && wifi) return p; // un point d'accès accepte plusieurs portables
         if (!occupes[id + ":" + p]) return p;
       }
@@ -16671,9 +16170,10 @@ function projetPourCellule(projet) {
     }
     tableau(etat.cables).slice(0, 80).forEach(function (c) {
       if (!c || !parId[c.a] || !parId[c.b] || c.a === c.b) return;
-      var type = TYPES_CABLES[c.type] ? c.type : "droit", wifi = type === "wifi";
+      var type = TYPES_CABLES[c.type] ? c.type : "droit", wifi = type === "wifi", genre = wifi || type === "ligne" ? type : "";
       if (wifi && !((parId[c.a].type === "portable" && parId[c.b].type === "ap") || (parId[c.b].type === "portable" && parId[c.a].type === "ap"))) return;
-      var pa = libre(c.a, c.pa, wifi), pb = libre(c.b, c.pb, wifi);
+      if (type === "ligne" && !(parId[c.a].type === "modem" && parId[c.b].type === "modem")) return;
+      var pa = libre(c.a, c.pa, genre), pb = libre(c.b, c.pb, genre);
       if (!pa || !pb) return;
       occupes[c.a + ":" + pa] = 1; occupes[c.b + ":" + pb] = 1;
       cables.push({ a: c.a, pa: pa, b: c.b, pb: pb, type: type });
@@ -16683,14 +16183,15 @@ function projetPourCellule(projet) {
 
   // ---------------------------------------------------------------------------------------------- liens et segments
   // Familles pour le choix du câble : B = switch et hub ; A = hôtes, routeurs et point d'accès (sa prise réseau se branche comme un PC).
-  function famille(type) { return type === "switch" || type === "hub" ? "B" : "A"; }
+  // Le modem se branche au routeur (ou à un PC) avec un câble droit, comme un switch.
+  function famille(type) { return type === "switch" || type === "hub" || type === "modem" ? "B" : "A"; }
   /** Le câble convient-il ? { ok, raison } */
   function cableCorrect(r, c) {
     var A = trouverAppareil(r, c.a), B = trouverAppareil(r, c.b);
     if (!A || !B) return { ok: false, raison: "appareil manquant" };
     var coupe = portCoupe(A, c.pa) ? [A, c.pa] : portCoupe(B, c.pb) ? [B, c.pb] : null;
     if (coupe) return { ok: false, raison: "le port " + coupe[1] + " de " + coupe[0].nom + " est désactivé" };
-    if (c.type === "wifi") return { ok: true };
+    if (c.type === "wifi" || c.type === "ligne") return { ok: true };
     if (c.type === "fibre") {
       var eq = function (t) { return t === "switch" || t === "routeur"; };
       return eq(A.type) && eq(B.type) ? { ok: true } : { ok: false, raison: "la fibre relie ici deux switchs ou un switch et un routeur" };
@@ -16882,10 +16383,12 @@ function projetPourCellule(projet) {
     if (!src.relie && !src.routeur) return { ok: false, erreur: "debranche", chemin: chemin };
     // Décision d'un routeur : par quelle interface sortir, vers quel prochain saut ?
     function router(routeur) {
+      var app = trouverAppareil(r, routeur);
+      if (app.cfg.internet && privee(dst)) return null; // Internet ne transporte pas les adresses privées
       var sorties = its.filter(function (i) { return i.appareil === routeur && i.relie; });
       var direct = sorties.filter(function (i) { return memeReseau(i.ip, dst, i.bits); })[0];
       if (direct) return { appareil: routeur, port: direct.port, seg: direct.seg, ip: direct.ip, bits: direct.bits, routeur: true, suivant: dst };
-      var app = trouverAppareil(r, routeur), meilleure = null;
+      var meilleure = null;
       tableau(app.cfg.routes).forEach(function (rt) {
         var n = ipVersNombre(rt.reseau), b = bitsMasque(rt.masque), via = ipVersNombre(rt.via);
         if (n === null || b === null || via === null || !memeReseau(n, dst, b)) return;
@@ -16923,6 +16426,28 @@ function projetPourCellule(projet) {
     return { ok: false, erreur: "ttl", chemin: chemin };
   }
 
+  /** Adresse privée (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) ? */
+  function privee(n) {
+    if (n === null || n === undefined) return false;
+    return memeReseau(n, ipVersNombre("10.0.0.0"), 8) || memeReseau(n, ipVersNombre("172.16.0.0"), 12) || memeReseau(n, ipVersNombre("192.168.0.0"), 16);
+  }
+  /**
+   * Retour de la réponse. Si l'aller a traversé un routeur NAT avec une adresse privée, la réponse revient vers l'adresse
+   * publique de ce routeur, qui la renvoie ensuite à l'appareil d'origine (traduction d'adresses).
+   */
+  function retourDe(r, aller, src) {
+    var nat = null;
+    if (privee(src.ip)) for (var k = 0; k < aller.sauts.length && !nat; k++) {
+      var app = trouverAppareil(r, aller.sauts[k]);
+      if (app && app.cfg.nat) nat = interfaces(r).filter(function (i) { return i.appareil === app.id && i.relie && i.ip !== null && !privee(i.ip); })[0] || null;
+    }
+    if (!nat || privee(aller.arrivee.ip)) return envoyer(r, aller.arrivee, src.ip);
+    var a = envoyer(r, aller.arrivee, nat.ip);
+    if (!a.ok) return a;
+    var b = envoyer(r, nat, src.ip);
+    return { ok: b.ok, erreur: b.erreur, par: b.par, chemin: a.chemin.concat(b.chemin.slice(1)), sauts: a.sauts.concat(b.sauts), arrivee: b.arrivee, nat: nat.ip };
+  }
+
   /** Résolution d'un nom par le serveur DNS de l'hôte. */
   function resoudre(r, src, nom) {
     nom = String(nom || "").toLowerCase().trim();
@@ -16930,7 +16455,7 @@ function projetPourCellule(projet) {
     var aller = envoyer(r, src, src.dns);
     if (!aller.ok) return { ok: false, erreur: "dns-injoignable" };
     var serveur = trouverAppareil(r, aller.arrivee.appareil);
-    var retour = envoyer(r, aller.arrivee, src.ip);
+    var retour = retourDe(r, aller, src);
     if (!serveur || !retour.ok) return { ok: false, erreur: "dns-injoignable" };
     var e = tableau(serveur.cfg.annuaire).filter(function (x) { return x.nom === nom; })[0];
     if (!e) return { ok: false, erreur: "nom-inconnu" };
@@ -16964,7 +16489,7 @@ function projetPourCellule(projet) {
       return { ok: false, erreur: c.erreur, lignes: lignes };
     }
     var ip = nombreVersIp(c.ip);
-    var aller = envoyer(r, src, c.ip), retour = aller.ok ? envoyer(r, aller.arrivee, src.ip) : null;
+    var aller = envoyer(r, src, c.ip), retour = aller.ok ? retourDe(r, aller, src) : null;
     var ok = aller.ok && retour.ok;
     lignes.push("Envoi d'une requête 'Ping'  " + (c.nom ? c.nom + " [" + ip + "]" : ip) + " avec 32 octets de données :");
     var ligne;
@@ -17126,8 +16651,8 @@ function projetPourCellule(projet) {
   // ================================================================================== budget et médailles
   // Mission budget : le matériel ajouté coûte des crédits, les câbles se paient au mètre (le plan fait 50 m de large).
   // Placer un switch au bon endroit fait donc baisser la facture : médaille d'or, d'argent ou de bronze.
-  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150 };
-  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0 };
+  var PRIX = { pc: 300, portable: 350, serveur: 400, "switch": 60, hub: 20, ap: 80, routeur: 150, modem: 70 };
+  var PRIX_METRE = { droit: 1, croise: 1, fibre: 4, wifi: 0, ligne: 0 };
   function longueur(r, c) {
     var a = trouverAppareil(r, c.a), b = trouverAppareil(r, c.b);
     if (!a || !b) return 0;
@@ -17203,6 +16728,19 @@ function projetPourCellule(projet) {
   function nomNoeud(t, id) { var n = tableau(t.noeuds).filter(function (x) { return x.id === id; })[0]; return n ? n.nom || n.id : String(id); }
   function normaliserCase(v) { return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, "").replace(/[’']/g, "'").replace(/,/g, "."); }
 
+  /**
+   * Bits attendus pour la serrure k d'un jeu « bits » : la cible, ou le résultat d'une opération logique bit à bit
+   * (t.et : [[a, b]] = a ET b ; t.ops : [["ET" | "OU", a, b] | ["NON", a]]).
+   */
+  function cibleBits(t, k) {
+    var n = Number(t.n) || 8, max = n >= 32 ? 4294967295 : Math.pow(2, n) - 1, o = tableau(t.ops)[k];
+    if (t.et && t.et[k]) return binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n);
+    if (o && o[0] === "ET") return binaire((Number(o[1]) & Number(o[2])) >>> 0, n);
+    if (o && o[0] === "OU") return binaire((Number(o[1]) | Number(o[2])) >>> 0, n);
+    if (o && o[0] === "NON") return binaire((~Number(o[1]) & max) >>> 0, n);
+    return valeurCible(tableau(t.cibles)[k], n);
+  }
+
   /** Correction d'un mini-jeu : { total, bons, rates: [textes], message? }. */
   function noterJeu(t, rep, detail) {
     var out = { total: 0, bons: 0, rates: [] };
@@ -17211,7 +16749,7 @@ function projetPourCellule(projet) {
       tableau(t.cibles).forEach(function (c, k) {
         out.total++;
         var donne = String(tableau(rep)[k] == null ? "" : tableau(rep)[k]);
-        var attendu = t.et && t.et[k] ? binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : valeurCible(c, n);
+        var attendu = cibleBits(t, k);
         if (donne === attendu) out.bons++; else out.rates.push("serrure " + (k + 1) + (detail ? " (" + c + ")" : ""));
       });
     } else if (t.type === "rj45") {
@@ -17263,7 +16801,7 @@ function projetPourCellule(projet) {
   }
 
   var AstroReseau = {
-    nettoyer: nettoyer, propre: propre, bilan: bilan, ping: ping, tracert: tracert, ipconfig: ipconfig, verifier: verifier,
+    nettoyer: nettoyer, propre: propre, bilan: bilan, ping: ping, privee: privee, cibleBits: cibleBits, tracert: tracert, ipconfig: ipconfig, verifier: verifier,
     cableCorrect: function (etat, c) { return cableCorrect(propre(etat), c); },
     interfaces: function (etat) { return interfaces(propre(etat)); },
     adresseMac: adresseMac,
@@ -23678,179 +23216,6 @@ var THEORIE_ENTRAINEMENTS = {
      1,
      2
     ],
-    "points": 2
-   }
-  ]
- },
- "dia-06-e2": {
-  "titre": "De l'enquête à l'exposé",
-  "module": "dia-06",
-  "taches": [
-   {
-    "id": "t1",
-    "type": "texte",
-    "acceptes": [
-     "=SOMME(B2:B5)",
-     "=somme(b2 : b5)",
-     "=B2+B3+B4+B5",
-     "=SOMME(B2;B3;B4;B5)"
-    ],
-    "points": 1,
-    "html": "<table><tr><th></th><th>A</th><th>B</th></tr><tr><td><strong>1</strong></td><td>Moyen</td><td>Élèves</td></tr><tr><td><strong>2</strong></td><td>Bus</td><td>42</td></tr><tr><td><strong>3</strong></td><td>Voiture</td><td>30</td></tr><tr><td><strong>4</strong></td><td>Vélo</td><td>18</td></tr><tr><td><strong>5</strong></td><td>À pied</td><td>30</td></tr><tr><td><strong>6</strong></td><td>Total</td><td></td></tr></table>"
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 35,
-    "tolerance": 0,
-    "unite": "%",
-    "points": 1
-   },
-   {
-    "id": "d1",
-    "type": "document",
-    "depart": "<p>Comment venons-nous à l'école ?</p><p>Nous avons interrogé 120 élèves :</p>",
-    "verifs": [
-     {
-      "type": "tableau",
-      "message": "Il faut un tableau de 5 lignes et 2 colonnes.",
-      "lignes": 5,
-      "colonnes": 2
-     },
-     {
-      "type": "cellule",
-      "message": "Ligne 1, colonne 1 : on attend « Moyen ».",
-      "ligne": 0,
-      "colonne": 0,
-      "texte": "Moyen"
-     },
-     {
-      "type": "cellule",
-      "message": "Ligne 2, colonne 2 : on attend « 42 ».",
-      "ligne": 1,
-      "colonne": 1,
-      "texte": "42"
-     },
-     {
-      "type": "cellule",
-      "message": "Ligne 5, colonne 1 : on attend « À pied ».",
-      "ligne": 4,
-      "colonne": 0,
-      "texte": "À pied"
-     },
-     {
-      "type": "ligneTableau",
-      "message": "La première ligne n'est pas en gras.",
-      "ligne": 0,
-      "prop": "g",
-      "valeur": true
-     },
-     {
-      "type": "contient",
-      "message": "La source n'est pas écrite.",
-      "texte": "Source : enquête de la classe"
-     },
-     {
-      "type": "contient",
-      "message": "La phrase d'introduction a disparu.",
-      "texte": "Nous avons interrogé 120 élèves",
-      "garde": true
-     }
-    ],
-    "points": 4,
-    "html": "<p>Sélectionne ce tableau, copie-le, puis colle-le dans le document.</p><table><tr><th>Moyen</th><th>Élèves</th></tr><tr><td>Bus</td><td>42</td></tr><tr><td>Voiture</td><td>30</td></tr><tr><td>Vélo</td><td>18</td></tr><tr><td>À pied</td><td>30</td></tr></table>"
-   },
-   {
-    "id": "p1",
-    "type": "diaporama",
-    "depart": {
-     "theme": "neutre",
-     "diapos": [
-      {
-       "disp": "titre",
-       "titre": "Comment venons-nous à l'école ?"
-      },
-      {
-       "disp": "titre-contenu",
-       "titre": "Résultats",
-       "contenu": [
-        "Parmi les 120 élèves interrogés, 42 viennent en bus, 30 en voiture, 18 à vélo et 30 à pied, ce qui fait 120 élèves au total."
-       ]
-      }
-     ]
-    },
-    "verifs": [
-     {
-      "type": "titreDiapo",
-      "message": "Le titre de la diapositive 2 n'est pas « Le bus en tête ».",
-      "diapo": 1,
-      "texte": "Le bus en tête"
-     },
-     {
-      "type": "puce",
-      "message": "Il manque la puce « Bus : 35 % ».",
-      "diapo": 1,
-      "texte": "Bus : 35 %",
-      "niv": 0
-     },
-     {
-      "type": "puce",
-      "message": "Il manque la puce « Voiture : 25 % ».",
-      "diapo": 1,
-      "texte": "Voiture : 25 %",
-      "niv": 0
-     },
-     {
-      "type": "puce",
-      "message": "Il manque la puce « Vélo : 15 % ».",
-      "diapo": 1,
-      "texte": "Vélo : 15 %",
-      "niv": 0
-     },
-     {
-      "type": "absent",
-      "message": "La longue phrase est encore là.",
-      "texte": "Parmi les 120"
-     },
-     {
-      "type": "tailleMin",
-      "message": "Un texte de la diapositive 2 fait moins de 28 points.",
-      "diapo": 1,
-      "valeur": 28
-     },
-     {
-      "type": "notes",
-      "message": "La source n'est pas dans les notes.",
-      "diapo": 1,
-      "texte": "Source : enquête de la classe"
-     },
-     {
-      "type": "nbDiapos",
-      "message": "Garde les deux diapositives.",
-      "n": 2,
-      "garde": true
-     }
-    ],
-    "points": 4
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Choisir trois chiffres pour la diapositive",
-     "Calculer les totaux dans le tableur",
-     "Présenter devant la classe",
-     "Récolter les réponses de l'enquête",
-     "Coller le tableau dans le rapport"
-    ],
-    "ordre": [
-     3,
-     1,
-     4,
-     0,
-     2
-    ],
-    "partiel": true,
     "points": 2
    }
   ]
@@ -37230,8 +36595,7 @@ var THEORIE_ENTRAINEMENTS = {
        "entrees": [
         "nord"
        ]
-      },
-      "garde": true
+      }
      },
      {
       "type": "sortie",
@@ -37289,7 +36653,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 4,
+    "points": 5,
     "depart": "string direction = Console.ReadLine();\nswitch (direction)\n{\n    case \"nord\":\n        Console.WriteLine(\"Tu avances\");\n        break;\n    // complète ici\n}\n"
    },
    {
@@ -39601,240 +38965,6 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
- "csh-08-e4": {
-  "titre": "La portée des variables",
-  "module": "csh-08",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Existe ici",
-     "N'existe pas ici"
-    ],
-    "elements": [
-     "energie",
-     "i",
-     "niveau",
-     "bilan"
-    ],
-    "solution": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "points": 2,
-    "html": "<pre class=\"code-lecon\"><code>int energie = 80;\nstring bilan = \"\";\nfor (int i = 0; i &lt; 3; i++)\n{\n    int niveau = energie - i * 10;\n    bilan += niveau + \" \";\n}\n// ICI</code></pre>"
-   },
-   {
-    "id": "p1",
-    "type": "programme",
-    "langage": "csharp",
-    "verifs": [
-     {
-      "type": "sortie",
-      "message": "Avec 12, il faut « Alerte rouge ».",
-      "attendu": [
-       "Alerte rouge"
-      ],
-      "exact": true,
-      "scenario": {
-       "entrees": [
-        "12"
-       ]
-      }
-     },
-     {
-      "type": "sortie",
-      "message": "Avec 20, il faut « Tout va bien ».",
-      "attendu": [
-       "Tout va bien"
-      ],
-      "exact": true,
-      "scenario": {
-       "entrees": [
-        "20"
-       ]
-      }
-     },
-     {
-      "type": "structure",
-      "message": "Garde un seul Console.WriteLine, après le if … else.",
-      "contient": "appel:Console.WriteLine",
-      "min": 1,
-      "max": 1
-     }
-    ],
-    "points": 3,
-    "depart": "int niveau = int.Parse(Console.ReadLine());\nif (niveau < 20)\n{\n    string message = \"Alerte rouge\";\n}\nelse\n{\n    string message = \"Tout va bien\";\n}\nConsole.WriteLine(message);\n"
-   },
-   {
-    "id": "p2",
-    "type": "programme",
-    "langage": "csharp",
-    "verifs": [
-     {
-      "type": "sortie",
-      "message": "Il faut une seule ligne : « Total : 30 ».",
-      "attendu": [
-       "Total : 30"
-      ],
-      "exact": true
-     },
-     {
-      "type": "structure",
-      "message": "Garde la boucle.",
-      "contient": "boucle",
-      "min": 1,
-      "garde": true
-     },
-     {
-      "type": "structure",
-      "message": "Garde le tableau.",
-      "contient": "tableau",
-      "min": 1,
-      "garde": true
-     }
-    ],
-    "points": 1,
-    "depart": "int[] caisses = { 12, 8, 5, 5 };\nfor (int i = 0; i < caisses.Length; i++)\n{\n    int total = 0;\n    total += caisses[i];\n    if (i == caisses.Length - 1) Console.WriteLine($\"Total : {total}\");\n}\n"
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 7,
-    "tolerance": 0,
-    "points": 1,
-    "html": "<pre class=\"code-lecon\"><code>static void Changer(int x)\n{\n    x = x + 100;\n    int y = x;\n}\n\nint x = 7;\nChanger(x);\nConsole.WriteLine(x);</code></pre>"
-   },
-   {
-    "id": "p3",
-    "type": "programme",
-    "langage": "csharp",
-    "verifs": [
-     {
-      "type": "fonction",
-      "message": "Restant(5, 40) doit renvoyer 35.",
-      "nom": "Restant",
-      "params": [
-       "int",
-       "int"
-      ],
-      "retour": "int",
-      "appels": [
-       {
-        "args": [
-         5,
-         40
-        ],
-        "retour": 35
-       },
-       {
-        "args": [
-         0,
-         12
-        ],
-        "retour": 12
-       },
-       {
-        "args": [
-         3,
-         3
-        ],
-        "retour": 0
-       }
-      ]
-     },
-     {
-      "type": "sortie",
-      "message": "Le programme doit afficher « Reste : 35 ».",
-      "attendu": [
-       "Reste : 35"
-      ],
-      "exact": true
-     }
-    ],
-    "points": 2,
-    "depart": "int stock = 40;\n\nstatic int Restant(int prises)\n{\n    return stock - prises;\n}\n\nConsole.WriteLine($\"Reste : {Restant(5)}\");\n"
-   },
-   {
-    "id": "p4",
-    "type": "programme",
-    "langage": "csharp",
-    "verifs": [
-     {
-      "type": "fonction",
-      "message": "Soigner(50) doit renvoyer 80, et le résultat ne dépasse jamais 100.",
-      "nom": "Soigner",
-      "params": [
-       "int"
-      ],
-      "retour": "int",
-      "appels": [
-       {
-        "args": [
-         50
-        ],
-        "retour": 80
-       },
-       {
-        "args": [
-         70
-        ],
-        "retour": 100
-       },
-       {
-        "args": [
-         95
-        ],
-        "retour": 100
-       },
-       {
-        "args": [
-         0
-        ],
-        "retour": 30
-       }
-      ]
-     },
-     {
-      "type": "sortie",
-      "message": "Le programme doit afficher « Vie : 80 ».",
-      "attendu": [
-       "Vie : 80"
-      ],
-      "exact": true
-     }
-    ],
-    "points": 2,
-    "depart": "static void Soigner(int vie)\n{\n    vie += 30;\n}\n\nint vie = 50;\nSoigner(vie);\nConsole.WriteLine($\"Vie : {vie}\");\n"
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "CS0103",
-     "CS0128",
-     "CS0165",
-     "CS8421"
-    ],
-    "droite": [
-     "Le nom n'existe pas à cet endroit",
-     "Déclarée deux fois dans le même bloc",
-     "Lue avant d'avoir reçu une valeur",
-     "Variable du programme lue dans une méthode static"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 2
-   }
-  ]
- },
  "csh-09-e1": {
   "titre": "Fonctions sur un tableau",
   "module": "csh-09",
@@ -41563,15 +40693,9 @@ var THEORIE_ENTRAINEMENTS = {
         "retour": false
        }
       ]
-     },
-     {
-      "type": "structure",
-      "message": "Il manque une phrase de commentaire juste au-dessus de Installer.",
-      "contient": "commentaire:Installer",
-      "min": 1
      }
     ],
-    "points": 3,
+    "points": 2,
     "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
    },
    {
@@ -41609,8 +40733,7 @@ var THEORIE_ENTRAINEMENTS = {
        "Soir : 50 %",
        "Nuit : 25 %"
       ],
-      "exact": true,
-      "garde": true
+      "exact": true
      },
      {
       "type": "fonction",
@@ -41653,7 +40776,7 @@ var THEORIE_ENTRAINEMENTS = {
       "garde": true
      }
     ],
-    "points": 1,
+    "points": 2,
     "depart": "int midi = 9 * 100 / 12;\nConsole.WriteLine($\"Midi : {midi} %\");\nint soir = 6 * 100 / 12;\nConsole.WriteLine($\"Soir : {soir} %\");\nint nuit = 3 * 100 / 12;\nConsole.WriteLine($\"Nuit : {nuit} %\");\n"
    }
   ]
@@ -42058,6 +41181,534 @@ var THEORIE_ENTRAINEMENTS = {
      "Les câbles sont plus courts",
      "Le switch consomme moins",
      "Les PC vont plus vite"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-01-e4": {
+  "titre": "📟 Brancher la station sur Internet",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Routeur",
+     "Internet",
+     "PC1",
+     "Modem",
+     "Switch",
+     "Ligne du fournisseur"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     5,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À convertir le signal du réseau local pour la ligne du fournisseur, et inversement",
+     "À donner des adresses IP",
+     "À relier les PC de la salle entre eux"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 6,
+       "y": 22,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 6,
+       "y": 78,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 22,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "192.168.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": []
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO2",
+       "type": "modem",
+       "nom": "Modem du fournisseur",
+       "x": 72,
+       "y": 22,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "FAI",
+       "type": "routeur",
+       "nom": "Fournisseur",
+       "x": 72,
+       "y": 72,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "81.247.10.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "193.190.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [],
+        "internet": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "WEB",
+       "type": "serveur",
+       "nom": "WEB",
+       "x": 94,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "193.190.1.80",
+        "masque": "255.255.255.0",
+        "passerelle": "193.190.1.1",
+        "dns": "",
+        "web": true
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SW1",
+       "b": "R1",
+       "type": "droit"
+      },
+      {
+       "a": "MO2",
+       "b": "FAI",
+       "type": "droit"
+      },
+      {
+       "a": "FAI",
+       "b": "WEB",
+       "type": "croise"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "relie",
+      "message": "R1 n'est pas relié à un modem.",
+      "a": "R1",
+      "typeB": "modem"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : vérifie le type de câble."
+     },
+     {
+      "type": "ping",
+      "message": "PC1 ne joint pas le serveur WEB.",
+      "de": "PC1",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "ping",
+      "message": "PC2 ne joint pas le serveur WEB.",
+      "de": "PC2",
+      "vers": "193.190.1.80"
+     }
+    ],
+    "points": 4,
+    "palette": [
+     "modem"
+    ]
+   }
+  ]
+ },
+ "res-01-e5": {
+  "titre": "Client-serveur ou pair-à-pair ?",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "elements": [
+     "Les élèves enregistrent leurs travaux sur le serveur de l'école",
+     "Deux amis s'envoient une photo directement, téléphone à téléphone",
+     "Ton navigateur affiche un site web",
+     "Un logiciel de partage où chacun envoie des morceaux du fichier aux autres",
+     "Le serveur DHCP donne une adresse à ton PC",
+     "Deux PC reliés par un câble croisé partagent un dossier"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Question",
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "lignes": [
+     [
+      "Qui rend les services ?",
+      {
+       "choix": [
+        "un serveur central",
+        "chaque ordinateur"
+       ]
+      },
+      {
+       "choix": [
+        "un serveur central",
+        "chaque ordinateur"
+       ]
+      }
+     ],
+     [
+      "Si un ordinateur central tombe…",
+      {
+       "choix": [
+        "plus personne n'a le service",
+        "les autres continuent"
+       ]
+      },
+      {
+       "choix": [
+        "plus personne n'a le service",
+        "les autres continuent"
+       ]
+      }
+     ],
+     [
+      "Sauvegardes et droits d'accès",
+      {
+       "choix": [
+        "gérés au même endroit",
+        "gérés par chacun"
+       ]
+      },
+      {
+       "choix": [
+        "gérés au même endroit",
+        "gérés par chacun"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "un serveur central",
+      "chaque ordinateur"
+     ],
+     [
+      null,
+      "plus personne n'a le service",
+      "les autres continuent"
+     ],
+     [
+      null,
+      "gérés au même endroit",
+      "gérés par chacun"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "Alix",
+       "x": 20,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.5.1",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "Bilal",
+       "x": 80,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.5.2",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "cablesCorrects",
+      "message": "Le lien est rouge : entre deux PC, quel câble ?"
+     },
+     {
+      "type": "ping",
+      "message": "Alix ne joint pas Bilal.",
+      "de": "PC1",
+      "vers": "192.168.5.2"
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-01-e6": {
+  "titre": "🔭 De la montre au continent",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "MAN",
+     "PAN",
+     "WAN",
+     "LAN"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "PAN",
+     "LAN",
+     "MAN",
+     "WAN"
+    ],
+    "elements": [
+     "Ton téléphone, ta montre et tes écouteurs sans fil",
+     "La salle informatique de l'école",
+     "Les écoles d'une ville reliées en fibre",
+     "Les agences d'une banque dans tout le pays",
+     "Le clavier et la souris sans fil d'un PC",
+     "Le réseau de ta maison",
+     "Internet"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Sigle",
+     "Nom",
+     "Taille"
+    ],
+    "lignes": [
+     [
+      "PAN",
+      null,
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "LAN",
+      "réseau local",
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "MAN",
+      null,
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "WAN",
+      "réseau étendu",
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      [
+       "réseau personnel",
+       "personnel"
+      ],
+      "quelques mètres"
+     ],
+     [
+      null,
+      null,
+      "un bâtiment"
+     ],
+     [
+      null,
+      [
+       "réseau métropolitain",
+       "métropolitain"
+      ],
+      "une ville"
+     ],
+     [
+      null,
+      null,
+      "des pays"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le plus grand des WAN : un réseau de réseaux",
+     "Un très grand LAN",
+     "Un MAN mondial"
     ],
     "bonnes": [
      0
@@ -43307,6 +42958,508 @@ var THEORIE_ENTRAINEMENTS = {
      ]
     ],
     "points": 6
+   }
+  ]
+ },
+ "res-03-e6": {
+  "titre": "🌍 Public ou privé ? Le NAT",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse",
+     "Sorte"
+    ],
+    "lignes": [
+     [
+      "192.168.1.20",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "8.8.8.8",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "10.4.200.7",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "172.20.3.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "172.40.3.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "127.0.0.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "169.254.8.12",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "193.190.1.80",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "publique"
+     ],
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "publique"
+     ],
+     [
+      null,
+      "spéciale"
+     ],
+     [
+      null,
+      "spéciale"
+     ],
+     [
+      null,
+      "publique"
+     ]
+    ],
+    "points": 4
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 6,
+       "y": 22,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 6,
+       "y": 78,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 22,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "192.168.1.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "81.247.10.2",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [
+         {
+          "reseau": "0.0.0.0",
+          "masque": "0.0.0.0",
+          "via": "81.247.10.1"
+         }
+        ]
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO2",
+       "type": "modem",
+       "nom": "Modem du fournisseur",
+       "x": 72,
+       "y": 22,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "FAI",
+       "type": "routeur",
+       "nom": "Fournisseur",
+       "x": 72,
+       "y": 72,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "81.247.10.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "193.190.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [],
+        "internet": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "WEB",
+       "type": "serveur",
+       "nom": "WEB",
+       "x": 94,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "193.190.1.80",
+        "masque": "255.255.255.0",
+        "passerelle": "193.190.1.1",
+        "dns": "",
+        "web": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO1",
+       "type": "modem",
+       "nom": "MO1",
+       "x": 56,
+       "y": 22,
+       "cfg": {}
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SW1",
+       "b": "R1",
+       "type": "droit"
+      },
+      {
+       "a": "MO2",
+       "b": "FAI",
+       "type": "droit"
+      },
+      {
+       "a": "FAI",
+       "b": "WEB",
+       "type": "croise"
+      },
+      {
+       "a": "R1",
+       "b": "MO1",
+       "type": "droit"
+      },
+      {
+       "a": "MO1",
+       "b": "MO2",
+       "type": "ligne"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "PC1 ne joint toujours pas le serveur WEB.",
+      "de": "PC1",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "ping",
+      "message": "PC2 ne joint pas le serveur WEB.",
+      "de": "PC2",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "config",
+      "message": "Garde l'adresse privée de PC1.",
+      "appareil": "PC1",
+      "champ": "ip",
+      "valeur": "192.168.1.11",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Une seule",
+     "Six",
+     "Aucune"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 4,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "res-03-e7": {
+  "titre": "🚪 Les portes logiques OU et NON",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "A",
+     "B",
+     "A ET B",
+     "A OU B",
+     "NON A"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      null,
+      null,
+      null
+     ],
+     [
+      "0",
+      "1",
+      null,
+      null,
+      null
+     ],
+     [
+      "1",
+      "0",
+      null,
+      null,
+      null
+     ],
+     [
+      "1",
+      "1",
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      null,
+      null,
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      null,
+      null,
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1",
+      "1",
+      "0"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "ops": [
+     [
+      "OU",
+      12,
+      10
+     ],
+     [
+      "OU",
+      160,
+      5
+     ],
+     [
+      "OU",
+      192,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 2,
+    "somme": false,
+    "ops": [
+     [
+      "NON",
+      240
+     ],
+     [
+      "NON",
+      192
+     ]
+    ]
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 2,
+    "somme": false,
+    "ops": [
+     [
+      "NON",
+      192
+     ],
+     [
+      "OU",
+      64,
+      63
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "s'allume",
+     "reste éteinte"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
    }
   ]
  },
@@ -60975,7 +61128,6 @@ SERIES_CARTES.push(
   {"id": "csh-tableaux", "app": "csh", "module": "csh-06", "nom": "Tableaux", "icone": "🗃️", "legendaire": "csh-zero"},
   {"id": "csh-grilles", "app": "csh", "module": "csh-07", "nom": "Deux dimensions", "icone": "🔲", "legendaire": "csh-oxo"},
   {"id": "csh-methodes", "app": "csh", "module": "csh-08", "nom": "Procédures et fonctions", "icone": "🧰", "legendaire": "csh-wheeler"},
-  {"id": "csh-zones", "app": "csh", "module": "csh-08", "nom": "Portée des variables", "icone": "🫧", "legendaire": "csh-algol"},
   {"id": "csh-algos", "app": "csh", "module": "csh-09", "nom": "Méthodes et tableaux", "icone": "🧠", "legendaire": "csh-hoare"},
   {"id": "csh-projets", "app": "csh", "module": "csh-10", "nom": "Mini-projets", "icone": "🏗️", "legendaire": "csh-hamilton"},
   {"id": "csh-methode", "app": "csh", "module": "csh-10", "nom": "Méthode de travail", "icone": "📐", "legendaire": "csh-lovelace"}
@@ -61173,30 +61325,6 @@ CARTES.push(
     theorie: "Vers 1950, à Cambridge, David Wheeler et ses collègues rangent des morceaux de programme réutilisables sur des rubans perforés, dans une armoire. Les ancêtres de tes méthodes !",
     exemple: { etapes: ["Vers 1950", "Rubans perforés", "Écrire une fois, réutiliser"] },
     defi: defiTheorie_("Quiz.", [tQcm_("Où étaient rangées les premières « méthodes » réutilisables ?", ["Sur des rubans perforés", "Sur des cartes mémoire", "Dans un nuage"], [0])]) },
-  { id: "csh-accolades", app: "csh", serie: "csh-zones", rarete: "commune", nom: "Née entre accolades", icone: "🐣",
-    theorie: "Une variable vit de sa déclaration jusqu'à l'accolade } qui ferme son bloc. Le bloc intérieur voit l'extérieur, jamais l'inverse.",
-    exemple: { etapes: ["Elle naît à la déclaration", "Elle vit dans son bloc", "} : elle disparaît"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Une variable est déclarée dans un if. Où existe-t-elle ?", ["Dans tout le programme", "Dans le bloc de ce if", "Dans le else aussi"], [1])]) },
-  { id: "csh-i-ephemere", app: "csh", serie: "csh-zones", rarete: "commune", nom: "Le i éphémère", icone: "🦋",
-    theorie: "Déclaré dans l'en-tête du for, i n'existe que pendant la boucle. Une autre boucle peut donc reprendre le même nom juste après.",
-    exemple: { etapes: ["for (int i = 0; …)", "Après la boucle : plus de i", "Le nom est de nouveau libre"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Après for (int i = 0; i < 5; i++) { … }, on affiche i. Que se passe-t-il ?", ["5 s'affiche", "4 s'affiche", "Erreur : i n'existe plus"], [2])]) },
-  { id: "csh-compteur-noye", app: "csh", serie: "csh-zones", rarete: "peu-commune", nom: "Le total amnésique", icone: "🐠",
-    theorie: "Un total déclaré DANS la boucle est recréé à chaque tour : il oublie tout. Déclare-le avant la boucle, affiche-le après.",
-    exemple: { etapes: ["Avant : int total = 0;", "Pendant : total += x;", "Après : on affiche"] },
-    defi: defiTheorie_("Dans l'ordre.", [tOrdonner_("Dans quel ordre écrire une somme ?", ["Déclarer total à 0", "Ouvrir la boucle", "Ajouter la valeur", "Fermer la boucle", "Afficher total"], [2, 0, 4, 1, 3])]) },
-  { id: "csh-cloison", app: "csh", serie: "csh-zones", rarete: "rare", nom: "La cloison étanche", icone: "🚪",
-    theorie: "Une méthode static ne voit pas les variables du programme principal : CS8421. Les valeurs entrent par les paramètres et sortent par return.",
-    exemple: { etapes: ["Entrée : paramètre", "Sortie : return", "Sinon : CS8421"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Pour une méthode, entrée ou sortie ?", ["Entrée", "Sortie"], [["Le paramètre int n", 0], ["return n * 2;", 1], ["La valeur donnée à l'appel", 0], ["Le résultat rangé dans x", 1]])]) },
-  { id: "csh-partagee", app: "csh", serie: "csh-zones", rarete: "epique", nom: "La variable partagée", icone: "🍪",
-    theorie: "Déclarée static dans la classe, une variable est visible partout. Comme une boîte à biscuits commune : pratique, mais quand elle est vide, impossible de savoir qui s'est servi.",
-    exemple: { etapes: ["Visible partout", "Modifiable partout", "Erreurs difficiles à trouver"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quel est le danger d'une variable partagée ?", ["Toutes les méthodes peuvent la changer", "Elle est effacée à chaque tour", "Elle ne contient que du texte"], [0])]) },
-  { id: "csh-algol", app: "csh", serie: "csh-zones", rarete: "legendaire", nom: "L'idée de 1960", icone: "🏛️",
-    theorie: "En 1960, le langage ALGOL 60 popularise les blocs, entre begin et end, chacun avec ses propres variables. Les accolades de C# en sont les héritières.",
-    exemple: { etapes: ["1960 : ALGOL 60", "begin … end", "Aujourd'hui : { … }"] },
-    defi: defiTheorie_("Associe.", [tAssocier_("Associe.", [["begin", "{"], ["end", "}"], ["1960", "ALGOL 60"]])]) },
   { id: "csh-tab-param", app: "csh", serie: "csh-algos", rarete: "commune", nom: "Un tableau en paramètre", icone: "📦",
     theorie: "static int Somme(int[] t) accepte un tableau de n'importe quelle taille. À l'appel, on donne juste son nom, sans crochets : Somme(notes).",
     exemple: { etapes: ["int[] t", "Toutes les tailles", "Somme(notes)"] },
@@ -61993,13 +62121,12 @@ CARTES.push(
 /**
  * CartesComplements3.gs — Séries de cartes des chapitres ajoutés en 3e pour couvrir le référentiel (unités 0, 1 et 3) :
  * recherche et sécurité des comptes (log-06, log-07), extensions et montage (mat-06, mat-07), combiner les logiciels (dia-06),
- * bases, couleurs, images et caractères (web-08 à web-10), concevoir un site (web-11).
+ * bases, couleurs, images et caractères (web-08 à web-10).
  * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
  * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
  */
 function tBits_(consigne, attendu) { return { type: "octet", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
 function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
-function tArbre_(consigne, pages, solution) { return { type: "arbre", consigne: consigne, pages: pages, solution: solution }; }
 function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
 function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }
 var MEDIAS_WEB_ = "modules/html-css/contenu/medias/";
@@ -62012,8 +62139,7 @@ SERIES_CARTES.push(
   { id: "dia-ensemble", app: "dia", module: "dia-06", nom: "Les logiciels en équipe", icone: "🤝", legendaire: "dia-presse-papiers" },
   { id: "web-bases", app: "web", module: "web-08", nom: "Compter en 2, 10 et 16", icone: "🔢", legendaire: "web-leibniz" },
   { id: "web-lumiere", app: "web", module: "web-09", nom: "Lumière et pixels", icone: "🌈", legendaire: "web-seize-millions" },
-  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" },
-  { id: "web-projet", app: "web", module: "web-11", nom: "Architecte de sites", icone: "🏗️", legendaire: "web-architecte" }
+  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" }
 );
 CARTES.push(
   // ---------------------------------------------------------------- Chercher et vérifier (log-06)
@@ -62215,32 +62341,7 @@ CARTES.push(
   { id: "web-unicode", app: "web", serie: "web-caracteres", rarete: "legendaire", nom: "Un numéro pour chaque signe", icone: "🌍",
     theorie: "Unicode donne un numéro à chaque signe de toutes les écritures : plus de 150 000, hiéroglyphes et émojis compris. UTF-8, imaginé en 1992, les range dans 1 à 4 octets.",
     exemple: { etapes: ["A : 1 octet", "é : 2 octets", "€ : 3 octets", "🚀 : 4 octets"] },
-    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) },
-  // ---------------------------------------------------------------- Architecte de sites (web-11)
-  { id: "web-demande", app: "web", serie: "web-projet", rarete: "commune", nom: "La demande", icone: "📨",
-    theorie: "Avant de coder, on lit la demande et on y cherche quatre choses : le but du site, son public, son contenu et les contraintes imposées.",
-    exemple: { etapes: ["But : pourquoi ?", "Public : pour qui ?", "Contenu : quoi ?", "Contraintes : quelles règles ?"] },
-    defi: defiWebTheorie_("Lis entre les lignes.", [tAssocier_("Associe.", [["Attirer des membres", "But"], ["Les 12 à 15 ans", "Public"], ["Les horaires", "Contenu"], ["Cinq pages au maximum", "Contrainte"]])]) },
-  { id: "web-un-sujet", app: "web", serie: "web-projet", rarete: "commune", nom: "Un sujet, une page", icone: "📄",
-    theorie: "Regroupe ce que le visiteur cherche ensemble, comme les horaires et les prix. Chaque page traite un seul sujet et porte un nom court.",
-    exemple: { etapes: ["Horaires + prix", "Une page : Infos pratiques"] },
-    defi: defiWebTheorie_("Où ranger ça ?", [tQcm_("Le site d'une piscine a une page « Infos pratiques ». Qu'y mets-tu ?", ["L'histoire de la natation", "Les heures d'ouverture et les prix", "Des dessins d'élèves"], [1])]) },
-  { id: "web-arbre", app: "web", serie: "web-projet", rarete: "peu-commune", nom: "L'arbre du site", icone: "🌳",
-    theorie: "L'accueil est tout en haut, les rubriques en dessous, leurs pages encore plus bas. Un étage de plus, c'est un clic de plus.",
-    exemple: { etapes: ["Accueil", "Rubriques = menu", "Pages de chaque rubrique"] },
-    defi: defiWebTheorie_("Fais pousser l'arbre.", [tArbre_("Un accueil, deux rubriques (Menu et Contact), et la page Desserts sous Menu.", ["Desserts", "Accueil", "Contact", "Menu"], [3, -1, 1, 1])]) },
-  { id: "web-modele", app: "web", serie: "web-projet", rarete: "rare", nom: "La page modèle", icone: "🧬",
-    theorie: "On code une seule page complète : head, menu, titre, lien vers la feuille de style. On la teste, puis on la copie. Une erreur corrigée avant la copie, c'est dix erreurs en moins.",
-    exemple: { etapes: ["Coder le modèle", "Tester", "Copier", "Remplir"] },
-    defi: defiWebTheorie_("Le bon ordre.", [tOrdonner_("Remets dans l'ordre.", ["Coder une page complète", "La tester", "La copier", "Changer le contenu de chaque copie"], [2, 0, 3, 1])]) },
-  { id: "web-trois-clics", app: "web", serie: "web-projet", rarete: "epique", nom: "Trois clics", icone: "🖱️",
-    theorie: "Un visiteur pressé abandonne vite. Garde chaque information à trois clics au plus de l'accueil, et fais tester ton site par quelqu'un qui ne le connaît pas.",
-    exemple: { etapes: ["Accueil", "1 clic : rubrique", "2 clics : page"] },
-    defi: defiWebTheorie_("Compte les clics.", [tNombre_("Accueil, puis Options, puis Sciences, puis Laboratoire. Combien de clics depuis l'accueil ?", 3)]) },
-  { id: "web-architecte", app: "web", serie: "web-projet", rarete: "legendaire", nom: "L'architecte", icone: "🏛️",
-    theorie: "Comprendre, planifier, réaliser, contrôler : ces quatre étapes servent pour un site, une maison ou une fusée. À la fin, on relit la demande et on coche chaque point.",
-    exemple: { etapes: ["Comprendre", "Planifier", "Réaliser", "Contrôler"] },
-    defi: defiWebTheorie_("Quelle étape ?", [tClasser_("Range chaque action.", ["Comprendre", "Planifier", "Réaliser", "Contrôler"], [["Poser des questions au club", 0], ["Dessiner l'arbre", 1], ["Coder les pages", 2], ["Tester chaque lien", 3]])]) }
+    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) }
 );
 
 

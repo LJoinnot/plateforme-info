@@ -16,7 +16,7 @@ function s(nom, attrs = {}, ...enfants) {
 }
 
 // ------------------------------------------------------------------------------------------- cadenas binaire
-/** t : { cibles: [nombre | "/k"], n: 8 | 32, somme: true (afficher la valeur), et: [[a, b], …] (ET logique : la cible est a ET b) } */
+/** t : { cibles: [nombre | "/k"], n: 8 | 32, somme: true (afficher la valeur), et: [[a, b], …] (ET logique : la cible est a ET b), ops: [["ET" | "OU", a, b] | ["NON", a]] } */
 export function bits(t, opts) {
   const n = Number(t.n) || 8;
   const poids = Array.from({ length: Math.min(n, 8) }, (_, k) => 2 ** (Math.min(n, 8) - 1 - k));
@@ -25,6 +25,8 @@ export function bits(t, opts) {
   const lignes = el("div", { className: "jb-serrures" });
   const libelle = (c, k) => {
     if (t.et && t.et[k]) return `${t.et[k][0]} ET ${t.et[k][1]}`;
+    const o = (t.ops || [])[k];
+    if (o) return o[0] === "NON" ? `NON ${o[1]}` : `${o[1]} ${o[0]} ${o[2]}`;
     return typeof c === "string" && c.startsWith("/") ? `le masque ${c}` : String(c);
   };
   const valeurOctets = (b) => (b.match(/.{1,8}/g) || []).map((o) => parseInt(o, 2)).join(".");

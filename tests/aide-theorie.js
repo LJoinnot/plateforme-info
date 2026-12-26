@@ -211,7 +211,7 @@ function reponseParfaite(t, E) {
     case "raccourci": case "touche": return t.acceptes[0];
     case "document": return documentParfait(t);
     case "diaporama": return diaporamaParfait(t, E);
-    case "bits": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"), n = Number(t.n) || 8; return t.cibles.map((c, k) => (t.et && t.et[k] ? R.binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : R.valeurCible(c, n))); }
+    case "bits": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"), n = Number(t.n) || 8; return t.cibles.map((c, k) => R.cibleBits(t, k)); }
     case "rj45": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"); return t.extremites.map((x) => R.NORMES[x].slice()); }
     case "chemin": return require("../modules/reseau/js/moteur/astro-reseau.js").meilleurChemin(t);
     case "tableau": return t.lignes.map((l, i) => l.map((c, j) => { const s = (t.solution[i] || [])[j]; return s === null || s === undefined || typeof c === "string" ? "" : Array.isArray(s) ? s[0] : String(s); }));

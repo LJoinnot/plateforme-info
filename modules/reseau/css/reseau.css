@@ -48,6 +48,7 @@
 .ar-cable-croise .ar-lien-trait { stroke: #cbd5e1; stroke-dasharray: 12 5 2 5; }
 .ar-cable-fibre .ar-lien-trait { stroke: #fb923c; stroke-width: 4.5; }
 .ar-cable-wifi .ar-lien-trait { stroke: #a78bfa; stroke-dasharray: 3 7; }
+.ar-cable-ligne .ar-lien-trait { stroke: #94a3b8; stroke-width: 3; stroke-dasharray: 10 4 2 4; }
 .ar-lien-ko .ar-lien-trait { stroke: var(--ar-ko); }
 .ar-pastille { stroke: #07101f; stroke-width: 2; }
 .ar-lien-ok .ar-pastille { fill: var(--ar-ok); }

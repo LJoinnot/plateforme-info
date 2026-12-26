@@ -23628,6 +23628,534 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "res-01-e4": {
+  "titre": "📟 Brancher la station sur Internet",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Routeur",
+     "Internet",
+     "PC1",
+     "Modem",
+     "Switch",
+     "Ligne du fournisseur"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     5,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "À convertir le signal du réseau local pour la ligne du fournisseur, et inversement",
+     "À donner des adresses IP",
+     "À relier les PC de la salle entre eux"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 6,
+       "y": 22,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 6,
+       "y": 78,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 22,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "192.168.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": []
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO2",
+       "type": "modem",
+       "nom": "Modem du fournisseur",
+       "x": 72,
+       "y": 22,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "FAI",
+       "type": "routeur",
+       "nom": "Fournisseur",
+       "x": 72,
+       "y": 72,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "81.247.10.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "193.190.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [],
+        "internet": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "WEB",
+       "type": "serveur",
+       "nom": "WEB",
+       "x": 94,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "193.190.1.80",
+        "masque": "255.255.255.0",
+        "passerelle": "193.190.1.1",
+        "dns": "",
+        "web": true
+       },
+       "fixe": true
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SW1",
+       "b": "R1",
+       "type": "droit"
+      },
+      {
+       "a": "MO2",
+       "b": "FAI",
+       "type": "droit"
+      },
+      {
+       "a": "FAI",
+       "b": "WEB",
+       "type": "croise"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "relie",
+      "message": "R1 n'est pas relié à un modem.",
+      "a": "R1",
+      "typeB": "modem"
+     },
+     {
+      "type": "cablesCorrects",
+      "message": "Un lien est rouge : vérifie le type de câble."
+     },
+     {
+      "type": "ping",
+      "message": "PC1 ne joint pas le serveur WEB.",
+      "de": "PC1",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "ping",
+      "message": "PC2 ne joint pas le serveur WEB.",
+      "de": "PC2",
+      "vers": "193.190.1.80"
+     }
+    ],
+    "points": 4,
+    "palette": [
+     "modem"
+    ]
+   }
+  ]
+ },
+ "res-01-e5": {
+  "titre": "Client-serveur ou pair-à-pair ?",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "elements": [
+     "Les élèves enregistrent leurs travaux sur le serveur de l'école",
+     "Deux amis s'envoient une photo directement, téléphone à téléphone",
+     "Ton navigateur affiche un site web",
+     "Un logiciel de partage où chacun envoie des morceaux du fichier aux autres",
+     "Le serveur DHCP donne une adresse à ton PC",
+     "Deux PC reliés par un câble croisé partagent un dossier"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Question",
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "lignes": [
+     [
+      "Qui rend les services ?",
+      {
+       "choix": [
+        "un serveur central",
+        "chaque ordinateur"
+       ]
+      },
+      {
+       "choix": [
+        "un serveur central",
+        "chaque ordinateur"
+       ]
+      }
+     ],
+     [
+      "Si un ordinateur central tombe…",
+      {
+       "choix": [
+        "plus personne n'a le service",
+        "les autres continuent"
+       ]
+      },
+      {
+       "choix": [
+        "plus personne n'a le service",
+        "les autres continuent"
+       ]
+      }
+     ],
+     [
+      "Sauvegardes et droits d'accès",
+      {
+       "choix": [
+        "gérés au même endroit",
+        "gérés par chacun"
+       ]
+      },
+      {
+       "choix": [
+        "gérés au même endroit",
+        "gérés par chacun"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "un serveur central",
+      "chaque ordinateur"
+     ],
+     [
+      null,
+      "plus personne n'a le service",
+      "les autres continuent"
+     ],
+     [
+      null,
+      "gérés au même endroit",
+      "gérés par chacun"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "Alix",
+       "x": 20,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.5.1",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "Bilal",
+       "x": 80,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.5.2",
+        "masque": "255.255.255.0",
+        "passerelle": "",
+        "dns": ""
+       },
+       "fixe": true
+      }
+     ],
+     "cables": []
+    },
+    "verifs": [
+     {
+      "type": "cablesCorrects",
+      "message": "Le lien est rouge : entre deux PC, quel câble ?"
+     },
+     {
+      "type": "ping",
+      "message": "Alix ne joint pas Bilal.",
+      "de": "PC1",
+      "vers": "192.168.5.2"
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Client-serveur",
+     "Pair-à-pair"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "res-01-e6": {
+  "titre": "🔭 De la montre au continent",
+  "module": "res-01",
+  "taches": [
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "MAN",
+     "PAN",
+     "WAN",
+     "LAN"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "PAN",
+     "LAN",
+     "MAN",
+     "WAN"
+    ],
+    "elements": [
+     "Ton téléphone, ta montre et tes écouteurs sans fil",
+     "La salle informatique de l'école",
+     "Les écoles d'une ville reliées en fibre",
+     "Les agences d'une banque dans tout le pays",
+     "Le clavier et la souris sans fil d'un PC",
+     "Le réseau de ta maison",
+     "Internet"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Sigle",
+     "Nom",
+     "Taille"
+    ],
+    "lignes": [
+     [
+      "PAN",
+      null,
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "LAN",
+      "réseau local",
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "MAN",
+      null,
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ],
+     [
+      "WAN",
+      "réseau étendu",
+      {
+       "choix": [
+        "quelques mètres",
+        "un bâtiment",
+        "une ville",
+        "des pays"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      [
+       "réseau personnel",
+       "personnel"
+      ],
+      "quelques mètres"
+     ],
+     [
+      null,
+      null,
+      "un bâtiment"
+     ],
+     [
+      null,
+      [
+       "réseau métropolitain",
+       "métropolitain"
+      ],
+      "une ville"
+     ],
+     [
+      null,
+      null,
+      "des pays"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le plus grand des WAN : un réseau de réseaux",
+     "Un très grand LAN",
+     "Un MAN mondial"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   }
+  ]
+ },
  "res-02-e1": {
   "titre": "Reconnaître les topologies",
   "module": "res-02",
@@ -24869,6 +25397,508 @@ var THEORIE_ENTRAINEMENTS = {
      ]
     ],
     "points": 6
+   }
+  ]
+ },
+ "res-03-e6": {
+  "titre": "🌍 Public ou privé ? Le NAT",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "Adresse",
+     "Sorte"
+    ],
+    "lignes": [
+     [
+      "192.168.1.20",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "8.8.8.8",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "10.4.200.7",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "172.20.3.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "172.40.3.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "127.0.0.1",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "169.254.8.12",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ],
+     [
+      "193.190.1.80",
+      {
+       "choix": [
+        "privée",
+        "publique",
+        "spéciale"
+       ]
+      }
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "publique"
+     ],
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "privée"
+     ],
+     [
+      null,
+      "publique"
+     ],
+     [
+      null,
+      "spéciale"
+     ],
+     [
+      null,
+      "spéciale"
+     ],
+     [
+      null,
+      "publique"
+     ]
+    ],
+    "points": 4
+   },
+   {
+    "id": "r1",
+    "type": "reseau",
+    "depart": {
+     "appareils": [
+      {
+       "id": "PC1",
+       "type": "pc",
+       "nom": "PC1",
+       "x": 6,
+       "y": 22,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.11",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "PC2",
+       "type": "pc",
+       "nom": "PC2",
+       "x": 6,
+       "y": 78,
+       "cfg": {
+        "mode": "statique",
+        "ip": "192.168.1.12",
+        "masque": "255.255.255.0",
+        "passerelle": "192.168.1.1",
+        "dns": ""
+       },
+       "fixe": true
+      },
+      {
+       "id": "SW1",
+       "type": "switch",
+       "nom": "SW1",
+       "x": 22,
+       "y": 50,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "R1",
+       "type": "routeur",
+       "nom": "R1",
+       "x": 40,
+       "y": 50,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "192.168.1.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "81.247.10.2",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [
+         {
+          "reseau": "0.0.0.0",
+          "masque": "0.0.0.0",
+          "via": "81.247.10.1"
+         }
+        ]
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO2",
+       "type": "modem",
+       "nom": "Modem du fournisseur",
+       "x": 72,
+       "y": 22,
+       "cfg": {},
+       "fixe": true
+      },
+      {
+       "id": "FAI",
+       "type": "routeur",
+       "nom": "Fournisseur",
+       "x": 72,
+       "y": 72,
+       "cfg": {
+        "interfaces": {
+         "g0": {
+          "ip": "81.247.10.1",
+          "masque": "255.255.255.0"
+         },
+         "g1": {
+          "ip": "193.190.1.1",
+          "masque": "255.255.255.0"
+         }
+        },
+        "routes": [],
+        "internet": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "WEB",
+       "type": "serveur",
+       "nom": "WEB",
+       "x": 94,
+       "y": 50,
+       "cfg": {
+        "mode": "statique",
+        "ip": "193.190.1.80",
+        "masque": "255.255.255.0",
+        "passerelle": "193.190.1.1",
+        "dns": "",
+        "web": true
+       },
+       "fixe": true
+      },
+      {
+       "id": "MO1",
+       "type": "modem",
+       "nom": "MO1",
+       "x": 56,
+       "y": 22,
+       "cfg": {}
+      }
+     ],
+     "cables": [
+      {
+       "a": "PC1",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "PC2",
+       "b": "SW1",
+       "type": "droit"
+      },
+      {
+       "a": "SW1",
+       "b": "R1",
+       "type": "droit"
+      },
+      {
+       "a": "MO2",
+       "b": "FAI",
+       "type": "droit"
+      },
+      {
+       "a": "FAI",
+       "b": "WEB",
+       "type": "croise"
+      },
+      {
+       "a": "R1",
+       "b": "MO1",
+       "type": "droit"
+      },
+      {
+       "a": "MO1",
+       "b": "MO2",
+       "type": "ligne"
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "ping",
+      "message": "PC1 ne joint toujours pas le serveur WEB.",
+      "de": "PC1",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "ping",
+      "message": "PC2 ne joint pas le serveur WEB.",
+      "de": "PC2",
+      "vers": "193.190.1.80"
+     },
+     {
+      "type": "config",
+      "message": "Garde l'adresse privée de PC1.",
+      "appareil": "PC1",
+      "champ": "ip",
+      "valeur": "192.168.1.11",
+      "garde": true
+     }
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Une seule",
+     "Six",
+     "Aucune"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 4,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "res-03-e7": {
+  "titre": "🚪 Les portes logiques OU et NON",
+  "module": "res-03",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "tableau",
+    "colonnes": [
+     "A",
+     "B",
+     "A ET B",
+     "A OU B",
+     "NON A"
+    ],
+    "lignes": [
+     [
+      "0",
+      "0",
+      null,
+      null,
+      null
+     ],
+     [
+      "0",
+      "1",
+      null,
+      null,
+      null
+     ],
+     [
+      "1",
+      "0",
+      null,
+      null,
+      null
+     ],
+     [
+      "1",
+      "1",
+      null,
+      null,
+      null
+     ]
+    ],
+    "solution": [
+     [
+      null,
+      null,
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      null,
+      null,
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      null,
+      null,
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      null,
+      null,
+      "1",
+      "1",
+      "0"
+     ]
+    ],
+    "points": 3
+   },
+   {
+    "id": "b1",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 3,
+    "somme": false,
+    "ops": [
+     [
+      "OU",
+      12,
+      10
+     ],
+     [
+      "OU",
+      160,
+      5
+     ],
+     [
+      "OU",
+      192,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "b2",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 2,
+    "somme": false,
+    "ops": [
+     [
+      "NON",
+      240
+     ],
+     [
+      "NON",
+      192
+     ]
+    ]
+   },
+   {
+    "id": "b3",
+    "type": "bits",
+    "cibles": [
+     "?",
+     "?"
+    ],
+    "n": 8,
+    "points": 2,
+    "somme": false,
+    "ops": [
+     [
+      "NON",
+      192
+     ],
+     [
+      "OU",
+      64,
+      63
+     ]
+    ]
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "s'allume",
+     "reste éteinte"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
    }
   ]
  },

@@ -20,10 +20,11 @@ function s(tag, attrs = {}, ...enfants) {
 }
 export const chargerMoteurReseau = () => chargerScript("modules/reseau/js/moteur/astro-reseau.js");
 
-const PREFIXES = { pc: "PC", portable: "LAP", serveur: "SRV", switch: "SW", hub: "HUB", ap: "AP", routeur: "R" };
-const ICONES_TXT = { pc: "🖥️", portable: "💻", serveur: "🗄️", switch: "🔀", hub: "✳️", ap: "📶", routeur: "🛰️" };
-const TOUS = ["pc", "portable", "serveur", "switch", "hub", "ap", "routeur"];
-const CABLES = [["droit", "Câble droit"], ["croise", "Câble croisé"], ["fibre", "Fibre optique"], ["wifi", "Sans fil"]];
+const PREFIXES = { pc: "PC", portable: "LAP", serveur: "SRV", switch: "SW", hub: "HUB", ap: "AP", routeur: "R", modem: "MO" };
+const ICONES_TXT = { pc: "🖥️", portable: "💻", serveur: "🗄️", switch: "🔀", hub: "✳️", ap: "📶", routeur: "🛰️", modem: "📟" };
+const TOUS = ["pc", "portable", "serveur", "switch", "hub", "ap", "routeur", "modem"];
+const PAR_DEFAUT = TOUS.filter((x) => x !== "modem"); // le modem n'apparaît que si l'exercice le propose
+const CABLES = [["droit", "Câble droit"], ["croise", "Câble croisé"], ["fibre", "Fibre optique"], ["wifi", "Sans fil"], ["ligne", "Ligne (modem)"]];
 
 /** Dessin (SVG) d'un appareil, centré sur (0,0), environ 64 × 52. */
 function icone(type) {
@@ -53,6 +54,10 @@ function icone(type) {
       g.append(s("rect", { x: -22, y: -4, width: 44, height: 16, rx: 6, class: "ar-coque" }), s("circle", { cx: 0, cy: 4, r: 3, class: "ar-led" }));
       [10, 18, 26].forEach((r) => g.append(s("path", { d: `M${-r * 0.7} ${-6 - r * 0.3} Q0 ${-8 - r} ${r * 0.7} ${-6 - r * 0.3}`, class: "ar-onde" })));
       break;
+    case "modem":
+      g.append(s("rect", { x: -24, y: -10, width: 48, height: 22, rx: 5, class: "ar-coque" }), s("line", { x1: 14, y1: -10, x2: 18, y2: -24, class: "ar-trait" }));
+      [-14, -6, 2].forEach((x) => g.append(s("circle", { cx: x, cy: 1, r: 2.5, class: "ar-led" })));
+      break;
     case "routeur":
       g.append(s("ellipse", { cx: 0, cy: 6, rx: 28, ry: 10, class: "ar-coque" }), s("rect", { x: -28, y: -10, width: 56, height: 16, class: "ar-coque ar-sans-bord" }),
         s("ellipse", { cx: 0, cy: -10, rx: 28, ry: 10, class: "ar-dessus" }), s("line", { x1: -28, y1: -10, x2: -28, y2: 6, class: "ar-trait" }), s("line", { x1: 28, y1: -10, x2: 28, y2: 6, class: "ar-trait" }),
@@ -76,7 +81,7 @@ export class AtelierReseau {
     this.etat = copie(this.t.depart && this.t.depart.appareils ? this.t.depart : { appareils: [], cables: [] });
     this.etat.appareils = this.etat.appareils || []; this.etat.cables = this.etat.cables || [];
     this.fixerPorts();
-    this.palette = (this.t.palette && this.t.palette.length ? this.t.palette : TOUS).filter((x) => TOUS.includes(x));
+    this.palette = (this.t.palette && this.t.palette.length ? this.t.palette : PAR_DEFAUT).filter((x) => TOUS.includes(x));
     this.mode = "deplacer"; // deplacer | relier | supprimer
     this.typeCable = "droit";
     this.selection = null; this.premier = null;
@@ -330,11 +335,15 @@ export class AtelierReseau {
       c.routes.forEach((r, k) => this.panneau.append(el("div", { className: "ar-ligne-route" }, champ("Réseau", r.reseau, (v) => { r.reseau = v; this.changer(); }, "10.0.0.0"), champ("Masque", r.masque, (v) => { r.masque = v; this.changer(); }, "/24"),
         champ("Via", r.via, (v) => { r.via = v; this.changer(); }, "172.16.0.2"), ro ? null : el("button", { type: "button", className: "bouton petit", title: "Supprimer la route", onclick: () => { c.routes.splice(k, 1); this.changer(); this.selectionner(id); } }, "✕"))));
       if (!ro && c.routes.length < 6) this.panneau.append(el("button", { type: "button", className: "bouton petit", onclick: () => { c.routes.push({ reseau: "", masque: "", via: "" }); this.selectionner(id); } }, "+ Ajouter une route"));
+      if (c.internet) this.panneau.append(el("p", { className: "petit" }, "🌍 Routeur d'Internet : il ne transporte jamais un paquet destiné à une adresse privée (10.x, 172.16 à 172.31, 192.168.x)."));
+      else this.panneau.append(el("label", { className: "ar-case" }, el("input", { type: "checkbox", className: "ar-nat", checked: !!c.nat, disabled: ro, onchange: (e) => { if (e.target.checked) c.nat = true; else delete c.nat; this.changer(); } }),
+        " NAT : traduire les adresses privées en l'adresse publique du routeur"));
       this.reglagesDhcp(a, ro, champ);
     } else if (a.type === "switch") {
       this.reglagesSwitch(a, ro, champ);
     } else {
       this.panneau.append(el("p", { className: "petit" }, a.type === "switch" ? "Un switch n'a pas d'adresse à régler : il apprend les adresses physiques (MAC) et envoie chaque trame seulement vers le bon port." :
+        a.type === "modem" ? "Un modem convertit le signal du réseau local en signal pour la ligne du fournisseur (téléphone, câble coaxial) et inversement. Il n'a pas d'adresse à régler : prise eth0 vers le routeur (câble droit), prise ligne vers la ligne du fournisseur." :
         a.type === "hub" ? "Un hub répète tout ce qu'il reçoit sur TOUS ses ports (ancien, à éviter : collisions)." : "Un point d'accès relie les appareils sans fil (portables) au réseau câblé."));
     }
     const cables = this.etat.cables.filter((x) => x.a === id || x.b === id);
