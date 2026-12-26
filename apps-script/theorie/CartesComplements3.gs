@@ -1,12 +1,13 @@
 /**
  * CartesComplements3.gs — Séries de cartes des chapitres ajoutés en 3e pour couvrir le référentiel (unités 0, 1 et 3) :
  * recherche et sécurité des comptes (log-06, log-07), extensions et montage (mat-06, mat-07), combiner les logiciels (dia-06),
- * bases, couleurs, images et caractères (web-08 à web-10).
+ * bases, couleurs, images et caractères (web-08 à web-10), concevoir un site (web-11).
  * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
  * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
  */
 function tBits_(consigne, attendu) { return { type: "octet", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
 function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
+function tArbre_(consigne, pages, solution) { return { type: "arbre", consigne: consigne, pages: pages, solution: solution }; }
 function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
 function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }
 var MEDIAS_WEB_ = "modules/html-css/contenu/medias/";
@@ -19,7 +20,8 @@ SERIES_CARTES.push(
   { id: "dia-ensemble", app: "dia", module: "dia-06", nom: "Les logiciels en équipe", icone: "🤝", legendaire: "dia-presse-papiers" },
   { id: "web-bases", app: "web", module: "web-08", nom: "Compter en 2, 10 et 16", icone: "🔢", legendaire: "web-leibniz" },
   { id: "web-lumiere", app: "web", module: "web-09", nom: "Lumière et pixels", icone: "🌈", legendaire: "web-seize-millions" },
-  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" }
+  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" },
+  { id: "web-projet", app: "web", module: "web-11", nom: "Architecte de sites", icone: "🏗️", legendaire: "web-architecte" }
 );
 CARTES.push(
   // ---------------------------------------------------------------- Chercher et vérifier (log-06)
@@ -221,5 +223,30 @@ CARTES.push(
   { id: "web-unicode", app: "web", serie: "web-caracteres", rarete: "legendaire", nom: "Un numéro pour chaque signe", icone: "🌍",
     theorie: "Unicode donne un numéro à chaque signe de toutes les écritures : plus de 150 000, hiéroglyphes et émojis compris. UTF-8, imaginé en 1992, les range dans 1 à 4 octets.",
     exemple: { etapes: ["A : 1 octet", "é : 2 octets", "€ : 3 octets", "🚀 : 4 octets"] },
-    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) }
+    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) },
+  // ---------------------------------------------------------------- Architecte de sites (web-11)
+  { id: "web-demande", app: "web", serie: "web-projet", rarete: "commune", nom: "La demande", icone: "📨",
+    theorie: "Avant de coder, on lit la demande et on y cherche quatre choses : le but du site, son public, son contenu et les contraintes imposées.",
+    exemple: { etapes: ["But : pourquoi ?", "Public : pour qui ?", "Contenu : quoi ?", "Contraintes : quelles règles ?"] },
+    defi: defiWebTheorie_("Lis entre les lignes.", [tAssocier_("Associe.", [["Attirer des membres", "But"], ["Les 12 à 15 ans", "Public"], ["Les horaires", "Contenu"], ["Cinq pages au maximum", "Contrainte"]])]) },
+  { id: "web-un-sujet", app: "web", serie: "web-projet", rarete: "commune", nom: "Un sujet, une page", icone: "📄",
+    theorie: "Regroupe ce que le visiteur cherche ensemble, comme les horaires et les prix. Chaque page traite un seul sujet et porte un nom court.",
+    exemple: { etapes: ["Horaires + prix", "Une page : Infos pratiques"] },
+    defi: defiWebTheorie_("Où ranger ça ?", [tQcm_("Le site d'une piscine a une page « Infos pratiques ». Qu'y mets-tu ?", ["L'histoire de la natation", "Les heures d'ouverture et les prix", "Des dessins d'élèves"], [1])]) },
+  { id: "web-arbre", app: "web", serie: "web-projet", rarete: "peu-commune", nom: "L'arbre du site", icone: "🌳",
+    theorie: "L'accueil est tout en haut, les rubriques en dessous, leurs pages encore plus bas. Un étage de plus, c'est un clic de plus.",
+    exemple: { etapes: ["Accueil", "Rubriques = menu", "Pages de chaque rubrique"] },
+    defi: defiWebTheorie_("Fais pousser l'arbre.", [tArbre_("Un accueil, deux rubriques (Menu et Contact), et la page Desserts sous Menu.", ["Desserts", "Accueil", "Contact", "Menu"], [3, -1, 1, 1])]) },
+  { id: "web-modele", app: "web", serie: "web-projet", rarete: "rare", nom: "La page modèle", icone: "🧬",
+    theorie: "On code une seule page complète : head, menu, titre, lien vers la feuille de style. On la teste, puis on la copie. Une erreur corrigée avant la copie, c'est dix erreurs en moins.",
+    exemple: { etapes: ["Coder le modèle", "Tester", "Copier", "Remplir"] },
+    defi: defiWebTheorie_("Le bon ordre.", [tOrdonner_("Remets dans l'ordre.", ["Coder une page complète", "La tester", "La copier", "Changer le contenu de chaque copie"], [2, 0, 3, 1])]) },
+  { id: "web-trois-clics", app: "web", serie: "web-projet", rarete: "epique", nom: "Trois clics", icone: "🖱️",
+    theorie: "Un visiteur pressé abandonne vite. Garde chaque information à trois clics au plus de l'accueil, et fais tester ton site par quelqu'un qui ne le connaît pas.",
+    exemple: { etapes: ["Accueil", "1 clic : rubrique", "2 clics : page"] },
+    defi: defiWebTheorie_("Compte les clics.", [tNombre_("Accueil, puis Options, puis Sciences, puis Laboratoire. Combien de clics depuis l'accueil ?", 3)]) },
+  { id: "web-architecte", app: "web", serie: "web-projet", rarete: "legendaire", nom: "L'architecte", icone: "🏛️",
+    theorie: "Comprendre, planifier, réaliser, contrôler : ces quatre étapes servent pour un site, une maison ou une fusée. À la fin, on relit la demande et on coche chaque point.",
+    exemple: { etapes: ["Comprendre", "Planifier", "Réaliser", "Contrôler"] },
+    defi: defiWebTheorie_("Quelle étape ?", [tClasser_("Range chaque action.", ["Comprendre", "Planifier", "Réaliser", "Contrôler"], [["Poser des questions au club", 0], ["Dessiner l'arbre", 1], ["Coder les pages", 2], ["Tester chaque lien", 3]])]) }
 );

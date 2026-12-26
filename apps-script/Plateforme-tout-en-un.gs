@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.2";
+var VERSION_API = "2026-12-26.3";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -8152,8 +8152,36 @@ function actionParcheminEtat(req) {
     return n(a) === n(b);
   }
 
+  // Pages HTML du projet, déjà analysées (gardées avec la page corrigée : une tâche « tout le site » les relit plusieurs fois)
+  function pagesDuSite(page) {
+    if (!page.site) page.site = Object.keys(page.projet).filter(function (c) { return /\.html?$/i.test(c); }).sort().map(function (c) { return c === page.chemin ? page : analyser({ projet: page.projet, page: c }); });
+    return page.site;
+  }
+  // Pages du site vers lesquelles mènent les liens <a> d'une page (selecteur : seulement ceux du menu, par exemple)
+  function pagesLiees(p, selecteur) {
+    var out = [];
+    p.liens.forEach(function (l) {
+      if (l.element.tag !== "a" || l.externe || l.cible == null || (selecteur && !correspond(l.element, selecteur))) return;
+      var c = Object.prototype.hasOwnProperty.call(p.projet, l.cible) ? l.cible : l.cible.replace(/\/?$/, "/") + "index.html";
+      if (/\.html?$/i.test(c) && Object.prototype.hasOwnProperty.call(p.projet, c) && out.indexOf(c) < 0) out.push(c);
+    });
+    return out.sort();
+  }
+
   // Une tâche : { id, type, selecteur, …, points, consigne, competence }
+  // portee "toutes" : la tâche doit être réussie sur chaque page du site (au moins « pages » pages) ; "une" : sur au moins une page.
   function gradeTask(t, page) {
+    if (t.portee) {
+      var seule = {}; Object.keys(t).forEach(function (k) { if (k !== "portee") seule[k] = t[k]; });
+      var site = pagesDuSite(page), notes = site.map(function (p) { return gradeTask(seule, p); });
+      var ratees = site.filter(function (p, k) { return !notes[k].ok; });
+      var res = { id: t.id, points: t.points || 1, ok: false, message: "" };
+      if (site.length < (t.pages || 1)) res.message = "Ton site n'a que " + site.length + " page" + (site.length > 1 ? "s" : "") + " : il en faut au moins " + t.pages + ".";
+      else if (t.portee === "une") { res.ok = ratees.length < site.length; res.message = res.ok ? "" : "Aucune page du site ne convient. " + (notes[0] ? notes[0].message : ""); }
+      else { res.ok = ratees.length === 0; res.message = res.ok ? "" : ratees[0].chemin + " : " + notes[site.indexOf(ratees[0])].message; }
+      res.score = res.ok ? res.points : 0;
+      return res;
+    }
     var els = t.selecteur ? selectionner(page, t.selecteur, t.etats ? { etats: true } : null) : [];
     var r = { id: t.id, points: t.points || 1, ok: false, message: "" };
     var nom = t.libelle || t.selecteur;
@@ -8275,6 +8303,49 @@ function actionParcheminEtat(req) {
         r.ok = en.length === 0; r.message = r.ok ? "" : "Évite l'attribut style=\"…\" (ligne " + en[0].ligne + ") : la mise en forme va dans le CSS.";
         break;
       }
+      // --- Tâches sur le site entier (concevoir un site à partir d'une demande : l'élève choisit ses pages et leurs noms)
+      case "nbPages": {
+        var nbp = pagesDuSite(page).length;
+        r.ok = nbp >= (t.min || 1) && (!t.max || nbp <= t.max);
+        r.message = r.ok ? "" : "Ton site a " + nbp + " page" + (nbp > 1 ? "s" : "") + " : il en faut " + (nbp < (t.min || 1) ? "au moins " + t.min : "au maximum " + t.max) + ".";
+        break;
+      }
+      case "menuCommun": {
+        // Le même menu (liens dans « selecteur », par défaut <nav>) sur chaque page, avec l'accueil et au moins « min » pages
+        var sm = pagesDuSite(page), menus = sm.map(function (p) { return pagesLiees(p, t.selecteur || "nav a"); }), minM = t.min || 2;
+        var vide = menus.findIndex(function (m) { return !m.length; }), autre = menus.findIndex(function (m) { return m.join("|") !== (menus[0] || []).join("|"); });
+        if (sm.length < minM) r.message = "Il faut au moins " + minM + " pages pour faire un menu.";
+        else if (vide >= 0) r.message = sm[vide].chemin + " : je ne trouve pas de menu <nav> avec des liens qui marchent.";
+        else if (autre >= 0) r.message = "Le menu de " + sm[autre].chemin + " ne mène pas aux mêmes pages que celui de " + sm[0].chemin + ".";
+        else if (menus[0].indexOf("index.html") < 0) r.message = "Le menu ne permet pas de revenir à l'accueil (index.html).";
+        else if (menus[0].length < minM) r.message = "Le menu mène à " + menus[0].length + " page(s) : il en faut au moins " + minM + ".";
+        else r.ok = true;
+        break;
+      }
+      case "accessible": {
+        // Chaque page s'atteint depuis l'accueil en « max » clics au plus
+        var sa = pagesDuSite(page), dist = { "index.html": 0 }, file = ["index.html"], maxC = t.max || 3;
+        while (file.length) {
+          var ici = file.shift(), pi2 = sa.filter(function (p) { return p.chemin === ici; })[0];
+          if (pi2) pagesLiees(pi2).forEach(function (c) { if (dist[c] === undefined) { dist[c] = dist[ici] + 1; file.push(c); } });
+        }
+        var loin = sa.filter(function (p) { return dist[p.chemin] === undefined || dist[p.chemin] > maxC; });
+        r.ok = sa.length >= (t.min || 2) && !loin.length;
+        r.message = r.ok ? "" : loin.length ? (dist[loin[0].chemin] === undefined ? "Aucun chemin de liens ne mène de l'accueil à " + loin[0].chemin + "." : loin[0].chemin + " est à plus de " + maxC + " clics de l'accueil.") : "Il faut au moins " + (t.min || 2) + " pages reliées.";
+        break;
+      }
+      case "liensValides": {
+        var morts = page.liens.filter(function (l) { return !l.externe && !existe(page.projet, l.cible); });
+        r.ok = !morts.length && page.liens.some(function (l) { return l.element.tag === "a"; });
+        r.message = r.ok ? "" : morts.length ? "« " + morts[0].valeur + " » ne mène à aucun fichier." : "Cette page n'a aucun lien.";
+        break;
+      }
+      case "nomsFichiers": {
+        var mal = Object.keys(page.projet).filter(function (c) { return !/^[a-z0-9_.\/-]+$/.test(c); });
+        r.ok = !mal.length && pagesDuSite(page).length >= (t.min || 1);
+        r.message = r.ok ? "" : mal.length ? "« " + mal[0] + " » : écris les noms de fichiers et de dossiers en minuscules, sans espace ni accent." : "Crée d'abord les pages du site.";
+        break;
+      }
       default:
         r.message = "Type de tâche inconnu : " + t.type;
     }
@@ -8368,6 +8439,7 @@ function actionParcheminEtat(req) {
     if (t.competence) return t.competence;
     if (t.type === "doctype" || t.type === "valide" || t.type === "ordre" || t.type === "parent") return "Structure HTML";
     if (t.type === "lienCss") return "Relier le CSS";
+    if (/^(nbPages|menuCommun|accessible|liensValides|nomsFichiers)$/.test(t.type)) return "Concevoir un site";
     if (t.type === "attribut") return /^(src|alt)$/.test(t.nom) ? "Images" : t.nom === "href" ? "Liens" : "Attributs";
     if (t.type === "element" || t.type === "texte") return "Balises HTML";
     if (t.type === "style" || t.type === "regle" || t.type === "sansStyleEnLigne") {
@@ -9679,6 +9751,377 @@ var WEB_ENTRAINEMENTS = {
     "points": 2
    }
   ]
+ },
+ "web-10-e4": {
+  "titre": "Dessiner l'arbre d'un site",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "arbre",
+    "pages": [
+     "Matchs",
+     "Accueil",
+     "Contact",
+     "Équipe"
+    ],
+    "solution": [
+     1,
+     -1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a2",
+    "type": "arbre",
+    "pages": [
+     "Cantine",
+     "Options",
+     "Accueil",
+     "Informatique",
+     "Vie à l'école",
+     "Clubs",
+     "Contact",
+     "Sciences"
+    ],
+    "solution": [
+     4,
+     2,
+     -1,
+     1,
+     2,
+     4,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "unite": "clics",
+    "points": 1
+   },
+   {
+    "id": "a3",
+    "type": "arbre",
+    "pages": [
+     "soupes.html",
+     "index.html",
+     "brouillon.html",
+     "recettes.html",
+     "tartes.html",
+     "astuces.html"
+    ],
+    "solution": [
+     3,
+     -1,
+     null,
+     1,
+     3,
+     1
+    ],
+    "points": 3,
+    "html": "<table><tr><th>Dans la page…</th><th>… il y a des liens vers</th></tr><tr><td>index.html</td><td>recettes.html, astuces.html</td></tr><tr><td>recettes.html</td><td>tartes.html, soupes.html</td></tr></table>"
+   },
+   {
+    "id": "a4",
+    "type": "arbre",
+    "pages": [
+     "Chapitre 2",
+     "Fin",
+     "Accueil",
+     "Chapitre 1"
+    ],
+    "solution": [
+     3,
+     0,
+     -1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Toutes les pages, même les plus petites",
+     "L'accueil et les rubriques, juste sous l'accueil",
+     "Seulement la dernière page"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "web-11-e1": {
+  "titre": "Comprendre une demande",
+  "module": "web-11",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "But",
+     "Public",
+     "Contenu",
+     "Contrainte"
+    ],
+    "elements": [
+     "Faire connaître la ludothèque",
+     "Les familles du quartier",
+     "Les heures d'ouverture",
+     "La liste des jeux",
+     "Six pages au maximum",
+     "En vert et blanc",
+     "Pour le 1er mars"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Quelles sont vos heures d'ouverture exactes ?",
+     "De quelle couleur voulez-vous le site ?",
+     "Combien de pages au maximum ?"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "a1",
+    "type": "arbre",
+    "pages": [
+     "Nos jeux",
+     "Jeux de plateau",
+     "Accueil",
+     "Météo du jour",
+     "Contact",
+     "Jeux de cartes",
+     "Infos pratiques"
+    ],
+    "solution": [
+     2,
+     0,
+     -1,
+     null,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "Accueil",
+     "Nos jeux",
+     "Les couleurs du site",
+     "La photo de la salle"
+    ],
+    "droite": [
+     "index.html",
+     "pages/nos-jeux.html",
+     "css/style.css",
+     "images/salle.jpg"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "a3",
+    "type": "associer",
+    "gauche": [
+     "Le menu",
+     "Les prix par durée de prêt",
+     "La liste des jeux",
+     "La photo"
+    ],
+    "droite": [
+     "<nav>",
+     "<table>",
+     "<ul>",
+     "<img>"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Copier le modèle et remplir chaque page",
+     "Lire la demande et poser des questions",
+     "Contrôler le site avec la demande sous les yeux",
+     "Coder une page modèle et la tester",
+     "Choisir les pages et dessiner l'arbre"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "web-11-e2": {
+  "titre": "À toi de concevoir : le refuge de montagne",
+  "module": "web-11",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "nbPages",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "nomsFichiers",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "menuCommun",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "element",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "<h1>",
+    "selecteur": "h1",
+    "min": 1,
+    "max": 1,
+    "points": 1
+   },
+   {
+    "id": "t5",
+    "type": "lienCss",
+    "portee": "toutes",
+    "pages": 4,
+    "points": 1
+   },
+   {
+    "id": "t6",
+    "type": "element",
+    "portee": "une",
+    "libelle": "<table> avec des en-têtes",
+    "selecteur": "table th",
+    "min": 2,
+    "points": 1
+   },
+   {
+    "id": "t7",
+    "type": "texte",
+    "portee": "une",
+    "libelle": "le tableau",
+    "selecteur": "table",
+    "motif": "24[\\s\\S]*62|62[\\s\\S]*24",
+    "points": 1
+   },
+   {
+    "id": "t8",
+    "type": "element",
+    "portee": "une",
+    "libelle": "les éléments <li> de la liste",
+    "selecteur": "li:not(nav li)",
+    "min": 3,
+    "points": 1
+   },
+   {
+    "id": "t9",
+    "type": "texte",
+    "portee": "une",
+    "libelle": "la page",
+    "selecteur": "body",
+    "contient": "refuge@troislacs.exemple",
+    "points": 1
+   },
+   {
+    "id": "t10",
+    "type": "chemin",
+    "portee": "une",
+    "libelle": "l'image",
+    "selecteur": "img[alt]",
+    "attribut": "src",
+    "vers": "images/refuge.svg",
+    "points": 1
+   },
+   {
+    "id": "t11",
+    "type": "style",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "la page <body>",
+    "selecteur": "body",
+    "propriete": "background-color",
+    "different": [
+     "transparent",
+     "#ffffff"
+    ],
+    "sansEnLigne": true,
+    "points": 1
+   },
+   {
+    "id": "t12",
+    "type": "style",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "propriete": "color",
+    "different": [
+     "#000000"
+    ],
+    "sansEnLigne": true,
+    "points": 1
+   },
+   {
+    "id": "t13",
+    "type": "valide",
+    "portee": "toutes",
+    "pages": 4,
+    "points": 1
+   }
+  ]
  }
 };
 
@@ -9928,6 +10371,8 @@ function projetPourCellule(projet) {
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
  *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
+ *   arbre         pages[] (noms), solution[] (indice de la page parente, ou liste d'indices acceptés ; -1 : tout en haut ; null : page intruse, à ne pas placer)
+ *                 réponse : [indice de la page parente, -1 ou null par page] — l'arbre d'un site dessiné par l'élève
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
@@ -9940,7 +10385,7 @@ function projetPourCellule(projet) {
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1, arbre: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -10802,6 +11247,22 @@ function projetPourCellule(projet) {
         if (!r.ok) r.message = !rc.some(function (x) { return x; }) ? "Les trois lampes sont encore éteintes." : "À régler : " + liste(rates) + ".";
         break;
       }
+      case "arbre": {
+        // Une page intruse placée dans l'arbre coûte la moitié des points gagnés ; ne pas la placer ne rapporte rien.
+        var solA = tableau(t.solution), repA = tableau(reponse).map(entier), intruses = 0, placees = 0;
+        solA.forEach(function (s, k3) {
+          var pa = repA[k3] === undefined ? null : repA[k3];
+          if (pa !== null) placees++;
+          if (s === null) { if (pa !== null) { intruses++; rates.push("« " + t.pages[k3] + " » (cette page n'a pas sa place dans le site)"); } return; }
+          total++;
+          if (Object.prototype.toString.call(s) === "[object Array]" ? s.indexOf(pa) >= 0 : pa === s) bons++;
+          else rates.push("« " + t.pages[k3] + " »" + (pa === null ? " (pas encore placée)" : ""));
+        });
+        r.ok = total > 0 && bons === total && !intruses;
+        if (!r.ok) r.message = !placees ? "Ton arbre est vide : place d'abord la page tout en haut." : detail ? "À revoir : " + liste(rates) + "." : rates.length + " page" + (rates.length > 1 ? "s" : "") + " à revoir dans ton arbre.";
+        if (intruses) bons = bons / 2;
+        break;
+      }
       case "configurateur": case "explorateur": case "processus": case "recherche": case "reglages": {
         var verifs = tableau(t.verifs);
         total = verifs.length;
@@ -11039,7 +11500,7 @@ function projetPourCellule(projet) {
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils", arbre: "Dessiner le plan d'un site" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 
@@ -23217,6 +23678,179 @@ var THEORIE_ENTRAINEMENTS = {
      1,
      2
     ],
+    "points": 2
+   }
+  ]
+ },
+ "dia-06-e2": {
+  "titre": "De l'enquête à l'exposé",
+  "module": "dia-06",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "=SOMME(B2:B5)",
+     "=somme(b2 : b5)",
+     "=B2+B3+B4+B5",
+     "=SOMME(B2;B3;B4;B5)"
+    ],
+    "points": 1,
+    "html": "<table><tr><th></th><th>A</th><th>B</th></tr><tr><td><strong>1</strong></td><td>Moyen</td><td>Élèves</td></tr><tr><td><strong>2</strong></td><td>Bus</td><td>42</td></tr><tr><td><strong>3</strong></td><td>Voiture</td><td>30</td></tr><tr><td><strong>4</strong></td><td>Vélo</td><td>18</td></tr><tr><td><strong>5</strong></td><td>À pied</td><td>30</td></tr><tr><td><strong>6</strong></td><td>Total</td><td></td></tr></table>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 35,
+    "tolerance": 0,
+    "unite": "%",
+    "points": 1
+   },
+   {
+    "id": "d1",
+    "type": "document",
+    "depart": "<p>Comment venons-nous à l'école ?</p><p>Nous avons interrogé 120 élèves :</p>",
+    "verifs": [
+     {
+      "type": "tableau",
+      "message": "Il faut un tableau de 5 lignes et 2 colonnes.",
+      "lignes": 5,
+      "colonnes": 2
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 1, colonne 1 : on attend « Moyen ».",
+      "ligne": 0,
+      "colonne": 0,
+      "texte": "Moyen"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 2, colonne 2 : on attend « 42 ».",
+      "ligne": 1,
+      "colonne": 1,
+      "texte": "42"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 5, colonne 1 : on attend « À pied ».",
+      "ligne": 4,
+      "colonne": 0,
+      "texte": "À pied"
+     },
+     {
+      "type": "ligneTableau",
+      "message": "La première ligne n'est pas en gras.",
+      "ligne": 0,
+      "prop": "g",
+      "valeur": true
+     },
+     {
+      "type": "contient",
+      "message": "La source n'est pas écrite.",
+      "texte": "Source : enquête de la classe"
+     },
+     {
+      "type": "contient",
+      "message": "La phrase d'introduction a disparu.",
+      "texte": "Nous avons interrogé 120 élèves",
+      "garde": true
+     }
+    ],
+    "points": 4,
+    "html": "<p>Sélectionne ce tableau, copie-le, puis colle-le dans le document.</p><table><tr><th>Moyen</th><th>Élèves</th></tr><tr><td>Bus</td><td>42</td></tr><tr><td>Voiture</td><td>30</td></tr><tr><td>Vélo</td><td>18</td></tr><tr><td>À pied</td><td>30</td></tr></table>"
+   },
+   {
+    "id": "p1",
+    "type": "diaporama",
+    "depart": {
+     "theme": "neutre",
+     "diapos": [
+      {
+       "disp": "titre",
+       "titre": "Comment venons-nous à l'école ?"
+      },
+      {
+       "disp": "titre-contenu",
+       "titre": "Résultats",
+       "contenu": [
+        "Parmi les 120 élèves interrogés, 42 viennent en bus, 30 en voiture, 18 à vélo et 30 à pied, ce qui fait 120 élèves au total."
+       ]
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "titreDiapo",
+      "message": "Le titre de la diapositive 2 n'est pas « Le bus en tête ».",
+      "diapo": 1,
+      "texte": "Le bus en tête"
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Bus : 35 % ».",
+      "diapo": 1,
+      "texte": "Bus : 35 %",
+      "niv": 0
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Voiture : 25 % ».",
+      "diapo": 1,
+      "texte": "Voiture : 25 %",
+      "niv": 0
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Vélo : 15 % ».",
+      "diapo": 1,
+      "texte": "Vélo : 15 %",
+      "niv": 0
+     },
+     {
+      "type": "absent",
+      "message": "La longue phrase est encore là.",
+      "texte": "Parmi les 120"
+     },
+     {
+      "type": "tailleMin",
+      "message": "Un texte de la diapositive 2 fait moins de 28 points.",
+      "diapo": 1,
+      "valeur": 28
+     },
+     {
+      "type": "notes",
+      "message": "La source n'est pas dans les notes.",
+      "diapo": 1,
+      "texte": "Source : enquête de la classe"
+     },
+     {
+      "type": "nbDiapos",
+      "message": "Garde les deux diapositives.",
+      "n": 2,
+      "garde": true
+     }
+    ],
+    "points": 4
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Choisir trois chiffres pour la diapositive",
+     "Calculer les totaux dans le tableur",
+     "Présenter devant la classe",
+     "Récolter les réponses de l'enquête",
+     "Coller le tableau dans le rapport"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "partiel": true,
     "points": 2
    }
   ]
@@ -61359,12 +61993,13 @@ CARTES.push(
 /**
  * CartesComplements3.gs — Séries de cartes des chapitres ajoutés en 3e pour couvrir le référentiel (unités 0, 1 et 3) :
  * recherche et sécurité des comptes (log-06, log-07), extensions et montage (mat-06, mat-07), combiner les logiciels (dia-06),
- * bases, couleurs, images et caractères (web-08 à web-10).
+ * bases, couleurs, images et caractères (web-08 à web-10), concevoir un site (web-11).
  * Les défis « web » de ces séries sont des activités de théorie (defi.moteur = "theorie"), pas des pages à coder.
  * Aucun nom réel de marque ou de logiciel ici. À charger APRÈS CartesTheorie.gs et CartesPresentations.gs.
  */
 function tBits_(consigne, attendu) { return { type: "octet", consigne: consigne, nbits: 8, poids: true, attendu: attendu }; }
 function tCouleur_(consigne, attendu, tolerance) { return { type: "couleur", consigne: consigne, hexa: true, attendu: attendu, tolerance: tolerance || 0 }; }
+function tArbre_(consigne, pages, solution) { return { type: "arbre", consigne: consigne, pages: pages, solution: solution }; }
 function tSaisie_(consigne, acceptes) { return { type: "texte", consigne: consigne, acceptes: acceptes }; }
 function defiWebTheorie_(consigne, taches) { var d = defiTheorie_(consigne, taches); d.moteur = "theorie"; return d; }
 var MEDIAS_WEB_ = "modules/html-css/contenu/medias/";
@@ -61377,7 +62012,8 @@ SERIES_CARTES.push(
   { id: "dia-ensemble", app: "dia", module: "dia-06", nom: "Les logiciels en équipe", icone: "🤝", legendaire: "dia-presse-papiers" },
   { id: "web-bases", app: "web", module: "web-08", nom: "Compter en 2, 10 et 16", icone: "🔢", legendaire: "web-leibniz" },
   { id: "web-lumiere", app: "web", module: "web-09", nom: "Lumière et pixels", icone: "🌈", legendaire: "web-seize-millions" },
-  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" }
+  { id: "web-caracteres", app: "web", module: "web-10", nom: "Caractères et liens", icone: "🔤", legendaire: "web-unicode" },
+  { id: "web-projet", app: "web", module: "web-11", nom: "Architecte de sites", icone: "🏗️", legendaire: "web-architecte" }
 );
 CARTES.push(
   // ---------------------------------------------------------------- Chercher et vérifier (log-06)
@@ -61579,7 +62215,32 @@ CARTES.push(
   { id: "web-unicode", app: "web", serie: "web-caracteres", rarete: "legendaire", nom: "Un numéro pour chaque signe", icone: "🌍",
     theorie: "Unicode donne un numéro à chaque signe de toutes les écritures : plus de 150 000, hiéroglyphes et émojis compris. UTF-8, imaginé en 1992, les range dans 1 à 4 octets.",
     exemple: { etapes: ["A : 1 octet", "é : 2 octets", "€ : 3 octets", "🚀 : 4 octets"] },
-    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) }
+    defi: defiWebTheorie_("Du plus léger au plus lourd.", [tOrdonner_("Range du plus petit nombre d'octets au plus grand, en UTF-8.", ["A", "é", "€", "🚀"], [2, 0, 3, 1])]) },
+  // ---------------------------------------------------------------- Architecte de sites (web-11)
+  { id: "web-demande", app: "web", serie: "web-projet", rarete: "commune", nom: "La demande", icone: "📨",
+    theorie: "Avant de coder, on lit la demande et on y cherche quatre choses : le but du site, son public, son contenu et les contraintes imposées.",
+    exemple: { etapes: ["But : pourquoi ?", "Public : pour qui ?", "Contenu : quoi ?", "Contraintes : quelles règles ?"] },
+    defi: defiWebTheorie_("Lis entre les lignes.", [tAssocier_("Associe.", [["Attirer des membres", "But"], ["Les 12 à 15 ans", "Public"], ["Les horaires", "Contenu"], ["Cinq pages au maximum", "Contrainte"]])]) },
+  { id: "web-un-sujet", app: "web", serie: "web-projet", rarete: "commune", nom: "Un sujet, une page", icone: "📄",
+    theorie: "Regroupe ce que le visiteur cherche ensemble, comme les horaires et les prix. Chaque page traite un seul sujet et porte un nom court.",
+    exemple: { etapes: ["Horaires + prix", "Une page : Infos pratiques"] },
+    defi: defiWebTheorie_("Où ranger ça ?", [tQcm_("Le site d'une piscine a une page « Infos pratiques ». Qu'y mets-tu ?", ["L'histoire de la natation", "Les heures d'ouverture et les prix", "Des dessins d'élèves"], [1])]) },
+  { id: "web-arbre", app: "web", serie: "web-projet", rarete: "peu-commune", nom: "L'arbre du site", icone: "🌳",
+    theorie: "L'accueil est tout en haut, les rubriques en dessous, leurs pages encore plus bas. Un étage de plus, c'est un clic de plus.",
+    exemple: { etapes: ["Accueil", "Rubriques = menu", "Pages de chaque rubrique"] },
+    defi: defiWebTheorie_("Fais pousser l'arbre.", [tArbre_("Un accueil, deux rubriques (Menu et Contact), et la page Desserts sous Menu.", ["Desserts", "Accueil", "Contact", "Menu"], [3, -1, 1, 1])]) },
+  { id: "web-modele", app: "web", serie: "web-projet", rarete: "rare", nom: "La page modèle", icone: "🧬",
+    theorie: "On code une seule page complète : head, menu, titre, lien vers la feuille de style. On la teste, puis on la copie. Une erreur corrigée avant la copie, c'est dix erreurs en moins.",
+    exemple: { etapes: ["Coder le modèle", "Tester", "Copier", "Remplir"] },
+    defi: defiWebTheorie_("Le bon ordre.", [tOrdonner_("Remets dans l'ordre.", ["Coder une page complète", "La tester", "La copier", "Changer le contenu de chaque copie"], [2, 0, 3, 1])]) },
+  { id: "web-trois-clics", app: "web", serie: "web-projet", rarete: "epique", nom: "Trois clics", icone: "🖱️",
+    theorie: "Un visiteur pressé abandonne vite. Garde chaque information à trois clics au plus de l'accueil, et fais tester ton site par quelqu'un qui ne le connaît pas.",
+    exemple: { etapes: ["Accueil", "1 clic : rubrique", "2 clics : page"] },
+    defi: defiWebTheorie_("Compte les clics.", [tNombre_("Accueil, puis Options, puis Sciences, puis Laboratoire. Combien de clics depuis l'accueil ?", 3)]) },
+  { id: "web-architecte", app: "web", serie: "web-projet", rarete: "legendaire", nom: "L'architecte", icone: "🏛️",
+    theorie: "Comprendre, planifier, réaliser, contrôler : ces quatre étapes servent pour un site, une maison ou une fusée. À la fin, on relit la demande et on coche chaque point.",
+    exemple: { etapes: ["Comprendre", "Planifier", "Réaliser", "Contrôler"] },
+    defi: defiWebTheorie_("Quelle étape ?", [tClasser_("Range chaque action.", ["Comprendre", "Planifier", "Réaliser", "Contrôler"], [["Poser des questions au club", 0], ["Dessiner l'arbre", 1], ["Coder les pages", 2], ["Tester chaque lien", 3]])]) }
 );
 
 

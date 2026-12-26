@@ -152,6 +152,11 @@
      "titre": "Du tableur au document"
     },
     {
+     "id": "dia-06-e2",
+     "type": "entrainement",
+     "titre": "De l'enquête à l'exposé"
+    },
+    {
      "id": "dia-06-f1",
      "type": "formatif",
      "titre": "Formatif : le dossier de la fête de l'école"
@@ -161,12 +166,17 @@
   {
    "id": "dia-eval",
    "titre": "Évaluation — Présentations",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Le sommatif, ouvert par ton professeur. L'évaluation 2 porte sur le chapitre 6 : calculer, rédiger et présenter avec trois logiciels.",
    "etapes": [
     {
      "id": "dia-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : les présentations"
+    },
+    {
+     "id": "dia-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : combiner les logiciels"
     }
    ]
   }

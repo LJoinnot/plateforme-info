@@ -1,0 +1,80 @@
+{
+ "titre": "Formatif : le site de l'atelier vélo",
+ "enonce": "<p>L'atelier vélo du quartier te confie son site. Tu décides de tout : pages, textes, mise en page. Voici sa demande :</p><blockquote><p>Nous réparons des vélos et nous en louons. Les gens doivent trouver nos prix (freins 15 €, pneu 12 €, location 8 € par jour), au moins trois conseils pour entretenir son vélo, et notre adresse : bonjour@atelier-velo.exemple.</p><p>Un accueil avec notre dessin, et une page par sujet, s'il te plaît.</p></blockquote>",
+ "type": "formatif",
+ "arborescence": true,
+ "medias": {
+  "images/velo.svg": "modules/html-css/contenu/medias/velo.svg"
+ },
+ "projet": {
+  "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Accueil</title>\n</head>\n<body>\n\n</body>\n</html>\n",
+  "images/velo.svg": ""
+ },
+ "taches": [
+  {
+   "id": "t1",
+   "consigne": "Le site a au moins 4 pages, dont l'accueil index.html.",
+   "points": 1
+  },
+  {
+   "id": "t2",
+   "consigne": "Les noms de fichiers et de dossiers sont en minuscules, sans espace ni accent.",
+   "points": 1
+  },
+  {
+   "id": "t3",
+   "consigne": "Chaque page a le même menu dans <nav>, avec un lien vers chacune des 4 pages.",
+   "points": 1
+  },
+  {
+   "id": "t4",
+   "consigne": "Chaque page a un seul grand titre <h1>.",
+   "points": 1
+  },
+  {
+   "id": "t5",
+   "consigne": "Toutes les pages sont liées à une feuille de style.",
+   "points": 1
+  },
+  {
+   "id": "t6",
+   "consigne": "Les prix sont dans un tableau, avec des cellules d'en-tête.",
+   "points": 1
+  },
+  {
+   "id": "t7",
+   "consigne": "Le tableau a une ligne pour chacun des trois prix de la demande.",
+   "points": 1
+  },
+  {
+   "id": "t8",
+   "consigne": "Au moins trois conseils sont présentés dans une liste.",
+   "points": 1
+  },
+  {
+   "id": "t9",
+   "consigne": "L'adresse de l'atelier est écrite dans une page.",
+   "points": 1
+  },
+  {
+   "id": "t10",
+   "consigne": "L'image images/velo.svg est affichée, avec un texte alt.",
+   "points": 1
+  },
+  {
+   "id": "t11",
+   "consigne": "Toutes les pages ont la même couleur de fond, choisie dans le CSS (pas du blanc).",
+   "points": 1
+  },
+  {
+   "id": "t12",
+   "consigne": "Les grands titres ont une couleur choisie dans le CSS (pas du noir).",
+   "points": 1
+  },
+  {
+   "id": "t13",
+   "consigne": "Aucune erreur de syntaxe, dans aucune page.",
+   "points": 1
+  }
+ ]
+}

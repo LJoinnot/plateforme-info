@@ -60,3 +60,33 @@
 .bascule-rond { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--texte-doux); }
 .bascule.active { background: var(--succes-fond); border-color: var(--succes); }
 .bascule.active .bascule-rond { background: var(--succes); }
+
+/* Arbre d'un site : organigramme sur grand écran (les pages du 3e niveau en colonne), plan en retrait sur téléphone */
+.arbre-reserve { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem; border: 1px dashed var(--bordure); border-radius: 10px; margin-bottom: .8rem; }
+.arbre-dessin { border: 1px solid var(--bordure); border-radius: 10px; padding: 1rem .8rem; min-height: 6rem; display: grid; gap: .9rem; justify-items: center; align-content: start; }
+.arbre-dessin > *, .arbre-dessin ul, .arbre-dessin li { min-width: 0; }
+.arbre-page, .arbre-place { max-width: 100%; padding: .45rem .7rem; border-radius: 8px; border: 2px solid var(--bordure); background: var(--lecon-fond); color: var(--texte); font: inherit; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; cursor: pointer; }
+.arbre-page.choisie { border-color: var(--lien); box-shadow: 0 0 0 3px var(--lien); }
+.arbre-page.survol, .arbre-place.survol { border-color: var(--succes); }
+.arbre-page:focus-visible, .arbre-place:focus-visible { outline: 3px solid var(--lien); outline-offset: 2px; }
+.arbre-place { background: transparent; border-style: dashed; font-weight: 400; }
+.arbre-dessin ul { list-style: none; margin: 0; padding: 0; }
+.arbre-dessin li { position: relative; margin: 0; }
+.arbre-racine, .arbre-racine ul { --trait: 2px solid var(--texte-doux); }
+.arbre-racine ul > li { padding: .55rem 0 0 1.3rem; }
+.arbre-racine ul > li::before { content: ""; position: absolute; left: .45rem; top: 0; height: 100%; border-left: var(--trait); }
+.arbre-racine ul > li:last-child::before { height: 1.7rem; }
+.arbre-racine ul > li::after { content: ""; position: absolute; left: .45rem; top: 1.7rem; width: .85rem; border-top: var(--trait); }
+.arbre-retirer { margin-top: .7rem; }
+@media (min-width: 760px) {
+  .arbre-racine { display: flex; justify-content: center; gap: 1.5rem; max-width: 100%; }
+  .arbre-racine > li { display: grid; justify-items: center; }
+  .arbre-racine > li > ul { display: flex; justify-content: center; margin-top: 1.1rem; position: relative; max-width: 100%; }
+  .arbre-racine > li > ul::before { content: ""; position: absolute; left: 50%; top: -1.1rem; height: 1.1rem; border-left: var(--trait); }
+  .arbre-racine > li > ul > li { flex: 0 1 auto; padding: 1.1rem .5rem 0; display: grid; align-content: start; } /* la page occupe toute la colonne : le trait de ses sous-pages part d'elle */
+  .arbre-racine > li > ul > li::before, .arbre-racine > li > ul > li:last-child::before { left: 50%; top: 0; height: 1.1rem; }
+  .arbre-racine > li > ul > li::after { left: 0; right: 0; top: 0; width: auto; }
+  .arbre-racine > li > ul > li:first-child::after { left: 50%; }
+  .arbre-racine > li > ul > li:last-child::after { right: 50%; }
+  .arbre-racine > li > ul > li:only-child::after { display: none; }
+}

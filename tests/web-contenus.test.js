@@ -33,6 +33,16 @@ const SOLUTIONS = {
   "web-07-e1": (p) => ({ ...p, "style.css": p["style.css"] + "table, th, td {\n  border: 1px solid gray;\n}\ntable {\n  border-collapse: collapse;\n}\nth, td {\n  padding: 6px;\n}\nth {\n  background-color: lightgray;\n}\n" }),
   "web-09-e2": (p) => ({ ...p, "style.css": p["style.css"] + "body {\n  background-color: #101040;\n}\nh1 {\n  color: #FFCC00;\n}\np {\n  color: #FFFFFF;\n}\n.alerte {\n  color: #FF8080;\n}\n" }),
   "web-10-e2": (p) => ({ "index.html": reparerAccents(p["index.html"]).replace("ISO-8859-1", "UTF-8").replace('href="www', 'href="https://www') }),
+  // Site libre : une page modèle, copiée dans un dossier pages/ (les chemins remontent d'un étage)
+  "web-11-e2": (p) => {
+    const menu = (pre, sous) => `  <nav>\n    <a href="${pre}index.html">Accueil</a>\n    <a href="${sous}chambres.html">Chambres</a>\n    <a href="${sous}balades.html">Balades</a>\n    <a href="${sous}contact.html">Contact</a>\n  </nav>\n`;
+    const sous = (titre, corps) => PAGE(titre, menu("../", "") + `  <h1>${titre}</h1>\n${corps}`, "../css/style.css");
+    return { ...p, "css/style.css": "body {\n  background-color: ivory;\n}\nh1 {\n  color: darkgreen;\n}\n",
+      "index.html": PAGE("Le refuge", menu("", "pages/") + '  <h1>Le refuge</h1>\n  <img src="images/refuge.svg" alt="Le refuge et la montagne">', "css/style.css"),
+      "pages/chambres.html": sous("Chambres", "  <table>\n    <tr><th>Chambre</th><th>Prix</th></tr>\n    <tr><td>Dortoir</td><td>24 €</td></tr>\n    <tr><td>Double</td><td>62 €</td></tr>\n  </table>"),
+      "pages/balades.html": sous("Balades", "  <ul>\n    <li>Le lac</li>\n    <li>Les crêtes</li>\n    <li>La cascade</li>\n  </ul>"),
+      "pages/contact.html": sous("Contact", "  <p>refuge@troislacs.exemple</p>") };
+  },
   "web-07-e2": (p) => ({ ...p, "style.css": p["style.css"] + ".carte {\n  width: 300px;\n  border: 2px solid orange;\n  border-radius: 8px;\n  padding: 10px;\n  margin: 0 0 20px 0;\n}\n#menu {\n  border-bottom: 2px solid navy;\n}\n" }),
 };
 

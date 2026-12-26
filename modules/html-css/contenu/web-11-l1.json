@@ -1,0 +1,83 @@
+{
+ "titre": "De la demande au plan",
+ "sections": [
+  {
+   "titre": "Lire la demande",
+   "html": "<p>Un site répond toujours à une <strong>demande</strong>. Avant de coder, on y cherche quatre choses :</p><table><tr><th>À chercher</th><th>La question</th><th>Exemple</th></tr><tr><td>Le <strong>but</strong></td><td>À quoi sert le site ?</td><td>Attirer de nouveaux membres</td></tr><tr><td>Le <strong>public</strong></td><td>Qui va le lire ?</td><td>Des jeunes de 12 à 15 ans</td></tr><tr><td>Le <strong>contenu</strong></td><td>Que doit-on y trouver ?</td><td>Horaires, prix, photos</td></tr><tr><td>Les <strong>contraintes</strong></td><td>Qu'est-ce qui est imposé ?</td><td>Des couleurs, un nombre de pages, une date</td></tr></table><p class=\"encadre\">Une information manque ? On pose la question à la personne qui demande. On n'invente pas.</p>"
+  },
+  {
+   "titre": "Choisir les pages",
+   "html": "<p>Regroupe les contenus qui vont ensemble : <strong>un sujet = une page</strong>. Donne à chaque page un nom court et clair.</p><ul><li>Horaires et prix se cherchent ensemble : une page « Infos pratiques ».</li><li>Un contenu qui ne sert ni le but ni le public ne va pas dans le site.</li></ul>"
+  },
+  {
+   "titre": "Dessiner l'arbre",
+   "html": "<p>L'<strong>accueil</strong> est tout en haut. Les <strong>rubriques</strong> sont en dessous, puis leurs pages.</p><ul><li>Les rubriques deviennent le <strong>menu</strong>.</li><li>Un étage de plus = un clic de plus. Trois clics au maximum.</li><li>4 à 6 rubriques suffisent : au-delà, on ne s'y retrouve plus.</li></ul>"
+  },
+  {
+   "titre": "Préparer les fichiers",
+   "html": "<p>Chaque page de l'arbre devient un fichier. L'accueil s'appelle toujours <code>index.html</code>.</p><table><tr><th>Page</th><th>Fichier</th></tr><tr><td>Accueil</td><td><code>index.html</code></td></tr><tr><td>Nos balades</td><td><code>pages/balades.html</code></td></tr><tr><td>Mise en forme</td><td><code>css/style.css</code></td></tr><tr><td>Photo</td><td><code>images/refuge.svg</code></td></tr></table><p>Noms en minuscules, sans espace ni accent : <code>nos-balades.html</code>, pas <code>Nos Balades.html</code>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "L'arbre d'un site, étage par étage",
+  "tache": {
+   "id": "demo",
+   "type": "arbre",
+   "pages": [
+    "Accueil",
+    "Balades",
+    "Infos pratiques",
+    "Contact",
+    "Balade du lac",
+    "Balade des crêtes"
+   ]
+  },
+  "etapes": [
+   {
+    "texte": "Un refuge veut un site. Voici les pages trouvées dans sa demande.",
+    "pause": 3000
+   },
+   {
+    "texte": "L'accueil va tout en haut : c'est index.html.",
+    "valeur": [
+     -1,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "pause": 2800
+   },
+   {
+    "texte": "Trois rubriques juste en dessous : elles formeront le menu.",
+    "valeur": [
+     -1,
+     0,
+     0,
+     0,
+     null,
+     null
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Les deux balades vont sous la rubrique Balades.",
+    "valeur": [
+     -1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Chaque page est à deux clics au plus de l'accueil. Le plan est prêt : on peut coder.",
+    "pause": 3600
+   }
+  ]
+ }
+}

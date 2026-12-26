@@ -2,7 +2,8 @@
 //   octet     : des interrupteurs 0/1 sous leurs poids (128, 64, 32…) pour écrire un nombre en binaire ;
 //   couleur   : trois lampes rouge, verte et bleue qui se mélangent (synthèse additive), avec le code hexadécimal ;
 //   recherche : un moteur de recherche simulé (opérateurs et options avancées) sur une petite collection de pages ;
-//   reglages  : une page de paramètres (compte, navigateur) avec des interrupteurs et des listes de choix.
+//   reglages  : une page de paramètres (compte, navigateur) avec des interrupteurs et des listes de choix ;
+//   arbre     : le plan d'un site, dessiné en accrochant chaque page sous une autre.
 // Les noms affichés sont inventés. La correction est faite par moteur/theorie-engine.js.
 import { el } from "../../../noyau/js/outils.js";
 
@@ -144,4 +145,69 @@ export function reglages(t, opts) {
     restaurer: (v) => { if (v && typeof v === "object") lignes.forEach((l) => { if (v[l.o.id] !== undefined) l.ecrire(v[l.o.id]); }); },
     verrouiller: (oui) => lignes.forEach((l) => { l.commande.disabled = oui; }),
   };
+}
+
+// ------------------------------------------------------------------------------------------------- Arbre d'un site
+// Au clic ou au glisser : on choisit une page, puis la page sous laquelle l'accrocher. Une branche se déplace entière.
+export function arbre(t, opts) {
+  let parents = t.pages.map(() => null), choisie = null;
+  const aide = el("p", { className: "petit aide-activite", "aria-live": "polite" });
+  const reserve = el("div", { className: "arbre-reserve", role: "group", "aria-label": "Pages à placer" });
+  const dessin = el("div", { className: "arbre-dessin" });
+  const enfants = (i) => parents.map((p, k) => (p === i ? k : null)).filter((k) => k !== null);
+  const dansBranche = (i, racine) => { for (let p = i, n = 0; p !== null && p >= 0 && n <= t.pages.length; p = parents[p], n++) if (p === racine) return true; return false; };
+  const detacher = (i) => { enfants(i).forEach(detacher); parents[i] = null; };
+  function accrocher(i, parent) {
+    if (api.verrou || i === null) return;
+    choisie = null;
+    if (parent !== null && parent >= 0 && dansBranche(parent, i)) { dessiner(); aide.textContent = "Impossible : une page ne peut pas être sous elle-même."; return; }
+    if (parent === null) detacher(i); else parents[i] = parent;
+    dessiner(); opts.onChange();
+  }
+  function cliquer(i) {
+    if (api.verrou) return;
+    if (choisie !== null && choisie !== i && parents[i] !== null) { accrocher(choisie, i); return; }
+    choisie = choisie === i ? null : i; dessiner();
+  }
+  const deposer = (noeud, parent) => {
+    noeud.addEventListener("dragover", (e) => { if (!api.verrou) { e.preventDefault(); noeud.classList.add("survol"); } });
+    noeud.addEventListener("dragleave", () => noeud.classList.remove("survol"));
+    noeud.addEventListener("drop", (e) => { e.preventDefault(); e.stopPropagation(); noeud.classList.remove("survol"); accrocher(choisie, parent); });
+    return noeud;
+  };
+  function bouton(i) {
+    const b = el("button", { type: "button", className: "arbre-page" + (choisie === i ? " choisie" : ""), draggable: true, "aria-pressed": String(choisie === i), dataset: { page: String(i) } }, t.pages[i]);
+    b.addEventListener("click", () => cliquer(i));
+    b.addEventListener("dragstart", (e) => { if (api.verrou) { e.preventDefault(); return; } choisie = i; e.dataTransfer.setData("text/plain", t.pages[i]); e.dataTransfer.effectAllowed = "move"; });
+    return parents[i] === null ? b : deposer(b, i);
+  }
+  const branche = (i) => { const e = enfants(i); return el("li", {}, bouton(i), e.length ? el("ul", {}, ...e.map(branche)) : null); };
+  function dessiner() {
+    const haut = enfants(-1), libres = t.pages.map((_, i) => i).filter((i) => parents[i] === null);
+    reserve.replaceChildren(...(libres.length ? libres.map(bouton) : [el("span", { className: "petit" }, "Toutes les pages sont placées.")]));
+    const racine = haut.length ? el("ul", { className: "arbre-racine" }, ...haut.map(branche)) : null;
+    const place = el("button", { type: "button", className: "arbre-place" }, haut.length ? "Placer aussi tout en haut" : "Tout en haut de l'arbre");
+    place.addEventListener("click", () => accrocher(choisie, -1));
+    dessin.replaceChildren(...[!haut.length || choisie !== null ? deposer(place, -1) : null, racine].filter(Boolean));
+    retirer.disabled = choisie === null || parents[choisie] === null || !!api.verrou;
+    aide.textContent = choisie === null ? "Clique sur une page, puis sur la page sous laquelle elle va. Tu peux aussi la faire glisser." : `« ${t.pages[choisie]} » est choisie : clique sur la page du dessus${haut.length ? "" : ", ou sur « Tout en haut de l'arbre »"}.`;
+  }
+  const retirer = el("button", { type: "button", className: "bouton secondaire arbre-retirer" }, "Retirer de l'arbre");
+  retirer.addEventListener("click", () => accrocher(choisie, null));
+  const api = {
+    noeud: el("div", { className: "activite-arbre" }, aide, reserve, dessin, retirer),
+    verrou: false,
+    valeur: () => parents.slice(),
+    restaurer: (v) => {
+      if (!Array.isArray(v)) return;
+      const n = t.pages.length;
+      parents = t.pages.map((_, i) => (Number.isInteger(v[i]) && v[i] >= -1 && v[i] < n && v[i] !== i ? v[i] : null));
+      // Une branche qui ne remonte pas jusqu'en haut (boucle, parent retiré) redevient libre
+      parents = parents.map((_, i) => { let p = i, k = 0; while (p !== null && p >= 0 && k++ <= n) p = parents[p]; return p === -1 ? parents[i] : null; });
+      choisie = null; dessiner();
+    },
+    verrouiller: (oui) => { api.verrou = oui; if (oui) choisie = null; dessiner(); },
+  };
+  dessiner();
+  return api;
 }
