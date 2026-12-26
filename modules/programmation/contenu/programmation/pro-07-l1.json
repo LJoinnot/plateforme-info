@@ -1,0 +1,148 @@
+{
+ "titre": "Écrire un logigramme, puis le traduire",
+ "sections": [
+  {
+   "titre": "Du besoin au dessin",
+   "html": "<ol><li><strong>Le besoin</strong>, en une phrase : « Bipo longe le couloir, tourne, puis rejoint le portail » ;</li><li><strong>les actions</strong> : avancer, tourner ;</li><li><strong>ce qui se répète</strong>, et la question qui décide : pas de mur devant ? pas arrivé ? ;</li><li><strong>les flèches</strong>, de Début à Fin ;</li><li><strong>le test</strong>, avec le doigt, sur un cas simple.</li></ol>"
+  },
+  {
+   "titre": "Bien placer les symboles",
+   "html": "<p>Ce qui est <strong>dans</strong> la boucle se répète ; ce qui est <strong>après</strong> ne se fait qu'une fois. Demande-toi pour chaque symbole : combien de fois ?</p>"
+  },
+  {
+   "titre": "Traduire en Python",
+   "html": "<table><tr><th>Dans le logigramme</th><th>En Python</th></tr><tr><td>rectangle « avancer »</td><td><code>avancer()</code></td></tr><tr><td>rectangle « n ← n + 1 »</td><td><code>n = n + 1</code></td></tr><tr><td>parallélogramme « lire n (entier) »</td><td><code>n = int(input())</code></td></tr><tr><td>parallélogramme « dire n »</td><td><code>dire(n)</code></td></tr><tr><td>losange avec flèche qui remonte</td><td><code>while condition:</code> et un retrait</td></tr><tr><td>ET, OU, pas</td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr></table><p>L'année prochaine, tu verras aussi le losange sans flèche qui remonte : « si… sinon ».</p>"
+  },
+  {
+   "titre": "Améliorer",
+   "html": "<p>Un logigramme se modifie facilement : on ajoute un symbole sur une flèche, on change une question. On vérifie ensuite qu'il répond au <strong>nouveau besoin</strong>, et qu'il répond toujours à l'ancien.</p>"
+  }
+ ],
+ "demo": {
+  "type": "logigramme",
+  "titre": "Construire le logigramme de Bipo",
+  "langage": "robot",
+  "monde": {
+   "labo": {
+    "carte": [
+     "#####",
+     "#D..#",
+     "###.#",
+     "###A#",
+     "#####"
+    ],
+    "cap": "est"
+   }
+  },
+  "symboles": [
+   "action",
+   "es",
+   "tantque"
+  ],
+  "banque": [
+   {
+    "id": "av",
+    "texte": "avancer",
+    "py": "avancer()",
+    "genre": "action"
+   },
+   {
+    "id": "dr",
+    "texte": "tourner à droite",
+    "py": "tourner_droite()",
+    "genre": "action"
+   },
+   {
+    "id": "ga",
+    "texte": "tourner à gauche",
+    "py": "tourner_gauche()",
+    "genre": "action"
+   },
+   {
+    "id": "ram",
+    "texte": "ramasser le cristal",
+    "py": "ramasser()",
+    "genre": "action"
+   },
+   {
+    "id": "libre",
+    "texte": "pas de mur devant ?",
+    "py": "not mur_devant()",
+    "genre": "test"
+   },
+   {
+    "id": "pasla",
+    "texte": "pas arrivé ?",
+    "py": "not est_arrive()",
+    "genre": "test"
+   },
+   {
+    "id": "fini",
+    "texte": "dire « Fini »",
+    "py": "dire(\"Fini\")",
+    "genre": "es"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Le besoin : longer le couloir, tourner, rejoindre le portail, dire « Fini ».",
+    "pause": 3800
+   },
+   {
+    "texte": "Bipo avance jusqu'au mur : c'est une répétition. Un losange avec une flèche qui remonte.",
+    "action": "ajouter",
+    "symbole": "tantque",
+    "id": "libre",
+    "pause": 3600
+   },
+   {
+    "texte": "Dans la boucle, une action : avancer.",
+    "action": "ajouter",
+    "chemin": [
+     0,
+     "corps"
+    ],
+    "symbole": "action",
+    "id": "av",
+    "pause": 2800
+   },
+   {
+    "texte": "Après la boucle, une seule fois : tourner à droite.",
+    "action": "ajouter",
+    "symbole": "action",
+    "id": "dr",
+    "pause": 2800
+   },
+   {
+    "texte": "Deuxième boucle : tant qu'il n'est pas arrivé, avancer.",
+    "action": "ajouter",
+    "symbole": "tantque",
+    "id": "pasla",
+    "pause": 2600
+   },
+   {
+    "texte": "Son contenu : avancer.",
+    "action": "ajouter",
+    "chemin": [
+     2,
+     "corps"
+    ],
+    "symbole": "action",
+    "id": "av",
+    "pause": 2600
+   },
+   {
+    "texte": "Dire « Fini » : une sortie, donc un parallélogramme.",
+    "action": "ajouter",
+    "symbole": "es",
+    "id": "fini",
+    "pause": 2800
+   },
+   {
+    "texte": "La traduction en Python s'est écrite toute seule. On teste !",
+    "action": "executer",
+    "pause": 7000
+   }
+  ]
+ }
+}

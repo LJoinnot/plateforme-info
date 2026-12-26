@@ -960,7 +960,7 @@
           var nb = v.symbole === "tout" || !v.symbole ? cl.noeuds : cl.compte[v.symbole] || 0;
           return { ok: v.type === "formes" ? cl.formes === 0 : nb >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || nb <= v.max), message: v.message || "Le logigramme n'a pas la forme attendue.", garde: !!v.garde, detail: "" };
         });
-        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL }, { code: cl.code }, { detail: detail });
+        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL, monde: t.monde }, { code: cl.code }, { detail: detail });
         if (autresL.length && !tableau(vl.resultats).length) { r.message = vl.message || "Le logigramme ne peut pas être exécuté."; r.erreur = vl.erreur || ""; break; }
         resL = resL.concat(tableau(vl.resultats));
         var enfreintL = 0;
@@ -1034,7 +1034,7 @@
         if (enfreintP) bons = bons / 2;
         r.erreur = vp.erreur || "";
         // Mission chronométrée : temps de mission et médaille (bronze, argent, or)
-        if (r.ok && vp.mesure) { r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
+        if (r.ok && vp.mesure) { if (vp.mesure.lignes !== undefined) r.lignes = vp.mesure.lignes; else r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
         if (!r.ok) r.message = !vp.resultats.length ? vp.message : (vp.erreur && !detail ? "Le programme s'arrête sur une erreur. " : "") + (detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vp.resultats.length + " à revoir, dont : " + rates[0]);
         if (!r.ok && detail && vp.erreur && rates[0] && rates[0].indexOf(vp.erreur) < 0) r.message = vp.erreur + " — " + r.message;
         break;

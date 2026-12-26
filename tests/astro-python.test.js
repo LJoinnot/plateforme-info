@@ -114,4 +114,31 @@ t("console interactive : la valeur tapée s'affiche une seule fois, après l'inv
   assert.deepStrictEqual(vus, [["Âge ? ", false], ["12\n", true], ["13\n", false]]);
   assert.deepStrictEqual(m.lignesSortie(), ["Âge ? 12", "13"]);
 });
+// Robot Bipo (planète Programmation des 3e) : labyrinthe vu de dessus, fonctions prédéfinies, vérifications et médailles
+const labo = (carte, plus) => ({ labo: Object.assign({ carte }, plus || {}) });
+t("robot : déplacements, cristal, peinture, capteurs", () => {
+  const m = py('avancer(2)\nramasser()\npeindre("bleu")\ntourner_droite()\nprint(mur_devant(), distance_mur(), nb_cristaux(), couleur_ici())\navancer()\ndire("Bip")\nprint(est_arrive())', labo(["#####", "#D.*#", "###A#", "#####"]));
+  assert.ok(!m.erreur, m.erreur && m.erreur.texte());
+  const l = m.monde.labo;
+  assert.deepStrictEqual([l.x, l.y, l.sac, l.pas], [3, 2, 1, 3]);
+  assert.deepStrictEqual(l.dits.map((d) => d.texte), ["Bip"]);
+  assert.deepStrictEqual(sortie(m), ["False 1 1 bleu", "True"]);
+});
+t("robot : erreurs expliquées (mur, case vide, fonctions absentes hors du labyrinthe)", () => {
+  const c = ["####", "#D.#", "####"];
+  let m = py("avancer()\navancer()", labo(c)); assert.ok(m.erreur && /ligne 2/i.test(m.erreur.texte()) && /mur/.test(m.erreur.texte()));
+  m = py("ramasser()", labo(c)); assert.ok(m.erreur && /cristal/.test(m.erreur.texte()));
+  m = py("while not est_arrive():\n    n = 1", labo(c)); assert.ok(m.erreur && /boucle/.test(m.erreur.texte()));
+  assert.ok(py("avancer()").erreur, "avancer() n'existe que dans un labyrinthe");
+});
+t("robot : vérifications, second labyrinthe et lignes comptées", () => {
+  const tache = { langage: "robot", monde: labo(["#####", "#D.A#", "#####"]), verifs: [{ type: "labo", arrivee: true }, { type: "labo", arrivee: true, scenario: labo(["######", "#D..A#", "######"]) }] };
+  assert.ok(A.verifier(tache, { code: "while not est_arrive():\n    avancer()" }).ok);
+  assert.ok(!A.verifier(tache, { code: "avancer(2)" }).ok, "un nombre fixe ne marche que dans un labyrinthe");
+  assert.strictEqual(A.compterLignes("# un commentaire\n\navancer()\ntourner_droite()"), 2);
+});
+t("robot : pas à pas, le programme s'arrête à chaque instruction", () => {
+  const m = A.executer("n = 2\navancer(n)\nn = n + 1", { mode: "python", scenario: labo(["#####", "#D..#", "#####"]), trace: { pas: true } });
+  assert.ok(!m.erreur && m.termine);
+});
 console.log(n + " tests moteur AstroPython réussis");

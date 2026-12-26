@@ -1,0 +1,123 @@
+{
+ "titre": "Pixel art",
+ "enonce": "<p>Les cadres colorés montrent les cases à peindre.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Peins le drapeau : une case noire, une jaune, une rouge.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Chaque case doit avoir la bonne couleur.",
+     "dessin": true
+    }
+   ],
+   "points": 1,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "#####"
+     ],
+     "cap": "est",
+     "modele": [
+      ".....",
+      ".njr.",
+      "....."
+     ]
+    }
+   },
+   "astuce": "Bipo peint la case où il se trouve : peins d'abord, avance ensuite."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Une guirlande rouge et verte. Trouve le motif et utilise une boucle.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "La guirlande doit alterner rouge et vert.",
+     "dessin": true
+    },
+    {
+     "type": "structure",
+     "message": "Il faut une boucle : pas question de tout recopier.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "##########",
+      "#D.......#",
+      "##########"
+     ],
+     "cap": "est",
+     "modele": [
+      "..........",
+      ".rvrvrvrv.",
+      ".........."
+     ]
+    }
+   },
+   "astuce": "Si Bipo avance une fois de trop, il se cogne : fais le premier motif avant la boucle, ou avance au début du tour."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Défi : peins les quatre côtés du cadre en bleu, avec le moins de lignes possible.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Tout le cadre doit être bleu.",
+     "dessin": true
+    },
+    {
+     "type": "structure",
+     "message": "Il faut une boucle : pas question de tout recopier.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D...#",
+      "#.##.#",
+      "#.##.#",
+      "#....#",
+      "######"
+     ],
+     "cap": "est",
+     "modele": [
+      "......",
+      ".bbbb.",
+      ".b..b.",
+      ".b..b.",
+      ".bbbb.",
+      "......"
+     ]
+    }
+   },
+   "astuce": "Une boucle dans une boucle : 4 côtés de 3 cases.",
+   "medailles": {
+    "or": 5,
+    "argent": 8
+   },
+   "mesure": "lignes"
+  }
+ ]
+}

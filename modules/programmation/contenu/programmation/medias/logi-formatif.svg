@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 676" width="494" height="676" font-family="Segoe UI, Arial, sans-serif">
+<title>Logigramme : n reçoit 3 ; tant que n est plus grand que 0, dire n et enlever 1 ; puis avancer de 4 cases</title><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker></defs><rect width="494" height="676" fill="#f8fafc"/>
+<g id="f1"><rect x="172.0" y="14" width="150" height="44" rx="22" fill="#0f766e" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="42.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">Début</text></g>
+<path d="M247.0 58 L247.0 92" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f2"><rect x="122.0" y="92" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="125.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n ← 3</text></g>
+<path d="M247.0 146 L247.0 180" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f3"><polygon points="247.0,180 392.0,232 247.0,284 102.0,232" fill="#b45309" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="238.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n &gt; 0 ?</text></g>
+<path d="M247.0 284 L247.0 318" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<text x="271.0" y="303.8" font-size="16" fill="#15803d" text-anchor="middle" font-weight="bold">oui</text>
+<g id="f4"><polygon points="132.0,318 382.0,318 362.0,372 112.0,372" fill="#7c3aed" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="351.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">dire n</text></g>
+<path d="M247.0 372 L247.0 406" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f5"><rect x="122.0" y="406" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="439.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n ← n - 1</text></g>
+<path d="M247.0 460 L247.0 494" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<path id="boucle3" d="M247.0 460 L247.0 476 L72.0 476 L72.0 161.0 L244.0 161.0" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<path d="M392.0 232 L422.0 232 L422.0 496 L247.0 496" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+<text x="409.0" y="225.8" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="bold">non</text>
+<path d="M247.0 496 L247.0 530" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f6"><rect x="122.0" y="530" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="563.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">avancer de 4 cases</text></g>
+<path d="M247.0 584 L247.0 618" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f7"><rect x="172.0" y="618" width="150" height="44" rx="22" fill="#0f766e" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="646.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">Fin</text></g>
+</svg>

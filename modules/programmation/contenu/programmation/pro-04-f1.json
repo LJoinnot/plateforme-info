@@ -1,0 +1,72 @@
+{
+ "titre": "Formatif : le calculateur de bord",
+ "enonce": "<p>Les trois familles d'opérateurs.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque calcul à son résultat.",
+   "gauche": [
+    "23 // 4",
+    "23 % 4",
+    "3 ** 2",
+    "10 / 4"
+   ],
+   "droite": [
+    "5",
+    "3",
+    "9",
+    "2.5"
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Si x = 10, que répond Python ?",
+   "categories": [
+    "True",
+    "False"
+   ],
+   "elements": [
+    "x > 10",
+    "x >= 10",
+    "x != 3",
+    "x > 5 and x < 8",
+    "x < 5 or x == 10",
+    "not x == 10"
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne COMPARE deux valeurs ?",
+   "choix": [
+    "score = 20",
+    "score + 20",
+    "score == 20",
+    "score(20)"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "La fusée décolle si le carburant est supérieur à 80 ET si la météo est bonne. Range la réponse dans la variable decollage.",
+   "langage": "robot",
+   "points": 3,
+   "depart": "carburant = int(input(\"Carburant ? \"))\nmeteo_bonne = True\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Des œufs sont rangés par boîtes de 6. Demande le nombre d'œufs, puis affiche le nombre de boîtes PLEINES sur une ligne et les œufs qui restent sur la suivante.",
+   "langage": "robot",
+   "points": 2,
+   "depart": ""
+  }
+ ]
+}

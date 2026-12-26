@@ -25,6 +25,10 @@ function texteMedaille(d, t) {
     const suiteB = d.medaille === "or" ? " Le meilleur prix : bravo, ingénieur !" : d.medaille === "argent" ? ` Pour l'or : ${seuils.or} crédits au plus.` : ` Pour l'argent : ${seuils.argent} crédits au plus.`;
     return `${m.icone} Médaille ${m.nom} : réseau construit pour ${d.cout} crédits.${suiteB}`;
   }
+  if (d.lignes !== undefined) { // défi du code le plus court (robot du labyrinthe)
+    const n = (x) => x + " ligne" + (x > 1 ? "s" : "");
+    return `${m.icone} Médaille ${m.nom} : programme de ${n(d.lignes)}.` + (d.medaille === "or" ? " Impossible de faire beaucoup plus court : bravo !" : d.medaille === "argent" ? ` Pour l'or : ${n(seuils.or)} au plus.` : ` Pour l'argent : ${n(seuils.argent)} au plus.`);
+  }
   const suite = d.medaille === "or" ? " Le meilleur niveau : bravo, pilote !" : d.medaille === "argent" ? ` Pour l'or : moins de ${enSecondes(seuils.or)}.` : ` Pour l'argent : moins de ${enSecondes(seuils.argent)}.`;
   return `${m.icone} Médaille ${m.nom} : mission accomplie en ${enSecondes(d.temps)}.${suite}`;
 }

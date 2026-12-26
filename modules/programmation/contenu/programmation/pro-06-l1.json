@@ -1,0 +1,67 @@
+{
+ "titre": "Répéter un nombre de fois : for",
+ "sections": [
+  {
+   "titre": "Pourquoi répéter ?",
+   "html": "<p>Écrire vingt fois <code>avancer()</code> ? C'est long, et on se trompe en comptant. Une <strong>structure répétitive</strong>, ou <strong>boucle</strong>, dit à la machine : « recommence ».</p>"
+  },
+  {
+   "titre": "La boucle for",
+   "html": "<pre class=\"code-lecon\"><code>for tour in range(4):\n    avancer(2)\n    tourner_droite()\ndire(\"Carré fini\")</code></pre><p>Les deux lignes <strong>en retrait</strong> sont répétées 4 fois. <code>dire</code>, collé à gauche, ne se fait qu'une fois, après la boucle.</p>"
+  },
+  {
+   "titre": "Deux règles de syntaxe",
+   "html": "<ul><li>le <strong>deux-points</strong> <code>:</code> à la fin de la ligne <code>for</code> ;</li><li>le <strong>retrait</strong> de 4 espaces pour tout ce qui est dans la boucle (la touche Tab le fait pour toi).</li></ul>"
+  },
+  {
+   "titre": "La variable qui compte",
+   "html": "<p><code>tour</code> est une variable : elle vaut 0 au premier tour, puis 1, 2, 3. <code>range(4)</code> donne donc 4 valeurs, de 0 à 3.</p><pre class=\"code-lecon\"><code>for tour in range(3):\n    print(tour)      # affiche 0, puis 1, puis 2</code></pre><p>Elle peut servir dans la boucle : <code>avancer(tour + 1)</code> fait des pas de plus en plus longs.</p>"
+  },
+  {
+   "titre": "Trouver le motif",
+   "html": "<p>Avant d'écrire une boucle, cherche le <strong>motif</strong> : le petit morceau qui revient. Un escalier, c'est « avancer, tourner, avancer, tourner » plusieurs fois.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le motif de l'escalier",
+  "langage": "robot",
+  "depart": "for marche in range(3):\n    avancer()\n    tourner_droite()\n    avancer()\n    tourner_gauche()\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "######",
+     "#D.###",
+     "##..##",
+     "###..#",
+     "####A#",
+     "######"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Cinq lignes seulement pour tout l'escalier. Quel est le motif ? Une marche.",
+    "pause": 3000
+   },
+   {
+    "texte": "Premier tour : la variable marche vaut 0. Suis la ligne surlignée.",
+    "pause": 2200,
+    "action": "pas",
+    "valeur": 5
+   },
+   {
+    "texte": "La boucle recommence : marche vaut 1. Bipo refait exactement la même chose.",
+    "pause": 3000,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "On laisse tourner jusqu'au bout.",
+    "pause": 11000,
+    "action": "executer"
+   }
+  ]
+ }
+}

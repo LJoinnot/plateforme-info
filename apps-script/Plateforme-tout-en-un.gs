@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.12";
+var VERSION_API = "2026-12-26.4";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4178,6 +4178,13 @@ var ONGLETS = {
   POO_SOMMATIF: "POO - Sommatif",
   POO_BROUILLONS: "POO - Brouillons",
   POO_CONNEXIONS: "POO - Connexions sommatif",
+  // Programmation séquentielle des 3e (pro-…) : robot Bipo, programmes exécutés par AstroPython.gs.
+  PRO_FORMATIF: "Programmation - Formatif",
+  PRO_PROGRESSION: "Programmation - Progression",
+  PRO_CORRIGES: "Programmation - Corrigés",
+  PRO_SOMMATIF: "Programmation - Sommatif",
+  PRO_BROUILLONS: "Programmation - Brouillons",
+  PRO_CONNEXIONS: "Programmation - Connexions sommatif",
   UNI_FORMATIF: "Unity - Formatif",
   UNI_PROGRESSION: "Unity - Progression",
   UNI_CORRIGES: "Unity - Corrigés",
@@ -4205,7 +4212,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI", "PRO"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -4228,6 +4235,7 @@ var ONGLETS_MODULES = {
   csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
   poo: { formatif: ONGLETS.POO_FORMATIF, progression: ONGLETS.POO_PROGRESSION, corriges: ONGLETS.POO_CORRIGES, sommatif: ONGLETS.POO_SOMMATIF, brouillons: ONGLETS.POO_BROUILLONS, connexions: ONGLETS.POO_CONNEXIONS },
+  pro: { formatif: ONGLETS.PRO_FORMATIF, progression: ONGLETS.PRO_PROGRESSION, corriges: ONGLETS.PRO_CORRIGES, sommatif: ONGLETS.PRO_SOMMATIF, brouillons: ONGLETS.PRO_BROUILLONS, connexions: ONGLETS.PRO_CONNEXIONS },
   uni: { formatif: ONGLETS.UNI_FORMATIF, progression: ONGLETS.UNI_PROGRESSION, corriges: ONGLETS.UNI_CORRIGES, sommatif: ONGLETS.UNI_SOMMATIF, brouillons: ONGLETS.UNI_BROUILLONS, connexions: ONGLETS.UNI_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
@@ -4436,6 +4444,8 @@ ONGLETS_INDEXES[ONGLETS.SEC_PROGRESSION] = "sp";
 ONGLETS_INDEXES[ONGLETS.UNI_PROGRESSION] = "up";
 ONGLETS_INDEXES[ONGLETS.POO_FORMATIF] = "of";
 ONGLETS_INDEXES[ONGLETS.POO_PROGRESSION] = "op";
+ONGLETS_INDEXES[ONGLETS.PRO_FORMATIF] = "gf";
+ONGLETS_INDEXES[ONGLETS.PRO_PROGRESSION] = "gp";
 var INDEX_TTL_S = 600, LECTURE_FRAICHE = false, GENERATION_INDEX = null;
 
 function generationIndex() {
@@ -5704,7 +5714,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", uni: "Unity" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", pro: "Programmation", uni: "Unity" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {
@@ -7459,11 +7469,12 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", csh: "C#", res: "Réseau", uni: "Création de jeux" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", pro: "Programmation", csh: "C#", res: "Réseau", uni: "Création de jeux" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "pro"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
 // blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+// pro (Programmation des 3e) en sort tant que la planète est masquée.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {
@@ -10832,7 +10843,7 @@ function projetPourCellule(projet) {
           var nb = v.symbole === "tout" || !v.symbole ? cl.noeuds : cl.compte[v.symbole] || 0;
           return { ok: v.type === "formes" ? cl.formes === 0 : nb >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || nb <= v.max), message: v.message || "Le logigramme n'a pas la forme attendue.", garde: !!v.garde, detail: "" };
         });
-        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL }, { code: cl.code }, { detail: detail });
+        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL, monde: t.monde }, { code: cl.code }, { detail: detail });
         if (autresL.length && !tableau(vl.resultats).length) { r.message = vl.message || "Le logigramme ne peut pas être exécuté."; r.erreur = vl.erreur || ""; break; }
         resL = resL.concat(tableau(vl.resultats));
         var enfreintL = 0;
@@ -10906,7 +10917,7 @@ function projetPourCellule(projet) {
         if (enfreintP) bons = bons / 2;
         r.erreur = vp.erreur || "";
         // Mission chronométrée : temps de mission et médaille (bronze, argent, or)
-        if (r.ok && vp.mesure) { r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
+        if (r.ok && vp.mesure) { if (vp.mesure.lignes !== undefined) r.lignes = vp.mesure.lignes; else r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
         if (!r.ok) r.message = !vp.resultats.length ? vp.message : (vp.erreur && !detail ? "Le programme s'arrête sur une erreur. " : "") + (detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vp.resultats.length + " à revoir, dont : " + rates[0]);
         if (!r.ok && detail && vp.erreur && rates[0] && rates[0].indexOf(vp.erreur) < 0) r.message = vp.erreur + " — " + r.message;
         break;
@@ -11714,6 +11725,7 @@ function projetPourCellule(projet) {
     this.boutons = { A: false, B: false, logo: false };
     this.rover = scenario.arene ? new Rover(scenario.arene) : null;
     this.drone = scenario.espace ? new Drone(scenario.espace) : null;
+    this.labo = scenario.labo ? new Labo(scenario.labo) : null;
   }
   Monde.prototype.cle = function () { return this.grille.map(function (r) { return r.map(function (x) { return x > 0 ? (x >= 255 ? "9" : String(Math.max(1, Math.round(x / 28.4)))) : "0"; }).join(""); }).join(""); };
   Monde.prototype.noter = function (t) {
@@ -11842,6 +11854,53 @@ function projetPourCellule(projet) {
     if (Math.round(t) % 50 === 0 && this.trace.length < 4000) this.trace.push([Math.round(t), Math.round(this.x), Math.round(this.y), Math.round(this.z), Math.round(this.cap)]);
   };
 
+  // Labyrinthe du robot Bipo (planète Programmation des 3e), en cases.
+  // labo = { carte: ["#####", "#D.*A", …] (# mur, . sol, D départ, * cristal, A arrivée), cap: "est", sol: [lettres déjà peintes], modele: [lettres à peindre] }
+  // Couleurs des cases : une lettre par case (COULEURS_LABO), « . » = rien.
+  var COULEURS_LABO = { rouge: "r", vert: "v", bleu: "b", jaune: "j", orange: "o", violet: "p", blanc: "w", noir: "n" };
+  var CAPS_LABO = ["nord", "est", "sud", "ouest"], DX_LABO = [0, 1, 0, -1], DY_LABO = [-1, 0, 1, 0];
+  var DUREE_CASE = 400, DUREE_VIRAGE = 250, DUREE_GESTE = 300;
+  function Labo(labo) {
+    var self = this;
+    this.labo = labo;
+    this.carte = (labo.carte || ["D"]).map(String);
+    this.h = this.carte.length; this.l = Math.max.apply(null, this.carte.map(function (r) { return r.length; }));
+    this.x = 0; this.y = 0; this.cap = Math.max(0, CAPS_LABO.indexOf(labo.cap || "est"));
+    this.cristaux = {}; this.total = 0; this.arrivee = null;
+    this.carte.forEach(function (r, y) {
+      for (var x = 0; x < r.length; x++) {
+        if (r[x] === "D") { self.x = x; self.y = y; }
+        if (r[x] === "A") self.arrivee = { x: x, y: y };
+        if (r[x] === "*") { self.cristaux[x + "," + y] = true; self.total++; }
+      }
+    });
+    this.peinture = {};
+    (labo.sol || []).forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] !== "." && r[x] !== " ") self.peinture[x + "," + y] = r[x]; });
+    this.depart = { x: this.x, y: this.y, cap: this.cap };
+    this.sac = 0; this.dits = []; this.pas = 0; this.choc = null; this.anim = null; this.geste = null; this.trace = [[this.x, this.y]];
+  }
+  Labo.prototype.mur = function (x, y) { var r = this.carte[y]; return r === undefined || x < 0 || x >= this.l || r[x] === undefined || r[x] === "#"; };
+  Labo.prototype.devant = function (sens) { return { x: this.x + DX_LABO[this.cap] * (sens || 1), y: this.y + DY_LABO[this.cap] * (sens || 1) }; };
+  Labo.prototype.distance = function () { var n = 0; while (!this.mur(this.x + DX_LABO[this.cap] * (n + 1), this.y + DY_LABO[this.cap] * (n + 1))) n++; return n; };
+  Labo.prototype.arrive = function () { return !!this.arrivee && this.arrivee.x === this.x && this.arrivee.y === this.y; };
+  Labo.prototype.couleur = function () { var l = this.peinture[this.x + "," + this.y]; for (var c in COULEURS_LABO) if (COULEURS_LABO[c] === l) return c; return "aucune"; };
+  /** Cases du modèle bien peintes, sur le total ; « deTrop » : cases peintes alors que le modèle n'en veut pas. */
+  Labo.prototype.dessin = function () {
+    var self = this, r = { bonnes: 0, total: 0, deTrop: 0 }, vues = {};
+    (this.labo.modele || []).forEach(function (rang, y) {
+      for (var x = 0; x < rang.length; x++) if (rang[x] !== "." && rang[x] !== " ") { r.total++; vues[x + "," + y] = true; if (self.peinture[x + "," + y] === rang[x]) r.bonnes++; }
+    });
+    for (var k in this.peinture) if (!vues[k]) r.deTrop++;
+    return r;
+  };
+  /** Où est le robot à l'instant t (position et cap intermédiaires pendant un déplacement) : pour l'affichage. */
+  Labo.prototype.positionA = function (t) {
+    var a = this.anim;
+    if (!a || t >= a.t1) return { x: this.x, y: this.y, cap: this.cap * 90, choc: !!this.choc };
+    var f = Math.max(0, (t - a.t0) / (a.t1 - a.t0));
+    return { x: a.de.x + (a.vers.x - a.de.x) * f, y: a.de.y + (a.vers.y - a.de.y) * f, cap: (a.de.cap + (a.vers.cap - a.de.cap) * f) * 90, bouge: true };
+  };
+
   // =====================================================================================================
   // Interpréteur
   // =====================================================================================================
@@ -11863,6 +11922,8 @@ function projetPourCellule(projet) {
     this.prochainEv = 0; this.appels = {}; this.globales = {}; this.ecouteur = options.ecouteur || null;
     this.boutonsTenus = [];
     this.importes = {};
+    this.trace = options.trace || null; // { pas: true } : la fibre rend la main à chaque instruction (ligne en cours, pas à pas)
+    this.delaiPas = 0; this.arretAuPas = false; this.auPas = false;
     this.ast = null;
     try { this.ast = analyser(source); } catch (e) { if (e instanceof ErreurPy) this.erreur = e; else throw e; }
     this.natifs = this.creerNatifs();
@@ -11923,6 +11984,7 @@ function projetPourCellule(projet) {
   Machine.prototype.exec = function* (s, cadre) {
     this.compter(s.ligne);
     this.ligneCourante = s.ligne;
+    if (this.trace) yield new Signal("pas");
     switch (s.k) {
       case "expr": yield* this.ev(s.val, cadre); return null;
       case "assign": {
@@ -11946,6 +12008,7 @@ function projetPourCellule(projet) {
       case "while": {
         var tours = 0;
         for (;;) {
+          if (tours) { this.ligneCourante = s.ligne; if (this.trace) yield new Signal("pas"); }
           var t = yield* this.ev(s.test, cadre);
           if (!vrai(t)) break;
           var r = yield* this.execBloc(s.corps, cadre);
@@ -11960,6 +12023,7 @@ function projetPourCellule(projet) {
         var elements = this.iterable(it, s.ligne);
         var n = 0;
         for (var k = 0; k < elements.longueur(); k++) {
+          if (k && this.trace) { this.ligneCourante = s.ligne; yield new Signal("pas"); }
           yield* this.affecter(s.cible, elements.a(k), cadre);
           var r2 = yield* this.execBloc(s.corps, cadre);
           if (r2 === BREAK) break;
@@ -12611,6 +12675,7 @@ function projetPourCellule(projet) {
       en_vol: natif("en_vol", function (args, kw, ligne) { return exigerDrone(ligne).enVol; }),
     });
 
+    if (monde.labo) this.natifsLabo(N, monde.labo, jouer);
     N.__modules = { random: rnd, math: math, time: temps, basic: basic, input: input, led: led, music: music, radio: radio, rover: rover, drone: drone, microbit: new PyModule("microbit", {}) };
     if (this.mode === "makecode") {
       // Dans l'éditeur de la carte, tout est déjà disponible sans import
@@ -12618,6 +12683,98 @@ function projetPourCellule(projet) {
       N.Math = new PyModule("Math", { random_range: N.randint, floor: math.attrs.floor, sqrt: math.attrs.sqrt, round: N.round, abs: N.abs, max: N.max, min: N.min });
     }
     return N;
+  };
+
+  // --- Robot Bipo (planète Programmation des 3e) : fonctions prédéfinies en français, sans import. Les noms n'existent que si la
+  // mission a un labyrinthe : les autres planètes ne changent pas.
+  var NOTES_LABO = { "do": 262, "ré": 294, re: 294, mi: 330, fa: 349, sol: 392, la: 440, si: 494, do2: 523 };
+  Machine.prototype.natifsLabo = function (N, labo, jouerNote) {
+    var M = this;
+    function nb(args, min, max, exemple, ligne) {
+      if (args.length < min) throw erreur("TypeError", "il manque une valeur entre les parenthèses. Exemple : " + exemple + ".", ligne);
+      if (args.length > max) throw erreur("TypeError", max ? "il y a trop de valeurs entre les parenthèses. Exemple : " + exemple + "." : "cette fonction n'a besoin de rien entre ses parenthèses : écris " + exemple + ".", ligne);
+    }
+    function cases(args, nom, ligne) {
+      nb(args, 0, 1, nom + "(3)", ligne);
+      if (!args.length) return 1;
+      var v = args[0];
+      if (v instanceof PyFloat) throw erreur("TypeError", nom + "() compte des cases entières : " + enTexte(v, "python") + " est un nombre flottant (à virgule). Utilise un entier.", ligne);
+      if (!estEntier(v)) throw erreur("TypeError", nom + "() attend un nombre entier de cases, pas " + decrireType(v) + (typeof v === "string" ? " (enlève les guillemets, ou convertis avec int(…))" : "") + ".", ligne);
+      if (v < 0) throw erreur("ValueError", nom + "() attend un nombre positif. Pour aller dans l'autre sens, utilise " + (nom === "avancer" ? "reculer()" : "avancer()") + ".", ligne);
+      return v;
+    }
+    function* bouger(n, sens, ligne) {
+      for (var i = 0; i < n; i++) {
+        M.compter(ligne);
+        var c = labo.devant(sens);
+        if (labo.mur(c.x, c.y)) { labo.choc = c; throw erreur("Choc", "Bipo se cogne contre un mur" + (n > 1 ? " après " + i + " case" + (i > 1 ? "s" : "") + " sur " + n : "") + ". Le programme s'arrête.", ligne); }
+        labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: c.x, y: c.y, cap: labo.cap }, t0: M.t, t1: M.t + DUREE_CASE };
+        yield new Signal("attente", DUREE_CASE);
+        labo.x = c.x; labo.y = c.y; labo.pas++; labo.anim = null;
+        if (labo.trace.length < 3000) labo.trace.push([c.x, c.y]);
+      }
+      return null;
+    }
+    function* tourner(sens) {
+      labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: labo.x, y: labo.y, cap: labo.cap + sens }, t0: M.t, t1: M.t + DUREE_VIRAGE };
+      yield new Signal("attente", DUREE_VIRAGE);
+      labo.cap = (labo.cap + sens + 4) % 4; labo.anim = null;
+      return null;
+    }
+    var F = {
+      avancer: natifGen("avancer", function* (args, kw, ligne) { return yield* bouger(cases(args, "avancer", ligne), 1, ligne); }),
+      reculer: natifGen("reculer", function* (args, kw, ligne) { return yield* bouger(cases(args, "reculer", ligne), -1, ligne); }),
+      tourner_droite: natifGen("tourner_droite", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_droite()", ligne); return yield* tourner(1); }),
+      tourner_gauche: natifGen("tourner_gauche", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_gauche()", ligne); return yield* tourner(-1); }),
+      ramasser: natifGen("ramasser", function* (args, kw, ligne) {
+        nb(args, 0, 0, "ramasser()", ligne);
+        var k = labo.x + "," + labo.y;
+        if (!labo.cristaux[k]) throw erreur("RuntimeError", "il n'y a pas de cristal sur cette case : Bipo ne peut rien ramasser ici.", ligne);
+        labo.geste = { quoi: "ramasser", t: M.t };
+        delete labo.cristaux[k]; labo.sac++;
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      peindre: natifGen("peindre", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'peindre("bleu")', ligne);
+        var c = args[0];
+        if (typeof c !== "string") throw erreur("TypeError", "peindre() attend le nom d'une couleur, entre guillemets : peindre(\"bleu\").", ligne);
+        if (!Object.prototype.hasOwnProperty.call(COULEURS_LABO, c.toLowerCase())) throw erreur("ValueError", "Bipo ne connaît pas la couleur « " + c + " ». Couleurs possibles : " + Object.keys(COULEURS_LABO).join(", ") + ".", ligne);
+        labo.peinture[labo.x + "," + labo.y] = COULEURS_LABO[c.toLowerCase()]; labo.geste = { quoi: "peindre", t: M.t };
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      dire: natifGen("dire", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'dire("Bonjour")', ligne);
+        if (labo.dits.length >= 500) throw erreur("Limite", "Bipo parle sans s'arrêter (boucle infinie ?).", ligne);
+        labo.dits.push({ t: M.t, texte: enTexte(args[0], "python") });
+        yield new Signal("attente", 2 * DUREE_GESTE);
+        return null;
+      }),
+      attendre: natifGen("attendre", function* (args, kw, ligne) {
+        nb(args, 1, 1, "attendre(2)", ligne);
+        var s = nombreDe(args[0], ligne, "la durée donnée à attendre()");
+        if (s < 0) throw erreur("ValueError", "on ne peut pas attendre un temps négatif.", ligne);
+        yield new Signal("attente", s * 1000);
+        return null;
+      }),
+      jouer: natifGen("jouer", function* (args, kw, ligne) {
+        nb(args, 1, 2, 'jouer("do")', ligne);
+        var f = typeof args[0] === "string" ? NOTES_LABO[args[0].toLowerCase()] : null;
+        if (!f) throw erreur("ValueError", "note inconnue. Notes possibles, entre guillemets : do, ré, mi, fa, sol, la, si, do2.", ligne);
+        var d = args.length > 1 ? nombreDe(args[1], ligne, "la durée de la note") : 0.4;
+        if (d <= 0) throw erreur("ValueError", "la durée d'une note doit être plus grande que 0.", ligne);
+        yield* jouerNote(f, d * 1000);
+        return null;
+      }),
+      mur_devant: natif("mur_devant", function (args, kw, ligne) { nb(args, 0, 0, "mur_devant()", ligne); var c = labo.devant(1); return labo.mur(c.x, c.y); }),
+      cristal_ici: natif("cristal_ici", function (args, kw, ligne) { nb(args, 0, 0, "cristal_ici()", ligne); return !!labo.cristaux[labo.x + "," + labo.y]; }),
+      est_arrive: natif("est_arrive", function (args, kw, ligne) { nb(args, 0, 0, "est_arrive()", ligne); return labo.arrive(); }),
+      couleur_ici: natif("couleur_ici", function (args, kw, ligne) { nb(args, 0, 0, "couleur_ici()", ligne); return labo.couleur(); }),
+      distance_mur: natif("distance_mur", function (args, kw, ligne) { nb(args, 0, 0, "distance_mur()", ligne); return labo.distance(); }),
+      nb_cristaux: natif("nb_cristaux", function (args, kw, ligne) { nb(args, 0, 0, "nb_cristaux()", ligne); return labo.sac; }),
+    };
+    Object.keys(F).forEach(function (k) { N[k] = F[k]; });
   };
   function graine(s) { var h = s >>> 0 || 1; return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000000) / 1000000; }; }
 
@@ -12683,6 +12840,7 @@ function projetPourCellule(projet) {
           if (r.done) { f.fini = true; this.t += cout; continue; }
           var sig = r.value;
           if (sig && sig.type === "attente") f.reveil = this.t + cout + sig.valeur;
+          else if (sig && sig.type === "pas") { f.reveil = this.t + this.delaiPas; if (this.arretAuPas) { this.auPas = true; return; } }
           else if (sig && sig.type === "saisie") { f.saisie = true; this.attenteSaisie = f; return; }
           else f.reveil = this.t + Math.max(cout, 0.05);
           // la fibre a rendu la main : le temps de calcul s'écoule
@@ -12737,8 +12895,16 @@ function projetPourCellule(projet) {
     options = options || {};
     var sc = options.scenario || {};
     var m = new Machine(code, { mode: options.mode, scenario: sc, maxPas: options.maxPas });
-    m.avancer(sc.duree || (options.mode === "python" ? 60000 : 10000));
+    m.avancer(sc.duree || (sc.labo ? 240000 : options.mode === "python" ? 60000 : 10000));
     return m;
+  }
+  /** Le code se lit-il comme du Python pur (console, robot du labyrinthe) plutôt que comme celui de l'éditeur de la carte ? */
+  function modeDe(langage) { return langage === "python" || langage === "robot" || langage === "robot-blocs" ? "python" : "makecode"; }
+  /** Nombre d'instructions d'un programme (une par ligne) : mesure des défis « code le plus court ». Commentaires et lignes vides ne comptent pas. */
+  function compterLignes(ast) {
+    var n = 0;
+    (function bloc(l) { l.forEach(function (s) { n++; if (s.corps) bloc(s.corps); if (s.sinon && s.sinon.length) { if (!(s.sinon.length === 1 && s.sinon[0].k === "if")) n++; bloc(s.sinon); } }); })(ast.corps);
+    return n;
   }
 
   function structure(ast) {
@@ -12782,14 +12948,16 @@ function projetPourCellule(projet) {
 
   /**
    * Vérifie une réponse { code } contre une liste de vérifications.
-   * tache = { langage: "blocs"|"makecode"|"python", verifs: [...] }. Chaque vérif :
+   * tache = { langage: "blocs"|"makecode"|"python"|"robot"|"robot-blocs", verifs: [...] }. Chaque vérif :
    *   { type: "sortie", scenario?: { entrees: [...] }, attendu: ["ligne", …], contient?: true, ignorerCasse?, espaces? }
    *   { type: "affichages", scenario?, attendu: ["3","2","1","HEART"…], debut?: true }   (ce que montre la matrice, dans l'ordre)
    *   { type: "leds", scenario?, t?: ms (sinon fin), allumees: ["x,y", …] , exactes?: true }
-   *   { type: "sons", scenario?, notes: [262, …], min?: n }
+   *   { type: "sons", scenario?, notes: [262, …], min?: n, differentes?: n }
    *   { type: "radio", scenario?, envoye: [valeurs] }
    *   { type: "rover", scenario: { arene… }, zone?: id, avant?: ms, sansCollision?: true, ligneMin?: %, arret?: true, distanceMin? }
    *   { type: "drone", scenario: { espace… }, balises?: [ids], pose?: true, sansCrash?: true, altitudeMin?: cm }
+   *   { type: "labo", scenario?: { labo… } (sinon le labyrinthe de la tâche), arrivee?: true, cristaux?: n | "tous", dessin?: true, dit?: ["…"], pos?: [x, y], pasMax?: n, peintes?: n, couleurs?: n }
+   *   { type: "commentaires", min: n }   (lignes de commentaire écrites par l'élève)
    *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"…, min?: 1, max? }
    *   { type: "fonction", nom: "carre", appels: [{ args: [3], retour: 9 }, …] }
    *   { type: "globale", nom, valeur, scenario? }
@@ -12799,7 +12967,7 @@ function projetPourCellule(projet) {
   function verifier(tache, reponse, opts) {
     opts = opts || {};
     var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
-    var mode = tache.langage === "python" ? "python" : "makecode";
+    var mode = modeDe(tache.langage), labo = tache.monde && tache.monde.labo;
     var resultats = [], cache = {};
     var ast = null, erreurSyntaxe = null;
     try { ast = analyser(code); } catch (e) { if (e instanceof ErreurPy) erreurSyntaxe = e; else throw e; }
@@ -12807,6 +12975,7 @@ function projetPourCellule(projet) {
     if (erreurSyntaxe) return { ok: false, resultats: [], erreur: erreurSyntaxe.texte(), message: "Le programme ne démarre pas. " + erreurSyntaxe.texte() };
     var struct = structure(ast);
     function lancer(sc) {
+      if (labo && !(sc && sc.labo)) sc = Object.assign({}, tache.monde, sc || {}); // robot : par défaut, le labyrinthe affiché
       var k = JSON.stringify(sc || {});
       if (!cache[k]) cache[k] = executer(code, { mode: mode, scenario: sc || {}, maxPas: opts.maxPas || 1500000 });
       return cache[k];
@@ -12817,6 +12986,9 @@ function projetPourCellule(projet) {
         if (v.type === "structure") {
           var n = struct[v.contient] || 0;
           ok = n >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || n <= v.max);
+        } else if (v.type === "commentaires") {
+          var nc = commentaires(code);
+          ok = nc.length >= (v.min || 1);
         } else if (v.type === "fonction") {
           var m0 = lancer(v.scenario);
           var f = m0.globales[v.nom];
@@ -12870,7 +13042,8 @@ function projetPourCellule(projet) {
             }
             case "sons": {
               var fr = m.monde.sons.map(function (s) { return s.f; });
-              ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
+              if (v.differentes) ok = fr.filter(function (f, i) { return fr.indexOf(f) === i; }).length >= v.differentes;
+              else ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
               break;
             }
             case "radio": {
@@ -12878,7 +13051,33 @@ function projetPourCellule(projet) {
               ok = sousSuite(env, (v.envoye || []).map(String)) && (v.groupe === undefined || m.monde.radioEnvois.every(function (e) { return e.groupe === v.groupe; }));
               break;
             }
-            case "globale": ok = egalJson(m.globales[v.nom], v.valeur); break;
+            case "globale": {
+              var vg = m.globales[v.nom];
+              ok = egalJson(vg, v.valeur) && (!v.genre || nomType(vg) === v.genre);
+              if (!ok && opts.detail) detail = vg === undefined ? "la variable « " + v.nom + " » n'existe pas à la fin du programme" : "« " + v.nom + " » vaut " + enTexte(vg, mode, true) + ", c'est " + decrireType(vg);
+              break;
+            }
+            case "labo": {
+              var lb = m.monde.labo;
+              ok = !!lb;
+              if (ok && !m.termine) { ok = false; detail = "le programme ne s'arrête jamais : boucle infinie"; break; }
+              if (ok && v.arrivee && !lb.arrive()) { ok = false; detail = "Bipo n'est pas sur la case d'arrivée à la fin"; }
+              if (ok && v.cristaux !== undefined) { var voulus = v.cristaux === "tous" ? lb.total : v.cristaux; if (lb.sac !== voulus) { ok = false; detail = "Bipo a ramassé " + lb.sac + (lb.sac > 1 ? " cristaux" : " cristal") + " sur " + voulus; } }
+              if (ok && v.dessin) { var ds = lb.dessin(); if (ds.bonnes < ds.total || ds.deTrop) { ok = false; detail = ds.bonnes < ds.total ? ds.bonnes + " case" + (ds.bonnes > 1 ? "s" : "") + " sur " + ds.total + " de la bonne couleur" : ds.deTrop + " case" + (ds.deTrop > 1 ? "s peintes" : " peinte") + " en trop"; } }
+              if (ok && v.dit) {
+                var paroles = lb.dits.map(function (d) { return normLigne(d.texte, { espaces: true, casse: v.ignorerCasse }); }), dv = v.dit.map(function (d) { return normLigne(d, { espaces: true, casse: v.ignorerCasse }); });
+                ok = v.exact ? paroles.length === dv.length && dv.every(function (d, i) { return paroles[i] === d; }) : sousSuite(paroles, dv);
+                if (!ok && opts.detail) detail = paroles.length ? "Bipo a dit : " + paroles.slice(-4).join(" / ") : "Bipo n'a rien dit";
+              }
+              if (ok && v.pos && (lb.x !== v.pos[0] || lb.y !== v.pos[1])) { ok = false; detail = "Bipo ne s'arrête pas sur la bonne case"; }
+              if (ok && (v.peintes || v.couleurs)) { // création libre : assez de cases, assez de couleurs
+                var encres = {}, nbc = Object.keys(lb.peinture).map(function (k) { encres[lb.peinture[k]] = 1; }).length, nbe = Object.keys(encres).length;
+                ok = nbc >= (v.peintes || 0) && nbe >= (v.couleurs || 0);
+                if (!ok) detail = nbc + " case" + (nbc > 1 ? "s peintes" : " peinte") + ", " + nbe + " couleur" + (nbe > 1 ? "s" : "");
+              }
+              if (ok && v.pasMax !== undefined && lb.pas > v.pasMax) { ok = false; detail = "Bipo a parcouru " + lb.pas + " cases, il en faut " + v.pasMax + " au plus"; }
+              break;
+            }
             case "rover": {
               var r = m.monde.rover;
               ok = !!r;
@@ -12911,8 +13110,17 @@ function projetPourCellule(projet) {
       resultats.push({ ok: ok, message: v.message || "Une vérification n'est pas réussie.", detail: detail, garde: !!v.garde });
     });
     var rates = resultats.filter(function (r) { return !r.ok; });
+    if (rates.length && opts.detail && (tache.langage === "robot" || tache.langage === "robot-blocs")) {
+      var pg = pieges(ast)[0];
+      if (pg) rates[0].detail = "Ligne " + pg.ligne + " : " + pg.message;
+    }
     var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
     var bilan = { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+    // Défi du code le plus court (tache.mesure = "lignes", medailles en nombre d'instructions)
+    if (bilan.ok && tache.medailles && tache.mesure === "lignes") {
+      var nl = compterLignes(ast);
+      bilan.mesure = { lignes: nl, medaille: medailleDe(tache.medailles, nl) };
+    } else
     // Mission chronométrée (tache.medailles = { or: ms, argent: ms }) : temps de la mission dans le monde visible de la tâche
     if (bilan.ok && tache.medailles && tache.monde) {
       var tps = tempsMission(lancer(tache.monde));
@@ -12938,6 +13146,38 @@ function projetPourCellule(projet) {
       return t;
     }
     return null;
+  }
+  // Fonctions du robot : écrites sans parenthèses, elles ne font rien (et « while mur_devant: » serait toujours vrai). Python ne dit rien, nous si.
+  var FONCTIONS_LABO = ["avancer", "reculer", "tourner_droite", "tourner_gauche", "ramasser", "peindre", "dire", "attendre", "jouer", "mur_devant", "cristal_ici", "est_arrive", "couleur_ici", "distance_mur", "nb_cristaux"];
+  /** Pièges que Python accepte sans rien dire : fonction du robot sans parenthèses, « == » utilisé pour ranger une valeur. */
+  function pieges(ast) {
+    var l = [], ecrits = {};
+    function voir(e, ligne) {
+      if (!e || typeof e !== "object") return;
+      if (estTableau(e)) { e.forEach(function (x) { voir(x, ligne); }); return; }
+      var li = e.ligne || ligne;
+      if (e.k === "assign") e.cibles.forEach(function (c) { if (c.k === "nom") ecrits[c.nom] = true; });
+      if (e.k === "expr" && e.val.k === "compare" && e.val.ops[0] === "==") l.push({ ligne: li, message: "« == » compare deux valeurs. Pour ranger une valeur dans une variable, écris un seul « = »." });
+      if (e.k === "nom") { if (FONCTIONS_LABO.indexOf(e.nom) >= 0 && !ecrits[e.nom]) l.push({ ligne: li, message: "« " + e.nom + " » est écrit sans parenthèses : la fonction n'est pas appelée. Écris " + e.nom + "()." }); return; }
+      Object.keys(e).forEach(function (k) {
+        if (k === "ligne" || k === "cibles" || (k === "f" && e.k === "appel" && e.f.k === "nom")) return;
+        if (e[k] && typeof e[k] === "object") voir(e[k], li);
+      });
+    }
+    voir(ast.corps, 0);
+    return l;
+  }
+  /** Textes des commentaires d'un programme (# …) écrits avec au moins trois lettres, hors chaînes de caractères. */
+  function commentaires(code) {
+    var l = [];
+    String(code).split("\n").forEach(function (r) {
+      var q = null;
+      for (var i = 0; i < r.length; i++) {
+        var c = r[i];
+        if (q) { if (c === "\\") i++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === "#") { var x = r.slice(i + 1).trim(); if (/[A-Za-zÀ-ÿ]{3}/.test(x)) l.push(x); break; }
+      }
+    });
+    return l;
   }
   function medailleDe(seuils, temps) { return temps <= seuils.or ? "or" : temps <= seuils.argent ? "argent" : "bronze"; }
   function sousSuite(vus, attendus) { var i = 0; for (var k = 0; k < vus.length && i < attendus.length; k++) if (vus[k] === attendus[i]) i++; return i === attendus.length; }
@@ -12968,6 +13208,12 @@ function projetPourCellule(projet) {
     verifier: verifier,
     tempsMission: tempsMission,
     medailleDe: medailleDe,
+    modeDe: modeDe,
+    compterLignes: function (code) { return compterLignes(analyser(code)); },
+    commentaires: commentaires,
+    pieges: function (code) { try { return pieges(analyser(code)); } catch (e) { if (e instanceof ErreurPy) return []; throw e; } },
+    typeDe: nomType,
+    COULEURS_LABO: COULEURS_LABO,
     structure: function (code) { return structure(analyser(code)); },
     enTexte: enTexte,
     ICONES: ICONES, FLECHES: FLECHES, POLICE: POLICE, NOTES: NOTES,
@@ -49010,6 +49256,4335 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "pro-01-e1": {
+  "titre": "Les premiers pas de Bipo",
+  "module": "pro-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un ordre que la machine répète sans fin",
+     "Une suite d'ordres exécutés un par un, dans l'ordre",
+     "Une question posée à la machine",
+     "Le nom du robot"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D.*.#",
+       "####.#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "avancer de 1 case",
+     "avancer de 2 cases",
+     "ramasser le cristal",
+     "tourner à droite"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-01-e2": {
+  "titre": "Des trajets plus malins",
+  "module": "pro-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*###",
+       "###.###",
+       "###*.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Bipo doit monter : vers quel côté doit-il tourner ?",
+      "contient": "appel:tourner_droite",
+      "min": 0,
+      "max": 0
+     }
+    ],
+    "points": 2,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "inputs": {
+         "CORPS": {
+          "block": {
+           "type": "rb_avancer_n",
+           "inputs": {
+            "N": {
+             "shadow": {
+              "type": "math_number",
+              "fields": {
+               "NUM": 2
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "rb_tourner",
+             "fields": {
+              "SENS": "droite"
+             },
+             "next": {
+              "block": {
+               "type": "rb_avancer_n",
+               "inputs": {
+                "N": {
+                 "shadow": {
+                  "type": "math_number",
+                  "fields": {
+                   "NUM": 2
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "###A#",
+       "###.#",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Précis : une machine peut l'exécuter",
+     "Trop vague pour une machine"
+    ],
+    "elements": [
+     "Avance de 3 cases",
+     "Va un peu par là",
+     "Tourne à droite d'un quart de tour",
+     "Dépêche-toi",
+     "Attends 2 secondes",
+     "Range ça comme il faut"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "##.###",
+       "##*###",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   }
+  ]
+ },
+ "pro-02-e1": {
+  "titre": "Mes premières lignes de Python",
+  "module": "pro-02",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "avancer de 5 cases",
+     "tourner à gauche",
+     "dire « Oui »",
+     "ramasser le cristal"
+    ],
+    "droite": [
+     "avancer(5)",
+     "tourner_gauche()",
+     "dire(\"Oui\")",
+     "ramasser()"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(2)\ntourner_droite()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..##",
+       "###.##",
+       "###.A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#####A#",
+       "#####.#",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Syntaxe correcte",
+     "Erreur de syntaxe ou de nom"
+    ],
+    "elements": [
+     "avancer(3)",
+     "Avancer(3)",
+     "tourner_droite()",
+     "tourner droite()",
+     "dire(\"Bip\")",
+     "dire(\"Bip)",
+     "ramasser("
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit dire exactement : Mission accomplie",
+      "dit": [
+       "Mission accomplie"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-02-e2": {
+  "titre": "Chasse aux fautes et commentaires",
+  "module": "pro-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(3\nRamasser()\ntourner-droite()\navancer()\ntourner_gauche()\navencer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D..*##",
+       "####.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "le nom « avence » n'est pas défini",
+     "Bipo se cogne contre un mur",
+     "il manque une parenthèse fermante",
+     "un texte n'est pas fermé"
+    ],
+    "droite": [
+     "Le nom de la fonction est mal écrit",
+     "Le trajet est faux, mais la syntaxe est bonne",
+     "Un ( n'est pas refermé",
+     "Il manque un guillemet"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "commentaires",
+      "message": "Il faut au moins 3 commentaires qui commencent par # et qui disent quelque chose.",
+      "min": 3
+     },
+     {
+      "type": "labo",
+      "message": "Le trajet ne doit pas changer.",
+      "arrivee": true,
+      "cristaux": "tous",
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(2)\nramasser()\n\ntourner_droite()\navancer(2)\nramasser()\n\ntourner_gauche()\navancer(2)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*###",
+       "###.###",
+       "###*.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "# On contourne le mur par le bas",
+     "# avancer de 2",
+     "# ligne 4",
+     "# ########"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Syntaxe : sinon, erreur",
+     "Convention : sinon, c'est moins lisible"
+    ],
+    "elements": [
+     "Fermer les parenthèses",
+     "Mettre un texte entre guillemets",
+     "Séparer les parties par une ligne vide",
+     "Écrire les noms en minuscules avec _",
+     "Un commentaire en début de partie",
+     "Écrire le nom exact de la fonction"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-03-e1": {
+  "titre": "Créer et changer des variables",
+  "module": "pro-03",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "entier (int)",
+     "flottant (float)",
+     "booléen (bool)",
+     "texte (str)"
+    ],
+    "elements": [
+     "42",
+     "3.14",
+     "True",
+     "\"42\"",
+     "-7",
+     "0.5",
+     "False",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "La variable nom doit contenir le texte Bipo.",
+      "nom": "nom",
+      "valeur": "Bipo",
+      "genre": "str"
+     },
+     {
+      "type": "globale",
+      "message": "La variable age doit contenir l'entier 3.",
+      "nom": "age",
+      "valeur": 3,
+      "genre": "int"
+     },
+     {
+      "type": "globale",
+      "message": "La variable poids doit contenir le flottant 1.5.",
+      "nom": "poids",
+      "valeur": {
+       "float": 1.5
+      },
+      "genre": "float"
+     },
+     {
+      "type": "globale",
+      "message": "La variable en_marche doit contenir le booléen True.",
+      "nom": "en_marche",
+      "valeur": true,
+      "genre": "bool"
+     }
+    ],
+    "points": 4,
+    "depart": "# Fiche d'identité de Bipo\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 7,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>cristaux = 5\ncristaux = cristaux + 4\ncristaux = cristaux - 2</code></pre>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Déclare une variable et utilise-la dans avancer(…).",
+      "contient": "e:nom",
+      "min": 3
+     },
+     {
+      "type": "globale",
+      "message": "Appelle ta variable pas, avec la bonne valeur.",
+      "nom": "pas",
+      "valeur": 2,
+      "genre": "int",
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "pas = 1\navancer(pas)\ntourner_droite()\navancer(pas + 1)\ntourner_droite()\navancer(pas)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###.#",
+       "#A..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "nb tours",
+     "2tours",
+     "nb-tours",
+     "nb_tours"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "pro-03-e2": {
+  "titre": "Dialoguer avec le programme",
+  "module": "pro-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec Lina, il faut afficher : Bonjour Lina",
+      "attendu": [
+       "Bonjour Lina"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec Noé, il faut afficher : Bonjour Noé",
+      "attendu": [
+       "Bonjour Noé"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noé"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 14 ans, il faut afficher 15.",
+      "attendu": [
+       "15"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, il faut afficher 12.",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "age = input(\"Ton âge ? \")\nprint(age + 1)\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Un nombre d'élèves",
+     "Une taille en mètres",
+     "Un prénom"
+    ],
+    "droite": [
+     "int(input(…))",
+     "float(input(…))",
+     "input(…)"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Si on tape 3, Bipo doit avancer de 3 cases.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Si on tape 5, Bipo doit avancer de 5 cases.",
+      "pos": [
+       6,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-04-e1": {
+  "titre": "Calculer avec Python",
+  "module": "pro-04",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "17 // 5",
+     "17 % 5",
+     "17 / 5",
+     "5 ** 2",
+     "2 + 3 * 4"
+    ],
+    "droite": [
+     "3",
+     "2",
+     "3.4",
+     "25",
+     "14"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "parts doit contenir la division ENTIÈRE de cristaux par 4.",
+      "nom": "parts",
+      "valeur": 6,
+      "genre": "int"
+     },
+     {
+      "type": "globale",
+      "message": "reste doit contenir le reste de la division de cristaux par 4.",
+      "nom": "reste",
+      "valeur": 2,
+      "genre": "int"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise l'opérateur de division entière.",
+      "contient": "op://",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Utilise l'opérateur qui donne le reste.",
+      "contient": "op:%",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "cristaux = 26\namis = 4\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Pour 4 et 2.5, il faut afficher 10.0",
+      "attendu": [
+       "10.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "2.5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 3 et 1.5, il faut afficher 4.5",
+      "attendu": [
+       "4.5"
+      ],
+      "scenario": {
+       "entrees": [
+        "3",
+        "1.5"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 17,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "restante doit valoir l'énergie de départ moins 3 par case.",
+      "nom": "restante",
+      "valeur": 38,
+      "genre": "int"
+     },
+     {
+      "type": "structure",
+      "message": "Fais calculer la dépense par Python, avec une multiplication.",
+      "contient": "op:*",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "energie = 50\ncases = 4\nrestante = 0\n"
+   }
+  ]
+ },
+ "pro-04-e2": {
+  "titre": "Vrai ou faux ?",
+  "module": "pro-04",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "True",
+     "False"
+    ],
+    "elements": [
+     "a < b",
+     "a == b",
+     "a != b",
+     "a >= 5",
+     "b <= 7",
+     "a + 3 == b"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "mathématique",
+     "de comparaison",
+     "logique"
+    ],
+    "elements": [
+     "%",
+     "==",
+     "and",
+     "//",
+     ">=",
+     "not",
+     "**",
+     "or",
+     "!="
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "c3",
+    "type": "classer",
+    "categories": [
+     "True",
+     "False"
+    ],
+    "elements": [
+     "pluie and froid",
+     "pluie or froid",
+     "not froid",
+     "not pluie",
+     "pluie and not froid"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "À 13 ans et 1.55 m, accepte doit valoir True.",
+      "nom": "accepte",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "13",
+        "1.55"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "À 13 ans et 1.30 m, accepte doit valoir False.",
+      "nom": "accepte",
+      "valeur": false,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "13",
+        "1.30"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "À 12 ans et 1.40 m (les limites), accepte doit valoir True.",
+      "nom": "accepte",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "12",
+        "1.40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Relie les deux conditions avec l'opérateur logique qui convient.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "age = int(input(\"Âge ? \"))\ntaille = float(input(\"Taille ? \"))\naccepte = False\nprint(accepte)\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "Pour samedi, weekend doit valoir True.",
+      "nom": "weekend",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "samedi"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "Pour dimanche, weekend doit valoir True.",
+      "nom": "weekend",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "dimanche"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "Pour lundi, weekend doit valoir False.",
+      "nom": "weekend",
+      "valeur": false,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "lundi"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "jour = input(\"Quel jour ? \")\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "mur_devant() == True",
+     "not mur_devant()",
+     "mur_devant() and True",
+     "mur_devant()"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "pro-05-e1": {
+  "titre": "Les symboles du logigramme",
+  "module": "pro-05",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Ovale",
+     "Rectangle",
+     "Parallélogramme",
+     "Losange"
+    ],
+    "droite": [
+     "Début ou fin",
+     "Action ou calcul",
+     "Entrée ou sortie",
+     "Test : oui ou non"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Rectangle",
+     "Parallélogramme",
+     "Losange"
+    ],
+    "elements": [
+     "tourner à gauche",
+     "afficher le score",
+     "score > 10 ?",
+     "vies ← vies - 1",
+     "lire l'âge",
+     "arrivé ?",
+     "dire « Bravo »"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/logi-bouilloire.svg",
+    "zones": [
+     {
+      "x": 50,
+      "y": 4.7
+     },
+     {
+      "x": 50,
+      "y": 15.6
+     },
+     {
+      "x": 50,
+      "y": 30.4
+     },
+     {
+      "x": 50,
+      "y": 45.2
+     },
+     {
+      "x": 50,
+      "y": 56.7
+     },
+     {
+      "x": 50,
+      "y": 72.9
+     },
+     {
+      "x": 50,
+      "y": 84.4
+     },
+     {
+      "x": 50,
+      "y": 95.3
+     }
+    ],
+    "etiquettes": [
+     "Température < 100 ET couvercle fermé ?",
+     "Couper le courant",
+     "Début",
+     "Chauffer l'eau",
+     "Jouer un bip",
+     "Lire la température",
+     "Relire la température",
+     "Fin"
+    ],
+    "solution": [
+     2,
+     5,
+     0,
+     3,
+     6,
+     1,
+     4,
+     7
+    ],
+    "points": 4
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-notes.svg' alt='n reçoit 0. Tant que n est plus petit que 5 : jouer une note, puis n reçoit n + 1. Sinon : fin.'></p>"
+   }
+  ]
+ },
+ "pro-05-e2": {
+  "titre": "Suivre et traduire",
+  "module": "pro-05",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 64,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-double.svg' alt='n reçoit 1. Tant que n est plus petit que 20, n est multiplié par 2. Puis on affiche n.'></p>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il avance",
+     "Il tourne à droite",
+     "Il recommence au début",
+     "Il ramasse le cristal"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit s'arrêter sur le cristal et le ramasser.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit s'arrêter sur le cristal et le ramasser.",
+      "cristaux": "tous",
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D...*.#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La flèche qui remonte se traduit par un bloc « tant que ».",
+      "contient": "while",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Le losange contient un ET.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot",
+     "r_capteurs",
+     "r_repeter",
+     "r_logique"
+    ],
+    "voirPython": false,
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D.*..#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D...*.#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Test : pas de mur ? Non",
+     "Test : pas de mur ? Oui",
+     "Il dit « Fini »",
+     "Il avance : reste 1 case libre",
+     "Il tourne à droite",
+     "Test : encore oui, il avance"
+    ],
+    "ordre": [
+     1,
+     3,
+     5,
+     0,
+     4,
+     2
+    ],
+    "points": 3,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-couloir.svg' alt='Tant qu’il n’y a pas de mur devant, avancer. Ensuite, tourner à droite et dire Fini.'></p>"
+   }
+  ]
+ },
+ "pro-06-e1": {
+  "titre": "La boucle for",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise le bloc « répéter … fois ».",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.*#",
+       "#.#.#",
+       "#*.*#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot",
+     "r_repeter"
+    ],
+    "voirPython": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "for marche in range(1):\n    avancer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D.###",
+       "##..##",
+       "###..#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 9,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for tour in range(3):\n    avancer(tour + 2)</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 1, 2, 3, 4, 5, 6.",
+      "attendu": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.#####",
+       "##..####",
+       "###..###",
+       "####..##",
+       "#####..#",
+       "######A#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    },
+    "medailles": {
+     "or": 5,
+     "argent": 7
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-06-e2": {
+  "titre": "La boucle while",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#########",
+         "#D.....A#",
+         "#########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle while avec un capteur.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir court",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir long",
+      "labo": {
+       "carte": [
+        "#########",
+        "#D.....A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "for",
+     "while"
+    ],
+    "elements": [
+     "Avancer jusqu'au mur",
+     "Dire « Bip » 10 fois",
+     "Attendre que la température baisse",
+     "Dessiner les 4 côtés d'un carré",
+     "Recommencer tant que le code est faux",
+     "Distribuer 5 cartes"
+    ],
+    "solution": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire 3, 2, 1, puis Partez.",
+      "dit": [
+       "3",
+       "2",
+       "1",
+       "Partez"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "n = 3\nwhile n > 0:\n    dire(n)\ndire(\"Partez\")\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Quand sa condition devient fausse",
+     "Quand sa condition devient vraie",
+     "Après 10 tours",
+     "Quand on arrive à la dernière ligne du fichier"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#######",
+         "#D...##",
+         "####.##",
+         "####A##",
+         "#######",
+         "#######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..##",
+       "###.##",
+       "###.##",
+       "###A##",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..##",
+        "###.##",
+        "###.##",
+        "###A##",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D...##",
+        "####.##",
+        "####A##",
+        "#######",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "medailles": {
+     "or": 4,
+     "argent": 5
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-06-e3": {
+  "titre": "Des conditions plus fines",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit s'arrêter sur le cristal.",
+      "pos": [
+       3,
+       1
+      ],
+      "cristaux": 0,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#######",
+         "#D.*..#",
+         "#######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : il n'y a pas de cristal, Bipo doit s'arrêter devant le mur.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux conditions reliées par un opérateur logique.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D.*..#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Les cases avant la verte doivent être bleues, et seulement elles.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Les cases avant la verte doivent être bleues, et seulement elles.",
+      "dessin": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est",
+        "modele": [
+         "........",
+         ".bbbbv..",
+         "........"
+        ],
+        "sol": [
+         "........",
+         ".....v..",
+         "........"
+        ]
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre de cases change d'un couloir à l'autre : utilise while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#######"
+      ],
+      "cap": "est",
+      "modele": [
+       ".......",
+       ".bbbv..",
+       "......."
+      ],
+      "sol": [
+       ".......",
+       "....v..",
+       "......."
+      ]
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D....#",
+        "#######"
+       ],
+       "cap": "est",
+       "modele": [
+        ".......",
+        ".bbbv..",
+        "......."
+       ],
+       "sol": [
+        ".......",
+        "....v..",
+        "......."
+       ]
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".bbbbv..",
+        "........"
+       ],
+       "sol": [
+        "........",
+        ".....v..",
+        "........"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Issue en bas : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Issue à gauche : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#A..D#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Une boucle pour tourner, une boucle pour avancer.",
+      "contient": "while",
+      "min": 2
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "#.#",
+       "#.#",
+       "#A#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Issue en bas",
+      "labo": {
+       "carte": [
+        "###",
+        "#D#",
+        "#.#",
+        "#.#",
+        "#A#",
+        "###"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Issue à gauche",
+      "labo": {
+       "carte": [
+        "######",
+        "#A..D#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "not mur_devant()",
+     "cristal_ici() and est_arrive()",
+     "mur_devant() or cristal_ici()",
+     "nb_cristaux() < 3"
+    ],
+    "droite": [
+     "La voie est libre",
+     "Il y a un cristal sur le portail",
+     "Un mur, un cristal, ou les deux",
+     "Le sac contient moins de 3 cristaux"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-07-e1": {
+  "titre": "Construire un logigramme",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit aller jusqu'au bout du couloir.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit aller jusqu'au bout du couloir.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit dire Fini.",
+      "dit": [
+       "Fini"
+      ],
+      "exact": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit dire Fini.",
+      "dit": [
+       "Fini"
+      ],
+      "exact": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie."
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      },
+      {
+       "k": "es",
+       "v": "fini"
+      }
+     ]
+    },
+    "points": 5,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir court",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir long",
+      "labo": {
+       "carte": [
+        "########",
+        "#D....A#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "n0",
+      "texte": "n ← 0",
+      "py": "n = 0",
+      "genre": "action"
+     },
+     {
+      "id": "n1",
+      "texte": "n ← n + 1",
+      "py": "n = n + 1",
+      "genre": "action"
+     },
+     {
+      "id": "t3",
+      "texte": "n < 3 ?",
+      "py": "n < 3",
+      "genre": "test"
+     },
+     {
+      "id": "t4",
+      "texte": "n < 4 ?",
+      "py": "n < 4",
+      "genre": "test"
+     },
+     {
+      "id": "av2",
+      "texte": "avancer de 2 cases",
+      "py": "avancer(2)",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "bip",
+      "texte": "jouer la note do",
+      "py": "jouer(\"do\")",
+      "genre": "es"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle.",
+      "contient": "while",
+      "min": 1
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie."
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t3",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "action",
+         "v": "ram"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 3,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.*#",
+       "#.#.#",
+       "#*.*#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "l3",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     },
+     {
+      "id": "et",
+      "texte": "pas de mur ET pas arrivé ?",
+      "py": "not mur_devant() and not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "ou",
+      "texte": "pas de mur OU pas arrivé ?",
+      "py": "not mur_devant() or not est_arrive()",
+      "genre": "test"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : le portail est au milieu, Bipo doit s'arrêter dessus.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : pas de portail, Bipo doit s'arrêter devant le mur sans se cogner.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "et",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.A..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-07-e2": {
+  "titre": "Du logigramme au Python",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "n ← 0",
+     "n < 4 ? avec flèche qui remonte",
+     "dire n",
+     "lire n (entier)"
+    ],
+    "droite": [
+     "n = 0",
+     "while n < 4:",
+     "dire(n)",
+     "n = int(input())"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire « Tour complet » une seule fois, à la fin.",
+      "dit": [
+       "Tour complet"
+      ],
+      "exact": true
+     },
+     {
+      "type": "sons",
+      "message": "Il faut jouer la note do 4 fois.",
+      "notes": [
+       262,
+       262,
+       262,
+       262
+      ]
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit revenir à son point de départ après 8 cases.",
+      "pos": [
+       1,
+       1
+      ],
+      "pasMax": 8
+     },
+     {
+      "type": "structure",
+      "message": "La flèche qui remonte se traduit par while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "n = 0\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#.#.#",
+       "#...#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire1.svg' alt='n reçoit 0. Tant que n est plus petit que 4 : avancer de 2 cases, jouer la note do, tourner à droite, n reçoit n + 1. Ensuite, dire Tour complet.'></p>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Avec 9 vies, Bipo doit atteindre le portail et dire 5.",
+      "arrivee": true,
+      "dit": [
+       "5"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Avec 2 vies, Bipo doit s'arrêter en route et dire 0.",
+      "pos": [
+       3,
+       1
+      ],
+      "dit": [
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le losange contient un ET.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D...A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire2.svg' alt='Lire vies, un entier. Tant que vies est plus grand que 0 ET que Bipo n’est pas arrivé : avancer, puis vies reçoit vies moins 1. Ensuite, dire vies.'></p>"
+   }
+  ]
+ },
+ "pro-07-e3": {
+  "titre": "Améliorer un logigramme",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "####.#",
+         "####.#",
+         "####A#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      },
+      {
+       "k": "action",
+       "v": "dr"
+      },
+      {
+       "k": "tantque",
+       "v": "pasla",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "depart": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "#####",
+        "#D..#",
+        "###.#",
+        "###A#",
+        "#####"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "n0",
+      "texte": "n ← 0",
+      "py": "n = 0",
+      "genre": "action"
+     },
+     {
+      "id": "n1",
+      "texte": "n ← n + 1",
+      "py": "n = n + 1",
+      "genre": "action"
+     },
+     {
+      "id": "t3",
+      "texte": "n < 3 ?",
+      "py": "n < 3",
+      "genre": "test"
+     },
+     {
+      "id": "t4",
+      "texte": "n < 4 ?",
+      "py": "n < 4",
+      "genre": "test"
+     },
+     {
+      "id": "av2",
+      "texte": "avancer de 2 cases",
+      "py": "avancer(2)",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "bip",
+      "texte": "jouer la note do",
+      "py": "jouer(\"do\")",
+      "genre": "es"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit faire le tour complet et revenir au départ.",
+      "pos": [
+       1,
+       1
+      ],
+      "pasMax": 8
+     },
+     {
+      "type": "sons",
+      "message": "Il faut un do à chaque coin : 4 notes.",
+      "notes": [
+       262,
+       262,
+       262,
+       262
+      ]
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t4",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "es",
+         "v": "bip"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "depart": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t3",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#.#.#",
+       "#...#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le mot Début",
+     "La dernière action seulement",
+     "La condition de la boucle, en ajoutant un ET",
+     "La couleur du losange"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 5 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit dire Sac plein, une seule fois.",
+      "dit": [
+       "Sac plein"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "n = 0\nwhile n < 2:\n    avancer(2)\n    ramasser()\n    n = n + 1\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#############",
+       "#D.*.*.*.*.*#",
+       "#############"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-08-e1": {
+  "titre": "Animer Bipo",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Elle agit",
+     "Elle rend une réponse"
+    ],
+    "elements": [
+     "avancer(2)",
+     "mur_devant()",
+     "dire(\"Oui\")",
+     "distance_mur()",
+     "peindre(\"vert\")",
+     "couleur_ici()",
+     "max(4, 9)"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire Bonsoir, puis Merci.",
+      "dit": [
+       "Bonsoir",
+       "Merci"
+      ],
+      "exact": true
+     },
+     {
+      "type": "sons",
+      "message": "Il faut jouer do, puis mi, puis sol.",
+      "notes": [
+       262,
+       330,
+       392
+      ]
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit avancer de 2 cases.",
+      "pos": [
+       3,
+       1
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut attendre 1 seconde avec attendre(…).",
+      "contient": "appel:attendre",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "avancer(…)",
+     "peindre(…)",
+     "attendre(…)",
+     "est_arrive()"
+    ],
+    "droite": [
+     "un entier",
+     "un texte : une couleur",
+     "un nombre de secondes",
+     "rien du tout"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sons",
+      "message": "Il faut jouer do, ré, mi, do, puis encore do, ré, mi, do.",
+      "notes": [
+       262,
+       294,
+       330,
+       262,
+       262,
+       294,
+       330,
+       262
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-08-e2": {
+  "titre": "Pixel art",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Chaque case doit avoir la bonne couleur.",
+      "dessin": true
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est",
+      "modele": [
+       ".....",
+       ".njr.",
+       "....."
+      ]
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "La guirlande doit alterner rouge et vert.",
+      "dessin": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "##########",
+       "#D.......#",
+       "##########"
+      ],
+      "cap": "est",
+      "modele": [
+       "..........",
+       ".rvrvrvrv.",
+       ".........."
+      ]
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Tout le cadre doit être bleu.",
+      "dessin": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "#.##.#",
+       "#.##.#",
+       "#....#",
+       "######"
+      ],
+      "cap": "est",
+      "modele": [
+       "......",
+       ".bbbb.",
+       ".b..b.",
+       ".b..b.",
+       ".bbbb.",
+       "......"
+      ]
+     }
+    },
+    "medailles": {
+     "or": 5,
+     "argent": 8
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-08-e3": {
+  "titre": "Les fonctions de Python",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "round(7.8)",
+     "max(3, 11, 6)",
+     "min(3, 11, 6)",
+     "abs(-4)",
+     "len(\"robot\")"
+    ],
+    "droite": [
+     "8",
+     "11",
+     "3",
+     "4",
+     "5"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12 et 17, il faut afficher 17.",
+      "attendu": [
+       "17"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 20 et 5, il faut afficher 20.",
+      "attendu": [
+       "20"
+      ],
+      "scenario": {
+       "entrees": [
+        "20",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction max.",
+      "contient": "appel:max",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": ""
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Demande la distance au capteur.",
+      "contient": "appel:distance_mur",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Pas de boucle cette fois : un seul ordre avancer.",
+      "contient": "while",
+      "min": 0,
+      "max": 0
+     }
+    ],
+    "points": 4,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D....A#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12.75, il faut afficher 13.",
+      "attendu": [
+       "13"
+      ],
+      "scenario": {
+       "entrees": [
+        "12.75"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 8.2, il faut afficher 8.",
+      "attendu": [
+       "8"
+      ],
+      "scenario": {
+       "entrees": [
+        "8.2"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction qui arrondit.",
+      "contient": "appel:round",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": ""
+   }
+  ]
+ },
+ "pro-09-e1": {
+  "titre": "La brigade anti-bugs",
+  "module": "pro-09",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "De syntaxe",
+     "D'exécution",
+     "De logique"
+    ],
+    "elements": [
+     "Il manque le « : » après while",
+     "Bipo se cogne à la ligne 4",
+     "Le programme affiche 12 au lieu de 15",
+     "Un guillemet n'est pas fermé",
+     "int() ne peut pas transformer « abc »",
+     "Bipo tourne à gauche au lieu de droite, sans se cogner"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "n = 1\nwhile n < 5:\n    avancer()\n    n = n + 1\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D....A#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for fois in range(3):\n    avancer(2)\nramasser()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#########",
+       "#D.*.*.*#",
+       "#########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "####.#",
+         "####.#",
+         "####A#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "avancer(2)\ntourner_droite()\navancer(2)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "#####",
+        "#D..#",
+        "###.#",
+        "###A#",
+        "#####"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10 et 16, il faut afficher 13.0",
+      "attendu": [
+       "13.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "16"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 6 et 8, il faut afficher 7.0",
+      "attendu": [
+       "7.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "6",
+        "8"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "a = int(input(\"Note 1 ? \"))\nb = int(input(\"Note 2 ? \"))\nprint(a + b / 2)\n"
+   }
+  ]
+ },
+ "pro-09-e2": {
+  "titre": "Le programme évolue",
+  "module": "pro-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Couloir de 5 cases libres",
+     "Un mur juste devant lui",
+     "Couloir de 1 case libre"
+    ],
+    "droite": [
+     "Il avance de 5 cases",
+     "Il ne bouge pas",
+     "Il avance de 1 case"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Toutes les cases du couloir doivent être vertes.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Toutes les cases du couloir doivent être vertes.",
+      "dessin": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est",
+        "modele": [
+         "........",
+         ".vvvvvv.",
+         "........"
+        ]
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "while not mur_devant():\n    avancer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est",
+      "modele": [
+       "......",
+       ".vvvv.",
+       "......"
+      ]
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est",
+       "modele": [
+        "......",
+        ".vvvv.",
+        "......"
+       ]
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".vvvvvv.",
+        "........"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit toujours ramasser les 3 cristaux.",
+      "cristaux": "tous",
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Remplace la répétition par une boucle for.",
+      "contient": "for",
+      "min": 1
+     },
+     {
+      "type": "commentaires",
+      "message": "Ajoute un commentaire qui explique le motif.",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "« ramasser » ne doit plus être écrit qu'une seule fois.",
+      "contient": "appel:ramasser",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 3,
+    "depart": "avancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..*#",
+       "#.##.#",
+       "#.##.#",
+       "#*..*#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Corriger une seule chose",
+     "Lancer le test et comparer",
+     "Relancer tous les tests",
+     "Écrire le résultat attendu",
+     "Chercher la ligne coupable en pas à pas"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Si on tape 2, Bipo avance de 2 cases.",
+      "pos": [
+       3,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Si on tape 50, Bipo s'arrête devant le mur.",
+      "pos": [
+       5,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "50"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "n = int(input(\"Combien de cases ? \"))\navancer(n)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-10-e1": {
+  "titre": "Les trois labyrinthes d'or",
+  "module": "pro-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#####.#",
+       "#..A#.#",
+       "#.###.#",
+       "#.....#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "medailles": {
+     "or": 4,
+     "argent": 8
+    },
+    "mesure": "lignes"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+      "cristaux": "tous",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+      "cristaux": "tous",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#########",
+         "#D*****A#",
+         "#########"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D***A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D***A#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "#########",
+        "#D*****A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "medailles": {
+     "or": 4,
+     "argent": 6
+    },
+    "mesure": "lignes"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Les quatre branches doivent être jaunes, pas le centre.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit finir au centre.",
+      "pos": [
+       3,
+       3
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "###.###",
+       "###.###",
+       "#..D..#",
+       "###.###",
+       "###.###",
+       "#######"
+      ],
+      "cap": "nord",
+      "modele": [
+       ".......",
+       "...j...",
+       "...j...",
+       ".jj.jj.",
+       "...j...",
+       "...j...",
+       "......."
+      ]
+     }
+    },
+    "medailles": {
+     "or": 6,
+     "argent": 9
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-10-e2": {
+  "titre": "Bipo en liberté",
+  "module": "pro-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Utilise au moins une boucle for.",
+      "contient": "for",
+      "min": 1
+     },
+     {
+      "type": "commentaires",
+      "message": "Explique ton dessin avec au moins 2 commentaires.",
+      "min": 2
+     },
+     {
+      "type": "labo",
+      "message": "Ton programme doit peindre au moins 8 cases de 3 couleurs différentes, sans se cogner.",
+      "peintes": 8,
+      "couleurs": 3
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "#......#",
+       "#......#",
+       "#......#",
+       "#......#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sons",
+      "message": "Il faut jouer au moins 8 notes.",
+      "min": 8
+     },
+     {
+      "type": "sons",
+      "message": "Il faut au moins 4 notes différentes.",
+      "differentes": 4
+     },
+     {
+      "type": "structure",
+      "message": "Le refrain se répète : utilise une boucle for.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Dans le couloir A, avec Sam, Bipo doit dire « Bienvenue Sam », puis 3.",
+      "dit": [
+       "Bienvenue Sam",
+       "3"
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       },
+       "entrees": [
+        "Sam"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Dans le couloir B, avec Zoé, Bipo doit dire « Bienvenue Zoé », puis 5.",
+      "dit": [
+       "Bienvenue Zoé",
+       "5"
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est"
+       },
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le couloir n'a pas toujours la même longueur.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   }
+  ]
+ },
  "uni-01-e1": {
   "titre": "Choisir sa piste",
   "module": "uni-01",
@@ -60802,6 +65377,270 @@ CARTES.push(
 );
 
 
+// ===== CartesProgrammation.gs =====
+/**
+ * CartesProgrammation.gs — Album de la planète « Programmation » des 3e (pro) : le robot Bipo.
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé programmation3.
+ */
+MODULES_TOUJOURS_OUVERTS.push("pro-01");
+
+SERIES_CARTES.push(
+  {"id": "pro-sequence", "app": "pro", "module": "pro-01", "nom": "La séquence", "icone": "👣", "legendaire": "pro-papillon"},
+  {"id": "pro-syntaxe", "app": "pro", "module": "pro-02", "nom": "Parler Python", "icone": "🗣️", "legendaire": "pro-serpent-nom"},
+  {"id": "pro-variables", "app": "pro", "module": "pro-03", "nom": "Variables et types", "icone": "📦", "legendaire": "pro-remplace"},
+  {"id": "pro-operateurs", "app": "pro", "module": "pro-04", "nom": "Les opérateurs", "icone": "🧮", "legendaire": "pro-boole"},
+  {"id": "pro-lire-logi", "app": "pro", "module": "pro-05", "nom": "Lire un logigramme", "icone": "🗺️", "legendaire": "pro-pochoir"},
+  {"id": "pro-boucles", "app": "pro", "module": "pro-06", "nom": "Les boucles", "icone": "🎡", "legendaire": "pro-imbriquee"},
+  {"id": "pro-ecrire-logi", "app": "pro", "module": "pro-07", "nom": "Écrire un logigramme", "icone": "✏️", "legendaire": "pro-ameliorer-logi"},
+  {"id": "pro-fonctions", "app": "pro", "module": "pro-08", "nom": "La boîte à outils", "icone": "🧰", "legendaire": "pro-geants"},
+  {"id": "pro-debogage", "app": "pro", "module": "pro-09", "nom": "La brigade anti-bugs", "icone": "🔍", "legendaire": "pro-canard"},
+  {"id": "pro-missions", "app": "pro", "module": "pro-10", "nom": "Les grandes missions", "icone": "🚀", "legendaire": "pro-mars"}
+);
+CARTES.push(
+  { id: "pro-algorithme", app: "pro", serie: "pro-sequence", rarete: "commune", nom: "L'algorithme", icone: "📜",
+    theorie: "Un algorithme est une suite d'étapes précises qui mène à un résultat. Une recette de crêpes, un plan de montage ou un itinéraire en sont déjà.",
+    exemple: { etapes: ["Des étapes", "Dans l'ordre", "Un résultat"] },
+    defi: defiTheorie_("Lequel est un algorithme ?", [tQcm_("Lequel est un algorithme ?", ["Une photo de crêpe", "Une recette de crêpes", "Le goût d'une crêpe"], [1])]) },
+  { id: "pro-ordre", app: "pro", serie: "pro-sequence", rarete: "commune", nom: "Un ordre à la fois", icone: "1️⃣",
+    theorie: "La machine exécute la séquence de haut en bas, un ordre après l'autre. Elle ne saute rien et ne devine rien.",
+    exemple: { etapes: ["De haut en bas", "Un par un", "Rien n'est deviné"] },
+    defi: defiTheorie_("Pour laver ses mains, remets les ordres dans l'ordre.", [tOrdonner_("Pour laver ses mains, remets les ordres dans l'ordre.", ["Ouvrir le robinet", "Mouiller et savonner", "Rincer", "Fermer le robinet"], [2, 0, 3, 1])]) },
+  { id: "pro-quart", app: "pro", serie: "pro-sequence", rarete: "peu-commune", nom: "Le quart de tour", icone: "↻",
+    theorie: "« Tourner à droite » fait pivoter Bipo de 90 degrés sur place. Quatre quarts de tour dans le même sens, et il regarde de nouveau au point de départ.",
+    exemple: { etapes: ["1 quart : 90°", "2 quarts : demi-tour", "4 quarts : retour"] },
+    defi: defiTheorie_("Combien de quarts de tour faut-il pour un demi-tour ?", [tNombre_("Combien de quarts de tour faut-il pour un demi-tour ?", 2, "")]) },
+  { id: "pro-point-de-vue", app: "pro", serie: "pro-sequence", rarete: "rare", nom: "Le point de vue du robot", icone: "👀",
+    theorie: "La droite de Bipo n'est pas toujours la tienne : quand il descend vers toi, elle est à ta gauche. Mets-toi à sa place !",
+    exemple: { etapes: ["Il monte : comme toi", "Il descend : inversé", "Tourne la feuille"] },
+    defi: defiTheorie_("Bipo regarde vers le bas et tourne à gauche. Où regarde-t-il, vu de toi ?", [tQcm_("Bipo regarde vers le bas et tourne à gauche. Où regarde-t-il, vu de toi ?", ["Vers la gauche", "Vers le haut", "Vers la droite"], [2])]) },
+  { id: "pro-ada", app: "pro", serie: "pro-sequence", rarete: "epique", nom: "Ada Lovelace", icone: "👩‍💻",
+    theorie: "En 1843, Ada Lovelace publie un programme pour une machine à calculer… qui n'a jamais été terminée. On la considère comme la première programmeuse de l'histoire.",
+    exemple: { etapes: ["1843", "La machine analytique", "Le premier programme publié"] },
+    defi: defiTheorie_("En quelle année Ada Lovelace a-t-elle publié son programme ?", [tQcm_("En quelle année Ada Lovelace a-t-elle publié son programme ?", ["1843", "1943", "2003"], [0])]) },
+  { id: "pro-papillon", app: "pro", serie: "pro-sequence", rarete: "legendaire", nom: "Le papillon de 1947", icone: "🦋",
+    theorie: "En 1947, l'équipe de l'ordinateur Mark II trouve un insecte coincé dans un relais et le colle dans le journal de bord. Le mot « bug » existait déjà, mais cette page est devenue célèbre.",
+    exemple: { etapes: ["1947", "Un insecte dans la machine", "Collé dans le journal"] },
+    defi: defiTheorie_("Que désigne un bug en informatique ?", [tQcm_("Que désigne un bug en informatique ?", ["Une erreur dans un programme", "Un virus dangereux", "Un clavier cassé"], [0])]) },
+  { id: "pro-parentheses", app: "pro", serie: "pro-syntaxe", rarete: "commune", nom: "Les parenthèses", icone: "🫱",
+    theorie: "Pour appeler une fonction, on écrit son nom suivi de parenthèses, même vides. Sans elles, Python ne fait rien… et ne dit rien !",
+    exemple: { etapes: ["avancer() : il avance", "avancer : rien", "Toujours par deux"] },
+    defi: defiTheorie_("Quelle ligne fait avancer Bipo ?", [tQcm_("Quelle ligne fait avancer Bipo ?", ["avancer", "avancer()", "avancer("], [1])]) },
+  { id: "pro-guillemets", app: "pro", serie: "pro-syntaxe", rarete: "commune", nom: "Les guillemets", icone: "💬",
+    theorie: "Entre guillemets, c'est du texte à recopier tel quel. Sans guillemets, c'est un nom que Python doit connaître.",
+    exemple: { etapes: ["dire(\"Bip\") : dit Bip", "dire(bip) : cherche la variable bip"] },
+    defi: defiTheorie_("Texte ou nom ?", [tClasser_("Texte ou nom ?", ["Texte", "Nom connu de Python"], [["\"avancer\"", 0], ["avancer", 1], ["\"3\"", 0], ["print", 1]])]) },
+  { id: "pro-casse", app: "pro", serie: "pro-syntaxe", rarete: "peu-commune", nom: "Majuscule ou minuscule ?", icone: "🔠",
+    theorie: "Pour Python, Avancer et avancer sont deux mots différents. Les fonctions s'écrivent en minuscules, mais True et False prennent une majuscule.",
+    exemple: { etapes: ["avancer : juste", "Avancer : inconnu", "True : majuscule"] },
+    defi: defiTheorie_("Juste ou faux en Python ?", [tClasser_("Juste ou faux en Python ?", ["Juste", "Faux"], [["True", 0], ["true", 1], ["print", 0], ["Print", 1]])]) },
+  { id: "pro-commentaire", app: "pro", serie: "pro-syntaxe", rarete: "rare", nom: "Le commentaire", icone: "#️⃣",
+    theorie: "Après #, Python ferme les yeux jusqu'à la fin de la ligne. C'est l'endroit pour expliquer pourquoi, pas pour répéter le code.",
+    exemple: { etapes: ["# Contourner le mur", "Ignoré par la machine", "Lu par les humains"] },
+    defi: defiTheorie_("Que fait Python d'un commentaire ?", [tQcm_("Que fait Python d'un commentaire ?", ["Il l'affiche", "Il le corrige", "Il l'ignore"], [2])]) },
+  { id: "pro-message", app: "pro", serie: "pro-syntaxe", rarete: "epique", nom: "Le message d'erreur", icone: "🚨",
+    theorie: "Un message d'erreur donne deux indices : le numéro de la ligne et la raison. Regarde aussi la ligne juste avant : une parenthèse oubliée se voit parfois trop tard.",
+    exemple: { etapes: ["Le numéro de ligne", "La raison", "La ligne d'avant"] },
+    defi: defiTheorie_("Une erreur s'affiche. Que faire, dans l'ordre ?", [tOrdonner_("Une erreur s'affiche. Que faire, dans l'ordre ?", ["Lire le message", "Aller à la ligne indiquée", "Corriger", "Relancer"], [1, 3, 0, 2])]) },
+  { id: "pro-serpent-nom", app: "pro", serie: "pro-syntaxe", rarete: "legendaire", nom: "Le nom de Python", icone: "🎬",
+    theorie: "Guido van Rossum a créé Python et l'a publié en 1991. Le nom vient d'une troupe d'humoristes britanniques, pas du serpent. Le serpent est arrivé plus tard, sur les logos et les livres.",
+    exemple: { etapes: ["1991", "Guido van Rossum", "Une troupe comique"] },
+    defi: defiTheorie_("D'où vient le nom du langage Python ?", [tQcm_("D'où vient le nom du langage Python ?", ["D'une troupe d'humoristes", "D'un serpent de laboratoire", "D'une île grecque"], [0])]) },
+  { id: "pro-boite", app: "pro", serie: "pro-variables", rarete: "commune", nom: "La boîte étiquetée", icone: "📦",
+    theorie: "Une variable a un nom et une valeur. pas = 3 range 3 dans la boîte « pas ». Lire la boîte ne la vide pas.",
+    exemple: { etapes: ["Un nom", "Une valeur", "Lire ne vide pas"] },
+    defi: defiTheorie_("pas = 3, puis avancer(pas) deux fois. De combien de cases Bipo avance-t-il en tout ?", [tNombre_("pas = 3, puis avancer(pas) deux fois. De combien de cases Bipo avance-t-il en tout ?", 6, "")]) },
+  { id: "pro-entier", app: "pro", serie: "pro-variables", rarete: "commune", nom: "L'entier", icone: "🔢",
+    theorie: "Un entier (int) n'a pas de virgule. Il sert à compter : des cases, des vies, des cristaux.",
+    exemple: { etapes: ["12", "0", "-5"] },
+    defi: defiTheorie_("Entier ou non ?", [tClasser_("Entier ou non ?", ["Entier", "Pas un entier"], [["7", 0], ["7.0", 1], ["-2", 0], ["\"7\"", 1]])]) },
+  { id: "pro-flottant", app: "pro", serie: "pro-variables", rarete: "peu-commune", nom: "Le flottant", icone: "🎈",
+    theorie: "Un flottant (float) est un nombre à virgule. En Python, la virgule s'écrit avec un point. Il sert à mesurer : une taille, un prix, une température.",
+    exemple: { etapes: ["1.62", "19.99", "20.0"] },
+    defi: defiTheorie_("Comment écrire « deux et demi » en Python ?", [tQcm_("Comment écrire « deux et demi » en Python ?", ["2,5", "2.5", "2/5"], [1])]) },
+  { id: "pro-booleen", app: "pro", serie: "pro-variables", rarete: "rare", nom: "Le booléen", icone: "🔘",
+    theorie: "Un booléen (bool) n'a que deux valeurs : True ou False. Son nom vient de George Boole, mathématicien du 19e siècle.",
+    exemple: { etapes: ["True : vrai", "False : faux", "George Boole"] },
+    defi: defiTheorie_("Combien de valeurs un booléen peut-il prendre ?", [tNombre_("Combien de valeurs un booléen peut-il prendre ?", 2, "")]) },
+  { id: "pro-conversion", app: "pro", serie: "pro-variables", rarete: "epique", nom: "Le changement de costume", icone: "🎭",
+    theorie: "input() rend toujours un texte. int(\"8\") le transforme en entier 8, float(\"1.5\") en flottant 1.5, et str(8) refait un texte.",
+    exemple: { etapes: ["int(\"8\") : 8", "float(\"1.5\") : 1.5", "str(8) : \"8\""] },
+    defi: defiTheorie_("Que rend chaque appel ?", [tAssocier_("Que rend chaque appel ?", [["int(\"12\")", "Un entier"], ["float(\"12\")", "Un flottant"], ["str(12)", "Un texte"]])]) },
+  { id: "pro-remplace", app: "pro", serie: "pro-variables", rarete: "legendaire", nom: "La valeur écrasée", icone: "♻️",
+    theorie: "score = score + 1 calcule d'abord la droite avec l'ancienne valeur, puis range le résultat. L'ancienne valeur disparaît pour toujours.",
+    exemple: { etapes: ["Lire", "Calculer", "Ranger"] },
+    defi: defiTheorie_("score = 5, puis score = score * 2, puis score = score - 3. Que vaut score ?", [tNombre_("score = 5, puis score = score * 2, puis score = score - 3. Que vaut score ?", 7, "")]) },
+  { id: "pro-division", app: "pro", serie: "pro-operateurs", rarete: "commune", nom: "Les deux divisions", icone: "➗",
+    theorie: "7 / 2 donne 3.5. 7 // 2 donne 3 : seulement la partie entière. Pratique pour faire des groupes complets.",
+    exemple: { etapes: ["7 / 2 : 3.5", "7 // 2 : 3"] },
+    defi: defiTheorie_("Que vaut 29 // 10 ?", [tNombre_("Que vaut 29 // 10 ?", 2, "")]) },
+  { id: "pro-reste", app: "pro", serie: "pro-operateurs", rarete: "commune", nom: "Le reste", icone: "🍰",
+    theorie: "7 % 2 donne le reste de la division : 1. Si n % 2 vaut 0, le nombre n est pair.",
+    exemple: { etapes: ["7 % 2 : 1", "8 % 2 : 0", "Pair ou impair"] },
+    defi: defiTheorie_("Que vaut 29 % 10 ?", [tNombre_("Que vaut 29 % 10 ?", 9, "")]) },
+  { id: "pro-egal", app: "pro", serie: "pro-operateurs", rarete: "peu-commune", nom: "Un égal ou deux ?", icone: "🟰",
+    theorie: "Un seul = range une valeur dans une variable. Deux == posent une question : est-ce égal ? La réponse est True ou False.",
+    exemple: { etapes: ["x = 5 : range", "x == 5 : question"] },
+    defi: defiTheorie_("Que fait chaque ligne ?", [tClasser_("Que fait chaque ligne ?", ["Elle range", "Elle compare"], [["vies = 3", 0], ["vies == 3", 1], ["nom == \"Bipo\"", 1], ["nom = \"Bipo\"", 0]])]) },
+  { id: "pro-et", app: "pro", serie: "pro-operateurs", rarete: "rare", nom: "ET : les deux", icone: "🤝",
+    theorie: "A and B est vrai seulement si les deux sont vraies. Pour entrer, il faut le billet ET avoir l'âge.",
+    exemple: { etapes: ["Vrai et vrai : vrai", "Tout le reste : faux"] },
+    defi: defiTheorie_("Que vaut chaque expression ?", [tClasser_("Que vaut chaque expression ?", ["True", "False"], [["True and True", 0], ["True and False", 1], ["False and True", 1], ["False and False", 1]])]) },
+  { id: "pro-ou", app: "pro", serie: "pro-operateurs", rarete: "epique", nom: "OU : au moins une", icone: "🔀",
+    theorie: "A or B est vrai dès qu'une des deux est vraie, et aussi si les deux le sont. Ce n'est pas « fromage ou dessert » : on peut avoir les deux !",
+    exemple: { etapes: ["Faux ou faux : faux", "Tout le reste : vrai"] },
+    defi: defiTheorie_("Que vaut chaque expression ?", [tClasser_("Que vaut chaque expression ?", ["True", "False"], [["True or False", 0], ["False or False", 1], ["True or True", 0], ["False or True", 0]])]) },
+  { id: "pro-boole", app: "pro", serie: "pro-operateurs", rarete: "legendaire", nom: "La logique de Boole", icone: "🎩",
+    theorie: "En 1854, George Boole montre qu'on peut calculer avec le vrai et le faux comme avec des nombres. Un siècle plus tard, tous les ordinateurs fonctionnent avec son idée.",
+    exemple: { etapes: ["1854", "Vrai et faux se calculent", "La base des ordinateurs"] },
+    defi: defiTheorie_("Que vaut not (True and False) ?", [tQcm_("Que vaut not (True and False) ?", ["False", "Une erreur", "True"], [2])]) },
+  { id: "pro-ovale", app: "pro", serie: "pro-lire-logi", rarete: "commune", nom: "L'ovale", icone: "🥚",
+    theorie: "L'ovale marque le début et la fin. Un logigramme a un seul Début : on sait toujours où poser son doigt.",
+    exemple: { etapes: ["Début", "Fin"] },
+    defi: defiTheorie_("Combien de Débuts a un logigramme ?", [tQcm_("Combien de Débuts a un logigramme ?", ["1", "2", "Autant qu'on veut"], [0])]) },
+  { id: "pro-rectangle", app: "pro", serie: "pro-lire-logi", rarete: "commune", nom: "Le rectangle", icone: "🟦",
+    theorie: "Le rectangle contient une action ou un calcul : avancer, tourner, n ← n + 1. Une flèche entre, une flèche sort.",
+    exemple: { etapes: ["avancer", "n ← n + 1"] },
+    defi: defiTheorie_("Dans un rectangle ?", [tClasser_("Dans un rectangle ?", ["Oui", "Non"], [["avancer", 0], ["arrivé ?", 1], ["n ← 0", 0], ["afficher n", 1]])]) },
+  { id: "pro-parallelo", app: "pro", serie: "pro-lire-logi", rarete: "peu-commune", nom: "Le parallélogramme", icone: "🟪",
+    theorie: "Le parallélogramme est la porte du programme : ce qui entre (lire l'âge) et ce qui sort (afficher, dire, jouer un son).",
+    exemple: { etapes: ["Entrée : lire", "Sortie : afficher"] },
+    defi: defiTheorie_("Entrée ou sortie ?", [tClasser_("Entrée ou sortie ?", ["Entrée", "Sortie"], [["lire l'âge", 0], ["afficher le score", 1], ["jouer un son", 1], ["lire la température", 0]])]) },
+  { id: "pro-losange", app: "pro", serie: "pro-lire-logi", rarete: "rare", nom: "Le losange", icone: "🔶",
+    theorie: "Le losange pose une question à laquelle on répond par oui ou par non. Deux flèches en sortent, une par réponse.",
+    exemple: { etapes: ["Une question", "Oui ou non", "Deux sorties"] },
+    defi: defiTheorie_("Combien de flèches sortent d'un losange ?", [tNombre_("Combien de flèches sortent d'un losange ?", 2, "")]) },
+  { id: "pro-remonte", app: "pro", serie: "pro-lire-logi", rarete: "epique", nom: "La flèche qui remonte", icone: "🔁",
+    theorie: "Quand une flèche remonte vers un losange, c'est une boucle : on recommence tant que la réponse ne change pas.",
+    exemple: { etapes: ["Test", "Action", "Retour au test"] },
+    defi: defiTheorie_("Bipo suit une boucle « tant que pas de mur ». Remets dans l'ordre.", [tOrdonner_("Bipo suit une boucle « tant que pas de mur ». Remets dans l'ordre.", ["Le test répond oui", "Il avance", "Il revient au test", "Le test répond non : il sort"], [3, 1, 0, 2])]) },
+  { id: "pro-pochoir", app: "pro", serie: "pro-lire-logi", rarete: "legendaire", nom: "Le pochoir de l'ingénieur", icone: "📐",
+    theorie: "Avant les écrans, on dessinait les logigrammes au crayon avec un pochoir en plastique. Les formes que tu utilises sont fixées par une norme internationale.",
+    exemple: { etapes: ["Un crayon", "Un pochoir", "Les mêmes formes partout"] },
+    defi: defiTheorie_("Associe chaque forme.", [tAssocier_("Associe chaque forme.", [["Ovale", "Début ou fin"], ["Losange", "Question"], ["Rectangle", "Action"], ["Parallélogramme", "Entrée ou sortie"]])]) },
+  { id: "pro-for", app: "pro", serie: "pro-boucles", rarete: "commune", nom: "for : je sais combien", icone: "🔟",
+    theorie: "for tour in range(5): répète 5 fois les lignes en retrait. On l'utilise quand le nombre de tours est connu.",
+    exemple: { etapes: ["range(5) : 5 tours", "Un deux-points", "Un retrait"] },
+    defi: defiTheorie_("for tour in range(6): avancer(2). De combien de cases Bipo avance-t-il ?", [tNombre_("for tour in range(6): avancer(2). De combien de cases Bipo avance-t-il ?", 12, "")]) },
+  { id: "pro-while", app: "pro", serie: "pro-boucles", rarete: "commune", nom: "while : tant que", icone: "⏳",
+    theorie: "while not mur_devant(): répète tant que la condition est vraie. On l'utilise quand on ne sait pas combien de tours il faudra.",
+    exemple: { etapes: ["Un test", "Des lignes en retrait", "Retour au test"] },
+    defi: defiTheorie_("for ou while ?", [tClasser_("for ou while ?", ["for", "while"], [["10 fois", 0], ["Jusqu'au mur", 1], ["Les 4 côtés", 0], ["Tant qu'il pleut", 1]])]) },
+  { id: "pro-retrait", app: "pro", serie: "pro-boucles", rarete: "peu-commune", nom: "Le retrait", icone: "➡️",
+    theorie: "Les quatre espaces au début d'une ligne disent : « je suis dans la boucle ». Une ligne collée à gauche attend la fin de la boucle.",
+    exemple: { etapes: ["En retrait : répété", "À gauche : une fois"] },
+    defi: defiTheorie_("Une ligne sans retrait, après une boucle de 3 tours, s'exécute…", [tQcm_("Une ligne sans retrait, après une boucle de 3 tours, s'exécute…", ["3 fois", "1 fois", "Jamais"], [1])]) },
+  { id: "pro-zero", app: "pro", serie: "pro-boucles", rarete: "rare", nom: "On compte à partir de 0", icone: "0️⃣",
+    theorie: "range(4) donne 0, 1, 2, 3 : quatre valeurs, mais jamais le 4. Les informaticiens commencent souvent à compter à zéro.",
+    exemple: { etapes: ["Première : 0", "Dernière : 3", "Quatre valeurs"] },
+    defi: defiTheorie_("Quelle est la dernière valeur donnée par range(8) ?", [tNombre_("Quelle est la dernière valeur donnée par range(8) ?", 7, "")]) },
+  { id: "pro-infinie", app: "pro", serie: "pro-boucles", rarete: "epique", nom: "La boucle infinie", icone: "♾️",
+    theorie: "Si rien ne change dans la boucle, la condition reste vraie et le programme tourne sans fin. Il manque souvent n = n + 1.",
+    exemple: { etapes: ["Condition toujours vraie", "Rien ne change", "■ Arrêter"] },
+    defi: defiTheorie_("n = 0, puis while n < 3: dire(n). Que se passe-t-il ?", [tQcm_("n = 0, puis while n < 3: dire(n). Que se passe-t-il ?", ["Bipo dit 0, 1, 2", "Bipo ne dit rien", "Bipo dit 0 sans s'arrêter"], [2])]) },
+  { id: "pro-imbriquee", app: "pro", serie: "pro-boucles", rarete: "legendaire", nom: "La boucle dans la boucle", icone: "🪆",
+    theorie: "Une boucle peut en contenir une autre, comme des poupées russes. Pour chaque tour de la grande, la petite fait tous ses tours.",
+    exemple: { etapes: ["4 côtés", "3 cases par côté", "12 cases"] },
+    defi: defiTheorie_("Une boucle de 5 tours contient une boucle de 4 tours qui avance d'une case. Combien de cases ?", [tNombre_("Une boucle de 5 tours contient une boucle de 4 tours qui avance d'une case. Combien de cases ?", 20, "")]) },
+  { id: "pro-besoin", app: "pro", serie: "pro-ecrire-logi", rarete: "commune", nom: "Le besoin d'abord", icone: "🎯",
+    theorie: "Avant de dessiner, on écrit en une phrase ce que le programme doit faire. Sans besoin clair, impossible de savoir si le résultat est bon.",
+    exemple: { etapes: ["Une phrase", "Un résultat attendu", "Puis le dessin"] },
+    defi: defiTheorie_("Dans quel ordre travailler ?", [tOrdonner_("Dans quel ordre travailler ?", ["Écrire le besoin", "Dessiner le logigramme", "Traduire en Python", "Tester"], [1, 3, 0, 2])]) },
+  { id: "pro-dedans", app: "pro", serie: "pro-ecrire-logi", rarete: "commune", nom: "Dedans ou après ?", icone: "🚪",
+    theorie: "Un symbole dans la boucle se répète. Un symbole après la boucle ne se fait qu'une fois. Demande-toi toujours : combien de fois ?",
+    exemple: { etapes: ["Dans la boucle : répété", "Après : une fois"] },
+    defi: defiTheorie_("Bipo marche jusqu'au mur puis dit « Fini ». Où placer chaque action ?", [tClasser_("Bipo marche jusqu'au mur puis dit « Fini ». Où placer chaque action ?", ["Dans la boucle", "Après la boucle"], [["avancer", 0], ["dire « Fini »", 1]])]) },
+  { id: "pro-compteur", app: "pro", serie: "pro-ecrire-logi", rarete: "peu-commune", nom: "Le compteur", icone: "⏱️",
+    theorie: "Pour répéter 4 fois : n ← 0 avant la boucle, le test n < 4 ?, et n ← n + 1 à la fin de chaque tour.",
+    exemple: { etapes: ["Départ : 0", "Test : n < 4 ?", "Étape : + 1"] },
+    defi: defiTheorie_("Remets le compteur dans l'ordre.", [tOrdonner_("Remets le compteur dans l'ordre.", ["n ← 0", "Test : n < 4 ?", "L'action à répéter", "n ← n + 1"], [2, 0, 3, 1])]) },
+  { id: "pro-traduire", app: "pro", serie: "pro-ecrire-logi", rarete: "rare", nom: "Le traducteur", icone: "🔄",
+    theorie: "Le rectangle devient une instruction, le losange avec sa flèche qui remonte devient while, ET devient and. Un logigramme se traduit dans n'importe quel langage.",
+    exemple: { etapes: ["Rectangle : une ligne", "Boucle : while", "ET : and"] },
+    defi: defiTheorie_("Traduis en Python.", [tAssocier_("Traduis en Python.", [["n ← 5", "n = 5"], ["n > 0 ? (boucle)", "while n > 0:"], ["ET", "and"]])]) },
+  { id: "pro-condition-et", app: "pro", serie: "pro-ecrire-logi", rarete: "epique", nom: "S'arrêter au premier", icone: "🛑",
+    theorie: "Pour s'arrêter au mur OU au portail, il faut continuer tant que « pas de mur ET pas arrivé ». Le OU de l'arrêt devient un ET pour continuer !",
+    exemple: { etapes: ["Arrêt : l'un ou l'autre", "Continuer : aucun des deux"] },
+    defi: defiTheorie_("Continuer jusqu'au mur ou au cristal, c'est continuer tant que…", [tQcm_("Continuer jusqu'au mur ou au cristal, c'est continuer tant que…", ["pas de mur ET pas de cristal", "mur ET cristal", "mur OU cristal"], [0])]) },
+  { id: "pro-ameliorer-logi", app: "pro", serie: "pro-ecrire-logi", rarete: "legendaire", nom: "L'architecte", icone: "🏗️",
+    theorie: "Changer un dessin coûte deux coups de gomme. Changer un programme terminé peut coûter des jours. C'est pour cela que les équipes dessinent avant de coder.",
+    exemple: { etapes: ["Dessiner", "Discuter", "Coder ensuite"] },
+    defi: defiTheorie_("Pourquoi dessiner avant de coder ?", [tQcm_("Pourquoi dessiner avant de coder ?", ["La machine lit mieux les dessins", "Une erreur se corrige plus vite sur un dessin", "Le programme sera plus joli"], [1])]) },
+  { id: "pro-appel", app: "pro", serie: "pro-fonctions", rarete: "commune", nom: "Appeler une fonction", icone: "📞",
+    theorie: "Appeler une fonction, c'est écrire son nom et ses parenthèses. Un programme tout prêt s'exécute, puis ton programme continue.",
+    exemple: { etapes: ["Son nom", "Des parenthèses", "Et ça repart"] },
+    defi: defiTheorie_("Comment appelle-t-on la fonction ramasser ?", [tQcm_("Comment appelle-t-on la fonction ramasser ?", ["appeler ramasser", "ramasser = 1", "ramasser()"], [2])]) },
+  { id: "pro-parametre", app: "pro", serie: "pro-fonctions", rarete: "commune", nom: "Le paramètre", icone: "🎁",
+    theorie: "Le paramètre est l'information donnée entre les parenthèses. avancer(3) et avancer(8) : même fonction, effets différents.",
+    exemple: { etapes: ["avancer(3)", "peindre(\"bleu\")", "Séparés par des virgules"] },
+    defi: defiTheorie_("Combien de paramètres dans jouer(\"la\", 0.5) ?", [tNombre_("Combien de paramètres dans jouer(\"la\", 0.5) ?", 2, "")]) },
+  { id: "pro-reponse", app: "pro", serie: "pro-fonctions", rarete: "peu-commune", nom: "Celle qui répond", icone: "🙋",
+    theorie: "Certaines fonctions rendent une valeur : distance_mur() rend un entier. On peut la ranger, la tester ou la donner à une autre fonction.",
+    exemple: { etapes: ["d = distance_mur()", "avancer(d)"] },
+    defi: defiTheorie_("Agit ou répond ?", [tClasser_("Agit ou répond ?", ["Agit", "Répond"], [["avancer()", 0], ["mur_devant()", 1], ["nb_cristaux()", 1], ["tourner_gauche()", 0]])]) },
+  { id: "pro-bibliotheque", app: "pro", serie: "pro-fonctions", rarete: "rare", nom: "La bibliothèque", icone: "📚",
+    theorie: "Une bibliothèque rassemble des fonctions sur un thème : dessiner, calculer, piloter un robot. Tu n'as plus qu'à lire son mode d'emploi, la documentation.",
+    exemple: { etapes: ["Un thème", "Des fonctions prêtes", "Une documentation"] },
+    defi: defiTheorie_("Où trouver la liste des fonctions d'une bibliothèque ?", [tQcm_("Où trouver la liste des fonctions d'une bibliothèque ?", ["Dans sa documentation", "Dans la corbeille", "Dans un commentaire au hasard"], [0])]) },
+  { id: "pro-pixel", app: "pro", serie: "pro-fonctions", rarete: "epique", nom: "Le pixel art", icone: "🖼️",
+    theorie: "Une image numérique est une grille de petits carrés : les pixels. Bipo en peint un à la fois. Avec une boucle, une rangée entière ne demande que quelques lignes.",
+    exemple: { etapes: ["Une grille", "Une couleur par case", "Des boucles"] },
+    defi: defiTheorie_("Combien de cases dans un dessin de 8 rangées de 8 cases ?", [tNombre_("Combien de cases dans un dessin de 8 rangées de 8 cases ?", 64, "")]) },
+  { id: "pro-geants", app: "pro", serie: "pro-fonctions", rarete: "legendaire", nom: "Sur les épaules des géants", icone: "🗿",
+    theorie: "Presque aucun programme ne part de zéro. Chaque application utilise des milliers de fonctions écrites par d'autres, parfois avant ta naissance. Programmer, c'est aussi savoir réutiliser.",
+    exemple: { etapes: ["Réutiliser", "Partager", "Citer les auteurs"] },
+    defi: defiTheorie_("Pourquoi utiliser des fonctions prédéfinies ?", [tQcm_("Pourquoi utiliser des fonctions prédéfinies ?", ["Parce que c'est obligatoire", "Pour ne pas réécrire ce qui existe et marche déjà", "Pour allonger le programme"], [1])]) },
+  { id: "pro-trois-erreurs", app: "pro", serie: "pro-debogage", rarete: "commune", nom: "Trois familles d'erreurs", icone: "🧯",
+    theorie: "Syntaxe : ça ne démarre pas. Exécution : ça s'arrête en route. Logique : ça va au bout, mais le résultat est faux.",
+    exemple: { etapes: ["Syntaxe", "Exécution", "Logique"] },
+    defi: defiTheorie_("Associe chaque symptôme.", [tAssocier_("Associe chaque symptôme.", [["Ne démarre pas", "Syntaxe"], ["S'arrête en route", "Exécution"], ["Résultat faux", "Logique"]])]) },
+  { id: "pro-pas-a-pas", app: "pro", serie: "pro-debogage", rarete: "commune", nom: "Le pas à pas", icone: "👣",
+    theorie: "Exécuter une seule ligne à la fois, en regardant les variables : c'est le microscope du programmeur.",
+    exemple: { etapes: ["Une ligne", "On regarde", "La suivante"] },
+    defi: defiTheorie_("À quoi sert le pas à pas ?", [tQcm_("À quoi sert le pas à pas ?", ["À aller plus vite", "À effacer les erreurs", "À voir où le programme se trompe"], [2])]) },
+  { id: "pro-attendu", app: "pro", serie: "pro-debogage", rarete: "peu-commune", nom: "Le résultat attendu", icone: "🎯",
+    theorie: "Un test n'a de sens que si tu sais d'avance ce qui doit arriver. Écris-le avant d'appuyer sur Exécuter.",
+    exemple: { etapes: ["Attendu", "Obtenu", "Comparer"] },
+    defi: defiTheorie_("Tester, dans l'ordre.", [tOrdonner_("Tester, dans l'ordre.", ["Écrire le résultat attendu", "Exécuter", "Comparer"], [1, 2, 0])]) },
+  { id: "pro-limite", app: "pro", serie: "pro-debogage", rarete: "rare", nom: "Le cas limite", icone: "🧗",
+    theorie: "Les bugs aiment les bords : 0 case, 1 seul cristal, l'âge exact demandé. Teste toujours les valeurs limites.",
+    exemple: { etapes: ["0", "1", "La valeur exacte"] },
+    defi: defiTheorie_("« Accepté à partir de 12 ans ». Quel âge faut-il absolument tester ?", [tQcm_("« Accepté à partir de 12 ans ». Quel âge faut-il absolument tester ?", ["12", "30", "99"], [0])]) },
+  { id: "pro-un-tour", app: "pro", serie: "pro-debogage", rarete: "epique", nom: "L'erreur d'un tour", icone: "🎠",
+    theorie: "Une boucle de trop ou de moins : le bug le plus répandu. Vérifie le premier tour, le dernier, et le < ou le <=.",
+    exemple: { etapes: ["Premier tour", "Dernier tour", "< ou <="] },
+    defi: defiTheorie_("n = 1, puis while n < 6: avancer(), n = n + 1. De combien de cases Bipo avance-t-il ?", [tNombre_("n = 1, puis while n < 6: avancer(), n = n + 1. De combien de cases Bipo avance-t-il ?", 5, "")]) },
+  { id: "pro-canard", app: "pro", serie: "pro-debogage", rarete: "legendaire", nom: "Le canard en plastique", icone: "🦆",
+    theorie: "Bloqué ? Explique ton programme ligne par ligne, à voix haute, à un canard en plastique. Très souvent, tu trouves l'erreur en parlant. De vrais programmeurs le font !",
+    exemple: { etapes: ["Un canard", "Ligne par ligne", "À voix haute"] },
+    defi: defiTheorie_("Pourquoi expliquer son code à un canard ?", [tQcm_("Pourquoi expliquer son code à un canard ?", ["Parler oblige à regarder chaque ligne", "Le canard connaît la réponse", "Cela répare l'ordinateur"], [0])]) },
+  { id: "pro-decouper", app: "pro", serie: "pro-missions", rarete: "commune", nom: "Découper le problème", icone: "🍕",
+    theorie: "Un gros problème fait peur. Coupé en parts, il devient une liste de petites tâches : aller, ramasser, revenir.",
+    exemple: { etapes: ["Aller", "Agir", "Revenir"] },
+    defi: defiTheorie_("Mission : rapporter le cristal. Remets les parties dans l'ordre.", [tOrdonner_("Mission : rapporter le cristal. Remets les parties dans l'ordre.", ["Aller au cristal", "Le ramasser", "Revenir au départ"], [2, 0, 1])]) },
+  { id: "pro-petit-a-petit", app: "pro", serie: "pro-missions", rarete: "commune", nom: "Tester petit à petit", icone: "🧱",
+    theorie: "Écris trois lignes, teste, continue. Si ça casse, tu sais que l'erreur est dans les trois dernières lignes.",
+    exemple: { etapes: ["Écrire un peu", "Tester", "Continuer"] },
+    defi: defiTheorie_("Quand faut-il tester ?", [tQcm_("Quand faut-il tester ?", ["Seulement à la fin", "Après chaque petite partie", "Jamais si on est sûr de soi"], [1])]) },
+  { id: "pro-bon-outil", app: "pro", serie: "pro-missions", rarete: "peu-commune", nom: "Le bon outil", icone: "🔧",
+    theorie: "Se souvenir : une variable. Répéter : une boucle. Observer : un capteur. Agir : une fonction. Expliquer : un commentaire.",
+    exemple: { etapes: ["Variable", "Boucle", "Capteur", "Fonction"] },
+    defi: defiTheorie_("Quel outil ?", [tAssocier_("Quel outil ?", [["Se souvenir", "Une variable"], ["Répéter", "Une boucle"], ["Expliquer", "Un commentaire"]])]) },
+  { id: "pro-court", app: "pro", serie: "pro-missions", rarete: "rare", nom: "Court et clair", icone: "✂️",
+    theorie: "Un programme court est agréable, un programme clair est précieux. Raccourcis tant que tu comprends encore, puis ajoute un commentaire.",
+    exemple: { etapes: ["Moins de lignes", "Toujours lisible"] },
+    defi: defiTheorie_("Quelle est la meilleure version d'un programme ?", [tQcm_("Quelle est la meilleure version d'un programme ?", ["La plus longue", "Courte et incompréhensible", "Courte et facile à comprendre"], [2])]) },
+  { id: "pro-general", app: "pro", serie: "pro-missions", rarete: "epique", nom: "Le programme qui marche partout", icone: "🌍",
+    theorie: "avancer(4) ne marche que dans un seul couloir. while not mur_devant() marche dans tous. Remplacer un nombre par un capteur rend un programme général.",
+    exemple: { etapes: ["Un nombre : un cas", "Un capteur : tous les cas"] },
+    defi: defiTheorie_("Lequel marche dans tous les couloirs ?", [tQcm_("Lequel marche dans tous les couloirs ?", ["while not mur_devant():", "for pas in range(4):", "avancer(4)"], [0])]) },
+  { id: "pro-mars", app: "pro", serie: "pro-missions", rarete: "legendaire", nom: "Bipo et ses cousins de Mars", icone: "🔴",
+    theorie: "Sur Mars, un ordre venu de la Terre met entre 3 et 22 minutes à arriver. Impossible de piloter un robot en direct : il suit une séquence, avec des boucles et des capteurs. Comme Bipo !",
+    exemple: { etapes: ["De 3 à 22 minutes", "Une séquence envoyée", "Des capteurs pour décider"] },
+    defi: defiTheorie_("Pourquoi un robot sur Mars ne se pilote-t-il pas en direct ?", [tQcm_("Pourquoi un robot sur Mars ne se pilote-t-il pas en direct ?", ["Il n'a pas d'antenne", "Le signal met plusieurs minutes à arriver", "C'est interdit"], [1])]) }
+);
+
+
 // ===== CartesUnity.gs =====
 /**
  * CartesUnity.gs — Album de la planète « Unity » de la galaxie des 5e (uni).
@@ -61286,8 +66125,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "pro"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|pro)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -61332,7 +66171,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-… ou uni-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-…, uni-… ou pro-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];
@@ -61452,7 +66291,7 @@ function actionMissionMedaille(req) {
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, lignes: d.ok && d.lignes !== undefined ? d.lignes : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {

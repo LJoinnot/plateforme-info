@@ -656,6 +656,7 @@
     this.boutons = { A: false, B: false, logo: false };
     this.rover = scenario.arene ? new Rover(scenario.arene) : null;
     this.drone = scenario.espace ? new Drone(scenario.espace) : null;
+    this.labo = scenario.labo ? new Labo(scenario.labo) : null;
   }
   Monde.prototype.cle = function () { return this.grille.map(function (r) { return r.map(function (x) { return x > 0 ? (x >= 255 ? "9" : String(Math.max(1, Math.round(x / 28.4)))) : "0"; }).join(""); }).join(""); };
   Monde.prototype.noter = function (t) {
@@ -784,6 +785,53 @@
     if (Math.round(t) % 50 === 0 && this.trace.length < 4000) this.trace.push([Math.round(t), Math.round(this.x), Math.round(this.y), Math.round(this.z), Math.round(this.cap)]);
   };
 
+  // Labyrinthe du robot Bipo (planète Programmation des 3e), en cases.
+  // labo = { carte: ["#####", "#D.*A", …] (# mur, . sol, D départ, * cristal, A arrivée), cap: "est", sol: [lettres déjà peintes], modele: [lettres à peindre] }
+  // Couleurs des cases : une lettre par case (COULEURS_LABO), « . » = rien.
+  var COULEURS_LABO = { rouge: "r", vert: "v", bleu: "b", jaune: "j", orange: "o", violet: "p", blanc: "w", noir: "n" };
+  var CAPS_LABO = ["nord", "est", "sud", "ouest"], DX_LABO = [0, 1, 0, -1], DY_LABO = [-1, 0, 1, 0];
+  var DUREE_CASE = 400, DUREE_VIRAGE = 250, DUREE_GESTE = 300;
+  function Labo(labo) {
+    var self = this;
+    this.labo = labo;
+    this.carte = (labo.carte || ["D"]).map(String);
+    this.h = this.carte.length; this.l = Math.max.apply(null, this.carte.map(function (r) { return r.length; }));
+    this.x = 0; this.y = 0; this.cap = Math.max(0, CAPS_LABO.indexOf(labo.cap || "est"));
+    this.cristaux = {}; this.total = 0; this.arrivee = null;
+    this.carte.forEach(function (r, y) {
+      for (var x = 0; x < r.length; x++) {
+        if (r[x] === "D") { self.x = x; self.y = y; }
+        if (r[x] === "A") self.arrivee = { x: x, y: y };
+        if (r[x] === "*") { self.cristaux[x + "," + y] = true; self.total++; }
+      }
+    });
+    this.peinture = {};
+    (labo.sol || []).forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] !== "." && r[x] !== " ") self.peinture[x + "," + y] = r[x]; });
+    this.depart = { x: this.x, y: this.y, cap: this.cap };
+    this.sac = 0; this.dits = []; this.pas = 0; this.choc = null; this.anim = null; this.geste = null; this.trace = [[this.x, this.y]];
+  }
+  Labo.prototype.mur = function (x, y) { var r = this.carte[y]; return r === undefined || x < 0 || x >= this.l || r[x] === undefined || r[x] === "#"; };
+  Labo.prototype.devant = function (sens) { return { x: this.x + DX_LABO[this.cap] * (sens || 1), y: this.y + DY_LABO[this.cap] * (sens || 1) }; };
+  Labo.prototype.distance = function () { var n = 0; while (!this.mur(this.x + DX_LABO[this.cap] * (n + 1), this.y + DY_LABO[this.cap] * (n + 1))) n++; return n; };
+  Labo.prototype.arrive = function () { return !!this.arrivee && this.arrivee.x === this.x && this.arrivee.y === this.y; };
+  Labo.prototype.couleur = function () { var l = this.peinture[this.x + "," + this.y]; for (var c in COULEURS_LABO) if (COULEURS_LABO[c] === l) return c; return "aucune"; };
+  /** Cases du modèle bien peintes, sur le total ; « deTrop » : cases peintes alors que le modèle n'en veut pas. */
+  Labo.prototype.dessin = function () {
+    var self = this, r = { bonnes: 0, total: 0, deTrop: 0 }, vues = {};
+    (this.labo.modele || []).forEach(function (rang, y) {
+      for (var x = 0; x < rang.length; x++) if (rang[x] !== "." && rang[x] !== " ") { r.total++; vues[x + "," + y] = true; if (self.peinture[x + "," + y] === rang[x]) r.bonnes++; }
+    });
+    for (var k in this.peinture) if (!vues[k]) r.deTrop++;
+    return r;
+  };
+  /** Où est le robot à l'instant t (position et cap intermédiaires pendant un déplacement) : pour l'affichage. */
+  Labo.prototype.positionA = function (t) {
+    var a = this.anim;
+    if (!a || t >= a.t1) return { x: this.x, y: this.y, cap: this.cap * 90, choc: !!this.choc };
+    var f = Math.max(0, (t - a.t0) / (a.t1 - a.t0));
+    return { x: a.de.x + (a.vers.x - a.de.x) * f, y: a.de.y + (a.vers.y - a.de.y) * f, cap: (a.de.cap + (a.vers.cap - a.de.cap) * f) * 90, bouge: true };
+  };
+
   // =====================================================================================================
   // Interpréteur
   // =====================================================================================================
@@ -805,6 +853,8 @@
     this.prochainEv = 0; this.appels = {}; this.globales = {}; this.ecouteur = options.ecouteur || null;
     this.boutonsTenus = [];
     this.importes = {};
+    this.trace = options.trace || null; // { pas: true } : la fibre rend la main à chaque instruction (ligne en cours, pas à pas)
+    this.delaiPas = 0; this.arretAuPas = false; this.auPas = false;
     this.ast = null;
     try { this.ast = analyser(source); } catch (e) { if (e instanceof ErreurPy) this.erreur = e; else throw e; }
     this.natifs = this.creerNatifs();
@@ -865,6 +915,7 @@
   Machine.prototype.exec = function* (s, cadre) {
     this.compter(s.ligne);
     this.ligneCourante = s.ligne;
+    if (this.trace) yield new Signal("pas");
     switch (s.k) {
       case "expr": yield* this.ev(s.val, cadre); return null;
       case "assign": {
@@ -888,6 +939,7 @@
       case "while": {
         var tours = 0;
         for (;;) {
+          if (tours) { this.ligneCourante = s.ligne; if (this.trace) yield new Signal("pas"); }
           var t = yield* this.ev(s.test, cadre);
           if (!vrai(t)) break;
           var r = yield* this.execBloc(s.corps, cadre);
@@ -902,6 +954,7 @@
         var elements = this.iterable(it, s.ligne);
         var n = 0;
         for (var k = 0; k < elements.longueur(); k++) {
+          if (k && this.trace) { this.ligneCourante = s.ligne; yield new Signal("pas"); }
           yield* this.affecter(s.cible, elements.a(k), cadre);
           var r2 = yield* this.execBloc(s.corps, cadre);
           if (r2 === BREAK) break;
@@ -1553,6 +1606,7 @@
       en_vol: natif("en_vol", function (args, kw, ligne) { return exigerDrone(ligne).enVol; }),
     });
 
+    if (monde.labo) this.natifsLabo(N, monde.labo, jouer);
     N.__modules = { random: rnd, math: math, time: temps, basic: basic, input: input, led: led, music: music, radio: radio, rover: rover, drone: drone, microbit: new PyModule("microbit", {}) };
     if (this.mode === "makecode") {
       // Dans l'éditeur de la carte, tout est déjà disponible sans import
@@ -1560,6 +1614,98 @@
       N.Math = new PyModule("Math", { random_range: N.randint, floor: math.attrs.floor, sqrt: math.attrs.sqrt, round: N.round, abs: N.abs, max: N.max, min: N.min });
     }
     return N;
+  };
+
+  // --- Robot Bipo (planète Programmation des 3e) : fonctions prédéfinies en français, sans import. Les noms n'existent que si la
+  // mission a un labyrinthe : les autres planètes ne changent pas.
+  var NOTES_LABO = { "do": 262, "ré": 294, re: 294, mi: 330, fa: 349, sol: 392, la: 440, si: 494, do2: 523 };
+  Machine.prototype.natifsLabo = function (N, labo, jouerNote) {
+    var M = this;
+    function nb(args, min, max, exemple, ligne) {
+      if (args.length < min) throw erreur("TypeError", "il manque une valeur entre les parenthèses. Exemple : " + exemple + ".", ligne);
+      if (args.length > max) throw erreur("TypeError", max ? "il y a trop de valeurs entre les parenthèses. Exemple : " + exemple + "." : "cette fonction n'a besoin de rien entre ses parenthèses : écris " + exemple + ".", ligne);
+    }
+    function cases(args, nom, ligne) {
+      nb(args, 0, 1, nom + "(3)", ligne);
+      if (!args.length) return 1;
+      var v = args[0];
+      if (v instanceof PyFloat) throw erreur("TypeError", nom + "() compte des cases entières : " + enTexte(v, "python") + " est un nombre flottant (à virgule). Utilise un entier.", ligne);
+      if (!estEntier(v)) throw erreur("TypeError", nom + "() attend un nombre entier de cases, pas " + decrireType(v) + (typeof v === "string" ? " (enlève les guillemets, ou convertis avec int(…))" : "") + ".", ligne);
+      if (v < 0) throw erreur("ValueError", nom + "() attend un nombre positif. Pour aller dans l'autre sens, utilise " + (nom === "avancer" ? "reculer()" : "avancer()") + ".", ligne);
+      return v;
+    }
+    function* bouger(n, sens, ligne) {
+      for (var i = 0; i < n; i++) {
+        M.compter(ligne);
+        var c = labo.devant(sens);
+        if (labo.mur(c.x, c.y)) { labo.choc = c; throw erreur("Choc", "Bipo se cogne contre un mur" + (n > 1 ? " après " + i + " case" + (i > 1 ? "s" : "") + " sur " + n : "") + ". Le programme s'arrête.", ligne); }
+        labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: c.x, y: c.y, cap: labo.cap }, t0: M.t, t1: M.t + DUREE_CASE };
+        yield new Signal("attente", DUREE_CASE);
+        labo.x = c.x; labo.y = c.y; labo.pas++; labo.anim = null;
+        if (labo.trace.length < 3000) labo.trace.push([c.x, c.y]);
+      }
+      return null;
+    }
+    function* tourner(sens) {
+      labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: labo.x, y: labo.y, cap: labo.cap + sens }, t0: M.t, t1: M.t + DUREE_VIRAGE };
+      yield new Signal("attente", DUREE_VIRAGE);
+      labo.cap = (labo.cap + sens + 4) % 4; labo.anim = null;
+      return null;
+    }
+    var F = {
+      avancer: natifGen("avancer", function* (args, kw, ligne) { return yield* bouger(cases(args, "avancer", ligne), 1, ligne); }),
+      reculer: natifGen("reculer", function* (args, kw, ligne) { return yield* bouger(cases(args, "reculer", ligne), -1, ligne); }),
+      tourner_droite: natifGen("tourner_droite", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_droite()", ligne); return yield* tourner(1); }),
+      tourner_gauche: natifGen("tourner_gauche", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_gauche()", ligne); return yield* tourner(-1); }),
+      ramasser: natifGen("ramasser", function* (args, kw, ligne) {
+        nb(args, 0, 0, "ramasser()", ligne);
+        var k = labo.x + "," + labo.y;
+        if (!labo.cristaux[k]) throw erreur("RuntimeError", "il n'y a pas de cristal sur cette case : Bipo ne peut rien ramasser ici.", ligne);
+        labo.geste = { quoi: "ramasser", t: M.t };
+        delete labo.cristaux[k]; labo.sac++;
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      peindre: natifGen("peindre", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'peindre("bleu")', ligne);
+        var c = args[0];
+        if (typeof c !== "string") throw erreur("TypeError", "peindre() attend le nom d'une couleur, entre guillemets : peindre(\"bleu\").", ligne);
+        if (!Object.prototype.hasOwnProperty.call(COULEURS_LABO, c.toLowerCase())) throw erreur("ValueError", "Bipo ne connaît pas la couleur « " + c + " ». Couleurs possibles : " + Object.keys(COULEURS_LABO).join(", ") + ".", ligne);
+        labo.peinture[labo.x + "," + labo.y] = COULEURS_LABO[c.toLowerCase()]; labo.geste = { quoi: "peindre", t: M.t };
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      dire: natifGen("dire", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'dire("Bonjour")', ligne);
+        if (labo.dits.length >= 500) throw erreur("Limite", "Bipo parle sans s'arrêter (boucle infinie ?).", ligne);
+        labo.dits.push({ t: M.t, texte: enTexte(args[0], "python") });
+        yield new Signal("attente", 2 * DUREE_GESTE);
+        return null;
+      }),
+      attendre: natifGen("attendre", function* (args, kw, ligne) {
+        nb(args, 1, 1, "attendre(2)", ligne);
+        var s = nombreDe(args[0], ligne, "la durée donnée à attendre()");
+        if (s < 0) throw erreur("ValueError", "on ne peut pas attendre un temps négatif.", ligne);
+        yield new Signal("attente", s * 1000);
+        return null;
+      }),
+      jouer: natifGen("jouer", function* (args, kw, ligne) {
+        nb(args, 1, 2, 'jouer("do")', ligne);
+        var f = typeof args[0] === "string" ? NOTES_LABO[args[0].toLowerCase()] : null;
+        if (!f) throw erreur("ValueError", "note inconnue. Notes possibles, entre guillemets : do, ré, mi, fa, sol, la, si, do2.", ligne);
+        var d = args.length > 1 ? nombreDe(args[1], ligne, "la durée de la note") : 0.4;
+        if (d <= 0) throw erreur("ValueError", "la durée d'une note doit être plus grande que 0.", ligne);
+        yield* jouerNote(f, d * 1000);
+        return null;
+      }),
+      mur_devant: natif("mur_devant", function (args, kw, ligne) { nb(args, 0, 0, "mur_devant()", ligne); var c = labo.devant(1); return labo.mur(c.x, c.y); }),
+      cristal_ici: natif("cristal_ici", function (args, kw, ligne) { nb(args, 0, 0, "cristal_ici()", ligne); return !!labo.cristaux[labo.x + "," + labo.y]; }),
+      est_arrive: natif("est_arrive", function (args, kw, ligne) { nb(args, 0, 0, "est_arrive()", ligne); return labo.arrive(); }),
+      couleur_ici: natif("couleur_ici", function (args, kw, ligne) { nb(args, 0, 0, "couleur_ici()", ligne); return labo.couleur(); }),
+      distance_mur: natif("distance_mur", function (args, kw, ligne) { nb(args, 0, 0, "distance_mur()", ligne); return labo.distance(); }),
+      nb_cristaux: natif("nb_cristaux", function (args, kw, ligne) { nb(args, 0, 0, "nb_cristaux()", ligne); return labo.sac; }),
+    };
+    Object.keys(F).forEach(function (k) { N[k] = F[k]; });
   };
   function graine(s) { var h = s >>> 0 || 1; return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000000) / 1000000; }; }
 
@@ -1625,6 +1771,7 @@
           if (r.done) { f.fini = true; this.t += cout; continue; }
           var sig = r.value;
           if (sig && sig.type === "attente") f.reveil = this.t + cout + sig.valeur;
+          else if (sig && sig.type === "pas") { f.reveil = this.t + this.delaiPas; if (this.arretAuPas) { this.auPas = true; return; } }
           else if (sig && sig.type === "saisie") { f.saisie = true; this.attenteSaisie = f; return; }
           else f.reveil = this.t + Math.max(cout, 0.05);
           // la fibre a rendu la main : le temps de calcul s'écoule
@@ -1679,8 +1826,16 @@
     options = options || {};
     var sc = options.scenario || {};
     var m = new Machine(code, { mode: options.mode, scenario: sc, maxPas: options.maxPas });
-    m.avancer(sc.duree || (options.mode === "python" ? 60000 : 10000));
+    m.avancer(sc.duree || (sc.labo ? 240000 : options.mode === "python" ? 60000 : 10000));
     return m;
+  }
+  /** Le code se lit-il comme du Python pur (console, robot du labyrinthe) plutôt que comme celui de l'éditeur de la carte ? */
+  function modeDe(langage) { return langage === "python" || langage === "robot" || langage === "robot-blocs" ? "python" : "makecode"; }
+  /** Nombre d'instructions d'un programme (une par ligne) : mesure des défis « code le plus court ». Commentaires et lignes vides ne comptent pas. */
+  function compterLignes(ast) {
+    var n = 0;
+    (function bloc(l) { l.forEach(function (s) { n++; if (s.corps) bloc(s.corps); if (s.sinon && s.sinon.length) { if (!(s.sinon.length === 1 && s.sinon[0].k === "if")) n++; bloc(s.sinon); } }); })(ast.corps);
+    return n;
   }
 
   function structure(ast) {
@@ -1724,14 +1879,16 @@
 
   /**
    * Vérifie une réponse { code } contre une liste de vérifications.
-   * tache = { langage: "blocs"|"makecode"|"python", verifs: [...] }. Chaque vérif :
+   * tache = { langage: "blocs"|"makecode"|"python"|"robot"|"robot-blocs", verifs: [...] }. Chaque vérif :
    *   { type: "sortie", scenario?: { entrees: [...] }, attendu: ["ligne", …], contient?: true, ignorerCasse?, espaces? }
    *   { type: "affichages", scenario?, attendu: ["3","2","1","HEART"…], debut?: true }   (ce que montre la matrice, dans l'ordre)
    *   { type: "leds", scenario?, t?: ms (sinon fin), allumees: ["x,y", …] , exactes?: true }
-   *   { type: "sons", scenario?, notes: [262, …], min?: n }
+   *   { type: "sons", scenario?, notes: [262, …], min?: n, differentes?: n }
    *   { type: "radio", scenario?, envoye: [valeurs] }
    *   { type: "rover", scenario: { arene… }, zone?: id, avant?: ms, sansCollision?: true, ligneMin?: %, arret?: true, distanceMin? }
    *   { type: "drone", scenario: { espace… }, balises?: [ids], pose?: true, sansCrash?: true, altitudeMin?: cm }
+   *   { type: "labo", scenario?: { labo… } (sinon le labyrinthe de la tâche), arrivee?: true, cristaux?: n | "tous", dessin?: true, dit?: ["…"], pos?: [x, y], pasMax?: n, peintes?: n, couleurs?: n }
+   *   { type: "commentaires", min: n }   (lignes de commentaire écrites par l'élève)
    *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"…, min?: 1, max? }
    *   { type: "fonction", nom: "carre", appels: [{ args: [3], retour: 9 }, …] }
    *   { type: "globale", nom, valeur, scenario? }
@@ -1741,7 +1898,7 @@
   function verifier(tache, reponse, opts) {
     opts = opts || {};
     var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
-    var mode = tache.langage === "python" ? "python" : "makecode";
+    var mode = modeDe(tache.langage), labo = tache.monde && tache.monde.labo;
     var resultats = [], cache = {};
     var ast = null, erreurSyntaxe = null;
     try { ast = analyser(code); } catch (e) { if (e instanceof ErreurPy) erreurSyntaxe = e; else throw e; }
@@ -1749,6 +1906,7 @@
     if (erreurSyntaxe) return { ok: false, resultats: [], erreur: erreurSyntaxe.texte(), message: "Le programme ne démarre pas. " + erreurSyntaxe.texte() };
     var struct = structure(ast);
     function lancer(sc) {
+      if (labo && !(sc && sc.labo)) sc = Object.assign({}, tache.monde, sc || {}); // robot : par défaut, le labyrinthe affiché
       var k = JSON.stringify(sc || {});
       if (!cache[k]) cache[k] = executer(code, { mode: mode, scenario: sc || {}, maxPas: opts.maxPas || 1500000 });
       return cache[k];
@@ -1759,6 +1917,9 @@
         if (v.type === "structure") {
           var n = struct[v.contient] || 0;
           ok = n >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || n <= v.max);
+        } else if (v.type === "commentaires") {
+          var nc = commentaires(code);
+          ok = nc.length >= (v.min || 1);
         } else if (v.type === "fonction") {
           var m0 = lancer(v.scenario);
           var f = m0.globales[v.nom];
@@ -1812,7 +1973,8 @@
             }
             case "sons": {
               var fr = m.monde.sons.map(function (s) { return s.f; });
-              ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
+              if (v.differentes) ok = fr.filter(function (f, i) { return fr.indexOf(f) === i; }).length >= v.differentes;
+              else ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
               break;
             }
             case "radio": {
@@ -1820,7 +1982,33 @@
               ok = sousSuite(env, (v.envoye || []).map(String)) && (v.groupe === undefined || m.monde.radioEnvois.every(function (e) { return e.groupe === v.groupe; }));
               break;
             }
-            case "globale": ok = egalJson(m.globales[v.nom], v.valeur); break;
+            case "globale": {
+              var vg = m.globales[v.nom];
+              ok = egalJson(vg, v.valeur) && (!v.genre || nomType(vg) === v.genre);
+              if (!ok && opts.detail) detail = vg === undefined ? "la variable « " + v.nom + " » n'existe pas à la fin du programme" : "« " + v.nom + " » vaut " + enTexte(vg, mode, true) + ", c'est " + decrireType(vg);
+              break;
+            }
+            case "labo": {
+              var lb = m.monde.labo;
+              ok = !!lb;
+              if (ok && !m.termine) { ok = false; detail = "le programme ne s'arrête jamais : boucle infinie"; break; }
+              if (ok && v.arrivee && !lb.arrive()) { ok = false; detail = "Bipo n'est pas sur la case d'arrivée à la fin"; }
+              if (ok && v.cristaux !== undefined) { var voulus = v.cristaux === "tous" ? lb.total : v.cristaux; if (lb.sac !== voulus) { ok = false; detail = "Bipo a ramassé " + lb.sac + (lb.sac > 1 ? " cristaux" : " cristal") + " sur " + voulus; } }
+              if (ok && v.dessin) { var ds = lb.dessin(); if (ds.bonnes < ds.total || ds.deTrop) { ok = false; detail = ds.bonnes < ds.total ? ds.bonnes + " case" + (ds.bonnes > 1 ? "s" : "") + " sur " + ds.total + " de la bonne couleur" : ds.deTrop + " case" + (ds.deTrop > 1 ? "s peintes" : " peinte") + " en trop"; } }
+              if (ok && v.dit) {
+                var paroles = lb.dits.map(function (d) { return normLigne(d.texte, { espaces: true, casse: v.ignorerCasse }); }), dv = v.dit.map(function (d) { return normLigne(d, { espaces: true, casse: v.ignorerCasse }); });
+                ok = v.exact ? paroles.length === dv.length && dv.every(function (d, i) { return paroles[i] === d; }) : sousSuite(paroles, dv);
+                if (!ok && opts.detail) detail = paroles.length ? "Bipo a dit : " + paroles.slice(-4).join(" / ") : "Bipo n'a rien dit";
+              }
+              if (ok && v.pos && (lb.x !== v.pos[0] || lb.y !== v.pos[1])) { ok = false; detail = "Bipo ne s'arrête pas sur la bonne case"; }
+              if (ok && (v.peintes || v.couleurs)) { // création libre : assez de cases, assez de couleurs
+                var encres = {}, nbc = Object.keys(lb.peinture).map(function (k) { encres[lb.peinture[k]] = 1; }).length, nbe = Object.keys(encres).length;
+                ok = nbc >= (v.peintes || 0) && nbe >= (v.couleurs || 0);
+                if (!ok) detail = nbc + " case" + (nbc > 1 ? "s peintes" : " peinte") + ", " + nbe + " couleur" + (nbe > 1 ? "s" : "");
+              }
+              if (ok && v.pasMax !== undefined && lb.pas > v.pasMax) { ok = false; detail = "Bipo a parcouru " + lb.pas + " cases, il en faut " + v.pasMax + " au plus"; }
+              break;
+            }
             case "rover": {
               var r = m.monde.rover;
               ok = !!r;
@@ -1853,8 +2041,17 @@
       resultats.push({ ok: ok, message: v.message || "Une vérification n'est pas réussie.", detail: detail, garde: !!v.garde });
     });
     var rates = resultats.filter(function (r) { return !r.ok; });
+    if (rates.length && opts.detail && (tache.langage === "robot" || tache.langage === "robot-blocs")) {
+      var pg = pieges(ast)[0];
+      if (pg) rates[0].detail = "Ligne " + pg.ligne + " : " + pg.message;
+    }
     var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
     var bilan = { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+    // Défi du code le plus court (tache.mesure = "lignes", medailles en nombre d'instructions)
+    if (bilan.ok && tache.medailles && tache.mesure === "lignes") {
+      var nl = compterLignes(ast);
+      bilan.mesure = { lignes: nl, medaille: medailleDe(tache.medailles, nl) };
+    } else
     // Mission chronométrée (tache.medailles = { or: ms, argent: ms }) : temps de la mission dans le monde visible de la tâche
     if (bilan.ok && tache.medailles && tache.monde) {
       var tps = tempsMission(lancer(tache.monde));
@@ -1880,6 +2077,38 @@
       return t;
     }
     return null;
+  }
+  // Fonctions du robot : écrites sans parenthèses, elles ne font rien (et « while mur_devant: » serait toujours vrai). Python ne dit rien, nous si.
+  var FONCTIONS_LABO = ["avancer", "reculer", "tourner_droite", "tourner_gauche", "ramasser", "peindre", "dire", "attendre", "jouer", "mur_devant", "cristal_ici", "est_arrive", "couleur_ici", "distance_mur", "nb_cristaux"];
+  /** Pièges que Python accepte sans rien dire : fonction du robot sans parenthèses, « == » utilisé pour ranger une valeur. */
+  function pieges(ast) {
+    var l = [], ecrits = {};
+    function voir(e, ligne) {
+      if (!e || typeof e !== "object") return;
+      if (estTableau(e)) { e.forEach(function (x) { voir(x, ligne); }); return; }
+      var li = e.ligne || ligne;
+      if (e.k === "assign") e.cibles.forEach(function (c) { if (c.k === "nom") ecrits[c.nom] = true; });
+      if (e.k === "expr" && e.val.k === "compare" && e.val.ops[0] === "==") l.push({ ligne: li, message: "« == » compare deux valeurs. Pour ranger une valeur dans une variable, écris un seul « = »." });
+      if (e.k === "nom") { if (FONCTIONS_LABO.indexOf(e.nom) >= 0 && !ecrits[e.nom]) l.push({ ligne: li, message: "« " + e.nom + " » est écrit sans parenthèses : la fonction n'est pas appelée. Écris " + e.nom + "()." }); return; }
+      Object.keys(e).forEach(function (k) {
+        if (k === "ligne" || k === "cibles" || (k === "f" && e.k === "appel" && e.f.k === "nom")) return;
+        if (e[k] && typeof e[k] === "object") voir(e[k], li);
+      });
+    }
+    voir(ast.corps, 0);
+    return l;
+  }
+  /** Textes des commentaires d'un programme (# …) écrits avec au moins trois lettres, hors chaînes de caractères. */
+  function commentaires(code) {
+    var l = [];
+    String(code).split("\n").forEach(function (r) {
+      var q = null;
+      for (var i = 0; i < r.length; i++) {
+        var c = r[i];
+        if (q) { if (c === "\\") i++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === "#") { var x = r.slice(i + 1).trim(); if (/[A-Za-zÀ-ÿ]{3}/.test(x)) l.push(x); break; }
+      }
+    });
+    return l;
   }
   function medailleDe(seuils, temps) { return temps <= seuils.or ? "or" : temps <= seuils.argent ? "argent" : "bronze"; }
   function sousSuite(vus, attendus) { var i = 0; for (var k = 0; k < vus.length && i < attendus.length; k++) if (vus[k] === attendus[i]) i++; return i === attendus.length; }
@@ -1910,6 +2139,12 @@
     verifier: verifier,
     tempsMission: tempsMission,
     medailleDe: medailleDe,
+    modeDe: modeDe,
+    compterLignes: function (code) { return compterLignes(analyser(code)); },
+    commentaires: commentaires,
+    pieges: function (code) { try { return pieges(analyser(code)); } catch (e) { if (e instanceof ErreurPy) return []; throw e; } },
+    typeDe: nomType,
+    COULEURS_LABO: COULEURS_LABO,
     structure: function (code) { return structure(analyser(code)); },
     enTexte: enTexte,
     ICONES: ICONES, FLECHES: FLECHES, POLICE: POLICE, NOTES: NOTES,

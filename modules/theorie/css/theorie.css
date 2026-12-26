@@ -240,3 +240,5 @@ div.activite-etiqueter { display: grid; grid-template-columns: minmax(0, 3fr) mi
 .activite-intro .schema-consigne { display: block; width: 100%; max-width: 30rem; height: auto; margin: .5rem auto; border: 1px solid var(--bordure, #cbd5e1); border-radius: 10px; background: #f8fafc; }
 .note-lecon { margin: .6rem 0; padding: .7rem 1rem; border: 1px solid #7c5c1e; border-left: 4px solid #facc15; border-radius: 8px; background: #2a2210; color: #fdf3d0; } /* document à lire (cahier des charges) */
 .note-lecon p { margin: .3rem 0; } .note-lecon p:first-child { color: #fde68a; }
+/* Logigrammes dessinés dans une leçon : jamais plus larges que l'écran d'un téléphone. */
+.lecon-corps .schema-logi { display: block; max-width: 100%; height: auto; margin: .75rem auto; border-radius: 10px; background: #f8fafc; }

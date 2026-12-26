@@ -1,0 +1,378 @@
+{
+ "titre": "Améliorer un logigramme",
+ "enonce": "<p>Le besoin a changé : adapte le logigramme existant.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Ce logigramme amène Bipo au mur. Nouveau besoin : ensuite, il doit tourner à droite et rejoindre le portail.",
+   "langage": "robot",
+   "banque": [
+    {
+     "id": "av",
+     "texte": "avancer",
+     "py": "avancer()",
+     "genre": "action"
+    },
+    {
+     "id": "dr",
+     "texte": "tourner à droite",
+     "py": "tourner_droite()",
+     "genre": "action"
+    },
+    {
+     "id": "ga",
+     "texte": "tourner à gauche",
+     "py": "tourner_gauche()",
+     "genre": "action"
+    },
+    {
+     "id": "ram",
+     "texte": "ramasser le cristal",
+     "py": "ramasser()",
+     "genre": "action"
+    },
+    {
+     "id": "libre",
+     "texte": "pas de mur devant ?",
+     "py": "not mur_devant()",
+     "genre": "test"
+    },
+    {
+     "id": "pasla",
+     "texte": "pas arrivé ?",
+     "py": "not est_arrive()",
+     "genre": "test"
+    },
+    {
+     "id": "fini",
+     "texte": "dire « Fini »",
+     "py": "dire(\"Fini\")",
+     "genre": "es"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "tantque",
+      "v": "libre",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av"
+       }
+      ]
+     },
+     {
+      "k": "action",
+      "v": "dr"
+     },
+     {
+      "k": "tantque",
+      "v": "pasla",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av"
+       }
+      ]
+     }
+    ]
+   },
+   "points": 2,
+   "symboles": [
+    "action",
+    "es",
+    "tantque"
+   ],
+   "depart": {
+    "arbre": [
+     {
+      "k": "tantque",
+      "v": "libre",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av"
+       }
+      ]
+     }
+    ]
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Ajoute deux choses APRÈS la première boucle.",
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "####.#",
+       "####.#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "type": "logigramme",
+   "consigne": "Bipo fait 3 côtés du carré. Nouveau besoin : il doit faire le tour complet et jouer un do à chaque coin.",
+   "langage": "robot",
+   "banque": [
+    {
+     "id": "n0",
+     "texte": "n ← 0",
+     "py": "n = 0",
+     "genre": "action"
+    },
+    {
+     "id": "n1",
+     "texte": "n ← n + 1",
+     "py": "n = n + 1",
+     "genre": "action"
+    },
+    {
+     "id": "t3",
+     "texte": "n < 3 ?",
+     "py": "n < 3",
+     "genre": "test"
+    },
+    {
+     "id": "t4",
+     "texte": "n < 4 ?",
+     "py": "n < 4",
+     "genre": "test"
+    },
+    {
+     "id": "av2",
+     "texte": "avancer de 2 cases",
+     "py": "avancer(2)",
+     "genre": "action"
+    },
+    {
+     "id": "dr",
+     "texte": "tourner à droite",
+     "py": "tourner_droite()",
+     "genre": "action"
+    },
+    {
+     "id": "bip",
+     "texte": "jouer la note do",
+     "py": "jouer(\"do\")",
+     "genre": "es"
+    },
+    {
+     "id": "ram",
+     "texte": "ramasser le cristal",
+     "py": "ramasser()",
+     "genre": "action"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit faire le tour complet et revenir au départ.",
+     "pos": [
+      1,
+      1
+     ],
+     "pasMax": 8
+    },
+    {
+     "type": "sons",
+     "message": "Il faut un do à chaque coin : 4 notes.",
+     "notes": [
+      262,
+      262,
+      262,
+      262
+     ]
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "action",
+      "v": "n0"
+     },
+     {
+      "k": "tantque",
+      "v": "t4",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av2"
+       },
+       {
+        "k": "es",
+        "v": "bip"
+       },
+       {
+        "k": "action",
+        "v": "dr"
+       },
+       {
+        "k": "action",
+        "v": "n1"
+       }
+      ]
+     }
+    ]
+   },
+   "points": 2,
+   "symboles": [
+    "action",
+    "es",
+    "tantque"
+   ],
+   "depart": {
+    "arbre": [
+     {
+      "k": "action",
+      "v": "n0"
+     },
+     {
+      "k": "tantque",
+      "v": "t3",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av2"
+       },
+       {
+        "k": "action",
+        "v": "dr"
+       },
+       {
+        "k": "action",
+        "v": "n1"
+       }
+      ]
+     }
+    ]
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "#.#.#",
+      "#...#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Change la question du losange, et ajoute une sortie dans la boucle."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le client demande : « Bipo doit s'arrêter aussi si sa batterie est vide. » Que faut-il modifier ?",
+   "choix": [
+    "Le mot Début",
+    "La dernière action seulement",
+    "La condition de la boucle, en ajoutant un ET",
+    "La couleur du losange"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ce programme ramasse 2 cristaux. Nouveau besoin : il y en a 5, et Bipo doit dire « Sac plein » à la fin.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser les 5 cristaux.",
+     "cristaux": "tous"
+    },
+    {
+     "type": "labo",
+     "message": "Bipo doit dire Sac plein, une seule fois.",
+     "dit": [
+      "Sac plein"
+     ],
+     "exact": true
+    }
+   ],
+   "points": 2,
+   "depart": "n = 0\nwhile n < 2:\n    avancer(2)\n    ramasser()\n    n = n + 1\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#############",
+      "#D.*.*.*.*.*#",
+      "#############"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Une modification dans le while, une ligne sans retrait à la fin."
+  }
+ ]
+}

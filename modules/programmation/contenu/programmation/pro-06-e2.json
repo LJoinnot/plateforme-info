@@ -1,0 +1,246 @@
+{
+ "titre": "La boucle while",
+ "enonce": "<p>Utilise les capteurs de Bipo : le même programme doit marcher partout.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bipo doit aller jusqu'au bout, quelle que soit la longueur du couloir.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir court : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Couloir long : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "#########",
+        "#D.....A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle while avec un capteur.",
+     "contient": "while",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "« Tant qu'il n'y a pas de mur devant » : while not mur_devant():",
+   "mondes": [
+    {
+     "nom": "Couloir court",
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir long",
+     "labo": {
+      "carte": [
+       "#########",
+       "#D.....A#",
+       "#########"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle boucle choisir ?",
+   "categories": [
+    "for",
+    "while"
+   ],
+   "elements": [
+    "Avancer jusqu'au mur",
+    "Dire « Bip » 10 fois",
+    "Attendre que la température baisse",
+    "Dessiner les 4 côtés d'un carré",
+    "Recommencer tant que le code est faux",
+    "Distribuer 5 cartes"
+   ],
+   "solution": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 2
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce compte à rebours ne s'arrête jamais ! Lance-le, clique sur ■ Arrêter, puis ajoute la ligne qui manque. Bipo doit dire 3, 2, 1, puis Partez.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit dire 3, 2, 1, puis Partez.",
+     "dit": [
+      "3",
+      "2",
+      "1",
+      "Partez"
+     ],
+     "exact": true
+    },
+    {
+     "type": "structure",
+     "message": "Garde la boucle while.",
+     "contient": "while",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "n = 3\nwhile n > 0:\n    dire(n)\ndire(\"Partez\")\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "n doit diminuer de 1 à chaque tour."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quand une boucle while s'arrête-t-elle ?",
+   "choix": [
+    "Quand sa condition devient fausse",
+    "Quand sa condition devient vraie",
+    "Après 10 tours",
+    "Quand on arrive à la dernière ligne du fichier"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Défi : deux couloirs, puis le portail. Un seul programme pour les deux labyrinthes, le plus court possible.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "#######",
+        "#D...##",
+        "####.##",
+        "####A##",
+        "#######",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise des boucles while.",
+     "contient": "while",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..##",
+      "###.##",
+      "###.##",
+      "###A##",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Aller au mur, tourner, aller au mur. Peut-on mettre une boucle dans une boucle ?",
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "######",
+       "#D..##",
+       "###.##",
+       "###.##",
+       "###A##",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D...##",
+       "####.##",
+       "####A##",
+       "#######",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   ],
+   "medailles": {
+    "or": 4,
+    "argent": 5
+   },
+   "mesure": "lignes"
+  }
+ ]
+}

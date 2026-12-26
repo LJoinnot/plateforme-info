@@ -1,0 +1,196 @@
+{
+ "titre": "Les fonctions de Python",
+ "enonce": "<p>La boîte à outils du langage, sans robot… ou presque.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque appel à sa réponse.",
+   "gauche": [
+    "round(7.8)",
+    "max(3, 11, 6)",
+    "min(3, 11, 6)",
+    "abs(-4)",
+    "len(\"robot\")"
+   ],
+   "droite": [
+    "8",
+    "11",
+    "3",
+    "4",
+    "5"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande deux scores (des entiers), puis affiche le meilleur grâce à une fonction prédéfinie.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 12 et 17, il faut afficher 17.",
+     "attendu": [
+      "17"
+     ],
+     "scenario": {
+      "entrees": [
+       "12",
+       "17"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 20 et 5, il faut afficher 20.",
+     "attendu": [
+      "20"
+     ],
+     "scenario": {
+      "entrees": [
+       "20",
+       "5"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise la fonction max.",
+     "contient": "appel:max",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "astuce": "max(a, b) rend le plus grand des deux."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Bipo doit atteindre le mur en UN seul ordre avancer, grâce au capteur distance_mur().",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "########",
+        "#D....A#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Demande la distance au capteur.",
+     "contient": "appel:distance_mur",
+     "min": 1
+    },
+    {
+     "type": "structure",
+     "message": "Pas de boucle cette fois : un seul ordre avancer.",
+     "contient": "while",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "points": 4,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "La réponse d'une fonction peut servir de paramètre à une autre.",
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "########",
+       "#D....A#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Demande un prix (à virgule), puis affiche-le arrondi à l'entier le plus proche.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 12.75, il faut afficher 13.",
+     "attendu": [
+      "13"
+     ],
+     "scenario": {
+      "entrees": [
+       "12.75"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 8.2, il faut afficher 8.",
+     "attendu": [
+      "8"
+     ],
+     "scenario": {
+      "entrees": [
+       "8.2"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise la fonction qui arrondit.",
+     "contient": "appel:round",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "astuce": "float pour lire, round pour arrondir."
+  }
+ ]
+}

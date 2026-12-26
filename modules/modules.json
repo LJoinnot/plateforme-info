@@ -56,12 +56,16 @@
    "parent": "logiciels"
   },
   {
-   "id": "blockly",
+   "id": "programmation",
    "titre": "Programmation",
-   "icone": "🧩",
-   "dossier": "blockly",
-   "onglets": "Blockly",
+   "icone": "🤖",
+   "dossier": "programmation",
+   "onglets": "Programmation",
    "etat": "masque",
+   "catalogue": "modules/programmation/contenu/programmation/catalogue.json",
+   "entree": "#/programmation",
+   "apercu": "#/programmation",
+   "description": "Guider le robot Bipo : séquence, variables, opérateurs, logigrammes et boucles, en blocs puis en Python.",
    "annee": "3e",
    "parent": "cmd"
   },

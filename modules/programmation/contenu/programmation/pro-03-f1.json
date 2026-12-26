@@ -1,0 +1,63 @@
+{
+ "titre": "Formatif : la mémoire de la station",
+ "enonce": "<p>Variables, types, print et input.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque valeur dans son type.",
+   "categories": [
+    "entier",
+    "flottant",
+    "booléen",
+    "texte"
+   ],
+   "elements": [
+    "100",
+    "19.99",
+    "False",
+    "\"3.5\"",
+    "-1",
+    "2.0"
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que contient la variable b à la fin ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>a = 4\nb = a + 2\na = 10\nb = b * 2</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que contient la variable après reponse = input(\"Nombre ? \") si on tape 8 ?",
+   "choix": [
+    "Le texte \"8\"",
+    "L'entier 8",
+    "Le flottant 8.0",
+    "Le booléen True"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Déclare trois variables : planete (le texte Mars), distance (le flottant 1.52) et habitee (le booléen faux).",
+   "langage": "robot",
+   "points": 3,
+   "depart": ""
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande un nombre de cristaux (entier), puis affiche ce nombre augmenté de 10.",
+   "langage": "robot",
+   "points": 2,
+   "depart": ""
+  }
+ ]
+}

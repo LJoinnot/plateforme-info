@@ -1,0 +1,133 @@
+{
+ "titre": "Les symboles du logigramme",
+ "enonce": "<p>Reconnaître les formes et leur contenu.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque forme à son rôle.",
+   "gauche": [
+    "Ovale",
+    "Rectangle",
+    "Parallélogramme",
+    "Losange"
+   ],
+   "droite": [
+    "Début ou fin",
+    "Action ou calcul",
+    "Entrée ou sortie",
+    "Test : oui ou non"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans quelle forme écrire chaque texte ?",
+   "categories": [
+    "Rectangle",
+    "Parallélogramme",
+    "Losange"
+   ],
+   "elements": [
+    "tourner à gauche",
+    "afficher le score",
+    "score > 10 ?",
+    "vies ← vies - 1",
+    "lire l'âge",
+    "arrivé ?",
+    "dire « Bravo »"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1
+   ],
+   "points": 3,
+   "astuce": "Lire, afficher, dire, jouer un son : la machine échange avec l'extérieur, donc parallélogramme."
+  },
+  {
+   "id": "e1",
+   "type": "etiqueter",
+   "consigne": "Voici le logigramme d'une bouilloire électrique. Que faut-il écrire dans chaque forme ?",
+   "schema": "medias/logi-bouilloire.svg",
+   "zones": [
+    {
+     "x": 50,
+     "y": 4.7
+    },
+    {
+     "x": 50,
+     "y": 15.6
+    },
+    {
+     "x": 50,
+     "y": 30.4
+    },
+    {
+     "x": 50,
+     "y": 45.2
+    },
+    {
+     "x": 50,
+     "y": 56.7
+    },
+    {
+     "x": 50,
+     "y": 72.9
+    },
+    {
+     "x": 50,
+     "y": 84.4
+    },
+    {
+     "x": 50,
+     "y": 95.3
+    }
+   ],
+   "etiquettes": [
+    "Température < 100 ET couvercle fermé ?",
+    "Couper le courant",
+    "Début",
+    "Chauffer l'eau",
+    "Jouer un bip",
+    "Lire la température",
+    "Relire la température",
+    "Fin"
+   ],
+   "solution": [
+    2,
+    5,
+    0,
+    3,
+    6,
+    1,
+    4,
+    7
+   ],
+   "points": 4,
+   "astuce": "La boucle doit relire la température à chaque tour, sinon la réponse du test ne changerait jamais."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Suis ce logigramme. Combien de notes entend-on ?",
+   "attendu": 5,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "n vaut 0, 1, 2, 3, 4 : à chaque fois le test répond oui.",
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-notes.svg' alt='n reçoit 0. Tant que n est plus petit que 5 : jouer une note, puis n reçoit n + 1. Sinon : fin.'></p>"
+  }
+ ]
+}

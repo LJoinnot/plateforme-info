@@ -15,6 +15,7 @@ import { frappe, raccourci, touche } from "../../clavier/js/activites-clavier.js
 import { activiteDocument } from "../../traitement-texte/js/astrotexte.js";
 import { activiteDiaporama } from "../../presentations/js/astrodiapo.js";
 import { activiteProgramme } from "../../programmation/js/atelier.js";
+import "../../programmation/js/atelier-robot.js"; // langages « robot » et « robot-blocs » (planète Programmation des 3e)
 import { activiteReseau } from "../../reseau/js/astroreseau.js";
 import { activiteScene } from "../../unity/js/astrostudio.js";
 import { bits, rj45, chemin, tableauJeu } from "../../reseau/js/jeux.js";

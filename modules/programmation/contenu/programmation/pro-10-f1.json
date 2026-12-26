@@ -1,0 +1,94 @@
+{
+ "titre": "Formatif : la mission de secours",
+ "enonce": "<p>Une mission complète : du besoin au programme.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel outil choisir ?",
+   "gauche": [
+    "Se souvenir du nombre de cristaux",
+    "Recommencer 6 fois",
+    "S'arrêter devant un mur",
+    "Expliquer une partie du programme"
+   ],
+   "droite": [
+    "Une variable",
+    "Une boucle for",
+    "Une boucle while et un capteur",
+    "Un commentaire"
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bipo ramasse un cristal sur chaque case jusqu'au mur, en comptant avec une variable, puis il dit combien il en a. Le programme doit réussir dans les deux couloirs. Ajoute au moins 2 commentaires.",
+   "langage": "robot",
+   "points": 4,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D****#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D****#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "#########",
+       "#D******#",
+       "#########"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Peins le carré en violet avec des boucles, puis joue do2.",
+   "langage": "robot",
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "#.#.#",
+      "#...#",
+      "#####"
+     ],
+     "cap": "est",
+     "modele": [
+      ".....",
+      ".ppp.",
+      ".p.p.",
+      ".ppp.",
+      "....."
+     ]
+    }
+   }
+  }
+ ]
+}

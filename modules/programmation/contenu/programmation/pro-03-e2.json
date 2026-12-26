@@ -1,0 +1,145 @@
+{
+ "titre": "Dialoguer avec le programme",
+ "enonce": "<p>Le programme questionne, tu réponds dans la console.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Demande le prénom, puis affiche : Bonjour Lina (avec le prénom tapé).",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec Lina, il faut afficher : Bonjour Lina",
+     "attendu": [
+      "Bonjour Lina"
+     ],
+     "scenario": {
+      "entrees": [
+       "Lina"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec Noé, il faut afficher : Bonjour Noé",
+     "attendu": [
+      "Bonjour Noé"
+     ],
+     "scenario": {
+      "entrees": [
+       "Noé"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "astuce": "print(\"Bonjour\", prenom) ajoute tout seul l'espace entre les deux."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce programme plante. Lis le message, puis corrige la première ligne : l'année prochaine, on aura un an de plus.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "À 14 ans, il faut afficher 15.",
+     "attendu": [
+      "15"
+     ],
+     "scenario": {
+      "entrees": [
+       "14"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 11 ans, il faut afficher 12.",
+     "attendu": [
+      "12"
+     ],
+     "scenario": {
+      "entrees": [
+       "11"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "age = input(\"Ton âge ? \")\nprint(age + 1)\n",
+   "astuce": "input rend un texte : il faut le convertir en entier avec int(…)."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quelle conversion choisir ?",
+   "gauche": [
+    "Un nombre d'élèves",
+    "Une taille en mètres",
+    "Un prénom"
+   ],
+   "droite": [
+    "int(input(…))",
+    "float(input(…))",
+    "input(…)"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Demande combien de cases avancer, puis fais avancer Bipo d'autant.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Si on tape 3, Bipo doit avancer de 3 cases.",
+     "pos": [
+      4,
+      1
+     ],
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "labo",
+     "message": "Si on tape 5, Bipo doit avancer de 5 cases.",
+     "pos": [
+      6,
+      1
+     ],
+     "scenario": {
+      "entrees": [
+       "5"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "astuce": "Il faut une variable, une question et une conversion.",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D.....#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   }
+  }
+ ]
+}

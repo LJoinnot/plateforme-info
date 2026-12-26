@@ -1,0 +1,127 @@
+{
+ "titre": "Donner des ordres à Bipo",
+ "sections": [
+  {
+   "titre": "Un programme, c'est quoi ?",
+   "html": "<p>Une machine ne devine rien : elle fait <strong>exactement</strong> ce qu'on lui demande. Un <strong>algorithme</strong> est la suite d'étapes qui mène au but, comme une recette de cuisine. Un <strong>programme</strong> est un algorithme écrit dans un langage que la machine comprend.</p><p>Voici <strong>Bipo</strong>, ton robot. Il vit dans un labyrinthe et il attend tes ordres.</p>"
+  },
+  {
+   "titre": "La séquence",
+   "html": "<p>Bipo exécute les ordres <strong>un par un, de haut en bas</strong>. Cette suite d'ordres s'appelle une <strong>séquence</strong>. Si tu changes l'ordre des blocs, tu changes le trajet.</p><ul><li><strong>avancer</strong> : une case dans la direction où il regarde (l'antenne jaune est à l'avant) ;</li><li><strong>tourner à droite</strong> ou <strong>à gauche</strong> : un quart de tour <em>sur place</em>, sans changer de case ;</li><li><strong>ramasser le cristal</strong> : seulement s'il y en a un sur sa case.</li></ul>"
+  },
+  {
+   "titre": "Sa droite, pas la tienne",
+   "html": "<p>Quand Bipo descend vers toi, <strong>sa</strong> droite est à <strong>ta</strong> gauche. L'astuce : mets-toi à sa place et tourne la tête (ou la feuille) dans le même sens que lui.</p>"
+  },
+  {
+   "titre": "Et s'il se trompe ?",
+   "html": "<p>Si Bipo fonce dans un mur, il s'arrête : c'est un <strong>bug</strong>, une erreur dans le programme. Ce n'est pas grave, tous les programmeurs en font chaque jour. On lit le message, on corrige, on recommence.</p><p>Le bouton <strong>⏭ Pas à pas</strong> exécute un seul ordre à la fois : idéal pour voir où ça coince.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Bipo suit la séquence",
+  "langage": "robot-blocs",
+  "depart": {
+   "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+     {
+      "type": "rb_depart",
+      "inputs": {
+       "CORPS": {
+        "block": {
+         "type": "rb_avancer",
+         "next": {
+          "block": {
+           "type": "rb_avancer",
+           "next": {
+            "block": {
+             "type": "rb_tourner",
+             "fields": {
+              "SENS": "droite"
+             },
+             "next": {
+              "block": {
+               "type": "rb_avancer",
+               "next": {
+                "block": {
+                 "type": "rb_ramasser",
+                 "next": {
+                  "block": {
+                   "type": "rb_tourner",
+                   "fields": {
+                    "SENS": "gauche"
+                   },
+                   "next": {
+                    "block": {
+                     "type": "rb_avancer",
+                     "next": {
+                      "block": {
+                       "type": "rb_avancer"
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "x": 20,
+      "y": 20
+     }
+    ]
+   }
+  },
+  "monde": {
+   "labo": {
+    "carte": [
+     "#######",
+     "#D..###",
+     "###*.A#",
+     "#######"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Huit ordres, empilés dans une séquence. Bipo regarde vers la droite.",
+    "pause": 3200
+   },
+   {
+    "texte": "Pas à pas : le premier bloc s'allume, puis Bipo avance d'une case, et encore une.",
+    "pause": 2400,
+    "action": "pas",
+    "valeur": 2
+   },
+   {
+    "texte": "« Tourner à droite » : il pivote sur place, il ne change pas de case.",
+    "pause": 2600,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "Il descend d'une case, puis ramasse le cristal.",
+    "pause": 2400,
+    "action": "pas",
+    "valeur": 2
+   },
+   {
+    "texte": "Et maintenant tout d'un coup, à vitesse normale.",
+    "pause": 7500,
+    "action": "executer"
+   }
+  ],
+  "voirPython": false
+ }
+}
