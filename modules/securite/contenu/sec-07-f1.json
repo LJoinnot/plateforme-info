@@ -162,6 +162,37 @@
    }
   },
   {
+   "id": "s4",
+   "type": "systeme",
+   "consigne": "Le poste d'accueil reçoit les visiteurs de la station. Pour le compte « Accueil » : bloque les clés USB, la boutique d'applications et les paramètres du système. Laisse-lui la caméra, qui sert aux appels vidéo, et ne bloque rien à Mme Vega.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Accueil",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "comptes"
+   ]
+  },
+  {
    "id": "q1",
    "type": "qcm",
    "consigne": "Sur un même fichier, un refus et une autorisation se contredisent. Qui gagne ?",

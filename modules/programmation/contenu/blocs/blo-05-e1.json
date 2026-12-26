@@ -131,7 +131,8 @@
      "type": "structure",
      "message": "La flèche qui remonte est une boucle sans fin : il faut « toujours ».",
      "contient": "appel:basic.forever",
-     "min": 1
+     "min": 1,
+     "garde": true
     },
     {
      "type": "structure",

@@ -331,3 +331,7 @@ for (const [type, fichier, nom] of [["canevas", "canevas", "activiteCanevas"], [
     return api;
   };
 }
+// … et plan de sauvegarde avec son banc d'essai (stratégie de sauvegarde, unité 8)
+import { activiteSauvegarde } from "../../securite/js/sauvegarde.js";
+Object.assign(TYPES, { sauvegarde: activiteSauvegarde });
+Object.assign(CSS_TYPES, { sauvegarde: "modules/securite/css/sauvegarde.css" });

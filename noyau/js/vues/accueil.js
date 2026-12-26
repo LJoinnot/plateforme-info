@@ -11,6 +11,11 @@ import { academie } from "../academie.js";
 const ICONES = { lecon: "📘", entrainement: "🏋️", formatif: "📝", sommatif: "🎯" };
 // Missions chronométrées (galaxie des 4e) : médailles déjà gagnées dans un exercice, de la meilleure à la moins bonne
 const ICONES_MEDAILLES = { or: "🥇", argent: "🥈", bronze: "🥉" };
+/** « 2 missions chronométrées » (robots, drones) ou « 2 missions budget » (étape marquée budget au catalogue : le moins cher gagne). */
+function libelleMissions(e) {
+  const genre = e.budget ? "budget" : "chronométrée";
+  return e.missions > 1 ? `${e.missions} missions ${genre}${e.budget ? "" : "s"}` : `mission ${genre}`;
+}
 function medaillesDe(exId) {
   const m = (academie.etat() || {}).medailles || {};
   return Object.keys(m).filter((k) => k.startsWith(exId + "/")).map((k) => m[k]).sort((a, b) => "or argent bronze".indexOf(a) - "or argent bronze".indexOf(b)).map((n) => ICONES_MEDAILLES[n] || "").join("");
@@ -81,7 +86,7 @@ export async function vueAccueil(ctx, opts = {}) {
       liste.append(el("li", { className: `etape etape-${e.type} ${classe}${prochaine ? " prochaine" : ""}`, dataset: { etape: e.id } },
         el("a", { href: lien, id: prochaine ? "etapeProchaine" : undefined },
           el("span", { className: "etape-icone", "aria-hidden": "true" }, ICONES[e.type]),
-          el("span", { className: "etape-texte" }, el("strong", {}, e.titre), el("small", {}, LIBELLES[e.type] + (e.missions ? (e.mesure === "lignes" ? ` · ✂️ ${e.missions > 1 ? e.missions + " défis" : "défi"} du code le plus court` : ` · 🏁 ${e.missions > 1 ? e.missions + " missions chronométrées" : "mission chronométrée"}`) : ""))),
+          el("span", { className: "etape-texte" }, el("strong", {}, e.titre), el("small", {}, LIBELLES[e.type] + (e.missions ? (e.mesure === "lignes" ? ` · ✂️ ${e.missions > 1 ? e.missions + " défis" : "défi"} du code le plus court` : ` · 🏁 ${libelleMissions(e)}`) : ""))),
           el("span", { className: "etape-etat" }, [etat || (prochaine ? "▶ À faire maintenant" : ""), e.missions ? medaillesDe(e.id) : ""].filter(Boolean).join(" ")))));
     });
     totalFaits += faits; totalEtapes += comptees;

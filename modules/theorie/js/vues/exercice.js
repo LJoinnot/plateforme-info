@@ -16,14 +16,14 @@ import { blocActivite } from "../activites.js";
 export const chargerMoteur = () => Promise.all([chargerScript("modules/theorie/js/moteur/theorie-engine.js"), chargerScript("modules/programmation/js/moteur/astro-python.js"), chargerScript("modules/programmation/js/moteur/astro-csharp.js"), chargerScript("modules/reseau/js/moteur/astro-reseau.js"), chargerScript("modules/unity/js/moteur/astro-moteur.js"), chargerScript("modules/projet/js/moteur/astro-projet.js")]);
 
 // Missions chronométrées (rover, drone) : la correction donne le temps de la mission et une médaille ;
-// missions budget (réseau) : le coût du matériel et des câbles
+// missions budget (réseau, plan de sauvegarde) : le coût du matériel
 const MEDAILLES = { bronze: { rang: 1, icone: "🥉", nom: "de bronze" }, argent: { rang: 2, icone: "🥈", nom: "d'argent" }, or: { rang: 3, icone: "🥇", nom: "d'or" } };
 const enSecondes = (ms) => (ms / 1000).toFixed(1).replace(".", ",") + " s";
 function texteMedaille(d, t) {
   const m = MEDAILLES[d.medaille], seuils = t.medailles || {};
   if (d.cout !== undefined && d.temps === undefined) { // mission budget (réseau) : le moins cher gagne
     const suiteB = d.medaille === "or" ? " Le meilleur prix : bravo, ingénieur !" : d.medaille === "argent" ? ` Pour l'or : ${seuils.or} crédits au plus.` : ` Pour l'argent : ${seuils.argent} crédits au plus.`;
-    return `${m.icone} Médaille ${m.nom} : réseau construit pour ${d.cout} crédits.${suiteB}`;
+    return `${m.icone} Médaille ${m.nom} : ${t.type === "sauvegarde" ? "plan de sauvegarde bouclé" : "réseau construit"} pour ${d.cout} crédits.${suiteB}`;
   }
   if (d.seances !== undefined) // chantier de la planète Projet : le projet livré le plus tôt gagne
     return `${m.icone} Médaille ${m.nom} : projet livré à la séance ${d.seances}.` + (d.medaille === "or" ? " Impossible de faire mieux : bravo, chef de projet !" : d.medaille === "argent" ? ` Pour l'or : ${seuils.or} séances.` : ` Pour l'argent : ${seuils.argent} séances.`);

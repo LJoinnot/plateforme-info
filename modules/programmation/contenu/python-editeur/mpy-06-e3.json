@@ -1,0 +1,621 @@
+{
+ "titre": "Le contrôle final",
+ "enonce": "<p>L'équipe Lyra pense avoir fini. Contrôle son produit face au cahier des charges, point par point, puis corrige-le.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets les étapes du contrôle final dans l'ordre.",
+   "elements": [
+    "Lancer le produit et observer, sans rien corriger",
+    "Corriger les écarts, puis tout recontrôler",
+    "Relire le cahier des charges, exigence par exigence",
+    "Noter le verdict de chaque exigence",
+    "Prévoir un essai pour chaque exigence"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Comment contrôler chaque exigence ?",
+   "categories": [
+    "En lançant le produit",
+    "En mesurant",
+    "En lisant le programme"
+   ],
+   "elements": [
+    "Le drone passe par les trois balises",
+    "Le drone se pose à moins de 30 cm du centre de la piste",
+    "Chaque fonction porte le nom de son auteur",
+    "La carte affiche un cœur à la fin du vol",
+    "Le vol dure moins de 20 secondes",
+    "Le programme est découpé en fonctions"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "p1",
+   "type": "projet",
+   "consigne": "Fais le contrôle final. Lance le produit de l'équipe Lyra, observe tout le vol et relis le programme. Donne ton verdict pour chacune des cinq exigences. Puis, dans le journal de bord, rédige le bilan du produit (genre « Bilan du projet », tâche E) : combien d'exigences sont respectées, et ce qui ne va pas.",
+   "points": 5,
+   "membres": [
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍✈️",
+     "atouts": [
+      "programmation",
+      "tests"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍💻",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "sacha",
+     "nom": "Sacha",
+     "icone": "🧑‍🎓",
+     "atouts": [
+      "rédaction",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Programmer decoller() et rentrer()",
+     "duree": 1,
+     "atout": "programmation"
+    },
+    {
+     "id": "b",
+     "nom": "Programmer tour_des_balises()",
+     "duree": 2,
+     "atout": "programmation"
+    },
+    {
+     "id": "c",
+     "nom": "Assembler le programme",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Préparer la présentation",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "e",
+     "nom": "Contrôler le produit et faire le bilan",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "c"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "controle",
+     "message": "Exigence 1 : regarde le début du vol.",
+     "exigence": "l1",
+     "verdict": "ok"
+    },
+    {
+     "type": "controle",
+     "message": "Exigence 2 : suis le drone d'une balise à l'autre.",
+     "exigence": "l2",
+     "verdict": "ok"
+    },
+    {
+     "type": "controle",
+     "message": "Exigence 3 : où est le drone à la fin du programme ?",
+     "exigence": "l3",
+     "verdict": "ko"
+    },
+    {
+     "type": "controle",
+     "message": "Exigence 4 : où est le drone quand le cœur s'affiche ?",
+     "exigence": "l4",
+     "verdict": "ko"
+    },
+    {
+     "type": "controle",
+     "message": "Exigence 5 : relis le programme, fonction par fonction.",
+     "exigence": "l5",
+     "verdict": "ok"
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « Bilan du projet » liée à la tâche E.",
+     "genre": "bilan",
+     "tache": "e",
+     "longueur": 20
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "noe",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "phase": null,
+      "qui": "ines",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "c": {
+      "phase": null,
+      "qui": "noe",
+      "seance": 3,
+      "etat": "fini"
+     },
+     "d": {
+      "phase": null,
+      "qui": "sacha",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "e": {
+      "phase": null,
+      "qui": "ines",
+      "seance": 4,
+      "etat": "encours"
+     }
+    },
+    "journal": [
+     {
+      "genre": "bilan",
+      "tache": "e",
+      "texte": "Contrôle final : 3 exigences sur 5. Le drone ne revient pas se poser : rentrer() n'est jamais appelée."
+     }
+    ],
+    "controle": {
+     "l1": "ok",
+     "l2": "ok",
+     "l3": "ko",
+     "l4": "ko",
+     "l5": "ok"
+    }
+   },
+   "controle": {
+    "titre": "le programme de l'équipe Lyra",
+    "cahier": [
+     {
+      "id": "l1",
+      "texte": "Le drone décolle de sa piste."
+     },
+     {
+      "id": "l2",
+      "texte": "Il passe par les balises 1, 2 et 3, dans cet ordre."
+     },
+     {
+      "id": "l3",
+      "texte": "Il revient se poser sur sa piste de départ."
+     },
+     {
+      "id": "l4",
+      "texte": "La carte affiche un cœur, mais seulement quand le drone est posé."
+     },
+     {
+      "id": "l5",
+      "texte": "Le programme est découpé en trois fonctions, qui portent chacune le nom de leur auteur."
+     }
+    ],
+    "produit": {
+     "langage": "makecode",
+     "code": "# Mission drone, équipe Lyra : version livrée à la séance 4\ndef decoller():            # Noé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Inès\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # Noé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nbasic.show_icon(IconNames.HEART)\n",
+     "monde": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    }
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "noe",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "qui": "ines",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "c": {
+      "qui": "noe",
+      "seance": 3,
+      "etat": "fini"
+     },
+     "d": {
+      "qui": "sacha",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "e": {
+      "qui": "ines",
+      "seance": 4,
+      "etat": "encours"
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 4,
+   "vues": [
+    "controle",
+    "journal"
+   ],
+   "nomProjet": "Mission drone",
+   "astuce": "Pendant le contrôle, on ne corrige rien : on constate. Regarde bien où se trouve le drone quand le programme se termine."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Il reste une séance : corrige le produit. Une seule ligne manque pour que les exigences 3 et 4 soient respectées. Ne modifie pas les fonctions de Noé et d'Inès.",
+   "langage": "makecode",
+   "verifs": [
+    {
+     "type": "drone",
+     "message": "Le drone ne revient pas se poser sur sa piste de départ.",
+     "pose": true,
+     "surPiste": {
+      "x": 50,
+      "y": 250,
+      "r": 30
+     },
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Le programme principal doit appeler rentrer().",
+     "contient": "appel:rentrer",
+     "min": 1
+    },
+    {
+     "type": "drone",
+     "message": "Le drone ne passe plus par les trois balises, dans l'ordre.",
+     "balises": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "garde": true,
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "La carte doit toujours afficher un cœur à la fin.",
+     "attendu": [
+      "HEART"
+     ],
+     "garde": true,
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    },
+    {
+     "type": "drone",
+     "message": "Le drone s'est écrasé.",
+     "sansCrash": true,
+     "garde": true,
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    }
+   ],
+   "points": 3,
+   "depart": "# Mission drone, équipe Lyra : version livrée à la séance 4\ndef decoller():            # Noé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Inès\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # Noé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nbasic.show_icon(IconNames.HEART)\n",
+   "monde": {
+    "espace": {
+     "l": 300,
+     "h": 300,
+     "depart": {
+      "x": 50,
+      "y": 250
+     },
+     "plafond": 220,
+     "balises": [
+      {
+       "id": "b1",
+       "nom": "Balise 1",
+       "x": 200,
+       "y": 250,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b2",
+       "nom": "Balise 2",
+       "x": 200,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b3",
+       "nom": "Balise 3",
+       "x": 50,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      }
+     ],
+     "piste": {
+      "x": 50,
+      "y": 250,
+      "r": 30
+     }
+    },
+    "duree": 40000
+   },
+   "astuce": "Une fonction ne fait rien tant qu'on ne l'appelle pas. Où faut-il appeler rentrer() pour que le cœur s'affiche après l'atterrissage ?"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "L'équipe vient de corriger un écart. Que doit-elle recontrôler ?",
+   "choix": [
+    "Seulement l'exigence corrigée",
+    "Toutes les exigences : une correction peut casser ce qui marchait",
+    "Rien : puisqu'on a corrigé, c'est bon"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Il ne reste plus de temps pour corriger le dernier écart. Que fait l'équipe ?",
+   "choix": [
+    "Elle coche « respectée » : personne ne le verra",
+    "Elle retire l'exigence du cahier des charges",
+    "Elle le signale dans son bilan et pendant la présentation"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

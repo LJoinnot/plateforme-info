@@ -1,0 +1,300 @@
+{
+ "titre": "Le contrôle final",
+ "sections": [
+  {
+   "titre": "Terminé ne veut pas dire conforme",
+   "html": "<p>Le drone vole, l'équipe est fière… mais fait-il <strong>ce qui était demandé</strong> ? La clôture d'un projet commence par un <strong>contrôle final</strong> : on reprend le cahier des charges et l'on vérifie le produit <strong>point par point</strong>.</p><p>Pourquoi point par point ? Parce qu'une impression générale, « ça a l'air de marcher », laisse passer les oublis. Un produit <strong>conforme</strong> respecte <em>chaque</em> exigence du cahier des charges.</p><div class='cahier-charges'><p><strong>Cahier des charges : la mission drone de l'équipe Vega</strong></p><ul><li>Le drone décolle, vole et se pose sans s'écraser.</li><li>Il passe par les balises 1, 2 et 3, dans cet ordre.</li><li>Il se pose sur sa piste de départ.</li><li>Une fois le drone posé, la carte affiche un cœur.</li><li>Dans le programme, chaque fonction porte le nom de son auteur en commentaire.</li></ul></div>"
+  },
+  {
+   "titre": "La fiche de contrôle",
+   "html": "<p>Pour chaque exigence, on prévoit <strong>un essai</strong>, on note <strong>ce qu'on observe</strong>, puis on rend un <strong>verdict</strong> :</p><table><tr><th>Exigence</th><th>Comment on contrôle</th><th>Constat</th><th>Verdict</th></tr><tr><td>Passer par les balises 1, 2 et 3</td><td>on lance le vol et l'on suit le drone des yeux</td><td>il tourne avant la balise 3</td><td>non respectée</td></tr><tr><td>Se poser sur la piste</td><td>on regarde où le drone se pose</td><td>50 cm à côté</td><td>non respectée</td></tr><tr><td>Afficher un cœur une fois posé</td><td>on regarde la carte à la fin du vol</td><td>le cœur s'affiche</td><td>respectée</td></tr><tr><td>Nom de l'auteur sur chaque fonction</td><td>on relit le programme</td><td>il manque sur rentrer()</td><td>non respectée</td></tr></table><p>Trois façons de contrôler : <strong>lancer</strong> le produit et observer, <strong>mesurer</strong> (une distance, une altitude, une durée), ou <strong>lire</strong> le programme. Et une règle : pendant le contrôle, <strong>on ne corrige rien</strong>. On constate d'abord, tout, jusqu'au bout.</p>"
+  },
+  {
+   "titre": "Que faire d'un écart ?",
+   "html": "<p>Un <strong>écart</strong>, c'est une exigence qui n'est pas respectée. Deux cas :</p><table><tr><th>Il reste du temps</th><th>Il ne reste plus de temps</th></tr><tr><td>on corrige <strong>un écart à la fois</strong>, puis on <strong>recontrôle tout</strong> : une correction peut casser ce qui marchait</td><td>on <strong>signale l'écart</strong> dans le bilan et pendant la présentation, sans le cacher</td></tr></table><p>Ce qu'on ne fait jamais : cocher « respectée » pour faire joli, ou changer le cahier des charges en cachette pour qu'il colle au produit. Un contrôle arrangé ne trompe que l'équipe elle-même.</p>"
+  },
+  {
+   "titre": "Du contrôle au bilan",
+   "html": "<p>Le contrôle final donne directement le <strong>bilan du produit</strong> : combien d'exigences sont respectées, lesquelles ne le sont pas, et pourquoi.</p><div class='encadre'><strong>Bilan du produit, équipe Vega.</strong> 2 exigences respectées sur 5. La balise 3 est manquée : la dernière ligne droite est trop courte de 50 cm, et le drone se pose donc à côté de la piste. Le nom de l'auteur manque sur rentrer().</div><p>Le <strong>bilan de la démarche</strong> cherche ensuite la cause. Ici, l'équipe a testé chaque fonction toute seule, mais n'a fait voler le programme complet qu'à la dernière séance. La prochaine fois : un vol complet dès que deux fonctions sont prêtes.</p>"
+  }
+ ],
+ "demo": {
+  "type": "projet",
+  "titre": "Le contrôle final de l'équipe Vega",
+  "nomProjet": "Mission drone",
+  "membres": [
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍✈️",
+    "atouts": [
+     "programmation",
+     "tests"
+    ]
+   },
+   {
+    "id": "hugo",
+    "nom": "Hugo",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation",
+     "logique"
+    ]
+   },
+   {
+    "id": "lina",
+    "nom": "Lina",
+    "icone": "👩‍🎓",
+    "atouts": [
+     "rédaction",
+     "recherche"
+    ]
+   },
+   {
+    "id": "enzo",
+    "nom": "Enzo",
+    "icone": "🧑‍🎤",
+    "atouts": [
+     "organisation",
+     "expression orale"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "a",
+    "nom": "Écrire le cahier des charges du vol",
+    "duree": 1,
+    "atout": "organisation"
+   },
+   {
+    "id": "b",
+    "nom": "Programmer decoller() et rentrer()",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "a"
+    ]
+   },
+   {
+    "id": "c",
+    "nom": "Programmer tour_des_balises()",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "a"
+    ]
+   },
+   {
+    "id": "d",
+    "nom": "Assembler et tester le programme",
+    "duree": 1,
+    "atout": "tests",
+    "apres": [
+     "b",
+     "c"
+    ]
+   },
+   {
+    "id": "e",
+    "nom": "Chercher les images et la musique",
+    "duree": 1,
+    "atout": "recherche"
+   },
+   {
+    "id": "f",
+    "nom": "Monter la présentation",
+    "duree": 2,
+    "atout": "rédaction",
+    "apres": [
+     "e"
+    ]
+   },
+   {
+    "id": "g",
+    "nom": "Présenter le vol à la classe",
+    "duree": 1,
+    "atout": "expression orale",
+    "apres": [
+     "d",
+     "f"
+    ]
+   }
+  ],
+  "seances": 6,
+  "champs": [
+   "etat"
+  ],
+  "vues": [
+   "controle",
+   "journal"
+  ],
+  "controle": {
+   "titre": "le programme de l'équipe Vega",
+   "cahier": [
+    {
+     "id": "e1",
+     "texte": "Le drone décolle, vole et se pose sans s'écraser."
+    },
+    {
+     "id": "e2",
+     "texte": "Il passe par les balises 1, 2 et 3, dans cet ordre."
+    },
+    {
+     "id": "e3",
+     "texte": "Il se pose sur sa piste de départ."
+    },
+    {
+     "id": "e4",
+     "texte": "Une fois le drone posé, la carte affiche un cœur."
+    },
+    {
+     "id": "e5",
+     "texte": "Dans le programme, chaque fonction porte le nom de son auteur en commentaire."
+    }
+   ],
+   "produit": {
+    "langage": "makecode",
+    "code": "# Mission drone, équipe Vega : version livrée à la séance 6\ndef decoller():            # Jade\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Hugo\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(100)\n\ndef rentrer():\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nrentrer()\nbasic.show_icon(IconNames.HEART)\n",
+    "monde": {
+     "espace": {
+      "l": 300,
+      "h": 300,
+      "depart": {
+       "x": 50,
+       "y": 250
+      },
+      "plafond": 220,
+      "balises": [
+       {
+        "id": "b1",
+        "nom": "Balise 1",
+        "x": 200,
+        "y": 250,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b2",
+        "nom": "Balise 2",
+        "x": 200,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       },
+       {
+        "id": "b3",
+        "nom": "Balise 3",
+        "x": 50,
+        "y": 100,
+        "z": 80,
+        "r": 25
+       }
+      ],
+      "piste": {
+       "x": 50,
+       "y": 250,
+       "r": 30
+      }
+     },
+     "duree": 40000
+    }
+   }
+  },
+  "depart": {
+   "taches": {
+    "a": {
+     "qui": "enzo",
+     "seance": 1,
+     "etat": "fini"
+    },
+    "b": {
+     "qui": "jade",
+     "seance": 2,
+     "etat": "fini"
+    },
+    "c": {
+     "qui": "hugo",
+     "seance": 2,
+     "etat": "fini"
+    },
+    "d": {
+     "qui": "jade",
+     "seance": 4,
+     "etat": "fini"
+    },
+    "e": {
+     "qui": "lina",
+     "seance": 1,
+     "etat": "fini"
+    },
+    "f": {
+     "qui": "lina",
+     "seance": 2,
+     "etat": "fini"
+    },
+    "g": {
+     "qui": "enzo",
+     "seance": 5
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "texte": "Séance 6 : l'équipe Vega pense avoir terminé. Avant de présenter, elle contrôle son produit face au cahier des charges.",
+    "action": "onglet",
+    "valeur": "controle",
+    "pause": 5000
+   },
+   {
+    "texte": "On lance le produit et on observe tout le vol, sans rien corriger pour l'instant.",
+    "action": "lancer",
+    "pause": 2600
+   },
+   {
+    "texte": "Exigence 1 : le drone a décollé, volé et s'est posé sans s'écraser. Respectée.",
+    "action": "verdict",
+    "exigence": "e1",
+    "verdict": "ok",
+    "pause": 4200
+   },
+   {
+    "texte": "Exigence 2 : le drone a tourné 50 cm avant la balise 3. Non respectée.",
+    "action": "verdict",
+    "exigence": "e2",
+    "verdict": "ko",
+    "pause": 4600
+   },
+   {
+    "texte": "Exigence 3 : il s'est bien posé… mais à côté de sa piste. Non respectée.",
+    "action": "verdict",
+    "exigence": "e3",
+    "verdict": "ko",
+    "pause": 4400
+   },
+   {
+    "texte": "Exigence 4 : une fois le drone posé, le cœur s'affiche sur la carte. Respectée.",
+    "action": "verdict",
+    "exigence": "e4",
+    "verdict": "ok",
+    "pause": 4200
+   },
+   {
+    "texte": "L'exigence 5 se contrôle en relisant le programme : rentrer() n'a pas de nom d'auteur. Non respectée.",
+    "action": "verdict",
+    "exigence": "e5",
+    "verdict": "ko",
+    "pause": 5000
+   },
+   {
+    "texte": "Le contrôle devient le bilan du produit, noté dans le journal de bord : précis, sans rien cacher.",
+    "action": "note",
+    "genre": "bilan",
+    "tache": "",
+    "note": "Contrôle final : 2 exigences sur 5 respectées. À corriger : la balise 3, la piste, l'auteur de rentrer().",
+    "pause": 6000
+   }
+  ]
+ }
+}

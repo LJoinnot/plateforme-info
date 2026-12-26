@@ -94,7 +94,8 @@
         "bouton": "A"
        }
       ]
-     }
+     },
+     "garde": true
     }
    ],
    "points": 2,

@@ -89,6 +89,33 @@
     1
    ],
    "points": 1
+  },
+  {
+   "id": "c3",
+   "type": "classer",
+   "consigne": "Quelle authentification pour chaque situation ?",
+   "categories": [
+    "Empreinte digitale + code de secours",
+    "Mot de passe solide + deuxième preuve",
+    "Badge + code secret",
+    "Session invitée, sans mot de passe"
+   ],
+   "elements": [
+    "Déverrouiller ton téléphone, cent fois par jour",
+    "Ouvrir ta messagerie, qui sert à réinitialiser tous tes autres comptes",
+    "Entrer dans la salle des serveurs de l'école",
+    "Consulter l'horaire des bus sur la borne de la bibliothèque",
+    "Payer en ligne avec la carte de la famille"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    1
+   ],
+   "points": 3,
+   "astuce": "Plus c'est précieux, plus la preuve doit être forte. Plus on s'en sert souvent, plus elle doit être rapide."
   }
  ]
 }

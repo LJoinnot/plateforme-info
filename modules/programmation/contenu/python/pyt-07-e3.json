@@ -1,0 +1,350 @@
+{
+ "titre": "Corriger, commenter, améliorer",
+ "enonce": "<p>Cinq programmes de la station ont besoin de toi : trois sont en panne, un est illisible, un se laisse tromper.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "À quelle famille appartient chaque erreur ?",
+   "categories": [
+    "Erreur de syntaxe",
+    "Erreur d'exécution",
+    "Erreur de logique"
+   ],
+   "elements": [
+    "Il manque les deux-points à la fin d'un if",
+    "Le programme s'arrête : division par zéro",
+    "Le programme affiche 15.0 alors que la moyenne vaut 25.0, sans aucun message",
+    "Une parenthèse n'est pas refermée",
+    "Le programme s'arrête : int() a reçu le texte « douze »",
+    "La boucle fait un tour de trop, sans aucun message"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque nom d'erreur à sa cause.",
+   "gauche": [
+    "SyntaxError",
+    "ZeroDivisionError",
+    "ValueError",
+    "IndexError",
+    "NameError"
+   ],
+   "droite": [
+    "Une ligne mal écrite : deux-points, parenthèse, guillemet",
+    "Une division par zéro",
+    "int() a reçu un texte qui n'est pas un nombre",
+    "Une position qui n'existe pas dans la liste",
+    "Un nom jamais créé, ou mal tapé"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le programme du sas ne démarre pas : il contient deux erreurs de syntaxe. Exécute-le, lis le message, corrige une erreur, puis recommence. En dessous de 3 de pression, il doit afficher « Sas fermé » ; sinon, « Sas ouvert ».",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec une pression de 2, il faut « Sas fermé ».",
+     "attendu": [
+      "Sas fermé"
+     ],
+     "scenario": {
+      "entrees": [
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec une pression de 5, il faut « Sas ouvert ».",
+     "attendu": [
+      "Sas ouvert"
+     ],
+     "scenario": {
+      "entrees": [
+       "5"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "pression = int(input(\"Pression ? \"))\nif pression < 3\n    print(\"Sas fermé\")\nelse:\n    print(\"Sas ouvert\"\n",
+   "astuce": "Le message donne le numéro de la ligne. Une ligne qui annonce un bloc (if, else, for, while) finit par deux-points ; toute parenthèse ouverte se referme."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce programme partage les rations entre les membres de l'équipage. Il marche avec 12 rations pour 3 personnes… mais essaie avec un équipage de 0 : il s'arrête en route. Corrige-le : quand l'équipage vaut 0, il affiche « Personne à bord », et rien d'autre.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 12 rations et un équipage de 0, il faut « Personne à bord ».",
+     "attendu": [
+      "Personne à bord"
+     ],
+     "scenario": {
+      "entrees": [
+       "12",
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 12 rations pour 3 personnes, il faut toujours afficher 4.",
+     "attendu": [
+      "4"
+     ],
+     "scenario": {
+      "entrees": [
+       "12",
+       "3"
+      ]
+     },
+     "garde": true
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 5 rations pour 2 personnes, il faut toujours afficher 2.",
+     "attendu": [
+      "2"
+     ],
+     "scenario": {
+      "entrees": [
+       "5",
+       "2"
+      ]
+     },
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "rations = int(input(\"Rations ? \"))\nequipage = int(input(\"Équipage ? \"))\nprint(rations // equipage)\n",
+   "astuce": "Une division par zéro arrête le programme. Teste d'abord si equipage vaut 0, et ne fais la division que dans l'autre cas."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ce programme ne plante jamais… mais il ne respecte pas son cahier des charges : il contient deux erreurs de logique. Essaie-le avec 4 relevés : 18, 35, 30 et 42. Il devrait afficher 2. Trouve les deux erreurs et corrige-les.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec les relevés 18, 35, 30 et 42, il faut afficher 2.",
+     "attendu": [
+      "2"
+     ],
+     "scenario": {
+      "entrees": [
+       "4",
+       "18",
+       "35",
+       "30",
+       "42"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec les relevés 30 et 12, il faut afficher 0 : 30 pile n'est pas au-dessus de 30.",
+     "attendu": [
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "2",
+       "30",
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec les relevés 31, 40 et 50, il faut afficher 3.",
+     "attendu": [
+      "3"
+     ],
+     "scenario": {
+      "entrees": [
+       "3",
+       "31",
+       "40",
+       "50"
+      ]
+     }
+    }
+   ],
+   "points": 3,
+   "depart": "n = int(input(\"Combien de relevés ? \"))\nalertes = 0\nfor i in range(n):\n    releve = int(input(\"Relevé ? \"))\n    if releve >= 30:\n        alertes = 1\nprint(alertes)\n",
+   "astuce": "Suis la variable alertes à la main, relevé après relevé : augmente-t-elle vraiment à chaque alerte ? Et relis le cahier des charges : « strictement au-dessus de 30 ».",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le compteur d'alertes</strong></p><ul><li>Le programme demande le nombre de relevés, puis chaque relevé de température (des nombres entiers).</li><li>Il compte les alertes : les relevés strictement au-dessus de 30 °C.</li><li>À la fin, il affiche le nombre d'alertes.</li></ul></div>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel commentaire est le plus utile sur cette ligne ?<br><code>reserve = reserve - 25</code>",
+   "choix": [
+    "# on retire 25 à reserve",
+    "# une journée consomme 25 litres d'eau",
+    "# calcul"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Ce programme marche, mais personne ne comprend ce qu'il fait. Il calcule combien de journées complètes tient la réserve d'eau de la serre (25 litres par jour), puis ce qui reste. Ajoute au moins trois commentaires utiles : une courte phrase après #. Ne change rien d'autre.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "structure",
+     "message": "Il faut au moins trois commentaires utiles : une courte phrase après #.",
+     "contient": "commentaire",
+     "min": 3
+    },
+    {
+     "type": "sortie",
+     "message": "Le programme ne doit pas changer : avec 100 litres, il affiche 4 puis 0.",
+     "attendu": [
+      "4",
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "100"
+      ]
+     },
+     "garde": true
+    },
+    {
+     "type": "sortie",
+     "message": "Le programme ne doit pas changer : avec 60 litres, il affiche 2 puis 10.",
+     "attendu": [
+      "2",
+      "10"
+     ],
+     "scenario": {
+      "entrees": [
+       "60"
+      ]
+     },
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "reserve = int(input(\"Réserve ? \"))\njours = 0\nwhile reserve >= 25:\n    reserve = reserve - 25\n    jours = jours + 1\nprint(jours)\nprint(reserve)\n",
+   "astuce": "Trois endroits demandent une explication : tout en haut (ce que fait le programme), avant la boucle (ce qu'elle compte), et les deux affichages de la fin."
+  },
+  {
+   "id": "p5",
+   "type": "programme",
+   "consigne": "Améliore le programme : rends sa saisie solide. La cuve contient de 0 à 500 litres. Tant que la réserve tapée n'est pas entre 0 et 500 compris, le programme affiche « Valeur refusée » et redemande. Le reste ne change pas.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec −5 puis 100 : « Valeur refusée », puis 4 et 0.",
+     "attendu": [
+      "Valeur refusée",
+      "4",
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "-5",
+       "100"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 900 puis 60 : « Valeur refusée », puis 2 et 10.",
+     "attendu": [
+      "Valeur refusée",
+      "2",
+      "10"
+     ],
+     "scenario": {
+      "entrees": [
+       "900",
+       "60"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec −1, 501 puis 25 : deux refus, puis 1 et 0. Il faut redemander tant que la valeur est impossible.",
+     "attendu": [
+      "Valeur refusée",
+      "Valeur refusée",
+      "1",
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "-1",
+       "501",
+       "25"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "500 litres pile sont acceptés : 20 puis 0.",
+     "attendu": [
+      "20",
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "500"
+      ]
+     },
+     "garde": true
+    },
+    {
+     "type": "sortie",
+     "message": "0 litre est accepté : 0 puis 0.",
+     "attendu": [
+      "0",
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "0"
+      ]
+     },
+     "garde": true
+    }
+   ],
+   "points": 3,
+   "depart": "# Combien de jours la réserve d'eau de la serre tient-elle ?\nreserve = int(input(\"Réserve ? \"))\njours = 0\n# Chaque journée consomme 25 litres : on compte les journées complètes\nwhile reserve >= 25:\n    reserve = reserve - 25\n    jours = jours + 1\nprint(jours)      # le nombre de journées complètes\nprint(reserve)    # les litres qui restent à la fin\n",
+   "astuce": "Juste après le premier input : while reserve < 0 or reserve > 500: puis, dans la boucle, le message et un nouvel input."
+  }
+ ]
+}

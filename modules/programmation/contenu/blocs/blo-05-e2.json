@@ -257,7 +257,8 @@
      "type": "structure",
      "message": "Garde la boucle « pour ».",
      "contient": "for-range",
-     "min": 1
+     "min": 1,
+     "garde": true
     }
    ],
    "points": 2,

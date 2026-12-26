@@ -1869,7 +1869,28 @@
     return compte;
   }
 
-  var ETIQUETTES_STRUCTURE = { "for": "une boucle for", "while": "une boucle while", "if": "une condition if", "elif": "un elif", "else": "un else", def: "une fonction (def)", "return-valeur": "un return qui renvoie une valeur", "for-range": "une boucle for … in range(…)", "def-params": "une fonction avec paramètre(s)", fstring: "une f-string", "e:liste": "une liste", and: "« and »", or: "« or »", "e:not": "« not »", global: "« global »", "e:comprehension": "une liste en compréhension" };
+  /** Nombre de commentaires utiles d'un programme : un « # » hors d'une chaîne de caractères, suivi d'au moins trois mots. */
+  function compterCommentaires(code) {
+    var n = 0, i = 0, L = code.length, c, q, fin, mots;
+    while (i < L) {
+      c = code[i];
+      if (c === "'" || c === '"') {
+        q = code.substr(i, 3) === c + c + c ? c + c + c : c;
+        i += q.length;
+        while (i < L && code.substr(i, q.length) !== q) { if (q.length === 1 && code[i] === "\n") break; if (code[i] === "\\") i++; i++; }
+        i += q.length;
+      } else if (c === "#") {
+        fin = code.indexOf("\n", i);
+        if (fin < 0) fin = L;
+        mots = code.slice(i + 1, fin).match(/[A-Za-z\u00C0-\u00FF]{2,}/g);
+        if (mots && mots.length >= 3) n++;
+        i = fin;
+      } else i++;
+    }
+    return n;
+  }
+
+  var ETIQUETTES_STRUCTURE = { "for": "une boucle for", "while": "une boucle while", "if": "une condition if", "elif": "un elif", "else": "un else", def: "une fonction (def)", "return-valeur": "un return qui renvoie une valeur", "for-range": "une boucle for … in range(…)", "def-params": "une fonction avec paramètre(s)", fstring: "une f-string", "e:liste": "une liste", and: "« and »", or: "« or »", "e:not": "« not »", global: "« global »", "e:comprehension": "une liste en compréhension", commentaire: "un commentaire (# suivi d'une courte phrase)" };
 
   function normLigne(s, opts) {
     var t = String(s).replace(/\s+$/, "");
@@ -1890,7 +1911,7 @@
    *   { type: "drone", scenario: { espace… }, balises?: [ids], pose?: true, sansCrash?: true, altitudeMin?: cm }
    *   { type: "labo", scenario?: { labo… } (sinon le labyrinthe de la tâche), arrivee?: true, cristaux?: n | "tous", dessin?: true, dit?: ["…"], pos?: [x, y], pasMax?: n, peintes?: n, couleurs?: n }
    *   { type: "commentaires", min: n }   (lignes de commentaire écrites par l'élève)
-   *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"…, min?: 1, max? }
+   *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"|"commentaire"…, min?: 1, max? }
    *   { type: "fonction", nom: "carre", appels: [{ args: [3], retour: 9 }, …] }
    *   { type: "globale", nom, valeur, scenario? }
    *   { type: "sansErreur", scenario? }
@@ -1906,6 +1927,7 @@
     if (!code.trim()) return { ok: false, vide: true, resultats: [], message: "Le programme est vide." };
     if (erreurSyntaxe) return { ok: false, resultats: [], erreur: erreurSyntaxe.texte(), message: "Le programme ne démarre pas. " + erreurSyntaxe.texte() };
     var struct = structure(ast);
+    struct.commentaire = compterCommentaires(code); // « commentaire » : les commentaires ne font pas partie de l'arbre du programme
     function lancer(sc) {
       if (labo && !(sc && sc.labo)) sc = Object.assign({}, tache.monde, sc || {}); // robot : par défaut, le labyrinthe affiché
       var k = JSON.stringify(sc || {});
@@ -2146,7 +2168,7 @@
     pieges: function (code) { try { return pieges(analyser(code)); } catch (e) { if (e instanceof ErreurPy) return []; throw e; } },
     typeDe: nomType,
     COULEURS_LABO: COULEURS_LABO,
-    structure: function (code) { return structure(analyser(code)); },
+    structure: function (code) { var s = structure(analyser(code)); s.commentaire = compterCommentaires(code); return s; },
     enTexte: enTexte,
     ICONES: ICONES, FLECHES: FLECHES, POLICE: POLICE, NOTES: NOTES,
     ETIQUETTES_STRUCTURE: ETIQUETTES_STRUCTURE,

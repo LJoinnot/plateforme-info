@@ -38,6 +38,7 @@
      "type": "rover",
      "message": "Le rover ne s'arrête pas à la fin.",
      "arret": true,
+     "garde": true,
      "scenario": {
       "arene": {
        "l": 200,
@@ -153,6 +154,7 @@
      "type": "rover",
      "message": "Le rover touche le mur.",
      "sansCollision": true,
+     "garde": true,
      "scenario": {
       "arene": {
        "l": 220,
