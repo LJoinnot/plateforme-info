@@ -1,18 +1,20 @@
 // vues/prof.js — Panneau enseignant : épreuve sommative, publication, élèves et messages d'accès
-import { el, notifier, copier, confirmer } from "../outils.js";
+import { el, notifier, copier, confirmer, chargerJson } from "../outils.js";
+import { appliquerChoix, estConstruite, noterChoix } from "../planetes.js";
 import { session } from "../session.js";
 import { appeler } from "../api.js";
 
 export async function vueProf() {
   const u = session.get();
   const noeud = el("div", { className: "prof", id: "vueProf" }, el("h1", {}, "Panneau enseignant"));
+  const zonePlanetes = el("section", { className: "carte", id: "profPlanetes" });
   const zoneEtat = el("section", { className: "carte", id: "profSommatif" });
   const zoneEleves = el("section", { className: "carte", id: "profEleves" });
   const zoneMessages = el("div", { className: "messages", id: "profMessages" });
   const zoneBulletin = el("section", { className: "carte", id: "profBulletin" });
   const zoneCompetences = el("section", { className: "carte", id: "profCompetences" });
   const zoneBoosters = el("section", { className: "carte", id: "profBoosters" });
-  noeud.append(el("p", {}, el("a", { href: "#/tableur" }, "Voir le parcours élève"), " · ", el("a", { href: "#/sommatif" }, "Tester l'épreuve"), " · ", el("a", { href: "outils/essai-cle.html", target: "_blank", rel: "noopener", id: "lienEssaiCle" }, "Essai de la clé du PC (avant le premier sommatif)")), zoneEtat, zoneCompetences, zoneBoosters, zoneBulletin, zoneEleves);
+  noeud.append(el("p", {}, el("a", { href: "#/tableur" }, "Voir le parcours élève"), " · ", el("a", { href: "#/sommatif" }, "Tester l'épreuve"), " · ", el("a", { href: "outils/essai-cle.html", target: "_blank", rel: "noopener", id: "lienEssaiCle" }, "Essai de la clé du PC (avant le premier sommatif)")), zonePlanetes, zoneEtat, zoneCompetences, zoneBoosters, zoneBulletin, zoneEleves);
   let rafraichissement = null;
   const recharger = async () => afficherEtat(await appeler("admin.etat", {}));
 
@@ -20,6 +22,67 @@ export async function vueProf() {
     const r = await appeler("admin.config", { changements });
     afficherEtat(r);
     if (message) notifier(message, "succes");
+  }
+
+  // Planètes disponibles : le professeur coche celles qu'il donne cette année, les autres disparaissent chez les élèves.
+  async function construirePlanetes(e) {
+    const registre = await chargerJson("modules/modules.json");
+    const choix = e.config.PlanetesOuvertes;
+    zonePlanetes.innerHTML = "";
+    zonePlanetes.append(el("h2", {}, "🪐 Planètes disponibles"));
+    if (choix === undefined) { zonePlanetes.append(el("p", { className: "alerte", id: "profPlanetesAncien" }, "Pour choisir les planètes ici, recolle d'abord la dernière version du script dans Apps Script, puis déploie-la.")); return; }
+    const modules = appliquerChoix(registre, choix).modules;
+    // Formatifs dont le corrigé n'est pas encore dans le classeur : l'élève verrait l'exercice sans pouvoir le faire corriger.
+    const connus = new Set((e.tousFormatifs || []).map((f) => f.id));
+    const manque = {};
+    await Promise.all(modules.filter((m) => estConstruite(m) && m.catalogue).map(async (m) => {
+      const cat = await chargerJson(m.catalogue).catch(() => ({ modules: [] }));
+      const ids = cat.modules.flatMap((x) => x.etapes).filter((x) => x.type === "formatif").map((x) => x.id);
+      const absents = ids.filter((id) => !connus.has(id)).length;
+      if (absents) manque[m.id] = `⚠ corrigés à importer : ${absents} formatif(s) sur ${ids.length}`;
+    }));
+    const annees = [...new Set(modules.map((m) => m.annee || "3e"))].sort();
+    const cases = new Map();
+    const etat = el("span", { className: "petit", id: "profPlanetesEtat", role: "status" });
+    const cochees = () => [...cases].filter(([, c]) => c.checked).map(([id]) => id);
+    let enregistre = "";
+    const bouton = el("button", { className: "bouton principal", type: "button", id: "profPlanetesEnregistrer" }, "Enregistrer");
+    const maj = () => {
+      const change = cochees().join() !== enregistre;
+      bouton.disabled = !change;
+      etat.textContent = change ? "Modifications pas encore enregistrées." : `${cochees().length} planète(s) visible(s) par les élèves.`;
+    };
+    const bloc = (annee) => {
+      const liste = modules.filter((m) => (m.annee || "3e") === annee);
+      const lignes = liste.map((m) => {
+        const c = el("input", { type: "checkbox", value: m.id, checked: m.etat === "actif", disabled: !estConstruite(m), onchange: maj });
+        if (estConstruite(m)) cases.set(m.id, c);
+        return el("label", { className: "case-planete" + (estConstruite(m) ? "" : " a-venir") }, c, el("span", {}, `${m.icone} ${m.titre}`,
+          estConstruite(m) ? (manque[m.id] ? el("small", { className: "manque" }, manque[m.id]) : null) : el("small", {}, "pas encore construite")));
+      });
+      const tout = (oui) => { liste.forEach((m) => { if (cases.has(m.id)) cases.get(m.id).checked = oui; }); maj(); };
+      return el("fieldset", { className: "planetes-annee", dataset: { annee } }, el("legend", {}, `Galaxie des ${annee}`), ...lignes,
+        el("div", { className: "actions" },
+          el("button", { className: "bouton petit secondaire", type: "button", onclick: () => tout(true) }, "Tout cocher"),
+          el("button", { className: "bouton petit secondaire", type: "button", onclick: () => tout(false) }, "Tout décocher")));
+    };
+    zonePlanetes.append(
+      el("p", {}, "Coche les planètes que tu donnes cette année. Les autres disparaissent de la carte des élèves ; toi, tu continues à toutes les voir. Masquer une planète n'efface rien : le travail et les cartes des élèves reviennent si tu la recoches."),
+      el("div", { className: "planetes-annees" }, ...annees.map(bloc)),
+      el("div", { className: "actions" }, bouton, etat));
+    enregistre = cochees().join();
+    maj();
+    bouton.addEventListener("click", async () => {
+      const voulu = cochees();
+      bouton.disabled = true;
+      try {
+        const r = await appeler("admin.config", { changements: { PlanetesOuvertes: voulu } });
+        enregistre = voulu.join();
+        noterChoix(r.config.PlanetesOuvertes);
+        notifier("Planètes enregistrées : les élèves connectés voient le changement en une à deux minutes.", "succes");
+      } catch (x) { notifier(x.message, "erreur"); }
+      maj();
+    });
   }
 
   function afficherEtat(e) {
@@ -418,6 +481,7 @@ export async function vueProf() {
     noeud,
     apresAffichage: async () => {
       const e = await appeler("admin.etat", {}); construireCompetences(e.tousFormatifs || e.formatifs); afficherEtat(e);
+      construirePlanetes(e).catch((x) => { zonePlanetes.textContent = x.message; });
       appeler("admin.boosters", {}).then(afficherBoosters).catch((x) => { zoneBoosters.textContent = x.message; });
     },
     quitter() { clearTimeout(rafraichissement); clearTimeout(minuterieCode); clearInterval(secondeCode); grands.forEach((g) => g.fermer()); },

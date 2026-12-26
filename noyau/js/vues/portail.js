@@ -1,8 +1,8 @@
 // vues/portail.js — Menu de départ de la plateforme : la carte stellaire (une planète par module du registre
 // modules/modules.json, voir carte-stellaire.js).
-// actif   : planète en couleurs, cliquable (entree = route interne « #/… » ou page du module)
-// autres  : planète grisée et verrouillée « Bientôt » ; le professeur peut ouvrir l'aperçu si « apercu » est rempli
-import { el, chargerJson } from "../outils.js";
+// L'élève ne voit que les planètes ouvertes par le professeur (planetes.js) ; le professeur les voit toutes.
+import { el } from "../outils.js";
+import { chargerRegistre } from "../planetes.js";
 import { session } from "../session.js";
 import { carteStellaire } from "../carte-stellaire.js";
 import { academie } from "../academie.js";
@@ -10,19 +10,19 @@ import { academie } from "../academie.js";
 export async function vuePortail() {
   const u = session.get();
   const prof = u.role === "prof";
-  const registre = await chargerJson("modules/modules.json");
+  const registre = await chargerRegistre();
   const noeud = el("div", { className: "portail", id: "vuePortail" });
   noeud.append(el("h1", {}, prof ? "🛰️ Centre de contrôle (espace enseignant)" : `🛰️ Centre de contrôle · Bonjour ${u.prenom} !`));
-  noeud.append(el("p", { className: "sous-titre" }, "Choisis la planète où tu veux t'entraîner. Les planètes grises arrivent bientôt."));
+  noeud.append(el("p", { className: "sous-titre" }, prof ? "Les élèves ne voient que les planètes que tu as cochées dans le panneau enseignant." : "Choisis la planète où tu veux t'entraîner."));
 
   // Une galaxie par année (champ « annee » du registre) : celle de la classe de l'élève s'ouvre d'abord
-  // (une galaxie dont toutes les planètes sont encore masquées n'apparaît qu'au professeur)
+  // (une galaxie dont toutes les planètes sont masquées n'apparaît qu'au professeur)
   // Le professeur voit aussi les galaxies encore vides (champ « galaxies » du registre : la 5e pour l'instant).
   const annees = [...new Set(registre.modules.filter((m) => prof || m.etat !== "masque").map((m) => m.annee || "3e").concat(prof ? registre.galaxies || [] : []))].sort();
   const chiffre = (/^\s*([3-6])/.exec(String(u.classe || "")) || [])[1];
   const deLaClasse = chiffre ? chiffre + "e" : "3e";
   let annee = sessionStorage.getItem("plateforme-calc:galaxie") || deLaClasse;
-  if (!annees.includes(annee)) annee = annees[0];
+  if (!annees.includes(annee)) annee = annees.includes(deLaClasse) ? deLaClasse : annees[0] || deLaClasse;
   const NOMS_GALAXIES = { "3e": "Galaxie des 3e", "4e": "Galaxie des 4e", "5e": "Galaxie des 5e", "6e": "Galaxie des 6e" };
   const onglets = el("div", { className: "galaxies", role: "tablist", "aria-label": "Galaxies" });
   const zoneCarte = el("div", { className: "galaxie-carte" });
@@ -55,8 +55,13 @@ export async function vuePortail() {
       el("strong", {}, "🚀 Pont de commandement"),
       el("span", {}, prof ? "Vaisseaux des classes, pluie de météores" : "Le vaisseau de ta classe, la mission de la semaine"))));
 
+  // L'épreuve et les résultats se trouvent d'habitude dans la planète Tableur : si elle est masquée, on les propose ici.
+  if (!prof && !registre.modules.some((m) => m.id === "tableur" && m.etat === "actif")) noeud.append(el("div", { className: "raccourcis" },
+    el("a", { className: "carte raccourci", href: "#/sommatif", id: "lienSommatif" }, el("strong", {}, "🎯 Évaluation sommative"), el("span", {}, "Accessible quand ton professeur l'ouvre")),
+    el("a", { className: "carte raccourci", href: "#/resultats", id: "lienResultats" }, el("strong", {}, "📊 Mes résultats"), el("span", {}, "Formatif et sommatif publiés"))));
+
   // L'album et les résultats appartiennent à chaque module (le CMD a les siens) : ils sont dans le module, pas ici.
   if (prof) noeud.append(el("div", { className: "raccourcis" },
-    el("a", { className: "carte raccourci", href: "#/prof" }, el("strong", {}, "⚙️ Panneau enseignant"), el("span", {}, "Élèves, épreuves, publication"))));
+    el("a", { className: "carte raccourci", href: "#/prof" }, el("strong", {}, "⚙️ Panneau enseignant"), el("span", {}, "Planètes disponibles, élèves, épreuves, publication"))));
   return { noeud, apresAffichage: () => carte.demarrer(), quitter: () => { if (carte) carte.arreter(); desabonner(); } };
 }

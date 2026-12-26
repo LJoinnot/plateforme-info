@@ -36,8 +36,8 @@ jeton a expiré. Le professeur peut « Autoriser à changer de PC » (`admin.som
 | `admin.sommatif.sanscle` | `jeton`, `cible` (code élève), `exId?` | `message` — un navigateur sans clé est refusé par défaut (`Refusé : PC sans clé` dans les connexions) ; le professeur peut autoriser cet élève à composer sans clé | prof |
 | `admin.publication` | `jeton`, `exId`, `classe` (`*` = toutes), `publier` | `publications[]` (`épreuve:classe`), `message` — un élève ne voit sa note et le corrigé que pour une épreuve publiée pour sa classe | prof |
 | `deconnexion` | `jeton` | — (le jeton est annulé) | tous |
-| `session` | `jeton` | — (vérifie seulement que la session est valable ; appelé toutes les minutes) | tous |
-| `admin.config` | `jeton`, `changements` `{EtatSommatif, SommatifActif, FinSommatif, CodeEpreuve, PublierResultats (ancien réglage : OUI = tout publié), UrlSite, EssaisMaxFormatif}` (ouvrir exige une `FinSommatif` future) | comme `admin.etat` | prof |
+| `session` | `jeton` | `planetes` (identifiants des planètes ouvertes aux élèves, `null` = état de `modules.json` ; aussi dans `connexion`) — vérifie que la session est valable (appelé toutes les minutes) | tous |
+| `admin.config` | `jeton`, `changements` `{EtatSommatif, SommatifActif, FinSommatif, CodeEpreuve, PublierResultats (ancien réglage : OUI = tout publié), UrlSite, EssaisMaxFormatif, PlanetesOuvertes (liste d'identifiants de `modules.json`)}` (ouvrir exige une `FinSommatif` future) | comme `admin.etat` | prof |
 | `admin.recommencer` | `jeton`, `cible` (code élève), `exId` | sommatif : copie et sauvegarde retirées ; formatif : +2 essais | prof |
 | `admin.suivi` | `jeton`, `classe?` | `competences[]`, `eleves[{code, nom, prenom, classe, parCompetence: {nom: {ok, total}}, remediation: [{competence, faits, total, faite}]}]` | prof |
 | `admin.test.nettoyer` | `jeton`, `classe: "TEST-CHARGE"` | `lignes` effacées (test de charge uniquement) | prof |
