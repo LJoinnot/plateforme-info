@@ -1,0 +1,125 @@
+{
+ "titre": "Formatif : l'arrosage de la serre",
+ "enonce": "<p>Les jardiniers de la station te remettent un cahier des charges. À toi de passer de la demande au programme.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans l'appel math.floor(8.6), que désigne « math » ?",
+   "choix": [
+    "La fonction appelée",
+    "La bibliothèque où la fonction est rangée",
+    "L'argument donné à la fonction"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque élément du cahier des charges.",
+   "categories": [
+    "Entrée",
+    "Sortie",
+    "Règle"
+   ],
+   "elements": [
+    "Le nombre de plantes",
+    "Le message « Arroser »",
+    "En dessous de 40 %, il faut arroser",
+    "Le taux d'humidité d'une plante",
+    "Le message « Terminé »"
+   ],
+   "points": 2,
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : l'arrosage de la serre</strong></p><ul><li>Le programme demande le nombre de plantes à contrôler.</li><li>Pour chaque plante, il demande son taux d'humidité (un nombre entier, en %).</li><li>En dessous de 40 %, il affiche « Arroser » ; sinon, il affiche « OK ».</li><li>Quand toutes les plantes sont contrôlées, il affiche « Terminé ».</li></ul></div>"
+  },
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Construis le logigramme complet de ce cahier des charges, de Début à Fin.",
+   "langage": "python",
+   "banque": [
+    {
+     "id": "liren",
+     "texte": "Lire le nombre de plantes",
+     "py": "n = int(input(\"Plantes ? \"))",
+     "genre": "es"
+    },
+    {
+     "id": "tn",
+     "texte": "n > 0 ?",
+     "py": "n > 0",
+     "genre": "test"
+    },
+    {
+     "id": "lireh",
+     "texte": "Lire l'humidité",
+     "py": "h = int(input(\"Humidité ? \"))",
+     "genre": "es"
+    },
+    {
+     "id": "t40",
+     "texte": "humidité < 40 ?",
+     "py": "h < 40",
+     "genre": "test"
+    },
+    {
+     "id": "t40b",
+     "texte": "humidité > 40 ?",
+     "py": "h > 40",
+     "genre": "test"
+    },
+    {
+     "id": "arroser",
+     "texte": "Afficher « Arroser »",
+     "py": "print(\"Arroser\")",
+     "genre": "es"
+    },
+    {
+     "id": "ok",
+     "texte": "Afficher « OK »",
+     "py": "print(\"OK\")",
+     "genre": "es"
+    },
+    {
+     "id": "moins",
+     "texte": "n ← n − 1",
+     "py": "n = n - 1",
+     "genre": "action"
+    },
+    {
+     "id": "plus",
+     "texte": "n ← n + 1",
+     "py": "n = n + 1",
+     "genre": "action"
+    },
+    {
+     "id": "fin",
+     "texte": "Afficher « Terminé »",
+     "py": "print(\"Terminé\")",
+     "genre": "es"
+    }
+   ],
+   "points": 5,
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : l'arrosage de la serre</strong></p><ul><li>Le programme demande le nombre de plantes à contrôler.</li><li>Pour chaque plante, il demande son taux d'humidité (un nombre entier, en %).</li><li>En dessous de 40 %, il affiche « Arroser » ; sinon, il affiche « OK ».</li><li>Quand toutes les plantes sont contrôlées, il affiche « Terminé ».</li></ul></div>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris le programme complet. Les jardiniers ajoutent une demande : juste avant « Terminé », le programme affiche le nombre de plantes à arroser.",
+   "langage": "python",
+   "points": 4,
+   "depart": "",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : l'arrosage de la serre</strong></p><ul><li>Le programme demande le nombre de plantes à contrôler.</li><li>Pour chaque plante, il demande son taux d'humidité (un nombre entier, en %).</li><li>En dessous de 40 %, il affiche « Arroser » ; sinon, il affiche « OK ».</li><li>Quand toutes les plantes sont contrôlées, il affiche « Terminé ».</li></ul></div>"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Les plantes voyagent par bacs de 8. Demande le nombre de plantes et affiche le nombre de bacs nécessaires, grâce à la bibliothèque math. Exemple : 20 plantes donnent 3 bacs.",
+   "langage": "python",
+   "points": 2,
+   "depart": "import math\n"
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "titre": "Du cahier des charges au logigramme",
+ "enonce": "<p>Lis chaque cahier des charges, construis le logigramme en entier, puis teste sa traduction en Python.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Avant de programmer, on repère les entrées, les sorties et les règles. Range chaque élément de ce cahier des charges.",
+   "categories": [
+    "Entrée",
+    "Sortie",
+    "Règle"
+   ],
+   "elements": [
+    "Le poids du bagage",
+    "Le message « Accepté »",
+    "5 crédits par kg au-dessus de 20",
+    "Le prix du supplément",
+    "Au-dessus de 30 kg, le bagage est refusé"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "points": 2,
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets les étapes du travail dans l'ordre.",
+   "elements": [
+    "Écrire le programme",
+    "Lire le cahier des charges",
+    "Corriger, puis refaire tous les essais",
+    "Dessiner le logigramme",
+    "Tester avec le jeu d'essais",
+    "Repérer les entrées, les sorties et les règles"
+   ],
+   "ordre": [
+    1,
+    5,
+    3,
+    0,
+    4,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Construis le logigramme de ce cahier des charges, de Début à Fin. Exécute ensuite sa traduction pour le tester.",
+   "langage": "python",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire l'âge",
+     "py": "age = int(input(\"Âge ? \"))",
+     "genre": "es"
+    },
+    {
+     "id": "t12",
+     "texte": "âge ≥ 12 ?",
+     "py": "age >= 12",
+     "genre": "test"
+    },
+    {
+     "id": "t12b",
+     "texte": "âge > 12 ?",
+     "py": "age > 12",
+     "genre": "test"
+    },
+    {
+     "id": "oui",
+     "texte": "Afficher « Accès autorisé »",
+     "py": "print(\"Accès autorisé\")",
+     "genre": "es"
+    },
+    {
+     "id": "non",
+     "texte": "Afficher « Accès refusé »",
+     "py": "print(\"Accès refusé\")",
+     "genre": "es"
+    },
+    {
+     "id": "calc",
+     "texte": "âge ← âge + 12",
+     "py": "age = age + 12",
+     "genre": "action"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "À 15 ans, l'accès est autorisé.",
+     "attendu": [
+      "Accès autorisé"
+     ],
+     "scenario": {
+      "entrees": [
+       "15"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 9 ans, l'accès est refusé.",
+     "attendu": [
+      "Accès refusé"
+     ],
+     "scenario": {
+      "entrees": [
+       "9"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "À 12 ans pile, l'accès est autorisé : « à partir de 12 ans ».",
+     "attendu": [
+      "Accès autorisé"
+     ],
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "es",
+      "v": "lire"
+     },
+     {
+      "k": "si",
+      "v": "t12",
+      "oui": [
+       {
+        "k": "es",
+        "v": "oui"
+       }
+      ],
+      "non": [
+       {
+        "k": "es",
+        "v": "non"
+       }
+      ]
+     }
+    ]
+   },
+   "points": 3,
+   "astuce": "Une entrée (parallélogramme), puis un test (losange) avec une sortie dans chaque branche. « À partir de 12 ans » : 12 compte.",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le badge du simulateur de vol</strong></p><ul><li>Le programme demande l'âge du visiteur (un nombre entier).</li><li>À partir de 12 ans, il affiche « Accès autorisé ».</li><li>Sinon, il affiche « Accès refusé ».</li></ul></div>"
+  },
+  {
+   "id": "l2",
+   "type": "logigramme",
+   "consigne": "Ici, une partie recommence : il faut une boucle. Construis le logigramme du compte à rebours.",
+   "langage": "python",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire n",
+     "py": "n = int(input(\"Départ ? \"))",
+     "genre": "es"
+    },
+    {
+     "id": "t0",
+     "texte": "n > 0 ?",
+     "py": "n > 0",
+     "genre": "test"
+    },
+    {
+     "id": "t0b",
+     "texte": "n < 0 ?",
+     "py": "n < 0",
+     "genre": "test"
+    },
+    {
+     "id": "aff",
+     "texte": "Afficher n",
+     "py": "print(n)",
+     "genre": "es"
+    },
+    {
+     "id": "moins",
+     "texte": "n ← n − 1",
+     "py": "n = n - 1",
+     "genre": "action"
+    },
+    {
+     "id": "plus",
+     "texte": "n ← n + 1",
+     "py": "n = n + 1",
+     "genre": "action"
+    },
+    {
+     "id": "fin",
+     "texte": "Afficher « Décollage ! »",
+     "py": "print(\"Décollage !\")",
+     "genre": "es"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "En partant de 3, il faut afficher 3, 2, 1 puis « Décollage ! ».",
+     "attendu": [
+      "3",
+      "2",
+      "1",
+      "Décollage !"
+     ],
+     "scenario": {
+      "entrees": [
+       "3"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "En partant de 1, il faut afficher 1 puis « Décollage ! ».",
+     "attendu": [
+      "1",
+      "Décollage !"
+     ],
+     "scenario": {
+      "entrees": [
+       "1"
+      ]
+     }
+    },
+    {
+     "type": "symboles",
+     "message": "Il faut une boucle : « tant que… ».",
+     "symbole": "tantque",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "es",
+      "v": "lire"
+     },
+     {
+      "k": "tantque",
+      "v": "t0",
+      "corps": [
+       {
+        "k": "es",
+        "v": "aff"
+       },
+       {
+        "k": "action",
+        "v": "moins"
+       }
+      ]
+     },
+     {
+      "k": "es",
+      "v": "fin"
+     }
+    ]
+   },
+   "points": 2,
+   "astuce": "Dans la boucle : afficher n, puis lui retirer 1. « Décollage ! » s'affiche après la boucle, sur la branche Non.",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le compte à rebours</strong></p><ul><li>Le programme demande le nombre de départ.</li><li>Il affiche ce nombre, puis le suivant en descendant, jusqu'à 1.</li><li>Ensuite, il affiche « Décollage ! ».</li></ul></div>"
+  },
+  {
+   "id": "l3",
+   "type": "logigramme",
+   "consigne": "Trois cas : il faut deux tests, le second dans la branche Non du premier. Construis le logigramme complet du contrôle des bagages.",
+   "langage": "python",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire le poids",
+     "py": "poids = int(input(\"Poids ? \"))",
+     "genre": "es"
+    },
+    {
+     "id": "t20",
+     "texte": "poids ≤ 20 ?",
+     "py": "poids <= 20",
+     "genre": "test"
+    },
+    {
+     "id": "t30",
+     "texte": "poids ≤ 30 ?",
+     "py": "poids <= 30",
+     "genre": "test"
+    },
+    {
+     "id": "t20b",
+     "texte": "poids ≥ 20 ?",
+     "py": "poids >= 20",
+     "genre": "test"
+    },
+    {
+     "id": "ok",
+     "texte": "Afficher « Accepté »",
+     "py": "print(\"Accepté\")",
+     "genre": "es"
+    },
+    {
+     "id": "sup",
+     "texte": "Afficher « Supplément »",
+     "py": "print(\"Supplément\")",
+     "genre": "es"
+    },
+    {
+     "id": "prix",
+     "texte": "prix ← (poids − 20) × 5",
+     "py": "prix = (poids - 20) * 5",
+     "genre": "action"
+    },
+    {
+     "id": "affprix",
+     "texte": "Afficher le prix",
+     "py": "print(prix)",
+     "genre": "es"
+    },
+    {
+     "id": "refus",
+     "texte": "Afficher « Refusé »",
+     "py": "print(\"Refusé\")",
+     "genre": "es"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Un bagage de 12 kg est accepté.",
+     "attendu": [
+      "Accepté"
+     ],
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "20 kg pile : accepté (« jusqu'à 20 kg compris »).",
+     "attendu": [
+      "Accepté"
+     ],
+     "scenario": {
+      "entrees": [
+       "20"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 25 kg : « Supplément » puis 25.",
+     "attendu": [
+      "Supplément",
+      "25"
+     ],
+     "scenario": {
+      "entrees": [
+       "25"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "30 kg pile : « Supplément » puis 50.",
+     "attendu": [
+      "Supplément",
+      "50"
+     ],
+     "scenario": {
+      "entrees": [
+       "30"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Un bagage de 31 kg est refusé.",
+     "attendu": [
+      "Refusé"
+     ],
+     "scenario": {
+      "entrees": [
+       "31"
+      ]
+     }
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "es",
+      "v": "lire"
+     },
+     {
+      "k": "si",
+      "v": "t20",
+      "oui": [
+       {
+        "k": "es",
+        "v": "ok"
+       }
+      ],
+      "non": [
+       {
+        "k": "si",
+        "v": "t30",
+        "oui": [
+         {
+          "k": "es",
+          "v": "sup"
+         },
+         {
+          "k": "action",
+          "v": "prix"
+         },
+         {
+          "k": "es",
+          "v": "affprix"
+         }
+        ],
+        "non": [
+         {
+          "k": "es",
+          "v": "refus"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "points": 5,
+   "astuce": "Premier losange : « poids ≤ 20 ? ». Dans sa branche Non, un second losange : « poids ≤ 30 ? ». Le prix se calcule dans un rectangle avant d'être affiché.",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Écris maintenant le programme du contrôle des bagages, sans logigramme sous les yeux… ou en suivant le tien. Teste-le avec un jeu d'essais : 12, 20, 21, 30 et 31.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Un bagage de 12 kg est accepté.",
+     "attendu": [
+      "Accepté"
+     ],
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "20 kg pile : accepté.",
+     "attendu": [
+      "Accepté"
+     ],
+     "scenario": {
+      "entrees": [
+       "20"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 21 kg : « Supplément » puis 5.",
+     "attendu": [
+      "Supplément",
+      "5"
+     ],
+     "scenario": {
+      "entrees": [
+       "21"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 30 kg : « Supplément » puis 50.",
+     "attendu": [
+      "Supplément",
+      "50"
+     ],
+     "scenario": {
+      "entrees": [
+       "30"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Un bagage de 31 kg est refusé.",
+     "attendu": [
+      "Refusé"
+     ],
+     "scenario": {
+      "entrees": [
+       "31"
+      ]
+     }
+    }
+   ],
+   "points": 5,
+   "depart": "",
+   "astuce": "if poids <= 20 … elif poids <= 30 … else … : les tests se font dans l'ordre.",
+   "html": "<div class='cahier-charges'><p><strong>Cahier des charges : le contrôle des bagages</strong></p><ul><li>Le programme demande le poids du bagage, en kg (un nombre entier).</li><li>Jusqu'à 20 kg compris, il affiche « Accepté ».</li><li>De 21 à 30 kg compris, il affiche « Supplément » puis, sur la ligne suivante, le prix : 5 crédits par kg au-dessus de 20.</li><li>Au-dessus de 30 kg, il affiche « Refusé ».</li></ul></div>"
+  }
+ ]
+}

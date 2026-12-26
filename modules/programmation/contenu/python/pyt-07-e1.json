@@ -1,0 +1,223 @@
+{
+ "titre": "Les bibliothèques de fonctions",
+ "enonce": "<p>Des ordres exécutés dans l'ordre, et des fonctions que d'autres ont déjà écrites pour toi.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Programmer de façon impérative, c'est…",
+   "choix": [
+    "Donner à la machine une suite d'ordres qu'elle exécute un par un, dans l'ordre",
+    "Décrire le résultat voulu et laisser la machine deviner les étapes",
+    "Dessiner l'écran du programme avant de l'écrire"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Suis ce programme ligne par ligne, comme le fait la machine. Quel nombre affiche-t-il ?",
+   "attendu": 26,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Note la valeur de carburant après chaque ligne : 40, puis 13, puis…",
+   "html": "<pre class=\"code-lecon\"><code>carburant = 40\ncarburant = carburant // 3\ncarburant = carburant * 2\nprint(carburant)</code></pre>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Fonction intégrée à Python, ou fonction rangée dans une bibliothèque ?",
+   "categories": [
+    "Intégrée : toujours disponible",
+    "Dans une bibliothèque : import d'abord"
+   ],
+   "elements": [
+    "print()",
+    "math.sqrt()",
+    "len()",
+    "random.choice()",
+    "input()",
+    "math.ceil()"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque appel à ce qu'il renvoie.",
+   "gauche": [
+    "random.randint(1, 6)",
+    "math.sqrt(81)",
+    "math.floor(7.9)",
+    "math.ceil(7.1)"
+   ],
+   "droite": [
+    "Un entier au hasard, de 1 à 6",
+    "9.0",
+    "7",
+    "8"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Un panneau solaire carré a une aire connue. Demande cette aire (un entier, en m²) et affiche la longueur du côté, grâce à la bibliothèque math. Exemple : 49 donne 7.0",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 49, il faut 7.0.",
+     "attendu": [
+      "7.0"
+     ],
+     "scenario": {
+      "entrees": [
+       "49"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 144, il faut 12.0.",
+     "attendu": [
+      "12.0"
+     ],
+     "scenario": {
+      "entrees": [
+       "144"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise math.sqrt(…), après import math.",
+     "contient": "appel:math.sqrt",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "import math\n",
+   "astuce": "Le côté d'un carré est la racine carrée de son aire : math.sqrt(aire)."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Une navette emporte 6 passagers. Demande le nombre de passagers et affiche le nombre de navettes nécessaires. Exemples : 13 passagers donnent 3, et 12 donnent 2.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Pour 13 passagers, il faut 3 navettes.",
+     "attendu": [
+      "3"
+     ],
+     "scenario": {
+      "entrees": [
+       "13"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 12 passagers, 2 navettes suffisent.",
+     "attendu": [
+      "2"
+     ],
+     "scenario": {
+      "entrees": [
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 1 passager, il faut quand même 1 navette.",
+     "attendu": [
+      "1"
+     ],
+     "scenario": {
+      "entrees": [
+       "1"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise math.ceil(…) : l'arrondi vers le haut.",
+     "contient": "appel:math.ceil",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "import math\n",
+   "astuce": "13 / 6 vaut 2,17 : il faut arrondir vers le haut, avec math.ceil."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Le dé de la salle de jeux. Tire un entier au hasard entre 1 et 6 avec random.randint, range-le dans la variable de, puis affiche-le. Si c'est un 6, affiche en plus « Rejoue ! » sur la ligne suivante.",
+   "langage": "python",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Quand le dé donne 6, il faut afficher 6 puis « Rejoue ! ».",
+     "attendu": [
+      "6",
+      "Rejoue !"
+     ],
+     "scenario": {
+      "graine": 7
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Quand le dé donne 2, il faut afficher 2, et rien d'autre.",
+     "attendu": [
+      "2"
+     ],
+     "scenario": {
+      "graine": 1
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Quand le dé donne 5, il faut afficher 5, et rien d'autre.",
+     "attendu": [
+      "5"
+     ],
+     "scenario": {
+      "graine": 3
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Utilise random.randint(1, 6), après import random.",
+     "contient": "appel:random.randint",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "import random\n",
+   "astuce": "Un seul tirage, rangé dans de : si tu appelles random.randint deux fois, tu obtiens deux nombres différents."
+  }
+ ]
+}

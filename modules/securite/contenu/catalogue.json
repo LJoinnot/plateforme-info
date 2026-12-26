@@ -164,6 +164,60 @@
    ]
   },
   {
+   "id": "sec-07",
+   "titre": "Sécurité 7 — Profils et droits d'accès",
+   "description": "Créer des comptes, régler qui peut lire, modifier ou exécuter, limiter des fonctions, y compris en ligne de commande.",
+   "etapes": [
+    {
+     "id": "sec-07-l1",
+     "type": "lecon",
+     "titre": "À chacun son profil"
+    },
+    {
+     "id": "sec-07-e1",
+     "type": "entrainement",
+     "titre": "Créer et régler des profils"
+    },
+    {
+     "id": "sec-07-e2",
+     "type": "entrainement",
+     "titre": "Qui peut lire, qui peut modifier ?"
+    },
+    {
+     "id": "sec-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : le poste de l'équipage"
+    }
+   ]
+  },
+  {
+   "id": "sec-08",
+   "titre": "Sécurité 8 — Certificats et intégrité",
+   "description": "Le rôle d'un certificat de sécurité, l'installer, vérifier qu'un fichier n'a pas été modifié grâce à son empreinte.",
+   "etapes": [
+    {
+     "id": "sec-08-l1",
+     "type": "lecon",
+     "titre": "La confiance, ça se vérifie"
+    },
+    {
+     "id": "sec-08-e1",
+     "type": "entrainement",
+     "titre": "La carte d'identité du site"
+    },
+    {
+     "id": "sec-08-e2",
+     "type": "entrainement",
+     "titre": "L'empreinte ne ment pas"
+    },
+    {
+     "id": "sec-08-f1",
+     "type": "formatif",
+     "titre": "Formatif : la mise à jour du poste de pilotage"
+    }
+   ]
+  },
+  {
    "id": "sec-eval",
    "titre": "Évaluation — Sécurité",
    "description": "Le sommatif, ouvert par ton professeur.",

@@ -1,0 +1,89 @@
+/* systeme.css — Ordinateur simulé « AstroSystème » (planète Sécurité) : comptes, droits d'accès, certificats, invite de commandes.
+   Fenêtre claire comme l'explorateur de fichiers et le gestionnaire des tâches (classes .fenetre, .gt-onglets, .expl-statut de theorie.css). */
+.sys { max-width: 100%; color-scheme: light; }
+.sys-onglets { flex-wrap: wrap; }
+.sys-corps { min-height: 17rem; min-width: 0; }
+.sys-deux { display: flex; flex-wrap: wrap; min-width: 0; }
+.sys-colonne, .sys-arbre { flex: 1 1 13rem; max-width: 100%; box-sizing: border-box; border-right: 1px solid #dde3ea; border-bottom: 1px solid #dde3ea; background: #fbfcfd; min-width: 0; }
+.sys-colonne { display: flex; flex-direction: column; gap: .4rem; padding-bottom: .5rem; }
+.sys-liste { display: flex; flex-direction: column; gap: .1rem; padding: .4rem; min-width: 0; }
+.sys-ligne { display: flex; align-items: center; gap: .5rem; text-align: left; background: none; border: 1px solid transparent; border-radius: 5px; padding: .35rem .5rem; color: #1f2328; cursor: pointer; min-width: 0; }
+.sys-ligne:hover { background: #eef4fb; }
+.sys-ligne.choisi { background: #cce4ff; border-color: #99c8ff; }
+.sys-ligne-texte { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; flex: 1; }
+.sys-ligne-texte small { color: #56606b; }
+.sys-avatar { font-size: 1.4rem; flex: none; }
+.sys-pastille { flex: none; font-size: .85rem; }
+.sys-ajouter { margin: 0 .5rem; }
+.sys-detail { flex: 3 1 19rem; padding: .6rem .8rem; min-width: 0; box-sizing: border-box; }
+.sys-fiche { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.sys-fiche h4, .sys-formulaire h4 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; color: #1f2328; }
+.sys-fiche p, .sys-certs p { margin: 0; }
+.sys-etiquette { font-weight: 600; color: #3c4650; border-top: 1px solid #e6ebf0; padding-top: .45rem; margin-top: .2rem !important; }
+.sys-note, .sys-vide { color: #56606b; font-size: .88rem; overflow-wrap: anywhere; }
+.sys-vide { padding: .6rem .2rem; }
+.sys-chemin { font-family: ui-monospace, Consolas, monospace; }
+.sys-rangee, .sys-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sys-segments { display: flex; flex-wrap: wrap; gap: .3rem; }
+.sys-segment { padding: .35rem .6rem; border: 1px solid #c9d1db; border-radius: 6px; background: #ffffff; color: #1f2328; cursor: pointer; }
+.sys-segment.actif { background: #1e4f8f; border-color: #1e4f8f; color: #ffffff; font-weight: 600; }
+.sys-segment:disabled, .sys .expl-outil:disabled { cursor: default; opacity: .7; }
+.sys .expl-outil { border-color: #c9d6e6; background: #ffffff; white-space: normal; text-align: left; }
+.sys .sys-danger { color: #b42318; }
+.sys-formulaire { display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+.sys-formulaire label { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.sys-formulaire label > span { font-weight: 600; color: #3c4650; }
+.sys-champ { font: inherit; padding: .35rem .5rem; border: 1px solid #9aa4b2; border-radius: 5px; background: #ffffff; color: #1f2328; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.sys-formulaire .sys-champ { width: min(100%, 20rem); }
+.sys-jauge { color: #b45309; }
+.sys-jauge[data-niveau="2"] { color: #15803d; font-weight: 600; }
+.sys-limites { display: flex; flex-direction: column; gap: .15rem; }
+.sys-limite { display: flex; align-items: center; gap: .5rem; padding: .25rem .4rem; border-radius: 5px; min-width: 0; }
+.sys-limite span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sys-limite small { color: #15803d; flex: none; }
+.sys-limite.bloque { background: #fdecea; }
+.sys-limite.bloque small { color: #b42318; font-weight: 600; }
+.sys-principaux { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.sys-principal { padding: .3rem .55rem; border: 1px solid #c9d1db; border-radius: 999px; background: #ffffff; color: #1f2328; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+.sys-principal.actif { background: #dbe8f7; border-color: #4a90d9; font-weight: 600; }
+.sys-droits, .sys-effectifs { width: 100%; border-collapse: collapse; margin: .2rem 0 .4rem; table-layout: auto; }
+.sys-droits th, .sys-droits td, .sys-effectifs th, .sys-effectifs td { padding: .3rem .4rem; border-bottom: 1px solid #eef1f4; text-align: center; overflow-wrap: anywhere; color: #1f2328; }
+.sys-droits th, .sys-effectifs th { font-weight: 600; color: #3c4650; font-size: .8rem; background: #f6f8fa; overflow-wrap: normal; word-break: keep-all; hyphens: none; padding-inline: .2rem; }
+.sys-droits th:first-child, .sys-effectifs th:first-child { padding-inline: .4rem; }
+.sys-droits th:first-child, .sys-droits td:first-child, .sys-effectifs th:first-child, .sys-effectifs td:first-child { text-align: left; }
+.sys-droits input, .sys-limite input, .sys-radio input { width: 1.15rem; height: 1.15rem; }
+.sys-herites { margin: 0; padding-left: 1.1rem; color: #56606b; font-size: .88rem; }
+.sys-herites li { overflow-wrap: anywhere; }
+.sys-empreinte { display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; min-width: 0; }
+.sys-hex { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; word-break: break-all; overflow-wrap: anywhere; background: #eef1f4; color: #1f2328; padding: .15rem .35rem; border-radius: 4px; }
+.sys-annonce { margin: .5rem; padding: .5rem .7rem; border: 1px solid #c9d6e6; border-radius: 8px; background: #f3f8fe; color: #1f2328; min-width: 0; }
+.sys-annonce p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+.sys-certs { display: flex; flex-direction: column; gap: .45rem; padding: .6rem .8rem; min-width: 0; }
+.sys-cert { border: 1px solid #dde3ea; border-radius: 8px; padding: .45rem .6rem; background: #ffffff; min-width: 0; }
+.sys-cert.ouvert { border-color: #4a90d9; }
+.sys-cert-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; min-width: 0; }
+.sys-cert-tete .sys-ligne-texte { flex: 1 1 12rem; }
+.sys-cert-detail { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .2rem .6rem; margin: .5rem 0 0; }
+.sys-cert-detail dt { font-weight: 600; color: #3c4650; }
+.sys-cert-detail dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.sys-assistant { margin-top: .5rem; padding: .6rem .7rem; border: 1px solid #c9d1db; border-radius: 8px; background: #f6f8fa; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.sys-radio { display: flex; align-items: center; gap: .45rem; }
+.sys-radio span { min-width: 0; overflow-wrap: anywhere; }
+.sys-avertissement { background: #fff7e0; border: 1px solid #f1c96b; border-radius: 6px; padding: .4rem .5rem; overflow-wrap: anywhere; }
+.sys-site { display: flex; flex-direction: column; gap: .15rem; padding: .4rem .55rem; border-radius: 8px; border: 1px solid #dde3ea; min-width: 0; }
+.sys-site.sys-sur { background: #ecfdf3; border-color: #9bd8b3; }
+.sys-site.sys-refuse { background: #fdecea; border-color: #f3b5ae; }
+.sys-barre-adresse { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; font-weight: 600; }
+.sys-site small { color: #3c4650; overflow-wrap: anywhere; }
+.sys-terminal { background: #0c0c0c; color: #d7dde5; font: 13.5px/1.4 ui-monospace, Consolas, "Courier New", monospace; display: flex; flex-direction: column; min-height: 17rem; }
+.sys-sortie { flex: 1; max-height: 20rem; min-height: 12rem; overflow: auto; padding: .5rem .7rem; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; outline: none; }
+.sys-sortie .sys-tape { color: #ffffff; font-weight: 600; }
+.sys-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem .7rem .6rem; border-top: 1px solid #2a2a2a; }
+.sys-invite { color: #9fe870; overflow-wrap: anywhere; max-width: 100%; }
+.sys-commande { flex: 1 1 10rem; min-width: 0; font: inherit; background: #000000; color: #ffffff; border: 1px solid #3a3a3a; border-radius: 4px; padding: .35rem .5rem; caret-color: #9fe870; }
+.sys-commande:focus-visible { outline: 2px solid #4a90d9; }
+.sys-pied .sys-depart { margin: .25rem .5rem; flex: none; }
+.sys-pointe { animation: sys-pointe 1.2s ease-out; }
+@keyframes sys-pointe { 0% { box-shadow: 0 0 0 4px #f59e0b; } 100% { box-shadow: 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .sys-pointe { animation: none; outline: 3px solid #f59e0b; } }
+@media (max-width: 640px) { .sys-cert-detail { grid-template-columns: minmax(0, 1fr); } }

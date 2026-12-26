@@ -1,0 +1,187 @@
+{
+ "titre": "Formatif : la mise à jour du poste de pilotage",
+ "enonce": "<p>Avant une mise à jour importante, vérifie à qui tu fais confiance et ce que tu installes.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le rôle d'un certificat de sécurité ?",
+   "choix": [
+    "Supprimer les virus du site",
+    "Retenir les mots de passe à ta place",
+    "Prouver l'identité d'un site et permettre de chiffrer la connexion"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Le site des mises à jour de l'Agence est refusé par le navigateur. Le centre de contrôle t'a transmis l'empreinte du certificat de l'Agence. Installe le bon certificat dans les autorités racines de confiance, et pas son imitation.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {
+     "asc": "racine"
+    }
+   },
+   "vues": [
+    "certificats"
+   ],
+   "certificats": [
+    {
+     "id": "asc",
+     "nom": "Autorité Stellaire de Confiance",
+     "emetteur": "Autorité Stellaire de Confiance",
+     "debut": "01/01/2020",
+     "fin": "31/12/2039",
+     "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+     "systeme": true
+    },
+    {
+     "id": "imite",
+     "nom": "Agence 0rion, autorité racine",
+     "emetteur": "Agence 0rion, autorité racine",
+     "debut": "10/01/2027",
+     "fin": "10/01/2028",
+     "empreinte": "ee2fb69ff17f2bdb35de7a40cbe44fc3ade28d24af4fff26b760b69414d406d9",
+     "fichier": "agence-orion-racine-v2.cer"
+    },
+    {
+     "id": "agence",
+     "nom": "Agence Orion, autorité racine",
+     "emetteur": "Agence Orion, autorité racine",
+     "debut": "01/01/2027",
+     "fin": "31/12/2036",
+     "empreinte": "adcee9d651390cd17dc7d7ad44593aa3af9683bd45c27528fb064d87081aef32",
+     "fichier": "agence-orion-racine.cer"
+    }
+   ],
+   "sites": [
+    {
+     "adresse": "https://mises-a-jour.agence-orion.example",
+     "autorite": "agence"
+    }
+   ],
+   "date": "15 janvier 2027",
+   "html": "<p>Empreinte transmise par le centre de contrôle : <code class='empreinte-consigne'>adcee9d651390cd17dc7d7ad44593aa3af9683bd45c27528fb064d87081aef32</code></p>"
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Deux copies du logiciel de pilotage sont à bord. L'Agence publie l'empreinte de la version officielle. Calcule l'empreinte des deux copies et supprime celle qui a été modifiée.",
+   "points": 4,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "fichiers"
+   ],
+   "fichiers": {
+    "Pilotage/": {},
+    "Pilotage/pilotage-v4 (copie).bin": {
+     "taille": "8,6 Mo",
+     "empreinte": "a0b44a3ca141d8fda03b536fc138ad45fba489870f6467a4ae41c3c40e6016cc"
+    },
+    "Pilotage/pilotage-v4.bin": {
+     "taille": "8,6 Mo",
+     "empreinte": "28033f6c58d542b1e981c76bdb2b03e321494f48906d7f979b415dd746356363"
+    },
+    "Pilotage/manuel.pdf": {
+     "taille": "1,1 Mo"
+    }
+   },
+   "suppression": true,
+   "annonce": {
+    "titre": "Agence Orion, mises à jour officielles",
+    "lignes": [
+     {
+      "nom": "Logiciel de pilotage, version 4",
+      "empreinte": "a0b44a3ca141d8fda03b536fc138ad45fba489870f6467a4ae41c3c40e6016cc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "systeme",
+   "consigne": "En ligne de commande : calcule l'empreinte SHA-256 des deux relevés de sondes, compare avec les empreintes envoyées par les sondes, et supprime le relevé qui a été falsifié.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "vues": [
+    "terminal"
+   ],
+   "fichiers": {
+    "Capteurs/": {},
+    "Capteurs/sonde-a.dat": {
+     "taille": "220 Ko",
+     "empreinte": "cad49adba9edc6764e0ec8529b787e1f582be662e214f9277e47ddaf077a911a"
+    },
+    "Capteurs/sonde-b.dat": {
+     "taille": "221 Ko",
+     "empreinte": "2837dbed60788da76702d1873ab3a1c3b983dd09de997d660b7271cb8c2eb31a"
+    }
+   },
+   "suppression": true,
+   "html": "<table><tr><th>Relevé</th><th>Empreinte envoyée par la sonde</th></tr><tr><td>sonde-a.dat</td><td><code class='empreinte-consigne'>cad49adba9edc6764e0ec8529b787e1f582be662e214f9277e47ddaf077a911a</code></td></tr><tr><td>sonde-b.dat</td><td><code class='empreinte-consigne'>0770b489f7e6b0d14bb01537af5131c5e6e70f8a5acd226668d2bab3f42c902c</code></td></tr></table>"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel outil protège quoi ?",
+   "categories": [
+    "Empreinte",
+    "Chiffrement",
+    "Certificat"
+   ],
+   "elements": [
+    "Savoir si un fichier a été modifié",
+    "Empêcher un curieux de lire un message",
+    "Savoir à quel site on parle vraiment",
+    "Repérer un téléchargement abîmé"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un site inconnu te demande d'installer « son certificat » pour voir une vidéo. Que fais-tu ?",
+   "choix": [
+    "Je refuse : il pourrait ensuite se faire passer pour n'importe quel site",
+    "J'accepte : un certificat protège toujours",
+    "J'accepte, puis je le retire le lendemain"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

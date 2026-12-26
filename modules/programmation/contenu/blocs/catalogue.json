@@ -130,6 +130,11 @@
      "titre": "La chasse aux bugs"
     },
     {
+     "id": "blo-05-e3",
+     "type": "entrainement",
+     "titre": "Construis ton logigramme"
+    },
+    {
      "id": "blo-05-f1",
      "type": "formatif",
      "titre": "Formatif : le sas de la station"
@@ -217,6 +222,33 @@
      "id": "blo-08-f1",
      "type": "formatif",
      "titre": "Formatif : le vol de reconnaissance"
+    }
+   ]
+  },
+  {
+   "id": "blo-09",
+   "titre": "Blocs 9 — Projet d'équipe : la mission rover",
+   "description": "Mener un projet en trois phases : objectifs, ressources, répartition des tâches, planning, suivi et bilan.",
+   "etapes": [
+    {
+     "id": "blo-09-l1",
+     "type": "lecon",
+     "titre": "Un projet, ça se mène en équipe"
+    },
+    {
+     "id": "blo-09-e1",
+     "type": "entrainement",
+     "titre": "Préparer la mission"
+    },
+    {
+     "id": "blo-09-e2",
+     "type": "entrainement",
+     "titre": "Mener la mission jusqu'au bout"
+    },
+    {
+     "id": "blo-09-f1",
+     "type": "formatif",
+     "titre": "Formatif : le rover de l'équipe Pulsar"
     }
    ]
   },

@@ -65,6 +65,8 @@
     return noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1];
   }
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
+  // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
+  MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -597,6 +599,230 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Galaxie des 4e, compléments du référentiel officiel (unités 4, 5 et 8)
+  //   systeme    : ordinateur simulé (comptes, droits d'accès, fonctions limitées, certificats, empreintes de fichiers) ;
+  //   projet     : tableau de bord d'un projet d'équipe (phases, responsables, planning, avancement, journal de bord) ;
+  //   logigramme : logigramme construit par l'élève, traduit en Python puis corrigé comme un programme.
+  // ---------------------------------------------------------------------------
+  /** Conditions d'un simulateur : celles qui sont déjà vraies au départ ne rapportent rien, les casser coûte la moitié des points. */
+  function noterConditions(r, verifs, verifier, reponse, depart, partiel) {
+    var bons = 0, rates = [], actions = 0, actionsOk = 0, gardeRate = false;
+    verifs.forEach(function (v) {
+      var ok = !!verifier(v, reponse), dejaVrai = !!verifier(v, depart);
+      if (ok) bons++; else rates.push(v.message || "Une condition n'est pas remplie.");
+      if (dejaVrai) { if (!ok) gardeRate = true; } else { actions++; if (ok) actionsOk++; }
+    });
+    r.ok = verifs.length > 0 && bons === verifs.length;
+    if (r.ok) { r.score = r.points; return r; }
+    r.message = !rates.length ? "Aucune condition à vérifier." : rates.length === 1 ? rates[0] : rates[0] + " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)";
+    r.score = partiel && actions ? arrondiDemi(r.points * actionsOk / actions * (gardeRate ? 0.5 : 1)) : 0;
+    if (r.score >= r.points) r.score = r.points - 0.5;
+    if (r.score < 0) r.score = 0;
+    return r;
+  }
+
+  // --- Système : comptes, droits d'accès (Lecture, Écriture, eXécution), fonctions limitées, certificats, empreintes
+  function lettresDroits(x) { var s = String(x == null ? "" : x).toUpperCase(), o = ""; ["L", "E", "X"].forEach(function (c) { if (s.indexOf(c) >= 0) o += c; }); return o; }
+  /** « LE/X » : lecture et écriture autorisées, exécution refusée. */
+  function lireDroits(s) { var p = String(s == null ? "" : s).split("/"); return { a: lettresDroits(p[0]), r: lettresDroits(p[1]) }; }
+  function ecrireDroits(d) { return d.a + (d.r ? "/" + d.r : ""); }
+  function nettoyerSysteme(v) {
+    v = v && typeof v === "object" ? v : {};
+    var texte = function (x, n) { return String(x == null ? "" : x).slice(0, n); };
+    var objet = function (x) { return x && typeof x === "object" && !tableau(x).length ? x : {}; };
+    var comptes = [], vus = {};
+    tableau(v.comptes).slice(0, 12).forEach(function (c) {
+      if (!c || typeof c !== "object") return;
+      var nom = texte(c.nom, 24).replace(/\s+/g, " ").trim(), cle = normaliser(nom);
+      if (!nom || vus[cle] || cle === "tous") return;
+      vus[cle] = 1;
+      comptes.push({ nom: nom, role: c.role === "admin" || c.role === "invite" ? c.role : "standard", mdp: Math.max(0, Math.min(2, entier(c.mdp) || 0)) });
+    });
+    var droits = {};
+    Object.keys(objet(v.droits)).slice(0, 60).forEach(function (ch) {
+      var e = objet(v.droits[ch]), propre = {}, n = 0;
+      Object.keys(e).slice(0, 14).forEach(function (qui) { var d = ecrireDroits(lireDroits(e[qui])); if (d) { propre[texte(qui, 24)] = d; n++; } });
+      if (n) droits[texte(ch, 120)] = propre;
+    });
+    var limites = {};
+    Object.keys(objet(v.limites)).slice(0, 14).forEach(function (qui) {
+      var l = tableau(v.limites[qui]).slice(0, 10).map(function (x) { return texte(x, 24); });
+      if (l.length) limites[texte(qui, 24)] = l;
+    });
+    var certificats = {};
+    Object.keys(objet(v.certificats)).slice(0, 20).forEach(function (id) { certificats[texte(id, 40)] = v.certificats[id] === "personnel" ? "personnel" : "racine"; });
+    var chemins = function (l) { var o = []; tableau(l).slice(0, 40).forEach(function (x) { x = texte(x, 120); if (o.indexOf(x) < 0) o.push(x); }); return o; };
+    return { comptes: comptes, droits: droits, limites: limites, certificats: certificats, supprimes: chemins(v.supprimes), empreintes: chemins(v.empreintes) };
+  }
+  function compteSysteme(etat, nom) { var cle = normaliser(nom); return tableau(etat && etat.comptes).filter(function (c) { return normaliser(c.nom) === cle; })[0] || null; }
+  /** Droits effectifs d'un compte sur un fichier ou un dossier : les droits du chemin et de ses dossiers parents s'additionnent
+   *  (ceux du compte et ceux de « Tous »), un refus l'emporte toujours ; un administrateur garde tous les droits. */
+  function droitsEffectifs(etat, nom, chemin) {
+    var c = compteSysteme(etat, nom);
+    if (!c) return "";
+    if (c.role === "admin") return "LEX";
+    var a = "", refus = "", droits = (etat && etat.droits) || {}, cles = [normaliser(c.nom), "tous"];
+    var parties = String(chemin).replace(/\/$/, "").split("/"), dossier = /\/$/.test(String(chemin)), cumul = "";
+    parties.forEach(function (p, i) {
+      cumul += p + (i < parties.length - 1 || dossier ? "/" : "");
+      var e = droits[cumul];
+      if (e) Object.keys(e).forEach(function (k) { if (cles.indexOf(normaliser(k)) >= 0) { var d = lireDroits(e[k]); a += d.a; refus += d.r; } });
+    });
+    return ["L", "E", "X"].filter(function (x) { return a.indexOf(x) >= 0 && refus.indexOf(x) < 0; }).join("");
+  }
+  function fonctionBloquee(etat, nom, fonction) {
+    var c = compteSysteme(etat, nom), l = (etat && etat.limites) || {};
+    if (!c || c.role === "admin") return false;
+    return Object.keys(l).some(function (k) { return normaliser(k) === normaliser(c.nom) && tableau(l[k]).indexOf(fonction) >= 0; });
+  }
+  function verifierSysteme(v, etat) {
+    etat = etat || {};
+    var c = v.nom || v.qui ? compteSysteme(etat, v.nom || v.qui) : null;
+    switch (v.type) {
+      case "compte": return !!c && (!v.role || c.role === v.role) && (v.mdp === undefined || c.mdp >= v.mdp);
+      case "pasCompte": return !c;
+      case "admins": { var n = tableau(etat.comptes).filter(function (x) { return x.role === "admin"; }).length; return n >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || n <= v.max); }
+      case "droit": {
+        if (!c) return false;
+        var eff = droitsEffectifs(etat, c.nom, v.chemin), voulu = lettresDroits(v.peut).split("");
+        return v.attendu === false ? voulu.every(function (x) { return eff.indexOf(x) < 0; }) : voulu.every(function (x) { return eff.indexOf(x) >= 0; });
+      }
+      case "limite": return !!c && fonctionBloquee(etat, c.nom, v.fonction) === (v.bloque !== false);
+      case "certificat": return !!(etat.certificats || {})[v.id] && (!v.magasin || etat.certificats[v.id] === v.magasin);
+      case "pasCertificat": return !(etat.certificats || {})[v.id];
+      case "supprime": return tableau(etat.supprimes).indexOf(v.chemin) >= 0;
+      case "present": return tableau(etat.supprimes).indexOf(v.chemin) < 0;
+      case "empreinte": return tableau(etat.empreintes).indexOf(v.chemin) >= 0;
+    }
+    return false;
+  }
+
+  // --- Projet d'équipe : chaque tâche a une phase (0 préparation, 1 développement, 2 clôture), un responsable, une séance de début, un état
+  var ETATS_PROJET = ["afaire", "encours", "fini"];
+  function nettoyerProjet(v) {
+    v = v && typeof v === "object" ? v : {};
+    var taches = {}, src = v.taches && typeof v.taches === "object" ? v.taches : {};
+    Object.keys(src).slice(0, 40).forEach(function (id) {
+      var x = src[id];
+      if (!x || typeof x !== "object") return;
+      var ph = entier(x.phase), se = entier(x.seance);
+      taches[String(id).slice(0, 30)] = { phase: ph === null || ph < 0 || ph > 2 ? null : ph, qui: String(x.qui == null ? "" : x.qui).slice(0, 30),
+        seance: se === null || se < 1 || se > 40 ? null : se, etat: ETATS_PROJET.indexOf(x.etat) >= 0 ? x.etat : "afaire" };
+    });
+    var journal = tableau(v.journal).slice(0, 30).filter(function (n) { return n && typeof n === "object"; }).map(function (n) {
+      return { genre: String(n.genre || "").slice(0, 20), tache: String(n.tache || "").slice(0, 30), texte: String(n.texte || "").slice(0, 300) };
+    });
+    return { taches: taches, journal: journal };
+  }
+  /** Charge de chaque membre (somme des durées de ses tâches) : { idMembre: périodes }. */
+  function chargesProjet(t, etat) {
+    var charges = {}, e = (etat && etat.taches) || {};
+    tableau(t.membres).forEach(function (m) { charges[m.id] = 0; });
+    tableau(t.taches).forEach(function (x) { var q = (e[x.id] || {}).qui; if (charges[q] !== undefined) charges[q] += Number(x.duree) || 1; });
+    return charges;
+  }
+  function verifierProjet(v, etat, t) {
+    var taches = tableau(t.taches), membres = tableau(t.membres), e = (etat && etat.taches) || {};
+    var de = function (id) { return e[id] || {}; };
+    var membre = function (id) { return membres.filter(function (m) { return m.id === id; })[0] || null; };
+    var debut = function (x) { var s = de(x.id).seance; return s === undefined ? null : s; };
+    var fin = function (x) { return debut(x) === null ? null : debut(x) + (Number(x.duree) || 1) - 1; };
+    var tache = function (id) { return taches.filter(function (x) { return x.id === id; })[0] || null; };
+    var toutes = function (f) { return taches.length > 0 && taches.every(f); };
+    switch (v.type) {
+      case "phase": return de(v.tache).phase === v.phase;
+      case "responsable": return tableau(v.parmi).indexOf(de(v.tache).qui) >= 0;
+      case "attribuees": return toutes(function (x) { return !!membre(de(x.id).qui); });
+      case "atouts": return toutes(function (x) { var m = membre(de(x.id).qui); return !!m && (!x.atout || tableau(m.atouts).indexOf(x.atout) >= 0); });
+      case "equilibre": {
+        if (!toutes(function (x) { return !!membre(de(x.id).qui); })) return false;
+        var ch = chargesProjet(t, etat), vals = Object.keys(ch).map(function (k) { return ch[k]; });
+        return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= (v.ecart === undefined ? 1 : v.ecart);
+      }
+      case "etat": return de(v.tache).etat === v.etat;
+      case "planifie": return toutes(function (x) { return debut(x) !== null; });
+      case "ordre": return toutes(function (x) { return debut(x) !== null && tableau(x.apres).every(function (p) { var avant = tache(p); return !avant || (fin(avant) !== null && debut(x) > fin(avant)); }); });
+      case "delai": return toutes(function (x) { return fin(x) !== null && fin(x) <= v.max; });
+      case "sansChevauchement": return toutes(function (x) { return debut(x) !== null; }) && taches.every(function (x, i) {
+        return taches.every(function (y, j) { return j <= i || !de(x.id).qui || de(x.id).qui !== de(y.id).qui || fin(x) < debut(y) || fin(y) < debut(x); });
+      });
+      case "note": return tableau(etat && etat.journal).some(function (n) { return n.genre === v.genre && (!v.tache || n.tache === v.tache) && normaliser(n.texte).length >= (v.longueur || 8); });
+    }
+    return false;
+  }
+
+  // --- Logigramme : arbre de symboles { k: "action"|"es"|"si"|"tantque"|"toujours", v: id du texte choisi dans la banque, oui, non, corps }
+  //     (« toujours » : boucle sans fin, sans texte, pour les programmes d'une carte ou d'un robot)
+  function nettoyerLogigramme(v) {
+    var reste = 60;
+    var bloc = function (l, prof) {
+      var o = [];
+      tableau(l).forEach(function (x) {
+        if (!x || typeof x !== "object" || reste <= 0 || prof > 5) return;
+        reste--;
+        var k = x.k === "es" || x.k === "si" || x.k === "tantque" || x.k === "toujours" ? x.k : "action", n = { k: k, v: String(x.v == null ? "" : x.v).slice(0, 30) };
+        if (k === "si") { n.oui = bloc(x.oui, prof + 1); n.non = bloc(x.non, prof + 1); }
+        if (k === "tantque" || k === "toujours") n.corps = bloc(x.corps, prof + 1);
+        o.push(n);
+      });
+      return o;
+    };
+    return { arbre: bloc(v && typeof v === "object" ? v.arbre : null, 0) };
+  }
+  /** Traduit un logigramme en Python. Rend { code, noeuds, incomplet (symboles sans texte ou au texte impossible), formes (symboles dont
+   *  la forme ne va pas avec le texte : une entrée ou une sortie dans un rectangle, un traitement dans un parallélogramme), compte }. */
+  function compilerLogigramme(t, arbre) {
+    var banque = {}, lignes = [], bilan = { code: "", noeuds: 0, incomplet: 0, formes: 0, compte: { action: 0, es: 0, si: 0, tantque: 0, toujours: 0 } };
+    tableau(t.banque).forEach(function (b) { banque[b.id] = b; });
+    var carte = t.langage === "makecode", boucles = [];
+    var bloc = function (l, retrait) {
+      var n = 0;
+      tableau(l).forEach(function (x) {
+        if (!x || typeof x !== "object") return;
+        var b = banque[x.v], test = x.k === "si" || x.k === "tantque";
+        bilan.noeuds++;
+        if (bilan.compte[x.k] !== undefined) bilan.compte[x.k]++;
+        if (x.k === "toujours") {
+          n++;
+          if (!carte) { lignes.push(retrait + "while True:"); if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass"); return; }
+          // Carte ou robot : la boucle sans fin est la fonction « toujours » de l'éditeur (elle laisse la main entre deux tours)
+          var nom = "on_forever" + (boucles.length ? boucles.length + 1 : ""), debut = lignes.length;
+          lignes.push(retrait + "def " + nom + "():");
+          if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass");
+          boucles.push({ debut: debut, fin: lignes.length, retrait: retrait + "    " });
+          lignes.push(retrait + "basic.forever(" + nom + ")");
+          return;
+        }
+        if (!b || (b.genre === "test") !== test) { bilan.incomplet++; return; }
+        n++;
+        if (!test && b.genre !== x.k) bilan.formes++;
+        if (x.k === "si") {
+          lignes.push(retrait + "if " + b.py + ":");
+          if (!bloc(x.oui, retrait + "    ")) lignes.push(retrait + "    pass");
+          if (tableau(x.non).length) { lignes.push(retrait + "else:"); if (!bloc(x.non, retrait + "    ")) lignes.push(retrait + "    pass"); }
+        } else if (x.k === "tantque") {
+          lignes.push(retrait + "while " + b.py + ":");
+          if (!bloc(x.corps, retrait + "    ")) lignes.push(retrait + "    pass");
+        } else String(b.py).split("\n").forEach(function (ligne) { lignes.push(retrait + ligne); });
+      });
+      return n;
+    };
+    bloc(arbre, "");
+    // Une variable créée hors de la boucle « toujours » et modifiée dedans doit y être déclarée « global », comme le fait l'éditeur
+    var affectee = function (ligne) { var m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:[+\-*\/]?=)(?!=)/.exec(ligne); return m ? m[1] : null; };
+    var dans = function (i) { return boucles.some(function (bc) { return i > bc.debut && i < bc.fin; }); };
+    var dehors = {};
+    lignes.forEach(function (l, i) { var v = affectee(l); if (v && !dans(i)) dehors[v] = 1; });
+    boucles.slice().reverse().forEach(function (bc) {
+      var noms = [];
+      lignes.slice(bc.debut + 1, bc.fin).forEach(function (l) { var v = affectee(l); if (v && dehors[v] && noms.indexOf(v) < 0) noms.push(v); });
+      if (noms.length) lignes.splice(bc.debut + 1, 0, bc.retrait + "global " + noms.join(", "));
+    });
+    bilan.code = lignes.join("\n");
+    return bilan;
+  }
+
+  // ---------------------------------------------------------------------------
   // Correction d'une tâche
   // ---------------------------------------------------------------------------
   function gradeTask(t, reponse, opts) {
@@ -711,6 +937,43 @@
           if (r.score < 0) r.score = 0;
           return r;
         }
+        break;
+      }
+      // Galaxie des 4e, compléments du référentiel : système simulé, projet d'équipe, logigramme à construire
+      case "systeme": {
+        var departS = nettoyerSysteme(t.depart);
+        return noterConditions(r, tableau(t.verifs), verifierSysteme, reponse && typeof reponse === "object" ? nettoyerSysteme(reponse) : departS, departS, partiel);
+      }
+      case "projet": {
+        var departP = nettoyerProjet(t.depart);
+        return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
+      }
+      case "logigramme": {
+        var APL = root.AstroPython;
+        if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
+        var cl = compilerLogigramme(t, nettoyerLogigramme(reponse).arbre);
+        if (!cl.noeuds) { r.message = "Le logigramme est vide : ajoute des symboles entre Début et Fin."; break; }
+        if (cl.incomplet) { r.message = cl.incomplet === 1 ? "Un symbole n'a pas encore de texte." : cl.incomplet + " symboles n'ont pas encore de texte."; break; }
+        // « formes » et « symboles » se lisent sur le dessin ; tout le reste se vérifie en exécutant le programme traduit
+        var dessinL = [], autresL = [];
+        tableau(t.verifs).forEach(function (v) { (v.type === "formes" || v.type === "symboles" ? dessinL : autresL).push(v); });
+        var resL = dessinL.map(function (v) {
+          var nb = v.symbole === "tout" || !v.symbole ? cl.noeuds : cl.compte[v.symbole] || 0;
+          return { ok: v.type === "formes" ? cl.formes === 0 : nb >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || nb <= v.max), message: v.message || "Le logigramme n'a pas la forme attendue.", garde: !!v.garde, detail: "" };
+        });
+        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL }, { code: cl.code }, { detail: detail });
+        if (autresL.length && !tableau(vl.resultats).length) { r.message = vl.message || "Le logigramme ne peut pas être exécuté."; r.erreur = vl.erreur || ""; break; }
+        resL = resL.concat(tableau(vl.resultats));
+        var enfreintL = 0;
+        resL.forEach(function (x) {
+          if (x.garde) { if (!x.ok) { enfreintL++; rates.push(x.message); } return; }
+          total++;
+          if (x.ok) bons++; else rates.push(x.message + (detail && x.detail ? " (" + x.detail + ")" : ""));
+        });
+        r.ok = total > 0 && bons === total && !enfreintL;
+        if (enfreintL) bons = bons / 2;
+        r.erreur = vl.erreur || "";
+        if (!r.ok) r.message = rates.length === 1 ? rates[0] : detail ? rates[0] + " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : rates.length + " point(s) sur " + resL.length + " à revoir, dont : " + rates[0];
         break;
       }
       case "frappe": {
@@ -859,6 +1122,9 @@
       var v = reponses[t.id];
       if (v === undefined || v === null) return;
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
+      else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
+      else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
+      else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
         var c = {};
@@ -905,6 +1171,12 @@
     connait: connait,
     champsSolution: function () { return CHAMPS_SOLUTION.slice(); },
   };
+
+  // Galaxie des 4e, compléments du référentiel : compétences et outils partagés avec les simulateurs du navigateur
+  COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
+  TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
+  TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
+  TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };
 
   root.TheorieEngine = TheorieEngine;
   if (typeof module !== "undefined" && module.exports) module.exports = TheorieEngine;

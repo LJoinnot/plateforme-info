@@ -1,0 +1,624 @@
+{
+ "titre": "Qui peut lire, qui peut modifier ?",
+ "enonce": "<p>Règle les droits du dossier partagé, dans les fenêtres puis en ligne de commande.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel droit faut-il pour… ?",
+   "categories": [
+    "Lecture",
+    "Écriture",
+    "Exécution"
+   ],
+   "elements": [
+    "Ouvrir un PDF pour le lire",
+    "Corriger une faute dans un texte",
+    "Lancer un jeu",
+    "Supprimer une photo",
+    "Copier un fichier sur sa clé",
+    "Démarrer un programme d'installation"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Dossier Cours : Léa et Tom doivent pouvoir le lire, sans pouvoir le modifier. Mme Vega, leur professeure, doit pouvoir le lire ET le modifier. Contrôle le résultat dans « Accès effectifs ».",
+   "points": 4,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "droit",
+     "message": "Léa ne peut pas encore lire le dossier Cours.",
+     "qui": "Léa",
+     "chemin": "Partage/Cours/",
+     "peut": "L",
+     "attendu": true
+    },
+    {
+     "type": "droit",
+     "message": "Tom ne peut pas encore lire le dossier Cours.",
+     "qui": "Tom",
+     "chemin": "Partage/Cours/",
+     "peut": "L",
+     "attendu": true
+    },
+    {
+     "type": "droit",
+     "message": "Mme Vega doit pouvoir lire et modifier le dossier Cours.",
+     "qui": "Vega",
+     "chemin": "Partage/Cours/",
+     "peut": "LE",
+     "attendu": true
+    },
+    {
+     "type": "droit",
+     "message": "Léa ne doit pas pouvoir modifier les cours.",
+     "qui": "Léa",
+     "chemin": "Partage/Cours/",
+     "peut": "E",
+     "attendu": false
+    },
+    {
+     "type": "droit",
+     "message": "Tom ne doit pas pouvoir modifier les cours.",
+     "qui": "Tom",
+     "chemin": "Partage/Cours/",
+     "peut": "E",
+     "attendu": false
+    },
+    {
+     "type": "droit",
+     "message": "Les élèves ne doivent rien voir du dossier Notes.",
+     "qui": "Léa",
+     "chemin": "Partage/Notes/",
+     "peut": "L",
+     "attendu": false
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/Cours/": {
+      "Léa": "L",
+      "Tom": "L",
+      "Vega": "LE"
+     }
+    },
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "fichiers"
+   ],
+   "fichiers": {
+    "Partage/": {},
+    "Partage/Cours/": {},
+    "Partage/Cours/lecon-securite.pdf": {
+     "taille": "1,2 Mo"
+    },
+    "Partage/Cours/exercices.odt": {
+     "taille": "84 Ko"
+    },
+    "Partage/Travaux/": {},
+    "Partage/Travaux/expose-lea.odp": {
+     "taille": "3,1 Mo"
+    },
+    "Partage/Travaux/expose-tom.odp": {
+     "taille": "2,7 Mo"
+    },
+    "Partage/Notes/": {},
+    "Partage/Notes/bulletins.ods": {
+     "taille": "56 Ko"
+    }
+   },
+   "astuce": "Choisis le dossier Cours, puis « Ajouter… » un compte et coche la colonne Autoriser. Règle bien le dossier Cours, pas tout le Partage."
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Le dossier Partage donne la lecture à tous les utilisateurs, et ce droit descend jusque dans Notes ! Fais en sorte que Léa et Tom ne puissent plus lire le dossier Notes. Mme Vega doit garder la lecture et l'écriture.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/": {
+      "Tous": "L"
+     },
+     "Partage/Notes/": {
+      "Vega": "LE"
+     }
+    },
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "droit",
+     "message": "Léa peut encore lire les bulletins.",
+     "qui": "Léa",
+     "chemin": "Partage/Notes/bulletins.ods",
+     "peut": "L",
+     "attendu": false
+    },
+    {
+     "type": "droit",
+     "message": "Tom peut encore lire les bulletins.",
+     "qui": "Tom",
+     "chemin": "Partage/Notes/bulletins.ods",
+     "peut": "L",
+     "attendu": false
+    },
+    {
+     "type": "droit",
+     "message": "Mme Vega ne peut plus lire et modifier les bulletins !",
+     "qui": "Vega",
+     "chemin": "Partage/Notes/bulletins.ods",
+     "peut": "LE",
+     "attendu": true
+    },
+    {
+     "type": "droit",
+     "message": "Les élèves doivent toujours pouvoir lire le dossier Cours.",
+     "qui": "Léa",
+     "chemin": "Partage/Cours/",
+     "peut": "L",
+     "attendu": true
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/": {
+      "Tous": "L"
+     },
+     "Partage/Notes/": {
+      "Vega": "LE",
+      "Léa": "/L",
+      "Tom": "/L"
+     }
+    },
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "fichiers"
+   ],
+   "fichiers": {
+    "Partage/": {},
+    "Partage/Cours/": {},
+    "Partage/Cours/lecon-securite.pdf": {
+     "taille": "1,2 Mo"
+    },
+    "Partage/Cours/exercices.odt": {
+     "taille": "84 Ko"
+    },
+    "Partage/Travaux/": {},
+    "Partage/Travaux/expose-lea.odp": {
+     "taille": "3,1 Mo"
+    },
+    "Partage/Travaux/expose-tom.odp": {
+     "taille": "2,7 Mo"
+    },
+    "Partage/Notes/": {},
+    "Partage/Notes/bulletins.ods": {
+     "taille": "56 Ko"
+    }
+   },
+   "astuce": "Le refus l'emporte sur l'autorisation héritée. Mais refuser à « Tous les utilisateurs » bloquerait aussi Mme Vega : refuse la lecture à chaque élève."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Les lettres de la commande icacls.",
+   "gauche": [
+    "R",
+    "W",
+    "RX",
+    "F"
+   ],
+   "droite": [
+    "Lecture",
+    "Écriture",
+    "Lecture et exécution",
+    "Contrôle total"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "s3",
+   "type": "systeme",
+   "consigne": "Noa vient d'arriver dans la classe. En ligne de commande, donne-lui le droit de lecture sur C:\\Partage\\Cours, puis contrôle avec icacls.",
+   "points": 2,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Noa",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/Cours/": {
+      "Vega": "LE",
+      "Léa": "L",
+      "Tom": "L"
+     }
+    },
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "droit",
+     "message": "Noa ne peut pas encore lire le dossier Cours.",
+     "qui": "Noa",
+     "chemin": "Partage/Cours/",
+     "peut": "L",
+     "attendu": true
+    },
+    {
+     "type": "droit",
+     "message": "Noa ne doit pas pouvoir modifier les cours.",
+     "qui": "Noa",
+     "chemin": "Partage/Cours/",
+     "peut": "E",
+     "attendu": false
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Noa",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/Cours/": {
+      "Vega": "LE",
+      "Léa": "L",
+      "Tom": "L",
+      "Noa": "L"
+     }
+    },
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "terminal"
+   ],
+   "fichiers": {
+    "Partage/": {},
+    "Partage/Cours/": {},
+    "Partage/Cours/lecon-securite.pdf": {
+     "taille": "1,2 Mo"
+    },
+    "Partage/Cours/exercices.odt": {
+     "taille": "84 Ko"
+    },
+    "Partage/Travaux/": {},
+    "Partage/Travaux/expose-lea.odp": {
+     "taille": "3,1 Mo"
+    },
+    "Partage/Travaux/expose-tom.odp": {
+     "taille": "2,7 Mo"
+    },
+    "Partage/Notes/": {},
+    "Partage/Notes/bulletins.ods": {
+     "taille": "56 Ko"
+    }
+   },
+   "astuce": "icacls C:\\Partage\\Cours /grant Noa:(R)"
+  },
+  {
+   "id": "s4",
+   "type": "systeme",
+   "consigne": "Dans Travaux, tous les utilisateurs peuvent lire et écrire. En ligne de commande, crée le compte « Sam » avec un mot de passe, puis refuse-lui l'écriture dans C:\\Partage\\Travaux : il pourra lire les exposés, pas les modifier.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {
+     "Partage/Travaux/": {
+      "Tous": "LE"
+     }
+    },
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "compte",
+     "message": "Le compte Sam n'existe pas : net user Sam MotDePasse /add",
+     "nom": "Sam"
+    },
+    {
+     "type": "compte",
+     "message": "Sam doit avoir un mot de passe : net user Sam MotDePasse /add",
+     "nom": "Sam",
+     "mdp": 1
+    },
+    {
+     "type": "droit",
+     "message": "Sam peut encore écrire dans Travaux.",
+     "qui": "Sam",
+     "chemin": "Partage/Travaux/",
+     "peut": "E",
+     "attendu": false
+    },
+    {
+     "type": "droit",
+     "message": "Sam doit pouvoir lire les exposés.",
+     "qui": "Sam",
+     "chemin": "Partage/Travaux/",
+     "peut": "L",
+     "attendu": true
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Léa",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Tom",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Sam",
+      "role": "standard",
+      "mdp": 1
+     }
+    ],
+    "droits": {
+     "Partage/Travaux/": {
+      "Tous": "LE",
+      "Sam": "/E"
+     }
+    },
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "terminal"
+   ],
+   "fichiers": {
+    "Partage/": {},
+    "Partage/Cours/": {},
+    "Partage/Cours/lecon-securite.pdf": {
+     "taille": "1,2 Mo"
+    },
+    "Partage/Cours/exercices.odt": {
+     "taille": "84 Ko"
+    },
+    "Partage/Travaux/": {},
+    "Partage/Travaux/expose-lea.odp": {
+     "taille": "3,1 Mo"
+    },
+    "Partage/Travaux/expose-tom.odp": {
+     "taille": "2,7 Mo"
+    },
+    "Partage/Notes/": {},
+    "Partage/Notes/bulletins.ods": {
+     "taille": "56 Ko"
+    }
+   },
+   "astuce": "Deux commandes : net user Sam MotDePasse /add, puis icacls C:\\Partage\\Travaux /deny Sam:(W)"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "icacls répond « STATION\\Léa:(I)(R) ». Que faut-il comprendre ?",
+   "choix": [
+    "Léa a la lecture, héritée du dossier parent",
+    "Léa a l'écriture, puis on la lui a retirée",
+    "Léa est administratrice"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Un fichier hérite « lecture autorisée » de son dossier. On lui ajoute « lecture refusée » pour Tom. Tom peut-il le lire ?",
+   "choix": [
+    "Oui : l'autorisation était là en premier",
+    "Non : le refus l'emporte",
+    "Oui, mais une seule fois"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

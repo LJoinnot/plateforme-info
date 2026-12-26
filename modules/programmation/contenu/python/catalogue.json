@@ -164,6 +164,33 @@
    ]
   },
   {
+   "id": "pyt-07",
+   "titre": "Python 7 — Du cahier des charges au programme",
+   "description": "La programmation impérative, les bibliothèques de fonctions, le logigramme écrit en entier, le jeu d'essais.",
+   "etapes": [
+    {
+     "id": "pyt-07-l1",
+     "type": "lecon",
+     "titre": "De l'idée au programme"
+    },
+    {
+     "id": "pyt-07-e1",
+     "type": "entrainement",
+     "titre": "Les bibliothèques de fonctions"
+    },
+    {
+     "id": "pyt-07-e2",
+     "type": "entrainement",
+     "titre": "Du cahier des charges au logigramme"
+    },
+    {
+     "id": "pyt-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'arrosage de la serre"
+    }
+   ]
+  },
+  {
    "id": "pyt-eval",
    "titre": "Évaluation — Python",
    "description": "Le sommatif, ouvert par ton professeur.",

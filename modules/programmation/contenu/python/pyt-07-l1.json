@@ -1,0 +1,124 @@
+{
+ "titre": "De l'idée au programme",
+ "sections": [
+  {
+   "titre": "La programmation impérative",
+   "html": "<p>Depuis ton tout premier bloc, tu programmes de façon <strong>impérative</strong>. « Impératif », comme le mode des verbes : <em>affiche</em>, <em>calcule</em>, <em>répète</em>. Un programme impératif est une suite d'<strong>ordres</strong> (les <strong>instructions</strong>) que la machine exécute <strong>un par un, dans l'ordre où ils sont écrits</strong>.</p><p>Chaque instruction modifie l'<strong>état</strong> du programme : la valeur de ses variables, ce qui est affiché. Suis cet exemple ligne par ligne :</p><pre class=\"code-lecon\"><code>oxygene = 80\noxygene = oxygene - 30\noxygene = oxygene * 2\nprint(oxygene)</code></pre><table><tr><th>Après la ligne</th><th>oxygene vaut</th></tr><tr><td>1</td><td>80</td></tr><tr><td>2</td><td>50</td></tr><tr><td>3</td><td>100</td></tr><tr><td>4</td><td>100, et la console affiche 100</td></tr></table><p>Échange les lignes 2 et 3 : le programme affiche 130. En programmation impérative, <strong>l'ordre compte</strong>.</p><p>Pour organiser ses ordres, le programmeur dispose de trois <strong>structures de contrôle</strong>, et de trois seulement :</p><table><tr><th>Structure</th><th>Idée</th><th>En Python</th></tr><tr><td><strong>Séquence</strong></td><td>un ordre après l'autre</td><td>des lignes qui se suivent</td></tr><tr><td><strong>Alternative</strong></td><td>choisir selon un test</td><td><code>if</code>, <code>elif</code>, <code>else</code></td></tr><tr><td><strong>Répétition</strong></td><td>recommencer</td><td><code>for</code>, <code>while</code></td></tr></table><p>Les blocs, le Python de l'éditeur et le Python pur sont trois langages impératifs. Il existe d'autres façons de programmer, que tu découvriras plus tard : elles s'appuient toutes sur ces bases.</p>"
+  },
+  {
+   "titre": "Les bibliothèques de fonctions",
+   "html": "<p>Tu utilises déjà des <strong>fonctions prédéfinies</strong> : <code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>… Quelqu'un les a écrites pour toi. Celles-là sont <strong>intégrées</strong> à Python : elles sont toujours disponibles.</p><p>Des milliers d'autres fonctions sont rangées par thème dans des <strong>bibliothèques</strong> (on dit aussi des <strong>modules</strong>). Pour utiliser une bibliothèque, on la charge avec <code>import</code>, une seule fois, tout en haut du programme. Ensuite on écrit <code>bibliothèque.fonction(arguments)</code> :</p><pre class=\"code-lecon\"><code>import random\nimport math\n\nde = random.randint(1, 6)   # un entier au hasard, de 1 à 6 compris\nprint(math.sqrt(49))        # la racine carrée de 49 : 7.0</code></pre><table><tr><th>Appel</th><th>Bibliothèque</th><th>Ce que la fonction renvoie</th></tr><tr><td><code>random.randint(1, 6)</code></td><td>random : le hasard</td><td>un entier au hasard entre 1 et 6, bornes comprises</td></tr><tr><td><code>random.choice(liste)</code></td><td>random</td><td>un élément de la liste, pris au hasard</td></tr><tr><td><code>math.sqrt(49)</code></td><td>math : les mathématiques</td><td>la racine carrée : 7.0</td></tr><tr><td><code>math.floor(7.8)</code></td><td>math</td><td>l'arrondi vers le bas : 7</td></tr><tr><td><code>math.ceil(7.2)</code></td><td>math</td><td>l'arrondi vers le haut : 8</td></tr></table><p>Une bibliothèque contient aussi des valeurs toutes prêtes : <code>math.pi</code> vaut 3.14159…</p><p>Sur la carte programmable, tu le faisais déjà : <code>basic</code>, <code>input</code>, <code>music</code> et <code>radio</code> sont des bibliothèques, et <code>basic.show_number(5)</code> appelle la fonction <code>show_number</code> de la bibliothèque <code>basic</code>.</p><p>Pourquoi des bibliothèques ? Pour <strong>ne pas réinventer la roue</strong>. Leur code est déjà écrit, déjà testé par des milliers de personnes, et décrit dans une <strong>documentation</strong> qui donne, pour chaque fonction, son nom, ses paramètres et ce qu'elle renvoie.</p>"
+  },
+  {
+   "titre": "Partir d'un cahier des charges",
+   "html": "<p>Dans la vraie vie, personne ne te dit « écris un <code>if</code> ». On te remet une demande : le <strong>cahier des charges</strong>. Il décrit <strong>ce que</strong> le programme doit faire, pas <strong>comment</strong> le faire.</p><div class='cahier-charges'><p><strong>Cahier des charges : le sas de la serre</strong></p><ul><li>Le programme demande la température de la serre (un nombre entier, en °C).</li><li>Au-dessus de 30 °C, il affiche « Alerte ».</li><li>Sinon, il affiche « Tout va bien ».</li></ul></div><p>Avant d'écrire la moindre ligne, lis-le crayon en main et repère trois choses :</p><table><tr><th>À repérer</th><th>La question à se poser</th><th>Dans l'exemple</th></tr><tr><td><strong>Les entrées</strong></td><td>Que reçoit le programme ?</td><td>la température</td></tr><tr><td><strong>Les sorties</strong></td><td>Que doit-il produire ?</td><td>« Alerte » ou « Tout va bien »</td></tr><tr><td><strong>Les règles</strong></td><td>Comment passe-t-on des entrées aux sorties ?</td><td>au-dessus de 30 : alerte</td></tr></table><p>Ensuite, le chemin est toujours le même : <strong>cahier des charges, logigramme, programme, tests</strong>. Et le cahier des charges reste le juge : un programme est réussi quand il respecte <strong>tout</strong> ce qui est demandé, cas limites compris. Ici, 30 °C pile, ce n'est pas « au-dessus de 30 ».</p>"
+  },
+  {
+   "titre": "Écrire un logigramme en entier",
+   "html": "<p>Le logigramme est le <strong>plan</strong> du programme. Tu sais déjà le lire. Pour l'écrire en entier, avance dans cet ordre :</p><ol><li><strong>Début</strong> en haut, <strong>Fin</strong> en bas ;</li><li>les <strong>entrées</strong> : un parallélogramme par donnée à lire ;</li><li>pour chaque règle, un <strong>losange</strong> : écris le test comme une question (« température &gt; 30 ? ») et prévois ses <strong>deux sorties</strong>, Oui et Non ;</li><li>dans chaque branche, les <strong>actions</strong> (rectangles) et les <strong>sorties</strong> (parallélogrammes) ;</li><li>si une partie doit recommencer, c'est une <strong>boucle</strong> : un losange dont la branche Oui remonte au-dessus du test ;</li><li>vérifie que <strong>tous les chemins</strong> mènent à Fin.</li></ol><table><tr><th>Forme</th><th>Rôle</th><th>Exemple</th></tr><tr><td><strong>Ovale</strong></td><td>le début, la fin</td><td>Début</td></tr><tr><td><strong>Parallélogramme</strong></td><td>une entrée ou une sortie</td><td>Lire la température ; afficher « Alerte »</td></tr><tr><td><strong>Rectangle</strong></td><td>une action, un calcul</td><td>n ← n − 1</td></tr><tr><td><strong>Losange</strong></td><td>un test : oui ou non ?</td><td>n &gt; 0 ?</td></tr></table><p>Un logigramme ne dépend pas du langage : le même plan peut devenir des blocs, du Python ou autre chose. C'est pour cela qu'on y écrit <code>n ← n − 1</code> (« n reçoit n − 1 ») plutôt que du code.</p><p>Sur cette plateforme, tu construis tes logigrammes avec le bouton <strong>+</strong> posé sur chaque flèche : tu choisis la forme, puis son texte. La traduction en Python s'écrit toute seule en dessous : exécute-la pour tester ton plan.</p>"
+  },
+  {
+   "titre": "Du logigramme au code",
+   "html": "<table><tr><th>Dans le logigramme</th><th>En Python</th></tr><tr><td>Parallélogramme « Lire n »</td><td><code>n = int(input(\"…\"))</code></td></tr><tr><td>Parallélogramme « Afficher… »</td><td><code>print(…)</code></td></tr><tr><td>Rectangle « n ← n − 1 »</td><td><code>n = n - 1</code></td></tr><tr><td>Losange à deux branches qui se rejoignent</td><td><code>if … :</code> puis <code>else:</code></td></tr><tr><td>Losange dont la branche Oui remonte</td><td><code>while … :</code></td></tr></table><p>Tout ce qui se trouve dans une branche ou dans une boucle s'écrit <strong>en retrait</strong> (4 espaces) sous le <code>if</code>, le <code>else</code> ou le <code>while</code>.</p><div class='cahier-charges'><p><strong>Cahier des charges : le compte à rebours</strong></p><ul><li>Le programme demande le nombre de départ.</li><li>Il affiche ce nombre, puis le suivant en descendant, jusqu'à 1.</li><li>Ensuite, il affiche « Décollage ! ».</li></ul></div><pre class=\"code-lecon\"><code>n = int(input(\"Départ ? \"))\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(\"Décollage !\")</code></pre><p>Relis ce programme comme un logigramme : lire n ; tant que la réponse à « n &gt; 0 ? » est Oui, afficher n puis lui retirer 1 ; quand la réponse devient Non, afficher « Décollage ! ».</p>"
+  },
+  {
+   "titre": "Le jeu d'essais",
+   "html": "<p>Un programme n'est pas fini quand il marche <em>une</em> fois. Il est fini quand il respecte le cahier des charges <strong>dans tous les cas</strong>. On prépare donc un <strong>jeu d'essais</strong> : des entrées choisies et, pour chacune, la sortie attendue. Pour le sas de la serre :</p><table><tr><th>Entrée</th><th>Pourquoi cet essai ?</th><th>Sortie attendue</th></tr><tr><td>35</td><td>un cas normal, au-dessus du seuil</td><td>Alerte</td></tr><tr><td>18</td><td>un cas normal, en dessous</td><td>Tout va bien</td></tr><tr><td>30</td><td>la <strong>valeur limite</strong></td><td>Tout va bien</td></tr><tr><td>31</td><td>juste après la limite</td><td>Alerte</td></tr></table><p>Une sortie n'est pas celle attendue ? On relit le logigramme, on corrige <strong>une seule chose</strong>, puis on refait <strong>tous</strong> les essais. La plupart des bugs se cachent sur les valeurs limites : <code>&gt;</code> à la place de <code>&gt;=</code>, un tour de boucle en trop ou en moins.</p>"
+  }
+ ],
+ "demo": {
+  "type": "logigramme",
+  "titre": "Du cahier des charges au logigramme, puis au programme",
+  "langage": "python",
+  "banque": [
+   {
+    "id": "lire",
+    "texte": "Lire la température",
+    "py": "temperature = int(input(\"Température ? \"))",
+    "genre": "es"
+   },
+   {
+    "id": "t30",
+    "texte": "température > 30 ?",
+    "py": "temperature > 30",
+    "genre": "test"
+   },
+   {
+    "id": "alerte",
+    "texte": "Afficher « Alerte »",
+    "py": "print(\"Alerte\")",
+    "genre": "es"
+   },
+   {
+    "id": "bien",
+    "texte": "Afficher « Tout va bien »",
+    "py": "print(\"Tout va bien\")",
+    "genre": "es"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Le cahier des charges : lire la température de la serre ; au-dessus de 30 °C afficher « Alerte », sinon « Tout va bien ».",
+    "pause": 5200
+   },
+   {
+    "texte": "Une entrée, la température : un parallélogramme.",
+    "action": "ajouter",
+    "symbole": "es",
+    "id": "lire",
+    "pause": 3200
+   },
+   {
+    "texte": "Une règle : un losange. Le test s'écrit comme une question.",
+    "action": "ajouter",
+    "symbole": "si",
+    "id": "t30",
+    "pause": 3400
+   },
+   {
+    "texte": "Branche Oui : la sortie « Alerte ».",
+    "action": "ajouter",
+    "chemin": [
+     1,
+     "oui"
+    ],
+    "symbole": "es",
+    "id": "alerte",
+    "pause": 3000
+   },
+   {
+    "texte": "Branche Non : la sortie « Tout va bien ». Les deux chemins se rejoignent avant Fin.",
+    "action": "ajouter",
+    "chemin": [
+     1,
+     "non"
+    ],
+    "symbole": "es",
+    "id": "bien",
+    "pause": 3600
+   },
+   {
+    "texte": "En dessous, la traduction en Python s'est écrite toute seule. On la teste : ▶ Exécuter.",
+    "action": "executer",
+    "pause": 1600
+   },
+   {
+    "texte": "Premier essai : 35. C'est au-dessus de 30 : « Alerte ».",
+    "action": "saisir",
+    "valeur": "35",
+    "pause": 3600
+   },
+   {
+    "texte": "Deuxième essai, avec la valeur limite : 30.",
+    "action": "executer",
+    "pause": 1400
+   },
+   {
+    "texte": "30 n'est pas au-dessus de 30 : « Tout va bien ». Le programme respecte le cahier des charges.",
+    "action": "saisir",
+    "valeur": "30",
+    "pause": 4400
+   }
+  ]
+ }
+}

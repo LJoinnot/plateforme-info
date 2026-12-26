@@ -6,6 +6,11 @@
 // Tout se fait au clic ou au clavier (aucun glisser obligatoire) ; le glisser-déposer est un plus.
 import { el, chargerCss } from "../../../noyau/js/outils.js";
 import { Explorateur } from "./explorateur.js";
+// Galaxie des 4e, compléments du référentiel : ordinateur simulé (comptes, droits, certificats, commandes)
+import { activiteSysteme } from "../../securite/js/astrosysteme.js";
+// … et logigramme à construire en entier, tableau de bord d'un projet d'équipe
+import { activiteLogigramme } from "../../programmation/js/logigramme.js";
+import { activiteProjet } from "../../programmation/js/projet.js";
 import { frappe, raccourci, touche } from "../../clavier/js/activites-clavier.js";
 import { activiteDocument } from "../../traitement-texte/js/astrotexte.js";
 import { activiteDiaporama } from "../../presentations/js/astrodiapo.js";
@@ -294,3 +299,7 @@ export function blocActivite(t, n, opts = {}) {
     a.noeud, retour);
   return { ...a, noeud, activite: a, retour, tache: t };
 }
+
+// Galaxie des 4e, compléments du référentiel (unités 4, 5 et 8) : types d'activité ajoutés ici, à part des deux listes ci-dessus
+Object.assign(TYPES, { systeme: activiteSysteme, logigramme: activiteLogigramme, projet: activiteProjet });
+Object.assign(CSS_TYPES, { systeme: "modules/securite/css/systeme.css", logigramme: "modules/programmation/css/logigramme.css", projet: "modules/programmation/css/projet.css" });

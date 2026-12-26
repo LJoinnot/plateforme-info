@@ -1,0 +1,118 @@
+/* Logigramme à construire (type d'activité « logigramme », galaxie des 4e). Mêmes formes et couleurs que les schémas des leçons. */
+.logi { --logi-trait: #334155; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.logi-zone { color-scheme: light; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; padding: .9rem .6rem; overflow-x: auto; max-width: 100%; }
+.logi-zone:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.logi-seq { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.logi-racine { width: max-content; min-width: 100%; }
+
+/* ---- Début, Fin ---- */
+.logi-borne { background: #0f766e; color: #fff; font-weight: 700; border: 2px solid #0f172a; border-radius: 999px; padding: .3rem 1.6rem; font-size: .9rem; }
+
+/* ---- Flèches et bouton + ---- */
+.logi-fleche { position: relative; width: 3px; min-height: 2.3rem; background: var(--logi-trait); flex: 0 0 auto; margin-bottom: 7px; }
+.logi-fleche::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 6px solid transparent; border-top: 8px solid var(--logi-trait); border-bottom: 0; }
+.logi-lecture .logi-fleche, .logi-fleche:empty { min-height: 1.5rem; }
+.logi-plus { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); width: 1.65rem; height: 1.65rem; border-radius: 50%; border: 2px solid #0369a1; background: #fff; color: #0369a1; font-weight: 800; font-size: 1.05rem; line-height: 1; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.logi-plus:hover, .logi-plus:focus-visible { background: #e0f2fe; outline: 3px solid #38bdf8; outline-offset: 1px; }
+.logi-plus.choisi { background: #0369a1; color: #fff; outline: 3px solid #facc15; outline-offset: 1px; }
+
+/* ---- Symboles ---- */
+.logi-noeud { position: relative; isolation: isolate; background: none; border: 0; color: #fff; font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.2; cursor: pointer; display: grid; place-items: center; text-align: center; flex: 0 0 auto; }
+.logi-noeud::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--logi-c); }
+.logi-noeud:disabled { cursor: default; color: #fff; opacity: 1; }
+.logi-noeud.vide::before { opacity: .55; }
+.logi-noeud:hover:not(:disabled) { filter: brightness(1.12); }
+.logi-noeud:focus-visible { outline: none; filter: drop-shadow(0 0 2px #0ea5e9) drop-shadow(0 0 4px #0ea5e9); }
+.logi-noeud.choisi { filter: drop-shadow(0 0 2px #ca8a04) drop-shadow(0 0 5px #eab308); }
+.logi-noeud.logi-pointe { animation: logi-pointe .9s ease-out 1; }
+@keyframes logi-pointe { from { transform: scale(1.12); } to { transform: scale(1); } }
+.logi-texte { display: block; overflow-wrap: anywhere; }
+.logi-action { --logi-c: #1d4ed8; min-width: 9rem; max-width: 14rem; min-height: 2.9rem; padding: .5rem .8rem; }
+.logi-action::before { border: 2px solid #0f172a; border-radius: 5px; }
+.logi-es { --logi-c: #7c3aed; min-width: 10rem; max-width: 15rem; min-height: 2.9rem; padding: .5rem 1.6rem; }
+.logi-es::before { clip-path: polygon(1.1rem 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%); }
+.logi-test { --logi-c: #b45309; width: 13rem; height: 6.4rem; padding: 0; }
+.logi-test::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.logi-test .logi-texte { max-width: 6.6rem; max-height: 3.1rem; overflow: hidden; font-size: .82rem; line-height: 1.15; }
+
+/* ---- Étiquettes Oui / Non ---- */
+.logi-etq { position: absolute; z-index: 1; font-size: .74rem; font-weight: 800; padding: .05rem .4rem; border-radius: 999px; background: #fff; border: 1.5px solid currentColor; line-height: 1.3; white-space: nowrap; }
+.logi-oui > .logi-etq, .logi-etq-oui { color: #15803d; }
+.logi-non > .logi-etq, .logi-etq-non { color: #b91c1c; }
+
+/* ---- Test : si… sinon (deux branches qui se rejoignent) ---- */
+.logi-si { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+.logi-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; align-items: stretch; }
+.logi-branche { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 9.6rem; padding: 3px .25rem; }
+.logi-branche::before, .logi-branche::after { content: ""; position: absolute; height: 3px; background: var(--logi-trait); }
+.logi-branche::before { top: 0; }
+.logi-branche::after { bottom: 0; }
+.logi-oui::before, .logi-oui::after { left: calc(50% - 1.5px); right: -.25rem; }
+.logi-non::before, .logi-non::after { left: -.25rem; right: calc(50% - 1.5px); }
+.logi-branche > .logi-seq { flex: 1 1 auto; }
+.logi-branche > .logi-seq > .logi-fleche.derniere { flex: 1 0 auto; margin-bottom: 0; }
+.logi-branche > .logi-seq > .logi-fleche.derniere::after { display: none; }
+.logi-oui > .logi-etq { top: .5rem; right: calc(50% + 1.15rem); }
+.logi-non > .logi-etq { top: .5rem; left: calc(50% + 1.15rem); }
+
+/* ---- Boucle : tant que (retour à gauche, sortie « Non » à droite) ---- */
+.logi-boucle { position: relative; display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; padding: 0 1.7rem .8rem; }
+.logi-boucle::before, .logi-boucle::after { content: ""; position: absolute; top: calc(3.2rem - 1.5px); border: 3px solid var(--logi-trait); pointer-events: none; }
+.logi-boucle::before { left: .5rem; right: calc(50% - 1.5px); bottom: .8rem; border-right: 0; border-radius: 8px 0 0 8px; }
+.logi-boucle::after { left: calc(50% - 1.5px); right: .5rem; bottom: 0; border-left: 0; border-radius: 0 8px 8px 0; }
+.logi-boucle > .logi-noeud { z-index: 1; }
+.logi-boucle > .logi-seq { position: relative; z-index: 1; }
+.logi-boucle > .logi-seq > .logi-fleche.derniere { margin-bottom: 0; }
+.logi-boucle > .logi-seq > .logi-fleche.derniere::after { display: none; }
+.logi-retour { position: absolute; z-index: 2; top: 3.2rem; left: calc(50% - 6.5rem - .62rem); transform: translateY(-50%); color: var(--logi-trait); font-size: .8rem; line-height: 1; }
+.logi-etq-oui { top: 6.55rem; left: calc(50% + 1.15rem); }
+.logi-etq-non { top: 1.75rem; left: calc(50% + 5.2rem); }
+
+/* ---- Boucle sans fin : toujours (la flèche remonte, rien ne sort de la boucle) ---- */
+.logi-jonction { --logi-c: #0f766e; width: 6.4rem; min-height: 1.9rem; padding: .2rem .4rem; font-size: .8rem; }
+.logi-jonction::before { border: 2px solid #0f172a; border-radius: 999px; }
+.logi-toujours::after { display: none; }
+.logi-toujours::before { top: calc(.95rem - 1.5px); }
+.logi-toujours > .logi-retour { top: .95rem; left: calc(50% - 3.2rem - .62rem); }
+.logi-toujours + .logi-fleche { visibility: hidden; }
+
+/* ---- Panneau : choix du symbole, du texte, outils ---- */
+.logi-panneau { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.logi-panneau:empty { display: none; }
+.logi-aide { margin: 0; font-size: .92rem; }
+.logi-choix { display: flex; flex-wrap: wrap; gap: .45rem; }
+.logi-option { display: flex; align-items: center; gap: .55rem; flex: 1 1 13rem; min-width: 0; text-align: left; font: inherit; color: inherit; background: rgba(148, 163, 184, .12); border: 1.5px solid rgba(148, 163, 184, .5); border-radius: 8px; padding: .45rem .6rem; cursor: pointer; }
+.logi-option:hover, .logi-option:focus-visible { border-color: #38bdf8; background: rgba(56, 189, 248, .14); }
+.logi-option.actif { border-color: #facc15; background: rgba(250, 204, 21, .16); }
+.logi-option-texte { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.logi-option-texte small { opacity: .85; }
+.logi-option-texte-seul { flex: 1 1 11rem; font-weight: 600; overflow-wrap: anywhere; }
+.logi-mini { flex: 0 0 auto; width: 2.3rem; height: 1.35rem; }
+.logi-mini-action { background: #1d4ed8; border: 2px solid #e2e8f0; border-radius: 3px; }
+.logi-mini-es { background: #7c3aed; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); }
+.logi-mini-si, .logi-mini-tantque { background: #b45309; height: 1.7rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.logi-mini-toujours { background: #0f766e; border-radius: 999px; height: 1.1rem; }
+.logi-outils { display: flex; flex-wrap: wrap; gap: .4rem; }
+.logi-supprimer { margin-left: auto; }
+
+/* ---- Traduction en Python ---- */
+.logi-traduction { min-width: 0; }
+.logi-titre-python { margin: 0 0 .35rem; font-size: .92rem; font-weight: 600; }
+.logi .ap-editeur, .logi .console-python { height: 250px; }
+@media (max-width: 860px) { .logi .ap-editeur, .logi .console-python { height: 220px; } }
+/* Téléphone : un test simple et ses deux branches tiennent dans la largeur de l'écran ; au-delà, la zone défile. */
+@media (max-width: 480px) {
+  .logi-zone { padding: .7rem .3rem; }
+  .logi-branche { min-width: 7.4rem; }
+  .logi-action { min-width: 7.2rem; max-width: 10.5rem; }
+  .logi-es { min-width: 7.4rem; max-width: 11rem; padding-inline: 1.3rem; }
+  .logi-branche .logi-action, .logi-branche .logi-es { max-width: 8.5rem; font-size: .76rem; }
+  .logi-branche .logi-es { padding-inline: 1rem; }
+  .logi-branche .logi-es::before { clip-path: polygon(.8rem 0, 100% 0, calc(100% - .8rem) 100%, 0 100%); }
+  .logi-boucle { padding-inline: 1.2rem; }
+  .logi-boucle::before { left: .3rem; }
+  .logi-boucle::after { right: .3rem; }
+  .logi-boucle .logi-branche { min-width: 6.6rem; }
+  .logi-boucle .logi-branche .logi-action, .logi-boucle .logi-branche .logi-es { min-width: 6.2rem; max-width: 7.4rem; }
+  .logi-supprimer { margin-left: 0; }
+}

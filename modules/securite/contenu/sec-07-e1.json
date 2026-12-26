@@ -1,0 +1,339 @@
+{
+ "titre": "Créer et régler des profils",
+ "enonce": "<p>Tu es l'administrateur de l'ordinateur partagé de la station.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "De quoi est fait un profil utilisateur ?",
+   "gauche": [
+    "Identifiant",
+    "Authentification",
+    "Rôle",
+    "Espace personnel"
+   ],
+   "droite": [
+    "Le nom d'utilisateur : il dit qui tu es",
+    "Le mot de passe ou l'empreinte digitale : la preuve que c'est toi",
+    "Administrateur, standard ou invité : ce que tu as le droit de faire",
+    "Tes documents et tes réglages"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quel type de compte faut-il ?",
+   "categories": [
+    "Administrateur",
+    "Standard",
+    "Invité"
+   ],
+   "elements": [
+    "La technicienne qui installe les logiciels de la salle",
+    "Un élève qui suit le cours chaque semaine",
+    "Un visiteur qui consulte un horaire cinq minutes",
+    "Un professeur qui prépare ses cours",
+    "La personne qui crée les comptes des autres"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "points": 3,
+   "astuce": "Moindre privilège : standard par défaut, administrateur seulement pour gérer l'ordinateur."
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Mila rejoint l'équipage. Crée-lui un compte : nom d'utilisateur « Mila », type standard, avec un mot de passe solide.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "compte",
+     "message": "Le compte Mila n'existe pas encore.",
+     "nom": "Mila"
+    },
+    {
+     "type": "compte",
+     "message": "Mila doit avoir un compte standard.",
+     "nom": "Mila",
+     "role": "standard"
+    },
+    {
+     "type": "compte",
+     "message": "Le mot de passe de Mila n'est pas assez solide : au moins 12 caractères, de trois sortes.",
+     "nom": "Mila",
+     "mdp": 2
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Mila",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "comptes"
+   ],
+   "fonctions": false,
+   "astuce": "Bouton « Ajouter un compte ». Un mot de passe solide : 12 caractères au moins, avec majuscules, minuscules, chiffres ou symboles."
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Ménage dans les comptes. Zed a quitté la station : supprime son compte. « Stagiaire » est administrateur sans raison et n'a même pas de mot de passe : passe-le en standard et donne-lui un mot de passe solide.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Zed",
+      "role": "standard",
+      "mdp": 1
+     },
+     {
+      "nom": "Stagiaire",
+      "role": "admin",
+      "mdp": 0
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "pasCompte",
+     "message": "Le compte de Zed existe toujours.",
+     "nom": "Zed"
+    },
+    {
+     "type": "compte",
+     "message": "Stagiaire est toujours administrateur.",
+     "nom": "Stagiaire",
+     "role": "standard"
+    },
+    {
+     "type": "compte",
+     "message": "Stagiaire n'a pas encore de mot de passe solide.",
+     "nom": "Stagiaire",
+     "mdp": 2
+    },
+    {
+     "type": "compte",
+     "message": "Le compte de Mme Vega doit rester en place.",
+     "nom": "Vega"
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Stagiaire",
+      "role": "standard",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "comptes"
+   ],
+   "fonctions": false
+  },
+  {
+   "id": "s3",
+   "type": "systeme",
+   "consigne": "L'ordinateur de la bibliothèque. Pour le compte « Visiteur » : bloque l'invite de commandes, les paramètres du système et les clés USB. Laisse-lui la caméra, utile pour les visioconférences.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Visiteur",
+      "role": "invite",
+      "mdp": 0
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {}
+   },
+   "verifs": [
+    {
+     "type": "limite",
+     "message": "L'invite de commandes est encore autorisée au Visiteur.",
+     "qui": "Visiteur",
+     "fonction": "terminal"
+    },
+    {
+     "type": "limite",
+     "message": "Les paramètres du système sont encore autorisés au Visiteur.",
+     "qui": "Visiteur",
+     "fonction": "parametres"
+    },
+    {
+     "type": "limite",
+     "message": "Les clés USB sont encore autorisées au Visiteur.",
+     "qui": "Visiteur",
+     "fonction": "usb"
+    },
+    {
+     "type": "limite",
+     "message": "La caméra du Visiteur doit rester autorisée.",
+     "qui": "Visiteur",
+     "fonction": "camera",
+     "bloque": false
+    },
+    {
+     "type": "limite",
+     "message": "Ne bloque rien à Mme Vega.",
+     "qui": "Vega",
+     "fonction": "terminal",
+     "bloque": false
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     },
+     {
+      "nom": "Vega",
+      "role": "standard",
+      "mdp": 2
+     },
+     {
+      "nom": "Visiteur",
+      "role": "invite",
+      "mdp": 0
+     }
+    ],
+    "droits": {},
+    "limites": {
+     "Visiteur": [
+      "terminal",
+      "parametres",
+      "usb"
+     ]
+    },
+    "certificats": {},
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "comptes"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi l'administrateur travaille-t-il lui-même, au quotidien, avec un compte standard ?",
+   "choix": [
+    "Le compte standard est plus rapide",
+    "Le compte administrateur coûte plus cher",
+    "Si un programme piégé se lance, il n'aura pas tous les droits"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Trente élèves utilisent le même compte « classe », dont tous connaissent le mot de passe. Où est le problème ? (plusieurs réponses)",
+   "choix": [
+    "Le mot de passe finit par être connu de toute l'école",
+    "On ne sait plus qui a fait quoi",
+    "Chacun peut lire ou effacer le travail des autres",
+    "L'ordinateur démarre moins vite"
+   ],
+   "bonnes": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}
