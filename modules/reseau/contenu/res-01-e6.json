@@ -1,0 +1,158 @@
+{
+ "titre": "🔭 De la montre au continent",
+ "enonce": "<p>Zoom arrière ! Du réseau de ta montre à celui qui fait le tour de la Terre, chaque réseau a son étendue.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Range les réseaux du plus petit au plus grand.",
+   "elements": [
+    "MAN",
+    "PAN",
+    "WAN",
+    "LAN"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle est l'étendue de chaque réseau ?",
+   "categories": [
+    "PAN",
+    "LAN",
+    "MAN",
+    "WAN"
+   ],
+   "elements": [
+    "Ton téléphone, ta montre et tes écouteurs sans fil",
+    "La salle informatique de l'école",
+    "Les écoles d'une ville reliées en fibre",
+    "Les agences d'une banque dans tout le pays",
+    "Le clavier et la souris sans fil d'un PC",
+    "Le réseau de ta maison",
+    "Internet"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    3
+   ],
+   "points": 3
+  },
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Complète la fiche de chaque étendue.",
+   "colonnes": [
+    "Sigle",
+    "Nom",
+    "Taille"
+   ],
+   "lignes": [
+    [
+     "PAN",
+     null,
+     {
+      "choix": [
+       "quelques mètres",
+       "un bâtiment",
+       "une ville",
+       "des pays"
+      ]
+     }
+    ],
+    [
+     "LAN",
+     "réseau local",
+     {
+      "choix": [
+       "quelques mètres",
+       "un bâtiment",
+       "une ville",
+       "des pays"
+      ]
+     }
+    ],
+    [
+     "MAN",
+     null,
+     {
+      "choix": [
+       "quelques mètres",
+       "un bâtiment",
+       "une ville",
+       "des pays"
+      ]
+     }
+    ],
+    [
+     "WAN",
+     "réseau étendu",
+     {
+      "choix": [
+       "quelques mètres",
+       "un bâtiment",
+       "une ville",
+       "des pays"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     [
+      "réseau personnel",
+      "personnel"
+     ],
+     "quelques mètres"
+    ],
+    [
+     null,
+     null,
+     "un bâtiment"
+    ],
+    [
+     null,
+     [
+      "réseau métropolitain",
+      "métropolitain"
+     ],
+     "une ville"
+    ],
+    [
+     null,
+     null,
+     "des pays"
+    ]
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Internet est…",
+   "choix": [
+    "Le plus grand des WAN : un réseau de réseaux",
+    "Un très grand LAN",
+    "Un MAN mondial"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

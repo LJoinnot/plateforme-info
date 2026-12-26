@@ -130,6 +130,81 @@
      192
     ]
    ]
+  },
+  {
+   "id": "t4",
+   "type": "tableau",
+   "consigne": "Privée, publique ou spéciale ?",
+   "colonnes": [
+    "Adresse",
+    "Sorte"
+   ],
+   "lignes": [
+    [
+     "10.0.0.5",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "172.31.2.2",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "91.183.40.1",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "169.254.1.1",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ]
+   ],
+   "points": 2
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "consigne": "Allume les bits de 9 OU 6, puis de NON 252.",
+   "cibles": [
+    "?",
+    "?"
+   ],
+   "n": 8,
+   "points": 2,
+   "somme": false,
+   "ops": [
+    [
+     "OU",
+     9,
+     6
+    ],
+    [
+     "NON",
+     252
+    ]
+   ]
   }
  ]
 }

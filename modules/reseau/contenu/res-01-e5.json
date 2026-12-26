@@ -1,0 +1,174 @@
+{
+ "titre": "Client-serveur ou pair-à-pair ?",
+ "enonce": "<p>Deux façons d'organiser les échanges : un serveur central qui rend les services, ou des ordinateurs égaux qui échangent directement.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Client-serveur ou pair-à-pair ?",
+   "categories": [
+    "Client-serveur",
+    "Pair-à-pair"
+   ],
+   "elements": [
+    "Les élèves enregistrent leurs travaux sur le serveur de l'école",
+    "Deux amis s'envoient une photo directement, téléphone à téléphone",
+    "Ton navigateur affiche un site web",
+    "Un logiciel de partage où chacun envoie des morceaux du fichier aux autres",
+    "Le serveur DHCP donne une adresse à ton PC",
+    "Deux PC reliés par un câble croisé partagent un dossier"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Compare les deux organisations.",
+   "colonnes": [
+    "Question",
+    "Client-serveur",
+    "Pair-à-pair"
+   ],
+   "lignes": [
+    [
+     "Qui rend les services ?",
+     {
+      "choix": [
+       "un serveur central",
+       "chaque ordinateur"
+      ]
+     },
+     {
+      "choix": [
+       "un serveur central",
+       "chaque ordinateur"
+      ]
+     }
+    ],
+    [
+     "Si un ordinateur central tombe…",
+     {
+      "choix": [
+       "plus personne n'a le service",
+       "les autres continuent"
+      ]
+     },
+     {
+      "choix": [
+       "plus personne n'a le service",
+       "les autres continuent"
+      ]
+     }
+    ],
+    [
+     "Sauvegardes et droits d'accès",
+     {
+      "choix": [
+       "gérés au même endroit",
+       "gérés par chacun"
+      ]
+     },
+     {
+      "choix": [
+       "gérés au même endroit",
+       "gérés par chacun"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "un serveur central",
+     "chaque ordinateur"
+    ],
+    [
+     null,
+     "plus personne n'a le service",
+     "les autres continuent"
+    ],
+    [
+     null,
+     "gérés au même endroit",
+     "gérés par chacun"
+    ]
+   ],
+   "points": 3
+  },
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Alix et Bilal veulent échanger un fichier sans serveur, en pair-à-pair : relie directement leurs deux PC avec le bon câble. Alix doit joindre Bilal.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "PC1",
+      "type": "pc",
+      "nom": "Alix",
+      "x": 20,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.5.1",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC2",
+      "type": "pc",
+      "nom": "Bilal",
+      "x": 80,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.5.2",
+       "masque": "255.255.255.0",
+       "passerelle": "",
+       "dns": ""
+      },
+      "fixe": true
+     }
+    ],
+    "cables": []
+   },
+   "verifs": [
+    {
+     "type": "cablesCorrects",
+     "message": "Le lien est rouge : entre deux PC, quel câble ?"
+    },
+    {
+     "type": "ping",
+     "message": "Alix ne joint pas Bilal.",
+     "de": "PC1",
+     "vers": "192.168.5.2"
+    }
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "L'école a 300 élèves et veut sauvegarder chaque soir tous leurs travaux. Quelle organisation choisir ?",
+   "choix": [
+    "Client-serveur",
+    "Pair-à-pair"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

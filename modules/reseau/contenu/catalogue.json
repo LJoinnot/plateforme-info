@@ -4,7 +4,7 @@
   {
    "id": "res-01",
    "titre": "Réseau 1 — Qu'est-ce qu'un réseau ?",
-   "description": "À quoi sert un réseau, LAN, VLAN, MAN, WAN, Internet, client-serveur ou pair-à-pair, les équipements, la carte réseau et les supports.",
+   "description": "À quoi sert un réseau, PAN, LAN, VLAN, MAN, WAN, Internet, client-serveur ou pair-à-pair, les équipements (modem compris), la carte réseau et les supports.",
    "etapes": [
     {
      "id": "res-01-l1",
@@ -25,6 +25,21 @@
      "id": "res-01-e3",
      "type": "entrainement",
      "titre": "💰 Mission budget : la salle de classe"
+    },
+    {
+     "id": "res-01-e4",
+     "type": "entrainement",
+     "titre": "📟 Brancher la station sur Internet"
+    },
+    {
+     "id": "res-01-e5",
+     "type": "entrainement",
+     "titre": "Client-serveur ou pair-à-pair ?"
+    },
+    {
+     "id": "res-01-e6",
+     "type": "entrainement",
+     "titre": "🔭 De la montre au continent"
     },
     {
      "id": "res-01-f1",
@@ -73,7 +88,7 @@
   {
    "id": "res-03",
    "titre": "Réseau 3 — Binaire et adresses IP",
-   "description": "Bits et octets, conversions, ET logique (algèbre de Boole), adresse IPv4, masque, étendue des adresses, adresses privées.",
+   "description": "Bits et octets, conversions, algèbre de Boole (ET, OU, NON), adresse IPv4, masque, étendue des adresses, adresses publiques et privées, NAT.",
    "etapes": [
     {
      "id": "res-03-l1",
@@ -88,7 +103,7 @@
     {
      "id": "res-03-l3",
      "type": "lecon",
-     "titre": "L'algèbre de Boole : le ET logique"
+     "titre": "L'algèbre de Boole : ET, OU, NON"
     },
     {
      "id": "res-03-e1",
@@ -114,6 +129,16 @@
      "id": "res-03-e5",
      "type": "entrainement",
      "titre": "Le ET logique et l'étendue des adresses"
+    },
+    {
+     "id": "res-03-e6",
+     "type": "entrainement",
+     "titre": "🌍 Public ou privé ? Le NAT"
+    },
+    {
+     "id": "res-03-e7",
+     "type": "entrainement",
+     "titre": "🚪 Les portes logiques OU et NON"
     },
     {
      "id": "res-03-f1",
