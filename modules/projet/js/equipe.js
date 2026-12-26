@@ -28,14 +28,18 @@ const jour = (d) => d.toLocaleDateString("fr-BE", { day: "numeric", month: "nume
 const message = (err, defaut) => (err instanceof ErreurApi ? err.message : defaut);
 
 export async function vueEquipe() {
+  await chargerCss("modules/theorie/css/theorie.css"); // fenêtres et boutons des simulateurs
   await Promise.all([chargerCss("modules/projet/css/projet5.css"), chargerScript("modules/projet/js/moteur/astro-projet.js")]);
   const A = window.AstroProjet, u = session.get(), prof = u.role === "prof";
   const CLE = `plateforme-calc:${u.idLocal}:projet-attente`;
   const zone = el("div", { className: "equ" });
   const noeud = el("div", { id: "vueEquipe" }, boutonCentre(), el("a", { className: "bouton secondaire", href: "#/projet" }, "← Parcours Projet"),
     el("h1", {}, prof ? "Projets des équipes" : "Mon projet d'équipe"), zone);
-  let e = null, panneau = "cahier", espace = null, attente = [], lot = null, enCours = false, minuterieEnvoi = null, minuterie = null, retard = null, ferme = false;
+  let e = null, panneau = "cahier", espace = null, attente = [], lot = null, enCours = false, minuterieEnvoi = null, minuterie = null, retard = null, appui = false, ferme = false;
   let tacheOuverte = "", echecs = 0;
+  const saisies = {}; // textes commencés mais pas encore ajoutés : ils survivent à un nouveau dessin de l'écran
+  const suivre = (champ) => { if (saisies[champ.id] !== undefined) champ.value = saisies[champ.id]; champ.addEventListener("input", () => { saisies[champ.id] = champ.value; }); return champ; };
+  const vider = (...ids) => ids.forEach((id) => { delete saisies[id]; });
   const etatEnvoi = el("p", { className: "petit", id: "equEnvoi", role: "status" });
 
   // ------------------------------------------------------------------ envoi des opérations
@@ -81,11 +85,19 @@ export async function vueEquipe() {
     if (!equipe) { e = null; dessiner(); return; }
     e = equipe;
     rejouer(e.projet, [...(lot ? lot.ops : []), ...attente]);
-    const a = document.activeElement, ecrit = a && zone.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName);
     if (espace) { espace.p = e.projet; espace.membres = e.membres; }
-    if (ecrit) { retard = true; majTete(); } else dessiner();
+    if (occupe()) { retard = true; majTete(); } else dessiner();
   }
-  noeud.addEventListener("focusout", () => { if (retard) setTimeout(() => { const a = document.activeElement; if (retard && !(a && zone.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))) { retard = null; dessiner(); } }, 200); });
+  /** L'élève écrit, tient le bouton de la souris ou modifie une tâche : redessiner maintenant lui ferait perdre son geste. */
+  function occupe() {
+    const a = document.activeElement;
+    return appui || (panneau === "taches" && !!e && e.projet.taches.some((x) => x.id === tacheOuverte)) || !!(a && zone.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName));
+  }
+  const rattraper = () => setTimeout(() => { if (retard && !occupe()) dessiner(); }, 200);
+  const relacher = () => { appui = false; if (retard) rattraper(); };
+  noeud.addEventListener("pointerdown", () => { appui = true; });
+  ["pointerup", "pointercancel"].forEach((t) => window.addEventListener(t, relacher));
+  noeud.addEventListener("focusout", () => { if (retard) rattraper(); });
 
   async function charger() {
     try {
@@ -160,12 +172,13 @@ export async function vueEquipe() {
 
   function taches() {
     const nom = el("input", { type: "text", className: "esp-champ", id: "equTacheNom", maxLength: 80, placeholder: "Dessiner la carte du niveau 1" }), duree = el("input", { type: "number", className: "esp-champ", id: "equTacheDuree", min: 1, max: 20, value: "1" });
-    const ajout = prof ? null : el("form", { className: "equ-form", id: "equAjoutTache", onsubmit: (ev) => { ev.preventDefault(); if (!agir({ type: "ajouterTache", id: idNeuf("t"), nom: nom.value, duree: Number(duree.value) || 1 })) { dessiner(); const n = zone.querySelector("#equTacheNom"); if (n) n.focus(); } } },
+    suivre(nom); suivre(duree);
+    const ajout = prof ? null : el("form", { className: "equ-form", id: "equAjoutTache", onsubmit: (ev) => { ev.preventDefault(); if (!agir({ type: "ajouterTache", id: idNeuf("t"), nom: nom.value, duree: Number(duree.value) || 1 })) { vider(nom.id, duree.id); dessiner(); const n = zone.querySelector("#equTacheNom"); if (n) n.focus(); } } },
       el("label", { className: "esp-reglage large" }, el("span", {}, "Nouvelle tâche (commence par un verbe)"), nom), el("label", { className: "esp-reglage" }, el("span", {}, "Durée en séances"), duree), el("button", { type: "submit", className: "expl-outil" }, "➕ Ajouter la tâche"));
-    const n = seanceActuelle(), vue = espace ? espace.vue : null;
+    const n = seanceActuelle(), vue = espace ? espace.vue : null, brouillon = espace ? espace.brouillon : null;
     espace = new EspaceProjet({ membres: e.membres, sansAvancement: true, aujourdhui: n || undefined, edition: prof ? null : (x) => el("button", { type: "button", className: "expl-outil", dataset: { editer: x.id }, onclick: () => { tacheOuverte = tacheOuverte === x.id ? "" : x.id; dessiner(); const f = zone.querySelector("#equEdition input"); if (f) f.focus(); } }, "✏️ Modifier la tâche") },
       { projet: e.projet, lectureSeule: prof, onOp: agir, etiquette: (k) => { const d = dateSeance(k); return d ? jour(d) : ""; } });
-    if (vue) { espace.vue = vue; espace.dessiner(); }
+    if (vue) { espace.vue = vue; if (brouillon) espace.brouillon = brouillon; espace.dessiner(); }
     return [ajout, edition(), espace.noeud].filter(Boolean);
   }
   function edition() {
@@ -180,8 +193,9 @@ export async function vueEquipe() {
   }
   function controle() {
     const c = el("input", { type: "text", className: "esp-champ", id: "equCritere", maxLength: 160, placeholder: "Le joueur peut finir le niveau 1 au clavier" });
+    suivre(c);
     return [el("p", { className: "esp-aide" }, "Un critère se vérifie en essayant le produit : reprenez chaque objectif opérationnel du cahier des charges. Une personne qui n'a pas programmé la partie testée voit mieux les défauts."),
-      prof ? null : el("form", { className: "equ-form", id: "equAjoutCritere", onsubmit: (ev) => { ev.preventDefault(); if (!agir({ type: "ajouterCritere", id: idNeuf("c"), texte: c.value })) { dessiner(); const n = zone.querySelector("#equCritere"); if (n) n.focus(); } } }, el("label", { className: "esp-reglage large" }, el("span", {}, "Critère à contrôler"), c), el("button", { type: "submit", className: "expl-outil" }, "➕ Ajouter le critère")),
+      prof ? null : el("form", { className: "equ-form", id: "equAjoutCritere", onsubmit: (ev) => { ev.preventDefault(); if (!agir({ type: "ajouterCritere", id: idNeuf("c"), texte: c.value })) { vider(c.id); dessiner(); const n = zone.querySelector("#equCritere"); if (n) n.focus(); } } }, el("label", { className: "esp-reglage large" }, el("span", {}, "Critère à contrôler"), c), el("button", { type: "submit", className: "expl-outil" }, "➕ Ajouter le critère")),
       e.projet.criteres.length ? el("div", { className: "equ-grille" }, ...e.projet.criteres.map((x) => el("div", { className: "equ-bloc", dataset: { critere: x.id } }, el("strong", {}, x.texte),
         el("select", { className: "esp-champ", disabled: prof, "aria-label": "Verdict", onchange: (ev) => { agir({ type: "critere", critere: x.id, v: ev.target.value }); } }, ...VERDICTS.map(([v, nom]) => el("option", { value: v, selected: v === x.v }, nom))),
         zoneTexte(x.constat, (v) => ({ type: "critere", critere: x.id, constat: v }), { rows: 2, max: 300, etiquette: "Constat : ce que l'essai a montré", cle: "constat" }),
@@ -238,7 +252,7 @@ export async function vueEquipe() {
     async quitter() {
       if (document.activeElement && zone.contains(document.activeElement)) document.activeElement.blur(); // pose le texte en cours
       if (!prof && e && (attente.length || lot)) await Promise.race([envoyer(), new Promise((ok) => setTimeout(ok, 4000))]);
-      ferme = true; clearInterval(minuterie); clearTimeout(minuterieEnvoi); window.removeEventListener("online", enLigne); if (espace) espace.detruire();
+      ferme = true; clearInterval(minuterie); clearTimeout(minuterieEnvoi); window.removeEventListener("online", enLigne); ["pointerup", "pointercancel"].forEach((t) => window.removeEventListener(t, relacher)); if (espace) espace.detruire();
     },
   };
 }
