@@ -1,0 +1,68 @@
+{
+ "titre": "Formatif : le spectacle de lumière",
+ "enonce": "<p>Choisir et appeler des fonctions prédéfinies.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans jouer(\"la\", 0.5), que sont \"la\" et 0.5 ?",
+   "choix": [
+    "Des variables",
+    "Des commentaires",
+    "Des fonctions",
+    "Des paramètres"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Agit ou répond ?",
+   "categories": [
+    "Elle agit",
+    "Elle rend une réponse"
+   ],
+   "elements": [
+    "nb_cristaux()",
+    "reculer(1)",
+    "round(2.4)",
+    "jouer(\"mi\")",
+    "est_arrive()"
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Peins la rangée en orange avec une boucle, joue la note sol, puis dis « Tadam ».",
+   "langage": "robot",
+   "points": 4,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D....#",
+      "#######"
+     ],
+     "cap": "est",
+     "modele": [
+      ".......",
+      ".ooooo.",
+      "......."
+     ]
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande trois notes d'examen (des entiers) et affiche la plus basse avec une fonction prédéfinie.",
+   "langage": "robot",
+   "points": 3,
+   "depart": ""
+  }
+ ]
+}

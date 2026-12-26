@@ -1,0 +1,102 @@
+{
+ "titre": "Lire un logigramme",
+ "sections": [
+  {
+   "titre": "Un dessin avant le code",
+   "html": "<p>Un <strong>logigramme</strong> est le dessin d'un algorithme. On le lit avec le doigt, de <strong>Début</strong> à <strong>Fin</strong>, en suivant les flèches. Il ne dépend d'aucun langage : on peut le traduire en blocs, en Python ou en français.</p>"
+  },
+  {
+   "titre": "Quatre formes, quatre rôles",
+   "html": "<table><tr><th>Forme</th><th>Rôle</th><th>Exemple</th></tr><tr><td><strong>Ovale</strong></td><td>le début ou la fin</td><td>Début</td></tr><tr><td><strong>Rectangle</strong></td><td>une action, un calcul</td><td>avancer ; n ← n + 1</td></tr><tr><td><strong>Parallélogramme</strong></td><td>une entrée ou une sortie : lire, afficher, dire, jouer un son</td><td>dire « Fini »</td></tr><tr><td><strong>Losange</strong></td><td>un test : la réponse est oui ou non</td><td>mur devant ?</td></tr></table>"
+  },
+  {
+   "titre": "La flèche qui remonte : une boucle",
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-couloir.svg' alt='Tant qu’il n’y a pas de mur devant, avancer. Ensuite, tourner à droite et dire Fini.'></p><p>Tant que la réponse du losange est <strong>oui</strong>, on fait l'action et la flèche <strong>remonte au test</strong>. Dès que la réponse est <strong>non</strong>, on sort de la boucle.</p>"
+  },
+  {
+   "titre": "Deux questions dans un losange",
+   "html": "<p>Un test peut contenir un opérateur logique :</p><ul><li>« pas de mur <strong>ET</strong> pas de cristal ? » : oui seulement si <strong>les deux</strong> sont vraies ;</li><li>« samedi <strong>OU</strong> dimanche ? » : oui dès qu'<strong>une</strong> des deux est vraie.</li></ul>"
+  },
+  {
+   "titre": "Suivre un logigramme avec un tableau",
+   "html": "<p>Quand il y a une variable, note sa valeur à chaque tour. C'est ce que fait la machine !</p><p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-double.svg' alt='n reçoit 1. Tant que n est plus petit que 20, n est multiplié par 2. Puis on affiche n.'></p><table><tr><th>Tour</th><th>n < 20 ?</th><th>n après l'action</th></tr><tr><td>départ</td><td></td><td>1</td></tr><tr><td>1</td><td>oui</td><td>2</td></tr><tr><td>2</td><td>oui</td><td>4</td></tr><tr><td>3</td><td>oui</td><td>8</td></tr><tr><td>4</td><td>oui</td><td>16</td></tr><tr><td>5</td><td>oui</td><td>32</td></tr><tr><td>6</td><td><strong>non</strong></td><td>on affiche 32</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Suis le logigramme avec Bipo",
+  "fichier": "medias/logi-couloir.svg",
+  "etapes": [
+   {
+    "texte": "On part de l'ovale Début, et on suit la flèche.",
+    "allumer": [
+     "#f1"
+    ],
+    "pause": 2600
+   },
+   {
+    "texte": "Losange : un test. Pas de mur devant ? Bipo regarde : la voie est libre. Oui.",
+    "allumer": [
+     "#f2"
+    ],
+    "texteDans": {
+     "#valeur": "mur_devant() = False"
+    },
+    "pause": 3800
+   },
+   {
+    "texte": "Rectangle : une action. Bipo avance d'une case.",
+    "allumer": [
+     "#f3"
+    ],
+    "pause": 2600
+   },
+   {
+    "texte": "La flèche remonte au test : c'est la boucle.",
+    "allumer": [
+     "#boucle2"
+    ],
+    "pause": 2800
+   },
+   {
+    "texte": "Toujours pas de mur : oui, il avance encore.",
+    "allumer": [
+     "#f2",
+     "#f3"
+    ],
+    "pause": 2800
+   },
+   {
+    "texte": "Cette fois, un mur ! La réponse est non : on sort de la boucle.",
+    "allumer": [
+     "#f2"
+    ],
+    "texteDans": {
+     "#valeur": "mur_devant() = True"
+    },
+    "pause": 3800
+   },
+   {
+    "texte": "Bipo tourne à droite…",
+    "allumer": [
+     "#f4"
+    ],
+    "pause": 2400
+   },
+   {
+    "texte": "… puis il parle : c'est une sortie, donc un parallélogramme.",
+    "allumer": [
+     "#f5"
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Ovale Fin : le programme est terminé.",
+    "allumer": [
+     "#f6"
+    ],
+    "pause": 3200
+   }
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "pro-01",
+   "titre": "Programmation 1 — La séquence",
+   "description": "Guider Bipo avec des blocs : des ordres précis, exécutés un par un.",
+   "etapes": [
+    {
+     "id": "pro-01-l1",
+     "type": "lecon",
+     "titre": "Donner des ordres à Bipo"
+    },
+    {
+     "id": "pro-01-e1",
+     "type": "entrainement",
+     "titre": "Les premiers pas de Bipo"
+    },
+    {
+     "id": "pro-01-e2",
+     "type": "entrainement",
+     "titre": "Des trajets plus malins"
+    },
+    {
+     "id": "pro-01-f1",
+     "type": "formatif",
+     "titre": "Formatif : la livraison de Bipo"
+    }
+   ]
+  },
+  {
+   "id": "pro-02",
+   "titre": "Programmation 2 — Des blocs au texte",
+   "description": "Syntaxe, conventions, commentaires et messages d'erreur en Python.",
+   "etapes": [
+    {
+     "id": "pro-02-l1",
+     "type": "lecon",
+     "titre": "Des blocs au texte : parler Python"
+    },
+    {
+     "id": "pro-02-e1",
+     "type": "entrainement",
+     "titre": "Mes premières lignes de Python"
+    },
+    {
+     "id": "pro-02-e2",
+     "type": "entrainement",
+     "titre": "Chasse aux fautes et commentaires"
+    },
+    {
+     "id": "pro-02-f1",
+     "type": "formatif",
+     "titre": "Formatif : le traducteur de Bipo"
+    }
+   ]
+  },
+  {
+   "id": "pro-03",
+   "titre": "Programmation 3 — Variables et types",
+   "description": "Entier, flottant, booléen, texte ; déclarer, modifier, demander.",
+   "etapes": [
+    {
+     "id": "pro-03-l1",
+     "type": "lecon",
+     "titre": "Les variables : la mémoire du programme"
+    },
+    {
+     "id": "pro-03-e1",
+     "type": "entrainement",
+     "titre": "Créer et changer des variables"
+    },
+    {
+     "id": "pro-03-l2",
+     "type": "lecon",
+     "titre": "Demander une valeur : input"
+    },
+    {
+     "id": "pro-03-e2",
+     "type": "entrainement",
+     "titre": "Dialoguer avec le programme"
+    },
+    {
+     "id": "pro-03-f1",
+     "type": "formatif",
+     "titre": "Formatif : la mémoire de la station"
+    }
+   ]
+  },
+  {
+   "id": "pro-04",
+   "titre": "Programmation 4 — Les opérateurs",
+   "description": "Calculer, comparer, combiner avec and, or et not.",
+   "etapes": [
+    {
+     "id": "pro-04-l1",
+     "type": "lecon",
+     "titre": "Calculer, comparer, combiner"
+    },
+    {
+     "id": "pro-04-e1",
+     "type": "entrainement",
+     "titre": "Calculer avec Python"
+    },
+    {
+     "id": "pro-04-e2",
+     "type": "entrainement",
+     "titre": "Vrai ou faux ?"
+    },
+    {
+     "id": "pro-04-f1",
+     "type": "formatif",
+     "titre": "Formatif : le calculateur de bord"
+    }
+   ]
+  },
+  {
+   "id": "pro-05",
+   "titre": "Programmation 5 — Lire un logigramme",
+   "description": "Les symboles, les flèches, les tests et les boucles.",
+   "etapes": [
+    {
+     "id": "pro-05-l1",
+     "type": "lecon",
+     "titre": "Lire un logigramme"
+    },
+    {
+     "id": "pro-05-e1",
+     "type": "entrainement",
+     "titre": "Les symboles du logigramme"
+    },
+    {
+     "id": "pro-05-e2",
+     "type": "entrainement",
+     "titre": "Suivre et traduire"
+    },
+    {
+     "id": "pro-05-f1",
+     "type": "formatif",
+     "titre": "Formatif : le plan de Bipo"
+    }
+   ]
+  },
+  {
+   "id": "pro-06",
+   "titre": "Programmation 6 — Répéter",
+   "description": "for quand on sait combien de fois, while tant qu'une condition est vraie.",
+   "etapes": [
+    {
+     "id": "pro-06-l1",
+     "type": "lecon",
+     "titre": "Répéter un nombre de fois : for"
+    },
+    {
+     "id": "pro-06-e1",
+     "type": "entrainement",
+     "titre": "La boucle for",
+     "missions": 1,
+     "mesure": "lignes"
+    },
+    {
+     "id": "pro-06-l2",
+     "type": "lecon",
+     "titre": "Répéter tant que : while"
+    },
+    {
+     "id": "pro-06-e2",
+     "type": "entrainement",
+     "titre": "La boucle while",
+     "missions": 1,
+     "mesure": "lignes"
+    },
+    {
+     "id": "pro-06-e3",
+     "type": "entrainement",
+     "titre": "Des conditions plus fines"
+    },
+    {
+     "id": "pro-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : la patrouille"
+    }
+   ]
+  },
+  {
+   "id": "pro-07",
+   "titre": "Programmation 7 — Écrire un logigramme",
+   "description": "Construire, traduire en Python et améliorer un logigramme.",
+   "etapes": [
+    {
+     "id": "pro-07-l1",
+     "type": "lecon",
+     "titre": "Écrire un logigramme, puis le traduire"
+    },
+    {
+     "id": "pro-07-e1",
+     "type": "entrainement",
+     "titre": "Construire un logigramme"
+    },
+    {
+     "id": "pro-07-e2",
+     "type": "entrainement",
+     "titre": "Du logigramme au Python"
+    },
+    {
+     "id": "pro-07-e3",
+     "type": "entrainement",
+     "titre": "Améliorer un logigramme"
+    },
+    {
+     "id": "pro-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'architecte de Bipo"
+    }
+   ]
+  },
+  {
+   "id": "pro-08",
+   "titre": "Programmation 8 — Les fonctions prédéfinies",
+   "description": "Animer Bipo : bouger, parler, peindre, jouer, mesurer.",
+   "etapes": [
+    {
+     "id": "pro-08-l1",
+     "type": "lecon",
+     "titre": "Les fonctions prédéfinies : la boîte à outils"
+    },
+    {
+     "id": "pro-08-e1",
+     "type": "entrainement",
+     "titre": "Animer Bipo"
+    },
+    {
+     "id": "pro-08-e2",
+     "type": "entrainement",
+     "titre": "Pixel art",
+     "missions": 1,
+     "mesure": "lignes"
+    },
+    {
+     "id": "pro-08-e3",
+     "type": "entrainement",
+     "titre": "Les fonctions de Python"
+    },
+    {
+     "id": "pro-08-f1",
+     "type": "formatif",
+     "titre": "Formatif : le spectacle de lumière"
+    }
+   ]
+  },
+  {
+   "id": "pro-09",
+   "titre": "Programmation 9 — Tester, corriger, améliorer",
+   "description": "Chasser les bugs et adapter un programme à un nouveau besoin.",
+   "etapes": [
+    {
+     "id": "pro-09-l1",
+     "type": "lecon",
+     "titre": "Tester, corriger, améliorer"
+    },
+    {
+     "id": "pro-09-e1",
+     "type": "entrainement",
+     "titre": "La brigade anti-bugs"
+    },
+    {
+     "id": "pro-09-e2",
+     "type": "entrainement",
+     "titre": "Le programme évolue"
+    },
+    {
+     "id": "pro-09-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'atelier de réparation"
+    }
+   ]
+  },
+  {
+   "id": "pro-10",
+   "titre": "Programmation 10 — Les grandes missions",
+   "description": "Tout combiner : du besoin au programme, défis à médailles.",
+   "etapes": [
+    {
+     "id": "pro-10-l1",
+     "type": "lecon",
+     "titre": "Du besoin au programme"
+    },
+    {
+     "id": "pro-10-e1",
+     "type": "entrainement",
+     "titre": "Les trois labyrinthes d'or",
+     "missions": 3,
+     "mesure": "lignes"
+    },
+    {
+     "id": "pro-10-e2",
+     "type": "entrainement",
+     "titre": "Bipo en liberté"
+    },
+    {
+     "id": "pro-10-f1",
+     "type": "formatif",
+     "titre": "Formatif : la mission de secours"
+    }
+   ]
+  },
+  {
+   "id": "pro-eval",
+   "titre": "Évaluations — Programmation",
+   "description": "Les deux sommatifs, ouverts par ton professeur.",
+   "etapes": [
+    {
+     "id": "pro-eval-s1",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 1 : les bases de Bipo"
+    },
+    {
+     "id": "pro-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : Bipo autonome"
+    }
+   ]
+  }
+ ]
+}

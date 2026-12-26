@@ -1,0 +1,140 @@
+{
+ "titre": "Calculer avec Python",
+ "enonce": "<p>Python est aussi une super calculatrice.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque calcul à son résultat.",
+   "gauche": [
+    "17 // 5",
+    "17 % 5",
+    "17 / 5",
+    "5 ** 2",
+    "2 + 3 * 4"
+   ],
+   "droite": [
+    "3",
+    "2",
+    "3.4",
+    "25",
+    "14"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 3,
+   "astuce": "17 = 3 × 5 + 2 : // donne le 3, % donne le reste 2."
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bipo partage ses cristaux entre 4 amis. Calcule parts (combien chacun reçoit) et reste (combien il en garde), avec les bons opérateurs.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "globale",
+     "message": "parts doit contenir la division ENTIÈRE de cristaux par 4.",
+     "nom": "parts",
+     "valeur": 6,
+     "genre": "int"
+    },
+    {
+     "type": "globale",
+     "message": "reste doit contenir le reste de la division de cristaux par 4.",
+     "nom": "reste",
+     "valeur": 2,
+     "genre": "int"
+    },
+    {
+     "type": "structure",
+     "message": "Utilise l'opérateur de division entière.",
+     "contient": "op://",
+     "min": 1
+    },
+    {
+     "type": "structure",
+     "message": "Utilise l'opérateur qui donne le reste.",
+     "contient": "op:%",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "cristaux = 26\namis = 4\n"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Demande la longueur et la largeur (en mètres, avec des décimales), puis affiche l'aire du rectangle.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Pour 4 et 2.5, il faut afficher 10.0",
+     "attendu": [
+      "10.0"
+     ],
+     "scenario": {
+      "entrees": [
+       "4",
+       "2.5"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Pour 3 et 1.5, il faut afficher 4.5",
+     "attendu": [
+      "4.5"
+     ],
+     "scenario": {
+      "entrees": [
+       "3",
+       "1.5"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "astuce": "Deux questions, deux conversions avec float, une multiplication."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que vaut (2 + 3) * 4 - 6 // 2 ?",
+   "attendu": 17,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Parenthèses : 5. Puis 5 × 4 = 20 et 6 // 2 = 3."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "La batterie de Bipo se vide de 3 unités par case. Écris le calcul de la dernière ligne : l'énergie restante après le trajet.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "globale",
+     "message": "restante doit valoir l'énergie de départ moins 3 par case.",
+     "nom": "restante",
+     "valeur": 38,
+     "genre": "int"
+    },
+    {
+     "type": "structure",
+     "message": "Fais calculer la dépense par Python, avec une multiplication.",
+     "contient": "op:*",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "energie = 50\ncases = 4\nrestante = 0\n"
+  }
+ ]
+}

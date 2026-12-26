@@ -1,0 +1,114 @@
+{
+ "titre": "Formatif : la patrouille",
+ "enonce": "<p>Choisir la bonne boucle et la bonne condition.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien de fois Bipo dit-il « Bip » ?",
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>n = 0\nwhile n &lt; 8:\n    dire(\"Bip\")\n    n = n + 2</code></pre>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne commence correctement une boucle qui se répète 5 fois ?",
+   "choix": [
+    "for tour in range(5)",
+    "for tour in range(5):",
+    "while 5:",
+    "for 5 fois:"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ramasse les 4 cristaux avec une boucle for.",
+   "langage": "robot",
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "###########",
+      "#D.*.*.*.*#",
+      "###########"
+     ],
+     "cap": "est"
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Va jusqu'au mur, tourne à droite, puis rejoins le portail. Le même programme pour les deux labyrinthes.",
+   "langage": "robot",
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###A#",
+      "###.#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "###.#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#####.#",
+       "#####.#",
+       "#####A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Avance tant que la voie est libre ET que le sac contient moins de 2 cristaux. Il y a un cristal sur chaque case du couloir : ramasse au passage.",
+   "langage": "robot",
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D*****#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   }
+  }
+ ]
+}

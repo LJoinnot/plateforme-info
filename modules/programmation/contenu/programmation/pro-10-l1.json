@@ -1,0 +1,48 @@
+{
+ "titre": "Du besoin au programme",
+ "sections": [
+  {
+   "titre": "La méthode en cinq étapes",
+   "html": "<ol><li><strong>Comprendre</strong> : que doit faire Bipo ? Quel est le résultat attendu ?</li><li><strong>Découper</strong> : aller, agir, revenir… chaque morceau devient une partie commentée.</li><li><strong>Dessiner</strong> le logigramme des parties qui se répètent.</li><li><strong>Écrire</strong> le programme, partie par partie, en testant à chaque fois.</li><li><strong>Améliorer</strong> : plus court, plus clair, plus général.</li></ol>"
+  },
+  {
+   "titre": "Exemple : récolter puis peindre",
+   "html": "<pre class=\"code-lecon\"><code># 1. Récolter : un cristal toutes les deux cases\nrecolte = 0\nwhile recolte &lt; 3:\n    avancer(2)\n    ramasser()\n    recolte = recolte + 1\n\n# 2. Annoncer le résultat\ndire(recolte)\n\n# 3. Marquer l'arrivée\npeindre(\"jaune\")</code></pre>"
+  },
+  {
+   "titre": "Choisir ses outils",
+   "html": "<table><tr><th>Je dois…</th><th>J'utilise…</th></tr><tr><td>me souvenir de quelque chose</td><td>une variable</td></tr><tr><td>répéter un nombre connu de fois</td><td><code>for</code></td></tr><tr><td>m'arrêter au bon moment</td><td><code>while</code> et un capteur</td></tr><tr><td>vérifier deux choses à la fois</td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr><tr><td>faire bouger, parler, peindre</td><td>une fonction prédéfinie</td></tr><tr><td>expliquer</td><td>un commentaire</td></tr></table>"
+  },
+  {
+   "titre": "Les défis à médailles",
+   "html": "<p>Dans les défis ✂️, tous les programmes qui réussissent gagnent le <strong>bronze</strong>. Pour l'<strong>argent</strong> et l'<strong>or</strong>, il faut le moins de lignes possible : les commentaires et les lignes vides ne comptent pas, alors garde-les !</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Une mission complète",
+  "langage": "robot",
+  "depart": "# 1. Récolter\nrecolte = 0\nwhile recolte < 3:\n    avancer(2)\n    ramasser()\n    recolte = recolte + 1\n\n# 2. Annoncer\ndire(recolte)\n\n# 3. Marquer l'arrivée\npeindre(\"jaune\")\njouer(\"do2\")\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "#########",
+     "#D.*.*.*#",
+     "#########"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Trois parties, trois commentaires : on comprend le plan en un coup d'œil.",
+    "pause": 3600
+   },
+   {
+    "texte": "▶ Suis la variable « recolte » : elle compte les cristaux.",
+    "pause": 13000,
+    "action": "executer"
+   }
+  ]
+ }
+}

@@ -8,7 +8,7 @@
 // Réponse : { arbre: [{ k: action | es | si | tantque | toujours, v: id du texte, oui: [...], non: [...], corps: [...] }] }.
 // Tout se fait au clic ou au clavier, sans glisser.
 import { el, chargerCss } from "../../../noyau/js/outils.js";
-import { Atelier } from "./atelier.js";
+import { creerAtelier } from "./atelier.js";
 
 const SYMBOLES = {
   action: ["Action", "un calcul, une variable qui change, un ordre donné", "rectangle"],
@@ -30,7 +30,7 @@ export class Logigramme {
     this.selection = null; // { type: "noeud", chemin: [...], index } ou { type: "fleche", chemin: [...], position }
     this.zone = el("div", { className: "logi-zone defilement-horizontal", tabIndex: 0, role: "group", "aria-label": "Logigramme" });
     this.panneau = el("div", { className: "logi-panneau", "aria-live": "polite" });
-    this.atelier = new Atelier({ langage: t.langage === "makecode" ? "makecode" : "python", depart: "", monde: t.monde || {}, capteurs: t.capteurs }, { lectureSeule: true });
+    this.atelier = creerAtelier({ langage: ["makecode", "robot"].includes(t.langage) ? t.langage : "python", depart: "", monde: t.monde || {}, mondes: t.mondes, capteurs: t.capteurs }, { lectureSeule: true });
     this.noeud = el("div", { className: "logi" + (lectureSeule ? " logi-lecture" : "") },
       this.zone, this.panneau,
       el("div", { className: "logi-traduction" }, el("p", { className: "logi-titre-python" }, "🐍 Ton logigramme traduit en Python : exécute-le pour le tester."), this.atelier.noeud));

@@ -1,0 +1,77 @@
+{
+ "titre": "Calculer, comparer, combiner",
+ "sections": [
+  {
+   "titre": "Les opérateurs mathématiques",
+   "html": "<table><tr><th>Opérateur</th><th>Sens</th><th>Exemple</th></tr><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>plus, moins, fois</td><td><code>3 * 4</code> donne 12</td></tr><tr><td><code>/</code></td><td>divisé par (résultat flottant)</td><td><code>7 / 2</code> donne 3.5</td></tr><tr><td><code>//</code></td><td>division entière</td><td><code>7 // 2</code> donne 3</td></tr><tr><td><code>%</code></td><td>reste de la division</td><td><code>7 % 2</code> donne 1</td></tr><tr><td><code>**</code></td><td>puissance</td><td><code>5 ** 2</code> donne 25</td></tr></table><p>Priorités comme en maths : d'abord les parenthèses, puis les puissances, puis fois et divisé, puis plus et moins.</p>"
+  },
+  {
+   "titre": "Les opérateurs de comparaison",
+   "html": "<p>Une comparaison pose une question. La réponse est toujours un <strong>booléen</strong> : <code>True</code> ou <code>False</code>.</p><table><tr><th>Opérateur</th><th>Question</th></tr><tr><td><code>==</code></td><td>est égal à ?</td></tr><tr><td><code>!=</code></td><td>est différent de ?</td></tr><tr><td><code>&lt;</code> <code>&gt;</code></td><td>est plus petit ? plus grand ?</td></tr><tr><td><code>&lt;=</code> <code>&gt;=</code></td><td>plus petit ou égal ? plus grand ou égal ?</td></tr></table><p>Ne confonds pas : <code>=</code> range une valeur, <code>==</code> compare.</p>"
+  },
+  {
+   "titre": "Les opérateurs logiques",
+   "html": "<table><tr><th>Opérateur</th><th>Vrai quand…</th><th>Exemple</th></tr><tr><td><code>and</code> (et)</td><td><strong>les deux</strong> sont vraies</td><td><code>age &gt;= 12 and age &lt;= 18</code></td></tr><tr><td><code>or</code> (ou)</td><td><strong>au moins une</strong> est vraie</td><td><code>jour == \"samedi\" or jour == \"dimanche\"</code></td></tr><tr><td><code>not</code> (non)</td><td>ce qui suit est faux</td><td><code>not mur_devant()</code></td></tr></table>"
+  },
+  {
+   "titre": "La table de vérité",
+   "html": "<table><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr></table><p><code>not True</code> vaut <code>False</code>, et <code>not False</code> vaut <code>True</code>.</p>"
+  },
+  {
+   "titre": "À quoi ça va servir ?",
+   "html": "<p>Bipo a des <strong>capteurs</strong> qui répondent par vrai ou faux : <code>mur_devant()</code>, <code>cristal_ici()</code>, <code>est_arrive()</code>. Bientôt, tu lui diras : « avance <em>tant qu'il n'y a pas de mur</em> ». Il faudra savoir écrire la condition !</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "La machine répond vrai ou faux",
+  "langage": "robot",
+  "depart": "energie = 7\nassez = energie >= 5\nlibre = not mur_devant()\nen_route = assez and libre\navancer(3)\nlibre = not mur_devant()\nen_route = assez and libre\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "######",
+     "#D..A#",
+     "######"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Des calculs, des comparaisons et un capteur. Suis la colonne des valeurs.",
+    "pause": 3000
+   },
+   {
+    "texte": "energie vaut 7. « energie >= 5 » ? La réponse True va dans la boîte assez.",
+    "pause": 3400,
+    "action": "pas",
+    "valeur": 2
+   },
+   {
+    "texte": "Pas de mur devant : mur_devant() vaut False, donc not mur_devant() vaut True.",
+    "pause": 3400,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "assez and libre : les deux sont vraies, donc en_route vaut True.",
+    "pause": 3200,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "Bipo avance de 3 cases. Le voilà face à un mur.",
+    "pause": 3000,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "On recalcule : libre devient False, et « True and False » donne False.",
+    "pause": 4000,
+    "action": "pas",
+    "valeur": 2
+   }
+  ]
+ }
+}

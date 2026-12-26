@@ -1,0 +1,215 @@
+{
+ "titre": "Formatif : l'architecte de Bipo",
+ "enonce": "<p>Écrire un logigramme, le traduire, l'améliorer.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Écris le logigramme : Bipo avance jusqu'au mur, tourne à gauche, avance jusqu'au portail, puis dit « Fini ».",
+   "langage": "robot",
+   "banque": [
+    {
+     "id": "av",
+     "texte": "avancer",
+     "py": "avancer()",
+     "genre": "action"
+    },
+    {
+     "id": "dr",
+     "texte": "tourner à droite",
+     "py": "tourner_droite()",
+     "genre": "action"
+    },
+    {
+     "id": "ga",
+     "texte": "tourner à gauche",
+     "py": "tourner_gauche()",
+     "genre": "action"
+    },
+    {
+     "id": "ram",
+     "texte": "ramasser le cristal",
+     "py": "ramasser()",
+     "genre": "action"
+    },
+    {
+     "id": "libre",
+     "texte": "pas de mur devant ?",
+     "py": "not mur_devant()",
+     "genre": "test"
+    },
+    {
+     "id": "pasla",
+     "texte": "pas arrivé ?",
+     "py": "not est_arrive()",
+     "genre": "test"
+    },
+    {
+     "id": "fini",
+     "texte": "dire « Fini »",
+     "py": "dire(\"Fini\")",
+     "genre": "es"
+    }
+   ],
+   "points": 5,
+   "symboles": [
+    "action",
+    "es",
+    "tantque"
+   ],
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "###A#",
+      "###.#",
+      "#D..#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "#####",
+       "###A#",
+       "###.#",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "######",
+       "####A#",
+       "####.#",
+       "####.#",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "type": "logigramme",
+   "consigne": "Améliore ce logigramme : Bipo fonce dans le portail et finit dans le mur. Il doit s'arrêter au portail, ou devant le mur s'il n'y a pas de portail.",
+   "langage": "robot",
+   "banque": [
+    {
+     "id": "av",
+     "texte": "avancer",
+     "py": "avancer()",
+     "genre": "action"
+    },
+    {
+     "id": "dr",
+     "texte": "tourner à droite",
+     "py": "tourner_droite()",
+     "genre": "action"
+    },
+    {
+     "id": "ga",
+     "texte": "tourner à gauche",
+     "py": "tourner_gauche()",
+     "genre": "action"
+    },
+    {
+     "id": "ram",
+     "texte": "ramasser le cristal",
+     "py": "ramasser()",
+     "genre": "action"
+    },
+    {
+     "id": "libre",
+     "texte": "pas de mur devant ?",
+     "py": "not mur_devant()",
+     "genre": "test"
+    },
+    {
+     "id": "pasla",
+     "texte": "pas arrivé ?",
+     "py": "not est_arrive()",
+     "genre": "test"
+    },
+    {
+     "id": "fini",
+     "texte": "dire « Fini »",
+     "py": "dire(\"Fini\")",
+     "genre": "es"
+    },
+    {
+     "id": "et",
+     "texte": "pas de mur ET pas arrivé ?",
+     "py": "not mur_devant() and not est_arrive()",
+     "genre": "test"
+    },
+    {
+     "id": "ou",
+     "texte": "pas de mur OU pas arrivé ?",
+     "py": "not mur_devant() or not est_arrive()",
+     "genre": "test"
+    }
+   ],
+   "points": 2,
+   "symboles": [
+    "action",
+    "es",
+    "tantque"
+   ],
+   "depart": {
+    "arbre": [
+     {
+      "k": "tantque",
+      "v": "libre",
+      "corps": [
+       {
+        "k": "action",
+        "v": "av"
+       }
+      ]
+     }
+    ]
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D..A..#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   }
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis ce logigramme en Python.",
+   "langage": "robot",
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D...A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-formatif.svg' alt='n reçoit 3. Tant que n est plus grand que 0 : dire n, puis n reçoit n moins 1. Ensuite, avancer de 4 cases.'></p>"
+  }
+ ]
+}

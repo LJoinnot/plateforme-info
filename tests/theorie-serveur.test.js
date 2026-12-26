@@ -27,7 +27,7 @@ const eleve = importer("Dupont", "Camille");
 const J = (x) => JSON.parse(JSON.stringify(x)); // objets du harnais (autre contexte) → objets ordinaires
 const FORMATIFS = J(C.THEORIE_FORMATIFS_PRIVES), SOMMATIFS = J(C.THEORIE_SOMMATIFS_PRIVES);
 const DOSSIER = { mat: "materiel/contenu", log: "logiciels/contenu", cla: "clavier/contenu", txt: "traitement-texte/contenu", dia: "presentations/contenu",
-  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", csh: "programmation/contenu/csharp", res: "reseau/contenu", poo: "programmation/contenu/poo", uni: "unity/contenu", prj: "projet/contenu" };
+  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", csh: "programmation/contenu/csharp", res: "reseau/contenu", poo: "programmation/contenu/poo", pro: "programmation/contenu/programmation", uni: "unity/contenu", prj: "projet/contenu" };
 const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", DOSSIER[id.slice(0, 3)], id + ".json"), "utf8"));
 
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
@@ -191,7 +191,7 @@ if (fs.existsSync(fichierRes)) {
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 for (const [idS, S] of Object.entries(SOMMATIFS)) {
-  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", poo: "POO", res: "Réseau", prj: "Projet 5e" }[idS.slice(0, 3)];
+  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", poo: "POO", pro: "Programmation", res: "Réseau", prj: "Projet 5e" }[idS.slice(0, 3)];
   const a = importer("Leroy" + idS.replace("-eval-", ""), "Sam"), b = importer("Noel" + idS.replace("-eval-", ""), "Ana");
   t(`${idS} : pas dans le dépôt, proposé au professeur, 20 points`, () => {
     assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", DOSSIER[idS.slice(0, 3)], idS + ".json")));
@@ -242,13 +242,14 @@ for (const [idS, S] of Object.entries(SOMMATIFS)) {
 // sont privés (tests/.solutions-programmes.json, écrit par le générateur) : sans eux, ces tests sont sautés.
 const fichierSol = path.join(__dirname, ".solutions-programmes.json");
 if (fs.existsSync(fichierSol)) {
-  const SOL = JSON.parse(fs.readFileSync(fichierSol, "utf8"));
+  const fichierBipo = path.join(__dirname, ".solutions-bipo.json"); // défis « code le plus court » du robot Bipo (planète des 3e)
+  const SOL = Object.assign(JSON.parse(fs.readFileSync(fichierSol, "utf8")), fs.existsSync(fichierBipo) ? JSON.parse(fs.readFileSync(fichierBipo, "utf8")) : {});
   const NIV = ["bronze", "argent", "or"];
   const missions = [];
   for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "programme") missions.push([exId, x]); });
   t("missions chronométrées : au moins 9, seuils or < argent, uniquement des programmes avec un monde", () => {
     assert.ok(missions.length >= 9, missions.length + " missions");
-    missions.forEach(([id, x]) => { assert.strictEqual(x.type, "programme", id); assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id + "/" + x.id); assert.ok(x.monde && (x.monde.arene || x.monde.espace), id + "/" + x.id); });
+    missions.forEach(([id, x]) => { assert.strictEqual(x.type, "programme", id); assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id + "/" + x.id); assert.ok(x.monde && (x.monde.arene || x.monde.espace || (x.monde.labo && x.mesure === "lignes")), id + "/" + x.id); });
   });
   const pilote = importer("Pilote", "Maya");
   global.AstroPython = require("../modules/programmation/js/moteur/astro-python.js"); // pour rejouer le programme ici aussi
@@ -257,11 +258,11 @@ if (fs.existsSync(fichierSol)) {
   for (const [exId, x] of missions) {
     t(`${exId}/${x.id} : médaille de la solution de référence, comptée une seule fois`, () => {
       const local = E.gradeTask(x, { code: SOL[exId + "/" + x.id] }, {});
-      assert.ok(local.ok && NIV.includes(local.medaille) && local.temps > 0, JSON.stringify(local));
+      assert.ok(local.ok && NIV.includes(local.medaille) && (x.mesure === "lignes" ? local.lignes : local.temps) > 0, JSON.stringify(local));
       const avant = etat();
       const r = gas.post({ action: "mission.medaille", code: pilote, exId, tache: x.id, reponse: { code: SOL[exId + "/" + x.id] } });
       assert.ok(r.ok && r.reussi && r.enregistre, JSON.stringify(r));
-      assert.strictEqual(r.medaille, local.medaille); assert.strictEqual(r.temps, local.temps);
+      assert.strictEqual(r.medaille, local.medaille); assert.strictEqual(r.temps, local.temps === undefined ? null : local.temps); assert.strictEqual(r.lignes, local.lignes === undefined ? null : local.lignes);
       // bronze = 5 crédits ; argent = bronze + 10 ; or = argent + 15 crédits et 1 cristal
       const gain = [{ cristaux: 0, credits: 5 }, { cristaux: 0, credits: 15 }, { cristaux: 1, credits: 30 }][NIV.indexOf(r.medaille)];
       assert.deepStrictEqual({ cristaux: r.gains.cristaux, credits: r.gains.credits }, gain);

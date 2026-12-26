@@ -1,5 +1,5 @@
 // Plateforme-tout-en-un.gs — À COLLER TEL QUEL dans Apps Script (fichier Code.gs). Généré par tools/sync-engine.js.
-// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, C#, Réseau, POO, Projet 5e) (jamais ici) :
+// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, C#, Réseau) (jamais ici) :
 // ce fichier peut donc être recollé à chaque mise à jour sans rien perdre. Les exercices ci-dessous sont des exemples publics,
 // utilisés seulement tant que l'onglet Corrigés est vide (le panneau enseignant le signale).
 
@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.2";
+var VERSION_API = "2026-12-26.6";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -4178,19 +4178,19 @@ var ONGLETS = {
   POO_SOMMATIF: "POO - Sommatif",
   POO_BROUILLONS: "POO - Brouillons",
   POO_CONNEXIONS: "POO - Connexions sommatif",
+  // Programmation séquentielle des 3e (pro-…) : robot Bipo, programmes exécutés par AstroPython.gs.
+  PRO_FORMATIF: "Programmation - Formatif",
+  PRO_PROGRESSION: "Programmation - Progression",
+  PRO_CORRIGES: "Programmation - Corrigés",
+  PRO_SOMMATIF: "Programmation - Sommatif",
+  PRO_BROUILLONS: "Programmation - Brouillons",
+  PRO_CONNEXIONS: "Programmation - Connexions sommatif",
   UNI_FORMATIF: "Unity - Formatif",
   UNI_PROGRESSION: "Unity - Progression",
   UNI_CORRIGES: "Unity - Corrigés",
   UNI_SOMMATIF: "Unity - Sommatif",
   UNI_BROUILLONS: "Unity - Brouillons",
   UNI_CONNEXIONS: "Unity - Connexions sommatif",
-  // Galaxie des 5e : « Projet » (prj-…), corrigé par AstroProjet.gs ; l'onglet « Projet 5e - Équipes » (vrais projets) est créé par Projet.gs.
-  PRJ_FORMATIF: "Projet 5e - Formatif",
-  PRJ_PROGRESSION: "Projet 5e - Progression",
-  PRJ_CORRIGES: "Projet 5e - Corrigés",
-  PRJ_SOMMATIF: "Projet 5e - Sommatif",
-  PRJ_BROUILLONS: "Projet 5e - Brouillons",
-  PRJ_CONNEXIONS: "Projet 5e - Connexions sommatif",
 };
 
 var ENTETES = {};
@@ -4212,7 +4212,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI", "PRJ"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI", "PRO"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -4235,8 +4235,8 @@ var ONGLETS_MODULES = {
   csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
   poo: { formatif: ONGLETS.POO_FORMATIF, progression: ONGLETS.POO_PROGRESSION, corriges: ONGLETS.POO_CORRIGES, sommatif: ONGLETS.POO_SOMMATIF, brouillons: ONGLETS.POO_BROUILLONS, connexions: ONGLETS.POO_CONNEXIONS },
+  pro: { formatif: ONGLETS.PRO_FORMATIF, progression: ONGLETS.PRO_PROGRESSION, corriges: ONGLETS.PRO_CORRIGES, sommatif: ONGLETS.PRO_SOMMATIF, brouillons: ONGLETS.PRO_BROUILLONS, connexions: ONGLETS.PRO_CONNEXIONS },
   uni: { formatif: ONGLETS.UNI_FORMATIF, progression: ONGLETS.UNI_PROGRESSION, corriges: ONGLETS.UNI_CORRIGES, sommatif: ONGLETS.UNI_SOMMATIF, brouillons: ONGLETS.UNI_BROUILLONS, connexions: ONGLETS.UNI_CONNEXIONS },
-  prj: { formatif: ONGLETS.PRJ_FORMATIF, progression: ONGLETS.PRJ_PROGRESSION, corriges: ONGLETS.PRJ_CORRIGES, sommatif: ONGLETS.PRJ_SOMMATIF, brouillons: ONGLETS.PRJ_BROUILLONS, connexions: ONGLETS.PRJ_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
 function moduleDe(exId) { var m = /^([a-z]+)-/.exec(String(exId || "")); return m && ONGLETS_MODULES[m[1]] ? m[1] : "calc"; }
@@ -4370,13 +4370,6 @@ var ACTIONS = {
   "parchemin.etat": function (r) { return actionParcheminEtat(r); },
   "equipage.etat": function (r) { return actionEquipageEtat(r); },
   "admin.equipage.meteores": function (r) { return actionAdminEquipageMeteores(r); },
-  // Planète Projet des 5e (Projet.gs) : espace d'équipe du vrai projet
-  "projet.etat": function (r) { return actionProjetEtat(r); },
-  "projet.creer": function (r) { return actionProjetCreer(r); },
-  "projet.rejoindre": function (r) { return actionProjetRejoindre(r); },
-  "projet.quitter": function (r) { return actionProjetQuitter(r); },
-  "projet.agir": function (r) { return actionProjetAgir(r); },
-  "admin.projet": function (r) { return actionAdminProjet(r); },
 };
 
 // ============================================================================
@@ -4449,10 +4442,10 @@ ONGLETS_INDEXES[ONGLETS.PYT_PROGRESSION] = "qp";
 ONGLETS_INDEXES[ONGLETS.SEC_FORMATIF] = "sf";
 ONGLETS_INDEXES[ONGLETS.SEC_PROGRESSION] = "sp";
 ONGLETS_INDEXES[ONGLETS.UNI_PROGRESSION] = "up";
-ONGLETS_INDEXES[ONGLETS.PRJ_FORMATIF] = "jf";
-ONGLETS_INDEXES[ONGLETS.PRJ_PROGRESSION] = "jp";
 ONGLETS_INDEXES[ONGLETS.POO_FORMATIF] = "of";
 ONGLETS_INDEXES[ONGLETS.POO_PROGRESSION] = "op";
+ONGLETS_INDEXES[ONGLETS.PRO_FORMATIF] = "gf";
+ONGLETS_INDEXES[ONGLETS.PRO_PROGRESSION] = "gp";
 var INDEX_TTL_S = 600, LECTURE_FRAICHE = false, GENERATION_INDEX = null;
 
 function generationIndex() {
@@ -5721,7 +5714,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", uni: "Unity", prj: "Projet" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", pro: "Programmation", uni: "Unity" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {
@@ -6359,7 +6352,7 @@ function boostersDe(code) { return lignesEleve(ONGLETS.BOOSTERS, code); } // COL
 // Album (module) d'un booster, d'après sa source : exercice web-…, bonus « bonus3j:web:… », série « serie:<id> », sinon tableur.
 function appDuBooster(source) {
   source = String(source || "");
-  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|prj)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|prj):/.exec(source);
+  var a = /^(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.exec(source) || /^(?:bonus3j|cadeau):(web|mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni):/.exec(source);
   if (a) return a[1]; // HTML et CSS (web), Le matériel (mat), Logiciels et systèmes (log)
   var m = /^serie:(.+)$/.exec(source);
   if (m) { var s = SERIES_CARTES.filter(function (x) { return x.id === m[1]; })[0]; if (s) return s.app; }
@@ -7476,11 +7469,12 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", csh: "C#", res: "Réseau", uni: "Création de jeux", prj: "Projet" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", pro: "Programmation", csh: "C#", res: "Réseau", uni: "Création de jeux" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "prj"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
-// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni et prj à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "pro"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+// pro (Programmation des 3e) en sort tant que la planète est masquée.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {
@@ -9955,9 +9949,6 @@ function projetPourCellule(projet) {
   function arrondiDemi(x) { return Math.round(x * 2) / 2; }
   // Galaxie des 4e, compléments du référentiel : simulateurs à points partiels
   MULTI.systeme = 1; MULTI.projet = 1; MULTI.logigramme = 1;
-  // Planète Projet des 5e (unité 9) : canevas, tableau d'équipe, contrôle du produit et chantier, corrigés par AstroProjet (astro-projet.js, AstroProjet.gs)
-  var TYPES_PROJET5 = { canevas: "Rédiger un cahier des charges", espace: "Planifier et suivre un projet", recette: "Contrôler un produit", chantier: "Conduire un projet" };
-  Object.keys(TYPES_PROJET5).forEach(function (k) { MULTI[k] = 1; });
 
   // ---------------------------------------------------------------------------
   // Explorateur de fichiers : état { fichiers: { chemin: contenu }, corbeille: [{ nom, origine, dossier? }] }
@@ -10839,10 +10830,6 @@ function projetPourCellule(projet) {
         var departP = nettoyerProjet(t.depart);
         return noterConditions(r, tableau(t.verifs), function (v, e) { return verifierProjet(v, e, t); }, reponse && typeof reponse === "object" ? nettoyerProjet(reponse) : departP, departP, partiel);
       }
-      case "canevas": case "espace": case "recette": case "chantier": {
-        if (!root.AstroProjet) { r.message = "Le moteur de projet n'est pas chargé."; break; }
-        return root.AstroProjet.noter(t, reponse, r, { detail: detail, partiel: partiel, noterConditions: noterConditions });
-      }
       case "logigramme": {
         var APL = root.AstroPython;
         if (!APL) { r.message = "Le moteur de programmation n'est pas chargé."; break; }
@@ -10856,7 +10843,7 @@ function projetPourCellule(projet) {
           var nb = v.symbole === "tout" || !v.symbole ? cl.noeuds : cl.compte[v.symbole] || 0;
           return { ok: v.type === "formes" ? cl.formes === 0 : nb >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || nb <= v.max), message: v.message || "Le logigramme n'a pas la forme attendue.", garde: !!v.garde, detail: "" };
         });
-        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL }, { code: cl.code }, { detail: detail });
+        var vl = APL.verifier({ langage: t.langage || "python", verifs: autresL, monde: t.monde }, { code: cl.code }, { detail: detail });
         if (autresL.length && !tableau(vl.resultats).length) { r.message = vl.message || "Le logigramme ne peut pas être exécuté."; r.erreur = vl.erreur || ""; break; }
         resL = resL.concat(tableau(vl.resultats));
         var enfreintL = 0;
@@ -10930,7 +10917,7 @@ function projetPourCellule(projet) {
         if (enfreintP) bons = bons / 2;
         r.erreur = vp.erreur || "";
         // Mission chronométrée : temps de mission et médaille (bronze, argent, or)
-        if (r.ok && vp.mesure) { r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
+        if (r.ok && vp.mesure) { if (vp.mesure.lignes !== undefined) r.lignes = vp.mesure.lignes; else r.temps = vp.mesure.temps; r.medaille = vp.mesure.medaille; }
         if (!r.ok) r.message = !vp.resultats.length ? vp.message : (vp.erreur && !detail ? "Le programme s'arrête sur une erreur. " : "") + (detail || rates.length === 1 ? rates[0] + (detail && rates.length > 1 ? " (et " + (rates.length - 1) + " autre(s) point(s) à revoir)" : "") : rates.length + " point(s) sur " + vp.resultats.length + " à revoir, dont : " + rates[0]);
         if (!r.ok && detail && vp.erreur && rates[0] && rates[0].indexOf(vp.erreur) < 0) r.message = vp.erreur + " — " + r.message;
         break;
@@ -11019,7 +11006,6 @@ function projetPourCellule(projet) {
       if (t.type === "explorateur") propres[t.id] = nettoyerFichiers(v);
       else if (t.type === "systeme") propres[t.id] = nettoyerSysteme(v);
       else if (t.type === "projet") propres[t.id] = nettoyerProjet(v);
-      else if (TYPES_PROJET5[t.type]) propres[t.id] = root.AstroProjet ? root.AstroProjet.nettoyer(t, v) : {};
       else if (t.type === "logigramme") propres[t.id] = nettoyerLogigramme(v);
       else if (t.type === "processus") propres[t.id] = { fermes: tableau(v && v.fermes).slice(0, 50).map(function (x) { return String(x).slice(0, 40); }) };
       else if (t.type === "configurateur") {
@@ -11070,7 +11056,6 @@ function projetPourCellule(projet) {
 
   // Galaxie des 4e, compléments du référentiel : compétences et outils partagés avec les simulateurs du navigateur
   COMPETENCES.systeme = "Protéger un ordinateur"; COMPETENCES.projet = "Mener un projet d'équipe"; COMPETENCES.logigramme = "Écrire un algorithme";
-  Object.keys(TYPES_PROJET5).forEach(function (k) { COMPETENCES[k] = TYPES_PROJET5[k]; });
   TheorieEngine.systeme = { nettoyer: nettoyerSysteme, compte: compteSysteme, droitsEffectifs: droitsEffectifs, fonctionBloquee: fonctionBloquee, lireDroits: lireDroits, ecrireDroits: ecrireDroits, verifier: verifierSysteme };
   TheorieEngine.projet = { nettoyer: nettoyerProjet, charges: chargesProjet, verifier: verifierProjet };
   TheorieEngine.logigramme = { nettoyer: nettoyerLogigramme, compiler: compilerLogigramme };
@@ -11740,6 +11725,7 @@ function projetPourCellule(projet) {
     this.boutons = { A: false, B: false, logo: false };
     this.rover = scenario.arene ? new Rover(scenario.arene) : null;
     this.drone = scenario.espace ? new Drone(scenario.espace) : null;
+    this.labo = scenario.labo ? new Labo(scenario.labo) : null;
   }
   Monde.prototype.cle = function () { return this.grille.map(function (r) { return r.map(function (x) { return x > 0 ? (x >= 255 ? "9" : String(Math.max(1, Math.round(x / 28.4)))) : "0"; }).join(""); }).join(""); };
   Monde.prototype.noter = function (t) {
@@ -11868,6 +11854,53 @@ function projetPourCellule(projet) {
     if (Math.round(t) % 50 === 0 && this.trace.length < 4000) this.trace.push([Math.round(t), Math.round(this.x), Math.round(this.y), Math.round(this.z), Math.round(this.cap)]);
   };
 
+  // Labyrinthe du robot Bipo (planète Programmation des 3e), en cases.
+  // labo = { carte: ["#####", "#D.*A", …] (# mur, . sol, D départ, * cristal, A arrivée), cap: "est", sol: [lettres déjà peintes], modele: [lettres à peindre] }
+  // Couleurs des cases : une lettre par case (COULEURS_LABO), « . » = rien.
+  var COULEURS_LABO = { rouge: "r", vert: "v", bleu: "b", jaune: "j", orange: "o", violet: "p", blanc: "w", noir: "n" };
+  var CAPS_LABO = ["nord", "est", "sud", "ouest"], DX_LABO = [0, 1, 0, -1], DY_LABO = [-1, 0, 1, 0];
+  var DUREE_CASE = 400, DUREE_VIRAGE = 250, DUREE_GESTE = 300;
+  function Labo(labo) {
+    var self = this;
+    this.labo = labo;
+    this.carte = (labo.carte || ["D"]).map(String);
+    this.h = this.carte.length; this.l = Math.max.apply(null, this.carte.map(function (r) { return r.length; }));
+    this.x = 0; this.y = 0; this.cap = Math.max(0, CAPS_LABO.indexOf(labo.cap || "est"));
+    this.cristaux = {}; this.total = 0; this.arrivee = null;
+    this.carte.forEach(function (r, y) {
+      for (var x = 0; x < r.length; x++) {
+        if (r[x] === "D") { self.x = x; self.y = y; }
+        if (r[x] === "A") self.arrivee = { x: x, y: y };
+        if (r[x] === "*") { self.cristaux[x + "," + y] = true; self.total++; }
+      }
+    });
+    this.peinture = {};
+    (labo.sol || []).forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] !== "." && r[x] !== " ") self.peinture[x + "," + y] = r[x]; });
+    this.depart = { x: this.x, y: this.y, cap: this.cap };
+    this.sac = 0; this.dits = []; this.pas = 0; this.choc = null; this.anim = null; this.geste = null; this.trace = [[this.x, this.y]];
+  }
+  Labo.prototype.mur = function (x, y) { var r = this.carte[y]; return r === undefined || x < 0 || x >= this.l || r[x] === undefined || r[x] === "#"; };
+  Labo.prototype.devant = function (sens) { return { x: this.x + DX_LABO[this.cap] * (sens || 1), y: this.y + DY_LABO[this.cap] * (sens || 1) }; };
+  Labo.prototype.distance = function () { var n = 0; while (!this.mur(this.x + DX_LABO[this.cap] * (n + 1), this.y + DY_LABO[this.cap] * (n + 1))) n++; return n; };
+  Labo.prototype.arrive = function () { return !!this.arrivee && this.arrivee.x === this.x && this.arrivee.y === this.y; };
+  Labo.prototype.couleur = function () { var l = this.peinture[this.x + "," + this.y]; for (var c in COULEURS_LABO) if (COULEURS_LABO[c] === l) return c; return "aucune"; };
+  /** Cases du modèle bien peintes, sur le total ; « deTrop » : cases peintes alors que le modèle n'en veut pas. */
+  Labo.prototype.dessin = function () {
+    var self = this, r = { bonnes: 0, total: 0, deTrop: 0 }, vues = {};
+    (this.labo.modele || []).forEach(function (rang, y) {
+      for (var x = 0; x < rang.length; x++) if (rang[x] !== "." && rang[x] !== " ") { r.total++; vues[x + "," + y] = true; if (self.peinture[x + "," + y] === rang[x]) r.bonnes++; }
+    });
+    for (var k in this.peinture) if (!vues[k]) r.deTrop++;
+    return r;
+  };
+  /** Où est le robot à l'instant t (position et cap intermédiaires pendant un déplacement) : pour l'affichage. */
+  Labo.prototype.positionA = function (t) {
+    var a = this.anim;
+    if (!a || t >= a.t1) return { x: this.x, y: this.y, cap: this.cap * 90, choc: !!this.choc };
+    var f = Math.max(0, (t - a.t0) / (a.t1 - a.t0));
+    return { x: a.de.x + (a.vers.x - a.de.x) * f, y: a.de.y + (a.vers.y - a.de.y) * f, cap: (a.de.cap + (a.vers.cap - a.de.cap) * f) * 90, bouge: true };
+  };
+
   // =====================================================================================================
   // Interpréteur
   // =====================================================================================================
@@ -11889,6 +11922,8 @@ function projetPourCellule(projet) {
     this.prochainEv = 0; this.appels = {}; this.globales = {}; this.ecouteur = options.ecouteur || null;
     this.boutonsTenus = [];
     this.importes = {};
+    this.trace = options.trace || null; // { pas: true } : la fibre rend la main à chaque instruction (ligne en cours, pas à pas)
+    this.delaiPas = 0; this.arretAuPas = false; this.auPas = false;
     this.ast = null;
     try { this.ast = analyser(source); } catch (e) { if (e instanceof ErreurPy) this.erreur = e; else throw e; }
     this.natifs = this.creerNatifs();
@@ -11949,6 +11984,7 @@ function projetPourCellule(projet) {
   Machine.prototype.exec = function* (s, cadre) {
     this.compter(s.ligne);
     this.ligneCourante = s.ligne;
+    if (this.trace) yield new Signal("pas");
     switch (s.k) {
       case "expr": yield* this.ev(s.val, cadre); return null;
       case "assign": {
@@ -11972,6 +12008,7 @@ function projetPourCellule(projet) {
       case "while": {
         var tours = 0;
         for (;;) {
+          if (tours) { this.ligneCourante = s.ligne; if (this.trace) yield new Signal("pas"); }
           var t = yield* this.ev(s.test, cadre);
           if (!vrai(t)) break;
           var r = yield* this.execBloc(s.corps, cadre);
@@ -11986,6 +12023,7 @@ function projetPourCellule(projet) {
         var elements = this.iterable(it, s.ligne);
         var n = 0;
         for (var k = 0; k < elements.longueur(); k++) {
+          if (k && this.trace) { this.ligneCourante = s.ligne; yield new Signal("pas"); }
           yield* this.affecter(s.cible, elements.a(k), cadre);
           var r2 = yield* this.execBloc(s.corps, cadre);
           if (r2 === BREAK) break;
@@ -12637,6 +12675,7 @@ function projetPourCellule(projet) {
       en_vol: natif("en_vol", function (args, kw, ligne) { return exigerDrone(ligne).enVol; }),
     });
 
+    if (monde.labo) this.natifsLabo(N, monde.labo, jouer);
     N.__modules = { random: rnd, math: math, time: temps, basic: basic, input: input, led: led, music: music, radio: radio, rover: rover, drone: drone, microbit: new PyModule("microbit", {}) };
     if (this.mode === "makecode") {
       // Dans l'éditeur de la carte, tout est déjà disponible sans import
@@ -12644,6 +12683,98 @@ function projetPourCellule(projet) {
       N.Math = new PyModule("Math", { random_range: N.randint, floor: math.attrs.floor, sqrt: math.attrs.sqrt, round: N.round, abs: N.abs, max: N.max, min: N.min });
     }
     return N;
+  };
+
+  // --- Robot Bipo (planète Programmation des 3e) : fonctions prédéfinies en français, sans import. Les noms n'existent que si la
+  // mission a un labyrinthe : les autres planètes ne changent pas.
+  var NOTES_LABO = { "do": 262, "ré": 294, re: 294, mi: 330, fa: 349, sol: 392, la: 440, si: 494, do2: 523 };
+  Machine.prototype.natifsLabo = function (N, labo, jouerNote) {
+    var M = this;
+    function nb(args, min, max, exemple, ligne) {
+      if (args.length < min) throw erreur("TypeError", "il manque une valeur entre les parenthèses. Exemple : " + exemple + ".", ligne);
+      if (args.length > max) throw erreur("TypeError", max ? "il y a trop de valeurs entre les parenthèses. Exemple : " + exemple + "." : "cette fonction n'a besoin de rien entre ses parenthèses : écris " + exemple + ".", ligne);
+    }
+    function cases(args, nom, ligne) {
+      nb(args, 0, 1, nom + "(3)", ligne);
+      if (!args.length) return 1;
+      var v = args[0];
+      if (v instanceof PyFloat) throw erreur("TypeError", nom + "() compte des cases entières : " + enTexte(v, "python") + " est un nombre flottant (à virgule). Utilise un entier.", ligne);
+      if (!estEntier(v)) throw erreur("TypeError", nom + "() attend un nombre entier de cases, pas " + decrireType(v) + (typeof v === "string" ? " (enlève les guillemets, ou convertis avec int(…))" : "") + ".", ligne);
+      if (v < 0) throw erreur("ValueError", nom + "() attend un nombre positif. Pour aller dans l'autre sens, utilise " + (nom === "avancer" ? "reculer()" : "avancer()") + ".", ligne);
+      return v;
+    }
+    function* bouger(n, sens, ligne) {
+      for (var i = 0; i < n; i++) {
+        M.compter(ligne);
+        var c = labo.devant(sens);
+        if (labo.mur(c.x, c.y)) { labo.choc = c; throw erreur("Choc", "Bipo se cogne contre un mur" + (n > 1 ? " après " + i + " case" + (i > 1 ? "s" : "") + " sur " + n : "") + ". Le programme s'arrête.", ligne); }
+        labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: c.x, y: c.y, cap: labo.cap }, t0: M.t, t1: M.t + DUREE_CASE };
+        yield new Signal("attente", DUREE_CASE);
+        labo.x = c.x; labo.y = c.y; labo.pas++; labo.anim = null;
+        if (labo.trace.length < 3000) labo.trace.push([c.x, c.y]);
+      }
+      return null;
+    }
+    function* tourner(sens) {
+      labo.anim = { de: { x: labo.x, y: labo.y, cap: labo.cap }, vers: { x: labo.x, y: labo.y, cap: labo.cap + sens }, t0: M.t, t1: M.t + DUREE_VIRAGE };
+      yield new Signal("attente", DUREE_VIRAGE);
+      labo.cap = (labo.cap + sens + 4) % 4; labo.anim = null;
+      return null;
+    }
+    var F = {
+      avancer: natifGen("avancer", function* (args, kw, ligne) { return yield* bouger(cases(args, "avancer", ligne), 1, ligne); }),
+      reculer: natifGen("reculer", function* (args, kw, ligne) { return yield* bouger(cases(args, "reculer", ligne), -1, ligne); }),
+      tourner_droite: natifGen("tourner_droite", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_droite()", ligne); return yield* tourner(1); }),
+      tourner_gauche: natifGen("tourner_gauche", function* (args, kw, ligne) { nb(args, 0, 0, "tourner_gauche()", ligne); return yield* tourner(-1); }),
+      ramasser: natifGen("ramasser", function* (args, kw, ligne) {
+        nb(args, 0, 0, "ramasser()", ligne);
+        var k = labo.x + "," + labo.y;
+        if (!labo.cristaux[k]) throw erreur("RuntimeError", "il n'y a pas de cristal sur cette case : Bipo ne peut rien ramasser ici.", ligne);
+        labo.geste = { quoi: "ramasser", t: M.t };
+        delete labo.cristaux[k]; labo.sac++;
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      peindre: natifGen("peindre", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'peindre("bleu")', ligne);
+        var c = args[0];
+        if (typeof c !== "string") throw erreur("TypeError", "peindre() attend le nom d'une couleur, entre guillemets : peindre(\"bleu\").", ligne);
+        if (!Object.prototype.hasOwnProperty.call(COULEURS_LABO, c.toLowerCase())) throw erreur("ValueError", "Bipo ne connaît pas la couleur « " + c + " ». Couleurs possibles : " + Object.keys(COULEURS_LABO).join(", ") + ".", ligne);
+        labo.peinture[labo.x + "," + labo.y] = COULEURS_LABO[c.toLowerCase()]; labo.geste = { quoi: "peindre", t: M.t };
+        yield new Signal("attente", DUREE_GESTE);
+        return null;
+      }),
+      dire: natifGen("dire", function* (args, kw, ligne) {
+        nb(args, 1, 1, 'dire("Bonjour")', ligne);
+        if (labo.dits.length >= 500) throw erreur("Limite", "Bipo parle sans s'arrêter (boucle infinie ?).", ligne);
+        labo.dits.push({ t: M.t, texte: enTexte(args[0], "python") });
+        yield new Signal("attente", 2 * DUREE_GESTE);
+        return null;
+      }),
+      attendre: natifGen("attendre", function* (args, kw, ligne) {
+        nb(args, 1, 1, "attendre(2)", ligne);
+        var s = nombreDe(args[0], ligne, "la durée donnée à attendre()");
+        if (s < 0) throw erreur("ValueError", "on ne peut pas attendre un temps négatif.", ligne);
+        yield new Signal("attente", s * 1000);
+        return null;
+      }),
+      jouer: natifGen("jouer", function* (args, kw, ligne) {
+        nb(args, 1, 2, 'jouer("do")', ligne);
+        var f = typeof args[0] === "string" ? NOTES_LABO[args[0].toLowerCase()] : null;
+        if (!f) throw erreur("ValueError", "note inconnue. Notes possibles, entre guillemets : do, ré, mi, fa, sol, la, si, do2.", ligne);
+        var d = args.length > 1 ? nombreDe(args[1], ligne, "la durée de la note") : 0.4;
+        if (d <= 0) throw erreur("ValueError", "la durée d'une note doit être plus grande que 0.", ligne);
+        yield* jouerNote(f, d * 1000);
+        return null;
+      }),
+      mur_devant: natif("mur_devant", function (args, kw, ligne) { nb(args, 0, 0, "mur_devant()", ligne); var c = labo.devant(1); return labo.mur(c.x, c.y); }),
+      cristal_ici: natif("cristal_ici", function (args, kw, ligne) { nb(args, 0, 0, "cristal_ici()", ligne); return !!labo.cristaux[labo.x + "," + labo.y]; }),
+      est_arrive: natif("est_arrive", function (args, kw, ligne) { nb(args, 0, 0, "est_arrive()", ligne); return labo.arrive(); }),
+      couleur_ici: natif("couleur_ici", function (args, kw, ligne) { nb(args, 0, 0, "couleur_ici()", ligne); return labo.couleur(); }),
+      distance_mur: natif("distance_mur", function (args, kw, ligne) { nb(args, 0, 0, "distance_mur()", ligne); return labo.distance(); }),
+      nb_cristaux: natif("nb_cristaux", function (args, kw, ligne) { nb(args, 0, 0, "nb_cristaux()", ligne); return labo.sac; }),
+    };
+    Object.keys(F).forEach(function (k) { N[k] = F[k]; });
   };
   function graine(s) { var h = s >>> 0 || 1; return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000000) / 1000000; }; }
 
@@ -12709,6 +12840,7 @@ function projetPourCellule(projet) {
           if (r.done) { f.fini = true; this.t += cout; continue; }
           var sig = r.value;
           if (sig && sig.type === "attente") f.reveil = this.t + cout + sig.valeur;
+          else if (sig && sig.type === "pas") { f.reveil = this.t + this.delaiPas; if (this.arretAuPas) { this.auPas = true; return; } }
           else if (sig && sig.type === "saisie") { f.saisie = true; this.attenteSaisie = f; return; }
           else f.reveil = this.t + Math.max(cout, 0.05);
           // la fibre a rendu la main : le temps de calcul s'écoule
@@ -12763,8 +12895,16 @@ function projetPourCellule(projet) {
     options = options || {};
     var sc = options.scenario || {};
     var m = new Machine(code, { mode: options.mode, scenario: sc, maxPas: options.maxPas });
-    m.avancer(sc.duree || (options.mode === "python" ? 60000 : 10000));
+    m.avancer(sc.duree || (sc.labo ? 240000 : options.mode === "python" ? 60000 : 10000));
     return m;
+  }
+  /** Le code se lit-il comme du Python pur (console, robot du labyrinthe) plutôt que comme celui de l'éditeur de la carte ? */
+  function modeDe(langage) { return langage === "python" || langage === "robot" || langage === "robot-blocs" ? "python" : "makecode"; }
+  /** Nombre d'instructions d'un programme (une par ligne) : mesure des défis « code le plus court ». Commentaires et lignes vides ne comptent pas. */
+  function compterLignes(ast) {
+    var n = 0;
+    (function bloc(l) { l.forEach(function (s) { n++; if (s.corps) bloc(s.corps); if (s.sinon && s.sinon.length) { if (!(s.sinon.length === 1 && s.sinon[0].k === "if")) n++; bloc(s.sinon); } }); })(ast.corps);
+    return n;
   }
 
   function structure(ast) {
@@ -12808,14 +12948,16 @@ function projetPourCellule(projet) {
 
   /**
    * Vérifie une réponse { code } contre une liste de vérifications.
-   * tache = { langage: "blocs"|"makecode"|"python", verifs: [...] }. Chaque vérif :
+   * tache = { langage: "blocs"|"makecode"|"python"|"robot"|"robot-blocs", verifs: [...] }. Chaque vérif :
    *   { type: "sortie", scenario?: { entrees: [...] }, attendu: ["ligne", …], contient?: true, ignorerCasse?, espaces? }
    *   { type: "affichages", scenario?, attendu: ["3","2","1","HEART"…], debut?: true }   (ce que montre la matrice, dans l'ordre)
    *   { type: "leds", scenario?, t?: ms (sinon fin), allumees: ["x,y", …] , exactes?: true }
-   *   { type: "sons", scenario?, notes: [262, …], min?: n }
+   *   { type: "sons", scenario?, notes: [262, …], min?: n, differentes?: n }
    *   { type: "radio", scenario?, envoye: [valeurs] }
    *   { type: "rover", scenario: { arene… }, zone?: id, avant?: ms, sansCollision?: true, ligneMin?: %, arret?: true, distanceMin? }
    *   { type: "drone", scenario: { espace… }, balises?: [ids], pose?: true, sansCrash?: true, altitudeMin?: cm }
+   *   { type: "labo", scenario?: { labo… } (sinon le labyrinthe de la tâche), arrivee?: true, cristaux?: n | "tous", dessin?: true, dit?: ["…"], pos?: [x, y], pasMax?: n, peintes?: n, couleurs?: n }
+   *   { type: "commentaires", min: n }   (lignes de commentaire écrites par l'élève)
    *   { type: "structure", contient: "for"|"while"|"if"|"def"|"appel:basic.show_number"…, min?: 1, max? }
    *   { type: "fonction", nom: "carre", appels: [{ args: [3], retour: 9 }, …] }
    *   { type: "globale", nom, valeur, scenario? }
@@ -12825,7 +12967,7 @@ function projetPourCellule(projet) {
   function verifier(tache, reponse, opts) {
     opts = opts || {};
     var code = String(reponse && typeof reponse === "object" ? reponse.code || "" : reponse || "").slice(0, 20000);
-    var mode = tache.langage === "python" ? "python" : "makecode";
+    var mode = modeDe(tache.langage), labo = tache.monde && tache.monde.labo;
     var resultats = [], cache = {};
     var ast = null, erreurSyntaxe = null;
     try { ast = analyser(code); } catch (e) { if (e instanceof ErreurPy) erreurSyntaxe = e; else throw e; }
@@ -12833,6 +12975,7 @@ function projetPourCellule(projet) {
     if (erreurSyntaxe) return { ok: false, resultats: [], erreur: erreurSyntaxe.texte(), message: "Le programme ne démarre pas. " + erreurSyntaxe.texte() };
     var struct = structure(ast);
     function lancer(sc) {
+      if (labo && !(sc && sc.labo)) sc = Object.assign({}, tache.monde, sc || {}); // robot : par défaut, le labyrinthe affiché
       var k = JSON.stringify(sc || {});
       if (!cache[k]) cache[k] = executer(code, { mode: mode, scenario: sc || {}, maxPas: opts.maxPas || 1500000 });
       return cache[k];
@@ -12843,6 +12986,9 @@ function projetPourCellule(projet) {
         if (v.type === "structure") {
           var n = struct[v.contient] || 0;
           ok = n >= (v.min === undefined ? 1 : v.min) && (v.max === undefined || n <= v.max);
+        } else if (v.type === "commentaires") {
+          var nc = commentaires(code);
+          ok = nc.length >= (v.min || 1);
         } else if (v.type === "fonction") {
           var m0 = lancer(v.scenario);
           var f = m0.globales[v.nom];
@@ -12896,7 +13042,8 @@ function projetPourCellule(projet) {
             }
             case "sons": {
               var fr = m.monde.sons.map(function (s) { return s.f; });
-              ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
+              if (v.differentes) ok = fr.filter(function (f, i) { return fr.indexOf(f) === i; }).length >= v.differentes;
+              else ok = v.notes ? sousSuite(fr.map(String), v.notes.map(String)) : fr.length >= (v.min || 1);
               break;
             }
             case "radio": {
@@ -12904,7 +13051,33 @@ function projetPourCellule(projet) {
               ok = sousSuite(env, (v.envoye || []).map(String)) && (v.groupe === undefined || m.monde.radioEnvois.every(function (e) { return e.groupe === v.groupe; }));
               break;
             }
-            case "globale": ok = egalJson(m.globales[v.nom], v.valeur); break;
+            case "globale": {
+              var vg = m.globales[v.nom];
+              ok = egalJson(vg, v.valeur) && (!v.genre || nomType(vg) === v.genre);
+              if (!ok && opts.detail) detail = vg === undefined ? "la variable « " + v.nom + " » n'existe pas à la fin du programme" : "« " + v.nom + " » vaut " + enTexte(vg, mode, true) + ", c'est " + decrireType(vg);
+              break;
+            }
+            case "labo": {
+              var lb = m.monde.labo;
+              ok = !!lb;
+              if (ok && !m.termine) { ok = false; detail = "le programme ne s'arrête jamais : boucle infinie"; break; }
+              if (ok && v.arrivee && !lb.arrive()) { ok = false; detail = "Bipo n'est pas sur la case d'arrivée à la fin"; }
+              if (ok && v.cristaux !== undefined) { var voulus = v.cristaux === "tous" ? lb.total : v.cristaux; if (lb.sac !== voulus) { ok = false; detail = "Bipo a ramassé " + lb.sac + (lb.sac > 1 ? " cristaux" : " cristal") + " sur " + voulus; } }
+              if (ok && v.dessin) { var ds = lb.dessin(); if (ds.bonnes < ds.total || ds.deTrop) { ok = false; detail = ds.bonnes < ds.total ? ds.bonnes + " case" + (ds.bonnes > 1 ? "s" : "") + " sur " + ds.total + " de la bonne couleur" : ds.deTrop + " case" + (ds.deTrop > 1 ? "s peintes" : " peinte") + " en trop"; } }
+              if (ok && v.dit) {
+                var paroles = lb.dits.map(function (d) { return normLigne(d.texte, { espaces: true, casse: v.ignorerCasse }); }), dv = v.dit.map(function (d) { return normLigne(d, { espaces: true, casse: v.ignorerCasse }); });
+                ok = v.exact ? paroles.length === dv.length && dv.every(function (d, i) { return paroles[i] === d; }) : sousSuite(paroles, dv);
+                if (!ok && opts.detail) detail = paroles.length ? "Bipo a dit : " + paroles.slice(-4).join(" / ") : "Bipo n'a rien dit";
+              }
+              if (ok && v.pos && (lb.x !== v.pos[0] || lb.y !== v.pos[1])) { ok = false; detail = "Bipo ne s'arrête pas sur la bonne case"; }
+              if (ok && (v.peintes || v.couleurs)) { // création libre : assez de cases, assez de couleurs
+                var encres = {}, nbc = Object.keys(lb.peinture).map(function (k) { encres[lb.peinture[k]] = 1; }).length, nbe = Object.keys(encres).length;
+                ok = nbc >= (v.peintes || 0) && nbe >= (v.couleurs || 0);
+                if (!ok) detail = nbc + " case" + (nbc > 1 ? "s peintes" : " peinte") + ", " + nbe + " couleur" + (nbe > 1 ? "s" : "");
+              }
+              if (ok && v.pasMax !== undefined && lb.pas > v.pasMax) { ok = false; detail = "Bipo a parcouru " + lb.pas + " cases, il en faut " + v.pasMax + " au plus"; }
+              break;
+            }
             case "rover": {
               var r = m.monde.rover;
               ok = !!r;
@@ -12937,8 +13110,17 @@ function projetPourCellule(projet) {
       resultats.push({ ok: ok, message: v.message || "Une vérification n'est pas réussie.", detail: detail, garde: !!v.garde });
     });
     var rates = resultats.filter(function (r) { return !r.ok; });
+    if (rates.length && opts.detail && (tache.langage === "robot" || tache.langage === "robot-blocs")) {
+      var pg = pieges(ast)[0];
+      if (pg) rates[0].detail = "Ligne " + pg.ligne + " : " + pg.message;
+    }
     var premiere = Object.keys(cache).map(function (k) { return cache[k].erreur; }).filter(function (e) { return e; })[0];
     var bilan = { ok: !rates.length && resultats.length > 0, resultats: resultats, erreur: premiere ? premiere.texte() : "", message: rates.length ? rates[0].message + (rates[0].detail && opts.detail ? " (" + rates[0].detail + ")" : "") : "" };
+    // Défi du code le plus court (tache.mesure = "lignes", medailles en nombre d'instructions)
+    if (bilan.ok && tache.medailles && tache.mesure === "lignes") {
+      var nl = compterLignes(ast);
+      bilan.mesure = { lignes: nl, medaille: medailleDe(tache.medailles, nl) };
+    } else
     // Mission chronométrée (tache.medailles = { or: ms, argent: ms }) : temps de la mission dans le monde visible de la tâche
     if (bilan.ok && tache.medailles && tache.monde) {
       var tps = tempsMission(lancer(tache.monde));
@@ -12964,6 +13146,38 @@ function projetPourCellule(projet) {
       return t;
     }
     return null;
+  }
+  // Fonctions du robot : écrites sans parenthèses, elles ne font rien (et « while mur_devant: » serait toujours vrai). Python ne dit rien, nous si.
+  var FONCTIONS_LABO = ["avancer", "reculer", "tourner_droite", "tourner_gauche", "ramasser", "peindre", "dire", "attendre", "jouer", "mur_devant", "cristal_ici", "est_arrive", "couleur_ici", "distance_mur", "nb_cristaux"];
+  /** Pièges que Python accepte sans rien dire : fonction du robot sans parenthèses, « == » utilisé pour ranger une valeur. */
+  function pieges(ast) {
+    var l = [], ecrits = {};
+    function voir(e, ligne) {
+      if (!e || typeof e !== "object") return;
+      if (estTableau(e)) { e.forEach(function (x) { voir(x, ligne); }); return; }
+      var li = e.ligne || ligne;
+      if (e.k === "assign") e.cibles.forEach(function (c) { if (c.k === "nom") ecrits[c.nom] = true; });
+      if (e.k === "expr" && e.val.k === "compare" && e.val.ops[0] === "==") l.push({ ligne: li, message: "« == » compare deux valeurs. Pour ranger une valeur dans une variable, écris un seul « = »." });
+      if (e.k === "nom") { if (FONCTIONS_LABO.indexOf(e.nom) >= 0 && !ecrits[e.nom]) l.push({ ligne: li, message: "« " + e.nom + " » est écrit sans parenthèses : la fonction n'est pas appelée. Écris " + e.nom + "()." }); return; }
+      Object.keys(e).forEach(function (k) {
+        if (k === "ligne" || k === "cibles" || (k === "f" && e.k === "appel" && e.f.k === "nom")) return;
+        if (e[k] && typeof e[k] === "object") voir(e[k], li);
+      });
+    }
+    voir(ast.corps, 0);
+    return l;
+  }
+  /** Textes des commentaires d'un programme (# …) écrits avec au moins trois lettres, hors chaînes de caractères. */
+  function commentaires(code) {
+    var l = [];
+    String(code).split("\n").forEach(function (r) {
+      var q = null;
+      for (var i = 0; i < r.length; i++) {
+        var c = r[i];
+        if (q) { if (c === "\\") i++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === "#") { var x = r.slice(i + 1).trim(); if (/[A-Za-zÀ-ÿ]{3}/.test(x)) l.push(x); break; }
+      }
+    });
+    return l;
   }
   function medailleDe(seuils, temps) { return temps <= seuils.or ? "or" : temps <= seuils.argent ? "argent" : "bronze"; }
   function sousSuite(vus, attendus) { var i = 0; for (var k = 0; k < vus.length && i < attendus.length; k++) if (vus[k] === attendus[i]) i++; return i === attendus.length; }
@@ -12994,6 +13208,12 @@ function projetPourCellule(projet) {
     verifier: verifier,
     tempsMission: tempsMission,
     medailleDe: medailleDe,
+    modeDe: modeDe,
+    compterLignes: function (code) { return compterLignes(analyser(code)); },
+    commentaires: commentaires,
+    pieges: function (code) { try { return pieges(analyser(code)); } catch (e) { if (e instanceof ErreurPy) return []; throw e; } },
+    typeDe: nomType,
+    COULEURS_LABO: COULEURS_LABO,
     structure: function (code) { return structure(analyser(code)); },
     enTexte: enTexte,
     ICONES: ICONES, FLECHES: FLECHES, POLICE: POLICE, NOTES: NOTES,
@@ -17950,321 +18170,6 @@ function projetPourCellule(projet) {
   };
   root.AstroMoteur = AstroMoteur;
   if (typeof module !== "undefined" && module.exports) module.exports = AstroMoteur;
-})(typeof globalThis !== "undefined" ? globalThis : this);
-
-
-// ===== AstroProjet.gs =====
-// AstroProjet.gs — COPIE AUTOMATIQUE de modules/projet/js/moteur/astro-projet.js (ne pas modifier ici : lancer node tools/sync-engine.js)
-/*
- * astro-projet.js — Moteur de la planète « Projet » des 5e (unité 9 du référentiel : projet et cahier des charges).
- *
- * Fichier PARTAGÉ entre le site et Google Apps Script (copie identique : apps-script/theorie/AstroProjet.gs, par
- * tools/sync-engine.js). Ni DOM, ni modules ES, ni API propre au navigateur.
- *
- * Quatre types d'activité, corrigés ici à la demande de TheorieEngine :
- *   canevas   rubriques[{ id, nom, icone, aide }], fiches[{ id, texte }], solution { fiche: rubrique | "" }   réponse : { fiche: rubrique | "" }
- *             Remplir le canevas d'un cahier des charges ; "" = fiche écartée (trop vague, hors sujet).
- *   espace    membres[], taches[{ id, nom, duree, atout?, apres? }], seances, vues[], champs[], jalons?, depart?, verifs[]
- *             réponse : { taches: { id: { qui, testeur, seance, etat, rappel } }, journal: [{ genre, tache, texte }] }
- *             Tableau à quatre colonnes (À faire, En cours, En test, Fait), diagramme de Gantt, rappels et journal de bord.
- *   recette   produit { type, … } (mini-produit à essayer), criteres[{ id, texte }], constats[], solution { critere: { v: "ok"|"non", c } }
- *             réponse : { critere: { v, c } } — c = numéro du constat, exigé pour un critère non conforme.
- *   chantier  membres[], taches[], seances, evenements[], medailles? { or, argent } (en séances), solution { tours }
- *             réponse : { tours: [{ membre: tâche }] } — le projet est REJOUÉ séance par séance.
- *
- * Et les opérations de l'espace d'équipe (vrai projet en solo, binôme ou trinôme) : creerProjet, appliquer. Le navigateur les
- * joue tout de suite à l'écran, le serveur (Projet.gs) les rejoue sur la version du classeur.
- */
-(function (root) {
-  "use strict";
-  var ETATS = ["afaire", "encours", "entest", "fait"];
-  var RUBRIQUES = ["contexte", "final", "operationnels", "public", "limites", "delais", "documentaires", "humaines", "materielles"];
-  var GENRES = ["avancement", "probleme", "decision", "source", "test", "bilan"];
-  var MODES = ["", "demo", "diaporama", "video", "affiche", "page", "notice"];
-  var MAX_NOTES = 120;
-
-  function tableau(v) { return Object.prototype.toString.call(v) === "[object Array]" ? v : []; }
-  function objet(v) { return v && typeof v === "object" && Object.prototype.toString.call(v) !== "[object Array]" ? v : {}; }
-  function possede(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function texte(v, n) { return String(v === null || v === undefined ? "" : v).slice(0, n); }
-  function entier(v, min, max) { var n = Number(v); return v === null || v === "" || v === undefined || !isFinite(n) || n < min || n > max ? null : Math.floor(n); }
-  function duree(x) { return Math.max(1, Number(x.duree) || 1); }
-  function parId(l, id) { return tableau(l).filter(function (x) { return x.id === id; })[0] || null; }
-  function demi(n) { return Math.floor(n * 2) / 2; }
-  function idPropre(v) { v = String(v || ""); return /^[a-z][a-z0-9]{0,15}$/.test(v) ? v : ""; }
-
-  // ------------------------------------------------------------------ réponses propres
-  function nettoyerCanevas(t, v) {
-    var o = {};
-    v = objet(v);
-    tableau(t.fiches).forEach(function (f) { if (possede(v, f.id) && (v[f.id] === "" || parId(t.rubriques, v[f.id]))) o[f.id] = v[f.id]; });
-    return o;
-  }
-  function etatTache(x) {
-    x = objet(x);
-    return { qui: texte(x.qui, 20), testeur: texte(x.testeur, 20), seance: entier(x.seance, 1, 60), etat: ETATS.indexOf(x.etat) >= 0 ? x.etat : "afaire", rappel: entier(x.rappel, 1, 60) };
-  }
-  function nettoyerEspace(v) {
-    v = objet(v);
-    var taches = {}, src = objet(v.taches);
-    Object.keys(src).slice(0, 40).forEach(function (id) { if (idPropre(id)) taches[id] = etatTache(src[id]); });
-    return { taches: taches, journal: tableau(v.journal).slice(0, 30).map(function (n) { n = objet(n); return { genre: texte(n.genre, 20), tache: texte(n.tache, 20), texte: texte(n.texte, 300) }; }) };
-  }
-  function nettoyerRecette(t, v) {
-    var o = {};
-    v = objet(v);
-    tableau(t.criteres).forEach(function (c) {
-      var x = objet(v[c.id]);
-      if (x.v === "ok") o[c.id] = { v: "ok", c: null };
-      else if (x.v === "non") o[c.id] = { v: "non", c: entier(x.c, 0, 30) };
-    });
-    return o;
-  }
-  function nettoyerChantier(t, v) {
-    return { tours: tableau(objet(v).tours).slice(0, Number(t.seances) || 12).map(function (tour) {
-      var o = {};
-      tour = objet(tour);
-      tableau(t.membres).forEach(function (m) { if (parId(t.taches, tour[m.id])) o[m.id] = tour[m.id]; });
-      return o;
-    }) };
-  }
-  function nettoyer(t, v) {
-    return t.type === "canevas" ? nettoyerCanevas(t, v) : t.type === "recette" ? nettoyerRecette(t, v) : t.type === "chantier" ? nettoyerChantier(t, v) : nettoyerEspace(v);
-  }
-
-  // ------------------------------------------------------------------ espace : tableau, Gantt, rappels, journal
-  function charges(t, etat) {
-    var c = {}, e = objet(etat && etat.taches);
-    tableau(t.membres).forEach(function (m) { c[m.id] = 0; });
-    tableau(t.taches).forEach(function (x) { var q = objet(e[x.id]).qui; if (possede(c, q)) c[q] += duree(x); });
-    return c;
-  }
-  /** Part du travail terminée, en % des séances de travail (une tâche « Fait » compte entière, les autres pour zéro). */
-  function avancement(t, etat) {
-    var total = 0, fait = 0, e = objet(etat && etat.taches);
-    tableau(t.taches).forEach(function (x) { total += duree(x); if (objet(e[x.id]).etat === "fait") fait += duree(x); });
-    return total ? Math.round(100 * fait / total) : 0;
-  }
-  function verifierEspace(v, etat, t) {
-    var taches = tableau(t.taches), membres = tableau(t.membres), e = objet(etat && etat.taches);
-    var de = function (id) { return objet(e[id]); };
-    var debut = function (x) { var s = de(x.id).seance; return s === undefined ? null : s; };
-    var fin = function (x) { return debut(x) === null ? null : debut(x) + duree(x) - 1; };
-    var toutes = function (f) { return taches.length > 0 && taches.every(f); };
-    switch (v.type) {
-      case "responsable": return tableau(v.parmi).indexOf(de(v.tache).qui) >= 0;
-      case "attribuees": return toutes(function (x) { return !!parId(membres, de(x.id).qui); });
-      case "atouts": return toutes(function (x) { var m = parId(membres, de(x.id).qui); return !!m && (!x.atout || tableau(m.atouts).indexOf(x.atout) >= 0); });
-      case "equilibre": {
-        if (!toutes(function (x) { return !!parId(membres, de(x.id).qui); })) return false;
-        var ch = charges(t, etat), vals = Object.keys(ch).map(function (k) { return ch[k]; });
-        return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= (v.ecart === undefined ? 1 : v.ecart);
-      }
-      case "testeurs": return toutes(function (x) { var m = parId(membres, de(x.id).testeur); return !!m && m.id !== de(x.id).qui; });
-      case "testeur": { var tt = de(v.tache); return !!parId(membres, tt.testeur) && tt.testeur !== tt.qui; }
-      case "etat": return (de(v.tache).etat || "afaire") === v.etat;
-      case "encoursMax": return membres.every(function (m) { return taches.filter(function (x) { return de(x.id).qui === m.id && de(x.id).etat === "encours"; }).length <= v.max; });
-      case "planifie": return toutes(function (x) { return debut(x) !== null; });
-      case "debut": return de(v.tache).seance === v.seance;
-      case "ordre": return toutes(function (x) { return debut(x) !== null && tableau(x.apres).every(function (p) { var a = parId(taches, p); return !a || (fin(a) !== null && debut(x) > fin(a)); }); });
-      case "delai": return toutes(function (x) { return fin(x) !== null && fin(x) <= v.max; });
-      case "sansChevauchement": return toutes(function (x) { return debut(x) !== null; }) && taches.every(function (x, i) {
-        return taches.every(function (y, j) { return j <= i || !de(x.id).qui || de(x.id).qui !== de(y.id).qui || fin(x) < debut(y) || fin(y) < debut(x); });
-      });
-      case "rappel": { var r = de(v.tache).rappel; return r !== null && r !== undefined && r >= v.min && r <= v.max; }
-      case "note": return tableau(etat && etat.journal).some(function (n) { return n.genre === v.genre && (!v.tache || n.tache === v.tache) && String(n.texte).replace(/\s+/g, " ").trim().length >= (v.longueur || 10); });
-    }
-    return false;
-  }
-
-  // ------------------------------------------------------------------ chantier : le projet joué séance par séance
-  /** Une tâche demande duree × 2 points de travail : 2 par séance si le membre a l'atout utile (ou si aucun n'est demandé), 1 sinon.
-   *  Une fois faite, elle passe en test : un AUTRE membre que son auteur la teste pendant une séance, et elle est finie. */
-  function simuler(t, reponse) {
-    var tours = nettoyerChantier(t, reponse).tours, limite = Number(t.seances) || 12;
-    var s = { seance: 0, taches: {}, journal: [], livre: null, termine: false };
-    tableau(t.taches).forEach(function (x) { s.taches[x.id] = { points: 0, total: duree(x) * 2, etat: "afaire", auteur: "" }; });
-    var nom = function (id) { return (parId(t.membres, id) || {}).nom || id; }, tache = function (id) { return (parId(t.taches, id) || {}).nom || id; };
-    for (var k = 0; k < tours.length && !s.livre; k++) {
-      var n = k + 1, debut = {}, notes = [];
-      evenements(t, n).forEach(function (ev) {
-        if (ev.type !== "retour" || !s.taches[ev.tache]) return;
-        var x = s.taches[ev.tache];
-        x.total += Number(ev.plus) || 1;
-        if (x.etat === "entest" || x.etat === "fait") x.etat = "encours";
-        notes.push("« " + tache(ev.tache) + " » demande plus de travail.");
-      });
-      Object.keys(s.taches).forEach(function (id) { debut[id] = s.taches[id].etat; });
-      var possible = {};
-      tableau(t.membres).forEach(function (m) { possible[m.id] = disponibles(t, s, m.id, n); });
-      tableau(t.membres).forEach(function (m) {
-        var id = tours[k][m.id];
-        if (!id || possible[m.id].indexOf(id) < 0) return;
-        var x = s.taches[id];
-        if (debut[id] === "entest") { if (x.etat === "entest") { x.etat = "fait"; notes.push(nom(m.id) + " a testé « " + tache(id) + " » : c'est fait."); } return; }
-        if (!x.auteur) x.auteur = m.id;
-        x.points = Math.min(x.total, x.points + force(t, m.id, id));
-        x.etat = x.points >= x.total ? "entest" : "encours";
-      });
-      Object.keys(s.taches).forEach(function (id) { if (s.taches[id].etat === "entest" && debut[id] !== "entest") notes.push("« " + tache(id) + " » est à tester."); });
-      s.seance = n;
-      s.journal.push({ seance: n, notes: notes });
-      if (Object.keys(s.taches).every(function (id) { return s.taches[id].etat === "fait"; })) s.livre = n;
-    }
-    s.termine = !!s.livre || s.seance >= limite;
-    return s;
-  }
-  function force(t, membre, id) {
-    var m = parId(t.membres, membre), x = parId(t.taches, id);
-    return !x || !x.atout || (m && tableau(m.atouts).indexOf(x.atout) >= 0) ? 2 : 1;
-  }
-  function evenements(t, seance) { return tableau(t.evenements).filter(function (e) { return e.seance === seance; }); }
-  function absent(t, membre, seance) { return evenements(t, seance).some(function (e) { return e.type === "absent" && e.qui === membre; }); }
-  /** Tâches que ce membre peut mener à cette séance (dépendances finies ; jamais tester son propre travail). */
-  function disponibles(t, s, membre, seance) {
-    if (absent(t, membre, seance)) return [];
-    return tableau(t.taches).filter(function (x) {
-      var e = s.taches[x.id];
-      if (e.etat === "fait") return false;
-      if (e.etat === "entest") return e.auteur !== membre;
-      return tableau(x.apres).every(function (p) { return !s.taches[p] || s.taches[p].etat === "fait"; });
-    }).map(function (x) { return x.id; });
-  }
-  function medaille(t, seances) {
-    if (!t.medailles || !seances) return null;
-    return seances <= t.medailles.or ? "or" : seances <= t.medailles.argent ? "argent" : "bronze";
-  }
-
-  // ------------------------------------------------------------------ correction (appelée par TheorieEngine.gradeTask)
-  /** r : résultat préparé par le moteur ; outils : { detail, partiel, noterConditions }. */
-  function noter(t, reponse, r, outils) {
-    var bons = 0, total = 0, rates = [], rep = nettoyer(t, reponse);
-    if (t.type === "espace") {
-      var depart = nettoyerEspace(t.depart);
-      return outils.noterConditions(r, tableau(t.verifs), function (v, e) { return verifierEspace(v, e, t); }, reponse && typeof reponse === "object" ? rep : depart, depart, outils.partiel);
-    }
-    if (t.type === "chantier") {
-      var s = simuler(t, rep), ids = Object.keys(s.taches), faites = ids.filter(function (id) { return s.taches[id].etat === "fait"; }).length;
-      r.ok = !!s.livre;
-      if (r.ok) { r.score = r.points; r.seances = s.livre; r.medaille = medaille(t, s.livre); return r; }
-      r.message = !s.seance ? "Le projet n'a pas commencé : attribue les tâches et joue la première séance." : s.termine ? "Le délai est passé : " + faites + " tâche(s) finie(s) sur " + ids.length + ". Reviens en arrière et change ta répartition." : "Le projet n'est pas encore livré : " + faites + " tâche(s) finie(s) sur " + ids.length + ".";
-      r.score = outils.partiel ? Math.min(r.points - 0.5, demi(r.points * faites / ids.length)) : 0;
-      return r;
-    }
-    if (t.type === "canevas") {
-      var sol = objet(t.solution);
-      tableau(t.fiches).forEach(function (f) { total++; if (possede(rep, f.id) && rep[f.id] === sol[f.id]) bons++; else rates.push("« " + (f.texte.length > 60 ? f.texte.slice(0, 57) + "…" : f.texte) + " »"); });
-      if (!Object.keys(rep).length) r.message = "Le canevas est vide : range les fiches dans les rubriques.";
-      else if (rates.length) r.message = outils.detail ? "À revoir : " + rates.slice(0, 3).join(", ") + (rates.length > 3 ? " (et " + (rates.length - 3) + " autre(s))" : "") + "." : rates.length + " fiche(s) sur " + total + " à revoir.";
-    } else { // recette
-      var so = objet(t.solution), sansConstat = 0;
-      tableau(t.criteres).forEach(function (c) {
-        var a = so[c.id], b = rep[c.id];
-        total++;
-        if (a && b && a.v === b.v && (a.v === "ok" || a.c === b.c)) bons++;
-        else { rates.push("« " + c.texte + " »"); if (b && b.v === "non" && b.c === null) sansConstat++; }
-      });
-      if (!Object.keys(rep).length) r.message = "La fiche de contrôle est vide : essaie le produit, puis donne un verdict à chaque critère.";
-      else if (rates.length) r.message = (outils.detail ? "Refais l'essai pour : " + rates.slice(0, 2).join(", ") + (rates.length > 2 ? " (et " + (rates.length - 2) + " autre(s))" : "") + "." : rates.length + " critère(s) sur " + total + " à revoir.") + (sansConstat ? " Un critère non conforme demande un constat." : "");
-    }
-    r.ok = total > 0 && bons === total;
-    if (r.ok) { r.score = r.points; r.message = ""; return r; }
-    r.score = outils.partiel && total ? Math.max(0, Math.min(r.points - 0.5, demi(r.points * bons / total))) : 0;
-    return r;
-  }
-
-  // ------------------------------------------------------------------ espace d'équipe : le vrai projet
-  function creerProjet(nom) {
-    return { nom: texte(nom, 60) || "Notre projet", seances: 10, debut: "", rythme: 7, canevas: {}, taches: [], etat: {}, criteres: [], bilan: { marche: "", ameliorer: "", mode: "", support: "" }, journal: [] };
-  }
-  /** Joue une opération sur un projet (modifié sur place). ctx : { qui (id du membre), le (date ISO), membres[] }. Rend "" ou un message d'erreur. */
-  function appliquer(p, op, ctx) {
-    op = objet(op); ctx = ctx || {};
-    var x = parId(p.taches, op.tache), v = op.valeur;
-    var membre = function (id) { return id === "" || tableau(ctx.membres).some(function (m) { return m.id === id; }); };
-    switch (op.type) {
-      case "parametres":
-        if (op.nom !== undefined) { if (!texte(op.nom, 60).trim()) return "Donne un nom au projet."; p.nom = texte(op.nom, 60).trim(); }
-        if (op.seances !== undefined) { var n = entier(op.seances, 2, 40); if (n === null) return "Le projet dure de 2 à 40 séances."; p.seances = n; }
-        if (op.debut !== undefined) { if (op.debut !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(String(op.debut))) return "Date illisible."; p.debut = String(op.debut); }
-        if (op.rythme !== undefined) { var ry = entier(op.rythme, 1, 30); if (ry === null) return "Rythme : de 1 à 30 jours entre deux séances."; p.rythme = ry; }
-        return "";
-      case "canevas":
-        if (RUBRIQUES.indexOf(op.rubrique) < 0) return "Rubrique inconnue.";
-        p.canevas[op.rubrique] = texte(v, 900); return "";
-      case "ajouterTache":
-        if (p.taches.length >= 40) return "40 tâches au plus : regroupe les plus petites.";
-        if (!idPropre(op.id) || parId(p.taches, op.id)) return "Tâche déjà ajoutée.";
-        if (!texte(op.nom, 80).trim()) return "Donne un nom à la tâche.";
-        p.taches.push({ id: op.id, nom: texte(op.nom, 80).trim(), duree: entier(op.duree, 1, 20) || 1, apres: [] });
-        p.etat[op.id] = etatTache({}); return "";
-      case "modifierTache":
-        if (!x) return "Cette tâche n'existe plus.";
-        if (op.nom !== undefined) { if (!texte(op.nom, 80).trim()) return "Donne un nom à la tâche."; x.nom = texte(op.nom, 80).trim(); }
-        if (op.duree !== undefined) { var du = entier(op.duree, 1, 20); if (du === null) return "Une tâche dure de 1 à 20 séances."; x.duree = du; }
-        if (op.apres !== undefined) {
-          var liste = tableau(op.apres).filter(function (id) { return id !== x.id && parId(p.taches, id); }).slice(0, 10);
-          // Pas de cercle : une tâche ne peut pas attendre une tâche qui l'attend déjà
-          var attend = function (id, vus) { if (id === x.id) return true; if (vus[id]) return false; vus[id] = 1; return tableau((parId(p.taches, id) || {}).apres).some(function (y) { return attend(y, vus); }); };
-          if (liste.some(function (id) { return attend(id, {}); })) return "Impossible : les deux tâches s'attendraient l'une l'autre.";
-          x.apres = liste;
-        }
-        return "";
-      case "supprimerTache":
-        if (!x) return "";
-        p.taches = p.taches.filter(function (y) { return y !== x; }); delete p.etat[x.id];
-        p.taches.forEach(function (y) { y.apres = tableau(y.apres).filter(function (id) { return id !== x.id; }); });
-        return "";
-      case "regler": {
-        if (!x) return "Cette tâche n'existe plus.";
-        var e = p.etat[x.id] || (p.etat[x.id] = etatTache({}));
-        if (op.champ === "qui" || op.champ === "testeur") { v = texte(v, 20); if (!membre(v)) return "Ce membre n'est plus dans l'équipe."; e[op.champ] = v; }
-        else if (op.champ === "seance" || op.champ === "rappel") e[op.champ] = entier(v, 1, p.seances);
-        else if (op.champ === "etat" && ETATS.indexOf(v) >= 0) e.etat = v;
-        else return "Réglage inconnu.";
-        return "";
-      }
-      case "note":
-        if (p.journal.length >= MAX_NOTES) return "Le journal est plein (" + MAX_NOTES + " notes).";
-        if (texte(op.texte, 300).trim().length < 3) return "Écris d'abord ta note.";
-        p.journal.push({ genre: GENRES.indexOf(op.genre) >= 0 ? op.genre : "avancement", tache: x ? x.id : "", texte: texte(op.texte, 300).trim(), qui: texte(ctx.qui, 20), le: texte(ctx.le, 30) });
-        return "";
-      case "ajouterCritere":
-        if (p.criteres.length >= 20) return "20 critères au plus.";
-        if (!idPropre(op.id) || parId(p.criteres, op.id)) return "Critère déjà ajouté.";
-        if (!texte(op.texte, 160).trim()) return "Écris le critère à contrôler.";
-        p.criteres.push({ id: op.id, texte: texte(op.texte, 160).trim(), v: "", constat: "" }); return "";
-      case "critere": {
-        var c = parId(p.criteres, op.critere);
-        if (!c) return "Ce critère n'existe plus.";
-        if (op.v !== undefined) c.v = ["ok", "partiel", "non"].indexOf(op.v) >= 0 ? op.v : "";
-        if (op.constat !== undefined) c.constat = texte(op.constat, 300);
-        return "";
-      }
-      case "supprimerCritere": p.criteres = p.criteres.filter(function (y) { return y.id !== op.critere; }); return "";
-      case "bilan":
-        if (["marche", "ameliorer", "support", "mode"].indexOf(op.champ) < 0) return "Champ inconnu.";
-        p.bilan[op.champ] = op.champ === "mode" ? (MODES.indexOf(v) >= 0 ? v : "") : texte(v, 900); return "";
-    }
-    return "Action inconnue.";
-  }
-  /** Écussons de l'équipe : ce que le projet a déjà franchi (aucun effet sur les notes). */
-  function ecussons(p) {
-    var plein = function (v) { return String(v || "").trim().length >= 10; }, n = p.taches.length;
-    var compte = function (etat) { return p.taches.filter(function (x) { return objet(p.etat[x.id]).etat === etat; }).length; };
-    return [
-      { id: "cahier", icone: "📋", nom: "Cahier complété", ok: RUBRIQUES.every(function (r) { return plein(p.canevas[r]); }), aide: "Remplis les 9 rubriques du cahier des charges." },
-      { id: "plan", icone: "🗓️", nom: "Cap fixé", ok: n >= 4 && p.taches.every(function (x) { var e = objet(p.etat[x.id]); return e.qui && e.seance; }), aide: "Au moins 4 tâches, chacune avec un responsable et une séance." },
-      { id: "depart", icone: "🚀", nom: "Décollage", ok: compte("fait") >= 1, aide: "Termine une première tâche." },
-      { id: "traces", icone: "📓", nom: "Mémoire de bord", ok: p.journal.length >= 5, aide: "Écris 5 notes dans le journal de bord." },
-      { id: "controle", icone: "🔎", nom: "Produit contrôlé", ok: p.criteres.length >= 3 && p.criteres.every(function (c) { return !!c.v; }), aide: "Au moins 3 critères, tous contrôlés." },
-      { id: "bilan", icone: "🏁", nom: "Mission bouclée", ok: n > 0 && compte("fait") === n && plein(p.bilan.marche) && plein(p.bilan.ameliorer) && !!p.bilan.mode, aide: "Toutes les tâches faites, le mode de présentation choisi et le bilan écrit." },
-    ];
-  }
-
-  root.AstroProjet = { ETATS: ETATS, RUBRIQUES: RUBRIQUES, GENRES: GENRES, MODES: MODES, MAX_NOTES: MAX_NOTES, nettoyer: nettoyer, noter: noter, verifierEspace: verifierEspace, charges: charges, avancement: avancement,
-    simuler: simuler, force: force, evenements: evenements, absent: absent, disponibles: disponibles, medaille: medaille, creerProjet: creerProjet, appliquer: appliquer, ecussons: ecussons, etatTache: etatTache };
-  if (typeof module !== "undefined" && module.exports) module.exports = root.AstroProjet;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 
@@ -49351,6 +49256,4335 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "pro-01-e1": {
+  "titre": "Les premiers pas de Bipo",
+  "module": "pro-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Un ordre que la machine répète sans fin",
+     "Une suite d'ordres exécutés un par un, dans l'ordre",
+     "Une question posée à la machine",
+     "Le nom du robot"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D.*.#",
+       "####.#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "avancer de 1 case",
+     "avancer de 2 cases",
+     "ramasser le cristal",
+     "tourner à droite"
+    ],
+    "ordre": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-01-e2": {
+  "titre": "Des trajets plus malins",
+  "module": "pro-01",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*###",
+       "###.###",
+       "###*.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Bipo doit monter : vers quel côté doit-il tourner ?",
+      "contient": "appel:tourner_droite",
+      "min": 0,
+      "max": 0
+     }
+    ],
+    "points": 2,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "inputs": {
+         "CORPS": {
+          "block": {
+           "type": "rb_avancer_n",
+           "inputs": {
+            "N": {
+             "shadow": {
+              "type": "math_number",
+              "fields": {
+               "NUM": 2
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "rb_tourner",
+             "fields": {
+              "SENS": "droite"
+             },
+             "next": {
+              "block": {
+               "type": "rb_avancer_n",
+               "inputs": {
+                "N": {
+                 "shadow": {
+                  "type": "math_number",
+                  "fields": {
+                   "NUM": 2
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "###A#",
+       "###.#",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Précis : une machine peut l'exécuter",
+     "Trop vague pour une machine"
+    ],
+    "elements": [
+     "Avance de 3 cases",
+     "Va un peu par là",
+     "Tourne à droite d'un quart de tour",
+     "Dépêche-toi",
+     "Attends 2 secondes",
+     "Range ça comme il faut"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "##.###",
+       "##*###",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot"
+    ],
+    "voirPython": false
+   }
+  ]
+ },
+ "pro-02-e1": {
+  "titre": "Mes premières lignes de Python",
+  "module": "pro-02",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "avancer de 5 cases",
+     "tourner à gauche",
+     "dire « Oui »",
+     "ramasser le cristal"
+    ],
+    "droite": [
+     "avancer(5)",
+     "tourner_gauche()",
+     "dire(\"Oui\")",
+     "ramasser()"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(2)\ntourner_droite()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..##",
+       "###.##",
+       "###.A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#####A#",
+       "#####.#",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Syntaxe correcte",
+     "Erreur de syntaxe ou de nom"
+    ],
+    "elements": [
+     "avancer(3)",
+     "Avancer(3)",
+     "tourner_droite()",
+     "tourner droite()",
+     "dire(\"Bip\")",
+     "dire(\"Bip)",
+     "ramasser("
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit dire exactement : Mission accomplie",
+      "dit": [
+       "Mission accomplie"
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-02-e2": {
+  "titre": "Chasse aux fautes et commentaires",
+  "module": "pro-02",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+      "arrivee": true,
+      "cristaux": "tous"
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(3\nRamasser()\ntourner-droite()\navancer()\ntourner_gauche()\navencer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D..*##",
+       "####.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "le nom « avence » n'est pas défini",
+     "Bipo se cogne contre un mur",
+     "il manque une parenthèse fermante",
+     "un texte n'est pas fermé"
+    ],
+    "droite": [
+     "Le nom de la fonction est mal écrit",
+     "Le trajet est faux, mais la syntaxe est bonne",
+     "Un ( n'est pas refermé",
+     "Il manque un guillemet"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "commentaires",
+      "message": "Il faut au moins 3 commentaires qui commencent par # et qui disent quelque chose.",
+      "min": 3
+     },
+     {
+      "type": "labo",
+      "message": "Le trajet ne doit pas changer.",
+      "arrivee": true,
+      "cristaux": "tous",
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "avancer(2)\nramasser()\n\ntourner_droite()\navancer(2)\nramasser()\n\ntourner_gauche()\navancer(2)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*###",
+       "###.###",
+       "###*.A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "# On contourne le mur par le bas",
+     "# avancer de 2",
+     "# ligne 4",
+     "# ########"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Syntaxe : sinon, erreur",
+     "Convention : sinon, c'est moins lisible"
+    ],
+    "elements": [
+     "Fermer les parenthèses",
+     "Mettre un texte entre guillemets",
+     "Séparer les parties par une ligne vide",
+     "Écrire les noms en minuscules avec _",
+     "Un commentaire en début de partie",
+     "Écrire le nom exact de la fonction"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-03-e1": {
+  "titre": "Créer et changer des variables",
+  "module": "pro-03",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "entier (int)",
+     "flottant (float)",
+     "booléen (bool)",
+     "texte (str)"
+    ],
+    "elements": [
+     "42",
+     "3.14",
+     "True",
+     "\"42\"",
+     "-7",
+     "0.5",
+     "False",
+     "\"vrai\""
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "La variable nom doit contenir le texte Bipo.",
+      "nom": "nom",
+      "valeur": "Bipo",
+      "genre": "str"
+     },
+     {
+      "type": "globale",
+      "message": "La variable age doit contenir l'entier 3.",
+      "nom": "age",
+      "valeur": 3,
+      "genre": "int"
+     },
+     {
+      "type": "globale",
+      "message": "La variable poids doit contenir le flottant 1.5.",
+      "nom": "poids",
+      "valeur": {
+       "float": 1.5
+      },
+      "genre": "float"
+     },
+     {
+      "type": "globale",
+      "message": "La variable en_marche doit contenir le booléen True.",
+      "nom": "en_marche",
+      "valeur": true,
+      "genre": "bool"
+     }
+    ],
+    "points": 4,
+    "depart": "# Fiche d'identité de Bipo\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 7,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>cristaux = 5\ncristaux = cristaux + 4\ncristaux = cristaux - 2</code></pre>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Déclare une variable et utilise-la dans avancer(…).",
+      "contient": "e:nom",
+      "min": 3
+     },
+     {
+      "type": "globale",
+      "message": "Appelle ta variable pas, avec la bonne valeur.",
+      "nom": "pas",
+      "valeur": 2,
+      "genre": "int",
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "pas = 1\navancer(pas)\ntourner_droite()\navancer(pas + 1)\ntourner_droite()\navancer(pas)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###.#",
+       "#A..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "nb tours",
+     "2tours",
+     "nb-tours",
+     "nb_tours"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "pro-03-e2": {
+  "titre": "Dialoguer avec le programme",
+  "module": "pro-03",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec Lina, il faut afficher : Bonjour Lina",
+      "attendu": [
+       "Bonjour Lina"
+      ],
+      "scenario": {
+       "entrees": [
+        "Lina"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec Noé, il faut afficher : Bonjour Noé",
+      "attendu": [
+       "Bonjour Noé"
+      ],
+      "scenario": {
+       "entrees": [
+        "Noé"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "À 14 ans, il faut afficher 15.",
+      "attendu": [
+       "15"
+      ],
+      "scenario": {
+       "entrees": [
+        "14"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "À 11 ans, il faut afficher 12.",
+      "attendu": [
+       "12"
+      ],
+      "scenario": {
+       "entrees": [
+        "11"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "age = input(\"Ton âge ? \")\nprint(age + 1)\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Un nombre d'élèves",
+     "Une taille en mètres",
+     "Un prénom"
+    ],
+    "droite": [
+     "int(input(…))",
+     "float(input(…))",
+     "input(…)"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Si on tape 3, Bipo doit avancer de 3 cases.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "3"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Si on tape 5, Bipo doit avancer de 5 cases.",
+      "pos": [
+       6,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "5"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-04-e1": {
+  "titre": "Calculer avec Python",
+  "module": "pro-04",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "17 // 5",
+     "17 % 5",
+     "17 / 5",
+     "5 ** 2",
+     "2 + 3 * 4"
+    ],
+    "droite": [
+     "3",
+     "2",
+     "3.4",
+     "25",
+     "14"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "parts doit contenir la division ENTIÈRE de cristaux par 4.",
+      "nom": "parts",
+      "valeur": 6,
+      "genre": "int"
+     },
+     {
+      "type": "globale",
+      "message": "reste doit contenir le reste de la division de cristaux par 4.",
+      "nom": "reste",
+      "valeur": 2,
+      "genre": "int"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise l'opérateur de division entière.",
+      "contient": "op://",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Utilise l'opérateur qui donne le reste.",
+      "contient": "op:%",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "cristaux = 26\namis = 4\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Pour 4 et 2.5, il faut afficher 10.0",
+      "attendu": [
+       "10.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "4",
+        "2.5"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Pour 3 et 1.5, il faut afficher 4.5",
+      "attendu": [
+       "4.5"
+      ],
+      "scenario": {
+       "entrees": [
+        "3",
+        "1.5"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 17,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "restante doit valoir l'énergie de départ moins 3 par case.",
+      "nom": "restante",
+      "valeur": 38,
+      "genre": "int"
+     },
+     {
+      "type": "structure",
+      "message": "Fais calculer la dépense par Python, avec une multiplication.",
+      "contient": "op:*",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "energie = 50\ncases = 4\nrestante = 0\n"
+   }
+  ]
+ },
+ "pro-04-e2": {
+  "titre": "Vrai ou faux ?",
+  "module": "pro-04",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "True",
+     "False"
+    ],
+    "elements": [
+     "a < b",
+     "a == b",
+     "a != b",
+     "a >= 5",
+     "b <= 7",
+     "a + 3 == b"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "c2",
+    "type": "classer",
+    "categories": [
+     "mathématique",
+     "de comparaison",
+     "logique"
+    ],
+    "elements": [
+     "%",
+     "==",
+     "and",
+     "//",
+     ">=",
+     "not",
+     "**",
+     "or",
+     "!="
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "c3",
+    "type": "classer",
+    "categories": [
+     "True",
+     "False"
+    ],
+    "elements": [
+     "pluie and froid",
+     "pluie or froid",
+     "not froid",
+     "not pluie",
+     "pluie and not froid"
+    ],
+    "solution": [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "À 13 ans et 1.55 m, accepte doit valoir True.",
+      "nom": "accepte",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "13",
+        "1.55"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "À 13 ans et 1.30 m, accepte doit valoir False.",
+      "nom": "accepte",
+      "valeur": false,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "13",
+        "1.30"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "À 12 ans et 1.40 m (les limites), accepte doit valoir True.",
+      "nom": "accepte",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "12",
+        "1.40"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Relie les deux conditions avec l'opérateur logique qui convient.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "age = int(input(\"Âge ? \"))\ntaille = float(input(\"Taille ? \"))\naccepte = False\nprint(accepte)\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "globale",
+      "message": "Pour samedi, weekend doit valoir True.",
+      "nom": "weekend",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "samedi"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "Pour dimanche, weekend doit valoir True.",
+      "nom": "weekend",
+      "valeur": true,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "dimanche"
+       ]
+      }
+     },
+     {
+      "type": "globale",
+      "message": "Pour lundi, weekend doit valoir False.",
+      "nom": "weekend",
+      "valeur": false,
+      "genre": "bool",
+      "scenario": {
+       "entrees": [
+        "lundi"
+       ]
+      }
+     }
+    ],
+    "points": 3,
+    "depart": "jour = input(\"Quel jour ? \")\n"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "mur_devant() == True",
+     "not mur_devant()",
+     "mur_devant() and True",
+     "mur_devant()"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "pro-05-e1": {
+  "titre": "Les symboles du logigramme",
+  "module": "pro-05",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Ovale",
+     "Rectangle",
+     "Parallélogramme",
+     "Losange"
+    ],
+    "droite": [
+     "Début ou fin",
+     "Action ou calcul",
+     "Entrée ou sortie",
+     "Test : oui ou non"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Rectangle",
+     "Parallélogramme",
+     "Losange"
+    ],
+    "elements": [
+     "tourner à gauche",
+     "afficher le score",
+     "score > 10 ?",
+     "vies ← vies - 1",
+     "lire l'âge",
+     "arrivé ?",
+     "dire « Bravo »"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "e1",
+    "type": "etiqueter",
+    "schema": "medias/logi-bouilloire.svg",
+    "zones": [
+     {
+      "x": 50,
+      "y": 4.7
+     },
+     {
+      "x": 50,
+      "y": 15.6
+     },
+     {
+      "x": 50,
+      "y": 30.4
+     },
+     {
+      "x": 50,
+      "y": 45.2
+     },
+     {
+      "x": 50,
+      "y": 56.7
+     },
+     {
+      "x": 50,
+      "y": 72.9
+     },
+     {
+      "x": 50,
+      "y": 84.4
+     },
+     {
+      "x": 50,
+      "y": 95.3
+     }
+    ],
+    "etiquettes": [
+     "Température < 100 ET couvercle fermé ?",
+     "Couper le courant",
+     "Début",
+     "Chauffer l'eau",
+     "Jouer un bip",
+     "Lire la température",
+     "Relire la température",
+     "Fin"
+    ],
+    "solution": [
+     2,
+     5,
+     0,
+     3,
+     6,
+     1,
+     4,
+     7
+    ],
+    "points": 4
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-notes.svg' alt='n reçoit 0. Tant que n est plus petit que 5 : jouer une note, puis n reçoit n + 1. Sinon : fin.'></p>"
+   }
+  ]
+ },
+ "pro-05-e2": {
+  "titre": "Suivre et traduire",
+  "module": "pro-05",
+  "taches": [
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 64,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-double.svg' alt='n reçoit 1. Tant que n est plus petit que 20, n est multiplié par 2. Puis on affiche n.'></p>"
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Il avance",
+     "Il tourne à droite",
+     "Il recommence au début",
+     "Il ramasse le cristal"
+    ],
+    "bonnes": [
+     3
+    ],
+    "points": 1,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit s'arrêter sur le cristal et le ramasser.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit s'arrêter sur le cristal et le ramasser.",
+      "cristaux": "tous",
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D...*.#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "La flèche qui remonte se traduit par un bloc « tant que ».",
+      "contient": "while",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Le losange contient un ET.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot",
+     "r_capteurs",
+     "r_repeter",
+     "r_logique"
+    ],
+    "voirPython": false,
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D.*..#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D...*.#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Test : pas de mur ? Non",
+     "Test : pas de mur ? Oui",
+     "Il dit « Fini »",
+     "Il avance : reste 1 case libre",
+     "Il tourne à droite",
+     "Test : encore oui, il avance"
+    ],
+    "ordre": [
+     1,
+     3,
+     5,
+     0,
+     4,
+     2
+    ],
+    "points": 3,
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-couloir.svg' alt='Tant qu’il n’y a pas de mur devant, avancer. Ensuite, tourner à droite et dire Fini.'></p>"
+   }
+  ]
+ },
+ "pro-06-e1": {
+  "titre": "La boucle for",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot-blocs",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Utilise le bloc « répéter … fois ».",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "rb_depart",
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.*#",
+       "#.#.#",
+       "#*.*#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "categories": [
+     "r_robot",
+     "r_repeter"
+    ],
+    "voirPython": true
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "for marche in range(1):\n    avancer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D.###",
+       "##..##",
+       "###..#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 9,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>for tour in range(3):\n    avancer(tour + 2)</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut afficher 1, 2, 3, 4, 5, 6.",
+      "attendu": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": ""
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.#####",
+       "##..####",
+       "###..###",
+       "####..##",
+       "#####..#",
+       "######A#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    },
+    "medailles": {
+     "or": 5,
+     "argent": 7
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-06-e2": {
+  "titre": "La boucle while",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#########",
+         "#D.....A#",
+         "#########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle while avec un capteur.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir court",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir long",
+      "labo": {
+       "carte": [
+        "#########",
+        "#D.....A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "for",
+     "while"
+    ],
+    "elements": [
+     "Avancer jusqu'au mur",
+     "Dire « Bip » 10 fois",
+     "Attendre que la température baisse",
+     "Dessiner les 4 côtés d'un carré",
+     "Recommencer tant que le code est faux",
+     "Distribuer 5 cartes"
+    ],
+    "solution": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire 3, 2, 1, puis Partez.",
+      "dit": [
+       "3",
+       "2",
+       "1",
+       "Partez"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "n = 3\nwhile n > 0:\n    dire(n)\ndire(\"Partez\")\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Quand sa condition devient fausse",
+     "Quand sa condition devient vraie",
+     "Après 10 tours",
+     "Quand on arrive à la dernière ligne du fichier"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#######",
+         "#D...##",
+         "####.##",
+         "####A##",
+         "#######",
+         "#######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise des boucles while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..##",
+       "###.##",
+       "###.##",
+       "###A##",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..##",
+        "###.##",
+        "###.##",
+        "###A##",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D...##",
+        "####.##",
+        "####A##",
+        "#######",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "medailles": {
+     "or": 4,
+     "argent": 5
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-06-e3": {
+  "titre": "Des conditions plus fines",
+  "module": "pro-06",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit s'arrêter sur le cristal.",
+      "pos": [
+       3,
+       1
+      ],
+      "cristaux": 0,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#######",
+         "#D.*..#",
+         "#######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : il n'y a pas de cristal, Bipo doit s'arrêter devant le mur.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Il faut deux conditions reliées par un opérateur logique.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D.*..#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Les cases avant la verte doivent être bleues, et seulement elles.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Les cases avant la verte doivent être bleues, et seulement elles.",
+      "dessin": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est",
+        "modele": [
+         "........",
+         ".bbbbv..",
+         "........"
+        ],
+        "sol": [
+         "........",
+         ".....v..",
+         "........"
+        ]
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le nombre de cases change d'un couloir à l'autre : utilise while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#######"
+      ],
+      "cap": "est",
+      "modele": [
+       ".......",
+       ".bbbv..",
+       "......."
+      ],
+      "sol": [
+       ".......",
+       "....v..",
+       "......."
+      ]
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D....#",
+        "#######"
+       ],
+       "cap": "est",
+       "modele": [
+        ".......",
+        ".bbbv..",
+        "......."
+       ],
+       "sol": [
+        ".......",
+        "....v..",
+        "......."
+       ]
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".bbbbv..",
+        "........"
+       ],
+       "sol": [
+        "........",
+        ".....v..",
+        "........"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Issue en bas : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Issue à gauche : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#A..D#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Une boucle pour tourner, une boucle pour avancer.",
+      "contient": "while",
+      "min": 2
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "#.#",
+       "#.#",
+       "#A#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Issue en bas",
+      "labo": {
+       "carte": [
+        "###",
+        "#D#",
+        "#.#",
+        "#.#",
+        "#A#",
+        "###"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Issue à gauche",
+      "labo": {
+       "carte": [
+        "######",
+        "#A..D#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "not mur_devant()",
+     "cristal_ici() and est_arrive()",
+     "mur_devant() or cristal_ici()",
+     "nb_cristaux() < 3"
+    ],
+    "droite": [
+     "La voie est libre",
+     "Il y a un cristal sur le portail",
+     "Un mur, un cristal, ou les deux",
+     "Le sac contient moins de 3 cristaux"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "pro-07-e1": {
+  "titre": "Construire un logigramme",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit aller jusqu'au bout du couloir.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit aller jusqu'au bout du couloir.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Couloir court : Bipo doit dire Fini.",
+      "dit": [
+       "Fini"
+      ],
+      "exact": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir long : Bipo doit dire Fini.",
+      "dit": [
+       "Fini"
+      ],
+      "exact": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie."
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      },
+      {
+       "k": "es",
+       "v": "fini"
+      }
+     ]
+    },
+    "points": 5,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir court",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir long",
+      "labo": {
+       "carte": [
+        "########",
+        "#D....A#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "n0",
+      "texte": "n ← 0",
+      "py": "n = 0",
+      "genre": "action"
+     },
+     {
+      "id": "n1",
+      "texte": "n ← n + 1",
+      "py": "n = n + 1",
+      "genre": "action"
+     },
+     {
+      "id": "t3",
+      "texte": "n < 3 ?",
+      "py": "n < 3",
+      "genre": "test"
+     },
+     {
+      "id": "t4",
+      "texte": "n < 4 ?",
+      "py": "n < 4",
+      "genre": "test"
+     },
+     {
+      "id": "av2",
+      "texte": "avancer de 2 cases",
+      "py": "avancer(2)",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "bip",
+      "texte": "jouer la note do",
+      "py": "jouer(\"do\")",
+      "genre": "es"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle.",
+      "contient": "while",
+      "min": 1
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie."
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t3",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "action",
+         "v": "ram"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 3,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D.*#",
+       "#.#.#",
+       "#*.*#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "l3",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     },
+     {
+      "id": "et",
+      "texte": "pas de mur ET pas arrivé ?",
+      "py": "not mur_devant() and not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "ou",
+      "texte": "pas de mur OU pas arrivé ?",
+      "py": "not mur_devant() or not est_arrive()",
+      "genre": "test"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : le portail est au milieu, Bipo doit s'arrêter dessus.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : pas de portail, Bipo doit s'arrêter devant le mur sans se cogner.",
+      "pos": [
+       4,
+       1
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "et",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.A..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-07-e2": {
+  "titre": "Du logigramme au Python",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "n ← 0",
+     "n < 4 ? avec flèche qui remonte",
+     "dire n",
+     "lire n (entier)"
+    ],
+    "droite": [
+     "n = 0",
+     "while n < 4:",
+     "dire(n)",
+     "n = int(input())"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire « Tour complet » une seule fois, à la fin.",
+      "dit": [
+       "Tour complet"
+      ],
+      "exact": true
+     },
+     {
+      "type": "sons",
+      "message": "Il faut jouer la note do 4 fois.",
+      "notes": [
+       262,
+       262,
+       262,
+       262
+      ]
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit revenir à son point de départ après 8 cases.",
+      "pos": [
+       1,
+       1
+      ],
+      "pasMax": 8
+     },
+     {
+      "type": "structure",
+      "message": "La flèche qui remonte se traduit par while.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "n = 0\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#.#.#",
+       "#...#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire1.svg' alt='n reçoit 0. Tant que n est plus petit que 4 : avancer de 2 cases, jouer la note do, tourner à droite, n reçoit n + 1. Ensuite, dire Tour complet.'></p>"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Avec 9 vies, Bipo doit atteindre le portail et dire 5.",
+      "arrivee": true,
+      "dit": [
+       "5"
+      ],
+      "scenario": {
+       "entrees": [
+        "9"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Avec 2 vies, Bipo doit s'arrêter en route et dire 0.",
+      "pos": [
+       3,
+       1
+      ],
+      "dit": [
+       "0"
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le losange contient un ET.",
+      "contient": "and",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D...A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire2.svg' alt='Lire vies, un entier. Tant que vies est plus grand que 0 ET que Bipo n’est pas arrivé : avancer, puis vies reçoit vies moins 1. Ensuite, dire vies.'></p>"
+   }
+  ]
+ },
+ "pro-07-e3": {
+  "titre": "Améliorer un logigramme",
+  "module": "pro-07",
+  "taches": [
+   {
+    "id": "l1",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "av",
+      "texte": "avancer",
+      "py": "avancer()",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "ga",
+      "texte": "tourner à gauche",
+      "py": "tourner_gauche()",
+      "genre": "action"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     },
+     {
+      "id": "libre",
+      "texte": "pas de mur devant ?",
+      "py": "not mur_devant()",
+      "genre": "test"
+     },
+     {
+      "id": "pasla",
+      "texte": "pas arrivé ?",
+      "py": "not est_arrive()",
+      "genre": "test"
+     },
+     {
+      "id": "fini",
+      "texte": "dire « Fini »",
+      "py": "dire(\"Fini\")",
+      "genre": "es"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "####.#",
+         "####.#",
+         "####A#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      },
+      {
+       "k": "action",
+       "v": "dr"
+      },
+      {
+       "k": "tantque",
+       "v": "pasla",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "depart": {
+     "arbre": [
+      {
+       "k": "tantque",
+       "v": "libre",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av"
+        }
+       ]
+      }
+     ]
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "#####",
+        "#D..#",
+        "###.#",
+        "###A#",
+        "#####"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "l2",
+    "type": "logigramme",
+    "langage": "robot",
+    "banque": [
+     {
+      "id": "n0",
+      "texte": "n ← 0",
+      "py": "n = 0",
+      "genre": "action"
+     },
+     {
+      "id": "n1",
+      "texte": "n ← n + 1",
+      "py": "n = n + 1",
+      "genre": "action"
+     },
+     {
+      "id": "t3",
+      "texte": "n < 3 ?",
+      "py": "n < 3",
+      "genre": "test"
+     },
+     {
+      "id": "t4",
+      "texte": "n < 4 ?",
+      "py": "n < 4",
+      "genre": "test"
+     },
+     {
+      "id": "av2",
+      "texte": "avancer de 2 cases",
+      "py": "avancer(2)",
+      "genre": "action"
+     },
+     {
+      "id": "dr",
+      "texte": "tourner à droite",
+      "py": "tourner_droite()",
+      "genre": "action"
+     },
+     {
+      "id": "bip",
+      "texte": "jouer la note do",
+      "py": "jouer(\"do\")",
+      "genre": "es"
+     },
+     {
+      "id": "ram",
+      "texte": "ramasser le cristal",
+      "py": "ramasser()",
+      "genre": "action"
+     }
+    ],
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit faire le tour complet et revenir au départ.",
+      "pos": [
+       1,
+       1
+      ],
+      "pasMax": 8
+     },
+     {
+      "type": "sons",
+      "message": "Il faut un do à chaque coin : 4 notes.",
+      "notes": [
+       262,
+       262,
+       262,
+       262
+      ]
+     },
+     {
+      "type": "formes",
+      "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+      "garde": true
+     }
+    ],
+    "solution": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t4",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "es",
+         "v": "bip"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "points": 2,
+    "symboles": [
+     "action",
+     "es",
+     "tantque"
+    ],
+    "depart": {
+     "arbre": [
+      {
+       "k": "action",
+       "v": "n0"
+      },
+      {
+       "k": "tantque",
+       "v": "t3",
+       "corps": [
+        {
+         "k": "action",
+         "v": "av2"
+        },
+        {
+         "k": "action",
+         "v": "dr"
+        },
+        {
+         "k": "action",
+         "v": "n1"
+        }
+       ]
+      }
+     ]
+    },
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#.#.#",
+       "#...#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le mot Début",
+     "La dernière action seulement",
+     "La condition de la boucle, en ajoutant un ET",
+     "La couleur du losange"
+    ],
+    "bonnes": [
+     2
+    ],
+    "points": 1
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 5 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit dire Sac plein, une seule fois.",
+      "dit": [
+       "Sac plein"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "n = 0\nwhile n < 2:\n    avancer(2)\n    ramasser()\n    n = n + 1\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#############",
+       "#D.*.*.*.*.*#",
+       "#############"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-08-e1": {
+  "titre": "Animer Bipo",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Elle agit",
+     "Elle rend une réponse"
+    ],
+    "elements": [
+     "avancer(2)",
+     "mur_devant()",
+     "dire(\"Oui\")",
+     "distance_mur()",
+     "peindre(\"vert\")",
+     "couleur_ici()",
+     "max(4, 9)"
+    ],
+    "solution": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit dire Bonsoir, puis Merci.",
+      "dit": [
+       "Bonsoir",
+       "Merci"
+      ],
+      "exact": true
+     },
+     {
+      "type": "sons",
+      "message": "Il faut jouer do, puis mi, puis sol.",
+      "notes": [
+       262,
+       330,
+       392
+      ]
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit avancer de 2 cases.",
+      "pos": [
+       3,
+       1
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Il faut attendre 1 seconde avec attendre(…).",
+      "contient": "appel:attendre",
+      "min": 1
+     }
+    ],
+    "points": 4,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "avancer(…)",
+     "peindre(…)",
+     "attendre(…)",
+     "est_arrive()"
+    ],
+    "droite": [
+     "un entier",
+     "un texte : une couleur",
+     "un nombre de secondes",
+     "rien du tout"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sons",
+      "message": "Il faut jouer do, ré, mi, do, puis encore do, ré, mi, do.",
+      "notes": [
+       262,
+       294,
+       330,
+       262,
+       262,
+       294,
+       330,
+       262
+      ]
+     },
+     {
+      "type": "structure",
+      "message": "Utilise une boucle for.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-08-e2": {
+  "titre": "Pixel art",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Chaque case doit avoir la bonne couleur.",
+      "dessin": true
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "#####"
+      ],
+      "cap": "est",
+      "modele": [
+       ".....",
+       ".njr.",
+       "....."
+      ]
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "La guirlande doit alterner rouge et vert.",
+      "dessin": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "##########",
+       "#D.......#",
+       "##########"
+      ],
+      "cap": "est",
+      "modele": [
+       "..........",
+       ".rvrvrvrv.",
+       ".........."
+      ]
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Tout le cadre doit être bleu.",
+      "dessin": true
+     },
+     {
+      "type": "structure",
+      "message": "Il faut une boucle : pas question de tout recopier.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "#.##.#",
+       "#.##.#",
+       "#....#",
+       "######"
+      ],
+      "cap": "est",
+      "modele": [
+       "......",
+       ".bbbb.",
+       ".b..b.",
+       ".b..b.",
+       ".bbbb.",
+       "......"
+      ]
+     }
+    },
+    "medailles": {
+     "or": 5,
+     "argent": 8
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-08-e3": {
+  "titre": "Les fonctions de Python",
+  "module": "pro-08",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "round(7.8)",
+     "max(3, 11, 6)",
+     "min(3, 11, 6)",
+     "abs(-4)",
+     "len(\"robot\")"
+    ],
+    "droite": [
+     "8",
+     "11",
+     "3",
+     "4",
+     "5"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12 et 17, il faut afficher 17.",
+      "attendu": [
+       "17"
+      ],
+      "scenario": {
+       "entrees": [
+        "12",
+        "17"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 20 et 5, il faut afficher 20.",
+      "attendu": [
+       "20"
+      ],
+      "scenario": {
+       "entrees": [
+        "20",
+        "5"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction max.",
+      "contient": "appel:max",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": ""
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D....A#",
+         "########"
+        ],
+        "cap": "est"
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Demande la distance au capteur.",
+      "contient": "appel:distance_mur",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "Pas de boucle cette fois : un seul ordre avancer.",
+      "contient": "while",
+      "min": 0,
+      "max": 0
+     }
+    ],
+    "points": 4,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D..A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D....A#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12.75, il faut afficher 13.",
+      "attendu": [
+       "13"
+      ],
+      "scenario": {
+       "entrees": [
+        "12.75"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 8.2, il faut afficher 8.",
+      "attendu": [
+       "8"
+      ],
+      "scenario": {
+       "entrees": [
+        "8.2"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Utilise la fonction qui arrondit.",
+      "contient": "appel:round",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": ""
+   }
+  ]
+ },
+ "pro-09-e1": {
+  "titre": "La brigade anti-bugs",
+  "module": "pro-09",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "De syntaxe",
+     "D'exécution",
+     "De logique"
+    ],
+    "elements": [
+     "Il manque le « : » après while",
+     "Bipo se cogne à la ligne 4",
+     "Le programme affiche 12 au lieu de 15",
+     "Un guillemet n'est pas fermé",
+     "int() ne peut pas transformer « abc »",
+     "Bipo tourne à gauche au lieu de droite, sans se cogner"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     0,
+     1,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "n = 1\nwhile n < 5:\n    avancer()\n    n = n + 1\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D....A#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit ramasser les 3 cristaux.",
+      "cristaux": "tous"
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle for.",
+      "contient": "for",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "for fois in range(3):\n    avancer(2)\nramasser()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#########",
+       "#D.*.*.*#",
+       "#########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "####.#",
+         "####.#",
+         "####A#",
+         "######"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "avancer(2)\ntourner_droite()\navancer(2)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Labyrinthe A",
+      "labo": {
+       "carte": [
+        "#####",
+        "#D..#",
+        "###.#",
+        "###A#",
+        "#####"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Labyrinthe B",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 10 et 16, il faut afficher 13.0",
+      "attendu": [
+       "13.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "10",
+        "16"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 6 et 8, il faut afficher 7.0",
+      "attendu": [
+       "7.0"
+      ],
+      "scenario": {
+       "entrees": [
+        "6",
+        "8"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "a = int(input(\"Note 1 ? \"))\nb = int(input(\"Note 2 ? \"))\nprint(a + b / 2)\n"
+   }
+  ]
+ },
+ "pro-09-e2": {
+  "titre": "Le programme évolue",
+  "module": "pro-09",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Couloir de 5 cases libres",
+     "Un mur juste devant lui",
+     "Couloir de 1 case libre"
+    ],
+    "droite": [
+     "Il avance de 5 cases",
+     "Il ne bouge pas",
+     "Il avance de 1 case"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Toutes les cases du couloir doivent être vertes.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Toutes les cases du couloir doivent être vertes.",
+      "dessin": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est",
+        "modele": [
+         "........",
+         ".vvvvvv.",
+         "........"
+        ]
+       }
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle while.",
+      "contient": "while",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 2,
+    "depart": "while not mur_devant():\n    avancer()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est",
+      "modele": [
+       "......",
+       ".vvvv.",
+       "......"
+      ]
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est",
+       "modele": [
+        "......",
+        ".vvvv.",
+        "......"
+       ]
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".vvvvvv.",
+        "........"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit toujours ramasser les 3 cristaux.",
+      "cristaux": "tous",
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Remplace la répétition par une boucle for.",
+      "contient": "for",
+      "min": 1
+     },
+     {
+      "type": "commentaires",
+      "message": "Ajoute un commentaire qui explique le motif.",
+      "min": 1
+     },
+     {
+      "type": "structure",
+      "message": "« ramasser » ne doit plus être écrit qu'une seule fois.",
+      "contient": "appel:ramasser",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 3,
+    "depart": "avancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D..*#",
+       "#.##.#",
+       "#.##.#",
+       "#*..*#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Corriger une seule chose",
+     "Lancer le test et comparer",
+     "Relancer tous les tests",
+     "Écrire le résultat attendu",
+     "Chercher la ligne coupable en pas à pas"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Si on tape 2, Bipo avance de 2 cases.",
+      "pos": [
+       3,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "2"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Si on tape 50, Bipo s'arrête devant le mur.",
+      "pos": [
+       5,
+       1
+      ],
+      "scenario": {
+       "entrees": [
+        "50"
+       ]
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "n = int(input(\"Combien de cases ? \"))\navancer(n)\n",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    }
+   }
+  ]
+ },
+ "pro-10-e1": {
+  "titre": "Les trois labyrinthes d'or",
+  "module": "pro-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Bipo doit finir sur la case d'arrivée.",
+      "arrivee": true
+     }
+    ],
+    "points": 1,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#####.#",
+       "#..A#.#",
+       "#.###.#",
+       "#.....#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "medailles": {
+     "or": 4,
+     "argent": 8
+    },
+    "mesure": "lignes"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Couloir A : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+      "cristaux": "tous",
+      "arrivee": true
+     },
+     {
+      "type": "labo",
+      "message": "Couloir B : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+      "cristaux": "tous",
+      "arrivee": true,
+      "scenario": {
+       "labo": {
+        "carte": [
+         "#########",
+         "#D*****A#",
+         "#########"
+        ],
+        "cap": "est"
+       }
+      }
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "#D***A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "#######",
+        "#D***A#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "#########",
+        "#D*****A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    ],
+    "medailles": {
+     "or": 4,
+     "argent": 6
+    },
+    "mesure": "lignes"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Les quatre branches doivent être jaunes, pas le centre.",
+      "dessin": true
+     },
+     {
+      "type": "labo",
+      "message": "Bipo doit finir au centre.",
+      "pos": [
+       3,
+       3
+      ]
+     }
+    ],
+    "points": 2,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "#######",
+       "###.###",
+       "###.###",
+       "#..D..#",
+       "###.###",
+       "###.###",
+       "#######"
+      ],
+      "cap": "nord",
+      "modele": [
+       ".......",
+       "...j...",
+       "...j...",
+       ".jj.jj.",
+       "...j...",
+       "...j...",
+       "......."
+      ]
+     }
+    },
+    "medailles": {
+     "or": 6,
+     "argent": 9
+    },
+    "mesure": "lignes"
+   }
+  ]
+ },
+ "pro-10-e2": {
+  "titre": "Bipo en liberté",
+  "module": "pro-10",
+  "taches": [
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "structure",
+      "message": "Utilise au moins une boucle for.",
+      "contient": "for",
+      "min": 1
+     },
+     {
+      "type": "commentaires",
+      "message": "Explique ton dessin avec au moins 2 commentaires.",
+      "min": 2
+     },
+     {
+      "type": "labo",
+      "message": "Ton programme doit peindre au moins 8 cases de 3 couleurs différentes, sans se cogner.",
+      "peintes": 8,
+      "couleurs": 3
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "#......#",
+       "#......#",
+       "#......#",
+       "#......#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "sons",
+      "message": "Il faut jouer au moins 8 notes.",
+      "min": 8
+     },
+     {
+      "type": "sons",
+      "message": "Il faut au moins 4 notes différentes.",
+      "differentes": 4
+     },
+     {
+      "type": "structure",
+      "message": "Le refrain se répète : utilise une boucle for.",
+      "contient": "for",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    }
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "robot",
+    "verifs": [
+     {
+      "type": "labo",
+      "message": "Dans le couloir A, avec Sam, Bipo doit dire « Bienvenue Sam », puis 3.",
+      "dit": [
+       "Bienvenue Sam",
+       "3"
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "######",
+         "#D...#",
+         "######"
+        ],
+        "cap": "est"
+       },
+       "entrees": [
+        "Sam"
+       ]
+      }
+     },
+     {
+      "type": "labo",
+      "message": "Dans le couloir B, avec Zoé, Bipo doit dire « Bienvenue Zoé », puis 5.",
+      "dit": [
+       "Bienvenue Zoé",
+       "5"
+      ],
+      "scenario": {
+       "labo": {
+        "carte": [
+         "########",
+         "#D.....#",
+         "########"
+        ],
+        "cap": "est"
+       },
+       "entrees": [
+        "Zoé"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Le couloir n'a pas toujours la même longueur.",
+      "contient": "while",
+      "min": 1
+     }
+    ],
+    "points": 3,
+    "depart": "",
+    "monde": {
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    "mondes": [
+     {
+      "nom": "Couloir A",
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     },
+     {
+      "nom": "Couloir B",
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    ]
+   }
+  ]
+ },
  "uni-01-e1": {
   "titre": "Choisir sa piste",
   "module": "uni-01",
@@ -58964,3319 +63198,6 @@ var THEORIE_ENTRAINEMENTS = {
     "points": 5
    }
   ]
- },
- "prj-01-e1": {
-  "titre": "Dans quelle phase sommes-nous ?",
-  "module": "prj-01",
-  "taches": [
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Refaire l'exercice 4 pour s'entraîner",
-     "Créer un site pour le club de robotique avant le tournoi de mai",
-     "Relever ses messages tous les matins",
-     "Mettre à jour l'antivirus chaque semaine"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "1. Préparer",
-     "2. Développer",
-     "3. Clôturer"
-    ],
-    "elements": [
-     "Écrire le cahier des charges",
-     "Programmer le formulaire d'inscription",
-     "Présenter le site au club",
-     "Répartir les tâches",
-     "Noter l'état d'avancement",
-     "Discuter de ce qui a fonctionné",
-     "Tester le menu dès qu'il est prêt",
-     "Demander au club ce dont il a besoin"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     0,
-     1,
-     2,
-     1,
-     0
-    ],
-    "points": 4
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Réaliser et tester les pages",
-     "Comprendre le besoin du club",
-     "Faire le bilan",
-     "Établir le planning",
-     "Contrôler le site avec le cahier des charges",
-     "Écrire le cahier des charges"
-    ],
-    "ordre": [
-     1,
-     5,
-     3,
-     0,
-     4,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "À choisir les membres de l'équipe",
-     "À rien, il est terminé depuis longtemps",
-     "À vérifier que le produit fait ce qui était prévu",
-     "À noter les absences"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   },
-   {
-    "id": "q3",
-    "type": "qcm",
-    "choix": [
-     "La programmer sans rien dire",
-     "Recommencer tout le projet",
-     "Supprimer le planning",
-     "En discuter ensemble, vérifier les délais, puis noter la décision dans le cahier des charges"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-01-e2": {
-  "titre": "Reconnaître les composantes",
-  "module": "prj-01",
-  "taches": [
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Contexte",
-     "Objectif final",
-     "Public cible",
-     "Délais",
-     "Limites",
-     "Ressources humaines"
-    ],
-    "droite": [
-     "Pourquoi ce projet ?",
-     "Quel produit sera livré ?",
-     "Pour qui ?",
-     "Pour quand ?",
-     "Que ne fera-t-on pas ?",
-     "Qui travaille, avec quels atouts ?"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "points": 3
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Objectifs",
-     "Cadre",
-     "Ressources"
-    ],
-    "elements": [
-     "Objectif final",
-     "Public cible",
-     "Ressources documentaires",
-     "Délais",
-     "Objectifs opérationnels",
-     "Ressources matérielles",
-     "Limites",
-     "Ressources humaines"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     1,
-     0,
-     2,
-     1,
-     2
-    ],
-    "points": 4
-   },
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "le site du club de robotique",
-    "rubriques": [
-     {
-      "id": "contexte",
-      "nom": "Contexte",
-      "icone": "🌍",
-      "aide": "pourquoi ce projet ?"
-     },
-     {
-      "id": "final",
-      "nom": "Objectif final",
-      "icone": "🎯",
-      "aide": "le produit terminé"
-     },
-     {
-      "id": "public",
-      "nom": "Public cible",
-      "icone": "👥",
-      "aide": "pour qui ?"
-     },
-     {
-      "id": "delais",
-      "nom": "Délais",
-      "icone": "⏳",
-      "aide": "pour quand ?"
-     },
-     {
-      "id": "humaines",
-      "nom": "Ressources humaines",
-      "icone": "🧑‍🚀",
-      "aide": "qui, avec quels atouts ?"
-     },
-     {
-      "id": "materielles",
-      "nom": "Ressources matérielles",
-      "icone": "🖥️",
-      "aide": "matériel et logiciels"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "Le club reçoit chaque semaine les mêmes questions sur les horaires"
-     },
-     {
-      "id": "f2",
-      "texte": "Un site de cinq pages avec horaires, photos et inscription"
-     },
-     {
-      "id": "f3",
-      "texte": "Les élèves de 1re et 2e année et leurs parents"
-     },
-     {
-      "id": "f4",
-      "texte": "En ligne avant le tournoi du 12 mai"
-     },
-     {
-      "id": "f5",
-      "texte": "Inès dessine, Noé programme, Zoé rédige"
-     },
-     {
-      "id": "f6",
-      "texte": "Deux ordinateurs de la salle 204 et un appareil photo"
-     },
-     {
-      "id": "f7",
-      "texte": "Il faudra que ce soit bien"
-     }
-    ],
-    "solution": {
-     "f1": "contexte",
-     "f2": "final",
-     "f3": "public",
-     "f4": "delais",
-     "f5": "humaines",
-     "f6": "materielles",
-     "f7": ""
-    },
-    "points": 4
-   }
-  ]
- },
- "prj-01-e3": {
-  "titre": "Ton premier chantier",
-  "module": "prj-01",
-  "taches": [
-   {
-    "id": "g1",
-    "type": "chantier",
-    "nomProjet": "la page d'accueil du club",
-    "membres": [
-     {
-      "id": "ines",
-      "nom": "Inès",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme",
-       "rédaction"
-      ]
-     },
-     {
-      "id": "noe",
-      "nom": "Noé",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "t",
-      "nom": "Rédiger les textes",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "l",
-      "nom": "Dessiner le logo",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "p",
-      "nom": "Programmer la page",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "t"
-      ]
-     }
-    ],
-    "seances": 9,
-    "evenements": [],
-    "points": 5,
-    "medailles": {
-     "or": 5,
-     "argent": 6
-    },
-    "solution": {
-     "tours": [
-      {
-       "ines": "t",
-       "noe": "l"
-      },
-      {
-       "ines": "l",
-       "noe": "t"
-      },
-      {
-       "ines": "l",
-       "noe": "p"
-      },
-      {
-       "ines": "p",
-       "noe": "p"
-      },
-      {
-       "ines": "p"
-      }
-     ]
-    }
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Un regard neuf voit des défauts que l'auteur ne remarque plus",
-     "Pour que l'auteur puisse partir plus tôt",
-     "Parce que l'auteur n'a pas le droit d'ouvrir son fichier",
-     "Pour faire durer le projet"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Elle ne sera jamais terminée",
-     "Elle prend plus de temps",
-     "Elle n'a pas besoin de test",
-     "Elle disparaît du cahier des charges"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-02-e1": {
-  "titre": "Pourquoi ? Quoi ?",
-  "module": "prj-02",
-  "taches": [
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Nous allons programmer une application en C#.",
-     "Le projet sera noté sur 20.",
-     "L'application affichera l'étagère d'un livre.",
-     "Chaque semaine, une dizaine d'élèves ne trouvent pas un livre pourtant présent ; la bibliothécaire passe deux heures à chercher à leur place."
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Une application qui permet aux élèves de savoir sur quelle étagère se trouve un livre",
-     "Travailler sérieusement pendant dix séances",
-     "Utiliser un tableau à deux dimensions",
-     "Rendre la bibliothèque meilleure"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Contexte",
-     "Objectif final",
-     "Choix technique"
-    ],
-    "elements": [
-     "La bibliothécaire perd deux heures par semaine",
-     "Une application de recherche de livres pour les élèves",
-     "Stocker les titres dans un tableau",
-     "Les étagères ont été réorganisées en septembre",
-     "Écrire une méthode Chercher()"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     0,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "q3",
-    "type": "qcm",
-    "choix": [
-     "C'est trop facile",
-     "Ce n'est pas un produit que quelqu'un pourra utiliser",
-     "C'est interdit par le règlement",
-     "C'est une ressource matérielle"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-02-e2": {
-  "titre": "La chasse aux objectifs flous",
-  "module": "prj-02",
-  "taches": [
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "la borne de la cantine",
-    "rubriques": [
-     {
-      "id": "operationnels",
-      "nom": "Objectifs opérationnels",
-      "icone": "🪜",
-      "aide": "les étapes vérifiables"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "Le total affiché est égal à la somme des prix"
-     },
-     {
-      "id": "f2",
-      "texte": "La borne est agréable"
-     },
-     {
-      "id": "f3",
-      "texte": "Une commande vide est refusée avec un message"
-     },
-     {
-      "id": "f4",
-      "texte": "L'élève commande en moins de deux minutes"
-     },
-     {
-      "id": "f5",
-      "texte": "Le programme est bien écrit"
-     },
-     {
-      "id": "f6",
-      "texte": "Chaque commande reçoit un numéro de ticket différent"
-     },
-     {
-      "id": "f7",
-      "texte": "Tout le monde sera content"
-     }
-    ],
-    "solution": {
-     "f1": "operationnels",
-     "f2": "",
-     "f3": "operationnels",
-     "f4": "operationnels",
-     "f5": "",
-     "f6": "operationnels",
-     "f7": ""
-    },
-    "points": 4
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "« Le site est lisible »",
-     "« Le menu fonctionne »",
-     "« Le quiz est assez long »",
-     "« Le chargement est rapide »"
-    ],
-    "droite": [
-     "Le texte a une taille d'au moins 16 pixels sur toutes les pages",
-     "Chaque lien du menu ouvre la page qui porte son nom",
-     "Le quiz contient 30 questions",
-     "La page s'affiche en moins de 3 secondes"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 4
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Il est trop facile",
-     "Il ne parle pas du public",
-     "Il mélange plusieurs résultats : il faut en faire trois objectifs",
-     "Il n'a aucun défaut"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Le meilleur score reste affiché après une partie",
-     "Le code est moderne",
-     "Le joueur perd une vie quand le surveillant le touche",
-     "Le personnage est sympathique"
-    ],
-    "bonnes": [
-     0,
-     2
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-02-e3": {
-  "titre": "Du but aux étapes",
-  "module": "prj-02",
-  "taches": [
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "Quiz des sciences",
-    "rubriques": [
-     {
-      "id": "contexte",
-      "nom": "Contexte",
-      "icone": "🌍",
-      "aide": "pourquoi ce projet ?"
-     },
-     {
-      "id": "final",
-      "nom": "Objectif final",
-      "icone": "🎯",
-      "aide": "le produit terminé"
-     },
-     {
-      "id": "operationnels",
-      "nom": "Objectifs opérationnels",
-      "icone": "🪜",
-      "aide": "les étapes vérifiables"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "Un quiz qui aide les élèves de 2e à réviser les sciences"
-     },
-     {
-      "id": "f2",
-      "texte": "Le score s'affiche après chaque réponse"
-     },
-     {
-      "id": "f3",
-      "texte": "Deux élèves sur trois disent réviser sans savoir s'ils ont compris"
-     },
-     {
-      "id": "f4",
-      "texte": "Une mauvaise réponse affiche la correction"
-     },
-     {
-      "id": "f5",
-      "texte": "Les professeurs de sciences demandent un outil utilisable à la maison"
-     },
-     {
-      "id": "f6",
-      "texte": "Les 30 questions sont tirées dans un ordre différent à chaque partie"
-     },
-     {
-      "id": "f7",
-      "texte": "On aimerait avoir une bonne note"
-     }
-    ],
-    "solution": {
-     "f1": "final",
-     "f2": "operationnels",
-     "f3": "contexte",
-     "f4": "operationnels",
-     "f5": "contexte",
-     "f6": "operationnels",
-     "f7": ""
-    },
-    "points": 4
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Le logo de l'équipe est en couleurs",
-     "L'application démarre avec une musique",
-     "Le nom des programmeurs apparaît à la fin",
-     "La recherche d'un titre présent affiche son étagère"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "La recherche ignore les majuscules et les minuscules",
-     "Les élèves perdent du temps à chercher leurs livres",
-     "Vérifier que « astérix » et « ASTÉRIX » donnent la même étagère",
-     "Une application qui indique l'étagère d'un livre"
-    ],
-    "ordre": [
-     1,
-     3,
-     0,
-     2
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-03-e1": {
-  "titre": "Poser le cadre",
-  "module": "prj-03",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Public cible",
-     "Limites",
-     "Délais"
-    ],
-    "elements": [
-     "Les élèves de 1re année",
-     "Pas de version en anglais",
-     "Prêt pour le 27 mars",
-     "Les parents, souvent sur téléphone",
-     "Budget de 0 €",
-     "Huit séances et deux de marge"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     0,
-     1,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Enfants qui apprennent à lire",
-     "Personnes qui voient mal",
-     "Professeurs pressés",
-     "Joueurs débutants"
-    ],
-    "droite": [
-     "Consignes dites à voix haute et grandes images",
-     "Fort contraste et textes agrandissables",
-     "Le résultat utile dès le premier écran",
-     "Un niveau d'essai sans surveillant"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 4
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 10,
-    "tolerance": 0,
-    "points": 1,
-    "unite": "séances"
-   },
-   {
-    "id": "n2",
-    "type": "nombre",
-    "attendu": 8,
-    "tolerance": 0,
-    "points": 1,
-    "unite": "séances"
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "D'accord, on supprime les tests pour gagner du temps",
-     "D'accord, sans changer le planning",
-     "C'est hors des limites fixées : on note l'idée pour une prochaine version",
-     "On arrête le projet"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-03-e2": {
-  "titre": "Ai-je le droit ?",
-  "module": "prj-03",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Oui, tel quel",
-     "Oui, en citant l'auteur",
-     "Non, sans autorisation"
-    ],
-    "elements": [
-     "Un dessin que tu as fait",
-     "Une image CC BY",
-     "La musique d'un film récent",
-     "Un tableau peint en 1650",
-     "Une icône CC BY-SA",
-     "La photo d'un magazine"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     0,
-     1,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "BY",
-     "NC",
-     "ND",
-     "SA"
-    ],
-    "droite": [
-     "Citer l'auteur",
-     "Pas d'utilisation commerciale",
-     "Pas de modification",
-     "Partager sous la même licence"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 2
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Oui, si tu cites l'auteur",
-     "Oui, si le jeu est gratuit",
-     "Oui, sans condition",
-     "Non : ND interdit de diffuser une version modifiée"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "« Couloir », M. Dubois, licence CC BY 4.0, avec l'adresse de la page",
-     "Image trouvée sur Internet",
-     "Merci au moteur de recherche",
-     "Photo : couloir.png"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "q3",
-    "type": "qcm",
-    "choix": [
-     "Rien, puisque tu as pris la photo",
-     "Son accord, et celui de ses parents s'il est trop jeune",
-     "Changer la couleur de ses cheveux",
-     "Attendre la fin du projet"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   },
-   {
-    "id": "q4",
-    "type": "qcm",
-    "choix": [
-     "Poser sa boisson loin du clavier",
-     "Faire une pause pour les yeux toutes les 20 minutes",
-     "Copier le projet à un second endroit après chaque séance",
-     "Garder une seule version nommée « final »"
-    ],
-    "bonnes": [
-     0,
-     1,
-     2
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-03-e3": {
-  "titre": "Faire l'inventaire",
-  "module": "prj-03",
-  "taches": [
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "Panique à la cantine",
-    "rubriques": [
-     {
-      "id": "public",
-      "nom": "Public cible",
-      "icone": "👥",
-      "aide": "pour qui ?"
-     },
-     {
-      "id": "limites",
-      "nom": "Limites",
-      "icone": "🚧",
-      "aide": "ce qu'on ne fera pas"
-     },
-     {
-      "id": "delais",
-      "nom": "Délais",
-      "icone": "⏳",
-      "aide": "pour quand ?"
-     },
-     {
-      "id": "documentaires",
-      "nom": "Ressources documentaires",
-      "icone": "📚",
-      "aide": "cours, aides, médias"
-     },
-     {
-      "id": "humaines",
-      "nom": "Ressources humaines",
-      "icone": "🧑‍🚀",
-      "aide": "qui, avec quels atouts ?"
-     },
-     {
-      "id": "materielles",
-      "nom": "Ressources matérielles",
-      "icone": "🖥️",
-      "aide": "matériel et logiciels"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "Enfants de 10 à 12 ans en visite"
-     },
-     {
-      "id": "f2",
-      "texte": "Pas de mode à deux joueurs"
-     },
-     {
-      "id": "f3",
-      "texte": "Dix séances jusqu'aux portes ouvertes"
-     },
-     {
-      "id": "f4",
-      "texte": "Sami programme, Jade dessine, Tom compose les sons"
-     },
-     {
-      "id": "f5",
-      "texte": "Documentation du moteur de jeu et cours de C#"
-     },
-     {
-      "id": "f6",
-      "texte": "Trois ordinateurs avec le moteur de jeu installé"
-     },
-     {
-      "id": "f7",
-      "texte": "La chanson d'un groupe connu, sans autorisation"
-     },
-     {
-      "id": "f8",
-      "texte": "Un micro prêté par l'école"
-     },
-     {
-      "id": "f9",
-      "texte": "Sons de couverts sous licence libre"
-     },
-     {
-      "id": "f10",
-      "texte": "N'importe qui"
-     }
-    ],
-    "solution": {
-     "f1": "public",
-     "f2": "limites",
-     "f3": "delais",
-     "f4": "humaines",
-     "f5": "documentaires",
-     "f6": "materielles",
-     "f7": "",
-     "f8": "materielles",
-     "f9": "documentaires",
-     "f10": ""
-    },
-    "points": 5
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Le jour de la présentation",
-     "Quand la première tâche est terminée",
-     "Pendant la préparation, avant de planifier les tâches",
-     "Ce n'est pas nécessaire"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-04-e1": {
-  "titre": "Le canevas complet",
-  "module": "prj-04",
-  "taches": [
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "la borne de la cantine",
-    "rubriques": [
-     {
-      "id": "contexte",
-      "nom": "Contexte",
-      "icone": "🌍",
-      "aide": "pourquoi ce projet ?"
-     },
-     {
-      "id": "final",
-      "nom": "Objectif final",
-      "icone": "🎯",
-      "aide": "le produit terminé"
-     },
-     {
-      "id": "operationnels",
-      "nom": "Objectifs opérationnels",
-      "icone": "🪜",
-      "aide": "les étapes vérifiables"
-     },
-     {
-      "id": "public",
-      "nom": "Public cible",
-      "icone": "👥",
-      "aide": "pour qui ?"
-     },
-     {
-      "id": "limites",
-      "nom": "Limites",
-      "icone": "🚧",
-      "aide": "ce qu'on ne fera pas"
-     },
-     {
-      "id": "delais",
-      "nom": "Délais",
-      "icone": "⏳",
-      "aide": "pour quand ?"
-     },
-     {
-      "id": "documentaires",
-      "nom": "Ressources documentaires",
-      "icone": "📚",
-      "aide": "cours, aides, médias"
-     },
-     {
-      "id": "humaines",
-      "nom": "Ressources humaines",
-      "icone": "🧑‍🚀",
-      "aide": "qui, avec quels atouts ?"
-     },
-     {
-      "id": "materielles",
-      "nom": "Ressources matérielles",
-      "icone": "🖥️",
-      "aide": "matériel et logiciels"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "La file dure vingt minutes chaque midi"
-     },
-     {
-      "id": "f2",
-      "texte": "Une borne qui permet de commander un repas et de recevoir un ticket"
-     },
-     {
-      "id": "f3",
-      "texte": "Une commande vide est refusée"
-     },
-     {
-      "id": "f4",
-      "texte": "Le total tient compte de la remise de 10 % dès 10 €"
-     },
-     {
-      "id": "f5",
-      "texte": "Les élèves et le personnel de l'école"
-     },
-     {
-      "id": "f6",
-      "texte": "Pas de paiement en ligne"
-     },
-     {
-      "id": "f7",
-      "texte": "Fonctionnelle avant les congés d'hiver"
-     },
-     {
-      "id": "f8",
-      "texte": "Liste des plats et des prix fournie par la cantine"
-     },
-     {
-      "id": "f9",
-      "texte": "Zoé programme, Noé teste, le cuisinier répond aux questions"
-     },
-     {
-      "id": "f10",
-      "texte": "Un écran tactile prêté par l'école"
-     },
-     {
-      "id": "f11",
-      "texte": "Une borne vraiment géniale"
-     },
-     {
-      "id": "f12",
-      "texte": "Le logo d'une chaîne de restaurants, copié sans demander"
-     }
-    ],
-    "solution": {
-     "f1": "contexte",
-     "f2": "final",
-     "f3": "operationnels",
-     "f4": "operationnels",
-     "f5": "public",
-     "f6": "limites",
-     "f7": "delais",
-     "f8": "documentaires",
-     "f9": "humaines",
-     "f10": "materielles",
-     "f11": "",
-     "f12": ""
-    },
-    "points": 8
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Elle cherche l'information qui manque avant de commencer",
-     "Elle supprime la rubrique",
-     "Elle écrit « rien » et passe à la suite",
-     "Elle attend la clôture"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-04-e2": {
-  "titre": "L'inspecteur des cahiers",
-  "module": "prj-04",
-  "taches": [
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Public : enfants de 6 ans. Objectif : lire dix pages de règles.",
-     "Délai : trois séances. Objectif : huit niveaux.",
-     "Limite : ordinateurs seulement. Public : parents sur téléphone.",
-     "Objectif : une bande-son. Ressources humaines : personne ne sait en faire."
-    ],
-    "droite": [
-     "Expliquer les règles par une courte animation",
-     "Se limiter à un niveau réussi",
-     "Rendre les pages lisibles sur petit écran",
-     "Utiliser des musiques sous licence libre"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 4
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Le mot « adolescents » est interdit",
-     "« Agréable » ne se vérifie pas : il faut décrire un essai",
-     "Il manque une photo",
-     "Tout est parfait"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "À corriger avant de commencer",
-     "Sans gravité"
-    ],
-    "elements": [
-     "Aucun délai n'est indiqué",
-     "Le titre est écrit en bleu",
-     "Deux objectifs se contredisent",
-     "Personne n'est inscrit en ressources humaines",
-     "Les rubriques sont écrites à la main"
-    ],
-    "solution": [
-     0,
-     1,
-     0,
-     0,
-     1
-    ],
-    "points": 3
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Tous les membres de l'équipe",
-     "La personne qui demande le projet",
-     "Les concurrents",
-     "Les futurs employeurs"
-    ],
-    "bonnes": [
-     0,
-     1
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-04-e3": {
-  "titre": "Prépare ton propre projet",
-  "module": "prj-04",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Convient",
-     "À revoir"
-    ],
-    "elements": [
-     "Un jeu dans l'école, avec un niveau et un score",
-     "Un système d'exploitation complet",
-     "Un site Web pour le club photo",
-     "Un exposé oral sur les volcans, sans rien réaliser",
-     "Une application qui gère les prêts de la bibliothèque",
-     "Un robot humanoïde qui marche et parle"
-    ],
-    "solution": [
-     0,
-     1,
-     0,
-     1,
-     0,
-     1
-    ],
-    "points": 3
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Relire pour chercher les contradictions",
-     "Écarter ce qui est vague, interdit ou hors sujet",
-     "Faire accepter le cahier",
-     "Lister toutes les idées",
-     "Compléter les rubriques vides",
-     "Ranger le reste dans les rubriques"
-    ],
-    "ordre": [
-     3,
-     1,
-     5,
-     4,
-     0,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Prendre la plus compliquée",
-     "Faire les deux à moitié",
-     "Comparer le besoin, la durée et les ressources de chacune",
-     "Laisser décider la personne qui parle le plus fort"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Dans l'album",
-     "Dans le sommatif",
-     "Dans la boutique",
-     "Dans « Mon projet d'équipe »"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-05-e1": {
-  "titre": "Qui fait quoi ?",
-  "module": "prj-05",
-  "taches": [
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Faire le jeu",
-     "Le jeu",
-     "Programmer l'ouverture de la porte avec trois clés",
-     "Que tout fonctionne"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Objectif opérationnel",
-     "Tâche"
-    ],
-    "elements": [
-     "Le score augmente de 10 points par clé",
-     "Programmer le calcul du score",
-     "Une partie dure moins de cinq minutes",
-     "Dessiner le décor de la cantine",
-     "Rédiger les règles du jeu"
-    ],
-    "solution": [
-     0,
-     1,
-     0,
-     1,
-     1
-    ],
-    "points": 3
-   },
-   {
-    "id": "p1",
-    "type": "espace",
-    "points": 4,
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "programmation",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "plan",
-      "nom": "Dessiner le plan de la cantine",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "perso",
-      "nom": "Programmer le déplacement",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "cles",
-      "nom": "Programmer les clés et la porte",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "perso"
-      ]
-     },
-     {
-      "id": "sons",
-      "nom": "Enregistrer les sons",
-      "duree": 1,
-      "atout": "son"
-     },
-     {
-      "id": "regles",
-      "nom": "Écrire les règles du jeu",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "decor",
-      "nom": "Dessiner le décor",
-      "duree": 2,
-      "atout": "graphisme",
-      "apres": [
-       "plan"
-      ]
-     }
-    ],
-    "seances": 6,
-    "verifs": [
-     {
-      "type": "attribuees",
-      "message": "Chaque tâche doit avoir un responsable."
-     },
-     {
-      "type": "atouts",
-      "message": "Un responsable n'a pas l'atout utile à sa tâche."
-     },
-     {
-      "type": "equilibre",
-      "message": "La charge est mal répartie : plus d'une séance d'écart.",
-      "ecart": 1
-     },
-     {
-      "type": "testeurs",
-      "message": "Chaque tâche doit être testée par quelqu'un d'autre que son responsable."
-     }
-    ],
-    "solution": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "jade",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "cles": {
-       "qui": "sami",
-       "testeur": "tom",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "tom",
-       "seance": null,
-       "etat": "afaire",
-       "rappel": null
-      }
-     },
-     "journal": []
-    },
-    "vues": [
-     "tableau"
-    ],
-    "champs": [
-     "qui",
-     "testeur"
-    ],
-    "nomProjet": "Panique à la cantine"
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "Elle la garde telle quelle",
-     "Elle la supprime",
-     "Elle la confie à trois responsables",
-     "Elle la découpe en plusieurs tâches plus courtes"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-05-e2": {
-  "titre": "Le planning sans collision",
-  "module": "prj-05",
-  "taches": [
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 4,
-    "tolerance": 0,
-    "points": 1
-   },
-   {
-    "id": "p1",
-    "type": "espace",
-    "points": 5,
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "programmation",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "plan",
-      "nom": "Dessiner le plan de la cantine",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "perso",
-      "nom": "Programmer le déplacement",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "cles",
-      "nom": "Programmer les clés et la porte",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "perso"
-      ]
-     },
-     {
-      "id": "sons",
-      "nom": "Enregistrer les sons",
-      "duree": 1,
-      "atout": "son"
-     },
-     {
-      "id": "regles",
-      "nom": "Écrire les règles du jeu",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "decor",
-      "nom": "Dessiner le décor",
-      "duree": 2,
-      "atout": "graphisme",
-      "apres": [
-       "plan"
-      ]
-     }
-    ],
-    "seances": 6,
-    "verifs": [
-     {
-      "type": "planifie",
-      "message": "Chaque tâche doit avoir une séance de départ."
-     },
-     {
-      "type": "ordre",
-      "message": "Une tâche commence avant la fin de celle qu'elle attend."
-     },
-     {
-      "type": "sansChevauchement",
-      "message": "Quelqu'un mène deux tâches pendant la même séance."
-     },
-     {
-      "type": "delai",
-      "message": "Le travail doit être fini à la séance 5.",
-      "max": 5
-     }
-    ],
-    "solution": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "",
-       "seance": 1,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "",
-       "seance": 2,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "cles": {
-       "qui": "tom",
-       "testeur": "",
-       "seance": 4,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "",
-       "seance": 1,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "",
-       "seance": 2,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "",
-       "seance": 2,
-       "etat": "afaire",
-       "rappel": null
-      }
-     },
-     "journal": []
-    },
-    "depart": {
-     "taches": {
-      "plan": {
-       "qui": "jade"
-      },
-      "perso": {
-       "qui": "sami"
-      },
-      "cles": {
-       "qui": "tom"
-      },
-      "sons": {
-       "qui": "tom"
-      },
-      "regles": {
-       "qui": "tom"
-      },
-      "decor": {
-       "qui": "jade"
-      }
-     },
-     "journal": []
-    },
-    "vues": [
-     "gantt"
-    ],
-    "champs": [
-     "seance"
-    ],
-    "jalons": [
-     {
-      "seance": 3,
-      "nom": "plan et déplacement prêts"
-     },
-     {
-      "seance": 6,
-      "nom": "jeu complet"
-     }
-    ],
-    "nomProjet": "Panique à la cantine"
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Les clés et la porte sont retardées aussi",
-     "Aucune",
-     "Les sons sont retardés",
-     "Le plan doit être refait"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "À la dernière séance",
-     "Au début, pour avoir le temps de réagir",
-     "Après la présentation",
-     "Nulle part"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-05-e3": {
-  "titre": "Chantier : la course aux portes ouvertes",
-  "module": "prj-05",
-  "taches": [
-   {
-    "id": "g1",
-    "type": "chantier",
-    "nomProjet": "Panique à la cantine",
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "programmation",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "plan",
-      "nom": "Dessiner le plan",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "perso",
-      "nom": "Programmer le déplacement",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "cles",
-      "nom": "Programmer les clés",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "perso"
-      ]
-     },
-     {
-      "id": "sons",
-      "nom": "Enregistrer les sons",
-      "duree": 1,
-      "atout": "son"
-     },
-     {
-      "id": "decor",
-      "nom": "Dessiner le décor",
-      "duree": 2,
-      "atout": "graphisme",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "regles",
-      "nom": "Écrire les règles",
-      "duree": 1,
-      "atout": "rédaction"
-     }
-    ],
-    "seances": 10,
-    "evenements": [
-     {
-      "seance": 4,
-      "type": "absent",
-      "qui": "jade",
-      "texte": "Jade est malade : elle sera absente à cette séance."
-     }
-    ],
-    "points": 6,
-    "medailles": {
-     "or": 6,
-     "argent": 7
-    },
-    "solution": {
-     "tours": [
-      {
-       "sami": "plan",
-       "jade": "plan",
-       "tom": "sons"
-      },
-      {
-       "sami": "sons",
-       "jade": "plan",
-       "tom": "regles"
-      },
-      {
-       "sami": "perso",
-       "jade": "decor",
-       "tom": "perso"
-      },
-      {
-       "sami": "regles",
-       "tom": "perso"
-      },
-      {
-       "sami": "cles",
-       "jade": "decor",
-       "tom": "cles"
-      },
-      {
-       "sami": "decor",
-       "jade": "cles",
-       "tom": "cles"
-      }
-     ]
-    }
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Attendre son retour sans rien faire",
-     "Supprimer ses tâches",
-     "Réorganiser les tâches de la séance et noter la décision",
-     "Lui reprocher le retard"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-06-e1": {
-  "titre": "Le tableau dit la vérité",
-  "module": "prj-06",
-  "taches": [
-   {
-    "id": "p1",
-    "type": "espace",
-    "points": 4,
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "programmation",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "plan",
-      "nom": "Dessiner le plan de la cantine",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "perso",
-      "nom": "Programmer le déplacement",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "cles",
-      "nom": "Programmer les clés et la porte",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "perso"
-      ]
-     },
-     {
-      "id": "sons",
-      "nom": "Enregistrer les sons",
-      "duree": 1,
-      "atout": "son"
-     },
-     {
-      "id": "regles",
-      "nom": "Écrire les règles du jeu",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "decor",
-      "nom": "Dessiner le décor",
-      "duree": 2,
-      "atout": "graphisme",
-      "apres": [
-       "plan"
-      ]
-     }
-    ],
-    "seances": 6,
-    "verifs": [
-     {
-      "type": "etat",
-      "message": "Le plan a été testé et validé.",
-      "tache": "plan",
-      "etat": "fait"
-     },
-     {
-      "type": "etat",
-      "message": "Le déplacement est fini mais pas encore validé.",
-      "tache": "perso",
-      "etat": "entest"
-     },
-     {
-      "type": "etat",
-      "message": "Les sons ont été validés.",
-      "tache": "sons",
-      "etat": "fait"
-     },
-     {
-      "type": "etat",
-      "message": "Le décor est en train d'être dessiné.",
-      "tache": "decor",
-      "etat": "encours"
-     },
-     {
-      "type": "etat",
-      "message": "Personne n'a commencé les clés.",
-      "tache": "cles",
-      "etat": "afaire",
-      "garde": true
-     },
-     {
-      "type": "etat",
-      "message": "Personne n'a commencé les règles.",
-      "tache": "regles",
-      "etat": "afaire",
-      "garde": true
-     }
-    ],
-    "solution": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 1,
-       "etat": "fait",
-       "rappel": null
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "tom",
-       "seance": 2,
-       "etat": "entest",
-       "rappel": null
-      },
-      "cles": {
-       "qui": "tom",
-       "testeur": "sami",
-       "seance": 4,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 1,
-       "etat": "fait",
-       "rappel": null
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 5,
-       "etat": "afaire",
-       "rappel": null
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 2,
-       "etat": "encours",
-       "rappel": null
-      }
-     },
-     "journal": []
-    },
-    "depart": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 1
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "tom",
-       "seance": 2
-      },
-      "cles": {
-       "qui": "tom",
-       "testeur": "sami",
-       "seance": 4
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 1
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 5
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 2
-      }
-     },
-     "journal": []
-    },
-    "vues": [
-     "tableau"
-    ],
-    "champs": [
-     "etat"
-    ],
-    "nomProjet": "Panique à la cantine"
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 25,
-    "tolerance": 0,
-    "points": 1,
-    "unite": "%"
-   },
-   {
-    "id": "n2",
-    "type": "nombre",
-    "attendu": 65,
-    "tolerance": 0,
-    "points": 1,
-    "unite": "%"
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Elle passe dans « Fait »",
-     "Elle revient dans « En cours », avec une note",
-     "Elle est supprimée",
-     "Elle reste là jusqu'à la fin"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   },
-   {
-    "id": "q2",
-    "type": "qcm",
-    "choix": [
-     "En commencer une cinquième",
-     "Tout mettre dans « Fait »",
-     "En finir une avant d'en commencer une autre",
-     "Changer d'équipe"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-06-e2": {
-  "titre": "Le journal de bord",
-  "module": "prj-06",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Utile",
-     "À préciser"
-    ],
-    "elements": [
-     "« Le score reste à 0 quand on ramasse la 2e clé »",
-     "« Ça ne marche pas »",
-     "« Sons : 4 sur 6 enregistrés »",
-     "« On a bien avancé »",
-     "« Décision : un seul niveau, pour tenir le délai »"
-    ],
-    "solution": [
-     0,
-     1,
-     0,
-     1,
-     0
-    ],
-    "points": 3
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "« Porte dessinée par M. Dubois, licence CC BY »",
-     "« 3 enfants sur 5 n'ont pas compris la règle des clés »",
-     "« Déplacement fini, décor à moitié »",
-     "« Nous gardons un seul niveau »"
-    ],
-    "droite": [
-     "Source utilisée",
-     "Résultat d'un test",
-     "État d'avancement",
-     "Décision de l'équipe"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 4
-   },
-   {
-    "id": "p1",
-    "type": "espace",
-    "points": 4,
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "programmation",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "plan",
-      "nom": "Dessiner le plan de la cantine",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "perso",
-      "nom": "Programmer le déplacement",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "plan"
-      ]
-     },
-     {
-      "id": "cles",
-      "nom": "Programmer les clés et la porte",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "perso"
-      ]
-     },
-     {
-      "id": "sons",
-      "nom": "Enregistrer les sons",
-      "duree": 1,
-      "atout": "son"
-     },
-     {
-      "id": "regles",
-      "nom": "Écrire les règles du jeu",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "decor",
-      "nom": "Dessiner le décor",
-      "duree": 2,
-      "atout": "graphisme",
-      "apres": [
-       "plan"
-      ]
-     }
-    ],
-    "seances": 6,
-    "verifs": [
-     {
-      "type": "rappel",
-      "message": "Il manque le rappel des clés, à la séance 3 au plus tard.",
-      "tache": "cles",
-      "min": 1,
-      "max": 3
-     },
-     {
-      "type": "rappel",
-      "message": "Il manque le rappel des règles à la séance 3.",
-      "tache": "regles",
-      "min": 3,
-      "max": 3
-     },
-     {
-      "type": "note",
-      "message": "Il manque une note « Problème rencontré » sur la tâche B, d'au moins 20 caractères.",
-      "genre": "probleme",
-      "tache": "perso",
-      "longueur": 20
-     },
-     {
-      "type": "note",
-      "message": "Il manque un état d'avancement d'au moins 20 caractères.",
-      "genre": "avancement",
-      "longueur": 20
-     }
-    ],
-    "solution": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 1,
-       "etat": "fait",
-       "rappel": null
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "tom",
-       "seance": 2,
-       "etat": "encours",
-       "rappel": null
-      },
-      "cles": {
-       "qui": "tom",
-       "testeur": "sami",
-       "seance": 4,
-       "etat": "afaire",
-       "rappel": 3
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 1,
-       "etat": "fait",
-       "rappel": null
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 5,
-       "etat": "afaire",
-       "rappel": 3
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 2,
-       "etat": "encours",
-       "rappel": null
-      }
-     },
-     "journal": [
-      {
-       "genre": "probleme",
-       "tache": "perso",
-       "texte": "Le personnage traverse le mur du fond de la cantine."
-      },
-      {
-       "genre": "avancement",
-       "tache": "",
-       "texte": "Plan et sons faits, déplacement en cours, décor à moitié."
-      }
-     ]
-    },
-    "depart": {
-     "taches": {
-      "plan": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 1,
-       "etat": "fait"
-      },
-      "perso": {
-       "qui": "sami",
-       "testeur": "tom",
-       "seance": 2,
-       "etat": "encours"
-      },
-      "cles": {
-       "qui": "tom",
-       "testeur": "sami",
-       "seance": 4
-      },
-      "sons": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 1,
-       "etat": "fait"
-      },
-      "regles": {
-       "qui": "tom",
-       "testeur": "jade",
-       "seance": 5
-      },
-      "decor": {
-       "qui": "jade",
-       "testeur": "sami",
-       "seance": 2,
-       "etat": "encours"
-      }
-     },
-     "journal": []
-    },
-    "vues": [
-     "gantt",
-     "journal"
-    ],
-    "champs": [
-     "rappel"
-    ],
-    "aujourdhui": 3,
-    "nomProjet": "Panique à la cantine"
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Pour remplir le disque",
-     "Pour montrer qu'on a beaucoup travaillé",
-     "Parce que les fichiers récents sont interdits",
-     "Pour revenir en arrière si une modification casse tout"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-06-e3": {
-  "titre": "Chantier : la semaine des imprévus",
-  "module": "prj-06",
-  "taches": [
-   {
-    "id": "g1",
-    "type": "chantier",
-    "nomProjet": "la borne de la cantine",
-    "membres": [
-     {
-      "id": "zoe",
-      "nom": "Zoé",
-      "icone": "👩‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "noe",
-      "nom": "Noé",
-      "icone": "🧑‍🎨",
-      "atouts": [
-       "graphisme",
-       "programmation"
-      ]
-     },
-     {
-      "id": "ines",
-      "nom": "Inès",
-      "icone": "👩‍🏫",
-      "atouts": [
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "menu",
-      "nom": "Rédiger la liste des plats",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "ecran",
-      "nom": "Dessiner les écrans",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "panier",
-      "nom": "Programmer le panier",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "menu"
-      ]
-     },
-     {
-      "id": "ticket",
-      "nom": "Programmer le ticket",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "panier"
-      ]
-     },
-     {
-      "id": "aide",
-      "nom": "Écrire le mode d'emploi",
-      "duree": 2,
-      "atout": "rédaction",
-      "apres": [
-       "ecran"
-      ]
-     }
-    ],
-    "seances": 12,
-    "evenements": [
-     {
-      "seance": 3,
-      "type": "absent",
-      "qui": "zoe",
-      "texte": "Zoé participe à un tournoi : elle est absente à cette séance."
-     },
-     {
-      "seance": 5,
-      "type": "retour",
-      "tache": "panier",
-      "plus": 2,
-      "texte": "Le cuisinier demande une remise : le panier demande une séance de travail en plus."
-     }
-    ],
-    "points": 6,
-    "medailles": {
-     "or": 8,
-     "argent": 9
-    },
-    "solution": {
-     "tours": [
-      {
-       "zoe": "menu",
-       "noe": "ecran",
-       "ines": "menu"
-      },
-      {
-       "zoe": "ecran",
-       "noe": "menu",
-       "ines": "menu"
-      },
-      {
-       "noe": "panier",
-       "ines": "aide"
-      },
-      {
-       "zoe": "panier",
-       "noe": "panier",
-       "ines": "aide"
-      },
-      {
-       "zoe": "panier",
-       "noe": "aide",
-       "ines": "panier"
-      },
-      {
-       "zoe": "panier",
-       "ines": "panier"
-      },
-      {
-       "zoe": "ticket",
-       "noe": "ticket",
-       "ines": "ticket"
-      },
-      {
-       "noe": "ticket",
-       "ines": "ticket"
-      }
-     ]
-    }
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Réduire un objectif secondaire avec l'accord du demandeur",
-     "Supprimer tous les tests",
-     "Cacher le retard au professeur",
-     "Utiliser la marge prévue"
-    ],
-    "bonnes": [
-     0,
-     3
-    ],
-    "points": 2
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Elle modifie le planning",
-     "Il explique le problème à la réunion éclair",
-     "Elle note la décision dans le journal",
-     "L'équipe cherche une solution ensemble"
-    ],
-    "ordre": [
-     1,
-     3,
-     0,
-     2
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-07-e1": {
-  "titre": "Testeur de la borne",
-  "module": "prj-07",
-  "taches": [
-   {
-    "id": "r1",
-    "type": "recette",
-    "nomProjet": "la borne de la cantine",
-    "produit": {
-     "type": "borne",
-     "titre": "La borne de la cantine",
-     "articles": [
-      {
-       "icone": "🥪",
-       "nom": "Sandwich",
-       "prix": 3.5
-      },
-      {
-       "icone": "🥤",
-       "nom": "Jus de fruits",
-       "prix": 1.2,
-       "calcul": 1.5
-      },
-      {
-       "icone": "🍎",
-       "nom": "Fruit",
-       "prix": 0.8
-      }
-     ],
-     "remise": {
-      "seuil": 10,
-      "taux": 10
-     },
-     "max": 5,
-     "refuseVide": false,
-     "annule": true,
-     "ticket": 41,
-     "pas": 1
-    },
-    "criteres": [
-     {
-      "id": "k1",
-      "texte": "Le total affiché est la somme exacte des prix."
-     },
-     {
-      "id": "k2",
-      "texte": "Dès 10 €, une remise de 10 % est appliquée."
-     },
-     {
-      "id": "k3",
-      "texte": "On ne peut pas commander plus de 5 exemplaires du même article."
-     },
-     {
-      "id": "k4",
-      "texte": "Une commande vide est refusée avec un message."
-     },
-     {
-      "id": "k5",
-      "texte": "« Tout annuler » remet toutes les quantités à 0."
-     },
-     {
-      "id": "k6",
-      "texte": "Chaque commande reçoit un numéro de ticket différent."
-     }
-    ],
-    "constats": [
-     "Un jus de fruits seul compte 1,50 € au lieu de 1,20 €.",
-     "Un ticket est donné alors que le panier est vide.",
-     "La remise n'est jamais appliquée.",
-     "On peut commander 6 fruits.",
-     "Deux commandes ont le même numéro."
-    ],
-    "solution": {
-     "k1": {
-      "v": "non",
-      "c": 0
-     },
-     "k2": {
-      "v": "ok",
-      "c": null
-     },
-     "k3": {
-      "v": "ok",
-      "c": null
-     },
-     "k4": {
-      "v": "non",
-      "c": 1
-     },
-     "k5": {
-      "v": "ok",
-      "c": null
-     },
-     "k6": {
-      "v": "ok",
-      "c": null
-     }
-    },
-    "points": 6
-   },
-   {
-    "id": "n1",
-    "type": "nombre",
-    "attendu": 10.8,
-    "tolerance": 0,
-    "points": 1,
-    "unite": "€"
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Commander 2 exemplaires",
-     "Commander un article de chaque sorte",
-     "Commander 5 exemplaires, puis essayer d'en ajouter un 6e",
-     "Lire le programme"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-07-e2": {
-  "titre": "Testeur du jeu",
-  "module": "prj-07",
-  "taches": [
-   {
-    "id": "r1",
-    "type": "recette",
-    "nomProjet": "Panique à la cantine",
-    "produit": {
-     "type": "jeu",
-     "plan": [
-      "#########",
-      "#J..C...#",
-      "#.##.##.#",
-      "#...S...#",
-      "#.##.##.#",
-      "#C..C..P#",
-      "#########"
-     ],
-     "cles": 2,
-     "annonce": 3,
-     "points": 10,
-     "vies": 3,
-     "victoire": "Gagné ! Tu as quitté la cantine.",
-     "garde": 20
-    },
-    "criteres": [
-     {
-      "id": "k1",
-      "texte": "La porte ne s'ouvre qu'avec 3 clés."
-     },
-     {
-      "id": "k2",
-      "texte": "Chaque clé rapporte 10 points."
-     },
-     {
-      "id": "k3",
-      "texte": "Le joueur perd une vie quand le surveillant le touche."
-     },
-     {
-      "id": "k4",
-      "texte": "Les quatre directions répondent correctement."
-     },
-     {
-      "id": "k5",
-      "texte": "« Nouvelle partie » remet le score à 0."
-     },
-     {
-      "id": "k6",
-      "texte": "Un message de victoire apparaît à la sortie."
-     }
-    ],
-    "constats": [
-     "La porte s'ouvre déjà avec 2 clés.",
-     "Une clé rapporte 5 points.",
-     "La nouvelle partie commence avec 20 points.",
-     "Le bouton du haut fait descendre le personnage.",
-     "Le surveillant traverse les murs."
-    ],
-    "solution": {
-     "k1": {
-      "v": "non",
-      "c": 0
-     },
-     "k2": {
-      "v": "ok",
-      "c": null
-     },
-     "k3": {
-      "v": "ok",
-      "c": null
-     },
-     "k4": {
-      "v": "ok",
-      "c": null
-     },
-     "k5": {
-      "v": "non",
-      "c": 2
-     },
-     "k6": {
-      "v": "ok",
-      "c": null
-     }
-    },
-    "points": 6
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "« La porte ne s'ouvre qu'avec 3 clés »",
-     "« Le joueur perd une vie »",
-     "« Le score repart à 0 »"
-    ],
-    "droite": [
-     "Tenter de sortir avec 2 clés, puis avec 3",
-     "Se laisser toucher et compter les cœurs",
-     "Marquer des points, puis recommencer une partie"
-    ],
-    "paires": [
-     0,
-     1,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "« La porte est nulle »",
-     "« Il y a un bug quelque part »",
-     "« J'ai perdu »",
-     "« Avec 2 clés ramassées, la porte s'ouvre et la partie est gagnée »"
-    ],
-    "bonnes": [
-     3
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-07-e3": {
-  "titre": "Le contrôle du projet entier",
-  "module": "prj-07",
-  "taches": [
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "Planification",
-     "Répartition des tâches",
-     "État d'avancement",
-     "Ressources matérielles"
-    ],
-    "elements": [
-     "Le jeu a été livré deux séances trop tard",
-     "Sami a fait 7 séances de travail, Tom 2",
-     "Le journal n'a plus été rempli après la séance 4",
-     "Le micro n'était pas réservé",
-     "La marge a suffi pour absorber une absence",
-     "Le tableau était mis à jour à chaque séance"
-    ],
-    "solution": [
-     0,
-     1,
-     2,
-     3,
-     0,
-     2
-    ],
-    "points": 4
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Objectifs opérationnels",
-     "Planification",
-     "Répartition des tâches",
-     "État d'avancement"
-    ],
-    "droite": [
-     "La fiche de contrôle du produit",
-     "Le diagramme de Gantt comparé aux dates réelles",
-     "Le nombre de séances de travail par membre",
-     "Le journal de bord"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3
-    ],
-    "points": 4
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Elle le dit clairement et explique ce qui manque",
-     "Elle l'efface du cahier des charges",
-     "Elle espère que personne ne le remarquera",
-     "Elle annule la présentation"
-    ],
-    "bonnes": [
-     0
-    ],
-    "points": 1
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Noter le verdict et le constat",
-     "Les transformer en critères",
-     "Corriger, puis refaire l'essai",
-     "Reprendre les objectifs du cahier des charges",
-     "Essayer le produit"
-    ],
-    "ordre": [
-     3,
-     1,
-     4,
-     0,
-     2
-    ],
-    "points": 2
-   }
-  ]
- },
- "prj-08-e1": {
-  "titre": "À qui parles-tu ?",
-  "module": "prj-08",
-  "taches": [
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Le jury est dans la salle et veut voir le jeu fonctionner",
-     "La borne sera utilisée sans personne pour aider",
-     "Le correspondant étranger regardera quand il aura le temps",
-     "Les visiteurs passent dix secondes devant le stand",
-     "Le site du club doit proposer le jeu au téléchargement"
-    ],
-    "droite": [
-     "Démonstration en direct",
-     "Notice d'utilisation",
-     "Vidéo courte",
-     "Affiche",
-     "Page Web"
-    ],
-    "paires": [
-     0,
-     1,
-     2,
-     3,
-     4
-    ],
-    "points": 5
-   },
-   {
-    "id": "o1",
-    "type": "ordonner",
-    "elements": [
-     "Le bilan",
-     "La démonstration du produit",
-     "Les questions du public",
-     "Le besoin de départ",
-     "Le déroulement du projet"
-    ],
-    "ordre": [
-     3,
-     1,
-     4,
-     0,
-     2
-    ],
-    "points": 2
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Avoir écrit un long texte",
-     "Avoir préparé des captures d'écran ou une courte vidéo",
-     "Avoir invité moins de monde",
-     "Avoir choisi une belle police"
-    ],
-    "bonnes": [
-     1
-    ],
-    "points": 1
-   },
-   {
-    "id": "c1",
-    "type": "classer",
-    "categories": [
-     "À garder",
-     "À éviter"
-    ],
-    "elements": [
-     "Montrer le jeu dès la première minute",
-     "Lire quinze lignes de programme",
-     "Faire jouer un volontaire",
-     "Projeter un paragraphe entier",
-     "Expliquer les règles avec des images"
-    ],
-    "solution": [
-     0,
-     1,
-     0,
-     1,
-     0
-    ],
-    "points": 3
-   }
-  ]
- },
- "prj-08-e2": {
-  "titre": "Le bilan et le diaporama",
-  "module": "prj-08",
-  "taches": [
-   {
-    "id": "v1",
-    "type": "canevas",
-    "nomProjet": "Panique à la cantine",
-    "rubriques": [
-     {
-      "id": "plus",
-      "nom": "Ce qui a fonctionné",
-      "icone": "👍",
-      "aide": "un fait précis"
-     },
-     {
-      "id": "moins",
-      "nom": "Ce qui devrait être amélioré",
-      "icone": "🔧",
-      "aide": "un défaut du produit ou de la méthode"
-     },
-     {
-      "id": "idee",
-      "nom": "Prochaine version",
-      "icone": "💡",
-      "aide": "une idée hors du cahier actuel"
-     }
-    ],
-    "fiches": [
-     {
-      "id": "f1",
-      "texte": "La réunion de cinq minutes a évité deux doublons"
-     },
-     {
-      "id": "f2",
-      "texte": "Le planning ne comptait aucune marge pour les tests"
-     },
-     {
-      "id": "f3",
-      "texte": "4 enfants sur 5 ont fini le niveau sans aide"
-     },
-     {
-      "id": "f4",
-      "texte": "Prévoir un mode à deux joueurs"
-     },
-     {
-      "id": "f5",
-      "texte": "Les sources des sons ont été notées trop tard"
-     },
-     {
-      "id": "f6",
-      "texte": "Jade n'est pas douée"
-     },
-     {
-      "id": "f7",
-      "texte": "C'était sympa"
-     }
-    ],
-    "solution": {
-     "f1": "plus",
-     "f2": "moins",
-     "f3": "plus",
-     "f4": "idee",
-     "f5": "moins",
-     "f6": "",
-     "f7": ""
-    },
-    "points": 4
-   },
-   {
-    "id": "d1",
-    "type": "diaporama",
-    "points": 4,
-    "depart": {
-     "theme": "neutre",
-     "diapos": [
-      {
-       "disp": "titre",
-       "titre": "Panique à la cantine",
-       "sousTitre": "Sami, Jade et Tom"
-      }
-     ]
-    },
-    "verifs": [
-     {
-      "type": "nbDiapos",
-      "message": "Il faut exactement deux diapositives.",
-      "n": 2
-     },
-     {
-      "type": "titreDiapo",
-      "message": "La deuxième diapositive doit s'appeler « Notre bilan ».",
-      "diapo": 1,
-      "texte": "Notre bilan"
-     },
-     {
-      "type": "puce",
-      "message": "Il manque la puce « Tests croisés réussis ».",
-      "texte": "Tests croisés réussis",
-      "niv": 0
-     },
-     {
-      "type": "puce",
-      "message": "Il manque la puce « Marge trop courte ».",
-      "texte": "Marge trop courte",
-      "niv": 0
-     },
-     {
-      "type": "titreDiapo",
-      "message": "La première diapositive doit garder son titre.",
-      "diapo": 0,
-      "texte": "Panique à la cantine",
-      "garde": true
-     }
-    ]
-   },
-   {
-    "id": "a1",
-    "type": "associer",
-    "gauche": [
-     "Le micro n'était pas libre le jour prévu",
-     "Deux membres ont programmé la même partie",
-     "Le public n'a pas compris le but du jeu"
-    ],
-    "droite": [
-     "Réserver le matériel pendant la préparation",
-     "Attribuer un seul responsable par tâche",
-     "Faire essayer le jeu plus tôt à des enfants"
-    ],
-    "paires": [
-     0,
-     1,
-     2
-    ],
-    "points": 3
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "« Tom est lent »",
-     "« Tout est parfait, rien à changer »",
-     "« Les sons ont pris trois séances au lieu d'une ; il faudra mieux estimer »",
-     "« Ce n'est pas notre faute »"
-    ],
-    "bonnes": [
-     2
-    ],
-    "points": 1
-   }
-  ]
- },
- "prj-08-e3": {
-  "titre": "Le grand chantier",
-  "module": "prj-08",
-  "taches": [
-   {
-    "id": "g1",
-    "type": "chantier",
-    "nomProjet": "le site de la radio",
-    "membres": [
-     {
-      "id": "sami",
-      "nom": "Sami",
-      "icone": "🧑‍💻",
-      "atouts": [
-       "programmation"
-      ]
-     },
-     {
-      "id": "jade",
-      "nom": "Jade",
-      "icone": "👩‍🎨",
-      "atouts": [
-       "graphisme",
-       "rédaction"
-      ]
-     },
-     {
-      "id": "tom",
-      "nom": "Tom",
-      "icone": "🎧",
-      "atouts": [
-       "son",
-       "rédaction"
-      ]
-     }
-    ],
-    "taches": [
-     {
-      "id": "maq",
-      "nom": "Dessiner la maquette",
-      "duree": 1,
-      "atout": "graphisme"
-     },
-     {
-      "id": "txt",
-      "nom": "Rédiger les textes",
-      "duree": 1,
-      "atout": "rédaction"
-     },
-     {
-      "id": "emi",
-      "nom": "Enregistrer une émission",
-      "duree": 2,
-      "atout": "son"
-     },
-     {
-      "id": "pag",
-      "nom": "Programmer les pages",
-      "duree": 2,
-      "atout": "programmation",
-      "apres": [
-       "maq"
-      ]
-     },
-     {
-      "id": "lec",
-      "nom": "Programmer le lecteur audio",
-      "duree": 1,
-      "atout": "programmation",
-      "apres": [
-       "pag",
-       "emi"
-      ]
-     },
-     {
-      "id": "fin",
-      "nom": "Mettre en ligne",
-      "duree": 1,
-      "apres": [
-       "lec",
-       "txt"
-      ]
-     }
-    ],
-    "seances": 13,
-    "evenements": [
-     {
-      "seance": 3,
-      "type": "absent",
-      "qui": "tom",
-      "texte": "Tom est en sortie scolaire à cette séance."
-     },
-     {
-      "seance": 4,
-      "type": "retour",
-      "tache": "emi",
-      "plus": 1,
-      "texte": "Un fichier audio est abîmé : il faut refaire une partie de l'enregistrement."
-     }
-    ],
-    "points": 6,
-    "medailles": {
-     "or": 9,
-     "argent": 10
-    },
-    "solution": {
-     "tours": [
-      {
-       "sami": "emi",
-       "jade": "maq",
-       "tom": "txt"
-      },
-      {
-       "sami": "maq",
-       "jade": "txt",
-       "tom": "emi"
-      },
-      {
-       "sami": "pag",
-       "jade": "emi"
-      },
-      {
-       "sami": "emi",
-       "jade": "pag",
-       "tom": "pag"
-      },
-      {
-       "jade": "emi",
-       "tom": "pag"
-      },
-      {
-       "sami": "lec",
-       "jade": "lec",
-       "tom": "lec"
-      },
-      {
-       "jade": "lec",
-       "tom": "lec"
-      },
-      {
-       "sami": "fin",
-       "jade": "fin",
-       "tom": "fin"
-      },
-      {
-       "jade": "fin",
-       "tom": "fin"
-      }
-     ]
-    }
-   },
-   {
-    "id": "q1",
-    "type": "qcm",
-    "choix": [
-     "Dès que le programme démarre une fois",
-     "Le produit et sa notice sont remis au demandeur",
-     "Le bilan est écrit",
-     "Les fichiers sont sauvegardés avec la liste des sources"
-    ],
-    "bonnes": [
-     1,
-     2,
-     3
-    ],
-    "points": 2
-   }
-  ]
  }
 };
 
@@ -64456,6 +65377,270 @@ CARTES.push(
 );
 
 
+// ===== CartesProgrammation.gs =====
+/**
+ * CartesProgrammation.gs — Album de la planète « Programmation » des 3e (pro) : le robot Bipo.
+ * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
+ * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé programmation3.
+ */
+MODULES_TOUJOURS_OUVERTS.push("pro-01");
+
+SERIES_CARTES.push(
+  {"id": "pro-sequence", "app": "pro", "module": "pro-01", "nom": "La séquence", "icone": "👣", "legendaire": "pro-papillon"},
+  {"id": "pro-syntaxe", "app": "pro", "module": "pro-02", "nom": "Parler Python", "icone": "🗣️", "legendaire": "pro-serpent-nom"},
+  {"id": "pro-variables", "app": "pro", "module": "pro-03", "nom": "Variables et types", "icone": "📦", "legendaire": "pro-remplace"},
+  {"id": "pro-operateurs", "app": "pro", "module": "pro-04", "nom": "Les opérateurs", "icone": "🧮", "legendaire": "pro-boole"},
+  {"id": "pro-lire-logi", "app": "pro", "module": "pro-05", "nom": "Lire un logigramme", "icone": "🗺️", "legendaire": "pro-pochoir"},
+  {"id": "pro-boucles", "app": "pro", "module": "pro-06", "nom": "Les boucles", "icone": "🎡", "legendaire": "pro-imbriquee"},
+  {"id": "pro-ecrire-logi", "app": "pro", "module": "pro-07", "nom": "Écrire un logigramme", "icone": "✏️", "legendaire": "pro-ameliorer-logi"},
+  {"id": "pro-fonctions", "app": "pro", "module": "pro-08", "nom": "La boîte à outils", "icone": "🧰", "legendaire": "pro-geants"},
+  {"id": "pro-debogage", "app": "pro", "module": "pro-09", "nom": "La brigade anti-bugs", "icone": "🔍", "legendaire": "pro-canard"},
+  {"id": "pro-missions", "app": "pro", "module": "pro-10", "nom": "Les grandes missions", "icone": "🚀", "legendaire": "pro-mars"}
+);
+CARTES.push(
+  { id: "pro-algorithme", app: "pro", serie: "pro-sequence", rarete: "commune", nom: "L'algorithme", icone: "📜",
+    theorie: "Un algorithme est une suite d'étapes précises qui mène à un résultat. Une recette de crêpes, un plan de montage ou un itinéraire en sont déjà.",
+    exemple: { etapes: ["Des étapes", "Dans l'ordre", "Un résultat"] },
+    defi: defiTheorie_("Lequel est un algorithme ?", [tQcm_("Lequel est un algorithme ?", ["Une photo de crêpe", "Une recette de crêpes", "Le goût d'une crêpe"], [1])]) },
+  { id: "pro-ordre", app: "pro", serie: "pro-sequence", rarete: "commune", nom: "Un ordre à la fois", icone: "1️⃣",
+    theorie: "La machine exécute la séquence de haut en bas, un ordre après l'autre. Elle ne saute rien et ne devine rien.",
+    exemple: { etapes: ["De haut en bas", "Un par un", "Rien n'est deviné"] },
+    defi: defiTheorie_("Pour laver ses mains, remets les ordres dans l'ordre.", [tOrdonner_("Pour laver ses mains, remets les ordres dans l'ordre.", ["Ouvrir le robinet", "Mouiller et savonner", "Rincer", "Fermer le robinet"], [2, 0, 3, 1])]) },
+  { id: "pro-quart", app: "pro", serie: "pro-sequence", rarete: "peu-commune", nom: "Le quart de tour", icone: "↻",
+    theorie: "« Tourner à droite » fait pivoter Bipo de 90 degrés sur place. Quatre quarts de tour dans le même sens, et il regarde de nouveau au point de départ.",
+    exemple: { etapes: ["1 quart : 90°", "2 quarts : demi-tour", "4 quarts : retour"] },
+    defi: defiTheorie_("Combien de quarts de tour faut-il pour un demi-tour ?", [tNombre_("Combien de quarts de tour faut-il pour un demi-tour ?", 2, "")]) },
+  { id: "pro-point-de-vue", app: "pro", serie: "pro-sequence", rarete: "rare", nom: "Le point de vue du robot", icone: "👀",
+    theorie: "La droite de Bipo n'est pas toujours la tienne : quand il descend vers toi, elle est à ta gauche. Mets-toi à sa place !",
+    exemple: { etapes: ["Il monte : comme toi", "Il descend : inversé", "Tourne la feuille"] },
+    defi: defiTheorie_("Bipo regarde vers le bas et tourne à gauche. Où regarde-t-il, vu de toi ?", [tQcm_("Bipo regarde vers le bas et tourne à gauche. Où regarde-t-il, vu de toi ?", ["Vers la gauche", "Vers le haut", "Vers la droite"], [2])]) },
+  { id: "pro-ada", app: "pro", serie: "pro-sequence", rarete: "epique", nom: "Ada Lovelace", icone: "👩‍💻",
+    theorie: "En 1843, Ada Lovelace publie un programme pour une machine à calculer… qui n'a jamais été terminée. On la considère comme la première programmeuse de l'histoire.",
+    exemple: { etapes: ["1843", "La machine analytique", "Le premier programme publié"] },
+    defi: defiTheorie_("En quelle année Ada Lovelace a-t-elle publié son programme ?", [tQcm_("En quelle année Ada Lovelace a-t-elle publié son programme ?", ["1843", "1943", "2003"], [0])]) },
+  { id: "pro-papillon", app: "pro", serie: "pro-sequence", rarete: "legendaire", nom: "Le papillon de 1947", icone: "🦋",
+    theorie: "En 1947, l'équipe de l'ordinateur Mark II trouve un insecte coincé dans un relais et le colle dans le journal de bord. Le mot « bug » existait déjà, mais cette page est devenue célèbre.",
+    exemple: { etapes: ["1947", "Un insecte dans la machine", "Collé dans le journal"] },
+    defi: defiTheorie_("Que désigne un bug en informatique ?", [tQcm_("Que désigne un bug en informatique ?", ["Une erreur dans un programme", "Un virus dangereux", "Un clavier cassé"], [0])]) },
+  { id: "pro-parentheses", app: "pro", serie: "pro-syntaxe", rarete: "commune", nom: "Les parenthèses", icone: "🫱",
+    theorie: "Pour appeler une fonction, on écrit son nom suivi de parenthèses, même vides. Sans elles, Python ne fait rien… et ne dit rien !",
+    exemple: { etapes: ["avancer() : il avance", "avancer : rien", "Toujours par deux"] },
+    defi: defiTheorie_("Quelle ligne fait avancer Bipo ?", [tQcm_("Quelle ligne fait avancer Bipo ?", ["avancer", "avancer()", "avancer("], [1])]) },
+  { id: "pro-guillemets", app: "pro", serie: "pro-syntaxe", rarete: "commune", nom: "Les guillemets", icone: "💬",
+    theorie: "Entre guillemets, c'est du texte à recopier tel quel. Sans guillemets, c'est un nom que Python doit connaître.",
+    exemple: { etapes: ["dire(\"Bip\") : dit Bip", "dire(bip) : cherche la variable bip"] },
+    defi: defiTheorie_("Texte ou nom ?", [tClasser_("Texte ou nom ?", ["Texte", "Nom connu de Python"], [["\"avancer\"", 0], ["avancer", 1], ["\"3\"", 0], ["print", 1]])]) },
+  { id: "pro-casse", app: "pro", serie: "pro-syntaxe", rarete: "peu-commune", nom: "Majuscule ou minuscule ?", icone: "🔠",
+    theorie: "Pour Python, Avancer et avancer sont deux mots différents. Les fonctions s'écrivent en minuscules, mais True et False prennent une majuscule.",
+    exemple: { etapes: ["avancer : juste", "Avancer : inconnu", "True : majuscule"] },
+    defi: defiTheorie_("Juste ou faux en Python ?", [tClasser_("Juste ou faux en Python ?", ["Juste", "Faux"], [["True", 0], ["true", 1], ["print", 0], ["Print", 1]])]) },
+  { id: "pro-commentaire", app: "pro", serie: "pro-syntaxe", rarete: "rare", nom: "Le commentaire", icone: "#️⃣",
+    theorie: "Après #, Python ferme les yeux jusqu'à la fin de la ligne. C'est l'endroit pour expliquer pourquoi, pas pour répéter le code.",
+    exemple: { etapes: ["# Contourner le mur", "Ignoré par la machine", "Lu par les humains"] },
+    defi: defiTheorie_("Que fait Python d'un commentaire ?", [tQcm_("Que fait Python d'un commentaire ?", ["Il l'affiche", "Il le corrige", "Il l'ignore"], [2])]) },
+  { id: "pro-message", app: "pro", serie: "pro-syntaxe", rarete: "epique", nom: "Le message d'erreur", icone: "🚨",
+    theorie: "Un message d'erreur donne deux indices : le numéro de la ligne et la raison. Regarde aussi la ligne juste avant : une parenthèse oubliée se voit parfois trop tard.",
+    exemple: { etapes: ["Le numéro de ligne", "La raison", "La ligne d'avant"] },
+    defi: defiTheorie_("Une erreur s'affiche. Que faire, dans l'ordre ?", [tOrdonner_("Une erreur s'affiche. Que faire, dans l'ordre ?", ["Lire le message", "Aller à la ligne indiquée", "Corriger", "Relancer"], [1, 3, 0, 2])]) },
+  { id: "pro-serpent-nom", app: "pro", serie: "pro-syntaxe", rarete: "legendaire", nom: "Le nom de Python", icone: "🎬",
+    theorie: "Guido van Rossum a créé Python et l'a publié en 1991. Le nom vient d'une troupe d'humoristes britanniques, pas du serpent. Le serpent est arrivé plus tard, sur les logos et les livres.",
+    exemple: { etapes: ["1991", "Guido van Rossum", "Une troupe comique"] },
+    defi: defiTheorie_("D'où vient le nom du langage Python ?", [tQcm_("D'où vient le nom du langage Python ?", ["D'une troupe d'humoristes", "D'un serpent de laboratoire", "D'une île grecque"], [0])]) },
+  { id: "pro-boite", app: "pro", serie: "pro-variables", rarete: "commune", nom: "La boîte étiquetée", icone: "📦",
+    theorie: "Une variable a un nom et une valeur. pas = 3 range 3 dans la boîte « pas ». Lire la boîte ne la vide pas.",
+    exemple: { etapes: ["Un nom", "Une valeur", "Lire ne vide pas"] },
+    defi: defiTheorie_("pas = 3, puis avancer(pas) deux fois. De combien de cases Bipo avance-t-il en tout ?", [tNombre_("pas = 3, puis avancer(pas) deux fois. De combien de cases Bipo avance-t-il en tout ?", 6, "")]) },
+  { id: "pro-entier", app: "pro", serie: "pro-variables", rarete: "commune", nom: "L'entier", icone: "🔢",
+    theorie: "Un entier (int) n'a pas de virgule. Il sert à compter : des cases, des vies, des cristaux.",
+    exemple: { etapes: ["12", "0", "-5"] },
+    defi: defiTheorie_("Entier ou non ?", [tClasser_("Entier ou non ?", ["Entier", "Pas un entier"], [["7", 0], ["7.0", 1], ["-2", 0], ["\"7\"", 1]])]) },
+  { id: "pro-flottant", app: "pro", serie: "pro-variables", rarete: "peu-commune", nom: "Le flottant", icone: "🎈",
+    theorie: "Un flottant (float) est un nombre à virgule. En Python, la virgule s'écrit avec un point. Il sert à mesurer : une taille, un prix, une température.",
+    exemple: { etapes: ["1.62", "19.99", "20.0"] },
+    defi: defiTheorie_("Comment écrire « deux et demi » en Python ?", [tQcm_("Comment écrire « deux et demi » en Python ?", ["2,5", "2.5", "2/5"], [1])]) },
+  { id: "pro-booleen", app: "pro", serie: "pro-variables", rarete: "rare", nom: "Le booléen", icone: "🔘",
+    theorie: "Un booléen (bool) n'a que deux valeurs : True ou False. Son nom vient de George Boole, mathématicien du 19e siècle.",
+    exemple: { etapes: ["True : vrai", "False : faux", "George Boole"] },
+    defi: defiTheorie_("Combien de valeurs un booléen peut-il prendre ?", [tNombre_("Combien de valeurs un booléen peut-il prendre ?", 2, "")]) },
+  { id: "pro-conversion", app: "pro", serie: "pro-variables", rarete: "epique", nom: "Le changement de costume", icone: "🎭",
+    theorie: "input() rend toujours un texte. int(\"8\") le transforme en entier 8, float(\"1.5\") en flottant 1.5, et str(8) refait un texte.",
+    exemple: { etapes: ["int(\"8\") : 8", "float(\"1.5\") : 1.5", "str(8) : \"8\""] },
+    defi: defiTheorie_("Que rend chaque appel ?", [tAssocier_("Que rend chaque appel ?", [["int(\"12\")", "Un entier"], ["float(\"12\")", "Un flottant"], ["str(12)", "Un texte"]])]) },
+  { id: "pro-remplace", app: "pro", serie: "pro-variables", rarete: "legendaire", nom: "La valeur écrasée", icone: "♻️",
+    theorie: "score = score + 1 calcule d'abord la droite avec l'ancienne valeur, puis range le résultat. L'ancienne valeur disparaît pour toujours.",
+    exemple: { etapes: ["Lire", "Calculer", "Ranger"] },
+    defi: defiTheorie_("score = 5, puis score = score * 2, puis score = score - 3. Que vaut score ?", [tNombre_("score = 5, puis score = score * 2, puis score = score - 3. Que vaut score ?", 7, "")]) },
+  { id: "pro-division", app: "pro", serie: "pro-operateurs", rarete: "commune", nom: "Les deux divisions", icone: "➗",
+    theorie: "7 / 2 donne 3.5. 7 // 2 donne 3 : seulement la partie entière. Pratique pour faire des groupes complets.",
+    exemple: { etapes: ["7 / 2 : 3.5", "7 // 2 : 3"] },
+    defi: defiTheorie_("Que vaut 29 // 10 ?", [tNombre_("Que vaut 29 // 10 ?", 2, "")]) },
+  { id: "pro-reste", app: "pro", serie: "pro-operateurs", rarete: "commune", nom: "Le reste", icone: "🍰",
+    theorie: "7 % 2 donne le reste de la division : 1. Si n % 2 vaut 0, le nombre n est pair.",
+    exemple: { etapes: ["7 % 2 : 1", "8 % 2 : 0", "Pair ou impair"] },
+    defi: defiTheorie_("Que vaut 29 % 10 ?", [tNombre_("Que vaut 29 % 10 ?", 9, "")]) },
+  { id: "pro-egal", app: "pro", serie: "pro-operateurs", rarete: "peu-commune", nom: "Un égal ou deux ?", icone: "🟰",
+    theorie: "Un seul = range une valeur dans une variable. Deux == posent une question : est-ce égal ? La réponse est True ou False.",
+    exemple: { etapes: ["x = 5 : range", "x == 5 : question"] },
+    defi: defiTheorie_("Que fait chaque ligne ?", [tClasser_("Que fait chaque ligne ?", ["Elle range", "Elle compare"], [["vies = 3", 0], ["vies == 3", 1], ["nom == \"Bipo\"", 1], ["nom = \"Bipo\"", 0]])]) },
+  { id: "pro-et", app: "pro", serie: "pro-operateurs", rarete: "rare", nom: "ET : les deux", icone: "🤝",
+    theorie: "A and B est vrai seulement si les deux sont vraies. Pour entrer, il faut le billet ET avoir l'âge.",
+    exemple: { etapes: ["Vrai et vrai : vrai", "Tout le reste : faux"] },
+    defi: defiTheorie_("Que vaut chaque expression ?", [tClasser_("Que vaut chaque expression ?", ["True", "False"], [["True and True", 0], ["True and False", 1], ["False and True", 1], ["False and False", 1]])]) },
+  { id: "pro-ou", app: "pro", serie: "pro-operateurs", rarete: "epique", nom: "OU : au moins une", icone: "🔀",
+    theorie: "A or B est vrai dès qu'une des deux est vraie, et aussi si les deux le sont. Ce n'est pas « fromage ou dessert » : on peut avoir les deux !",
+    exemple: { etapes: ["Faux ou faux : faux", "Tout le reste : vrai"] },
+    defi: defiTheorie_("Que vaut chaque expression ?", [tClasser_("Que vaut chaque expression ?", ["True", "False"], [["True or False", 0], ["False or False", 1], ["True or True", 0], ["False or True", 0]])]) },
+  { id: "pro-boole", app: "pro", serie: "pro-operateurs", rarete: "legendaire", nom: "La logique de Boole", icone: "🎩",
+    theorie: "En 1854, George Boole montre qu'on peut calculer avec le vrai et le faux comme avec des nombres. Un siècle plus tard, tous les ordinateurs fonctionnent avec son idée.",
+    exemple: { etapes: ["1854", "Vrai et faux se calculent", "La base des ordinateurs"] },
+    defi: defiTheorie_("Que vaut not (True and False) ?", [tQcm_("Que vaut not (True and False) ?", ["False", "Une erreur", "True"], [2])]) },
+  { id: "pro-ovale", app: "pro", serie: "pro-lire-logi", rarete: "commune", nom: "L'ovale", icone: "🥚",
+    theorie: "L'ovale marque le début et la fin. Un logigramme a un seul Début : on sait toujours où poser son doigt.",
+    exemple: { etapes: ["Début", "Fin"] },
+    defi: defiTheorie_("Combien de Débuts a un logigramme ?", [tQcm_("Combien de Débuts a un logigramme ?", ["1", "2", "Autant qu'on veut"], [0])]) },
+  { id: "pro-rectangle", app: "pro", serie: "pro-lire-logi", rarete: "commune", nom: "Le rectangle", icone: "🟦",
+    theorie: "Le rectangle contient une action ou un calcul : avancer, tourner, n ← n + 1. Une flèche entre, une flèche sort.",
+    exemple: { etapes: ["avancer", "n ← n + 1"] },
+    defi: defiTheorie_("Dans un rectangle ?", [tClasser_("Dans un rectangle ?", ["Oui", "Non"], [["avancer", 0], ["arrivé ?", 1], ["n ← 0", 0], ["afficher n", 1]])]) },
+  { id: "pro-parallelo", app: "pro", serie: "pro-lire-logi", rarete: "peu-commune", nom: "Le parallélogramme", icone: "🟪",
+    theorie: "Le parallélogramme est la porte du programme : ce qui entre (lire l'âge) et ce qui sort (afficher, dire, jouer un son).",
+    exemple: { etapes: ["Entrée : lire", "Sortie : afficher"] },
+    defi: defiTheorie_("Entrée ou sortie ?", [tClasser_("Entrée ou sortie ?", ["Entrée", "Sortie"], [["lire l'âge", 0], ["afficher le score", 1], ["jouer un son", 1], ["lire la température", 0]])]) },
+  { id: "pro-losange", app: "pro", serie: "pro-lire-logi", rarete: "rare", nom: "Le losange", icone: "🔶",
+    theorie: "Le losange pose une question à laquelle on répond par oui ou par non. Deux flèches en sortent, une par réponse.",
+    exemple: { etapes: ["Une question", "Oui ou non", "Deux sorties"] },
+    defi: defiTheorie_("Combien de flèches sortent d'un losange ?", [tNombre_("Combien de flèches sortent d'un losange ?", 2, "")]) },
+  { id: "pro-remonte", app: "pro", serie: "pro-lire-logi", rarete: "epique", nom: "La flèche qui remonte", icone: "🔁",
+    theorie: "Quand une flèche remonte vers un losange, c'est une boucle : on recommence tant que la réponse ne change pas.",
+    exemple: { etapes: ["Test", "Action", "Retour au test"] },
+    defi: defiTheorie_("Bipo suit une boucle « tant que pas de mur ». Remets dans l'ordre.", [tOrdonner_("Bipo suit une boucle « tant que pas de mur ». Remets dans l'ordre.", ["Le test répond oui", "Il avance", "Il revient au test", "Le test répond non : il sort"], [3, 1, 0, 2])]) },
+  { id: "pro-pochoir", app: "pro", serie: "pro-lire-logi", rarete: "legendaire", nom: "Le pochoir de l'ingénieur", icone: "📐",
+    theorie: "Avant les écrans, on dessinait les logigrammes au crayon avec un pochoir en plastique. Les formes que tu utilises sont fixées par une norme internationale.",
+    exemple: { etapes: ["Un crayon", "Un pochoir", "Les mêmes formes partout"] },
+    defi: defiTheorie_("Associe chaque forme.", [tAssocier_("Associe chaque forme.", [["Ovale", "Début ou fin"], ["Losange", "Question"], ["Rectangle", "Action"], ["Parallélogramme", "Entrée ou sortie"]])]) },
+  { id: "pro-for", app: "pro", serie: "pro-boucles", rarete: "commune", nom: "for : je sais combien", icone: "🔟",
+    theorie: "for tour in range(5): répète 5 fois les lignes en retrait. On l'utilise quand le nombre de tours est connu.",
+    exemple: { etapes: ["range(5) : 5 tours", "Un deux-points", "Un retrait"] },
+    defi: defiTheorie_("for tour in range(6): avancer(2). De combien de cases Bipo avance-t-il ?", [tNombre_("for tour in range(6): avancer(2). De combien de cases Bipo avance-t-il ?", 12, "")]) },
+  { id: "pro-while", app: "pro", serie: "pro-boucles", rarete: "commune", nom: "while : tant que", icone: "⏳",
+    theorie: "while not mur_devant(): répète tant que la condition est vraie. On l'utilise quand on ne sait pas combien de tours il faudra.",
+    exemple: { etapes: ["Un test", "Des lignes en retrait", "Retour au test"] },
+    defi: defiTheorie_("for ou while ?", [tClasser_("for ou while ?", ["for", "while"], [["10 fois", 0], ["Jusqu'au mur", 1], ["Les 4 côtés", 0], ["Tant qu'il pleut", 1]])]) },
+  { id: "pro-retrait", app: "pro", serie: "pro-boucles", rarete: "peu-commune", nom: "Le retrait", icone: "➡️",
+    theorie: "Les quatre espaces au début d'une ligne disent : « je suis dans la boucle ». Une ligne collée à gauche attend la fin de la boucle.",
+    exemple: { etapes: ["En retrait : répété", "À gauche : une fois"] },
+    defi: defiTheorie_("Une ligne sans retrait, après une boucle de 3 tours, s'exécute…", [tQcm_("Une ligne sans retrait, après une boucle de 3 tours, s'exécute…", ["3 fois", "1 fois", "Jamais"], [1])]) },
+  { id: "pro-zero", app: "pro", serie: "pro-boucles", rarete: "rare", nom: "On compte à partir de 0", icone: "0️⃣",
+    theorie: "range(4) donne 0, 1, 2, 3 : quatre valeurs, mais jamais le 4. Les informaticiens commencent souvent à compter à zéro.",
+    exemple: { etapes: ["Première : 0", "Dernière : 3", "Quatre valeurs"] },
+    defi: defiTheorie_("Quelle est la dernière valeur donnée par range(8) ?", [tNombre_("Quelle est la dernière valeur donnée par range(8) ?", 7, "")]) },
+  { id: "pro-infinie", app: "pro", serie: "pro-boucles", rarete: "epique", nom: "La boucle infinie", icone: "♾️",
+    theorie: "Si rien ne change dans la boucle, la condition reste vraie et le programme tourne sans fin. Il manque souvent n = n + 1.",
+    exemple: { etapes: ["Condition toujours vraie", "Rien ne change", "■ Arrêter"] },
+    defi: defiTheorie_("n = 0, puis while n < 3: dire(n). Que se passe-t-il ?", [tQcm_("n = 0, puis while n < 3: dire(n). Que se passe-t-il ?", ["Bipo dit 0, 1, 2", "Bipo ne dit rien", "Bipo dit 0 sans s'arrêter"], [2])]) },
+  { id: "pro-imbriquee", app: "pro", serie: "pro-boucles", rarete: "legendaire", nom: "La boucle dans la boucle", icone: "🪆",
+    theorie: "Une boucle peut en contenir une autre, comme des poupées russes. Pour chaque tour de la grande, la petite fait tous ses tours.",
+    exemple: { etapes: ["4 côtés", "3 cases par côté", "12 cases"] },
+    defi: defiTheorie_("Une boucle de 5 tours contient une boucle de 4 tours qui avance d'une case. Combien de cases ?", [tNombre_("Une boucle de 5 tours contient une boucle de 4 tours qui avance d'une case. Combien de cases ?", 20, "")]) },
+  { id: "pro-besoin", app: "pro", serie: "pro-ecrire-logi", rarete: "commune", nom: "Le besoin d'abord", icone: "🎯",
+    theorie: "Avant de dessiner, on écrit en une phrase ce que le programme doit faire. Sans besoin clair, impossible de savoir si le résultat est bon.",
+    exemple: { etapes: ["Une phrase", "Un résultat attendu", "Puis le dessin"] },
+    defi: defiTheorie_("Dans quel ordre travailler ?", [tOrdonner_("Dans quel ordre travailler ?", ["Écrire le besoin", "Dessiner le logigramme", "Traduire en Python", "Tester"], [1, 3, 0, 2])]) },
+  { id: "pro-dedans", app: "pro", serie: "pro-ecrire-logi", rarete: "commune", nom: "Dedans ou après ?", icone: "🚪",
+    theorie: "Un symbole dans la boucle se répète. Un symbole après la boucle ne se fait qu'une fois. Demande-toi toujours : combien de fois ?",
+    exemple: { etapes: ["Dans la boucle : répété", "Après : une fois"] },
+    defi: defiTheorie_("Bipo marche jusqu'au mur puis dit « Fini ». Où placer chaque action ?", [tClasser_("Bipo marche jusqu'au mur puis dit « Fini ». Où placer chaque action ?", ["Dans la boucle", "Après la boucle"], [["avancer", 0], ["dire « Fini »", 1]])]) },
+  { id: "pro-compteur", app: "pro", serie: "pro-ecrire-logi", rarete: "peu-commune", nom: "Le compteur", icone: "⏱️",
+    theorie: "Pour répéter 4 fois : n ← 0 avant la boucle, le test n < 4 ?, et n ← n + 1 à la fin de chaque tour.",
+    exemple: { etapes: ["Départ : 0", "Test : n < 4 ?", "Étape : + 1"] },
+    defi: defiTheorie_("Remets le compteur dans l'ordre.", [tOrdonner_("Remets le compteur dans l'ordre.", ["n ← 0", "Test : n < 4 ?", "L'action à répéter", "n ← n + 1"], [2, 0, 3, 1])]) },
+  { id: "pro-traduire", app: "pro", serie: "pro-ecrire-logi", rarete: "rare", nom: "Le traducteur", icone: "🔄",
+    theorie: "Le rectangle devient une instruction, le losange avec sa flèche qui remonte devient while, ET devient and. Un logigramme se traduit dans n'importe quel langage.",
+    exemple: { etapes: ["Rectangle : une ligne", "Boucle : while", "ET : and"] },
+    defi: defiTheorie_("Traduis en Python.", [tAssocier_("Traduis en Python.", [["n ← 5", "n = 5"], ["n > 0 ? (boucle)", "while n > 0:"], ["ET", "and"]])]) },
+  { id: "pro-condition-et", app: "pro", serie: "pro-ecrire-logi", rarete: "epique", nom: "S'arrêter au premier", icone: "🛑",
+    theorie: "Pour s'arrêter au mur OU au portail, il faut continuer tant que « pas de mur ET pas arrivé ». Le OU de l'arrêt devient un ET pour continuer !",
+    exemple: { etapes: ["Arrêt : l'un ou l'autre", "Continuer : aucun des deux"] },
+    defi: defiTheorie_("Continuer jusqu'au mur ou au cristal, c'est continuer tant que…", [tQcm_("Continuer jusqu'au mur ou au cristal, c'est continuer tant que…", ["pas de mur ET pas de cristal", "mur ET cristal", "mur OU cristal"], [0])]) },
+  { id: "pro-ameliorer-logi", app: "pro", serie: "pro-ecrire-logi", rarete: "legendaire", nom: "L'architecte", icone: "🏗️",
+    theorie: "Changer un dessin coûte deux coups de gomme. Changer un programme terminé peut coûter des jours. C'est pour cela que les équipes dessinent avant de coder.",
+    exemple: { etapes: ["Dessiner", "Discuter", "Coder ensuite"] },
+    defi: defiTheorie_("Pourquoi dessiner avant de coder ?", [tQcm_("Pourquoi dessiner avant de coder ?", ["La machine lit mieux les dessins", "Une erreur se corrige plus vite sur un dessin", "Le programme sera plus joli"], [1])]) },
+  { id: "pro-appel", app: "pro", serie: "pro-fonctions", rarete: "commune", nom: "Appeler une fonction", icone: "📞",
+    theorie: "Appeler une fonction, c'est écrire son nom et ses parenthèses. Un programme tout prêt s'exécute, puis ton programme continue.",
+    exemple: { etapes: ["Son nom", "Des parenthèses", "Et ça repart"] },
+    defi: defiTheorie_("Comment appelle-t-on la fonction ramasser ?", [tQcm_("Comment appelle-t-on la fonction ramasser ?", ["appeler ramasser", "ramasser = 1", "ramasser()"], [2])]) },
+  { id: "pro-parametre", app: "pro", serie: "pro-fonctions", rarete: "commune", nom: "Le paramètre", icone: "🎁",
+    theorie: "Le paramètre est l'information donnée entre les parenthèses. avancer(3) et avancer(8) : même fonction, effets différents.",
+    exemple: { etapes: ["avancer(3)", "peindre(\"bleu\")", "Séparés par des virgules"] },
+    defi: defiTheorie_("Combien de paramètres dans jouer(\"la\", 0.5) ?", [tNombre_("Combien de paramètres dans jouer(\"la\", 0.5) ?", 2, "")]) },
+  { id: "pro-reponse", app: "pro", serie: "pro-fonctions", rarete: "peu-commune", nom: "Celle qui répond", icone: "🙋",
+    theorie: "Certaines fonctions rendent une valeur : distance_mur() rend un entier. On peut la ranger, la tester ou la donner à une autre fonction.",
+    exemple: { etapes: ["d = distance_mur()", "avancer(d)"] },
+    defi: defiTheorie_("Agit ou répond ?", [tClasser_("Agit ou répond ?", ["Agit", "Répond"], [["avancer()", 0], ["mur_devant()", 1], ["nb_cristaux()", 1], ["tourner_gauche()", 0]])]) },
+  { id: "pro-bibliotheque", app: "pro", serie: "pro-fonctions", rarete: "rare", nom: "La bibliothèque", icone: "📚",
+    theorie: "Une bibliothèque rassemble des fonctions sur un thème : dessiner, calculer, piloter un robot. Tu n'as plus qu'à lire son mode d'emploi, la documentation.",
+    exemple: { etapes: ["Un thème", "Des fonctions prêtes", "Une documentation"] },
+    defi: defiTheorie_("Où trouver la liste des fonctions d'une bibliothèque ?", [tQcm_("Où trouver la liste des fonctions d'une bibliothèque ?", ["Dans sa documentation", "Dans la corbeille", "Dans un commentaire au hasard"], [0])]) },
+  { id: "pro-pixel", app: "pro", serie: "pro-fonctions", rarete: "epique", nom: "Le pixel art", icone: "🖼️",
+    theorie: "Une image numérique est une grille de petits carrés : les pixels. Bipo en peint un à la fois. Avec une boucle, une rangée entière ne demande que quelques lignes.",
+    exemple: { etapes: ["Une grille", "Une couleur par case", "Des boucles"] },
+    defi: defiTheorie_("Combien de cases dans un dessin de 8 rangées de 8 cases ?", [tNombre_("Combien de cases dans un dessin de 8 rangées de 8 cases ?", 64, "")]) },
+  { id: "pro-geants", app: "pro", serie: "pro-fonctions", rarete: "legendaire", nom: "Sur les épaules des géants", icone: "🗿",
+    theorie: "Presque aucun programme ne part de zéro. Chaque application utilise des milliers de fonctions écrites par d'autres, parfois avant ta naissance. Programmer, c'est aussi savoir réutiliser.",
+    exemple: { etapes: ["Réutiliser", "Partager", "Citer les auteurs"] },
+    defi: defiTheorie_("Pourquoi utiliser des fonctions prédéfinies ?", [tQcm_("Pourquoi utiliser des fonctions prédéfinies ?", ["Parce que c'est obligatoire", "Pour ne pas réécrire ce qui existe et marche déjà", "Pour allonger le programme"], [1])]) },
+  { id: "pro-trois-erreurs", app: "pro", serie: "pro-debogage", rarete: "commune", nom: "Trois familles d'erreurs", icone: "🧯",
+    theorie: "Syntaxe : ça ne démarre pas. Exécution : ça s'arrête en route. Logique : ça va au bout, mais le résultat est faux.",
+    exemple: { etapes: ["Syntaxe", "Exécution", "Logique"] },
+    defi: defiTheorie_("Associe chaque symptôme.", [tAssocier_("Associe chaque symptôme.", [["Ne démarre pas", "Syntaxe"], ["S'arrête en route", "Exécution"], ["Résultat faux", "Logique"]])]) },
+  { id: "pro-pas-a-pas", app: "pro", serie: "pro-debogage", rarete: "commune", nom: "Le pas à pas", icone: "👣",
+    theorie: "Exécuter une seule ligne à la fois, en regardant les variables : c'est le microscope du programmeur.",
+    exemple: { etapes: ["Une ligne", "On regarde", "La suivante"] },
+    defi: defiTheorie_("À quoi sert le pas à pas ?", [tQcm_("À quoi sert le pas à pas ?", ["À aller plus vite", "À effacer les erreurs", "À voir où le programme se trompe"], [2])]) },
+  { id: "pro-attendu", app: "pro", serie: "pro-debogage", rarete: "peu-commune", nom: "Le résultat attendu", icone: "🎯",
+    theorie: "Un test n'a de sens que si tu sais d'avance ce qui doit arriver. Écris-le avant d'appuyer sur Exécuter.",
+    exemple: { etapes: ["Attendu", "Obtenu", "Comparer"] },
+    defi: defiTheorie_("Tester, dans l'ordre.", [tOrdonner_("Tester, dans l'ordre.", ["Écrire le résultat attendu", "Exécuter", "Comparer"], [1, 2, 0])]) },
+  { id: "pro-limite", app: "pro", serie: "pro-debogage", rarete: "rare", nom: "Le cas limite", icone: "🧗",
+    theorie: "Les bugs aiment les bords : 0 case, 1 seul cristal, l'âge exact demandé. Teste toujours les valeurs limites.",
+    exemple: { etapes: ["0", "1", "La valeur exacte"] },
+    defi: defiTheorie_("« Accepté à partir de 12 ans ». Quel âge faut-il absolument tester ?", [tQcm_("« Accepté à partir de 12 ans ». Quel âge faut-il absolument tester ?", ["12", "30", "99"], [0])]) },
+  { id: "pro-un-tour", app: "pro", serie: "pro-debogage", rarete: "epique", nom: "L'erreur d'un tour", icone: "🎠",
+    theorie: "Une boucle de trop ou de moins : le bug le plus répandu. Vérifie le premier tour, le dernier, et le < ou le <=.",
+    exemple: { etapes: ["Premier tour", "Dernier tour", "< ou <="] },
+    defi: defiTheorie_("n = 1, puis while n < 6: avancer(), n = n + 1. De combien de cases Bipo avance-t-il ?", [tNombre_("n = 1, puis while n < 6: avancer(), n = n + 1. De combien de cases Bipo avance-t-il ?", 5, "")]) },
+  { id: "pro-canard", app: "pro", serie: "pro-debogage", rarete: "legendaire", nom: "Le canard en plastique", icone: "🦆",
+    theorie: "Bloqué ? Explique ton programme ligne par ligne, à voix haute, à un canard en plastique. Très souvent, tu trouves l'erreur en parlant. De vrais programmeurs le font !",
+    exemple: { etapes: ["Un canard", "Ligne par ligne", "À voix haute"] },
+    defi: defiTheorie_("Pourquoi expliquer son code à un canard ?", [tQcm_("Pourquoi expliquer son code à un canard ?", ["Parler oblige à regarder chaque ligne", "Le canard connaît la réponse", "Cela répare l'ordinateur"], [0])]) },
+  { id: "pro-decouper", app: "pro", serie: "pro-missions", rarete: "commune", nom: "Découper le problème", icone: "🍕",
+    theorie: "Un gros problème fait peur. Coupé en parts, il devient une liste de petites tâches : aller, ramasser, revenir.",
+    exemple: { etapes: ["Aller", "Agir", "Revenir"] },
+    defi: defiTheorie_("Mission : rapporter le cristal. Remets les parties dans l'ordre.", [tOrdonner_("Mission : rapporter le cristal. Remets les parties dans l'ordre.", ["Aller au cristal", "Le ramasser", "Revenir au départ"], [2, 0, 1])]) },
+  { id: "pro-petit-a-petit", app: "pro", serie: "pro-missions", rarete: "commune", nom: "Tester petit à petit", icone: "🧱",
+    theorie: "Écris trois lignes, teste, continue. Si ça casse, tu sais que l'erreur est dans les trois dernières lignes.",
+    exemple: { etapes: ["Écrire un peu", "Tester", "Continuer"] },
+    defi: defiTheorie_("Quand faut-il tester ?", [tQcm_("Quand faut-il tester ?", ["Seulement à la fin", "Après chaque petite partie", "Jamais si on est sûr de soi"], [1])]) },
+  { id: "pro-bon-outil", app: "pro", serie: "pro-missions", rarete: "peu-commune", nom: "Le bon outil", icone: "🔧",
+    theorie: "Se souvenir : une variable. Répéter : une boucle. Observer : un capteur. Agir : une fonction. Expliquer : un commentaire.",
+    exemple: { etapes: ["Variable", "Boucle", "Capteur", "Fonction"] },
+    defi: defiTheorie_("Quel outil ?", [tAssocier_("Quel outil ?", [["Se souvenir", "Une variable"], ["Répéter", "Une boucle"], ["Expliquer", "Un commentaire"]])]) },
+  { id: "pro-court", app: "pro", serie: "pro-missions", rarete: "rare", nom: "Court et clair", icone: "✂️",
+    theorie: "Un programme court est agréable, un programme clair est précieux. Raccourcis tant que tu comprends encore, puis ajoute un commentaire.",
+    exemple: { etapes: ["Moins de lignes", "Toujours lisible"] },
+    defi: defiTheorie_("Quelle est la meilleure version d'un programme ?", [tQcm_("Quelle est la meilleure version d'un programme ?", ["La plus longue", "Courte et incompréhensible", "Courte et facile à comprendre"], [2])]) },
+  { id: "pro-general", app: "pro", serie: "pro-missions", rarete: "epique", nom: "Le programme qui marche partout", icone: "🌍",
+    theorie: "avancer(4) ne marche que dans un seul couloir. while not mur_devant() marche dans tous. Remplacer un nombre par un capteur rend un programme général.",
+    exemple: { etapes: ["Un nombre : un cas", "Un capteur : tous les cas"] },
+    defi: defiTheorie_("Lequel marche dans tous les couloirs ?", [tQcm_("Lequel marche dans tous les couloirs ?", ["while not mur_devant():", "for pas in range(4):", "avancer(4)"], [0])]) },
+  { id: "pro-mars", app: "pro", serie: "pro-missions", rarete: "legendaire", nom: "Bipo et ses cousins de Mars", icone: "🔴",
+    theorie: "Sur Mars, un ordre venu de la Terre met entre 3 et 22 minutes à arriver. Impossible de piloter un robot en direct : il suit une séquence, avec des boucles et des capteurs. Comme Bipo !",
+    exemple: { etapes: ["De 3 à 22 minutes", "Une séquence envoyée", "Des capteurs pour décider"] },
+    defi: defiTheorie_("Pourquoi un robot sur Mars ne se pilote-t-il pas en direct ?", [tQcm_("Pourquoi un robot sur Mars ne se pilote-t-il pas en direct ?", ["Il n'a pas d'antenne", "Le signal met plusieurs minutes à arriver", "C'est interdit"], [1])]) }
+);
+
+
 // ===== CartesUnity.gs =====
 /**
  * CartesUnity.gs — Album de la planète « Unity » de la galaxie des 5e (uni).
@@ -64695,220 +65880,6 @@ CARTES.push(
 );
 
 
-// ===== CartesProjet5.gs =====
-/**
- * CartesProjet5.gs — Album de la planète « Projet » de la galaxie des 5e (prj).
- * Même principe que CartesTheorie.gs : une carte = un morceau de matière + un défi corrigé par le serveur ; réussir le défi rend la carte SHINY.
- * À charger APRÈS CartesTheorie.gs (réutilise tQcm_, tClasser_, tAssocier_, tOrdonner_, tNombre_, defiTheorie_). Généré par le générateur privé de la planète.
- */
-MODULES_TOUJOURS_OUVERTS.push("prj-01");
-
-SERIES_CARTES.push(
-  {"id": "prj-phases", "app": "prj", "module": "prj-01", "nom": "Le fil du projet", "icone": "🧭", "legendaire": "prj-gantt-histoire"},
-  {"id": "prj-objectifs", "app": "prj", "module": "prj-02", "nom": "Viser juste", "icone": "🎯", "legendaire": "prj-balancoire"},
-  {"id": "prj-cadre", "app": "prj", "module": "prj-03", "nom": "Le cadre et les moyens", "icone": "🧰", "legendaire": "prj-copyleft"},
-  {"id": "prj-canevas-complet", "app": "prj", "module": "prj-04", "nom": "Le cahier parfait", "icone": "🗒️", "legendaire": "prj-sonde"},
-  {"id": "prj-planning", "app": "prj", "module": "prj-05", "nom": "Maîtres du temps", "icone": "🗓️", "legendaire": "prj-brooks"},
-  {"id": "prj-suivi", "app": "prj", "module": "prj-06", "nom": "Garder le cap", "icone": "📈", "legendaire": "prj-kanban"},
-  {"id": "prj-controle", "app": "prj", "module": "prj-07", "nom": "L'œil du testeur", "icone": "🔎", "legendaire": "prj-papillon"},
-  {"id": "prj-bilan", "app": "prj", "module": "prj-08", "nom": "L'heure du bilan", "icone": "🏆", "legendaire": "prj-apollo13"}
-);
-CARTES.push(
-  { id: "prj-projet", app: "prj", serie: "prj-phases", rarete: "commune", nom: "Qu'est-ce qu'un projet ?", icone: "🌱",
-    theorie: "Un projet crée quelque chose de nouveau, avec un début, une fin et des moyens limités. Une activité qui se répète toutes les semaines n'est pas un projet.",
-    exemple: { etapes: ["Un résultat nouveau", "Un début et une fin", "Des moyens limités"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Laquelle est un projet ?", ["Relever ses messages", "Créer un jeu pour les portes ouvertes", "Ranger la classe chaque vendredi"], [1])]) },
-  { id: "prj-trois-phases", app: "prj", serie: "prj-phases", rarete: "commune", nom: "Trois phases", icone: "🚦",
-    theorie: "Préparer, développer, clôturer. Chaque phase laisse une trace : un cahier des charges, un produit testé, un bilan.",
-    exemple: { etapes: ["1. Préparer", "2. Développer", "3. Clôturer"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets les phases dans l'ordre.", ["Préparer", "Développer", "Clôturer"], [2, 0, 1])]) },
-  { id: "prj-cahier", app: "prj", serie: "prj-phases", rarete: "peu-commune", nom: "Le cahier des charges", icone: "📋",
-    theorie: "Il décrit ce qui doit être réalisé, pour qui, dans quelles limites et avec quels moyens. Il met l'équipe d'accord au début et sert de contrôle à la fin.",
-    exemple: { etapes: ["Quoi ?", "Pour qui ?", "Jusqu'où ?", "Avec quoi ?"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("À la fin, le cahier des charges sert à…", ["contrôler le produit", "décorer la classe", "choisir l'équipe"], [0])]) },
-  { id: "prj-canevas", app: "prj", serie: "prj-phases", rarete: "rare", nom: "Le canevas", icone: "🧩",
-    theorie: "Un canevas est un modèle à compléter. Contexte, objectifs, cadre, ressources : si une rubrique reste vide, une question n'a pas été posée.",
-    exemple: { etapes: ["Contexte", "Objectifs", "Cadre", "Ressources"] },
-    defi: defiTheorie_("Associe.", [tAssocier_("Quelle partie du canevas ?", [["Pourquoi ce projet ?", "Contexte"], ["Quel produit ?", "Objectifs"], ["Pour quand ?", "Cadre"]])]) },
-  { id: "prj-livrable", app: "prj", serie: "prj-phases", rarete: "epique", nom: "Le livrable", icone: "📦",
-    theorie: "Un livrable est un résultat que l'on remet à quelqu'un : un programme, une notice, une maquette, un compte rendu. On peut le montrer et le vérifier.",
-    exemple: { etapes: ["Maquette", "Programme", "Notice"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Livrable ou activité ?", ["Livrable", "Activité"], [["La notice de la borne", 0], ["Discuter en équipe", 1], ["La maquette du site", 0]])]) },
-  { id: "prj-gantt-histoire", app: "prj", serie: "prj-phases", rarete: "legendaire", nom: "Henry Gantt", icone: "🏛️",
-    theorie: "Vers 1910, l'ingénieur Henry Gantt popularise des graphiques en barres pour suivre le travail dans les ateliers. Plus d'un siècle après, tous les outils de projet dessinent encore son diagramme.",
-    exemple: { etapes: ["Vers 1910", "Une ligne par tâche", "Une barre par durée"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que montre la longueur d'une barre de Gantt ?", ["la durée de la tâche", "son prix", "sa difficulté"], [0])]) },
-  { id: "prj-contexte", app: "prj", serie: "prj-objectifs", rarete: "commune", nom: "Le contexte", icone: "🌍",
-    theorie: "Le contexte raconte la situation de départ : quel besoin, quel problème, qui le rencontre ? Il explique pourquoi le projet mérite d'exister.",
-    exemple: { etapes: ["Une situation", "Un problème", "Des personnes"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quelle phrase décrit un contexte ?", ["La file de la cantine dure vingt minutes", "Nous utiliserons une boucle", "Le total est correct"], [0])]) },
-  { id: "prj-objectif-final", app: "prj", serie: "prj-objectifs", rarete: "commune", nom: "L'objectif final", icone: "🏁",
-    theorie: "Il décrit le produit terminé et ce qu'il permet de faire. Quelqu'un qui ne programme pas doit pouvoir dire à la fin : c'est fait, ou non.",
-    exemple: { etapes: ["Quel produit ?", "Que permet-il ?", "Pour qui ?"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quel est un objectif final ?", ["Travailler sérieusement", "Un site pour réserver sa place au spectacle", "Utiliser un tableau"], [1])]) },
-  { id: "prj-operationnel", app: "prj", serie: "prj-objectifs", rarete: "peu-commune", nom: "L'objectif opérationnel", icone: "🪜",
-    theorie: "C'est un résultat intermédiaire que l'on peut vérifier : « la porte s'ouvre avec trois clés ». Mis bout à bout, ces résultats mènent au but.",
-    exemple: { etapes: ["Précis", "Vérifiable", "Utile au but"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Vérifiable ou flou ?", ["Vérifiable", "Flou"], [["10 points par clé", 0], ["Un jeu amusant", 1], ["Une page affichée en 3 secondes", 0]])]) },
-  { id: "prj-mots-flous", app: "prj", serie: "prj-objectifs", rarete: "rare", nom: "Les mots flous", icone: "🌫️",
-    theorie: "Beau, rapide, facile, agréable : ces mots cachent un objectif invérifiable. Remplace-les par une mesure ou par un essai.",
-    exemple: { etapes: ["« Rapide »", "→ en moins de 3 secondes"] },
-    defi: defiTheorie_("Associe.", [tAssocier_("Remplace le mot flou.", [["Rapide", "En moins de 3 secondes"], ["Facile", "4 utilisateurs sur 5 réussissent sans aide"], ["Complet", "30 questions sur 30"]])]) },
-  { id: "prj-smart", app: "prj", serie: "prj-objectifs", rarete: "epique", nom: "SMART", icone: "🧠",
-    theorie: "Cinq lettres pour relire un objectif : Spécifique, Mesurable, Atteignable, Réaliste, Temporel. Si une lettre manque, l'objectif est à réécrire.",
-    exemple: { etapes: ["S : spécifique", "M : mesurable", "A : atteignable", "R : réaliste", "T : temporel"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que signifie le M de SMART ?", ["Mesurable", "Moderne", "Magnifique"], [0])]) },
-  { id: "prj-balancoire", app: "prj", serie: "prj-objectifs", rarete: "legendaire", nom: "La balançoire dans l'arbre", icone: "🌳",
-    theorie: "Un dessin célèbre des années 1970 montre une balançoire vue par le client, le chef de projet, le programmeur… Chacun imagine autre chose ! Le cahier des charges évite ce malentendu.",
-    exemple: { etapes: ["Le client demande", "Chacun imagine", "Le cahier met d'accord"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que dénonce ce dessin ?", ["Les malentendus sur le besoin", "Le prix du bois", "La lenteur des machines"], [0])]) },
-  { id: "prj-public", app: "prj", serie: "prj-cadre", rarete: "commune", nom: "Le public cible", icone: "👥",
-    theorie: "On crée pour quelqu'un : son âge, ses besoins, son matériel. « Tout le monde » n'est pas un public, car il n'aide à faire aucun choix.",
-    exemple: { etapes: ["Quel âge ?", "Quels besoins ?", "Quel appareil ?"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quel public est bien décrit ?", ["Tout le monde", "Les enfants de 10 à 12 ans en visite", "Les gens"], [1])]) },
-  { id: "prj-limites", app: "prj", serie: "prj-cadre", rarete: "commune", nom: "Les limites", icone: "🚧",
-    theorie: "Écrire ce que l'on ne fera pas protège le projet. Une bonne idée tardive ira dans la prochaine version.",
-    exemple: { etapes: ["Un seul niveau", "Pas de paiement en ligne"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Limite ou délai ?", ["Limite", "Délai"], [["Pas de version pour téléphone", 0], ["Prêt pour le 27 mars", 1], ["Un seul joueur", 0]])]) },
-  { id: "prj-marge", app: "prj", serie: "prj-cadre", rarete: "peu-commune", nom: "La marge", icone: "🛟",
-    theorie: "Garde 10 à 20 % du temps pour les imprévus. Avec dix séances, on en planifie huit ou neuf.",
-    exemple: { etapes: ["10 séances", "− 20 % de marge", "= 8 séances planifiées"] },
-    defi: defiTheorie_("Calcule.", [tNombre_("Tu as 20 séances et tu gardes 10 % de marge. Combien en planifies-tu ?", 18, "séances")]) },
-  { id: "prj-ressources", app: "prj", serie: "prj-cadre", rarete: "rare", nom: "Les ressources", icone: "🔋",
-    theorie: "Humaines, matérielles, documentaires : on les vérifie avant de commencer. Un logiciel absent découvert à la séance 6 coûte cher.",
-    exemple: { etapes: ["Qui ?", "Avec quel matériel ?", "Avec quels documents ?"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Quelle ressource ?", ["Humaine", "Matérielle", "Documentaire"], [["Un testeur", 0], ["Un micro", 1], ["Un tutoriel", 2]])]) },
-  { id: "prj-licences", app: "prj", serie: "prj-cadre", rarete: "epique", nom: "Les licences Creative Commons", icone: "🎨",
-    theorie: "BY : citer l'auteur. NC : pas de commerce. ND : pas de modification. SA : partager de la même façon. Lis toujours les lettres avant de copier.",
-    exemple: { etapes: ["BY", "NC", "ND", "SA"] },
-    defi: defiTheorie_("Associe.", [tAssocier_("Associe chaque sigle.", [["BY", "Citer l'auteur"], ["NC", "Pas de commerce"], ["ND", "Pas de modification"]])]) },
-  { id: "prj-copyleft", app: "prj", serie: "prj-cadre", rarete: "legendaire", nom: "Le partage à l'identique", icone: "♻️",
-    theorie: "Dans les années 1980, des programmeurs inventent des licences libres : chacun peut utiliser, étudier et modifier le programme, à condition de laisser la même liberté aux suivants.",
-    exemple: { etapes: ["Utiliser", "Étudier", "Modifier", "Partager"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que demande le partage à l'identique (SA) ?", ["Garder la même licence", "Payer l'auteur", "Cacher le code"], [0])]) },
-  { id: "prj-idees", app: "prj", serie: "prj-canevas-complet", rarete: "commune", nom: "Une idée par fiche", icone: "🗃️",
-    theorie: "Pour démarrer, on liste toutes les idées sans les juger, une par fiche. Le tri vient ensuite : ranger, écarter, compléter.",
-    exemple: { etapes: ["Lister", "Écarter", "Ranger", "Compléter"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets la méthode dans l'ordre.", ["Lister les idées", "Écarter les fiches vagues", "Ranger dans les rubriques", "Relire"], [2, 0, 3, 1])]) },
-  { id: "prj-contradiction", app: "prj", serie: "prj-canevas-complet", rarete: "commune", nom: "La contradiction", icone: "⚡",
-    theorie: "Public de 6 ans et dix pages à lire : le cahier se contredit. On relit les rubriques deux par deux pour trouver ces pièges.",
-    exemple: { etapes: ["Public", "Objectif", "Compatibles ?"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Où est la contradiction ?", ["Trois séances pour huit niveaux", "Un niveau en dix séances", "Un jeu au clavier sur ordinateur"], [0])]) },
-  { id: "prj-accord", app: "prj", serie: "prj-canevas-complet", rarete: "peu-commune", nom: "L'accord de tous", icone: "🤝",
-    theorie: "Le cahier est accepté par l'équipe et par la personne qui demande le projet. Ensuite, on ne le change plus en cachette.",
-    exemple: { etapes: ["L'équipe", "Le demandeur", "Décision notée"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui accepte le cahier des charges ?", ["L'équipe et le demandeur", "Le plus rapide", "Personne"], [0])]) },
-  { id: "prj-derive", app: "prj", serie: "prj-canevas-complet", rarete: "rare", nom: "La dérive du projet", icone: "🎈",
-    theorie: "« Et si on ajoutait… » Dix petites idées suffisent à couler un planning. Les limites du cahier servent à répondre : dans la prochaine version !",
-    exemple: { etapes: ["Une idée tardive", "Est-ce dans les limites ?", "Prochaine version"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Une idée hors cahier arrive à la séance 8. On…", ["la note pour la prochaine version", "la programme en cachette", "supprime les tests"], [0])]) },
-  { id: "prj-prototype", app: "prj", serie: "prj-canevas-complet", rarete: "epique", nom: "Le prototype", icone: "✏️",
-    theorie: "Un croquis ou une maquette montre l'idée avant de programmer. Corriger un dessin prend une minute ; corriger un programme, une séance.",
-    exemple: { etapes: ["Dessiner", "Montrer", "Corriger", "Programmer"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Dans quel ordre ?", ["Dessiner une maquette", "La montrer", "Programmer"], [1, 2, 0])]) },
-  { id: "prj-sonde", app: "prj", serie: "prj-canevas-complet", rarete: "legendaire", nom: "La sonde perdue", icone: "🛰️",
-    theorie: "En 1999, une sonde martienne est détruite : une équipe calculait en unités anglaises, l'autre en unités métriques. Un cahier des charges précis indique aussi les unités.",
-    exemple: { etapes: ["Équipe A : livres-force", "Équipe B : newtons", "Sonde perdue"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Pourquoi la sonde a-t-elle été perdue ?", ["Deux équipes utilisaient des unités différentes", "Mars avait bougé", "Il pleuvait"], [0])]) },
-  { id: "prj-tache", app: "prj", serie: "prj-planning", rarete: "commune", nom: "La bonne tâche", icone: "✅",
-    theorie: "Elle commence par un verbe, donne un résultat à montrer et dure une à trois séances. « Faire le jeu » est un projet, pas une tâche.",
-    exemple: { etapes: ["Un verbe", "Un résultat", "1 à 3 séances"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quelle est une bonne tâche ?", ["Faire le jeu", "Dessiner le plan de la cantine", "Le décor"], [1])]) },
-  { id: "prj-responsable", app: "prj", serie: "prj-planning", rarete: "commune", nom: "Un seul responsable", icone: "🙋",
-    theorie: "Chaque tâche a un responsable, et un seul. Il peut être aidé, mais on sait à qui poser la question.",
-    exemple: { etapes: ["Une tâche", "Un responsable", "Un testeur"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Combien de responsables par tâche ?", ["Un seul", "Toute l'équipe", "Aucun"], [0])]) },
-  { id: "prj-dependance", app: "prj", serie: "prj-planning", rarete: "peu-commune", nom: "La dépendance", icone: "⛓️",
-    theorie: "Certaines tâches attendent la fin d'une autre : on ne peint pas un mur qui n'est pas construit. Dans le Gantt, une flèche montre ce lien.",
-    exemple: { etapes: ["Le plan", "→ le déplacement", "→ la porte"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets ces tâches dans l'ordre.", ["Dessiner le plan", "Programmer le déplacement", "Programmer la porte"], [1, 2, 0])]) },
-  { id: "prj-jalon", app: "prj", serie: "prj-planning", rarete: "rare", nom: "Le jalon", icone: "🔷",
-    theorie: "Un jalon marque un moment où un résultat précis doit être prêt. Il ne dure pas : on vérifie, puis on continue.",
-    exemple: { etapes: ["◆ Séance 3 : plan prêt", "◆ Séance 6 : jeu complet"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Combien de temps dure un jalon ?", ["C'est un moment, il ne dure pas", "Trois séances", "Tout le projet"], [0])]) },
-  { id: "prj-critique", app: "prj", serie: "prj-planning", rarete: "epique", nom: "Le chemin critique", icone: "🛤️",
-    theorie: "C'est la plus longue chaîne de tâches qui s'attendent. Un retard sur ce chemin retarde tout le projet, même si le reste avance vite.",
-    exemple: { etapes: ["1 séance", "+ 2 séances", "+ 1 séance", "= 4 séances au moins"] },
-    defi: defiTheorie_("Calcule.", [tNombre_("Trois tâches s'attendent : 2, 3 et 1 séances. Durée minimale ?", 6, "séances")]) },
-  { id: "prj-brooks", app: "prj", serie: "prj-planning", rarete: "legendaire", nom: "La loi de Brooks", icone: "👶",
-    theorie: "En 1975, Frederick Brooks l'écrit : ajouter des personnes à un projet informatique en retard le retarde encore. Il faut former les nouveaux et parler davantage.",
-    exemple: { etapes: ["Projet en retard", "Nouveaux à former", "Encore plus de retard"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que dit la loi de Brooks ?", ["Ajouter du monde à un projet en retard le retarde encore", "Plus on est, plus on va vite", "Un projet n'est jamais en retard"], [0])]) },
-  { id: "prj-colonnes", app: "prj", serie: "prj-suivi", rarete: "commune", nom: "Quatre colonnes", icone: "🗂️",
-    theorie: "À faire, En cours, En test, Fait. Une carte ne saute jamais « En test » : fini par l'auteur ne veut pas dire validé.",
-    exemple: { etapes: ["À faire", "En cours", "En test", "Fait"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets les colonnes dans l'ordre.", ["À faire", "En cours", "En test", "Fait"], [2, 0, 3, 1])]) },
-  { id: "prj-une-tache", app: "prj", serie: "prj-suivi", rarete: "commune", nom: "Une tâche à la fois", icone: "🎏",
-    theorie: "Trois tâches commencées valent moins qu'une tâche finie. On termine avant de commencer autre chose.",
-    exemple: { etapes: ["Finir", "Tester", "Commencer la suivante"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Tu as deux tâches en cours. Tu…", ["en termines une d'abord", "en commences une troisième", "les mets dans « Fait »"], [0])]) },
-  { id: "prj-avancement", app: "prj", serie: "prj-suivi", rarete: "peu-commune", nom: "L'avancement", icone: "📊",
-    theorie: "On compte seulement les tâches faites : 6 séances de travail faites sur 8 prévues, c'est 75 %. « Presque fini » compte pour zéro.",
-    exemple: { etapes: ["6 ÷ 8", "× 100", "= 75 %"] },
-    defi: defiTheorie_("Calcule.", [tNombre_("5 séances de travail faites sur 20 prévues. Avancement en % ?", 25, "%")]) },
-  { id: "prj-journal", app: "prj", serie: "prj-suivi", rarete: "rare", nom: "Le journal de bord", icone: "📓",
-    theorie: "Une note est datée, signée et précise. Dans un mois, elle dira qui a fait quoi, quand et pourquoi.",
-    exemple: { etapes: ["Datée", "Signée", "Précise"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Note utile ou à préciser ?", ["Utile", "À préciser"], [["« 4 sons sur 6 enregistrés »", 0], ["« Ça avance »", 1], ["« La porte s'ouvre avec 2 clés »", 0]])]) },
-  { id: "prj-reunion", app: "prj", serie: "prj-suivi", rarete: "epique", nom: "La réunion éclair", icone: "⏱️",
-    theorie: "Cinq minutes, debout, trois questions : qu'ai-je fini ? que vais-je faire ? qu'est-ce qui me bloque ? Le reste se règle après.",
-    exemple: { etapes: ["Fini ?", "Ensuite ?", "Bloqué ?"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que fait-on d'un problème annoncé ?", ["On décide qui aide, juste après la réunion", "On l'ignore", "On annule le projet"], [0])]) },
-  { id: "prj-kanban", app: "prj", serie: "prj-suivi", rarete: "legendaire", nom: "L'histoire du kanban", icone: "🏭",
-    theorie: "À la fin des années 1940, une usine automobile japonaise fait circuler des étiquettes pour ne produire que le nécessaire : les kanbans. Ton tableau à colonnes en descend.",
-    exemple: { etapes: ["Une étiquette", "Une colonne", "Rien de trop"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("À l'origine, un kanban est…", ["une étiquette d'usine", "un jeu vidéo", "un langage"], [0])]) },
-  { id: "prj-critere", app: "prj", serie: "prj-controle", rarete: "commune", nom: "Le critère", icone: "📏",
-    theorie: "Chaque objectif opérationnel devient un critère à essayer. Le verdict est clair : conforme ou non conforme.",
-    exemple: { etapes: ["Objectif", "→ critère", "→ essai", "→ verdict"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets le contrôle dans l'ordre.", ["Lire le critère", "Essayer le produit", "Donner un verdict"], [2, 0, 1])]) },
-  { id: "prj-constat", app: "prj", serie: "prj-controle", rarete: "commune", nom: "Le constat", icone: "📝",
-    theorie: "Un constat dit ce qu'on a fait et ce qu'on a vu : « Avec 2 clés, la porte s'ouvre ». Celui qui corrige sait où chercher.",
-    exemple: { etapes: ["J'ai fait…", "J'ai vu…", "Il fallait…"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quel constat est utile ?", ["Ça bugge", "Panier vide : un ticket est quand même donné", "C'est nul"], [1])]) },
-  { id: "prj-testeur", app: "prj", serie: "prj-controle", rarete: "peu-commune", nom: "Le regard neuf", icone: "👀",
-    theorie: "L'auteur utilise toujours son programme de la bonne façon. Un autre testeur clique là où personne n'avait pensé à cliquer.",
-    exemple: { etapes: ["Auteur", "≠", "Testeur"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qui teste la tâche de Sami ?", ["Sami", "Jade", "Personne"], [1])]) },
-  { id: "prj-cas-limites", app: "prj", serie: "prj-controle", rarete: "rare", nom: "Les cas limites", icone: "🧨",
-    theorie: "Zéro, le maximum, un de plus : les défauts se cachent au bord. Pour « 5 au plus », essaie 5, puis 6.",
-    exemple: { etapes: ["0", "5", "6 !"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Pour « de 1 à 5 articles » : cas limite ou cas ordinaire ?", ["Cas limite", "Cas ordinaire"], [["5 articles", 0], ["3 articles", 1], ["6 articles", 0]])]) },
-  { id: "prj-regression", app: "prj", serie: "prj-controle", rarete: "epique", nom: "La régression", icone: "🔁",
-    theorie: "Corriger un défaut peut en créer un autre ailleurs. Après chaque correction, on refait aussi les essais déjà réussis.",
-    exemple: { etapes: ["Corriger", "Refaire TOUS les essais", "Valider"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Après une correction, on refait…", ["tous les essais", "aucun essai", "seulement le dernier essai"], [0])]) },
-  { id: "prj-papillon", app: "prj", serie: "prj-controle", rarete: "legendaire", nom: "Le papillon de 1947", icone: "🦋",
-    theorie: "En 1947, un papillon de nuit bloque un relais d'un ordinateur de Harvard. L'équipe le colle dans son journal de bord : « premier cas réel de bug trouvé ». Une trace devenue célèbre !",
-    exemple: { etapes: ["1947", "Un relais bloqué", "Une note au journal"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Où l'équipe a-t-elle collé le papillon ?", ["Dans le journal de bord", "Sur l'écran", "Sur la porte"], [0])]) },
-  { id: "prj-mode", app: "prj", serie: "prj-bilan", rarete: "commune", nom: "Le mode de communication", icone: "📣",
-    theorie: "Affiche, vidéo, démonstration, notice : on choisit selon le public, le lieu et le temps disponible.",
-    exemple: { etapes: ["À qui ?", "Où ?", "Combien de temps ?"] },
-    defi: defiTheorie_("Associe.", [tAssocier_("Quel mode choisir ?", [["Des gens qui passent", "Affiche"], ["Un utilisateur seul", "Notice"], ["Un jury présent", "Démonstration"]])]) },
-  { id: "prj-demo", app: "prj", serie: "prj-bilan", rarete: "commune", nom: "La démonstration", icone: "🎬",
-    theorie: "On montre d'abord ce que le produit sait faire, avec un scénario répété. Et si tout tombe en panne ? Des captures d'écran sont prêtes.",
-    exemple: { etapes: ["Un scénario", "Une répétition", "Un plan de secours"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Que préparer en cas de panne ?", ["Des captures d'écran", "Une excuse", "Un second public"], [0])]) },
-  { id: "prj-diapo-lisible", app: "prj", serie: "prj-bilan", rarete: "peu-commune", nom: "Six mots par puce", icone: "🖍️",
-    theorie: "Une idée par diapositive, six mots environ par puce, un texte d'au moins 24 points. Le public t'écoute, il ne te lit pas.",
-    exemple: { etapes: ["1 idée", "6 mots", "24 points"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Quelle puce est la plus lisible ?", ["Trois clés ouvrent la porte", "Le joueur doit donc chercher trois clés réparties dans la cantine avant de sortir"], [0])]) },
-  { id: "prj-fait-cause", app: "prj", serie: "prj-bilan", rarete: "rare", nom: "Fait, cause, amélioration", icone: "🔧",
-    theorie: "Un point à améliorer se raconte en trois temps : ce qui s'est passé, pourquoi, et ce qu'on fera la prochaine fois.",
-    exemple: { etapes: ["Le fait", "La cause", "L'amélioration"] },
-    defi: defiTheorie_("Ordre.", [tOrdonner_("Remets le raisonnement dans l'ordre.", ["Livré avec un jour de retard", "Une tâche mal estimée", "Garder plus de marge"], [1, 2, 0])]) },
-  { id: "prj-critique-juste", app: "prj", serie: "prj-bilan", rarete: "epique", nom: "Critiquer le travail", icone: "🕊️",
-    theorie: "« Les sons ont pris trois séances » aide à progresser. « Tom est lent » blesse. Le bilan parle du travail, jamais des personnes.",
-    exemple: { etapes: ["Un fait", "Pas une attaque"] },
-    defi: defiTheorie_("Classe.", [tClasser_("Dans le bilan ou pas ?", ["Dans le bilan", "À ne pas écrire"], [["Le micro n'était pas réservé", 0], ["Noé est nul", 1], ["Six défauts trouvés à temps", 0]])]) },
-  { id: "prj-apollo13", app: "prj", serie: "prj-bilan", rarete: "legendaire", nom: "Apollo 13", icone: "🌕",
-    theorie: "En 1970, un réservoir explose en route vers la Lune. L'équipage et le centre de contrôle réorganisent tout avec le matériel du bord et rentrent vivants. Leur bilan a changé les vols suivants.",
-    exemple: { etapes: ["Un imprévu", "Les moyens du bord", "Un bilan utile"] },
-    defi: defiTheorie_("Quiz.", [tQcm_("Qu'a permis le bilan de la mission ?", ["D'améliorer les vols suivants", "D'arrêter d'utiliser des radios", "De punir l'équipage"], [0])]) }
-);
-
-
 // ===== CartesComplements3.gs =====
 /**
  * CartesComplements3.gs — Séries de cartes des chapitres ajoutés en 3e pour couvrir le référentiel (unités 0, 1 et 3) :
@@ -65140,7 +66111,7 @@ CARTES.push(
 // ===== Theorie.gs =====
 // Theorie.gs — Modules « Le matériel » (mat-…), « Logiciels et systèmes d'exploitation » (log-…), « Utiliser le clavier » (cla-…)
 // « Traitement de texte » (txt-…), « Présentations » (dia-…) et, pour la galaxie des 4e, « Blocs » (blo-…),
-// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…) et « Projet » (prj-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
+// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
 // Les activités « programme » sont exécutées par AstroPython.gs (AstroCsharp.gs en C#), les activités « reseau » simulées par AstroReseau.gs.
 // Activités : QCM, associer, classer, remettre dans l'ordre, légender un schéma, nombre, configurateur, explorateur de
 // fichiers simulé, gestionnaire des tâches simulé. Le moteur (TheorieEngine.gs) est une COPIE AUTOMATIQUE de
@@ -65154,8 +66125,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "prj"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|prj)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "pro"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|pro)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -65200,7 +66171,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-…, uni-… ou prj-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-…, uni-… ou pro-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];
@@ -65316,11 +66287,11 @@ function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau" || x.type === "chantier") && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, seances: d.ok && d.seances !== undefined ? d.seances : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, lignes: d.ok && d.lignes !== undefined ? d.lignes : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {
@@ -65353,156 +66324,4 @@ function reponsesTheoriePourCellule(s, reponses) {
   var t = JSON.stringify(TheorieEngine.nettoyerReponses(s.taches, reponses || {}));
   if (t.length > 45000) throw new ErreurUtilisateur("Tes réponses sont trop longues pour être sauvegardées.");
   return t;
-}
-
-
-// ===== Projet.gs =====
-// Projet.gs — Espace d'équipe de la planète « Projet » des 5e : le vrai projet, mené seul, en binôme ou en trinôme.
-//   Onglet « Projet 5e - Équipes » : une ligne par équipe (cahier des charges, tâches, Gantt, contrôle, bilan, journal de bord).
-//   Le navigateur envoie des OPÉRATIONS (AstroProjet.appliquer) et non tout le projet : deux membres peuvent travailler en
-//   même temps sans s'écraser. Elles sont rejouées ici, sous verrou, sur la version du classeur.
-//   Un élève ne lit et ne modifie que le projet de son équipe ; le professeur lit tout, commente, retire un membre ou dissout l'équipe.
-//   Les codes personnels ne quittent jamais le classeur : le navigateur reçoit m1, m2, m3, le prénom et l'initiale.
-var ONGLET_PROJETS = "Projet 5e - Équipes";
-var PJ = { ID: 0, CLASSE: 1, NOM: 2, MEMBRES: 3, QUI: 4, PROJET: 5, JOURNAL: 6, VERSION: 7, MAJ: 8, PAR: 9, COMMENTAIRE: 10, AVANCEMENT: 11 };
-var PROJET_MEMBRES_MAX = 3;
-var ICONES_PROJET = ["🧑‍🚀", "🛰️", "🤖"];
-/** L'onglet est créé (avec ses titres) au premier usage. */
-function ongletProjets() {
-  ENTETES[ONGLET_PROJETS] = ["Équipe", "Classe", "Projet", "Membres (JSON)", "Membres", "Cahier et tâches (JSON)", "Journal de bord (JSON)", "Version", "Mis à jour", "Par", "Commentaire du professeur", "Avancement (%)"];
-  return onglet(ONGLET_PROJETS);
-}
-
-function lireProjets() {
-  ongletProjets();
-  return lignes(ONGLET_PROJETS).map(function (l, i) {
-    return { ligne: i + 2, id: String(l[PJ.ID]), classe: String(l[PJ.CLASSE]), nom: String(l[PJ.NOM]), membres: jsonOu(l[PJ.MEMBRES], []), projet: jsonOu(l[PJ.PROJET], null),
-      journal: jsonOu(l[PJ.JOURNAL], []), version: Number(l[PJ.VERSION]) || 0, maj: l[PJ.MAJ], commentaire: String(l[PJ.COMMENTAIRE] || "") };
-  }).filter(function (e) { return e.id && e.projet; });
-}
-function equipeDe(projets, code) { return projets.filter(function (e) { return e.membres.some(function (m) { return m.code === code; }); })[0] || null; }
-function ecrireProjet(e, par) {
-  var p = {};
-  Object.keys(e.projet).forEach(function (k) { if (k !== "journal") p[k] = e.projet[k]; });
-  var texteP = JSON.stringify(p), texteJ = JSON.stringify(e.journal);
-  if (texteP.length > 45000 || texteJ.length > 45000) throw new ErreurUtilisateur("Le projet est trop long pour le classeur : raccourcis des textes ou supprime des tâches.");
-  e.version++;
-  // Un texte qui commence par = + - @ serait lu comme une formule par le classeur
-  var sur = function (t) { return /^[=+\-@]/.test(t) ? "'" + t : t; };
-  var v = [e.id, e.classe, sur(e.projet.nom), JSON.stringify(e.membres), sur(e.membres.map(function (m) { return m.nom; }).join(", ")), texteP, texteJ, e.version, new Date(), par, sur(e.commentaire), AstroProjet.avancement({ taches: e.projet.taches }, { taches: e.projet.etat })];
-  var sh = ongletProjets();
-  if (e.ligne) sh.getRange(e.ligne, 1, 1, v.length).setValues([v]); else sh.appendRow(v);
-  oublier(ONGLET_PROJETS);
-}
-/** Ce que voit le navigateur : jamais de code personnel. */
-function vueProjet(e, code) {
-  var moi = "", noms = {};
-  var membres = e.membres.map(function (m, i) { if (m.code === code) moi = m.id; noms[m.id] = m.nom; return { id: m.id, nom: m.nom, icone: ICONES_PROJET[i % ICONES_PROJET.length] }; });
-  var projet = {};
-  Object.keys(e.projet).forEach(function (k) { projet[k] = e.projet[k]; });
-  projet.journal = e.journal.map(function (n) { return { genre: n.genre, tache: n.tache, texte: n.texte, le: n.le, auteur: noms[n.qui] || n.auteur || "Ancien membre" }; });
-  return { id: e.id, classe: e.classe, membres: membres, moi: moi, version: e.version, commentaire: e.commentaire, projet: projet };
-}
-function nouveauMembre(e, u) {
-  var k = 1;
-  while (e.membres.some(function (m) { return m.id === "m" + k; })) k++;
-  var nom = nomCourt(u); // Equipage.gs : prénom et initiale
-  if (e.membres.some(function (m) { return m.nom === nom; })) nom = (u.prenom + " " + u.nom).slice(0, 40);
-  e.membres.push({ id: "m" + k, code: u.code, nom: nom });
-}
-function oterMembre(e, id) {
-  var m = e.membres.filter(function (x) { return x.id === id; })[0];
-  if (!m) return;
-  e.membres = e.membres.filter(function (x) { return x !== m; });
-  Object.keys(e.projet.etat).forEach(function (t) { var x = e.projet.etat[t]; if (x.qui === id) x.qui = ""; if (x.testeur === id) x.testeur = ""; });
-  e.journal.forEach(function (n) { if (n.qui === id) { n.auteur = m.nom; n.qui = ""; } }); // ses notes gardent son nom
-}
-function exigerEleveProjet(req) {
-  var u = exigerEleve(req);
-  if (u.role !== "eleve") throw new ErreurUtilisateur("Seuls les élèves créent et modifient un projet : l'enseignant le lit et le commente.");
-  if (!u.classe) throw new ErreurUtilisateur("Tu n'as pas encore de classe : demande à ton professeur.");
-  return u;
-}
-
-function actionProjetEtat(req) {
-  var u = exigerEleve(req), tous = lireProjets();
-  if (u.role === "prof") {
-    var choisi = tous.filter(function (e) { return e.id === String(req.equipe || ""); })[0];
-    return { ok: true, prof: true, equipe: choisi ? vueProjet(choisi, "") : null, equipes: tous.map(function (e) {
-      return { id: e.id, classe: e.classe, nom: e.projet.nom, membres: e.membres.map(function (m) { return m.nom; }), avancement: AstroProjet.avancement({ taches: e.projet.taches }, { taches: e.projet.etat }),
-        notes: e.journal.length, ecussons: AstroProjet.ecussons(avecJournal(e)).filter(function (x) { return x.ok; }).length, maj: e.maj ? new Date(e.maj).toISOString() : "" };
-    }) };
-  }
-  var mien = equipeDe(tous, u.code);
-  if (mien && req.connue !== undefined && Number(req.connue) === mien.version && String(req.equipe) === mien.id) return { ok: true, inchange: true };
-  return { ok: true, equipe: mien ? vueProjet(mien, u.code) : null };
-}
-function avecJournal(e) { var p = {}; Object.keys(e.projet).forEach(function (k) { p[k] = e.projet[k]; }); p.journal = e.journal; return p; }
-
-function actionProjetCreer(req) {
-  var u = exigerEleveProjet(req);
-  return avecVerrou(function () {
-    var tous = lireProjets(), pris = {};
-    if (equipeDe(tous, u.code)) throw new ErreurUtilisateur("Tu fais déjà partie d'une équipe.");
-    if (!String(req.nom || "").trim()) throw new ErreurUtilisateur("Donne un nom à ton projet.");
-    tous.forEach(function (e) { pris[e.id] = true; });
-    var e = { ligne: 0, id: genererCode(5, pris), classe: String(u.classe), membres: [], projet: AstroProjet.creerProjet(String(req.nom).trim()), journal: [], version: 0, commentaire: "" };
-    nouveauMembre(e, u);
-    ecrireProjet(e, nomCourt(u));
-    return { ok: true, equipe: vueProjet(e, u.code) };
-  });
-}
-function actionProjetRejoindre(req) {
-  var u = exigerEleveProjet(req), id = String(req.equipe || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  return avecVerrou(function () {
-    var tous = lireProjets();
-    if (equipeDe(tous, u.code)) throw new ErreurUtilisateur("Tu fais déjà partie d'une équipe.");
-    var e = tous.filter(function (x) { return x.id === id && x.classe === String(u.classe); })[0];
-    if (!e) throw new ErreurUtilisateur("Aucune équipe de ta classe n'a ce code. Vérifie-le avec tes coéquipiers.");
-    if (e.membres.length >= PROJET_MEMBRES_MAX) throw new ErreurUtilisateur("Cette équipe est complète (" + PROJET_MEMBRES_MAX + " membres au plus).");
-    nouveauMembre(e, u);
-    ecrireProjet(e, nomCourt(u));
-    return { ok: true, equipe: vueProjet(e, u.code) };
-  });
-}
-function actionProjetQuitter(req) {
-  var u = exigerEleveProjet(req);
-  return avecVerrou(function () {
-    var e = equipeDe(lireProjets(), u.code);
-    if (!e) return { ok: true, equipe: null };
-    oterMembre(e, e.membres.filter(function (m) { return m.code === u.code; })[0].id);
-    ecrireProjet(e, nomCourt(u)); // une équipe sans membre reste visible du professeur : rien n'est perdu
-    return { ok: true, equipe: null };
-  });
-}
-/** Joue les opérations d'un membre. Une opération impossible (tâche supprimée entre-temps…) est signalée, les autres passent. */
-function actionProjetAgir(req) {
-  var u = exigerEleveProjet(req), ops = req.ops && req.ops.length ? req.ops.slice(0, 60) : [], lot = String(req.lot || "").slice(0, 40);
-  return avecVerrou(function () {
-    var e = equipeDe(lireProjets(), u.code);
-    if (!e || e.id !== String(req.equipe || "")) throw new ErreurUtilisateur("Tu ne fais plus partie de cette équipe.");
-    var moi = e.membres.filter(function (m) { return m.code === u.code; })[0], refus = [];
-    var c = cacheScript(), cle = "pj_" + e.id + "_" + lot; // le navigateur renvoie le même lot s'il n'a pas reçu la réponse
-    if (!(lot && c && c.get(cle))) {
-      var p = avecJournal(e), ctx = { qui: moi.id, le: new Date().toISOString(), membres: e.membres };
-      ops.forEach(function (op) { var r = AstroProjet.appliquer(p, op, ctx); if (r) refus.push(r); });
-      e.projet = p; e.journal = p.journal;
-      ecrireProjet(e, moi.nom);
-      if (lot && c) c.put(cle, "1", 600);
-    }
-    return { ok: true, equipe: vueProjet(e, u.code), refus: refus };
-  });
-}
-function actionAdminProjet(req) {
-  exigerProf(req);
-  return avecVerrou(function () {
-    var e = lireProjets().filter(function (x) { return x.id === String(req.equipe || ""); })[0];
-    if (!e) throw new ErreurUtilisateur("Cette équipe n'existe plus.");
-    if (req.geste === "dissoudre") { ongletProjets().deleteRow(e.ligne); oublier(ONGLET_PROJETS); return { ok: true, equipe: null }; }
-    if (req.geste === "commenter") e.commentaire = String(req.texte || "").slice(0, 1500);
-    else if (req.geste === "retirer") oterMembre(e, String(req.membre || ""));
-    else throw new ErreurUtilisateur("Action inconnue.");
-    ecrireProjet(e, "Enseignant");
-    return { ok: true, equipe: vueProjet(e, "") };
-  });
 }

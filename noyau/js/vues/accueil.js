@@ -81,7 +81,7 @@ export async function vueAccueil(ctx, opts = {}) {
       liste.append(el("li", { className: `etape etape-${e.type} ${classe}${prochaine ? " prochaine" : ""}`, dataset: { etape: e.id } },
         el("a", { href: lien, id: prochaine ? "etapeProchaine" : undefined },
           el("span", { className: "etape-icone", "aria-hidden": "true" }, ICONES[e.type]),
-          el("span", { className: "etape-texte" }, el("strong", {}, e.titre), el("small", {}, LIBELLES[e.type] + (e.missions ? ` · 🏁 ${e.missions > 1 ? e.missions + " missions chronométrées" : "mission chronométrée"}` : ""))),
+          el("span", { className: "etape-texte" }, el("strong", {}, e.titre), el("small", {}, LIBELLES[e.type] + (e.missions ? (e.mesure === "lignes" ? ` · ✂️ ${e.missions > 1 ? e.missions + " défis" : "défi"} du code le plus court` : ` · 🏁 ${e.missions > 1 ? e.missions + " missions chronométrées" : "mission chronométrée"}`) : ""))),
           el("span", { className: "etape-etat" }, [etat || (prochaine ? "▶ À faire maintenant" : ""), e.missions ? medaillesDe(e.id) : ""].filter(Boolean).join(" ")))));
     });
     totalFaits += faits; totalEtapes += comptees;

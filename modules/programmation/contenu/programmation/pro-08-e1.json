@@ -1,0 +1,154 @@
+{
+ "titre": "Animer Bipo",
+ "enonce": "<p>Appelle les bonnes fonctions, avec les bons paramètres.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Cette fonction agit-elle, ou rend-elle une réponse ?",
+   "categories": [
+    "Elle agit",
+    "Elle rend une réponse"
+   ],
+   "elements": [
+    "avancer(2)",
+    "mur_devant()",
+    "dire(\"Oui\")",
+    "distance_mur()",
+    "peindre(\"vert\")",
+    "couleur_ici()",
+    "max(4, 9)"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "points": 2,
+   "astuce": "Peut-on ranger son résultat dans une variable ?"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le spectacle de Bipo : il dit « Bonsoir », joue do, mi, sol, avance de 2 cases, attend 1 seconde, puis dit « Merci ».",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit dire Bonsoir, puis Merci.",
+     "dit": [
+      "Bonsoir",
+      "Merci"
+     ],
+     "exact": true
+    },
+    {
+     "type": "sons",
+     "message": "Il faut jouer do, puis mi, puis sol.",
+     "notes": [
+      262,
+      330,
+      392
+     ]
+    },
+    {
+     "type": "labo",
+     "message": "Bipo doit avancer de 2 cases.",
+     "pos": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Il faut attendre 1 seconde avec attendre(…).",
+     "contient": "appel:attendre",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D...#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Les notes sont des textes : jouer(\"do\")."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel paramètre donner ?",
+   "gauche": [
+    "avancer(…)",
+    "peindre(…)",
+    "attendre(…)",
+    "est_arrive()"
+   ],
+   "droite": [
+    "un entier",
+    "un texte : une couleur",
+    "un nombre de secondes",
+    "rien du tout"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Joue la petite chanson : do, ré, mi, do, deux fois de suite. Une boucle évite de tout recopier.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sons",
+     "message": "Il faut jouer do, ré, mi, do, puis encore do, ré, mi, do.",
+     "notes": [
+      262,
+      294,
+      330,
+      262,
+      262,
+      294,
+      330,
+      262
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Utilise une boucle for.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "###",
+      "#D#",
+      "###"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Quatre notes dans la boucle, deux tours."
+  }
+ ]
+}

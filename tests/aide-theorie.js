@@ -227,6 +227,9 @@ const fichierCsharp = require("path").join(__dirname, ".solutions-csharp.json");
 const fichierPoo = require("path").join(__dirname, ".solutions-poo.json");
 if (require("fs").existsSync(fichierPoo)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierPoo, "utf8")));
 if (require("fs").existsSync(fichierCsharp)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierCsharp, "utf8")));
+// Robot Bipo (planète Programmation des 3e) : idem, générateur PRIVÉ programmation3 (tests/.solutions-bipo.json, ignoré par Git).
+const fichierBipo = require("path").join(__dirname, ".solutions-bipo.json");
+if (require("fs").existsSync(fichierBipo)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierBipo, "utf8")));
 // Réseaux (galaxie des 6e) : idem, réseaux de référence du générateur PRIVÉ galaxie6 (tests/.solutions-reseaux.json, ignoré par Git).
 const fichierReseaux = require("path").join(__dirname, ".solutions-reseaux.json");
 const SOLUTIONS_RESEAUX = require("fs").existsSync(fichierReseaux) ? JSON.parse(require("fs").readFileSync(fichierReseaux, "utf8")) : null;

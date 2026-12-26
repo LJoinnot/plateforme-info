@@ -1,0 +1,307 @@
+{
+ "titre": "Des conditions plus fines",
+ "enonce": "<p>Combine les capteurs avec and, or et not.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bipo cherche un cristal. Il avance, et s'arrête sur le cristal, ou devant le mur s'il n'y en a pas. Ne ramasse rien.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Bipo doit s'arrêter sur le cristal.",
+     "pos": [
+      3,
+      1
+     ],
+     "cristaux": 0,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "#######",
+        "#D.*..#",
+        "#######"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : il n'y a pas de cristal, Bipo doit s'arrêter devant le mur.",
+     "pos": [
+      4,
+      1
+     ],
+     "scenario": {
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Il faut deux conditions reliées par un opérateur logique.",
+     "contient": "and",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "astuce": "Il continue tant que : pas de mur ET pas de cristal.",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D.*..#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Peins toutes les cases en bleu, jusqu'à la case verte. Ne repeins pas la case verte !",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Les cases avant la verte doivent être bleues, et seulement elles.",
+     "dessin": true
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : Les cases avant la verte doivent être bleues, et seulement elles.",
+     "dessin": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".bbbbv..",
+        "........"
+       ],
+       "sol": [
+        "........",
+        ".....v..",
+        "........"
+       ]
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Le nombre de cases change d'un couloir à l'autre : utilise while.",
+     "contient": "while",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D....#",
+      "#######"
+     ],
+     "cap": "est",
+     "modele": [
+      ".......",
+      ".bbbv..",
+      "......."
+     ],
+     "sol": [
+      ".......",
+      "....v..",
+      "......."
+     ]
+    }
+   },
+   "astuce": "couleur_ici() rend un texte : compare-le avec \"vert\" grâce à !=.",
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D....#",
+       "#######"
+      ],
+      "cap": "est",
+      "modele": [
+       ".......",
+       ".bbbv..",
+       "......."
+      ],
+      "sol": [
+       ".......",
+       "....v..",
+       "......."
+      ]
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "########"
+      ],
+      "cap": "est",
+      "modele": [
+       "........",
+       ".bbbbv..",
+       "........"
+      ],
+      "sol": [
+       "........",
+       ".....v..",
+       "........"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Bipo est coincé : une seule issue autour de lui, mais pas toujours du même côté. Fais-le tourner tant qu'il y a un mur devant, puis avance jusqu'au portail.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Issue en bas : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Issue à gauche : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "######",
+        "#A..D#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Une boucle pour tourner, une boucle pour avancer.",
+     "contient": "while",
+     "min": 2
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "###",
+      "#D#",
+      "#.#",
+      "#.#",
+      "#A#",
+      "###"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Première boucle : tant qu'il y a un mur devant, tourner.",
+   "mondes": [
+    {
+     "nom": "Issue en bas",
+     "labo": {
+      "carte": [
+       "###",
+       "#D#",
+       "#.#",
+       "#.#",
+       "#A#",
+       "###"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Issue à gauche",
+     "labo": {
+      "carte": [
+       "######",
+       "#A..D#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque condition à sa phrase.",
+   "gauche": [
+    "not mur_devant()",
+    "cristal_ici() and est_arrive()",
+    "mur_devant() or cristal_ici()",
+    "nb_cristaux() < 3"
+   ],
+   "droite": [
+    "La voie est libre",
+    "Il y a un cristal sur le portail",
+    "Un mur, un cristal, ou les deux",
+    "Le sac contient moins de 3 cristaux"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  }
+ ]
+}

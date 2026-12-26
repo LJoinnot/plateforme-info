@@ -1,0 +1,69 @@
+{
+ "titre": "Tester, corriger, améliorer",
+ "sections": [
+  {
+   "titre": "Trois sortes d'erreurs",
+   "html": "<table><tr><th>Erreur</th><th>Quand ?</th><th>Exemple</th></tr><tr><td><strong>de syntaxe</strong></td><td>le programme ne démarre pas</td><td><code>avancer(3</code> : il manque une parenthèse</td></tr><tr><td><strong>d'exécution</strong></td><td>il démarre, puis s'arrête en route</td><td>Bipo se cogne contre un mur</td></tr><tr><td><strong>de logique</strong></td><td>il va jusqu'au bout, mais le résultat est faux</td><td>il ramasse 2 cristaux au lieu de 3</td></tr></table><p>L'erreur de logique est la plus sournoise : la machine ne dit rien. C'est à toi de vérifier.</p>"
+  },
+  {
+   "titre": "Tester pour de vrai",
+   "html": "<p>Avant d'exécuter, écris le <strong>résultat attendu</strong>. Après, compare. Et teste plusieurs cas :</p><ul><li>un cas <strong>normal</strong> (un couloir de 4 cases) ;</li><li>un cas <strong>limite</strong> (Bipo est déjà sur l'arrivée, le couloir fait 0 case) ;</li><li>un cas <strong>différent</strong> (un autre labyrinthe).</li></ul>"
+  },
+  {
+   "titre": "La méthode du détective",
+   "html": "<ol><li>Où est-ce que ça déraille ? <strong>⏭ Pas à pas</strong>, en regardant les variables ;</li><li>quelle ligne est responsable ? ;</li><li>on corrige <strong>une seule chose</strong> ;</li><li>on relance <strong>tous</strong> les tests.</li></ol>"
+  },
+  {
+   "titre": "L'erreur d'un tour",
+   "html": "<pre class=\"code-lecon\"><code>n = 1\nwhile n &lt; 4:\n    avancer()\n    n = n + 1</code></pre><p>Combien de tours ? n vaut 1, 2, 3 : <strong>trois</strong> tours, pas quatre. Pour quatre tours, on part de 0, ou on écrit <code>n &lt;= 4</code>. C'est l'un des bugs les plus fréquents au monde.</p>"
+  },
+  {
+   "titre": "Améliorer",
+   "html": "<p>Un programme qui marche peut encore progresser : répondre à un <strong>nouveau besoin</strong>, marcher dans plus de situations, être plus court, plus clair, mieux commenté. On teste avant et après, pour ne rien casser.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "L'enquête : il manque un pas",
+  "langage": "robot",
+  "depart": "n = 1\nwhile n < 4:\n    avancer()\n    n = n + 1\ndire(\"Arrivé ?\")\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "#######",
+     "#D...A#",
+     "#######"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Résultat attendu : Bipo avance de 4 cases et atteint le portail. On teste.",
+    "pause": 8000,
+    "action": "executer"
+   },
+   {
+    "texte": "Pas d'erreur affichée, mais Bipo n'est pas arrivé : c'est une erreur de logique. Pas à pas !",
+    "pause": 3200,
+    "action": "pas",
+    "valeur": 4
+   },
+   {
+    "texte": "n valait 1 au premier tour. Elle vaut 2 maintenant : il ne reste que 2 tours. Voilà le coupable.",
+    "pause": 4200
+   },
+   {
+    "texte": "On corrige une seule chose : n commence à 0.",
+    "pause": 2600,
+    "action": "code",
+    "valeur": "n = 0\nwhile n < 4:\n    avancer()\n    n = n + 1\ndire(\"Arrivé ?\")\n"
+   },
+   {
+    "texte": "On relance le test : quatre tours, le portail est atteint.",
+    "pause": 9000,
+    "action": "executer"
+   }
+  ]
+ }
+}

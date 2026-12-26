@@ -55,6 +55,7 @@ const SCENES = {
   csharp: { titre: "Forteresse Do Dièse", icone: "🎼", scene: "orbite", messages: ["Ouverture de Program.cs…", "Compilation du vaisseau : 0 erreur…", "Remplissage des tableaux de bord…", "Exécution de Main()… décollage !"] },
   reseau: { titre: "Nébuleuse Réseau", icone: "🌐", scene: "orbite", messages: ["Déploiement des antennes…", "Branchement des câbles en fibre…", "Attribution des adresses IP…", "Ping… réponse reçue ! Réseau prêt !"] },
   poo: { titre: "Forge des Objets", icone: "🧱", scene: "orbite", messages: ["Allumage de la forge…", "Dessin des plans de classes…", "new Robot()… new Robot()… new Robot()…", "Les objets sont réveillés. Forge prête !"] },
+  programmation: { titre: "Planète Bipo", icone: "🤖", scene: "code", messages: ["Réveil du robot Bipo…", "Graissage des roues…", "Construction du labyrinthe…", "Bip bip ! Bipo attend tes ordres."] },
   unity: { titre: "Chantier Orbital", icone: "🎮", scene: "orbite", messages: ["Allumage du moteur de jeu…", "Construction du couloir de l'école…", "Le surveillant prend son service…", "Chantier prêt !"] },
   projet: { titre: "Tour de Contrôle", icone: "🗂️", scene: "orbite", messages: ["Lecture du cahier des charges…", "Calcul du planning : la marge est suffisante…", "L'équipage prend ses postes…", "Tour de contrôle prête !"] },
   securite: { titre: "Bouclier Quantique", icone: "🛡️", scene: "orbite", messages: ["Activation du bouclier…", "Analyse des mots de passe…", "Chiffrement des communications…", "Station sécurisée !"] },

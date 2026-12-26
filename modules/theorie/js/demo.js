@@ -101,7 +101,7 @@ export class Demo {
     } else if (d.type === "programme") {
       await chargerCss("modules/programmation/css/programmation.css");
       const { creerAtelier } = await import("../../programmation/js/atelier.js");
-      this.sim = creerAtelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs, objets: d.objets, arene: d.arene }, { lectureSeule: true });
+      this.sim = creerAtelier({ langage: d.langage || "blocs", depart: d.depart || "", monde: d.monde || {}, voirPython: d.voirPython !== false, capteurs: d.capteurs, objets: d.objets, arene: d.arene, variables: d.variables, console: d.console }, { lectureSeule: true });
       this.scene.append(this.sim.noeud);
       await this.sim.monter();
     } else if (d.type === "reseau") {
@@ -158,6 +158,7 @@ export class Demo {
       else if (this.demo.type === "activite") await this.actionActivite(pas, signal);
       else if (this.demo.type === "scene") await this.actionScene(pas, signal);
       await attendre(pas.pause || 2600);
+      if (this.demo.type === "programme") await this.finDuRobot(signal);
     }
     if (!signal.annule) this.scene.querySelectorAll(".demo-allume").forEach((n) => n.classList.remove("demo-allume"));
   }
@@ -343,6 +344,12 @@ export class Demo {
       case "touches": (p.touches || []).forEach((k) => { a.touches[k] = true; }); await new Promise((ok) => setTimeout(ok, p.pendant || 1000)); (p.touches || []).forEach((k) => { a.touches[k] = false; }); break;
       case "vue": a.montrer(p.vue); break;
     }
+  }
+
+  /** Robot Bipo : sur un ordinateur lent, l'explication suivante attend que le programme soit arrivé au bout (20 s au plus). */
+  async finDuRobot(signal) {
+    const tourne = () => { const x = this.sim && this.sim.labo && this.sim.execution; return x && !x.pas && !x.machine.attenteSaisie; };
+    for (let i = 0; i < 100 && !signal.annule && tourne(); i++) await new Promise((ok) => setTimeout(ok, 200));
   }
 
   async actionProgramme(p, signal) {

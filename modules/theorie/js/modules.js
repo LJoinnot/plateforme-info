@@ -22,6 +22,8 @@ export const MODULES_THEORIE = {
   reseau: { id: "reseau", app: "res", route: "#/reseau", titre: "Réseau", contenu: "modules/reseau/contenu/", ambiance: "reseau" },
   // Galaxie des 6e : programmation orientée objet en C# (UAA 14) ; même atelier que « csharp » avec l'option « objets » : mémoire,
   // diagramme de classes et arène (modules/programmation/js/objets.js).
+  // Programmation séquentielle des 3e (unité 2) : le robot Bipo, en blocs puis en Python (langages « robot-blocs » et « robot »)
+  programmation: { id: "programmation", app: "pro", route: "#/programmation", titre: "Programmation", contenu: "modules/programmation/contenu/programmation/", ambiance: "programmation" },
   poo: { id: "poo", app: "poo", route: "#/poo", titre: "Programmation orientée objet", contenu: "modules/programmation/contenu/poo/", ambiance: "poo" },
   // Galaxie des 5e : kit de survie pour un projet de jeu en C# (2D, 3D ou 2D isométrique) qui se passe dans l'école. Ni formatif ni sommatif.
   // Activité « scene » : mini-éditeur AstroStudio (modules/unity/js/astrostudio.js), corrigé par le moteur de jeu simulé AstroMoteur.

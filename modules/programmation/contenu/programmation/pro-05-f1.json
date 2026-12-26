@@ -1,0 +1,139 @@
+{
+ "titre": "Formatif : le plan de Bipo",
+ "enonce": "<p>Lire, compléter et traduire des logigrammes.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "e1",
+   "type": "etiqueter",
+   "consigne": "Voici le logigramme d'une porte automatique. Que faut-il écrire dans chaque forme ?",
+   "schema": "medias/logi-porte.svg",
+   "zones": [
+    {
+     "x": 50,
+     "y": 5.3
+    },
+    {
+     "x": 50,
+     "y": 17.6
+    },
+    {
+     "x": 50,
+     "y": 34.3
+    },
+    {
+     "x": 50,
+     "y": 51
+    },
+    {
+     "x": 50,
+     "y": 69.4
+    },
+    {
+     "x": 50,
+     "y": 82.4
+    },
+    {
+     "x": 50,
+     "y": 94.7
+    }
+   ],
+   "etiquettes": [
+    "Personne devant OU bouton appuyé ?",
+    "Fermer la porte",
+    "Ouvrir la porte",
+    "Jouer un son",
+    "Début",
+    "Attendre 1 seconde",
+    "Fin"
+   ],
+   "points": 4
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Suis ce logigramme. Quel est le DERNIER nombre que dit Bipo ?",
+   "points": 1,
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-formatif.svg' alt='n reçoit 3. Tant que n est plus grand que 0 : dire n, puis n reçoit n moins 1. Ensuite, avancer de 4 cases.'></p>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans la porte automatique, une personne est devant mais le bouton n'est pas appuyé. Que répond le test « personne devant OU bouton appuyé ? »",
+   "choix": [
+    "Oui",
+    "Non"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis ce logigramme en blocs. Il doit réussir dans les deux labyrinthes.",
+   "langage": "robot-blocs",
+   "points": 5,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot",
+    "r_capteurs",
+    "r_repeter",
+    "r_logique"
+   ],
+   "voirPython": false,
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "####.#",
+       "####.#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ],
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-virage.svg' alt='Tant qu’il n’y a pas de mur, avancer. Tourner à droite. Tant que Bipo n’est pas arrivé, avancer. Dire Bip.'></p>"
+  }
+ ]
+}

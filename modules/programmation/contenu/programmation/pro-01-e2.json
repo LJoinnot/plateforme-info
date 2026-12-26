@@ -1,0 +1,220 @@
+{
+ "titre": "Des trajets plus malins",
+ "enonce": "<p>Les couloirs se compliquent. Pense au pas à pas quand Bipo se trompe.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Deux cristaux, trois virages.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+     "arrivee": true,
+     "cristaux": "tous"
+    }
+   ],
+   "points": 1,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D.*###",
+      "###.###",
+      "###*.A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "Le bloc « avancer de 2 cases » évite d'empiler des « avancer ».",
+   "voirPython": false
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce programme est faux : Bipo se cogne. Lance-le, regarde où il se trompe, puis corrige UN seul bloc.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "structure",
+     "message": "Bipo doit monter : vers quel côté doit-il tourner ?",
+     "contient": "appel:tourner_droite",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "points": 2,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "inputs": {
+        "CORPS": {
+         "block": {
+          "type": "rb_avancer_n",
+          "inputs": {
+           "N": {
+            "shadow": {
+             "type": "math_number",
+             "fields": {
+              "NUM": 2
+             }
+            }
+           }
+          },
+          "next": {
+           "block": {
+            "type": "rb_tourner",
+            "fields": {
+             "SENS": "droite"
+            },
+            "next": {
+             "block": {
+              "type": "rb_avancer_n",
+              "inputs": {
+               "N": {
+                "shadow": {
+                 "type": "math_number",
+                 "fields": {
+                  "NUM": 2
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "###A#",
+      "###.#",
+      "#D..#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "Bipo regarde vers la droite et veut aller vers le haut.",
+   "voirPython": false
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Un ordre pour une machine doit être précis. Classe ces ordres.",
+   "categories": [
+    "Précis : une machine peut l'exécuter",
+    "Trop vague pour une machine"
+   ],
+   "elements": [
+    "Avance de 3 cases",
+    "Va un peu par là",
+    "Tourne à droite d'un quart de tour",
+    "Dépêche-toi",
+    "Attends 2 secondes",
+    "Range ça comme il faut"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Bipo exécute : avancer de 3 cases, tourner à droite, tourner à droite, avancer de 1 case. À combien de cases de son départ se trouve-t-il ?",
+   "attendu": 2,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Deux quarts de tour à droite : il fait demi-tour, donc il revient sur ses pas."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Le cristal est dans un cul-de-sac : va le chercher, puis ressors. « Reculer » peut te faire gagner du temps.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+     "arrivee": true,
+     "cristaux": "tous"
+    }
+   ],
+   "points": 1,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..A#",
+      "##.###",
+      "##*###",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "En reculant, Bipo garde la même direction : il n'a pas besoin de faire demi-tour.",
+   "voirPython": false
+  }
+ ]
+}

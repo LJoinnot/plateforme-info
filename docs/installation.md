@@ -26,6 +26,7 @@ mais les résultats restent sur l'ordinateur utilisé. Codes d'essai : `DEMO-ELV
    Modules Utiliser le clavier et Traitement de texte (masqués aux élèves pour l'instant) : onglets cachés `Clavier - Corrigés` et `Texte - Corrigés`, fichier privé `Import-corriges-clavier-texte` (fonction `importerMesCorrigesClavierTexte`, généré par `node tools/corriges-theorie.js <theorie-formatifs.json> <clavier-texte-formatifs.json>`). Résultats dans `Clavier - …` et `Texte - …` (mêmes onglets). Après recollage du script : Initialiser/réparer crée ces onglets.
 
    Compléments de 3e (chapitres log-06, log-07, mat-06, mat-07, dia-06, web-08 à web-10 et leurs sommatifs `-eval-s2`) : un seul fichier privé `Import-corriges-complements3` (fonction `importerMesCorrigesComplements3`), qui écrit dans les onglets cachés `Logiciels`, `Matériel`, `Diapo` et `Web - Corrigés` sans toucher aux corrigés déjà importés. Dans le module HTML et CSS, les étapes marquées `"moteur": "theorie"` au catalogue utilisent les activités de théorie au lieu de l'éditeur de code.
+   Planète Programmation des 3e (chapitres pro-01 à pro-10, `pro-eval-s1` et `pro-eval-s2`) : fichier privé `Import-corriges-programmation3` (fonction `importerMesCorrigesProgrammation3`), qui écrit dans l'onglet caché de la planète.
 
 > Chaque fois que tu modifies le script, fais **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version**, sinon l'ancienne version reste en ligne.
 

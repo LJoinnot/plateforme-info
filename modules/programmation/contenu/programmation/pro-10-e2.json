@@ -1,0 +1,179 @@
+{
+ "titre": "Bipo en liberté",
+ "enonce": "<p>Des missions ouvertes : il y a plusieurs bonnes réponses, et la tienne compte.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Invente un tableau de pixel art : au moins 8 cases peintes, 3 couleurs différentes, une boucle et 2 commentaires.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "structure",
+     "message": "Utilise au moins une boucle for.",
+     "contient": "for",
+     "min": 1
+    },
+    {
+     "type": "commentaires",
+     "message": "Explique ton dessin avec au moins 2 commentaires.",
+     "min": 2
+    },
+    {
+     "type": "labo",
+     "message": "Ton programme doit peindre au moins 8 cases de 3 couleurs différentes, sans se cogner.",
+     "peintes": 8,
+     "couleurs": 3
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D.....#",
+      "#......#",
+      "#......#",
+      "#......#",
+      "#......#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Commence petit : une rangée d'une couleur, puis ajoute."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Compose la musique de Bipo : au moins 8 notes, dont 4 différentes, avec une boucle pour le refrain.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sons",
+     "message": "Il faut jouer au moins 8 notes.",
+     "min": 8
+    },
+    {
+     "type": "sons",
+     "message": "Il faut au moins 4 notes différentes.",
+     "differentes": 4
+    },
+    {
+     "type": "structure",
+     "message": "Le refrain se répète : utilise une boucle for.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "###",
+      "#D#",
+      "###"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Le deuxième paramètre de jouer est la durée, en secondes."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Le guide touristique : demande le prénom du visiteur. Bipo va jusqu'au mur, dit « Bienvenue » suivi du prénom, puis dit combien de cases il a parcourues (compte-les avec une variable).",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Dans le couloir A, avec Sam, Bipo doit dire « Bienvenue Sam », puis 3.",
+     "dit": [
+      "Bienvenue Sam",
+      "3"
+     ],
+     "scenario": {
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "######"
+       ],
+       "cap": "est"
+      },
+      "entrees": [
+       "Sam"
+      ]
+     }
+    },
+    {
+     "type": "labo",
+     "message": "Dans le couloir B, avec Zoé, Bipo doit dire « Bienvenue Zoé », puis 5.",
+     "dit": [
+      "Bienvenue Zoé",
+      "5"
+     ],
+     "scenario": {
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est"
+      },
+      "entrees": [
+       "Zoé"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Le couloir n'a pas toujours la même longueur.",
+     "contient": "while",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "astuce": "Pour coller deux textes : \"Bienvenue \" + prenom, avec une espace avant le guillemet.",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D...#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  }
+ ]
+}

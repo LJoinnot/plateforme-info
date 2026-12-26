@@ -1,0 +1,149 @@
+{
+ "titre": "Créer et changer des variables",
+ "enonce": "<p>Surveille le tableau « Variables en mémoire » pendant que ton programme tourne.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque valeur dans son type.",
+   "categories": [
+    "entier (int)",
+    "flottant (float)",
+    "booléen (bool)",
+    "texte (str)"
+   ],
+   "elements": [
+    "42",
+    "3.14",
+    "True",
+    "\"42\"",
+    "-7",
+    "0.5",
+    "False",
+    "\"vrai\""
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 3,
+   "astuce": "Regarde d'abord les guillemets : dès qu'il y en a, c'est un texte."
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Déclare quatre variables pour la fiche de Bipo : nom (le texte Bipo), age (l'entier 3), poids (le flottant 1.5) et en_marche (le booléen vrai).",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "globale",
+     "message": "La variable nom doit contenir le texte Bipo.",
+     "nom": "nom",
+     "valeur": "Bipo",
+     "genre": "str"
+    },
+    {
+     "type": "globale",
+     "message": "La variable age doit contenir l'entier 3.",
+     "nom": "age",
+     "valeur": 3,
+     "genre": "int"
+    },
+    {
+     "type": "globale",
+     "message": "La variable poids doit contenir le flottant 1.5.",
+     "nom": "poids",
+     "valeur": {
+      "float": 1.5
+     },
+     "genre": "float"
+    },
+    {
+     "type": "globale",
+     "message": "La variable en_marche doit contenir le booléen True.",
+     "nom": "en_marche",
+     "valeur": true,
+     "genre": "bool"
+    }
+   ],
+   "points": 4,
+   "depart": "# Fiche d'identité de Bipo\n",
+   "astuce": "Un point pour les décimales, des guillemets pour le texte seulement, et True avec une majuscule."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Que contient la variable cristaux à la fin ?",
+   "attendu": 7,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "Note la valeur sur papier à chaque ligne : 5, puis…",
+   "html": "<pre class=\"code-lecon\"><code>cristaux = 5\ncristaux = cristaux + 4\ncristaux = cristaux - 2</code></pre>"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le même nombre de cases dans chaque couloir : utilise UNE variable « pas » pour tous les déplacements.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "structure",
+     "message": "Déclare une variable et utilise-la dans avancer(…).",
+     "contient": "e:nom",
+     "min": 3
+    },
+    {
+     "type": "globale",
+     "message": "Appelle ta variable pas, avec la bonne valeur.",
+     "nom": "pas",
+     "valeur": 2,
+     "genre": "int",
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "pas = 1\navancer(pas)\ntourner_droite()\navancer(pas + 1)\ntourner_droite()\navancer(pas)\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###.#",
+      "#A..#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Ici, changer une seule valeur suffit… à condition de changer la bonne."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel nom de variable Python accepte-t-il ?",
+   "choix": [
+    "nb tours",
+    "2tours",
+    "nb-tours",
+    "nb_tours"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}
