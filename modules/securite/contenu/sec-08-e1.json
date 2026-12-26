@@ -1,0 +1,307 @@
+{
+ "titre": "La carte d'identité du site",
+ "enonce": "<p>Lis un certificat, installe le bon, retire l'intrus.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Que dit chaque champ d'un certificat ?",
+   "gauche": [
+    "Délivré à",
+    "Délivré par",
+    "Valide du… au…",
+    "Empreinte"
+   ],
+   "droite": [
+    "Le site ou l'organisme que le certificat identifie",
+    "L'autorité de certification qui s'en porte garante",
+    "La période pendant laquelle on peut s'y fier",
+    "Le numéro de contrôle qui permet de reconnaître ce certificat"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "À quoi sert le certificat de sécurité d'un site ? (plusieurs réponses)",
+   "choix": [
+    "Prouver que le site est bien celui qu'il prétend être",
+    "Permettre de chiffrer la connexion",
+    "Garantir que le site ne contient aucune arnaque",
+    "Accélérer l'affichage des pages"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Le navigateur affiche… Je continue ou je m'arrête ?",
+   "categories": [
+    "Je peux continuer",
+    "Je m'arrête"
+   ],
+   "elements": [
+    "Cadenas fermé et nom de domaine exact",
+    "« Certificat expiré »",
+    "« Autorité de certification inconnue »",
+    "« Le certificat est émis pour un autre site »",
+    "Cadenas fermé sur le site de ma banque, dont j'ai tapé l'adresse moi-même"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "points": 3
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets dans l'ordre l'installation d'un certificat.",
+   "elements": [
+    "Choisir le magasin des autorités racines de confiance",
+    "Recevoir le fichier du certificat d'une personne de confiance",
+    "Confirmer l'installation",
+    "Comparer son empreinte avec celle donnée par le responsable",
+    "Ouvrir le certificat : « délivré à », « délivré par », dates"
+   ],
+   "ordre": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "s1",
+   "type": "systeme",
+   "consigne": "Le navigateur refuse l'intranet de l'école. M. Kepler, le technicien, t'a remis le certificat de l'autorité de l'école et a affiché son empreinte au tableau. Deux fichiers de certificat se trouvent sur l'ordinateur : installe le bon dans les autorités racines de confiance, et pas l'autre.",
+   "points": 3,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {
+     "asc": "racine"
+    }
+   },
+   "verifs": [
+    {
+     "type": "certificat",
+     "message": "Le certificat de l'école n'est pas installé dans les autorités racines de confiance.",
+     "id": "ecole",
+     "magasin": "racine"
+    },
+    {
+     "type": "pasCertificat",
+     "message": "Tu as installé le certificat dont l'empreinte ne correspond pas !",
+     "id": "faux"
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {
+     "asc": "racine",
+     "ecole": "racine"
+    },
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "certificats"
+   ],
+   "certificats": [
+    {
+     "id": "asc",
+     "nom": "Autorité Stellaire de Confiance",
+     "emetteur": "Autorité Stellaire de Confiance",
+     "debut": "01/01/2020",
+     "fin": "31/12/2039",
+     "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+     "systeme": true
+    },
+    {
+     "id": "ecole",
+     "nom": "École Orion, autorité interne",
+     "emetteur": "École Orion, autorité interne",
+     "debut": "01/09/2026",
+     "fin": "31/08/2031",
+     "empreinte": "c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2",
+     "fichier": "ecole-orion-autorite.cer"
+    },
+    {
+     "id": "faux",
+     "nom": "Ecole Orion, autorite interne",
+     "emetteur": "Ecole Orion, autorite interne",
+     "debut": "20/12/2026",
+     "fin": "20/12/2027",
+     "empreinte": "5d8bf648db63eb8ade325297a593abd2894d8a22ac00e7613edb84de1faacd8b",
+     "fichier": "ecole-orion-autorite-NOUVEAU.cer"
+    }
+   ],
+   "sites": [
+    {
+     "adresse": "https://intranet.ecole-orion.example",
+     "autorite": "ecole"
+    },
+    {
+     "adresse": "https://www.astro-banque.example",
+     "autorite": "asc"
+    }
+   ],
+   "date": "15 janvier 2027",
+   "astuce": "Ouvre les « Détails » des deux fichiers et compare leur empreinte avec celle de M. Kepler. Le bon magasin : autorités de certification racines de confiance.",
+   "html": "<p>Empreinte affichée par M. Kepler : <code class='empreinte-consigne'>c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2</code></p>"
+  },
+  {
+   "id": "s2",
+   "type": "systeme",
+   "consigne": "Un programme douteux a installé une autorité inconnue, « Super Sécurité Gratuite ». Tant qu'elle est là, celui qui la contrôle peut se faire passer pour n'importe quel site. Retire-la, et seulement elle.",
+   "points": 2,
+   "depart": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {
+     "asc": "racine",
+     "ecole": "racine",
+     "pirate": "racine"
+    }
+   },
+   "verifs": [
+    {
+     "type": "pasCertificat",
+     "message": "L'autorité inconnue est toujours installée.",
+     "id": "pirate"
+    },
+    {
+     "type": "certificat",
+     "message": "Le certificat de l'école doit rester installé.",
+     "id": "ecole"
+    }
+   ],
+   "solution": {
+    "comptes": [
+     {
+      "nom": "Capitaine",
+      "role": "admin",
+      "mdp": 2
+     }
+    ],
+    "droits": {},
+    "limites": {},
+    "certificats": {
+     "asc": "racine",
+     "ecole": "racine"
+    },
+    "supprimes": [],
+    "empreintes": []
+   },
+   "vues": [
+    "certificats"
+   ],
+   "certificats": [
+    {
+     "id": "asc",
+     "nom": "Autorité Stellaire de Confiance",
+     "emetteur": "Autorité Stellaire de Confiance",
+     "debut": "01/01/2020",
+     "fin": "31/12/2039",
+     "empreinte": "3f5d028f8d36843f899a99ac2258d02a8ffc845f08e15954a991991c30bac135",
+     "systeme": true
+    },
+    {
+     "id": "ecole",
+     "nom": "École Orion, autorité interne",
+     "emetteur": "École Orion, autorité interne",
+     "debut": "01/09/2026",
+     "fin": "31/08/2031",
+     "empreinte": "c6030c682b5756aa8d737ddd9f0d4d731175f4d084761653a70f4b585755a9f2",
+     "fichier": "ecole-orion-autorite.cer"
+    },
+    {
+     "id": "pirate",
+     "nom": "Super Sécurité Gratuite",
+     "emetteur": "Super Sécurité Gratuite",
+     "debut": "02/01/2027",
+     "fin": "02/01/2047",
+     "empreinte": "a003c2518ba775aa854903f9099ac6f13e98ed41d411a5eeba07d6bd79c1b305"
+    }
+   ],
+   "sites": [
+    {
+     "adresse": "https://intranet.ecole-orion.example",
+     "autorite": "ecole"
+    },
+    {
+     "adresse": "https://www.astro-banque.example",
+     "autorite": "asc"
+    }
+   ],
+   "date": "15 janvier 2027"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Pourquoi est-il dangereux d'installer l'autorité de certification d'un inconnu ?",
+   "choix": [
+    "L'ordinateur deviendrait beaucoup plus lent",
+    "Il pourrait se faire passer pour n'importe quel site sans que le navigateur alerte",
+    "Le certificat prendrait toute la place du disque"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Cadenas fermé sur « astro-banque.example.gagner-vite.top ». Que prouve le cadenas ?",
+   "choix": [
+    "Que c'est le vrai site d'Astro-Banque",
+    "Que le site est honnête",
+    "Seulement que la connexion avec gagner-vite.top est chiffrée"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

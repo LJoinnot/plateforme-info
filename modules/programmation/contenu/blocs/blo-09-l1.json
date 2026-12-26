@@ -1,0 +1,223 @@
+{
+ "titre": "Un projet, ça se mène en équipe",
+ "sections": [
+  {
+   "titre": "Un projet, c'est quoi ?",
+   "html": "<p>Un <strong>projet</strong> est un travail qui a un <strong>but précis</strong> (le <strong>produit</strong> à livrer), une <strong>date de fin</strong> et des <strong>moyens limités</strong> : du temps, du matériel, une équipe. Construire une fusée, organiser un voyage scolaire, réaliser un rover qui roule seul : ce sont des projets.</p><p>Un projet ne s'improvise pas. Il traverse toujours <strong>trois phases</strong> :</p><table><tr><th>Phase</th><th>Ce qu'on y fait</th><th>Elle se termine quand…</th></tr><tr><td><strong>1. Préparation</strong></td><td>fixer les objectifs, lister les ressources, répartir les tâches, établir le planning</td><td>chacun sait quoi faire, et pour quand</td></tr><tr><td><strong>2. Développement</strong></td><td>réaliser : monter, programmer, tester, corriger, en notant où l'on en est</td><td>le produit fonctionne</td></tr><tr><td><strong>3. Clôture</strong></td><td>vérifier le produit, le présenter, faire le bilan, ranger</td><td>le projet est remis, et l'équipe sait ce qu'elle a appris</td></tr></table><div class='cahier-charges'><p><strong>La mission de l'équipe Orion</strong></p><p>En 6 séances, livrer un rover qui roule seul jusqu'au quai, s'arrête à moins de 15 cm de l'obstacle sans le toucher, et le présenter à la classe.</p></div>"
+  },
+  {
+   "titre": "Objectif final, objectifs opérationnels",
+   "html": "<p>L'<strong>objectif final</strong> décrit le produit attendu à la fin du projet. Il doit être <strong>précis</strong> et <strong>vérifiable</strong> : le dernier jour, on doit pouvoir dire « c'est réussi » ou « ce n'est pas réussi ».</p><table><tr><th>Trop vague</th><th>Précis et vérifiable</th></tr><tr><td>« Faire un chouette robot. »</td><td>« À la séance 6, notre rover roule seul jusqu'au quai et s'arrête à moins de 15 cm de l'obstacle, sans le toucher. »</td></tr></table><p>On découpe ensuite l'objectif final en <strong>objectifs opérationnels</strong> : des étapes plus petites et concrètes, que l'on coche une à une.</p><ul><li>Le rover est monté et ses capteurs répondent.</li><li>Le rover roule en ligne droite jusqu'au quai.</li><li>Le rover s'arrête à moins de 15 cm de l'obstacle.</li><li>La présentation est prête.</li></ul><p>Tout cela s'écrit dans le <strong>cahier des charges</strong> du projet : ce qui est demandé, pour quand, et avec quelles contraintes.</p>"
+  },
+  {
+   "titre": "Les ressources",
+   "html": "<p>Pour atteindre ses objectifs, l'équipe fait le compte de ses <strong>ressources</strong> :</p><table><tr><th>Ressources</th><th>Pour la mission rover</th></tr><tr><td><strong>Humaines</strong></td><td>les membres de l'équipe et leurs atouts : programmer, bricoler, rédiger, parler devant la classe</td></tr><tr><td><strong>Matérielles</strong></td><td>le rover, la carte programmable, les piles, la piste d'essai, un ordinateur</td></tr><tr><td><strong>Le temps</strong></td><td>6 séances, pas une de plus</td></tr></table><p>S'il manque une ressource (pas assez de piles, un seul ordinateur pour quatre), mieux vaut le savoir <strong>avant</strong> de commencer : on s'organise autrement, ou on demande.</p>"
+  },
+  {
+   "titre": "Répartir les tâches",
+   "html": "<p>On dresse la liste de <strong>tout ce qu'il y a à faire</strong>, puis on donne à chaque tâche <strong>un responsable</strong>. Trois règles :</p><ol><li><strong>un responsable par tâche</strong> : si tout le monde est responsable, personne ne l'est. Le responsable peut se faire aider, mais c'est lui qui répond de la tâche ;</li><li>selon les <strong>atouts</strong> de chacun : celle qui aime programmer programme, celui qui bricole monte le rover… sans s'interdire d'apprendre ;</li><li>de façon <strong>équilibrée</strong> : personne ne croule sous le travail pendant qu'un autre regarde.</li></ol><p>Dans beaucoup d'équipes, un membre joue aussi le rôle de <strong>coordinateur</strong> : il garde un œil sur le planning et fait circuler l'information.</p>"
+  },
+  {
+   "titre": "Planifier",
+   "html": "<p>Le <strong>planning</strong> dit <strong>quelle tâche se fait à quelle séance</strong>. Pour l'établir :</p><ul><li>on estime la <strong>durée</strong> de chaque tâche ;</li><li>on respecte l'<strong>ordre</strong> : certaines tâches en attendent d'autres. On ne teste pas un rover qui n'est pas monté ;</li><li>on fait avancer <strong>en parallèle</strong> ce qui peut l'être : pendant que Tom monte le rover, Inès commence la présentation ;</li><li>une personne ne mène qu'<strong>une tâche à la fois</strong> ;</li><li>on garde une <strong>marge</strong> : il y a toujours un imprévu.</li></ul><p>Un planning n'est pas gravé dans le marbre : on le regarde à chaque séance, et on l'adapte quand il le faut.</p>"
+  },
+  {
+   "titre": "Développer, puis clôturer",
+   "html": "<p>Pendant le <strong>développement</strong>, l'équipe fait le point au début de chaque séance, en deux minutes : <em>qu'est-ce qui est terminé ? Que fait-on aujourd'hui ? Qu'est-ce qui bloque ?</em> Chaque tâche passe par trois états : <strong>à faire</strong>, <strong>en cours</strong>, <strong>terminé</strong>. Une tâche est terminée quand elle est <strong>testée</strong>, pas quand « ça devrait marcher ».</p><p>Ce qui s'est passé se note dans le <strong>journal de bord</strong> : l'avancement, les problèmes, les décisions. C'est la mémoire du projet.</p><p>La <strong>clôture</strong> ne se résume pas à rendre le rover :</p><ol><li>on <strong>vérifie</strong> le produit face à l'objectif final ;</li><li>on le <strong>présente</strong> : une démonstration, des explications, des réponses aux questions ;</li><li>on fait le <strong>bilan</strong> : qu'est-ce qui a bien marché ? Que ferait-on autrement la prochaine fois ?</li><li>on <strong>range</strong> le matériel et on archive les fichiers.</li></ol>"
+  }
+ ],
+ "demo": {
+  "type": "projet",
+  "titre": "Le tableau de mission de l'équipe Orion",
+  "nomProjet": "Mission rover",
+  "membres": [
+   {
+    "id": "lea",
+    "nom": "Léa",
+    "icone": "👩‍🚀",
+    "atouts": [
+     "programmation",
+     "logique"
+    ]
+   },
+   {
+    "id": "tom",
+    "nom": "Tom",
+    "icone": "🧑‍🔧",
+    "atouts": [
+     "mécanique",
+     "programmation"
+    ]
+   },
+   {
+    "id": "ines",
+    "nom": "Inès",
+    "icone": "👩‍🎨",
+    "atouts": [
+     "rédaction",
+     "dessin"
+    ]
+   },
+   {
+    "id": "noa",
+    "nom": "Noa",
+    "icone": "🧑‍💼",
+    "atouts": [
+     "organisation",
+     "expression orale"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "a",
+    "nom": "Monter le rover",
+    "duree": 1,
+    "atout": "mécanique"
+   },
+   {
+    "id": "b",
+    "nom": "Dessiner le logigramme",
+    "duree": 1,
+    "atout": "logique"
+   },
+   {
+    "id": "c",
+    "nom": "Programmer la route jusqu'au quai",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "id": "d",
+    "nom": "Programmer l'arrêt devant l'obstacle",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "id": "e",
+    "nom": "Tester sur la piste et corriger",
+    "duree": 1,
+    "apres": [
+     "c",
+     "d"
+    ]
+   },
+   {
+    "id": "f",
+    "nom": "Préparer la présentation",
+    "duree": 2,
+    "atout": "rédaction"
+   },
+   {
+    "id": "g",
+    "nom": "Présenter le rover à la classe",
+    "duree": 1,
+    "atout": "expression orale",
+    "apres": [
+     "e",
+     "f"
+    ]
+   }
+  ],
+  "seances": 6,
+  "champs": [
+   "qui",
+   "etat"
+  ],
+  "depart": {
+   "taches": {
+    "c": {
+     "qui": "lea"
+    },
+    "d": {
+     "qui": "tom",
+     "seance": 2
+    },
+    "e": {
+     "qui": "noa",
+     "seance": 4
+    },
+    "f": {
+     "qui": "ines",
+     "seance": 1
+    },
+    "g": {
+     "qui": "noa",
+     "seance": 5
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "texte": "Le tableau de mission de l'équipe Orion : quatre membres, sept tâches, six séances.",
+    "action": "onglet",
+    "valeur": "taches",
+    "pause": 4400
+   },
+   {
+    "texte": "Chaque tâche reçoit un responsable. Tom est le bricoleur de l'équipe : le montage est pour lui.",
+    "action": "regler",
+    "tache": "a",
+    "champ": "qui",
+    "valeur": "tom",
+    "pause": 3800
+   },
+   {
+    "texte": "Léa aime la logique : elle dessinera le logigramme. En haut, la jauge de chacun montre sa charge de travail.",
+    "action": "regler",
+    "tache": "b",
+    "champ": "qui",
+    "valeur": "lea",
+    "pause": 4400
+   },
+   {
+    "texte": "Le planning. Le montage et le logigramme n'attendent rien : séance 1, en parallèle.",
+    "action": "regler",
+    "tache": "a",
+    "champ": "seance",
+    "valeur": 1,
+    "pause": 3800
+   },
+   {
+    "texte": "Deux responsables différents peuvent travailler à la même séance.",
+    "action": "regler",
+    "tache": "b",
+    "champ": "seance",
+    "valeur": 1,
+    "pause": 3400
+   },
+   {
+    "texte": "La route jusqu'au quai attend le montage et le logigramme, et dure 2 séances : séances 2 et 3.",
+    "action": "regler",
+    "tache": "c",
+    "champ": "seance",
+    "valeur": 2,
+    "pause": 4600
+   },
+   {
+    "texte": "Le projet avance. Séance 2 : Tom a monté et testé le rover. La tâche passe à « Terminé ».",
+    "action": "regler",
+    "tache": "a",
+    "champ": "etat",
+    "valeur": "fini",
+    "pause": 4200
+   },
+   {
+    "texte": "Séance 2 : rover monté, les deux moteurs et le capteur de distance répondent.",
+    "action": "note",
+    "genre": "avancement",
+    "tache": "a",
+    "pause": 4800
+   }
+  ]
+ }
+}

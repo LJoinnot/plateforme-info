@@ -139,6 +139,33 @@
    ]
   },
   {
+   "id": "mpy-06",
+   "titre": "Python de l'éditeur 6 — Projet d'équipe : la mission drone",
+   "description": "Programmer à plusieurs : outil collaboratif, traces et journal de bord, état d'avancement, droit d'auteur, présentation et bilan.",
+   "etapes": [
+    {
+     "id": "mpy-06-l1",
+     "type": "lecon",
+     "titre": "Coder à plusieurs, garder des traces"
+    },
+    {
+     "id": "mpy-06-e1",
+     "type": "entrainement",
+     "titre": "Coder à plusieurs, garder des traces"
+    },
+    {
+     "id": "mpy-06-e2",
+     "type": "entrainement",
+     "titre": "Droit d'auteur, présentation et bilan"
+    },
+    {
+     "id": "mpy-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : la mission drone de l'équipe Sirius"
+    }
+   ]
+  },
+  {
    "id": "mpy-eval",
    "titre": "Évaluation — Python de l'éditeur",
    "description": "Le sommatif, ouvert par ton professeur.",

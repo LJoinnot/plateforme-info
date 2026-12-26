@@ -1,0 +1,601 @@
+{
+ "titre": "Mener la mission jusqu'au bout",
+ "enonce": "<p>Le projet est lancé : l'équipe dessine son algorithme, suit son avancement, puis clôture.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Avant de programmer, l'équipe dessine l'algorithme du rover. Il roule à 40 % ; dès que l'obstacle est à moins de 20 cm, il s'arrête et affiche l'icône « oui ». Construis ce logigramme, puis teste-le dans l'arène.",
+   "langage": "makecode",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire la distance de l'obstacle",
+     "py": "d = rover.distance()",
+     "genre": "es"
+    },
+    {
+     "id": "t20",
+     "texte": "distance < 20 ?",
+     "py": "d < 20",
+     "genre": "test"
+    },
+    {
+     "id": "t20b",
+     "texte": "distance > 20 ?",
+     "py": "d > 20",
+     "genre": "test"
+    },
+    {
+     "id": "stop",
+     "texte": "Arrêter le rover",
+     "py": "rover.arreter()",
+     "genre": "action"
+    },
+    {
+     "id": "go",
+     "texte": "Avancer à 40 %",
+     "py": "rover.avancer(40)",
+     "genre": "action"
+    },
+    {
+     "id": "oui",
+     "texte": "Afficher l'icône « oui »",
+     "py": "basic.show_icon(IconNames.YES)",
+     "genre": "es"
+    },
+    {
+     "id": "recule",
+     "texte": "Reculer à 40 %",
+     "py": "rover.reculer(40)",
+     "genre": "action"
+    }
+   ],
+   "verifs": [
+    {
+     "type": "rover",
+     "message": "Le rover ne s'arrête pas près de l'obstacle.",
+     "zone": "pres-du-mur",
+     "arret": true,
+     "scenario": {
+      "arene": {
+       "l": 220,
+       "h": 150,
+       "depart": {
+        "x": 20,
+        "y": 75,
+        "cap": 0
+       },
+       "murs": [
+        {
+         "x": 170,
+         "y": 20,
+         "l": 10,
+         "h": 110
+        }
+       ],
+       "zones": [
+        {
+         "id": "pres-du-mur",
+         "nom": "Stop ici",
+         "x": 150,
+         "y": 75,
+         "r": 13
+        }
+       ]
+      },
+      "duree": 12000
+     }
+    },
+    {
+     "type": "affichages",
+     "message": "Une fois arrêté, le rover doit afficher l'icône « oui ».",
+     "attendu": [
+      "YES"
+     ],
+     "scenario": {
+      "arene": {
+       "l": 220,
+       "h": 150,
+       "depart": {
+        "x": 20,
+        "y": 75,
+        "cap": 0
+       },
+       "murs": [
+        {
+         "x": 170,
+         "y": 20,
+         "l": 10,
+         "h": 110
+        }
+       ],
+       "zones": [
+        {
+         "id": "pres-du-mur",
+         "nom": "Stop ici",
+         "x": 150,
+         "y": 75,
+         "r": 13
+        }
+       ]
+      },
+      "duree": 12000
+     }
+    },
+    {
+     "type": "rover",
+     "message": "Avec l'obstacle plus près, le rover ne s'arrête pas devant lui.",
+     "zone": "pres-du-mur",
+     "arret": true,
+     "sansCollision": true,
+     "scenario": {
+      "arene": {
+       "l": 220,
+       "h": 150,
+       "depart": {
+        "x": 20,
+        "y": 75,
+        "cap": 0
+       },
+       "murs": [
+        {
+         "x": 120,
+         "y": 20,
+         "l": 10,
+         "h": 110
+        }
+       ],
+       "zones": [
+        {
+         "id": "pres-du-mur",
+         "nom": "Stop ici",
+         "x": 100,
+         "y": 75,
+         "r": 13
+        }
+       ]
+      },
+      "duree": 12000
+     }
+    },
+    {
+     "type": "symboles",
+     "message": "Le rover doit surveiller l'obstacle sans arrêt : il faut la boucle « toujours ».",
+     "symbole": "toujours",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "rover",
+     "message": "Le rover touche l'obstacle.",
+     "sansCollision": true,
+     "garde": true,
+     "scenario": {
+      "arene": {
+       "l": 220,
+       "h": 150,
+       "depart": {
+        "x": 20,
+        "y": 75,
+        "cap": 0
+       },
+       "murs": [
+        {
+         "x": 170,
+         "y": 20,
+         "l": 10,
+         "h": 110
+        }
+       ],
+       "zones": [
+        {
+         "id": "pres-du-mur",
+         "nom": "Stop ici",
+         "x": 150,
+         "y": 75,
+         "r": 13
+        }
+       ]
+      },
+      "duree": 12000
+     }
+    },
+    {
+     "type": "formes",
+     "message": "Une forme ne convient pas : rectangle pour une action, parallélogramme pour une entrée ou une sortie.",
+     "garde": true
+    }
+   ],
+   "solution": {
+    "arbre": [
+     {
+      "k": "toujours",
+      "v": "",
+      "corps": [
+       {
+        "k": "es",
+        "v": "lire"
+       },
+       {
+        "k": "si",
+        "v": "t20",
+        "oui": [
+         {
+          "k": "action",
+          "v": "stop"
+         },
+         {
+          "k": "es",
+          "v": "oui"
+         }
+        ],
+        "non": [
+         {
+          "k": "action",
+          "v": "go"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "points": 4,
+   "symboles": [
+    "action",
+    "es",
+    "si",
+    "tantque",
+    "toujours"
+   ],
+   "monde": {
+    "arene": {
+     "l": 220,
+     "h": 150,
+     "depart": {
+      "x": 20,
+      "y": 75,
+      "cap": 0
+     },
+     "murs": [
+      {
+       "x": 170,
+       "y": 20,
+       "l": 10,
+       "h": 110
+      }
+     ],
+     "zones": [
+      {
+       "id": "pres-du-mur",
+       "nom": "Stop ici",
+       "x": 150,
+       "y": 75,
+       "r": 13
+      }
+     ]
+    },
+    "duree": 12000
+   },
+   "astuce": "Dans la boucle « toujours » : lire la distance, puis un losange. Branche Oui : arrêter puis afficher. Branche Non : avancer."
+  },
+  {
+   "id": "p1",
+   "type": "projet",
+   "consigne": "Fais le point d'équipe : mets à jour l'état de chaque tâche d'après ce que disent les membres. Puis, dans le journal de bord, note le problème rencontré par Léa (genre « Problème rencontré », tâche C) et rédige un état d'avancement du projet.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "lea",
+     "nom": "Léa",
+     "icone": "👩‍🚀",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🧑‍🔧",
+     "atouts": [
+      "mécanique",
+      "programmation"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "rédaction",
+      "dessin"
+     ]
+    },
+    {
+     "id": "noa",
+     "nom": "Noa",
+     "icone": "🧑‍💼",
+     "atouts": [
+      "organisation",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Monter le rover",
+     "duree": 1,
+     "atout": "mécanique"
+    },
+    {
+     "id": "b",
+     "nom": "Dessiner le logigramme",
+     "duree": 1,
+     "atout": "logique"
+    },
+    {
+     "id": "c",
+     "nom": "Programmer la route jusqu'au quai",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Programmer l'arrêt devant l'obstacle",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Tester sur la piste et corriger",
+     "duree": 1,
+     "apres": [
+      "c",
+      "d"
+     ]
+    },
+    {
+     "id": "f",
+     "nom": "Préparer la présentation",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "g",
+     "nom": "Présenter le rover à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "e",
+      "f"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "etat",
+     "message": "Le montage du rover est terminé.",
+     "tache": "a",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "Le logigramme est terminé.",
+     "tache": "b",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "La route jusqu'au quai est en cours.",
+     "tache": "c",
+     "etat": "encours"
+    },
+    {
+     "type": "etat",
+     "message": "L'arrêt devant l'obstacle est terminé.",
+     "tache": "d",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "La présentation est en cours.",
+     "tache": "f",
+     "etat": "encours"
+    },
+    {
+     "type": "etat",
+     "message": "Les tests n'ont pas commencé : la tâche E reste « à faire ».",
+     "tache": "e",
+     "etat": "afaire"
+    },
+    {
+     "type": "etat",
+     "message": "La présentation à la classe n'a pas encore eu lieu.",
+     "tache": "g",
+     "etat": "afaire"
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « Problème rencontré » liée à la tâche C.",
+     "genre": "probleme",
+     "tache": "c",
+     "longueur": 10
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « État d'avancement ».",
+     "genre": "avancement",
+     "longueur": 10
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "tom",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "phase": null,
+      "qui": "lea",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "c": {
+      "phase": null,
+      "qui": "lea",
+      "seance": 2,
+      "etat": "encours"
+     },
+     "d": {
+      "phase": null,
+      "qui": "tom",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "e": {
+      "phase": null,
+      "qui": "noa",
+      "seance": 4,
+      "etat": "afaire"
+     },
+     "f": {
+      "phase": null,
+      "qui": "ines",
+      "seance": 1,
+      "etat": "encours"
+     },
+     "g": {
+      "phase": null,
+      "qui": "noa",
+      "seance": 5,
+      "etat": "afaire"
+     }
+    },
+    "journal": [
+     {
+      "genre": "probleme",
+      "tache": "c",
+      "texte": "Le rover dévie vers la gauche sur la route du quai."
+     },
+     {
+      "genre": "avancement",
+      "tache": "",
+      "texte": "Séance 4 : 3 tâches terminées sur 7, 2 en cours."
+     }
+    ]
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "tom",
+      "seance": 1
+     },
+     "b": {
+      "qui": "lea",
+      "seance": 1
+     },
+     "c": {
+      "qui": "lea",
+      "seance": 2
+     },
+     "d": {
+      "qui": "tom",
+      "seance": 2
+     },
+     "e": {
+      "qui": "noa",
+      "seance": 4
+     },
+     "f": {
+      "qui": "ines",
+      "seance": 1
+     },
+     "g": {
+      "qui": "noa",
+      "seance": 5
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 6,
+   "vues": [
+    "taches",
+    "journal"
+   ],
+   "nomProjet": "Mission rover",
+   "astuce": "« Terminé » seulement si c'est fini ET testé. Ce qui est commencé sans être fini est « en cours ».",
+   "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 4</strong></p><ul><li>Tom : « Le rover est monté et testé depuis la séance 1. L'arrêt devant l'obstacle est programmé et testé aussi. »</li><li>Léa : « Le logigramme est fini. La route jusqu'au quai n'est pas terminée : le rover dévie vers la gauche, je cherche encore. »</li><li>Inès : « J'ai commencé la présentation, il me reste les photos. »</li><li>Noa : « Rien de mon côté : j'attends le programme pour tester. »</li></ul></div>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Séance 4 : la route jusqu'au quai a du retard. Que fait une équipe organisée ?",
+   "choix": [
+    "Elle fait le point, adapte le planning et s'entraide",
+    "Elle ne dit rien et espère rattraper le retard",
+    "Elle supprime les tests pour gagner du temps"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets les étapes de la clôture dans l'ordre.",
+   "elements": [
+    "Faire le bilan : réussites et points à améliorer",
+    "Vérifier le rover face à l'objectif final",
+    "Ranger le matériel et archiver les fichiers",
+    "Présenter le rover à la classe"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Dans le bilan, on regarde le produit, mais aussi la démarche de l'équipe. Range chaque remarque.",
+   "categories": [
+    "Bilan du produit",
+    "Bilan de la démarche"
+   ],
+   "elements": [
+    "Le rover s'arrête à 12 cm de l'obstacle : objectif atteint",
+    "On a testé trop tard : la prochaine fois, on teste dès la séance 2",
+    "Le rover dévie encore un peu vers la gauche",
+    "Le journal de bord a aidé Tom à reprendre après son absence"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

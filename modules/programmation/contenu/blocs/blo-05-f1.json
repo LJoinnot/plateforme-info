@@ -148,6 +148,61 @@
    ],
    "points": 1,
    "multiple": false
+  },
+  {
+   "id": "l1",
+   "type": "logigramme",
+   "consigne": "Construis le logigramme de la veilleuse du dortoir. La carte lit le niveau de lumière, encore et encore : en dessous de 50, elle affiche l'icône « cœur » (veilleuse allumée) ; sinon, l'icône « non ».",
+   "langage": "makecode",
+   "banque": [
+    {
+     "id": "lire",
+     "texte": "Lire le niveau de lumière",
+     "py": "lumiere = input.light_level()",
+     "genre": "es"
+    },
+    {
+     "id": "t50",
+     "texte": "lumière < 50 ?",
+     "py": "lumiere < 50",
+     "genre": "test"
+    },
+    {
+     "id": "t50b",
+     "texte": "lumière > 50 ?",
+     "py": "lumiere > 50",
+     "genre": "test"
+    },
+    {
+     "id": "coeur",
+     "texte": "Afficher l'icône « cœur »",
+     "py": "basic.show_icon(IconNames.HEART)",
+     "genre": "es"
+    },
+    {
+     "id": "non",
+     "texte": "Afficher l'icône « non »",
+     "py": "basic.show_icon(IconNames.NO)",
+     "genre": "es"
+    },
+    {
+     "id": "zero",
+     "texte": "lumière ← 50",
+     "py": "lumiere = 50",
+     "genre": "action"
+    }
+   ],
+   "points": 3,
+   "symboles": [
+    "action",
+    "es",
+    "si",
+    "tantque",
+    "toujours"
+   ],
+   "capteurs": [
+    "lumiere"
+   ]
   }
  ]
 }

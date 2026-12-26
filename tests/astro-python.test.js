@@ -103,4 +103,15 @@ t("vérifications : structure, fonction, garde", () => {
   assert.ok(!A.verifier(tache, { code: "def carre(n):\n    return n + n" }).ok);
   assert.ok(A.verifier(tache, { code: "" }).vide);
 });
+t("console interactive : la valeur tapée s'affiche une seule fois, après l'invite", () => {
+  const vus = [];
+  const m = new A.Machine('age = int(input("Âge ? "))\nprint(age + 1)\n', { mode: "python", interactif: true, scenario: {}, ecouteur: { sortie: (texte, saisie) => vus.push([texte, saisie]) } });
+  m.avancer(m.t + 500);
+  assert.ok(m.attenteSaisie, "le programme attend la réponse de l'élève");
+  m.donnerSaisie("12");
+  m.avancer(m.t + 500);
+  assert.ok(m.termine && !m.erreur);
+  assert.deepStrictEqual(vus, [["Âge ? ", false], ["12\n", true], ["13\n", false]]);
+  assert.deepStrictEqual(m.lignesSortie(), ["Âge ? 12", "13"]);
+});
 console.log(n + " tests moteur AstroPython réussis");

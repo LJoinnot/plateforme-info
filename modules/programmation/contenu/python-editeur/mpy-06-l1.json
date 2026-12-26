@@ -1,0 +1,225 @@
+{
+ "titre": "Coder à plusieurs, garder des traces",
+ "sections": [
+  {
+   "titre": "L'outil collaboratif",
+   "html": "<p>En équipe, le pire ennemi s'appelle « programme_final_v3_bon_cette_fois.py » : chacun travaille sur sa copie, et plus personne ne sait laquelle est la bonne. La solution : un <strong>outil collaboratif</strong>, c'est-à-dire un <strong>espace partagé en ligne</strong> où toute l'équipe travaille sur <strong>les mêmes fichiers</strong>.</p><table><tr><th>Outil</th><th>À quoi il sert</th></tr><tr><td><strong>Documents partagés</strong></td><td>écrire à plusieurs le cahier des charges, la présentation</td></tr><tr><td><strong>Tableau des tâches</strong></td><td>voir qui fait quoi, et où en est chaque tâche</td></tr><tr><td><strong>Dépôt de code</strong></td><td>ranger le programme, avec l'historique de toutes ses versions</td></tr><tr><td><strong>Messagerie de l'équipe</strong></td><td>se prévenir, poser une question, décider</td></tr></table><p>Trois règles d'or : <strong>une seule version de référence</strong> (celle de l'espace partagé), des <strong>noms de fichiers clairs</strong>, et l'on <strong>prévient</strong> avant de modifier le travail d'un autre.</p><p>Ton école met souvent un tel espace à ta disposition, avec ton compte scolaire.</p><div class='cahier-charges'><p><strong>La mission de l'équipe Vega</strong></p><p>En 6 séances, livrer un programme qui fait décoller le drone, le fait passer par les trois balises et le ramène sur sa piste, puis présenter le vol à la classe. Chaque programmeur écrit sa fonction.</p></div>"
+  },
+  {
+   "titre": "Les traces : qui a fait quoi, et quand",
+   "html": "<p>Un bon outil collaboratif garde des <strong>traces</strong> du travail. Elles répondent à des questions que l'équipe se posera forcément :</p><table><tr><th>Trace</th><th>Elle répond à…</th></tr><tr><td><strong>L'historique des versions</strong></td><td>Qui a modifié ce fichier, quand, et quoi ? Comment retrouver la version d'hier ?</td></tr><tr><td><strong>Le journal de bord</strong></td><td>Où en est le projet ? Quel problème a-t-on rencontré ? Qu'a-t-on décidé, et pourquoi ?</td></tr><tr><td><strong>Les commentaires du code</strong></td><td>À quoi sert cette fonction ? Qui l'a écrite ?</td></tr></table><p>Une bonne note de journal est <strong>datée</strong>, dit <strong>qui</strong> écrit, et reste <strong>précise</strong> :</p><table><tr><th>Inutile</th><th>Utile</th></tr><tr><td>« Ça marche pas. »</td><td>« Séance 3, Hugo : le drone rate la balise 3, il pivote dans le mauvais sens. J'essaie pivoter(-90). »</td></tr></table><p>À quoi servent les traces ? À <strong>reprendre</strong> le travail d'un absent, à <strong>comprendre</strong> un choix trois semaines plus tard, à <strong>revenir en arrière</strong> après une erreur, et à <strong>montrer</strong> le travail de chacun.</p>"
+  },
+  {
+   "titre": "L'état d'avancement",
+   "html": "<p>À tout moment, l'équipe doit pouvoir répondre à la question : <strong>où en est-on ?</strong> Chaque tâche est <strong>à faire</strong>, <strong>en cours</strong> ou <strong>terminée</strong>, et l'on compare avec le planning.</p><ul><li><strong>Dans les temps</strong> : on continue.</li><li><strong>En retard</strong> : on le dit tout de suite, et l'équipe décide. S'entraider ? Simplifier ? Déplacer une tâche ?</li><li><strong>Bloqué</strong> : on note le problème dans le journal et on demande de l'aide.</li></ul><p>Cacher un retard ne le rattrape jamais. Un état d'avancement honnête, même mauvais, permet de réagir tant qu'il reste du temps.</p><div class='encadre'><strong>État d'avancement, séance 4.</strong> 3 tâches terminées sur 7, 2 en cours. La fonction tour_des_balises() a une séance de retard : Jade aide Hugo aujourd'hui.</div>"
+  },
+  {
+   "titre": "Un programme écrit à plusieurs",
+   "html": "<p>Pour programmer à plusieurs sans se gêner, on <strong>découpe le programme en fonctions</strong>, et chacun écrit la sienne :</p><pre class=\"code-lecon\"><code># Mission drone, équipe Vega\ndef decoller():            # Jade\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # Hugo\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.pivoter(-90)\n    drone.avancer(150)\n\ndef rentrer():             # Jade\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\n# Programme principal : assemblé et testé ensemble\ndecoller()\ntour_des_balises()\nrentrer()</code></pre><p>L'équipe se met d'accord <strong>avant</strong> sur le nom de chaque fonction et sur ce qu'elle doit faire : où est le drone quand elle commence, où il doit être quand elle se termine. Chacun <strong>teste sa partie</strong>, puis on <strong>assemble</strong> et l'on teste le tout. Et l'on ne modifie pas la fonction d'un autre sans le prévenir.</p><p>Les commentaires (<code>#</code>) font partie des traces : ils disent qui a écrit quoi, et pourquoi.</p>"
+  },
+  {
+   "titre": "Le droit d'auteur",
+   "html": "<p>Une image, une musique, une vidéo, un texte, un programme : toute création a un <strong>auteur</strong>, et la loi le protège automatiquement. « Trouvé sur Internet » ne veut pas dire « libre de droits ».</p><table><tr><th>Situation</th><th>Peut-on l'utiliser ?</th></tr><tr><td>Aucune indication</td><td><strong>Non</strong>, pas sans l'accord de l'auteur : par défaut, tous les droits sont réservés</td></tr><tr><td>Une <strong>licence libre</strong> est affichée</td><td><strong>Oui</strong>, en respectant ses conditions</td></tr><tr><td>C'est l'équipe qui l'a créé</td><td><strong>Oui</strong> : vous en êtes les auteurs</td></tr></table><p>Les licences libres les plus courantes, les licences « Creative Commons », se lisent comme un code :</p><table><tr><th>Code</th><th>Condition</th></tr><tr><td><strong>BY</strong></td><td>citer l'auteur</td></tr><tr><td><strong>NC</strong></td><td>pas d'utilisation commerciale</td></tr><tr><td><strong>ND</strong></td><td>pas de modification</td></tr><tr><td><strong>SA</strong></td><td>partager dans les mêmes conditions</td></tr></table><p>Dans tous les cas, on <strong>cite ses sources</strong> : l'auteur, le titre, l'adresse où on l'a trouvé et la licence. Du code repris se signale aussi en commentaire. Et cela vaut dans l'autre sens : votre programme et votre présentation sont <strong>vos</strong> créations.</p>"
+  },
+  {
+   "titre": "Présenter et faire le bilan",
+   "html": "<p>La <strong>présentation finale</strong> montre le produit et raconte le projet. Un plan qui marche :</p><ol><li>l'équipe et l'<strong>objectif</strong> du projet ;</li><li>la <strong>démonstration</strong> : le drone vole ! Avec une vidéo de secours, au cas où ;</li><li>l'<strong>organisation</strong> : qui a fait quoi, avec quel planning ;</li><li>une <strong>difficulté</strong> rencontrée, et la solution trouvée ;</li><li>les <strong>sources</strong>, puis les questions.</li></ol><p>Chacun prend la parole, et l'équipe s'entraîne au moins une fois avant le jour J.</p><p>Reste le <strong>bilan</strong>, en deux parties :</p><table><tr><th>Bilan du produit</th><th>Bilan de la démarche</th></tr><tr><td>Le drone fait-il ce que demandait l'objectif final ? Que manque-t-il ?</td><td>Comment avons-nous travaillé ? Qu'est-ce qui nous a aidés, ou freinés ? Que ferions-nous autrement ?</td></tr></table><p>Analyser sa démarche, ce n'est pas chercher un coupable : c'est ce qui rend l'équipe meilleure au projet suivant.</p>"
+  }
+ ],
+ "demo": {
+  "type": "projet",
+  "titre": "L'espace partagé de l'équipe Vega",
+  "nomProjet": "Mission drone",
+  "membres": [
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍✈️",
+    "atouts": [
+     "programmation",
+     "tests"
+    ]
+   },
+   {
+    "id": "hugo",
+    "nom": "Hugo",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation",
+     "logique"
+    ]
+   },
+   {
+    "id": "lina",
+    "nom": "Lina",
+    "icone": "👩‍🎓",
+    "atouts": [
+     "rédaction",
+     "recherche"
+    ]
+   },
+   {
+    "id": "enzo",
+    "nom": "Enzo",
+    "icone": "🧑‍🎤",
+    "atouts": [
+     "organisation",
+     "expression orale"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "a",
+    "nom": "Écrire le cahier des charges du vol",
+    "duree": 1,
+    "atout": "organisation"
+   },
+   {
+    "id": "b",
+    "nom": "Programmer decoller() et rentrer()",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "a"
+    ]
+   },
+   {
+    "id": "c",
+    "nom": "Programmer tour_des_balises()",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "a"
+    ]
+   },
+   {
+    "id": "d",
+    "nom": "Assembler et tester le programme",
+    "duree": 1,
+    "atout": "tests",
+    "apres": [
+     "b",
+     "c"
+    ]
+   },
+   {
+    "id": "e",
+    "nom": "Chercher les images et la musique",
+    "duree": 1,
+    "atout": "recherche"
+   },
+   {
+    "id": "f",
+    "nom": "Monter la présentation",
+    "duree": 2,
+    "atout": "rédaction",
+    "apres": [
+     "e"
+    ]
+   },
+   {
+    "id": "g",
+    "nom": "Présenter le vol à la classe",
+    "duree": 1,
+    "atout": "expression orale",
+    "apres": [
+     "d",
+     "f"
+    ]
+   }
+  ],
+  "seances": 6,
+  "champs": [
+   "etat"
+  ],
+  "depart": {
+   "taches": {
+    "a": {
+     "qui": "enzo",
+     "seance": 1,
+     "etat": "fini"
+    },
+    "b": {
+     "qui": "jade",
+     "seance": 2,
+     "etat": "fini"
+    },
+    "c": {
+     "qui": "hugo",
+     "seance": 2
+    },
+    "d": {
+     "qui": "jade",
+     "seance": 4
+    },
+    "e": {
+     "qui": "lina",
+     "seance": 1,
+     "etat": "fini"
+    },
+    "f": {
+     "qui": "lina",
+     "seance": 2,
+     "etat": "encours"
+    },
+    "g": {
+     "qui": "enzo",
+     "seance": 5
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "texte": "L'espace partagé de l'équipe Vega, à la séance 3. Tout le monde voit le même tableau, à jour.",
+    "action": "onglet",
+    "valeur": "taches",
+    "pause": 4400
+   },
+   {
+    "texte": "Hugo a commencé sa fonction : la tâche passe à « En cours ».",
+    "action": "regler",
+    "tache": "c",
+    "champ": "etat",
+    "valeur": "encours",
+    "pause": 3800
+   },
+   {
+    "texte": "Séance 3, Hugo : le drone rate la balise 3, il pivote dans le mauvais sens.",
+    "action": "note",
+    "genre": "probleme",
+    "tache": "c",
+    "pause": 5200
+   },
+   {
+    "texte": "Séance 3 : Jade aide Hugo sur tour_des_balises() jusqu'à la fin de la séance.",
+    "action": "note",
+    "genre": "decision",
+    "tache": "c",
+    "pause": 5000
+   },
+   {
+    "texte": "Le planning montre qui travaille à chaque séance : le retard se voit tout de suite.",
+    "action": "onglet",
+    "valeur": "planning",
+    "pause": 4400
+   },
+   {
+    "texte": "Séance 4 : la fonction est corrigée et testée. « Terminé » veut dire « testé ».",
+    "action": "regler",
+    "tache": "c",
+    "champ": "etat",
+    "valeur": "fini",
+    "pause": 4200
+   },
+   {
+    "texte": "Photo du drone : K. Lambert, photothèque de l'Agence, licence libre (auteur à citer).",
+    "action": "note",
+    "genre": "source",
+    "tache": "f",
+    "pause": 5400
+   }
+  ]
+ }
+}

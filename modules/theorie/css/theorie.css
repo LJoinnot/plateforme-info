@@ -209,6 +209,11 @@ div.activite-etiqueter { display: grid; grid-template-columns: minmax(0, 3fr) mi
 .lecon-theorie .lecon-texte { overflow-wrap: anywhere; }
 .lecon-theorie .lecon-texte .encadre { border-left: 4px solid var(--lien); background: var(--lecon-fond); padding: .5rem .8rem; border-radius: 0 8px 8px 0; margin: .6rem 0; }
 .lecon-theorie .lecon-texte .attention { border-left-color: var(--avertissement); background: var(--avertissement-fond); }
+/* Cahier des charges, mission d'une équipe, point d'équipe : encadré des leçons et des consignes (galaxie des 4e) */
+.cahier-charges { border: 1px dashed rgba(148, 163, 184, .7); border-left: 4px solid #f59e0b; background: rgba(245, 158, 11, .09); padding: .5rem .8rem; border-radius: 0 8px 8px 0; margin: .6rem 0; overflow-wrap: anywhere; }
+.cahier-charges > :first-child { margin-top: 0; }
+.cahier-charges > :last-child { margin-bottom: 0; }
+.cahier-charges ul { padding-left: 1.2rem; }
 .lecon-theorie .lecon-texte kbd { font-family: var(--police-code); padding: .05rem .35rem; border: 1px solid var(--bordure); border-bottom-width: 3px; border-radius: 4px; background: var(--code-fond); }
 .lecon-theorie .lecon-texte code { overflow-wrap: anywhere; }
 /* Schémas à légender : les noms sont cachés (c'est l'élève qui les place) */

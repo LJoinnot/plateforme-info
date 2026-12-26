@@ -1,0 +1,342 @@
+{
+ "titre": "Droit d'auteur, présentation et bilan",
+ "enonce": "<p>Le drone vole. Il reste à présenter le projet sans voler le travail des autres, puis à faire le bilan.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "L'équipe peut-elle l'utiliser dans sa présentation ?",
+   "categories": [
+    "Oui, en citant l'auteur",
+    "Non, pas sans autorisation"
+   ],
+   "elements": [
+    "Une photo sous licence libre : réutilisation permise si l'on cite l'auteur",
+    "Une image trouvée en ligne, sans aucune indication",
+    "Le dernier tube d'une chanteuse célèbre, en musique de fond",
+    "Le plan de vol dessiné par Lina, de l'équipe",
+    "Dix lignes de code publiées sous licence libre"
+   ],
+   "solution": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Sous une image, tu lis « licence libre BY-NC ». Qu'as-tu le droit de faire ?",
+   "choix": [
+    "La réutiliser sans rien indiquer",
+    "Rien du tout : NC veut dire « non copiable »",
+    "La réutiliser en citant l'auteur, mais pas pour gagner de l'argent"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1,
+   "astuce": "BY : citer l'auteur. NC : pas d'utilisation commerciale."
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Hugo reprend dix lignes d'un programme publié sous licence libre. Que fait l'équipe ?",
+   "choix": [
+    "Elle indique la source et la licence, en commentaire dans le code et dans le journal",
+    "Elle ne dit rien : dix lignes, ce n'est pas grave",
+    "Elle change le nom des variables pour que cela ne se voie pas"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets le plan de la présentation finale dans l'ordre.",
+   "elements": [
+    "Raconter une difficulté et sa solution",
+    "Présenter l'équipe et l'objectif du projet",
+    "Citer les sources, puis répondre aux questions",
+    "Faire la démonstration : le vol du drone",
+    "Expliquer l'organisation : qui a fait quoi"
+   ],
+   "ordre": [
+    1,
+    3,
+    4,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "projet",
+   "consigne": "Clôture le projet. Passe à « Terminé » les deux dernières tâches. Dans le journal de bord, note la source de la photo de couverture (genre « Source utilisée », tâche F : auteur, origine, licence) et rédige le bilan du projet (genre « Bilan du projet » : le produit, puis la démarche).",
+   "points": 4,
+   "membres": [
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍✈️",
+     "atouts": [
+      "programmation",
+      "tests"
+     ]
+    },
+    {
+     "id": "hugo",
+     "nom": "Hugo",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "lina",
+     "nom": "Lina",
+     "icone": "👩‍🎓",
+     "atouts": [
+      "rédaction",
+      "recherche"
+     ]
+    },
+    {
+     "id": "enzo",
+     "nom": "Enzo",
+     "icone": "🧑‍🎤",
+     "atouts": [
+      "organisation",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Écrire le cahier des charges du vol",
+     "duree": 1,
+     "atout": "organisation"
+    },
+    {
+     "id": "b",
+     "nom": "Programmer decoller() et rentrer()",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "a"
+     ]
+    },
+    {
+     "id": "c",
+     "nom": "Programmer tour_des_balises()",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Assembler et tester le programme",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "b",
+      "c"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Chercher les images et la musique",
+     "duree": 1,
+     "atout": "recherche"
+    },
+    {
+     "id": "f",
+     "nom": "Monter la présentation",
+     "duree": 2,
+     "atout": "rédaction",
+     "apres": [
+      "e"
+     ]
+    },
+    {
+     "id": "g",
+     "nom": "Présenter le vol à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "d",
+      "f"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "etat",
+     "message": "Le montage de la présentation est terminé.",
+     "tache": "f",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "La présentation à la classe a eu lieu : terminé.",
+     "tache": "g",
+     "etat": "fini"
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « Source utilisée » liée à la tâche F (auteur, origine, licence).",
+     "genre": "source",
+     "tache": "f",
+     "longueur": 20
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « Bilan du projet » (le produit, puis la démarche).",
+     "genre": "bilan",
+     "longueur": 20
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "enzo",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "phase": null,
+      "qui": "jade",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "c": {
+      "phase": null,
+      "qui": "hugo",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "d": {
+      "phase": null,
+      "qui": "jade",
+      "seance": 4,
+      "etat": "fini"
+     },
+     "e": {
+      "phase": null,
+      "qui": "lina",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "f": {
+      "phase": null,
+      "qui": "lina",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "g": {
+      "phase": null,
+      "qui": "enzo",
+      "seance": 5,
+      "etat": "fini"
+     }
+    },
+    "journal": [
+     {
+      "genre": "source",
+      "tache": "f",
+      "texte": "Photo de couverture : K. Lambert, photothèque de l'Agence, licence libre, auteur à citer."
+     },
+     {
+      "genre": "bilan",
+      "tache": "",
+      "texte": "Produit conforme à l'objectif. Démarche : tests trop tardifs, on testera dès la première fonction."
+     }
+    ]
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "enzo",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "qui": "jade",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "c": {
+      "qui": "hugo",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "d": {
+      "qui": "jade",
+      "seance": 4,
+      "etat": "fini"
+     },
+     "e": {
+      "qui": "lina",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "f": {
+      "qui": "lina",
+      "seance": 2,
+      "etat": "encours"
+     },
+     "g": {
+      "qui": "enzo",
+      "seance": 5
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 6,
+   "vues": [
+    "taches",
+    "journal"
+   ],
+   "nomProjet": "Mission drone",
+   "astuce": "Une source complète : l'auteur, l'endroit où l'on a trouvé l'image, et la licence.",
+   "html": "<div class='cahier-charges'><p><strong>Fin de la séance 6</strong></p><ul><li>Lina : « La présentation est montée. Sa photo de couverture vient de la photothèque de l'Agence : auteur K. Lambert, licence libre, auteur à citer. »</li><li>Enzo : « La présentation à la classe a eu lieu : le drone a passé les trois balises et s'est posé sur sa piste. »</li><li>Toute l'équipe : « Le produit est conforme à l'objectif. Côté démarche, nous avons testé trop tard : la prochaine fois, on teste dès la première fonction écrite. »</li></ul></div>"
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Bilan du produit, ou bilan de la démarche ?",
+   "categories": [
+    "Bilan du produit",
+    "Bilan de la démarche"
+   ],
+   "elements": [
+    "Le drone passe par les trois balises",
+    "Nous avons testé trop tard",
+    "L'atterrissage se fait à 20 cm du centre de la piste",
+    "Le journal de bord nous a aidés quand Hugo était absent"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2
+  }
+ ]
+}

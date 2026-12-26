@@ -138,7 +138,7 @@ for (const [route, pre, titre, dossier] of MODULES.filter(([r, p]) => !FILTRE.le
       await pr.goto(B + `#/${route}/lecon/${e.id}`); await pr.waitForSelector("#vueLecon", { timeout: 15000 }); await wait(500);
       if (await pr.$("#boutonDemo")) {
         await pr.click("#boutonDemo"); await wait(6000);
-        ok(await pr.evaluate(() => !!document.querySelector(".demo .atelier-prog, .demo svg, .demo-scene svg, .atelier-prog, .demo-scene .gt")), `${e.id} : démonstration affichée`);
+        ok(await pr.evaluate(() => !!document.querySelector(".demo .atelier-prog, .demo svg, .demo-scene svg, .atelier-prog, .demo-scene .gt, .demo-scene .sys, .demo-scene .logi, .demo-scene .proj")), `${e.id} : démonstration affichée`);
         await capture(pr, e.id);
       }
       const d = await pr.evaluate(verif); ok(d.length === 0, `${e.id} : leçon sans débordement ${d.slice(0, 3).join(" | ")}`);
@@ -150,7 +150,9 @@ for (const [route, pre, titre, dossier] of MODULES.filter(([r, p]) => !FILTRE.le
     const taches = e.type === "formatif" ? (source[e.id] || {}).taches : JSON.parse(fs.readFileSync(`modules/${dossier}/${e.id}.json`, "utf8")).taches;
     if (!taches) { ok(false, `${e.id} : corrigé privé introuvable (${SOURCE})`); continue; }
     const progs = taches.filter((x) => x.type === "programme");
-    ok(await pr.evaluate((n) => document.querySelectorAll(".atelier-prog").length === n, progs.length), `${e.id} : ${progs.length} atelier(s) de programmation`);
+    const logis = taches.filter((x) => x.type === "logigramme"); // chaque logigramme montre sa traduction dans un atelier en lecture seule
+    ok(await pr.evaluate((n) => document.querySelectorAll(".atelier-prog").length === n, progs.length + logis.length), `${e.id} : ${progs.length} atelier(s) de programmation` + (logis.length ? ` et ${logis.length} logigramme(s) traduit(s)` : ""));
+    ok(await pr.evaluate((n) => document.querySelectorAll(".logi .logi-zone").length === n, logis.length), `${e.id} : ${logis.length} logigramme(s) à construire`);
     if (progs.some((x) => x.langage === "blocs")) ok(await pr.evaluate(() => !!document.querySelector(".atelier-prog .blocklySvg")), `${e.id} : éditeur par blocs affiché`);
     if (progs.some((x) => x.langage !== "blocs")) ok(await pr.evaluate(() => !!document.querySelector(".atelier-prog .cm-editor")), `${e.id} : éditeur Python affiché`);
     if (e.id.endsWith("-e1") || e.type === "formatif") await capture(pr, e.id + "-depart");
@@ -251,14 +253,188 @@ if (!FILTRE.length || FILTRE.includes("securite") || FILTRE.includes("sec")) {
   await pc.close();
 }
 
+// Compléments du référentiel (unités 4, 5 et 8) : les trois simulateurs manipulés avec les vrais boutons, et pas seulement restaurés
+global.AstroPython = A;
+const contenu = (dossier, id) => JSON.parse(fs.readFileSync(`modules/${dossier}/${id}.json`, "utf8"));
+const valeurDe = (p, id) => p.evaluate((idT) => window.__zoneTheorie.blocs.find((x) => x.tache.id === idT).activite.valeur(), id);
+const ouvrir = async (p, hash, sel) => { await p.goto(B + hash); await p.waitForSelector(sel, { timeout: 30000 }); await wait(1500); };
+const etapesLogigramme = (arbre, chemin = []) => arbre.flatMap((n, i) => [[chemin.join("."), i, n.k, n.v || ""], ...["oui", "non", "corps"].flatMap((c) => (n[c] ? etapesLogigramme(n[c], [...chemin, i, c]) : []))]);
+async function construireLogigramme(p, tache) { // comme l'élève : le + d'une flèche, le symbole, puis son texte
+  const sel = `section.activite[data-tache="${tache.id}"] .logi `;
+  for (const [chemin, position, k, v] of etapesLogigramme(tache.solution.arbre)) {
+    await p.click(sel + `.logi-plus[data-chemin="${chemin}"][data-position="${position}"]`);
+    await p.click(sel + `[data-ajouter="${k}"]`);
+    if (v) await p.click(sel + `[data-texte="${v}"]`);
+  }
+  return sel;
+}
+if (!FILTRE.length || FILTRE.includes("python") || FILTRE.includes("pyt")) {
+  const pl = await page();
+  await login(pl, "DEMO-PROF-2026");
+  await ouvrir(pl, "#/python/exercice/pyt-07-e2", ".logi .cm-editor");
+  const tache = contenu("programmation/contenu/python", "pyt-07-e2").taches.find((x) => x.type === "logigramme" && x.solution.arbre.some((n) => n.k === "si"));
+  const bloc = `section.activite[data-tache="${tache.id}"] .logi `;
+  ok(await pl.$eval(bloc + ".logi-zone", (z) => !z.querySelector(".logi-noeud") && z.querySelectorAll(".logi-plus").length === 1), "pyt-07-e2 : logigramme vide au départ, un seul + entre Début et Fin");
+  const sel = await construireLogigramme(pl, tache);
+  const construit = await valeurDe(pl, tache.id);
+  ok(JSON.stringify(construit.arbre) === JSON.stringify(tache.solution.arbre), "pyt-07-e2 : logigramme construit au clic (+, symbole, texte) = solution");
+  ok(E.gradeTask(tache, construit).ok, "pyt-07-e2 : le logigramme construit au clic est validé par le moteur");
+  const attendu = E.logigramme.compiler(tache, tache.solution.arbre).code;
+  const affiche = await pl.$eval(sel + ".cm-content", (x) => [...x.querySelectorAll(".cm-line")].map((l) => l.textContent).join("\n"));
+  ok(affiche.trim() === attendu.trim(), "pyt-07-e2 : la traduction en Python s'écrit à côté du logigramme " + (affiche.trim() === attendu.trim() ? "" : JSON.stringify(affiche)));
+  ok(await pl.$eval(sel + ".logi-zone", (z) => z.querySelectorAll(".logi-test").length === 1 && z.querySelectorAll(".logi-oui, .logi-non").length === 2 && [...z.querySelectorAll(".logi-etq")].map((x) => x.textContent).join() === "Oui,Non"), "pyt-07-e2 : losange à deux branches Oui / Non");
+  const essai = tache.verifs.find((v) => v.type === "sortie" && v.scenario && (v.scenario.entrees || []).length);
+  await pl.click(sel + ".ap-lancer");
+  for (const v of essai.scenario.entrees) { await pl.waitForSelector(sel + ".console-saisie:not([hidden])", { timeout: 5000 }); await pl.type(sel + ".console-champ", String(v)); await pl.keyboard.press("Enter"); await wait(300); }
+  await wait(600);
+  const lignes = (await pl.$eval(sel + ".console-sortie", (x) => x.textContent)).split("\n").map((l) => l.trim()).filter(Boolean);
+  const utiles = lignes.filter((l) => !/Fin du programme/.test(l));
+  ok(essai.attendu.every((l, i) => utiles[utiles.length - essai.attendu.length + i] === String(l)) && utiles.length === essai.scenario.entrees.length + essai.attendu.length,
+    `pyt-07-e2 : le logigramme s'exécute dans la console, chaque saisie affichée une seule fois (${utiles.join(" | ")})`);
+  await capture(pl, "pyt-07-e2-logigramme");
+  // Outils d'un symbole : changer la forme (le dessin compte), déplacer, supprimer
+  const premier = tache.solution.arbre[0];
+  await pl.click(sel + ".logi-racine > .logi-noeud");
+  await pl.click(sel + '[data-outil="forme"]');
+  const mauvaiseForme = await valeurDe(pl, tache.id);
+  ok(mauvaiseForme.arbre[0].k !== premier.k && !E.gradeTask(tache, mauvaiseForme).ok && E.logigramme.compiler(tache, mauvaiseForme.arbre).formes === 1, "pyt-07-e2 : une entrée dessinée dans un rectangle n'est pas validée");
+  await pl.click(sel + '[data-outil="forme"]');
+  await pl.click(sel + '[data-outil="descendre"]');
+  ok((await valeurDe(pl, tache.id)).arbre[1].v === premier.v, "pyt-07-e2 : « Descendre » déplace le symbole choisi");
+  await pl.click(sel + '[data-outil="monter"]');
+  ok(JSON.stringify((await valeurDe(pl, tache.id)).arbre) === JSON.stringify(tache.solution.arbre), "pyt-07-e2 : « Monter » le remet à sa place");
+  await pl.click(sel + '[data-outil="supprimer"]');
+  const sansPremier = await valeurDe(pl, tache.id);
+  ok(sansPremier.arbre.length === tache.solution.arbre.length - 1 && !E.gradeTask(tache, sansPremier).ok, "pyt-07-e2 : « Supprimer » retire le symbole, le logigramme n'est plus validé");
+  ok((await pl.evaluate(verif)).length === 0, "pyt-07-e2 : logigramme sans débordement");
+  await pl.close();
+}
+if (!FILTRE.length || FILTRE.includes("blocs") || FILTRE.includes("blo")) {
+  // Logigramme d'un programme pour la carte : boucle « toujours », exécution sur la carte simulée
+  const pb = await page();
+  await login(pb, "DEMO-PROF-2026");
+  await ouvrir(pb, "#/blocs/exercice/blo-05-e3", ".logi .cm-editor");
+  const tache = contenu("programmation/contenu/blocs", "blo-05-e3").taches.find((x) => x.type === "logigramme" && x.solution.arbre.some((n) => n.k === "toujours"));
+  const sel = await construireLogigramme(pb, tache);
+  const construit = await valeurDe(pb, tache.id);
+  ok(JSON.stringify(construit.arbre) === JSON.stringify(tache.solution.arbre) && E.gradeTask(tache, construit).ok, "blo-05-e3 : logigramme avec boucle « toujours » construit au clic et validé");
+  ok(await pb.$eval(sel + ".cm-content", (x) => /def on_forever\(\):/.test(x.textContent) && /basic\.forever\(on_forever\)/.test(x.textContent)), "blo-05-e3 : la boucle « toujours » devient la fonction toujours de l'éditeur");
+  await pb.click(sel + ".ap-lancer"); await wait(2500);
+  const carte = await pb.evaluate((s) => ({ erreur: (document.querySelector(s + ".ap-erreur") || {}).textContent || "", allumees: document.querySelectorAll(s + ".ab-led.allumee").length }), sel);
+  ok(!carte.erreur && carte.allumees >= 5, `blo-05-e3 : la traduction tourne sur la carte simulée (${carte.allumees} lumières allumées) ${carte.erreur}`);
+  await capture(pb, "blo-05-e3-logigramme");
+  await pb.evaluate((s) => { const a = document.querySelector(s + ".ap-arreter"); if (a && !a.disabled) a.click(); }, sel);
+  // Tableau de bord du projet : responsables (listes), planning (cases), journal de bord (formulaire)
+  await ouvrir(pb, "#/blocs/exercice/blo-09-e1", ".proj");
+  const ex1 = contenu("programmation/contenu/blocs", "blo-09-e1");
+  const repartir = ex1.taches.find((x) => x.type === "projet" && (x.champs || []).includes("qui"));
+  const planifier = ex1.taches.find((x) => x.type === "projet" && (x.vues || []).includes("planning"));
+  const proj = (x) => `section.activite[data-tache="${x.id}"] .proj `;
+  const onglet = async (x, vue) => { if ((x.vues || ["taches", "planning", "journal"]).length > 1) { await pb.click(proj(x) + `.gt-onglet[data-vue="${vue}"]`); await wait(80); } };
+  ok(!E.gradeTask(repartir, await valeurDe(pb, repartir.id)).ok, "blo-09-e1 : au départ, la répartition n'est pas validée");
+  for (const [id, e] of Object.entries(repartir.solution.taches)) await pb.select(proj(repartir) + `select.proj-champ[data-champ="qui"][data-tache="${id}"]`, e.qui);
+  const reparti = await valeurDe(pb, repartir.id);
+  ok(E.gradeTask(repartir, reparti).ok, "blo-09-e1 : responsables choisis dans les listes, répartition validée");
+  const charges = E.projet.charges(repartir, reparti);
+  const jauges = await pb.$$eval(proj(repartir) + ".proj-membre", (l) => Object.fromEntries(l.map((m) => [m.dataset.membre, parseInt(m.querySelector(".proj-charge-texte").textContent, 10) || 0])));
+  ok(JSON.stringify(jauges) === JSON.stringify(charges), "blo-09-e1 : la charge de chaque membre s'affiche sous son prénom " + JSON.stringify(jauges));
+  await onglet(planifier, "planning");
+  const departPlan = (planifier.depart && planifier.depart.taches) || {};
+  for (const [id, e] of Object.entries(planifier.solution.taches)) if (e.seance !== (departPlan[id] || {}).seance) await pb.click(proj(planifier) + `.proj-ligne[data-tache="${id}"] .proj-case[data-seance="${e.seance}"]`);
+  const planifie = await valeurDe(pb, planifier.id);
+  ok(E.gradeTask(planifier, planifie).ok, "blo-09-e1 : séances choisies au clic dans le planning, planning validé");
+  const occupees = planifier.taches.reduce((s, x) => s + (Number(x.duree) || 1), 0);
+  ok(await pb.$$eval(proj(planifier) + ".proj-case.pris", (l) => l.length) === occupees && await pb.$$eval(proj(planifier) + ".proj-bilan td", (l) => l.filter((c) => c.textContent.trim()).length) <= occupees,
+    `blo-09-e1 : ${occupees} séances occupées coloriées, tableau « Qui travaille à chaque séance ? »`);
+  const premiere = planifier.taches[0].id, s0 = planifier.solution.taches[premiere].seance;
+  await pb.click(proj(planifier) + `.proj-ligne[data-tache="${premiere}"] .proj-case[data-seance="${s0}"]`);
+  ok((await valeurDe(pb, planifier.id)).taches[premiere].seance === null && !E.gradeTask(planifier, await valeurDe(pb, planifier.id)).ok, "blo-09-e1 : un second clic enlève la tâche du planning");
+  await capture(pb, "blo-09-e1-planning");
+  ok((await pb.evaluate(verif)).length === 0, "blo-09-e1 : tableau de bord sans débordement");
+  await ouvrir(pb, "#/blocs/exercice/blo-09-e2", ".proj");
+  const suivi = contenu("programmation/contenu/blocs", "blo-09-e2").taches.find((x) => x.type === "projet");
+  const departSuivi = suivi.depart.taches;
+  for (const [id, e] of Object.entries(suivi.solution.taches)) if (e.etat !== (departSuivi[id].etat || "afaire")) { await onglet(suivi, "taches"); await pb.select(proj(suivi) + `select.proj-champ[data-champ="etat"][data-tache="${id}"]`, e.etat); }
+  await onglet(suivi, "journal");
+  await pb.click(proj(suivi) + ".proj-ajouter");
+  ok((await valeurDe(pb, suivi.id)).journal.length === 0 && /Écris d'abord/.test(await pb.$eval(proj(suivi) + ".expl-statut", (x) => x.textContent)), "blo-09-e2 : une note vide n'entre pas dans le journal");
+  for (const n of suivi.solution.journal) {
+    await pb.select(proj(suivi) + 'select[data-champ="genre"]', n.genre);
+    await pb.select(proj(suivi) + 'select[data-champ="tacheNote"]', n.tache || "");
+    await pb.type(proj(suivi) + ".proj-texte", n.texte);
+    await pb.click(proj(suivi) + ".proj-ajouter"); await wait(100);
+  }
+  const suiviFait = await valeurDe(pb, suivi.id);
+  ok(suiviFait.journal.length === suivi.solution.journal.length && E.gradeTask(suivi, suiviFait).ok, "blo-09-e2 : états mis à jour et notes écrites dans le journal de bord, suivi validé");
+  ok(await pb.$eval(proj(suivi) + ".proj-avancement", (x) => x.textContent) === `${Object.values(suivi.solution.taches).filter((e) => e.etat === "fini").length} / ${suivi.taches.length} terminées`, "blo-09-e2 : compteur des tâches terminées");
+  await capture(pb, "blo-09-e2-journal");
+  await pb.click(proj(suivi) + ".proj-note .proj-oter");
+  ok((await valeurDe(pb, suivi.id)).journal.length === suivi.solution.journal.length - 1, "blo-09-e2 : une note peut être supprimée");
+  ok((await pb.evaluate(verif)).length === 0, "blo-09-e2 : journal de bord sans débordement");
+  await pb.close();
+}
+if (!FILTRE.length || FILTRE.includes("securite") || FILTRE.includes("sec")) {
+  const ps = await page();
+  await login(ps, "DEMO-PROF-2026");
+  // Compte créé avec le formulaire : le mot de passe tapé n'est pas gardé, seulement sa solidité
+  await ouvrir(ps, "#/securite/exercice/sec-07-e1", ".sys");
+  const creer = contenu("securite/contenu", "sec-07-e1").taches.find((x) => x.type === "systeme" && x.verifs.some((v) => v.type === "compte" && v.mdp === 2));
+  const nouveau = creer.verifs.find((v) => v.type === "compte").nom;
+  const sys = (x) => `section.activite[data-tache="${x.id}"] .sys `;
+  await ps.click(sys(creer) + ".sys-ajouter");
+  await ps.type(sys(creer) + '.sys-formulaire input[type="text"]', nouveau);
+  await ps.type(sys(creer) + '.sys-formulaire input[type="password"]', "Orion-Vega-2026!");
+  ok(await ps.$eval(sys(creer) + ".sys-jauge", (x) => x.textContent) === "Solide.", "sec-07-e1 : la jauge juge le mot de passe tapé");
+  await ps.click(sys(creer) + '.sys-formulaire button[type="submit"]'); await wait(200);
+  const cree = await valeurDe(ps, creer.id);
+  ok(E.gradeTask(creer, cree).ok && !JSON.stringify(cree).includes("Orion-Vega"), "sec-07-e1 : compte créé avec le formulaire et validé, mot de passe jamais enregistré");
+  await capture(ps, "sec-07-e1-compte");
+  // Ligne de commande : créer un compte, lui refuser l'écriture, contrôler
+  await ouvrir(ps, "#/securite/exercice/sec-07-e2", ".sys");
+  const cmd = contenu("securite/contenu", "sec-07-e2").taches.find((x) => x.type === "systeme" && (x.vues || []).join() === "terminal" && x.verifs.some((v) => v.type === "compte"));
+  const qui = cmd.verifs.find((v) => v.type === "compte").nom, dossier = "C:\\" + cmd.verifs.find((v) => v.type === "droit").chemin.replace(/\/$/, "").replace(/\//g, "\\");
+  ok(!E.gradeTask(cmd, await valeurDe(ps, cmd.id)).ok, "sec-07-e2 : au départ, la tâche en ligne de commande n'est pas validée");
+  const taper = async (ligne) => { await ps.click(sys(cmd) + ".sys-commande"); await ps.type(sys(cmd) + ".sys-commande", ligne); await ps.keyboard.press("Enter"); await wait(250); };
+  await taper(`icacls ${dossier} /deny ${qui}:(W)`);
+  ok(/compte inconnu/.test(await ps.$eval(sys(cmd) + ".sys-sortie", (x) => x.textContent)), "sec-07-e2 : refuser un droit à un compte qui n'existe pas affiche une erreur");
+  await taper(`net user ${qui} Comete-2026! /add`);
+  await taper(`icacls ${dossier} /deny ${qui}:(W)`);
+  await taper(`icacls ${dossier}`);
+  const ecran = await ps.$eval(sys(cmd) + ".sys-sortie", (x) => x.textContent);
+  const fait = await valeurDe(ps, cmd.id);
+  ok(E.gradeTask(cmd, fait).ok && ecran.includes(qui) && !JSON.stringify(fait).includes("Comete-2026"), "sec-07-e2 : compte créé et écriture refusée en ligne de commande, tâche validée");
+  await capture(ps, "sec-07-e2-commande");
+  ok((await ps.evaluate(verif)).length === 0, "sec-07-e2 : système simulé sans débordement");
+  await ps.close();
+}
+
 // Téléphone
 const tel = await page(390);
 await login(tel, "DEMO-PROF-2026");
 for (const h of ["#/blocs", "#/blocs/lecon/blo-01-l1", "#/blocs/lecon/blo-05-l1", "#/blocs/exercice/blo-03-e2", "#/blocs/exercice/blo-05-e1", "#/blocs/exercice/blo-06-e2", "#/blocs/lecon/blo-07-l1", "#/blocs/exercice/blo-07-e2", "#/blocs/lecon/blo-08-l1", "#/blocs/album", "#/python-editeur/lecon/mpy-03-l1", "#/python-editeur/exercice/mpy-04-e1",
-  "#/python/exercice/pyt-01-e2", "#/python/exercice/pyt-06-e2", "#/securite/lecon/sec-02-l1", "#/securite/lecon/sec-06-l1", "#/securite/exercice/sec-03-e2", "#/securite/lecon/sec-04-l1", "#/securite/exercice/sec-04-e1", "#/securite/exercice/sec-04-e2", "#/securite/exercice/sec-06-e2"]) {
+  "#/python/exercice/pyt-01-e2", "#/python/exercice/pyt-06-e2", "#/securite/lecon/sec-02-l1", "#/securite/lecon/sec-06-l1", "#/securite/exercice/sec-03-e2", "#/securite/lecon/sec-04-l1", "#/securite/exercice/sec-04-e1", "#/securite/exercice/sec-04-e2", "#/securite/exercice/sec-06-e2",
+  "#/securite/lecon/sec-07-l1", "#/securite/exercice/sec-07-e1", "#/securite/exercice/sec-07-e2", "#/securite/exercice/sec-08-e1", "#/securite/exercice/sec-08-e2", "#/python/lecon/pyt-07-l1", "#/python/exercice/pyt-07-e2",
+  "#/blocs/exercice/blo-05-e3", "#/blocs/lecon/blo-09-l1", "#/blocs/exercice/blo-09-e1", "#/blocs/exercice/blo-09-e2", "#/python-editeur/lecon/mpy-06-l1", "#/python-editeur/exercice/mpy-06-e1", "#/python-editeur/exercice/mpy-06-e2"]) {
   await tel.goto(B + h); await wait(2500);
   const d = await tel.evaluate(verif); ok(d.length === 0, "390 px " + h + " : aucun débordement " + d.slice(0, 3).join(" | "));
   await capture(tel, "tel-" + h.replace(/[#/]+/g, "-"));
+}
+// Téléphone : un test simple (losange et ses deux branches), même dans une boucle, tient dans la largeur de l'écran ; le tableau de projet aussi, onglet par onglet
+for (const [hash, dossier, id, symbole] of [["#/python/exercice/pyt-07-e2", "programmation/contenu/python", "pyt-07-e2", "si"], ["#/blocs/exercice/blo-05-e3", "programmation/contenu/blocs", "blo-05-e3", "toujours"]]) {
+  const tache = contenu(dossier, id).taches.find((x) => x.type === "logigramme" && x.solution.arbre.some((n) => n.k === symbole));
+  await ouvrir(tel, hash, ".logi .cm-editor");
+  await construireLogigramme(tel, tache);
+  const zone = await tel.$eval(`section.activite[data-tache="${tache.id}"] .logi-zone`, (z) => [z.scrollWidth, z.clientWidth]);
+  ok(JSON.stringify((await valeurDe(tel, tache.id)).arbre) === JSON.stringify(tache.solution.arbre) && zone[0] <= zone[1] + 2, `390 px ${id} : logigramme construit au doigt, il tient dans la largeur (${zone.join(" / ")})`);
+  const d = await tel.evaluate(verif); ok(d.length === 0, `390 px ${id} : logigramme construit sans débordement ` + d.slice(0, 3).join(" | "));
+  await capture(tel, "tel-" + id + "-logigramme");
+}
+await ouvrir(tel, "#/python-editeur/exercice/mpy-06-e1", ".proj");
+for (const vue of ["taches", "planning", "journal"]) {
+  if (!(await tel.$(`.proj .gt-onglet[data-vue="${vue}"]`))) continue;
+  await tel.click(`.proj .gt-onglet[data-vue="${vue}"]`); await wait(200);
+  const d = await tel.evaluate(verif); ok(d.length === 0, `390 px mpy-06-e1 : onglet « ${vue} » du tableau de projet sans débordement ` + d.slice(0, 3).join(" | "));
+  await capture(tel, "tel-mpy-06-e1-" + vue);
 }
 ok(erreurs.length === 0, "aucune erreur JavaScript " + erreurs.slice(0, 3).join(" | "));
 await b.close();

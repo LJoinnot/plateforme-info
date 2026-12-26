@@ -1,0 +1,540 @@
+{
+ "titre": "Coder à plusieurs, garder des traces",
+ "enonce": "<p>L'équipe Vega programme son drone à plusieurs. Écris ta fonction, puis tiens le tableau et le journal de bord à jour.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi l'équipe travaille-t-elle dans un espace partagé en ligne, plutôt que chacun sur sa copie ?",
+   "choix": [
+    "Tout le monde voit la même version, à jour, et l'historique garde la trace des changements",
+    "Parce qu'on y travaille plus vite sans se parler",
+    "Pour que le professeur ne voie pas les erreurs"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle trace répond à chaque question ?",
+   "categories": [
+    "Le journal de bord",
+    "L'historique des versions",
+    "Les commentaires du code"
+   ],
+   "elements": [
+    "Pourquoi a-t-on abandonné la balise 4 ?",
+    "Qui a modifié le programme hier, et quoi ?",
+    "À quoi sert cette fonction ?",
+    "Retrouver le programme d'avant le bug",
+    "Quel problème a bloqué la séance 3 ?"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Le programme de l'équipe est découpé en fonctions. Jade a écrit decoller() et rentrer(). Écris ta partie : tour_des_balises() fait passer le drone par les balises 1, 2 et 3 (elles forment un carré de 150 cm de côté avec la piste). Ne modifie pas le code de Jade.",
+   "langage": "makecode",
+   "verifs": [
+    {
+     "type": "drone",
+     "message": "Le drone ne passe pas par les trois balises, dans l'ordre.",
+     "balises": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    },
+    {
+     "type": "drone",
+     "message": "Le drone ne se pose pas sur sa piste : à la fin de ta fonction, il doit être sur la balise 3 et regarder vers la gauche, comme le prévoit rentrer().",
+     "pose": true,
+     "surPiste": {
+      "x": 50,
+      "y": 250,
+      "r": 30
+     },
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Garde le nom de fonction convenu avec l'équipe : tour_des_balises.",
+     "contient": "def:tour_des_balises",
+     "min": 1,
+     "garde": true
+    },
+    {
+     "type": "drone",
+     "message": "Le drone s'est écrasé.",
+     "sansCrash": true,
+     "garde": true,
+     "scenario": {
+      "espace": {
+       "l": 300,
+       "h": 300,
+       "depart": {
+        "x": 50,
+        "y": 250
+       },
+       "plafond": 220,
+       "balises": [
+        {
+         "id": "b1",
+         "nom": "Balise 1",
+         "x": 200,
+         "y": 250,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b2",
+         "nom": "Balise 2",
+         "x": 200,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        },
+        {
+         "id": "b3",
+         "nom": "Balise 3",
+         "x": 50,
+         "y": 100,
+         "z": 80,
+         "r": 25
+        }
+       ],
+       "piste": {
+        "x": 50,
+        "y": 250,
+        "r": 30
+       }
+      },
+      "duree": 40000
+     }
+    }
+   ],
+   "points": 3,
+   "depart": "# Mission drone, équipe Vega : chacun écrit sa fonction.\ndef decoller():            # Jade : terminé et testé\n    drone.armer()\n    drone.decoller()\n\ndef tour_des_balises():    # À TOI : passer par les balises 1, 2 et 3\n    pass\n\ndef rentrer():             # Jade : terminé et testé\n    drone.pivoter(-90)\n    drone.avancer(150)\n    drone.atterrir()\n\ndecoller()\ntour_des_balises()\nrentrer()\n",
+   "monde": {
+    "espace": {
+     "l": 300,
+     "h": 300,
+     "depart": {
+      "x": 50,
+      "y": 250
+     },
+     "plafond": 220,
+     "balises": [
+      {
+       "id": "b1",
+       "nom": "Balise 1",
+       "x": 200,
+       "y": 250,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b2",
+       "nom": "Balise 2",
+       "x": 200,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      },
+      {
+       "id": "b3",
+       "nom": "Balise 3",
+       "x": 50,
+       "y": 100,
+       "z": 80,
+       "r": 25
+      }
+     ],
+     "piste": {
+      "x": 50,
+      "y": 250,
+      "r": 30
+     }
+    },
+    "duree": 40000
+   },
+   "astuce": "Le drone regarde vers la droite au départ. drone.avancer(150) puis drone.pivoter(-90) pour tourner à gauche : il faut trois lignes droites et deux virages."
+  },
+  {
+   "id": "p2",
+   "type": "projet",
+   "consigne": "Fais le point d'équipe : mets à jour l'état de chaque tâche. Puis, dans le journal de bord, note le problème de Hugo (genre « Problème rencontré », tâche C) et rédige l'état d'avancement du projet.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍✈️",
+     "atouts": [
+      "programmation",
+      "tests"
+     ]
+    },
+    {
+     "id": "hugo",
+     "nom": "Hugo",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation",
+      "logique"
+     ]
+    },
+    {
+     "id": "lina",
+     "nom": "Lina",
+     "icone": "👩‍🎓",
+     "atouts": [
+      "rédaction",
+      "recherche"
+     ]
+    },
+    {
+     "id": "enzo",
+     "nom": "Enzo",
+     "icone": "🧑‍🎤",
+     "atouts": [
+      "organisation",
+      "expression orale"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "a",
+     "nom": "Écrire le cahier des charges du vol",
+     "duree": 1,
+     "atout": "organisation"
+    },
+    {
+     "id": "b",
+     "nom": "Programmer decoller() et rentrer()",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "a"
+     ]
+    },
+    {
+     "id": "c",
+     "nom": "Programmer tour_des_balises()",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "a"
+     ]
+    },
+    {
+     "id": "d",
+     "nom": "Assembler et tester le programme",
+     "duree": 1,
+     "atout": "tests",
+     "apres": [
+      "b",
+      "c"
+     ]
+    },
+    {
+     "id": "e",
+     "nom": "Chercher les images et la musique",
+     "duree": 1,
+     "atout": "recherche"
+    },
+    {
+     "id": "f",
+     "nom": "Monter la présentation",
+     "duree": 2,
+     "atout": "rédaction",
+     "apres": [
+      "e"
+     ]
+    },
+    {
+     "id": "g",
+     "nom": "Présenter le vol à la classe",
+     "duree": 1,
+     "atout": "expression orale",
+     "apres": [
+      "d",
+      "f"
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "etat",
+     "message": "Le cahier des charges est terminé.",
+     "tache": "a",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "decoller() et rentrer() sont terminées.",
+     "tache": "b",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "tour_des_balises() est en cours.",
+     "tache": "c",
+     "etat": "encours"
+    },
+    {
+     "type": "etat",
+     "message": "Les images et la musique sont trouvées : terminé.",
+     "tache": "e",
+     "etat": "fini"
+    },
+    {
+     "type": "etat",
+     "message": "Le montage de la présentation est en cours.",
+     "tache": "f",
+     "etat": "encours"
+    },
+    {
+     "type": "etat",
+     "message": "L'assemblage n'a pas commencé.",
+     "tache": "d",
+     "etat": "afaire"
+    },
+    {
+     "type": "etat",
+     "message": "La présentation à la classe n'a pas eu lieu.",
+     "tache": "g",
+     "etat": "afaire"
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « Problème rencontré » liée à la tâche C.",
+     "genre": "probleme",
+     "tache": "c",
+     "longueur": 10
+    },
+    {
+     "type": "note",
+     "message": "Le journal n'a pas de note « État d'avancement ».",
+     "genre": "avancement",
+     "longueur": 10
+    }
+   ],
+   "solution": {
+    "taches": {
+     "a": {
+      "phase": null,
+      "qui": "enzo",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "b": {
+      "phase": null,
+      "qui": "jade",
+      "seance": 2,
+      "etat": "fini"
+     },
+     "c": {
+      "phase": null,
+      "qui": "hugo",
+      "seance": 2,
+      "etat": "encours"
+     },
+     "d": {
+      "phase": null,
+      "qui": "jade",
+      "seance": 4,
+      "etat": "afaire"
+     },
+     "e": {
+      "phase": null,
+      "qui": "lina",
+      "seance": 1,
+      "etat": "fini"
+     },
+     "f": {
+      "phase": null,
+      "qui": "lina",
+      "seance": 2,
+      "etat": "encours"
+     },
+     "g": {
+      "phase": null,
+      "qui": "enzo",
+      "seance": 5,
+      "etat": "afaire"
+     }
+    },
+    "journal": [
+     {
+      "genre": "probleme",
+      "tache": "c",
+      "texte": "Séance 4, Hugo : le drone passe les balises 1 et 2 mais rate la 3."
+     },
+     {
+      "genre": "avancement",
+      "tache": "",
+      "texte": "Séance 4 : 3 tâches terminées sur 7, 2 en cours, 1 séance de retard."
+     }
+    ]
+   },
+   "depart": {
+    "taches": {
+     "a": {
+      "qui": "enzo",
+      "seance": 1
+     },
+     "b": {
+      "qui": "jade",
+      "seance": 2
+     },
+     "c": {
+      "qui": "hugo",
+      "seance": 2
+     },
+     "d": {
+      "qui": "jade",
+      "seance": 4
+     },
+     "e": {
+      "qui": "lina",
+      "seance": 1
+     },
+     "f": {
+      "qui": "lina",
+      "seance": 2
+     },
+     "g": {
+      "qui": "enzo",
+      "seance": 5
+     }
+    },
+    "journal": []
+   },
+   "champs": [
+    "etat"
+   ],
+   "seances": 6,
+   "vues": [
+    "taches",
+    "journal",
+    "planning"
+   ],
+   "nomProjet": "Mission drone",
+   "astuce": "Une note utile dit quand, qui et quoi : « Séance 4, Hugo : le drone rate la balise 3. »",
+   "html": "<div class='cahier-charges'><p><strong>Point d'équipe, début de la séance 4</strong></p><ul><li>Enzo : « Le cahier des charges est écrit et validé. »</li><li>Jade : « decoller() et rentrer() sont écrites et testées. Je n'ai pas commencé l'assemblage : il me manque la fonction de Hugo. »</li><li>Hugo : « tour_des_balises() n'est pas finie : le drone passe les balises 1 et 2, mais rate la 3. »</li><li>Lina : « Les images et la musique sont trouvées. J'ai commencé à monter la présentation. »</li></ul></div>"
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Hugo est absent à la séance 5. Comment l'équipe sait-elle où il en était ?",
+   "choix": [
+    "Elle attend son retour sans rien faire",
+    "Elle lit le journal de bord et l'état des tâches dans l'espace partagé",
+    "Elle réécrit tout son programme depuis le début"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}
