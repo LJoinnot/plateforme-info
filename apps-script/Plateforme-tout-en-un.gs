@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.9";
+var VERSION_API = "2026-12-26.10";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -66879,7 +66879,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "structure",
       "message": "Déclare une variable et utilise-la dans avancer(…).",
       "contient": "e:nom",
-      "min": 3
+      "min": 3,
+      "garde": true
      },
      {
       "type": "globale",
@@ -67303,7 +67304,8 @@ var THEORIE_ENTRAINEMENTS = {
         "13",
         "1.30"
        ]
-      }
+      },
+      "garde": true
      },
      {
       "type": "globale",
@@ -67725,7 +67727,8 @@ var THEORIE_ENTRAINEMENTS = {
       "type": "structure",
       "message": "Il faut une boucle : pas question de tout recopier.",
       "contient": "for",
-      "min": 1
+      "min": 1,
+      "garde": true
      }
     ],
     "points": 2,
@@ -68815,7 +68818,8 @@ var THEORIE_ENTRAINEMENTS = {
        1,
        1
       ],
-      "pasMax": 8
+      "pasMax": 8,
+      "garde": true
      },
      {
       "type": "structure",
@@ -69817,7 +69821,8 @@ var THEORIE_ENTRAINEMENTS = {
      {
       "type": "labo",
       "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
-      "arrivee": true
+      "arrivee": true,
+      "garde": true
      },
      {
       "type": "labo",
@@ -70114,7 +70119,8 @@ var THEORIE_ENTRAINEMENTS = {
        "entrees": [
         "2"
        ]
-      }
+      },
+      "garde": true
      },
      {
       "type": "labo",

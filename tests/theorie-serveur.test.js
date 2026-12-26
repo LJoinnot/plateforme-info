@@ -207,6 +207,28 @@ if (["blo", "mpy", "pyt"].every((p) => PREFIXES.includes(p))) t("galaxie des 4e 
   }
   assert.ok(vus >= 20, vus + " programmes de départ contrôlés");
 });
+// Programmation des 3e (robot Bipo) : même règle, entraînements compris, pour le Python, les blocs déjà posés et les logigrammes.
+if (PREFIXES.includes("pro")) t("programmation des 3e : le programme de départ ne rapporte aucun point, entraînements compris", () => {
+  const LIGNES = { rb_avancer: () => "avancer()", rb_tourner: (b) => `tourner_${b.fields.SENS}()`, rb_avancer_n: (b) => `avancer(${(b.inputs.N.block || b.inputs.N.shadow).fields.NUM})` };
+  const enPython = (d) => {
+    const [tete, ...reste] = d.blocks.blocks, lignes = [];
+    assert.ok(tete.type === "rb_depart" && !reste.length);
+    for (let b = tete.inputs && tete.inputs.CORPS.block; b; b = b.next && b.next.block) { assert.ok(LIGNES[b.type], "bloc de départ à traduire ici : " + b.type); lignes.push(LIGNES[b.type](b)); }
+    return lignes.join("\n");
+  };
+  let vus = 0; const payants = [];
+  for (const [id, ex] of [...Object.entries(J(C.THEORIE_ENTRAINEMENTS)), ...Object.entries(FORMATIFS), ...Object.entries(SOMMATIFS)]) {
+    if (!/^pro-/.test(id)) continue;
+    for (const x of (ex.taches || []).filter((y) => y.type === "programme" || y.type === "logigramme")) {
+      const depart = x.type === "logigramme" ? x.depart || { arbre: [] } : { code: x.langage === "robot-blocs" ? enPython(x.depart) : x.depart || "" };
+      vus++;
+      const r = E.gradeTask(x, depart);
+      if (r.ok || r.score) payants.push(`${id}/${x.id} : ${r.score} sur ${x.points}`);
+    }
+  }
+  assert.deepStrictEqual(payants, []);
+  assert.ok(vus >= 80, vus + " programmes de départ contrôlés");
+});
 // ---------------------------------------------------------------------------- Missions budget (plan de sauvegarde, galaxie des 4e)
 // Le serveur recalcule le coût du plan envoyé (les supports utilisés) avant d'inscrire la médaille. Le plan de référence
 // accompagne les critères de l'entraînement (champ « solution »).
