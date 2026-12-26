@@ -1,0 +1,81 @@
+{
+ "titre": "Du contexte à l'objectif final",
+ "sections": [
+  {
+   "titre": "Décrire le contexte",
+   "html": "<p>Le <strong>contexte</strong> explique d'où vient le projet. En trois ou quatre phrases, il répond à ces questions :</p><ul><li>Quelle est la <strong>situation</strong> aujourd'hui ?</li><li>Quel <strong>besoin</strong> ou quel <strong>problème</strong> a-t-on constaté ?</li><li><strong>Qui</strong> demande le projet ou en profitera ?</li></ul><p>Comparaison :</p><table><tr><th>Trop vague</th><th>Utile</th></tr><tr><td>« On doit faire un projet pour le cours. »</td><td>« À la cantine, la file dure vingt minutes parce que chacun choisit son repas devant le comptoir. La direction cherche une solution. »</td></tr></table><p>Avec le second texte, on comprend déjà pourquoi une borne de commande serait utile.</p>"
+  },
+  {
+   "titre": "Formuler l'objectif final",
+   "html": "<p>L'<strong>objectif final</strong> décrit le <strong>produit terminé</strong>, pas l'effort fourni. Une bonne formulation contient :</p><ol><li>la <strong>nature</strong> du produit : un jeu, un site, un programme ;</li><li>ce qu'il <strong>permet de faire</strong> ;</li><li>pour <strong>qui</strong>.</li></ol><p>« Une borne qui permet aux élèves de commander leur repas avant midi et d'obtenir un numéro de ticket. »</p><p>« Apprendre à programmer » ou « travailler en équipe » ne sont pas des objectifs finaux : ce sont des bénéfices pour toi, personne ne peut les utiliser.</p>"
+  },
+  {
+   "titre": "Un objectif ou une solution technique ?",
+   "html": "<p>L'objectif dit <strong>ce que</strong> le produit apporte. Le <strong>comment</strong> vient après. « Utiliser une boucle et un tableau » est un choix technique : il pourra changer sans que l'objectif change.</p><p>Teste ta phrase : la direction de l'école, qui ne programme pas, la comprend-elle ? Peut-elle dire à la fin « oui, c'est fait » ou « non » ? Si oui, ton objectif final est bon.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Contexte, objectif ou à écarter ?",
+  "nomProjet": "la borne de la cantine",
+  "rubriques": [
+   {
+    "id": "contexte",
+    "nom": "Contexte",
+    "icone": "🌍",
+    "aide": "pourquoi ce projet ?"
+   },
+   {
+    "id": "final",
+    "nom": "Objectif final",
+    "icone": "🎯",
+    "aide": "le produit terminé"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "La file dure vingt minutes chaque midi"
+   },
+   {
+    "id": "b",
+    "texte": "Une borne pour commander son repas et recevoir un ticket"
+   },
+   {
+    "id": "c",
+    "texte": "Apprendre à programmer"
+   },
+   {
+    "id": "d",
+    "texte": "La direction demande une solution avant janvier"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "contexte",
+    "texte": "Un problème observé : il va dans le contexte."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "contexte",
+    "texte": "Qui demande le projet ? Encore le contexte."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "final",
+    "texte": "La nature du produit et ce qu'il permet : l'objectif final."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "",
+    "texte": "« Apprendre à programmer » n'est pas un produit : on l'écarte."
+   }
+  ]
+ }
+}

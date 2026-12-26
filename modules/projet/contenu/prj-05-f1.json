@@ -1,0 +1,218 @@
+{
+ "titre": "Formatif : le planning du club photo",
+ "enonce": "<p>Trois élèves créent le site du club photo en six séances. Répartis le travail, puis planifie-le.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Choisis les responsables et les testeurs. Chaque responsable a l'atout utile, chaque testeur est une autre personne, et personne ne porte plus d'une séance de plus que les autres.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🏫",
+     "atouts": [
+      "rédaction",
+      "graphisme"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "maq",
+     "nom": "Dessiner la maquette",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "txt",
+     "nom": "Rédiger les textes",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "pages",
+     "nom": "Programmer les pages",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "maq"
+     ]
+    },
+    {
+     "id": "form",
+     "nom": "Programmer le formulaire",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "pages"
+     ]
+    },
+    {
+     "id": "img",
+     "nom": "Créer les images",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "maq"
+     ]
+    }
+   ],
+   "seances": 6,
+   "vues": [
+    "tableau"
+   ],
+   "champs": [
+    "qui",
+    "testeur"
+   ],
+   "nomProjet": "le site du club photo"
+  },
+  {
+   "id": "p2",
+   "type": "espace",
+   "consigne": "Les responsables sont choisis : établis le planning. Respecte les dépendances, évite deux tâches à la fois pour une même personne et termine à la séance 5.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🏫",
+     "atouts": [
+      "rédaction",
+      "graphisme"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "maq",
+     "nom": "Dessiner la maquette",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "txt",
+     "nom": "Rédiger les textes",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "pages",
+     "nom": "Programmer les pages",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "maq"
+     ]
+    },
+    {
+     "id": "form",
+     "nom": "Programmer le formulaire",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "pages"
+     ]
+    },
+    {
+     "id": "img",
+     "nom": "Créer les images",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "maq"
+     ]
+    }
+   ],
+   "seances": 6,
+   "depart": {
+    "taches": {
+     "maq": {
+      "qui": "noe"
+     },
+     "txt": {
+      "qui": "ines"
+     },
+     "pages": {
+      "qui": "zoe"
+     },
+     "form": {
+      "qui": "zoe"
+     },
+     "img": {
+      "qui": "noe"
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "gantt"
+   ],
+   "champs": [
+    "seance"
+   ],
+   "nomProjet": "le site du club photo"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel est le chemin critique de ce projet ?",
+   "choix": [
+    "Textes, images",
+    "Maquette, images",
+    "Textes, formulaire",
+    "Maquette, pages, formulaire"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Qu'est-ce qu'un jalon ?",
+   "choix": [
+    "Un moment où un résultat précis doit être prêt",
+    "Une tâche sans responsable",
+    "Une séance de congé",
+    "Le nom du testeur"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

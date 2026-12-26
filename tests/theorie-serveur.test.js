@@ -10,6 +10,7 @@ global.AstroPython = global.AstroPython || require("../modules/programmation/js/
 global.AstroCsharp = require("../modules/programmation/js/moteur/astro-csharp.js");
 global.AstroReseau = require("../modules/reseau/js/moteur/astro-reseau.js");
 global.AstroMoteur = require("../modules/unity/js/moteur/astro-moteur.js");
+global.AstroProjet = require("../modules/projet/js/moteur/astro-projet.js");
 const { reponsesParfaites } = require("./aide-theorie.js");
 let n = 0; function t(name, fn) { try { fn(); n++; } catch (e) { console.error("ÉCHEC:", name, "\n ", e.stack); process.exitCode = 1; } }
 
@@ -26,11 +27,11 @@ const eleve = importer("Dupont", "Camille");
 const J = (x) => JSON.parse(JSON.stringify(x)); // objets du harnais (autre contexte) → objets ordinaires
 const FORMATIFS = J(C.THEORIE_FORMATIFS_PRIVES), SOMMATIFS = J(C.THEORIE_SOMMATIFS_PRIVES);
 const DOSSIER = { mat: "materiel/contenu", log: "logiciels/contenu", cla: "clavier/contenu", txt: "traitement-texte/contenu", dia: "presentations/contenu",
-  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", csh: "programmation/contenu/csharp", res: "reseau/contenu", poo: "programmation/contenu/poo", uni: "unity/contenu" };
+  blo: "programmation/contenu/blocs", mpy: "programmation/contenu/python-editeur", pyt: "programmation/contenu/python", sec: "securite/contenu", csh: "programmation/contenu/csharp", res: "reseau/contenu", poo: "programmation/contenu/poo", pro: "programmation/contenu/programmation", uni: "unity/contenu", prj: "projet/contenu" };
 const publics = (id) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", DOSSIER[id.slice(0, 3)], id + ".json"), "utf8"));
 
 t("onglets Matériel et Logiciels créés par l'initialisation", () => {
-  for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "C#", "Réseau", "Unity"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
+  for (const m of ["Matériel", "Logiciels", "Clavier", "Texte", "Diapo", "Blocs", "Python éditeur", "Python", "Sécurité", "C#", "Réseau", "Unity", "Projet 5e"]) for (const o of ["Formatif", "Progression", "Corrigés", "Sommatif", "Brouillons", "Connexions sommatif"]) assert.ok(gas.sheets[m + " - " + o], m + " - " + o);
 });
 // Sources privées chargées (une planète dont la source n'est pas donnée à corriges-theorie.js n'est pas vérifiée ici)
 const PREFIXES = [...new Set(Object.keys(FORMATIFS).map((id) => id.slice(0, 3)))];
@@ -186,11 +187,62 @@ if (fs.existsSync(fichierRes)) {
     });
   }
 }
+// ---------------------------------------------------------------------------- Programmes de départ (galaxie des 4e)
+// Formatifs et sommatifs : rendre le programme de départ sans y toucher ne rapporte aucun point (une vérification déjà vraie au départ
+// est une garde). Les programmes en blocs déjà posés se traduisent dans le navigateur : tests/navigateur/galaxie4.mjs les contrôle.
+if (["blo", "mpy", "pyt"].every((p) => PREFIXES.includes(p))) t("galaxie des 4e : le programme de départ d'une épreuve ne rapporte aucun point", () => {
+  const BLOCS_VIDES = "def on_forever():\n    pass\nbasic.forever(on_forever)\n"; // espace de travail par défaut (« au démarrage » et « toujours », vides)
+  const parDefaut = (d) => !!(d && d.blocks && d.blocks.blocks.length && d.blocks.blocks.every((b) => /^mb_(au_demarrage|toujours)$/.test(b.type) && !b.inputs && !b.next));
+  let vus = 0;
+  for (const [id, ex] of [...Object.entries(FORMATIFS), ...Object.entries(SOMMATIFS)]) {
+    if (!/^(blo|mpy|pyt|sec)-/.test(id)) continue;
+    for (const x of (ex.taches || []).filter((y) => y.type === "programme")) {
+      const depart = x.langage === "blocs" ? (parDefaut(x.depart) ? BLOCS_VIDES : "") : typeof x.depart === "string" ? x.depart : "";
+      if (!depart.trim()) continue;
+      vus++;
+      const r = E.gradeTask(x, { code: depart });
+      assert.ok(!r.ok && r.score === 0, `${id}/${x.id} : le programme de départ rapporte ${r.score} point(s) sur ${x.points}`);
+      assert.ok(x.verifs.some((v) => !v.garde), `${id}/${x.id} : aucune vérification ne compte`);
+    }
+  }
+  assert.ok(vus >= 20, vus + " programmes de départ contrôlés");
+});
+// ---------------------------------------------------------------------------- Missions budget (plan de sauvegarde, galaxie des 4e)
+// Le serveur recalcule le coût du plan envoyé (les supports utilisés) avant d'inscrire la médaille. Le plan de référence
+// accompagne les critères de l'entraînement (champ « solution »).
+{
+  const plans = [];
+  for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "sauvegarde") plans.push([exId, x]); });
+  t("missions budget des plans de sauvegarde : au moins deux, seuils or < argent", () => {
+    assert.ok(plans.length >= 2);
+    plans.forEach(([id, x]) => assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id));
+  });
+  const archiviste = importer("Budget", "Sacha");
+  for (const [exId, x] of plans) {
+    t(`${exId}/${x.id} : médaille d'or pour le plan de référence, moins bien pour un plan plus cher, comptée une fois`, () => {
+      const r = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: x.solution });
+      assert.ok(r.ok && r.reussi && r.enregistre && r.medaille === "or" && r.cout === x.medailles.or && r.temps === null, JSON.stringify(r));
+      // Le même plan, avec en plus une copie de la plus petite donnée sur un support payant encore inutilisé
+      const utilises = new Set(Object.values(x.solution.copies).flatMap((c) => Object.keys(c)));
+      const petite = x.donnees.filter((d) => d.precieux !== false).sort((a, b) => a.taille - b.taille)[0];
+      const enPlus = x.supports.find((s) => !utilises.has(s.id) && s.prix > 0 && s.capacite >= petite.taille);
+      const cher = JSON.parse(JSON.stringify(x.solution));
+      cher.copies[petite.id][enPlus.id] = enPlus.rythmes[0];
+      const r2 = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: cher });
+      assert.ok(r2.reussi && r2.medaille !== "or" && r2.cout === r.cout + enPlus.prix, JSON.stringify(r2));
+      // Un plan qui ne protège rien, même déclaré gratuit et en or, ne gagne rien
+      const triche = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: { copies: {}, cout: 0, medaille: "or" }, medaille: "or", cout: 0 });
+      assert.ok(triche.ok && !triche.reussi && triche.medaille === null && triche.cout === null, JSON.stringify(triche));
+      const encore = gas.post({ action: "mission.medaille", code: archiviste, exId, tache: x.id, reponse: x.solution });
+      assert.deepStrictEqual({ cristaux: encore.gains.cristaux, credits: encore.gains.credits }, { cristaux: 0, credits: 0 }, "rejouer ne rapporte rien de plus");
+    });
+  }
+}
 // ---------------------------------------------------------------------------- Sommatifs
 gas.run("ecrireConfig", "CodeEpreuve", "NON");
 const fin = () => new Date(Date.now() + 3600000).toISOString();
 for (const [idS, S] of Object.entries(SOMMATIFS)) {
-  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", poo: "POO", res: "Réseau" }[idS.slice(0, 3)];
+  const pre = { mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Texte", dia: "Diapo", blo: "Blocs", mpy: "Python éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", poo: "POO", pro: "Programmation", res: "Réseau", prj: "Projet 5e" }[idS.slice(0, 3)];
   const a = importer("Leroy" + idS.replace("-eval-", ""), "Sam"), b = importer("Noel" + idS.replace("-eval-", ""), "Ana");
   t(`${idS} : pas dans le dépôt, proposé au professeur, 20 points`, () => {
     assert.ok(!fs.existsSync(path.join(__dirname, "..", "modules", DOSSIER[idS.slice(0, 3)], idS + ".json")));
@@ -241,13 +293,14 @@ for (const [idS, S] of Object.entries(SOMMATIFS)) {
 // sont privés (tests/.solutions-programmes.json, écrit par le générateur) : sans eux, ces tests sont sautés.
 const fichierSol = path.join(__dirname, ".solutions-programmes.json");
 if (fs.existsSync(fichierSol)) {
-  const SOL = JSON.parse(fs.readFileSync(fichierSol, "utf8"));
+  const fichierBipo = path.join(__dirname, ".solutions-bipo.json"); // défis « code le plus court » du robot Bipo (planète des 3e)
+  const SOL = Object.assign(JSON.parse(fs.readFileSync(fichierSol, "utf8")), fs.existsSync(fichierBipo) ? JSON.parse(fs.readFileSync(fichierBipo, "utf8")) : {});
   const NIV = ["bronze", "argent", "or"];
   const missions = [];
   for (const [exId, ex] of Object.entries(J(C.THEORIE_ENTRAINEMENTS))) ex.taches.forEach((x) => { if (x.medailles && x.type === "programme") missions.push([exId, x]); });
   t("missions chronométrées : au moins 9, seuils or < argent, uniquement des programmes avec un monde", () => {
     assert.ok(missions.length >= 9, missions.length + " missions");
-    missions.forEach(([id, x]) => { assert.strictEqual(x.type, "programme", id); assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id + "/" + x.id); assert.ok(x.monde && (x.monde.arene || x.monde.espace), id + "/" + x.id); });
+    missions.forEach(([id, x]) => { assert.strictEqual(x.type, "programme", id); assert.ok(x.medailles.or > 0 && x.medailles.or < x.medailles.argent, id + "/" + x.id); assert.ok(x.monde && (x.monde.arene || x.monde.espace || (x.monde.labo && x.mesure === "lignes")), id + "/" + x.id); });
   });
   const pilote = importer("Pilote", "Maya");
   global.AstroPython = require("../modules/programmation/js/moteur/astro-python.js"); // pour rejouer le programme ici aussi
@@ -256,11 +309,11 @@ if (fs.existsSync(fichierSol)) {
   for (const [exId, x] of missions) {
     t(`${exId}/${x.id} : médaille de la solution de référence, comptée une seule fois`, () => {
       const local = E.gradeTask(x, { code: SOL[exId + "/" + x.id] }, {});
-      assert.ok(local.ok && NIV.includes(local.medaille) && local.temps > 0, JSON.stringify(local));
+      assert.ok(local.ok && NIV.includes(local.medaille) && (x.mesure === "lignes" ? local.lignes : local.temps) > 0, JSON.stringify(local));
       const avant = etat();
       const r = gas.post({ action: "mission.medaille", code: pilote, exId, tache: x.id, reponse: { code: SOL[exId + "/" + x.id] } });
       assert.ok(r.ok && r.reussi && r.enregistre, JSON.stringify(r));
-      assert.strictEqual(r.medaille, local.medaille); assert.strictEqual(r.temps, local.temps);
+      assert.strictEqual(r.medaille, local.medaille); assert.strictEqual(r.temps, local.temps === undefined ? null : local.temps); assert.strictEqual(r.lignes, local.lignes === undefined ? null : local.lignes);
       // bronze = 5 crédits ; argent = bronze + 10 ; or = argent + 15 crédits et 1 cristal
       const gain = [{ cristaux: 0, credits: 5 }, { cristaux: 0, credits: 15 }, { cristaux: 1, credits: 30 }][NIV.indexOf(r.medaille)];
       assert.deepStrictEqual({ cristaux: r.gains.cristaux, credits: r.gains.credits }, gain);

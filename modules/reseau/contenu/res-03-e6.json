@@ -1,0 +1,348 @@
+{
+ "titre": "🌍 Public ou privé ? Le NAT",
+ "enonce": "<p>Les adresses privées restent à la maison ou à l'école. Sur Internet, seules les adresses publiques circulent : le routeur fait la traduction.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Privée, publique ou spéciale ?",
+   "colonnes": [
+    "Adresse",
+    "Sorte"
+   ],
+   "lignes": [
+    [
+     "192.168.1.20",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "8.8.8.8",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "10.4.200.7",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "172.20.3.1",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "172.40.3.1",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "127.0.0.1",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "169.254.8.12",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ],
+    [
+     "193.190.1.80",
+     {
+      "choix": [
+       "privée",
+       "publique",
+       "spéciale"
+      ]
+     }
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     "privée"
+    ],
+    [
+     null,
+     "publique"
+    ],
+    [
+     null,
+     "privée"
+    ],
+    [
+     null,
+     "privée"
+    ],
+    [
+     null,
+     "publique"
+    ],
+    [
+     null,
+     "spéciale"
+    ],
+    [
+     null,
+     "spéciale"
+    ],
+    [
+     null,
+     "publique"
+    ]
+   ],
+   "points": 4,
+   "astuce": "Privées : 10.…, 172.16 à 172.31.…, 192.168.… ; spéciales : 127.0.0.1 (moi-même) et 169.254.… (pas de DHCP)."
+  },
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "La station est reliée à Internet, mais PC1 n'obtient aucune réponse du serveur WEB. Trouve ce qui manque sur le routeur R1 et répare : PC1 et PC2 doivent joindre 193.190.1.80.",
+   "depart": {
+    "appareils": [
+     {
+      "id": "PC1",
+      "type": "pc",
+      "nom": "PC1",
+      "x": 6,
+      "y": 22,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.11",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC2",
+      "type": "pc",
+      "nom": "PC2",
+      "x": 6,
+      "y": 78,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.12",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 22,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "R1",
+      "type": "routeur",
+      "nom": "R1",
+      "x": 40,
+      "y": 50,
+      "cfg": {
+       "interfaces": {
+        "g0": {
+         "ip": "192.168.1.1",
+         "masque": "255.255.255.0"
+        },
+        "g1": {
+         "ip": "81.247.10.2",
+         "masque": "255.255.255.0"
+        }
+       },
+       "routes": [
+        {
+         "reseau": "0.0.0.0",
+         "masque": "0.0.0.0",
+         "via": "81.247.10.1"
+        }
+       ]
+      },
+      "fixe": true
+     },
+     {
+      "id": "MO2",
+      "type": "modem",
+      "nom": "Modem du fournisseur",
+      "x": 72,
+      "y": 22,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "FAI",
+      "type": "routeur",
+      "nom": "Fournisseur",
+      "x": 72,
+      "y": 72,
+      "cfg": {
+       "interfaces": {
+        "g0": {
+         "ip": "81.247.10.1",
+         "masque": "255.255.255.0"
+        },
+        "g1": {
+         "ip": "193.190.1.1",
+         "masque": "255.255.255.0"
+        }
+       },
+       "routes": [],
+       "internet": true
+      },
+      "fixe": true
+     },
+     {
+      "id": "WEB",
+      "type": "serveur",
+      "nom": "WEB",
+      "x": 94,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "193.190.1.80",
+       "masque": "255.255.255.0",
+       "passerelle": "193.190.1.1",
+       "dns": "",
+       "web": true
+      },
+      "fixe": true
+     },
+     {
+      "id": "MO1",
+      "type": "modem",
+      "nom": "MO1",
+      "x": 56,
+      "y": 22,
+      "cfg": {}
+     }
+    ],
+    "cables": [
+     {
+      "a": "PC1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "PC2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "SW1",
+      "b": "R1",
+      "type": "droit"
+     },
+     {
+      "a": "MO2",
+      "b": "FAI",
+      "type": "droit"
+     },
+     {
+      "a": "FAI",
+      "b": "WEB",
+      "type": "croise"
+     },
+     {
+      "a": "R1",
+      "b": "MO1",
+      "type": "droit"
+     },
+     {
+      "a": "MO1",
+      "b": "MO2",
+      "type": "ligne"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "ping",
+     "message": "PC1 ne joint toujours pas le serveur WEB.",
+     "de": "PC1",
+     "vers": "193.190.1.80"
+    },
+    {
+     "type": "ping",
+     "message": "PC2 ne joint pas le serveur WEB.",
+     "de": "PC2",
+     "vers": "193.190.1.80"
+    },
+    {
+     "type": "config",
+     "message": "Garde l'adresse privée de PC1.",
+     "appareil": "PC1",
+     "champ": "ip",
+     "valeur": "192.168.1.11",
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "astuce": "Le serveur répond à 192.168.1.11… mais Internet ne transporte pas les adresses privées. Qui peut les traduire ?"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Combien d'adresses publiques faut-il à une maison avec 6 appareils derrière une box avec NAT ?",
+   "choix": [
+    "Une seule",
+    "Six",
+    "Aucune"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Une adresse IPv4 a 32 bits. Combien d'adresses différentes au maximum (en milliards, arrondi à l'unité) ?",
+   "attendu": 4,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "2 exposant 32 = 4 294 967 296 : pas assez pour tous les appareils du monde, d'où les adresses privées et le NAT."
+  }
+ ]
+}

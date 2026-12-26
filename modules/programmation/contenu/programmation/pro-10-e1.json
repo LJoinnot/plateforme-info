@@ -1,0 +1,166 @@
+{
+ "titre": "Les trois labyrinthes d'or",
+ "enonce": "<p>Trois défis à médailles. Fais d'abord marcher ton programme, raccourcis-le ensuite.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Défi 1, la spirale : rejoins le portail au centre.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    }
+   ],
+   "points": 1,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D....#",
+      "#####.#",
+      "#..A#.#",
+      "#.###.#",
+      "#.....#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Toujours le même geste : aller au mur, tourner à droite. Jusqu'à quand ?",
+   "medailles": {
+    "or": 4,
+    "argent": 8
+   },
+   "mesure": "lignes"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Défi 2, la récolte : un cristal sur chaque case, jusqu'au portail. Ramasse tout, dans les deux couloirs.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+     "cristaux": "tous",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : Bipo doit ramasser tous les cristaux et s'arrêter sur le portail.",
+     "cristaux": "tous",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "#########",
+        "#D*****A#",
+        "#########"
+       ],
+       "cap": "est"
+      }
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D***A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Il n'y a pas de cristal sur la case de départ, ni sur le portail.",
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D***A#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "#########",
+       "#D*****A#",
+       "#########"
+      ],
+      "cap": "est"
+     }
+    }
+   ],
+   "medailles": {
+    "or": 4,
+    "argent": 6
+   },
+   "mesure": "lignes"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Défi 3, l'étoile : peins les quatre branches en jaune, sans peindre le centre… et termine au centre.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Les quatre branches doivent être jaunes, pas le centre.",
+     "dessin": true
+    },
+    {
+     "type": "labo",
+     "message": "Bipo doit finir au centre.",
+     "pos": [
+      3,
+      3
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "###.###",
+      "###.###",
+      "#..D..#",
+      "###.###",
+      "###.###",
+      "#######"
+     ],
+     "cap": "nord",
+     "modele": [
+      ".......",
+      "...j...",
+      "...j...",
+      ".jj.jj.",
+      "...j...",
+      "...j...",
+      "......."
+     ]
+    }
+   },
+   "astuce": "Le motif d'une branche : aller en peignant, revenir en reculant, tourner.",
+   "medailles": {
+    "or": 6,
+    "argent": 9
+   },
+   "mesure": "lignes"
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 // en Python de l'éditeur (basic.show_number, input.on_button_pressed…) : c'est ce code que le simulateur exécute et que le
 // serveur corrige. Le rover et le drone ont des blocs aux noms inventés (Astro-Rover, Astro-Drone).
 import { chargerScript } from "../../../noyau/js/outils.js";
+import { definirBlocsRobot, CATEGORIES_ROBOT, expressionRobot, instructionRobot } from "./blocs-robot.js";
 
 let chargement = null;
 export function chargerBlockly() {
@@ -22,6 +23,7 @@ const MELODIES = [["dadadadum", "DADADADUM"], ["power up", "POWER_UP"], ["power 
 const GESTES = [["secouer", "SHAKE"], ["logo vers le haut", "LOGO_UP"], ["logo vers le bas", "LOGO_DOWN"], ["écran vers le haut", "SCREEN_UP"], ["écran vers le bas", "SCREEN_DOWN"], ["incliner à gauche", "TILT_LEFT"], ["incliner à droite", "TILT_RIGHT"], ["chute libre", "FREE_FALL"]];
 
 function definirBlocs(B) {
+  definirBlocsRobot(B);
   if (B.Blocks.mb_toujours) return;
   const c = COULEURS;
   B.common.defineBlocksWithJsonArray([
@@ -148,6 +150,7 @@ const CATEGORIES = {
     { kind: "block", type: "mb_drone_deplacer", inputs: { N: nb(50) } }, { kind: "block", type: "mb_drone_pivoter", inputs: { N: nb(90) } },
     { kind: "block", type: "mb_drone_altitude" }, { kind: "block", type: "mb_drone_batterie" }] },
 };
+Object.assign(CATEGORIES, CATEGORIES_ROBOT);
 export const CATEGORIES_PAR_DEFAUT = ["base", "entrees", "musique", "led", "boucles", "logique", "variables", "maths", "texte"];
 export function boiteAOutils(categories = CATEGORIES_PAR_DEFAUT) {
   return { kind: "categoryToolbox", contents: categories.filter((c) => CATEGORIES[c]).map((c) => ({ kind: "category", ...CATEGORIES[c] })) };
@@ -156,7 +159,7 @@ export function boiteAOutils(categories = CATEGORIES_PAR_DEFAUT) {
 // ============================================================================================ Traduction en Python
 // Précédences (plus petit = plus prioritaire) pour ne mettre des parenthèses que là où il faut
 const P = { atome: 0, puissance: 1, unaire: 2, mul: 3, add: 4, cmp: 5, not: 6, and: 7, or: 8 };
-const CHAPEAUX = ["mb_au_demarrage", "mb_toujours", "mb_quand_bouton", "mb_quand_geste", "mb_quand_logo", "mb_radio_recu_nombre", "mb_radio_recu_texte"];
+const CHAPEAUX = ["mb_au_demarrage", "mb_toujours", "mb_quand_bouton", "mb_quand_geste", "mb_quand_logo", "mb_radio_recu_nombre", "mb_radio_recu_texte", "rb_depart"];
 
 function nomVariable(nom) {
   let n = String(nom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
@@ -169,7 +172,7 @@ function texteLitteral(s) { return JSON.stringify(String(s)).replace(/\\u([\dA-F
 
 /** Traduit un espace de travail Blockly en Python de l'éditeur. Renvoie { code, avertissements[] }. */
 export function versPython(ws) {
-  const avert = [];
+  const avert = [], MARQUE = "\u0001";
   const valeur = (bloc, nom, defaut = "0") => {
     const b = bloc.getInputTargetBlock(nom);
     return b ? expr(b) : [defaut, P.atome];
@@ -217,12 +220,15 @@ export function versPython(ws) {
       case "mb_drone_altitude": return ["drone.altitude()", P.atome];
       case "mb_drone_batterie": return ["drone.batterie()", P.atome];
     }
+    const robot = expressionRobot(b);
+    if (robot) return [robot, b.type === "rb_couleur" ? P.cmp : P.atome];
     avert.push("Bloc « " + b.type + " » non traduit.");
     return ["0", P.atome];
   }
   function instructions(b, ind) {
     const lignes = [];
-    for (let x = b; x; x = x.getNextBlock()) lignes.push(...instruction(x, ind));
+    // La première ligne de chaque bloc garde l'identifiant du bloc (retiré à la fin) : le pas à pas sait quel bloc allumer
+    for (let x = b; x; x = x.getNextBlock()) { const l = instruction(x, ind); if (l.length) l[0] += MARQUE + x.id; lignes.push(...l); }
     return lignes;
   }
   function corps(b, nom, ind) {
@@ -284,6 +290,8 @@ export function versPython(ws) {
       case "mb_drone_deplacer": return [ind + "drone." + b.getFieldValue("SENS") + "(" + valeur(b, "N")[0] + ")"];
       case "mb_drone_pivoter": return [ind + "drone.pivoter(" + valeur(b, "N")[0] + ")"];
     }
+    const robot = instructionRobot(b, { valeur, corps, ind });
+    if (robot) return robot;
     if (b.outputConnection) { avert.push("Un bloc rond (une valeur) est posé seul : il doit aller dans le trou d'un autre bloc."); return []; }
     avert.push("Bloc « " + b.type + " » non traduit.");
     return [];
@@ -303,14 +311,14 @@ export function versPython(ws) {
   const dejaVus = new Set();
   hauts.forEach((b) => {
     if (!CHAPEAUX.includes(b.type)) {
-      if (b.isEnabled && b.isEnabled()) avert.push(b.outputConnection ? "Un bloc rond (une valeur) est posé seul : il doit aller dans le trou d'un autre bloc." : "Des blocs ne sont accrochés à aucun bloc de départ (« au démarrage », « toujours », « lorsque… ») : ils ne s'exécutent pas.");
+      if (b.isEnabled && b.isEnabled()) avert.push(b.outputConnection ? "Un bloc rond (une valeur) est posé seul : il doit aller dans le trou d'un autre bloc." : "Des blocs ne sont accrochés à aucun bloc de départ (" + (hauts.some((x) => x.type === "rb_depart") ? "« au départ »" : "« au démarrage », « toujours », « lorsque… »") + ") : ils ne s'exécutent pas.");
       return;
     }
     const cle = b.type + (b.getFieldValue("BOUTON") || b.getFieldValue("GESTE") || "");
-    if (dejaVus.has(cle) && b.type !== "mb_au_demarrage") avert.push("Le même bloc de départ est posé deux fois : seul le dernier compte.");
+    if (dejaVus.has(cle) && b.type !== "mb_au_demarrage" && b.type !== "rb_depart") avert.push("Le même bloc de départ est posé deux fois : seul le dernier compte.");
     dejaVus.add(cle);
     switch (b.type) {
-      case "mb_au_demarrage": demarrage.push(...instructions(b.getInputTargetBlock("CORPS"), "")); break;
+      case "mb_au_demarrage": case "rb_depart": demarrage.push(...instructions(b.getInputTargetBlock("CORPS"), "")); break;
       case "mb_toujours": { const n = toujours.length ? "on_forever" + (toujours.length + 1) : "on_forever"; toujours.push([...fonction(n, [], b), "basic.forever(" + n + ")"]); break; }
       case "mb_quand_bouton": { const v = b.getFieldValue("BOUTON"), n = "on_button_pressed_" + v.toLowerCase(); evenements.push([...fonction(n, [], b), "input.on_button_pressed(Button." + v + ", " + n + ")"]); break; }
       case "mb_quand_geste": { const v = b.getFieldValue("GESTE"), n = "on_gesture_" + v.toLowerCase(); evenements.push([...fonction(n, [], b), "input.on_gesture(Gesture." + v + ", " + n + ")"]); break; }
@@ -321,7 +329,7 @@ export function versPython(ws) {
   });
   // Variables utilisées mais jamais remplies « au démarrage » : 0 au départ (comme dans l'éditeur de la classe)
   const initialisees = new Set();
-  hauts.filter((b) => b.type === "mb_au_demarrage").forEach((b) => b.getDescendants(false).forEach((d) => { if (d.type === "variables_set") initialisees.add(nomVariable(d.getField("VAR").getText())); }));
+  hauts.filter((b) => b.type === "mb_au_demarrage" || b.type === "rb_depart").forEach((b) => b.getDescendants(false).forEach((d) => { if (d.type === "variables_set") initialisees.add(nomVariable(d.getField("VAR").getText())); }));
   const utilisees = new Set();
   hauts.filter((b) => CHAPEAUX.includes(b.type)).forEach((b) => b.getDescendants(false).forEach((d) => { if (d.type === "variables_get" || d.type === "variables_set" || d.type === "math_change") utilisees.add(nomVariable(d.getField("VAR").getText())); }));
   const aZero = [...utilisees].filter((v) => !initialisees.has(v));
@@ -330,5 +338,7 @@ export function versPython(ws) {
   const debut = aZero.map((v) => v + " = 0").concat(demarrage);
   if (debut.length) morceaux.push(debut.join("\n"));
   toujours.forEach((t) => morceaux.push(t.join("\n")));
-  return { code: morceaux.join("\n\n") + (morceaux.length ? "\n" : ""), avertissements: [...new Set(avert)] };
+  const blocs = {}; // numéro de ligne → identifiant du bloc
+  const code = (morceaux.join("\n\n") + (morceaux.length ? "\n" : "")).split("\n").map((l, i) => { const [texte, id] = l.split(MARQUE); if (id) blocs[i + 1] = id; return texte; }).join("\n");
+  return { code, avertissements: [...new Set(avert)], blocs };
 }

@@ -56,12 +56,16 @@
    "parent": "logiciels"
   },
   {
-   "id": "blockly",
+   "id": "programmation",
    "titre": "Programmation",
-   "icone": "🧩",
-   "dossier": "blockly",
-   "onglets": "Blockly",
+   "icone": "🤖",
+   "dossier": "programmation",
+   "onglets": "Programmation",
    "etat": "masque",
+   "catalogue": "modules/programmation/contenu/programmation/catalogue.json",
+   "entree": "#/programmation",
+   "apercu": "#/programmation",
+   "description": "Guider le robot Bipo : séquence, variables, opérateurs, logigrammes et boucles, en blocs puis en Python.",
    "annee": "3e",
    "parent": "cmd"
   },
@@ -198,6 +202,20 @@
    "entree": "#/unity",
    "apercu": "#/unity",
    "description": "Créer un jeu dans l'école, en 2D, en 3D ou en 2D isométrique.",
+   "annee": "5e",
+   "parent": "csharp"
+  },
+  {
+   "id": "projet",
+   "titre": "Projet",
+   "icone": "🗂️",
+   "dossier": "projet",
+   "onglets": "Projet 5e",
+   "etat": "masque",
+   "catalogue": "modules/projet/contenu/catalogue.json",
+   "entree": "#/projet",
+   "apercu": "#/projet",
+   "description": "Mener un projet du cahier des charges au bilan, seul ou en équipe.",
    "annee": "5e",
    "parent": "csharp"
   },

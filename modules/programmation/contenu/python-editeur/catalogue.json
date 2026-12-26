@@ -141,7 +141,7 @@
   {
    "id": "mpy-06",
    "titre": "Python de l'éditeur 6 — Projet d'équipe : la mission drone",
-   "description": "Programmer à plusieurs : outil collaboratif, traces et journal de bord, état d'avancement, droit d'auteur, présentation et bilan.",
+   "description": "Programmer à plusieurs : outil collaboratif, traces et journal de bord, état d'avancement, droit d'auteur, contrôle final du produit, présentation et bilan.",
    "etapes": [
     {
      "id": "mpy-06-l1",
@@ -159,6 +159,16 @@
      "titre": "Droit d'auteur, présentation et bilan"
     },
     {
+     "id": "mpy-06-l2",
+     "type": "lecon",
+     "titre": "Le contrôle final"
+    },
+    {
+     "id": "mpy-06-e3",
+     "type": "entrainement",
+     "titre": "Le contrôle final"
+    },
+    {
      "id": "mpy-06-f1",
      "type": "formatif",
      "titre": "Formatif : la mission drone de l'équipe Sirius"
@@ -168,12 +178,17 @@
   {
    "id": "mpy-eval",
    "titre": "Évaluation — Python de l'éditeur",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Les sommatifs, ouverts par ton professeur. Le premier porte sur la programmation ; le second sur le projet d'équipe, de la préparation à la clôture (chapitre 9 des Blocs et chapitre 6).",
    "etapes": [
     {
      "id": "mpy-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : le poste de pilotage"
+    },
+    {
+     "id": "mpy-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : le projet d'équipe"
     }
    ]
   }

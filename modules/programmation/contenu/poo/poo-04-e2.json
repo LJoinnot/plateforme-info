@@ -50,7 +50,8 @@
      "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
      "attendu": [
       "7 Nova 42"
-     ]
+     ],
+     "garde": true
     }
    ],
    "points": 3,

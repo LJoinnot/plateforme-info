@@ -1,0 +1,74 @@
+{
+ "titre": "Formatif : la livraison de Bipo",
+ "enonce": "<p>Montre que tu sais construire une séquence.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Dans quel ordre une machine exécute-t-elle les ordres d'une séquence ?",
+   "choix": [
+    "Tous en même temps",
+    "Du plus facile au plus difficile",
+    "De haut en bas, un par un",
+    "Au hasard"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Bipo descend vers toi. Il « tourne à droite ». De ton point de vue, vers où regarde-t-il maintenant ?",
+   "choix": [
+    "Vers ta droite",
+    "Vers le haut",
+    "Vers le bas",
+    "Vers ta gauche"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Bipo exécute : avancer de 4 cases, reculer de 1 case, avancer de 2 cases. À combien de cases de son départ est-il ?",
+   "points": 1
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ramasse les deux cristaux, puis rejoins le portail.",
+   "langage": "robot-blocs",
+   "points": 2,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "###*.A#",
+      "###.###",
+      "#D.*###",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "voirPython": false
+  }
+ ]
+}

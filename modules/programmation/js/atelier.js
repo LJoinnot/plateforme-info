@@ -31,9 +31,10 @@ export class Atelier {
   constructor(t, { onChange = () => {}, lectureSeule = false } = {}) {
     this.t = t; this.onChange = onChange; this.lectureSeule = lectureSeule;
     this.langage = t.langage || "makecode";
+    this.enBlocs = this.langage === "blocs" || this.langage === "robot-blocs";
     this.execution = null; this.ws = null; this.vue = null;
-    this.etatBlocs = this.langage === "blocs" ? t.depart || null : null;
-    this.texte = this.langage === "blocs" ? "" : String(t.depart || "");
+    this.etatBlocs = this.enBlocs ? t.depart || null : null;
+    this.texte = this.enBlocs ? "" : String(t.depart || "");
     this.boutonLancer = el("button", { type: "button", className: "bouton principal petit ap-lancer", onclick: () => this.lancer() }, "▶ Exécuter");
     this.boutonArreter = el("button", { type: "button", className: "bouton secondaire petit ap-arreter", disabled: true, onclick: () => this.arreter() }, "■ Arrêter");
     this.boutonDepart = el("button", { type: "button", className: "bouton secondaire petit", onclick: () => this.reprendreDepart() }, "↺ Programme de départ");
@@ -41,15 +42,16 @@ export class Atelier {
     this.zoneSim = el("div", { className: "ap-sim" });
     this.message = el("div", { className: "ap-message", "aria-live": "polite" });
     this.pythonTexte = el("pre", { className: "ap-python-code" });
-    this.zonePython = this.langage === "blocs" ? el("details", { className: "ap-python", open: !!t.voirPython }, el("summary", {}, "🐍 Voir ce programme en Python"), this.pythonTexte) : null;
+    this.zonePython = this.enBlocs ? el("details", { className: "ap-python", open: !!t.voirPython }, el("summary", {}, "🐍 Voir ce programme en Python"), this.pythonTexte) : null;
     // Mission chronométrée (rover, drone) : bronze = mission réussie, argent et or = sous un temps donné
     this.record = el("span", { className: "ap-record" });
-    this.bandeauMission = t.medailles && !lectureSeule ? el("p", { className: "ap-mission" },
-      el("strong", {}, "🏁 Mission chronométrée"), el("span", {}, "🥉 mission réussie"), el("span", {}, "🥈 en moins de " + secondes(t.medailles.argent)), el("span", {}, "🥇 en moins de " + secondes(t.medailles.or)), this.record) : null;
+    this.bandeauMission = t.medailles && !lectureSeule ? (t.mesure === "lignes" ? el("p", { className: "ap-mission" },
+      el("strong", {}, "✂️ Défi du code le plus court"), el("span", {}, "🥉 mission réussie"), el("span", {}, "🥈 " + t.medailles.argent + " lignes au plus"), el("span", {}, "🥇 " + t.medailles.or + " lignes au plus"), this.record) : el("p", { className: "ap-mission" },
+      el("strong", {}, "🏁 Mission chronométrée"), el("span", {}, "🥉 mission réussie"), el("span", {}, "🥈 en moins de " + secondes(t.medailles.argent)), el("span", {}, "🥇 en moins de " + secondes(t.medailles.or)), this.record)) : null;
     this.noeud = el("div", { className: "atelier-prog langage-" + this.langage },
       this.bandeauMission,
       el("div", { className: "ap-barre" }, this.boutonLancer, this.boutonArreter, lectureSeule ? null : this.boutonDepart,
-        el("span", { className: "ap-langage" }, { blocs: "🧩 Blocs", makecode: "🐍 Python de l'éditeur", python: "🐍 Python" }[this.langage])),
+        el("span", { className: "ap-langage" }, { blocs: "🧩 Blocs", makecode: "🐍 Python de l'éditeur", python: "🐍 Python", robot: "🐍 Python", "robot-blocs": "🧩 Blocs" }[this.langage])),
       el("div", { className: "ap-corps" }, this.zoneEditeur, el("div", { className: "ap-droite" }, this.zoneSim, this.message)),
       this.zonePython);
     this.creerSimulateur();
@@ -91,7 +93,7 @@ export class Atelier {
 
   async monter() {
     await chargerMoteur();
-    if (this.langage === "blocs") await this.monterBlocs(); else await this.monterCode();
+    if (this.enBlocs) await this.monterBlocs(); else await this.monterCode();
     this.majPython();
     this.majOutils();
   }
@@ -106,15 +108,16 @@ export class Atelier {
       fontStyle: { family: "system-ui, sans-serif", weight: "600", size: 12 },
     });
     this.ws = B.inject(div, {
-      toolbox: this.lectureSeule ? undefined : boiteAOutils(this.t.categories || CATEGORIES_PAR_DEFAUT),
+      toolbox: this.lectureSeule ? undefined : boiteAOutils(this.t.categories || this.categoriesParDefaut || CATEGORIES_PAR_DEFAUT),
       theme, renderer: "zelos", sounds: false, trashcan: !this.lectureSeule, readOnly: this.lectureSeule, media: "vendor/blockly/media/",
       zoom: { controls: true, wheel: false, startScale: this.lectureSeule ? 0.8 : 0.85, maxScale: 2, minScale: 0.4 }, move: { scrollbars: true, drag: true, wheel: true },
       grid: { spacing: 24, length: 2, colour: "#1d3357", snap: true },
     });
     if (this.etatBlocs) try { B.serialization.workspaces.load(this.etatBlocs, this.ws); } catch (e) { console.warn("Blocs illisibles", e); }
     if (!this.etatBlocs && !this.lectureSeule) {
-      const a = this.ws.newBlock("mb_au_demarrage"); a.initSvg(); a.render(); a.moveBy(24, 24);
-      const b = this.ws.newBlock("mb_toujours"); b.initSvg(); b.render(); b.moveBy(260, 24);
+      const poser = (type, x) => { const b = this.ws.newBlock(type); b.initSvg(); b.render(); b.moveBy(x, 24); };
+      if (this.langage === "robot-blocs") poser("rb_depart", 24);
+      else { poser("mb_au_demarrage", 24); poser("mb_toujours", 260); }
     }
     this.ws.addChangeListener((e) => {
       if (e.isUiEvent) return;
@@ -134,7 +137,7 @@ export class Atelier {
       { tag: tags.number, color: "#b5cea8" }, { tag: [tags.bool, tags.null], color: "#569cd6" }, { tag: tags.function(tags.variableName), color: "#dcdcaa" },
       { tag: tags.propertyName, color: "#9cdcfe" }, { tag: tags.variableName, color: "#9cdcfe" }, { tag: tags.operator, color: "#d4d4d4" }, { tag: tags.definition(tags.variableName), color: "#4fc1ff" },
     ]);
-    const mots = this.langage === "python" ? MOTS_PYTHON : MOTS_MAKECODE.concat(MOTS_PYTHON.filter((m) => !/^(print|input)/.test(m)));
+    const mots = this.mots || (this.langage === "python" ? MOTS_PYTHON : MOTS_MAKECODE.concat(MOTS_PYTHON.filter((m) => !/^(print|input)/.test(m))));
     const completer = (ctx) => {
       const m = ctx.matchBefore(/[\w.]+/);
       if (!m || (m.from === m.to && !ctx.explicit)) return null;
@@ -146,7 +149,7 @@ export class Atelier {
       state: EditorState.create({
         doc: this.texte,
         extensions: [lineNumbers(), highlightActiveLine(), drawSelection(), history(), indentOnInput(), bracketMatching(), closeBrackets(), indentUnit.of("    "), EditorState.tabSize.of(4),
-          python(), syntaxHighlighting(couleurs), autocompletion({ override: [completer] }), lintGutter(),
+          python(), syntaxHighlighting(couleurs), ...(this.extensions ? this.extensions(CM) : []), autocompletion({ override: [completer] }), lintGutter(),
           keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, ...completionKeymap, indentWithTab]),
           this.lecture.of(EditorState.readOnly.of(this.lectureSeule)),
           EditorView.updateListener.of((u) => { if (u.docChanged) { this.texte = u.state.doc.toString(); this.effacerErreur(); clearTimeout(this.minuteur); this.minuteur = setTimeout(() => { this.majOutils(); this.onChange(); }, 300); } }),
@@ -158,24 +161,24 @@ export class Atelier {
   }
 
   code() {
-    if (this.langage !== "blocs") return this.vue ? this.vue.state.doc.toString() : this.texte;
+    if (!this.enBlocs) return this.vue ? this.vue.state.doc.toString() : this.texte;
     if (!this.ws) return "";
     const r = versPython(this.ws);
-    this.avertissements = r.avertissements;
+    this.avertissements = r.avertissements; this.blocsDesLignes = r.blocs;
     return r.code;
   }
   majPython() {
-    if (this.langage !== "blocs") return;
+    if (!this.enBlocs) return;
     this.pythonTexte.textContent = this.code() || "# (aucun bloc)";
   }
   valeur() {
     const v = { code: this.code() };
-    if (this.langage === "blocs" && this.ws) v.blocs = window.Blockly.serialization.workspaces.save(this.ws);
+    if (this.enBlocs && this.ws) v.blocs = window.Blockly.serialization.workspaces.save(this.ws);
     return v;
   }
   restaurer(v) {
     if (!v || typeof v !== "object") return;
-    if (this.langage === "blocs") {
+    if (this.enBlocs) {
       if (!v.blocs) return;
       this.etatBlocs = v.blocs;
       if (this.ws) { this.ws.clear(); try { window.Blockly.serialization.workspaces.load(v.blocs, this.ws); } catch (e) { /* ancien brouillon */ } this.majPython(); this.majOutils(); }
@@ -186,7 +189,7 @@ export class Atelier {
     }
   }
   reprendreDepart() {
-    if (this.langage === "blocs") { this.restaurer({ blocs: this.t.depart || { blocks: { languageVersion: 0, blocks: [] } } }); if (!this.t.depart && this.ws) this.ws.clear(); }
+    if (this.enBlocs) { this.restaurer({ blocs: this.t.depart || { blocks: { languageVersion: 0, blocks: [] } } }); if (!this.t.depart && this.ws) this.ws.clear(); }
     else this.restaurer({ code: String(this.t.depart || "") });
     this.onChange();
   }
@@ -213,7 +216,7 @@ export class Atelier {
     this.arreter();
     this.effacerErreur();
     const code = this.code();
-    if (this.langage === "blocs") { this.majPython(); if (this.avertissements && this.avertissements.length) this.message.append(...this.avertissements.map((a) => el("p", { className: "ap-avert" }, "ℹ️ " + a))); }
+    if (this.enBlocs) { this.majPython(); if (this.avertissements && this.avertissements.length) this.message.append(...this.avertissements.map((a) => el("p", { className: "ap-avert" }, "ℹ️ " + a))); }
     if (!code.trim()) { this.message.append(el("p", { className: "ap-avert" }, "Le programme est vide.")); return; }
     if (this.console) this.console.vider();
     if (this.radio) this.radio.vider();
@@ -247,8 +250,10 @@ export class Atelier {
   detruire() { this.arreter(); if (this.redim) this.redim.disconnect(); if (this.ws) this.ws.dispose(); if (this.vue) this.vue.destroy(); }
 }
 
-/** L'atelier qui convient au langage : C# (planète des 5e) ou blocs et Python (galaxie des 4e). */
-export const creerAtelier = (t, opts) => (t.langage === "csharp" ? new AtelierCsharp(t, opts) : new Atelier(t, opts));
+/** Ateliers particuliers : C# (planète des 5e), robot du labyrinthe (planète des 3e, ajouté par atelier-robot.js). */
+export const ATELIERS = { csharp: AtelierCsharp };
+/** L'atelier qui convient au langage ; à défaut, celui des blocs et de Python (galaxie des 4e). */
+export const creerAtelier = (t, opts) => new (ATELIERS[t.langage] || Atelier)(t, opts);
 
 /** Fabrique pour activites.js (type « programme »). */
 export function activiteProgramme(t, opts) {

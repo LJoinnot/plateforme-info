@@ -1,0 +1,153 @@
+{
+ "titre": "Reconnaître les composantes",
+ "enonce": "<p>Le cahier des charges a ses mots à lui. À toi de les reconnaître.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque rubrique à la question à laquelle elle répond.",
+   "gauche": [
+    "Contexte",
+    "Objectif final",
+    "Public cible",
+    "Délais",
+    "Limites",
+    "Ressources humaines"
+   ],
+   "droite": [
+    "Pourquoi ce projet ?",
+    "Quel produit sera livré ?",
+    "Pour qui ?",
+    "Pour quand ?",
+    "Que ne fera-t-on pas ?",
+    "Qui travaille, avec quels atouts ?"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "points": 3
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque rubrique dans sa partie du canevas.",
+   "categories": [
+    "Objectifs",
+    "Cadre",
+    "Ressources"
+   ],
+   "elements": [
+    "Objectif final",
+    "Public cible",
+    "Ressources documentaires",
+    "Délais",
+    "Objectifs opérationnels",
+    "Ressources matérielles",
+    "Limites",
+    "Ressources humaines"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2
+   ],
+   "points": 4
+  },
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Range les fiches de l'équipe dans le canevas. Écarte la fiche qui n'apporte rien de précis.",
+   "nomProjet": "le site du club de robotique",
+   "rubriques": [
+    {
+     "id": "contexte",
+     "nom": "Contexte",
+     "icone": "🌍",
+     "aide": "pourquoi ce projet ?"
+    },
+    {
+     "id": "final",
+     "nom": "Objectif final",
+     "icone": "🎯",
+     "aide": "le produit terminé"
+    },
+    {
+     "id": "public",
+     "nom": "Public cible",
+     "icone": "👥",
+     "aide": "pour qui ?"
+    },
+    {
+     "id": "delais",
+     "nom": "Délais",
+     "icone": "⏳",
+     "aide": "pour quand ?"
+    },
+    {
+     "id": "humaines",
+     "nom": "Ressources humaines",
+     "icone": "🧑‍🚀",
+     "aide": "qui, avec quels atouts ?"
+    },
+    {
+     "id": "materielles",
+     "nom": "Ressources matérielles",
+     "icone": "🖥️",
+     "aide": "matériel et logiciels"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Le club reçoit chaque semaine les mêmes questions sur les horaires"
+    },
+    {
+     "id": "f2",
+     "texte": "Un site de cinq pages avec horaires, photos et inscription"
+    },
+    {
+     "id": "f3",
+     "texte": "Les élèves de 1re et 2e année et leurs parents"
+    },
+    {
+     "id": "f4",
+     "texte": "En ligne avant le tournoi du 12 mai"
+    },
+    {
+     "id": "f5",
+     "texte": "Inès dessine, Noé programme, Zoé rédige"
+    },
+    {
+     "id": "f6",
+     "texte": "Deux ordinateurs de la salle 204 et un appareil photo"
+    },
+    {
+     "id": "f7",
+     "texte": "Il faudra que ce soit bien"
+    }
+   ],
+   "solution": {
+    "f1": "contexte",
+    "f2": "final",
+    "f3": "public",
+    "f4": "delais",
+    "f5": "humaines",
+    "f6": "materielles",
+    "f7": ""
+   },
+   "points": 4,
+   "astuce": "Pose-toi la question de chaque rubrique : pourquoi, quoi, pour qui, quand, qui, avec quel matériel ?"
+  }
+ ]
+}

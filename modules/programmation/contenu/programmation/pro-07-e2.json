@@ -1,0 +1,145 @@
+{
+ "titre": "Du logigramme au Python",
+ "enonce": "<p>Traduis chaque symbole, un par un, dans l'ordre.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque symbole à sa ligne de Python.",
+   "gauche": [
+    "n ← 0",
+    "n < 4 ? avec flèche qui remonte",
+    "dire n",
+    "lire n (entier)"
+   ],
+   "droite": [
+    "n = 0",
+    "while n < 4:",
+    "dire(n)",
+    "n = int(input())"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis ce logigramme en Python.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit dire « Tour complet » une seule fois, à la fin.",
+     "dit": [
+      "Tour complet"
+     ],
+     "exact": true
+    },
+    {
+     "type": "sons",
+     "message": "Il faut jouer la note do 4 fois.",
+     "notes": [
+      262,
+      262,
+      262,
+      262
+     ]
+    },
+    {
+     "type": "labo",
+     "message": "Bipo doit revenir à son point de départ après 8 cases.",
+     "pos": [
+      1,
+      1
+     ],
+     "pasMax": 8
+    },
+    {
+     "type": "structure",
+     "message": "La flèche qui remonte se traduit par while.",
+     "contient": "while",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "n = 0\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "#.#.#",
+      "#...#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Quatre lignes en retrait dans la boucle, et « dire » en dehors.",
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire1.svg' alt='n reçoit 0. Tant que n est plus petit que 4 : avancer de 2 cases, jouer la note do, tourner à droite, n reçoit n + 1. Ensuite, dire Tour complet.'></p>"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Traduis ce logigramme en Python. Attention au ET !",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Avec 9 vies, Bipo doit atteindre le portail et dire 5.",
+     "arrivee": true,
+     "dit": [
+      "5"
+     ],
+     "scenario": {
+      "entrees": [
+       "9"
+      ]
+     }
+    },
+    {
+     "type": "labo",
+     "message": "Avec 2 vies, Bipo doit s'arrêter en route et dire 0.",
+     "pos": [
+      3,
+      1
+     ],
+     "dit": [
+      "0"
+     ],
+     "scenario": {
+      "entrees": [
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Le losange contient un ET.",
+     "contient": "and",
+     "min": 1
+    }
+   ],
+   "points": 3,
+   "depart": "",
+   "astuce": "Première ligne : une question et une conversion en entier.",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D...A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-traduire2.svg' alt='Lire vies, un entier. Tant que vies est plus grand que 0 ET que Bipo n’est pas arrivé : avancer, puis vies reçoit vies moins 1. Ensuite, dire vies.'></p>"
+  }
+ ]
+}

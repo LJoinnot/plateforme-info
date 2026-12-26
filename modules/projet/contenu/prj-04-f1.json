@@ -1,0 +1,162 @@
+{
+ "titre": "Formatif : le cahier du club de théâtre",
+ "enonce": "<p>Le club de théâtre veut vendre moins de billets papier. Rédige son cahier des charges à partir des notes de la réunion.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Complète tout le canevas à partir des notes de la réunion.",
+   "nomProjet": "les réservations du club de théâtre",
+   "rubriques": [
+    {
+     "id": "contexte",
+     "nom": "Contexte",
+     "icone": "🌍",
+     "aide": "pourquoi ce projet ?"
+    },
+    {
+     "id": "final",
+     "nom": "Objectif final",
+     "icone": "🎯",
+     "aide": "le produit terminé"
+    },
+    {
+     "id": "operationnels",
+     "nom": "Objectifs opérationnels",
+     "icone": "🪜",
+     "aide": "les étapes vérifiables"
+    },
+    {
+     "id": "public",
+     "nom": "Public cible",
+     "icone": "👥",
+     "aide": "pour qui ?"
+    },
+    {
+     "id": "limites",
+     "nom": "Limites",
+     "icone": "🚧",
+     "aide": "ce qu'on ne fera pas"
+    },
+    {
+     "id": "delais",
+     "nom": "Délais",
+     "icone": "⏳",
+     "aide": "pour quand ?"
+    },
+    {
+     "id": "documentaires",
+     "nom": "Ressources documentaires",
+     "icone": "📚",
+     "aide": "cours, aides, médias"
+    },
+    {
+     "id": "humaines",
+     "nom": "Ressources humaines",
+     "icone": "🧑‍🚀",
+     "aide": "qui, avec quels atouts ?"
+    },
+    {
+     "id": "materielles",
+     "nom": "Ressources matérielles",
+     "icone": "🖥️",
+     "aide": "matériel et logiciels"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Un spectateur sur cinq perd son billet papier"
+    },
+    {
+     "id": "f2",
+     "texte": "Un site où l'on réserve sa place pour le spectacle"
+    },
+    {
+     "id": "f3",
+     "texte": "Une place déjà prise ne peut pas être réservée"
+    },
+    {
+     "id": "f4",
+     "texte": "Une confirmation s'affiche avec le numéro de la place"
+    },
+    {
+     "id": "f5",
+     "texte": "Les familles des élèves, surtout sur téléphone"
+    },
+    {
+     "id": "f6",
+     "texte": "Le paiement se fait à l'entrée, pas en ligne"
+    },
+    {
+     "id": "f7",
+     "texte": "Ouvert trois semaines avant le spectacle du 8 mai"
+    },
+    {
+     "id": "f8",
+     "texte": "Le plan de la salle et les photos prises par le club"
+    },
+    {
+     "id": "f9",
+     "texte": "Inès, Sami et la responsable du club"
+    },
+    {
+     "id": "f10",
+     "texte": "L'hébergement et deux ordinateurs de l'école"
+    },
+    {
+     "id": "f11",
+     "texte": "Un site de folie"
+    },
+    {
+     "id": "f12",
+     "texte": "Des photos d'un théâtre célèbre, sans autorisation"
+    }
+   ],
+   "points": 6
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Relis le cahier. Quelle conséquence a le public cible sur le site ?",
+   "choix": [
+    "Les pages doivent être lisibles sur un petit écran",
+    "Le site doit être en noir et blanc",
+    "Il faut un jeu",
+    "Aucune conséquence"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "La responsable demande le paiement en ligne deux semaines avant l'ouverture. Que dit le cahier ?",
+   "choix": [
+    "C'est un objectif opérationnel oublié",
+    "C'est une limite du projet : il faut en discuter avant de changer quoi que ce soit",
+    "C'est une ressource humaine",
+    "Le cahier n'en parle pas"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque problème à la rubrique à corriger.",
+   "gauche": [
+    "« Réservations possibles un jour ou l'autre »",
+    "« Pour tout le monde »",
+    "« Le site est moderne »"
+   ],
+   "droite": [
+    "Délais",
+    "Public cible",
+    "Objectifs opérationnels"
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "titre": "Chasse aux fautes et commentaires",
+ "enonce": "<p>Un bon programmeur corrige vite et explique bien.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Ce programme contient 4 fautes de syntaxe. Corrige-les une par une en lisant les messages.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+     "arrivee": true,
+     "cristaux": "tous"
+    }
+   ],
+   "points": 1,
+   "depart": "avancer(3\nRamasser()\ntourner-droite()\navancer()\ntourner_gauche()\navencer()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D..*##",
+      "####.A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Une parenthèse, une majuscule, un tiret à la place de _, et une faute de frappe."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque message d'erreur à sa cause.",
+   "gauche": [
+    "le nom « avence » n'est pas défini",
+    "Bipo se cogne contre un mur",
+    "il manque une parenthèse fermante",
+    "un texte n'est pas fermé"
+   ],
+   "droite": [
+    "Le nom de la fonction est mal écrit",
+    "Le trajet est faux, mais la syntaxe est bonne",
+    "Un ( n'est pas refermé",
+    "Il manque un guillemet"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le programme marche. Ajoute au moins 3 commentaires utiles : un par partie du trajet. Ne change pas les ordres.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "commentaires",
+     "message": "Il faut au moins 3 commentaires qui commencent par # et qui disent quelque chose.",
+     "min": 3
+    },
+    {
+     "type": "labo",
+     "message": "Le trajet ne doit pas changer.",
+     "arrivee": true,
+     "cristaux": "tous",
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "avancer(2)\nramasser()\n\ntourner_droite()\navancer(2)\nramasser()\n\ntourner_gauche()\navancer(2)\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D.*###",
+      "###.###",
+      "###*.A#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Une ligne de commentaire commence par # : elle dit ce que fait la partie qui suit."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel commentaire est le plus utile ?",
+   "choix": [
+    "# On contourne le mur par le bas",
+    "# avancer de 2",
+    "# ligne 4",
+    "# ########"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "Un bon commentaire dit pourquoi, il ne répète pas le code."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Règle de syntaxe (obligatoire) ou convention (habitude) ?",
+   "categories": [
+    "Syntaxe : sinon, erreur",
+    "Convention : sinon, c'est moins lisible"
+   ],
+   "elements": [
+    "Fermer les parenthèses",
+    "Mettre un texte entre guillemets",
+    "Séparer les parties par une ligne vide",
+    "Écrire les noms en minuscules avec _",
+    "Un commentaire en début de partie",
+    "Écrire le nom exact de la fonction"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "points": 2
+  }
+ ]
+}

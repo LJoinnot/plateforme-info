@@ -1,0 +1,156 @@
+{
+ "titre": "Formatif : le point d'équipe du club photo",
+ "enonce": "<p>Séance 3 du projet du club photo. Mets à jour l'état d'avancement, garde des traces et réagis au retard.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Zoé : « La maquette de Noé est validée. J'ai commencé les pages. » Noé : « Les images ne sont pas commencées. » Inès : « Mes textes sont finis, Noé va les relire. » Mets le tableau à jour. Pose aussi un rappel pour le formulaire à la séance 3 (vue Gantt). Dans le journal, écris un état d'avancement du projet et une note « Problème rencontré » sur la tâche E, qui n'a pas commencé à temps.",
+   "points": 6,
+   "membres": [
+    {
+     "id": "zoe",
+     "nom": "Zoé",
+     "icone": "👩‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "noe",
+     "nom": "Noé",
+     "icone": "🧑‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "ines",
+     "nom": "Inès",
+     "icone": "👩‍🏫",
+     "atouts": [
+      "rédaction",
+      "graphisme"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "maq",
+     "nom": "Dessiner la maquette",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "txt",
+     "nom": "Rédiger les textes",
+     "duree": 2,
+     "atout": "rédaction"
+    },
+    {
+     "id": "pages",
+     "nom": "Programmer les pages",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "maq"
+     ]
+    },
+    {
+     "id": "form",
+     "nom": "Programmer le formulaire",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "pages"
+     ]
+    },
+    {
+     "id": "img",
+     "nom": "Créer les images",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "maq"
+     ]
+    }
+   ],
+   "seances": 6,
+   "depart": {
+    "taches": {
+     "maq": {
+      "qui": "noe",
+      "testeur": "zoe",
+      "seance": 1
+     },
+     "txt": {
+      "qui": "ines",
+      "testeur": "noe",
+      "seance": 1
+     },
+     "pages": {
+      "qui": "zoe",
+      "testeur": "ines",
+      "seance": 2
+     },
+     "form": {
+      "qui": "zoe",
+      "testeur": "noe",
+      "seance": 4
+     },
+     "img": {
+      "qui": "noe",
+      "testeur": "ines",
+      "seance": 2
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "tableau",
+    "gantt",
+    "journal"
+   ],
+   "champs": [
+    "etat",
+    "rappel"
+   ],
+   "aujourdhui": 3,
+   "nomProjet": "le site du club photo"
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Ce projet compte 8 séances de travail. Seule la maquette, prévue pour 1 séance, est faite. Quel est l'avancement ?",
+   "points": 1,
+   "unite": "%"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Les images ont une séance de retard. Quelle est la première chose à faire ?",
+   "choix": [
+    "En parler à l'équipe et réorganiser la séance suivante",
+    "Attendre la fin du projet",
+    "Changer la note du journal",
+    "Annoncer que le projet est terminé"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle note est la plus utile ?",
+   "choix": [
+    "« Menu : bof »",
+    "« Le menu ne s'ouvre pas sur la page Photos »",
+    "« Il y a un souci »",
+    "« On verra demain »"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

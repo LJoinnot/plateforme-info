@@ -1,0 +1,70 @@
+{
+ "titre": "Les variables : la mémoire du programme",
+ "sections": [
+  {
+   "titre": "Une boîte avec une étiquette",
+   "html": "<p>Une <strong>variable</strong> est un emplacement de la mémoire qui porte un <strong>nom</strong> et contient une <strong>valeur</strong>.</p><pre class=\"code-lecon\"><code>pas = 3\navancer(pas)</code></pre><p><code>pas = 3</code> se lit « pas <strong>reçoit</strong> 3 ». Le signe <code>=</code> range la valeur de droite dans la boîte de gauche. Dans un logigramme, on l'écrit avec une flèche : pas ← 3.</p>"
+  },
+  {
+   "titre": "Déclarer une variable",
+   "html": "<p><strong>Déclarer</strong> une variable, c'est la créer et lui donner sa première valeur. En Python, la première affectation suffit. D'autres langages demandent d'annoncer aussi le type.</p><p>Le nom : des lettres sans accent, des chiffres et des <code>_</code>, jamais d'espace, jamais un chiffre au début. Choisis un nom qui parle : <code>nb_cristaux_sac</code> vaut mieux que <code>x</code>.</p>"
+  },
+  {
+   "titre": "Les types de données",
+   "html": "<table><tr><th>Type</th><th>Contient</th><th>Exemples</th></tr><tr><td><strong>entier</strong> (<code>int</code>)</td><td>un nombre sans virgule</td><td><code>3</code>, <code>-12</code></td></tr><tr><td><strong>flottant</strong> (<code>float</code>)</td><td>un nombre à virgule, écrit avec un <strong>point</strong></td><td><code>1.75</code>, <code>20.0</code></td></tr><tr><td><strong>booléen</strong> (<code>bool</code>)</td><td>vrai ou faux</td><td><code>True</code>, <code>False</code></td></tr><tr><td><strong>texte</strong> (<code>str</code>)</td><td>des caractères entre guillemets</td><td><code>\"Bipo\"</code></td></tr></table><p>Attention : <code>\"12\"</code> entre guillemets est un <strong>texte</strong>, pas un nombre.</p>"
+  },
+  {
+   "titre": "Une variable… varie",
+   "html": "<pre class=\"code-lecon\"><code>energie = 10\nenergie = energie - 4\nprint(energie)      # affiche 6</code></pre><p>Python calcule d'abord la droite (10 - 4), puis range le résultat dans la boîte. L'ancienne valeur est perdue.</p><p><code>print(…)</code> écrit une ligne dans la <strong>console</strong> : très pratique pour vérifier ce que contient une variable.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Regarde les boîtes se remplir",
+  "langage": "robot",
+  "depart": "nom = \"Bipo\"\npas = 2\nvitesse = 1.5\npret = True\navancer(pas)\npas = pas + 1\ntourner_droite()\navancer(pas)\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "#####",
+     "#D..#",
+     "###.#",
+     "###.#",
+     "###A#",
+     "#####"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Quatre variables, quatre types. Sous le labyrinthe, le tableau « Variables en mémoire » est encore vide.",
+    "pause": 3600
+   },
+   {
+    "texte": "Pas à pas : chaque ligne crée une boîte. Un texte, un entier, un flottant, un booléen.",
+    "pause": 3000,
+    "action": "pas",
+    "valeur": 4
+   },
+   {
+    "texte": "avancer(pas) : Bipo lit la boîte « pas ». Elle contient 2, il avance de 2 cases.",
+    "pause": 2600,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "pas = pas + 1 : 2 + 1 = 3, et 3 remplace 2.",
+    "pause": 3000,
+    "action": "pas",
+    "valeur": 1
+   },
+   {
+    "texte": "Même ordre, avancer(pas), mais cette fois Bipo fait 3 cases !",
+    "pause": 3500,
+    "action": "pas",
+    "valeur": 2
+   }
+  ]
+ }
+}

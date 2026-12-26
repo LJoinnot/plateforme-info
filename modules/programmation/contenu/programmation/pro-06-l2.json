@@ -1,0 +1,64 @@
+{
+ "titre": "Répéter tant que : while",
+ "sections": [
+  {
+   "titre": "Quand on ne sait pas combien de fois",
+   "html": "<p>Quelle est la longueur du couloir ? Bipo n'en sait rien, mais il a des <strong>capteurs</strong>. On lui dit : « <strong>tant qu'</strong>il n'y a pas de mur devant, avance ».</p><pre class=\"code-lecon\"><code>while not mur_devant():\n    avancer()\ndire(\"Un mur !\")</code></pre>"
+  },
+  {
+   "titre": "Comment ça marche ?",
+   "html": "<ol><li>Python teste la condition ;</li><li>si elle est vraie, il exécute les lignes en retrait, puis <strong>revient au test</strong> ;</li><li>si elle est fausse, il saute à la suite du programme.</li></ol><p>C'est exactement le losange et la flèche qui remonte du logigramme.</p>"
+  },
+  {
+   "titre": "Attention à la boucle infinie",
+   "html": "<pre class=\"code-lecon\"><code>n = 0\nwhile n &lt; 3:\n    dire(n)\n    n = n + 1      # sans cette ligne, on ne sort jamais !</code></pre><p>Quelque chose doit <strong>changer</strong> dans la boucle, sinon la condition reste vraie pour toujours. Le bouton ■ Arrêter te sauve.</p>"
+  },
+  {
+   "titre": "Combiner deux conditions",
+   "html": "<pre class=\"code-lecon\"><code>while not mur_devant() and not cristal_ici():\n    avancer()</code></pre><p>Bipo s'arrête au premier des deux : le mur <strong>ou</strong> le cristal. Pour continuer, il faut que les deux conditions soient vraies.</p>"
+  },
+  {
+   "titre": "for ou while ?",
+   "html": "<table><tr><th>Je sais combien de fois</th><th>Je ne sais pas</th></tr><tr><td><strong>for</strong> : « 5 fois », « pour chaque marche »</td><td><strong>while</strong> : « jusqu'au mur », « tant que ce n'est pas fini »</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Le même programme dans tous les couloirs",
+  "langage": "robot",
+  "depart": "while not mur_devant():\n    avancer()\ndire(\"Un mur !\")\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "########",
+     "#D.....#",
+     "########"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Bipo ne connaît pas la longueur du couloir. Regarde la case mur_devant() sous le labyrinthe.",
+    "pause": 3200
+   },
+   {
+    "texte": "Test : mur_devant() vaut False, donc « not » donne True. On entre dans la boucle.",
+    "pause": 3200,
+    "action": "pas",
+    "valeur": 2
+   },
+   {
+    "texte": "La ligne while se rallume : Python repose la question.",
+    "pause": 3000,
+    "action": "pas",
+    "valeur": 2
+   },
+   {
+    "texte": "On laisse tourner. Au bout, mur_devant() passe à True et Bipo sort de la boucle.",
+    "pause": 7500,
+    "action": "executer"
+   }
+  ]
+ }
+}

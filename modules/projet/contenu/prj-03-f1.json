@@ -1,0 +1,123 @@
+{
+ "titre": "Formatif : la radio de l'école",
+ "enonce": "<p>Une équipe prépare le site d'une radio scolaire, avec des émissions à écouter. Fixe le cadre et vérifie les ressources.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Range les fiches et écarte celles qui ne conviennent pas.",
+   "nomProjet": "le site de la radio scolaire",
+   "rubriques": [
+    {
+     "id": "public",
+     "nom": "Public cible",
+     "icone": "👥",
+     "aide": "pour qui ?"
+    },
+    {
+     "id": "limites",
+     "nom": "Limites",
+     "icone": "🚧",
+     "aide": "ce qu'on ne fera pas"
+    },
+    {
+     "id": "delais",
+     "nom": "Délais",
+     "icone": "⏳",
+     "aide": "pour quand ?"
+    },
+    {
+     "id": "documentaires",
+     "nom": "Ressources documentaires",
+     "icone": "📚",
+     "aide": "cours, aides, médias"
+    },
+    {
+     "id": "humaines",
+     "nom": "Ressources humaines",
+     "icone": "🧑‍🚀",
+     "aide": "qui, avec quels atouts ?"
+    },
+    {
+     "id": "materielles",
+     "nom": "Ressources matérielles",
+     "icone": "🖥️",
+     "aide": "matériel et logiciels"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Les élèves de l'école, surtout pendant la récréation, sur téléphone"
+    },
+    {
+     "id": "f2",
+     "texte": "Pas de diffusion en direct"
+    },
+    {
+     "id": "f3",
+     "texte": "En ligne pour la fête du 20 juin"
+    },
+    {
+     "id": "f4",
+     "texte": "Musiques sous licence CC BY"
+    },
+    {
+     "id": "f5",
+     "texte": "Un professeur de français relit les textes"
+    },
+    {
+     "id": "f6",
+     "texte": "Deux micros et un enregistreur"
+    },
+    {
+     "id": "f7",
+     "texte": "Les tubes du moment, copiés en ligne"
+    },
+    {
+     "id": "f8",
+     "texte": "Tous les gens"
+    }
+   ],
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que faut-il faire avec une musique CC BY-NC utilisée sur ce site gratuit de l'école ?",
+   "choix": [
+    "Rien du tout",
+    "Payer l'auteur à chaque écoute",
+    "La renommer",
+    "Citer son auteur et ne pas s'en servir pour vendre quelque chose"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Du 6 avril au 19 juin, il y a 11 semaines avec deux séances par semaine. Il faut enlever une semaine de congé et une semaine d'examens. Combien de séances reste-t-il ?",
+   "points": 1,
+   "unite": "séances"
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle sorte de ressource ?",
+   "categories": [
+    "Humaine",
+    "Matérielle",
+    "Documentaire"
+   ],
+   "elements": [
+    "L'élève de 6e qui aide au montage",
+    "Le guide du logiciel de montage",
+    "Un casque audio",
+    "Un disque de sauvegarde"
+   ],
+   "points": 2
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "titre": "Le journal de bord",
+ "enonce": "<p>Une trace précise aujourd'hui évite une dispute demain.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Note utile ou inutile ?",
+   "categories": [
+    "Utile",
+    "À préciser"
+   ],
+   "elements": [
+    "« Le score reste à 0 quand on ramasse la 2e clé »",
+    "« Ça ne marche pas »",
+    "« Sons : 4 sur 6 enregistrés »",
+    "« On a bien avancé »",
+    "« Décision : un seul niveau, pour tenir le délai »"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel genre de note ?",
+   "gauche": [
+    "« Porte dessinée par M. Dubois, licence CC BY »",
+    "« 3 enfants sur 5 n'ont pas compris la règle des clés »",
+    "« Déplacement fini, décor à moitié »",
+    "« Nous gardons un seul niveau »"
+   ],
+   "droite": [
+    "Source utilisée",
+    "Résultat d'un test",
+    "État d'avancement",
+    "Décision de l'équipe"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 4
+  },
+  {
+   "id": "p1",
+   "type": "espace",
+   "consigne": "Nous sommes à la séance 3. Pose un rappel ⏰ pour les clés à la séance 3 ou avant, et un rappel pour les règles à la séance 3. Puis ouvre le journal : écris une note « Problème rencontré » sur la tâche B, qui explique que le personnage traverse un mur, et une note « État d'avancement » pour tout le projet.",
+   "points": 4,
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "programmation",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "plan",
+     "nom": "Dessiner le plan de la cantine",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "perso",
+     "nom": "Programmer le déplacement",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "plan"
+     ]
+    },
+    {
+     "id": "cles",
+     "nom": "Programmer les clés et la porte",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "perso"
+     ]
+    },
+    {
+     "id": "sons",
+     "nom": "Enregistrer les sons",
+     "duree": 1,
+     "atout": "son"
+    },
+    {
+     "id": "regles",
+     "nom": "Écrire les règles du jeu",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "decor",
+     "nom": "Dessiner le décor",
+     "duree": 2,
+     "atout": "graphisme",
+     "apres": [
+      "plan"
+     ]
+    }
+   ],
+   "seances": 6,
+   "verifs": [
+    {
+     "type": "rappel",
+     "message": "Il manque le rappel des clés, à la séance 3 au plus tard.",
+     "tache": "cles",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "type": "rappel",
+     "message": "Il manque le rappel des règles à la séance 3.",
+     "tache": "regles",
+     "min": 3,
+     "max": 3
+    },
+    {
+     "type": "note",
+     "message": "Il manque une note « Problème rencontré » sur la tâche B, d'au moins 20 caractères.",
+     "genre": "probleme",
+     "tache": "perso",
+     "longueur": 20
+    },
+    {
+     "type": "note",
+     "message": "Il manque un état d'avancement d'au moins 20 caractères.",
+     "genre": "avancement",
+     "longueur": 20
+    }
+   ],
+   "solution": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 1,
+      "etat": "fait",
+      "rappel": null
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "tom",
+      "seance": 2,
+      "etat": "encours",
+      "rappel": null
+     },
+     "cles": {
+      "qui": "tom",
+      "testeur": "sami",
+      "seance": 4,
+      "etat": "afaire",
+      "rappel": 3
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 1,
+      "etat": "fait",
+      "rappel": null
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 5,
+      "etat": "afaire",
+      "rappel": 3
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 2,
+      "etat": "encours",
+      "rappel": null
+     }
+    },
+    "journal": [
+     {
+      "genre": "probleme",
+      "tache": "perso",
+      "texte": "Le personnage traverse le mur du fond de la cantine."
+     },
+     {
+      "genre": "avancement",
+      "tache": "",
+      "texte": "Plan et sons faits, déplacement en cours, décor à moitié."
+     }
+    ]
+   },
+   "depart": {
+    "taches": {
+     "plan": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 1,
+      "etat": "fait"
+     },
+     "perso": {
+      "qui": "sami",
+      "testeur": "tom",
+      "seance": 2,
+      "etat": "encours"
+     },
+     "cles": {
+      "qui": "tom",
+      "testeur": "sami",
+      "seance": 4
+     },
+     "sons": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 1,
+      "etat": "fait"
+     },
+     "regles": {
+      "qui": "tom",
+      "testeur": "jade",
+      "seance": 5
+     },
+     "decor": {
+      "qui": "jade",
+      "testeur": "sami",
+      "seance": 2,
+      "etat": "encours"
+     }
+    },
+    "journal": []
+   },
+   "vues": [
+    "gantt",
+    "journal"
+   ],
+   "champs": [
+    "rappel"
+   ],
+   "aujourdhui": 3,
+   "nomProjet": "Panique à la cantine"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi garder les anciennes versions du projet ?",
+   "choix": [
+    "Pour remplir le disque",
+    "Pour montrer qu'on a beaucoup travaillé",
+    "Parce que les fichiers récents sont interdits",
+    "Pour revenir en arrière si une modification casse tout"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}

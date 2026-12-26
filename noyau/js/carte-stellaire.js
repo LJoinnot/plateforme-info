@@ -14,7 +14,7 @@ const PLANETES = {
   logiciels: { nom: "Nébuleuse Logicielle", palette: ["#e9d5ff", "#c084fc", "#7e22ce", "#2e1065"], motif: "bandes", anneau: "#f0abfc" },
   clavier: { nom: "Lune Clavier", palette: ["#f1f5f9", "#94a3b8", "#475569", "#0f172a"], motif: "touches" },
   "html-css": { nom: "Planète Web", palette: ["#fef9c3", "#2dd4bf", "#0f766e", "#042f2e"], motif: "continents" },
-  blockly: { nom: "Astéroïde Blocs", palette: ["#fce7f3", "#f472b6", "#be185d", "#500724"], motif: "blocs" },
+  programmation: { nom: "Planète Bipo", palette: ["#fce7f3", "#f472b6", "#be185d", "#500724"], motif: "blocs", anneau: "#38bdf8" },
   presentations: { nom: "Planète Diapo", palette: ["#fee2e2", "#f87171", "#b91c1c", "#450a0a"], motif: "bandes" },
   // Galaxie des 4e
   blocs: { nom: "Astéroïde Pixel", palette: ["#fef08a", "#facc15", "#ca8a04", "#422006"], motif: "blocs" },
@@ -24,6 +24,7 @@ const PLANETES = {
   // Galaxie des 5e
   csharp: { nom: "Forteresse Do Dièse", palette: ["#f3e8ff", "#c084fc", "#7e22ce", "#3b0764"], motif: "blocs", anneau: "#facc15" },
   unity: { nom: "Chantier Orbital", palette: ["#ecfccb", "#a3e635", "#4d7c0f", "#1a2e05"], motif: "blocs", anneau: "#fb923c" },
+  projet: { nom: "Tour de Contrôle", palette: ["#ffedd5", "#fb923c", "#c2410c", "#431407"], motif: "grille", anneau: "#22d3ee" },
   // Galaxie des 6e
   reseau: { nom: "Nébuleuse Réseau", palette: ["#e0f2fe", "#38bdf8", "#0369a1", "#082f49"], motif: "lignes", anneau: "#a78bfa" },
   poo: { nom: "Forge des Objets", palette: ["#ede9fe", "#a78bfa", "#6d28d9", "#2e1065"], motif: "blocs", anneau: "#f59e0b" },
@@ -35,9 +36,9 @@ const GRIS = ["#cbd5e1", "#64748b", "#334155", "#111827"];
 // Matériel → Logiciels → CMD → Programmation, et Traitement de texte → Tableur → Présentations → Web.
 // Positions en % de la carte, par module ; deux dispositions : large (branches côte à côte) et étroite (deux colonnes).
 const DISPO = {
-  large: { l: 320, h: 230, rayon: 14, pos: { clavier: [9, 45], materiel: [27, 18], logiciels: [46, 12], cmd: [65, 18], blockly: [85, 12],
+  large: { l: 320, h: 230, rayon: 14, pos: { clavier: [9, 45], materiel: [27, 18], logiciels: [46, 12], cmd: [65, 18], programmation: [85, 14],
     "traitement-texte": [27, 64], tableur: [46, 70], presentations: [65, 64], "html-css": [85, 70] } },
-  etroite: { l: 180, h: 380, rayon: 13, pos: { clavier: [50, 5], materiel: [26, 22], logiciels: [26, 41], cmd: [26, 60], blockly: [26, 78],
+  etroite: { l: 180, h: 380, rayon: 13, pos: { clavier: [50, 5], materiel: [26, 22], logiciels: [26, 41], cmd: [26, 60], programmation: [26, 78],
     "traitement-texte": [74, 22], tableur: [74, 41], presentations: [74, 60], "html-css": [74, 78] } },
 };
 // Galaxie des 4e : Blocs au départ, puis Python de l'éditeur → Python ; la Sécurité part aussi des Blocs.
@@ -45,10 +46,10 @@ const DISPO_4E = {
   large: { l: 320, h: 230, rayon: 16, pos: { blocs: [14, 50], "python-editeur": [46, 28], python: [82, 24], securite: [58, 74] } },
   etroite: { l: 180, h: 380, rayon: 15, pos: { blocs: [50, 9], "python-editeur": [27, 42], python: [27, 80], securite: [73, 58] } },
 };
-// Galaxie des 5e : le C# au départ, puis la création d'un jeu.
+// Galaxie des 5e : le C# au départ, puis la création d'un jeu et la conduite du projet.
 const DISPO_5E = {
-  large: { l: 320, h: 230, rayon: 19, pos: { csharp: [26, 50], unity: [70, 45] } },
-  etroite: { l: 180, h: 380, rayon: 17, pos: { csharp: [50, 20], unity: [50, 64] } },
+  large: { l: 320, h: 230, rayon: 18, pos: { csharp: [20, 50], projet: [62, 24], unity: [72, 74] } },
+  etroite: { l: 180, h: 380, rayon: 16, pos: { csharp: [50, 12], projet: [27, 56], unity: [73, 74] } },
 };
 // Galaxie des 6e : le Réseau au départ, puis la programmation orientée objet et le projet.
 const DISPO_6E = {
@@ -146,7 +147,7 @@ export function carteStellaire(registre, { prof = false, annee = "3e" } = {}) {
       const p = PLANETES[m.id] || { palette: GRIS, motif: "crateres" };
       const actif = enCouleurs(m);
       const [x, y] = centres[i];
-      const r = Math.round(dispo.rayon * (m.id === "blockly" ? 0.75 : m.id === "clavier" ? 1.1 : 1));
+      const r = Math.round(dispo.rayon * (m.id === "clavier" ? 1.1 : 1));
       if (p.anneau) dessinerAnneau(cx, x, y, r, actif ? p.anneau : "#475569", false);
       dessinerPlanete(cx, x, y, r, actif ? p.palette : GRIS, p.motif, i * 7 + 3);
       if (p.anneau) dessinerAnneau(cx, x, y, r, actif ? p.anneau : "#475569", true);

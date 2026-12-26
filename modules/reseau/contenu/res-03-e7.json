@@ -1,0 +1,168 @@
+{
+ "titre": "🚪 Les portes logiques OU et NON",
+ "enonce": "<p>Les portes du sas s'ouvrent avec une opération logique. Calcule le résultat bit à bit, puis allume les bons bits !</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "tableau",
+   "consigne": "Complète la table de vérité.",
+   "colonnes": [
+    "A",
+    "B",
+    "A ET B",
+    "A OU B",
+    "NON A"
+   ],
+   "lignes": [
+    [
+     "0",
+     "0",
+     null,
+     null,
+     null
+    ],
+    [
+     "0",
+     "1",
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "0",
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "1",
+     null,
+     null,
+     null
+    ]
+   ],
+   "solution": [
+    [
+     null,
+     null,
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     null,
+     null,
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     null,
+     null,
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     null,
+     null,
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   "points": 3
+  },
+  {
+   "id": "b1",
+   "type": "bits",
+   "consigne": "Porte OU : allume les bits du résultat.",
+   "cibles": [
+    "?",
+    "?",
+    "?"
+   ],
+   "n": 8,
+   "points": 3,
+   "somme": false,
+   "ops": [
+    [
+     "OU",
+     12,
+     10
+    ],
+    [
+     "OU",
+     160,
+     5
+    ],
+    [
+     "OU",
+     192,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "b2",
+   "type": "bits",
+   "consigne": "Porte NON : inverse chaque bit.",
+   "cibles": [
+    "?",
+    "?"
+   ],
+   "n": 8,
+   "points": 2,
+   "somme": false,
+   "ops": [
+    [
+     "NON",
+     240
+    ],
+    [
+     "NON",
+     192
+    ]
+   ]
+  },
+  {
+   "id": "b3",
+   "type": "bits",
+   "consigne": "⭐ Défi du routeur : l'adresse de diffusion = adresse du réseau OU (NON masque). Calcule NON 192, puis 64 OU 63.",
+   "cibles": [
+    "?",
+    "?"
+   ],
+   "n": 8,
+   "points": 2,
+   "somme": false,
+   "ops": [
+    [
+     "NON",
+     192
+    ],
+    [
+     "OU",
+     64,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une lampe s'allume si l'interrupteur A OU l'interrupteur B est fermé. A est ouvert (0), B est fermé (1). La lampe…",
+   "choix": [
+    "s'allume",
+    "reste éteinte"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  }
+ ]
+}

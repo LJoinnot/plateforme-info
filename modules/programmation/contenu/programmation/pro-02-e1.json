@@ -1,0 +1,149 @@
+{
+ "titre": "Mes premières lignes de Python",
+ "enonce": "<p>Tape les ordres au clavier. L'éditeur te propose les mots pendant que tu écris.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque bloc à sa ligne de Python.",
+   "gauche": [
+    "avancer de 5 cases",
+    "tourner à gauche",
+    "dire « Oui »",
+    "ramasser le cristal"
+   ],
+   "droite": [
+    "avancer(5)",
+    "tourner_gauche()",
+    "dire(\"Oui\")",
+    "ramasser()"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Complète le programme pour que Bipo atteigne le portail.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    }
+   ],
+   "points": 1,
+   "depart": "avancer(2)\ntourner_droite()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..##",
+      "###.##",
+      "###.A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Il reste à descendre de 2 cases, tourner à gauche, puis avancer d'une case."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "À toi d'écrire tout le programme : ramasse le cristal et sors.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+     "arrivee": true,
+     "cristaux": "tous"
+    }
+   ],
+   "points": 1,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#####A#",
+      "#####.#",
+      "#D.*..#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   }
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Python accepte-t-il ces lignes ?",
+   "categories": [
+    "Syntaxe correcte",
+    "Erreur de syntaxe ou de nom"
+   ],
+   "elements": [
+    "avancer(3)",
+    "Avancer(3)",
+    "tourner_droite()",
+    "tourner droite()",
+    "dire(\"Bip\")",
+    "dire(\"Bip)",
+    "ramasser("
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "points": 2,
+   "astuce": "Cherche les parenthèses, les guillemets, les majuscules et les espaces."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Fais dire « Mission accomplie » à Bipo quand il est sur le portail.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Bipo doit dire exactement : Mission accomplie",
+     "dit": [
+      "Mission accomplie"
+     ]
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D.A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Un texte se met entre guillemets, et on respecte la majuscule."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "titre": "Formatif : le quiz des sciences",
+ "enonce": "<p>Une équipe crée un quiz pour réviser les sciences. Montre que tu connais les phases et les composantes d'un projet.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque activité dans sa phase.",
+   "categories": [
+    "1. Préparer",
+    "2. Développer",
+    "3. Clôturer"
+   ],
+   "elements": [
+    "Interroger les élèves de 2e sur leurs besoins",
+    "Programmer le calcul du score",
+    "Remplir la liste de contrôle du produit",
+    "Fixer les délais",
+    "Corriger une erreur trouvée par le testeur",
+    "Montrer le quiz à la classe"
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque extrait du cahier des charges à sa rubrique.",
+   "gauche": [
+    "« Beaucoup d'élèves disent mal réviser les sciences »",
+    "« Un quiz de 30 questions avec score et corrections »",
+    "« Pas de version pour téléphone »",
+    "« Le manuel de sciences de 2e »",
+    "« Terminé avant les examens de juin »"
+   ],
+   "droite": [
+    "Contexte",
+    "Objectif final",
+    "Limites",
+    "Ressources documentaires",
+    "Délais"
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Que contient la planification et pas le cahier des charges ?",
+   "choix": [
+    "Le public cible",
+    "Le besoin de départ",
+    "Le partage du travail en tâches, avec les séances et les responsables",
+    "L'objectif final"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Coche tout ce qui caractérise un projet.",
+   "choix": [
+    "Il dispose de moyens limités",
+    "Il se répète à l'identique chaque semaine",
+    "Il produit quelque chose de nouveau",
+    "Il a un début et une fin"
+   ],
+   "points": 2,
+   "multiple": true
+  }
+ ]
+}

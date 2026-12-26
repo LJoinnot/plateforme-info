@@ -1,0 +1,173 @@
+{
+ "titre": "Compléter le canevas de A à Z",
+ "sections": [
+  {
+   "titre": "La méthode en cinq passages",
+   "html": "<p>Personne n'écrit un cahier des charges parfait du premier coup. Procède en cinq passages :</p><ol><li><strong>Lister</strong> toutes les idées, sans trier, une par fiche ;</li><li><strong>Écarter</strong> ce qui est vague, interdit ou hors sujet ;</li><li><strong>Ranger</strong> le reste dans les neuf rubriques ;</li><li><strong>Compléter</strong> les rubriques vides ;</li><li><strong>Relire</strong> pour chercher les contradictions.</li></ol>"
+  },
+  {
+   "titre": "Les contradictions à traquer",
+   "html": "<table><tr><th>Contradiction</th><th>Solution</th></tr><tr><td>Public de 6 ans, mais beaucoup de texte à lire</td><td>remplacer le texte par des images et du son</td></tr><tr><td>Deux séances de travail, mais cinq niveaux à construire</td><td>réduire les objectifs ou allonger les délais</td></tr><tr><td>« Pas de téléphone » dans les limites, mais un public sur téléphone</td><td>changer la limite ou le public</td></tr><tr><td>Un objectif « ajouter des musiques », mais personne ne sait en faire</td><td>chercher des musiques libres ou une aide</td></tr></table>"
+  },
+  {
+   "titre": "Le modèle complet",
+   "html": "<p>Voici le cahier des charges terminé de « Panique à la cantine » :</p><table><tr><th>Rubrique</th><th>Contenu</th></tr><tr><td>Contexte</td><td>Les visiteurs des portes ouvertes passent vite devant la salle informatique ; l'école veut les retenir.</td></tr><tr><td>Objectif final</td><td>Un jeu au clavier où l'on récupère trois clés sans être vu du surveillant.</td></tr><tr><td>Objectifs opérationnels</td><td>Déplacement aux flèches ; porte ouverte avec trois clés ; 10 points par clé ; partie de moins de cinq minutes.</td></tr><tr><td>Public cible</td><td>Enfants de 10 à 12 ans.</td></tr><tr><td>Limites</td><td>Un niveau, un joueur, sur les ordinateurs de l'école.</td></tr><tr><td>Délais</td><td>Dix séances, dont deux de marge.</td></tr><tr><td>Ressources documentaires</td><td>Cours de C#, documentation du moteur de jeu, sons libres.</td></tr><tr><td>Ressources humaines</td><td>Sami (programmation), Jade (dessin), Tom (son).</td></tr><tr><td>Ressources matérielles</td><td>Trois ordinateurs, un micro, le dossier partagé de l'équipe.</td></tr></table><p>Ton propre cahier se remplit dans « Mon projet d'équipe », sur la page de la planète.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Remplir les neuf rubriques",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "contexte",
+    "nom": "Contexte",
+    "icone": "🌍",
+    "aide": "pourquoi ce projet ?"
+   },
+   {
+    "id": "final",
+    "nom": "Objectif final",
+    "icone": "🎯",
+    "aide": "le produit terminé"
+   },
+   {
+    "id": "operationnels",
+    "nom": "Objectifs opérationnels",
+    "icone": "🪜",
+    "aide": "les étapes vérifiables"
+   },
+   {
+    "id": "public",
+    "nom": "Public cible",
+    "icone": "👥",
+    "aide": "pour qui ?"
+   },
+   {
+    "id": "limites",
+    "nom": "Limites",
+    "icone": "🚧",
+    "aide": "ce qu'on ne fera pas"
+   },
+   {
+    "id": "delais",
+    "nom": "Délais",
+    "icone": "⏳",
+    "aide": "pour quand ?"
+   },
+   {
+    "id": "documentaires",
+    "nom": "Ressources documentaires",
+    "icone": "📚",
+    "aide": "cours, aides, médias"
+   },
+   {
+    "id": "humaines",
+    "nom": "Ressources humaines",
+    "icone": "🧑‍🚀",
+    "aide": "qui, avec quels atouts ?"
+   },
+   {
+    "id": "materielles",
+    "nom": "Ressources matérielles",
+    "icone": "🖥️",
+    "aide": "matériel et logiciels"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "Les visiteurs passent trop vite"
+   },
+   {
+    "id": "b",
+    "texte": "Un jeu au clavier avec trois clés à trouver"
+   },
+   {
+    "id": "c",
+    "texte": "10 points par clé"
+   },
+   {
+    "id": "d",
+    "texte": "Enfants de 10 à 12 ans"
+   },
+   {
+    "id": "e",
+    "texte": "Un seul niveau"
+   },
+   {
+    "id": "f",
+    "texte": "Dix séances"
+   },
+   {
+    "id": "g",
+    "texte": "Sons libres de droits"
+   },
+   {
+    "id": "h",
+    "texte": "Sami, Jade et Tom"
+   },
+   {
+    "id": "i",
+    "texte": "Trois ordinateurs"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "contexte",
+    "texte": "Pourquoi ? Le contexte."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "final",
+    "texte": "Quoi ? L'objectif final."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "operationnels",
+    "texte": "Une étape vérifiable : objectif opérationnel."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "public",
+    "texte": "Pour qui ? Le public cible."
+   },
+   {
+    "action": "poser",
+    "fiche": "e",
+    "rubrique": "limites",
+    "texte": "Jusqu'où ? Les limites."
+   },
+   {
+    "action": "poser",
+    "fiche": "f",
+    "rubrique": "delais",
+    "texte": "Pour quand ? Les délais."
+   },
+   {
+    "action": "poser",
+    "fiche": "g",
+    "rubrique": "documentaires",
+    "texte": "Des médias autorisés : ressources documentaires."
+   },
+   {
+    "action": "poser",
+    "fiche": "h",
+    "rubrique": "humaines",
+    "texte": "L'équipe : ressources humaines."
+   },
+   {
+    "action": "poser",
+    "fiche": "i",
+    "rubrique": "materielles",
+    "texte": "Les appareils : ressources matérielles. Le canevas est complet."
+   }
+  ]
+ }
+}

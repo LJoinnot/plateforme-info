@@ -90,7 +90,8 @@
       "Zip : 90 km/h",
       "Léo : 50 km/h",
       "Wheeling ! 80"
-     ]
+     ],
+     "garde": true
     }
    ],
    "points": 3,

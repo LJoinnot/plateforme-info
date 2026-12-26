@@ -118,6 +118,7 @@
      "type": "drone",
      "message": "Le drone s'est écrasé.",
      "sansCrash": true,
+     "garde": true,
      "scenario": {
       "espace": {
        "l": 300,

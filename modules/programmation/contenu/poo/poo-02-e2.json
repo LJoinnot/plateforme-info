@@ -174,7 +174,8 @@
    "verifs": [
     {
      "type": "arene",
-     "message": "La mission n'est pas accomplie."
+     "message": "La mission n'est pas accomplie.",
+     "garde": true
     },
     {
      "type": "test",

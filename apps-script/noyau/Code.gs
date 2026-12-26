@@ -13,7 +13,7 @@
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-26.3";
+var VERSION_API = "2026-12-26.9";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -121,12 +121,26 @@ var ONGLETS = {
   POO_SOMMATIF: "POO - Sommatif",
   POO_BROUILLONS: "POO - Brouillons",
   POO_CONNEXIONS: "POO - Connexions sommatif",
+  // Programmation séquentielle des 3e (pro-…) : robot Bipo, programmes exécutés par AstroPython.gs.
+  PRO_FORMATIF: "Programmation - Formatif",
+  PRO_PROGRESSION: "Programmation - Progression",
+  PRO_CORRIGES: "Programmation - Corrigés",
+  PRO_SOMMATIF: "Programmation - Sommatif",
+  PRO_BROUILLONS: "Programmation - Brouillons",
+  PRO_CONNEXIONS: "Programmation - Connexions sommatif",
   UNI_FORMATIF: "Unity - Formatif",
   UNI_PROGRESSION: "Unity - Progression",
   UNI_CORRIGES: "Unity - Corrigés",
   UNI_SOMMATIF: "Unity - Sommatif",
   UNI_BROUILLONS: "Unity - Brouillons",
   UNI_CONNEXIONS: "Unity - Connexions sommatif",
+  // Galaxie des 5e : « Projet » (prj-…), corrigé par AstroProjet.gs ; l'onglet « Projet 5e - Équipes » (vrais projets) est créé par Projet.gs.
+  PRJ_FORMATIF: "Projet 5e - Formatif",
+  PRJ_PROGRESSION: "Projet 5e - Progression",
+  PRJ_CORRIGES: "Projet 5e - Corrigés",
+  PRJ_SOMMATIF: "Projet 5e - Sommatif",
+  PRJ_BROUILLONS: "Projet 5e - Brouillons",
+  PRJ_CONNEXIONS: "Projet 5e - Connexions sommatif",
 };
 
 var ENTETES = {};
@@ -148,7 +162,7 @@ ENTETES[ONGLETS.CONNEXIONS] = ["Horodatage", "Code", "Nom", "Prénom", "Classe",
 ENTETES[ONGLETS.WEB_SOMMATIF] = ENTETES[ONGLETS.SOMMATIF];
 ENTETES[ONGLETS.WEB_BROUILLONS] = ENTETES[ONGLETS.BROUILLONS];
 ENTETES[ONGLETS.WEB_CONNEXIONS] = ENTETES[ONGLETS.CONNEXIONS];
-["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI"].forEach(function (p) {
+["MAT", "LOG", "CLA", "TXT", "DIA", "BLO", "MPY", "PYT", "SEC", "CSH", "RES", "POO", "UNI", "PRJ", "PRO"].forEach(function (p) {
   ENTETES[ONGLETS[p + "_FORMATIF"]] = ENTETES[ONGLETS.FORMATIF];
   ENTETES[ONGLETS[p + "_PROGRESSION"]] = ENTETES[ONGLETS.PROGRESSION];
   ENTETES[ONGLETS[p + "_CORRIGES"]] = ENTETES[ONGLETS.CORRIGES];
@@ -171,7 +185,9 @@ var ONGLETS_MODULES = {
   csh: { formatif: ONGLETS.CSH_FORMATIF, progression: ONGLETS.CSH_PROGRESSION, corriges: ONGLETS.CSH_CORRIGES, sommatif: ONGLETS.CSH_SOMMATIF, brouillons: ONGLETS.CSH_BROUILLONS, connexions: ONGLETS.CSH_CONNEXIONS },
   res: { formatif: ONGLETS.RES_FORMATIF, progression: ONGLETS.RES_PROGRESSION, corriges: ONGLETS.RES_CORRIGES, sommatif: ONGLETS.RES_SOMMATIF, brouillons: ONGLETS.RES_BROUILLONS, connexions: ONGLETS.RES_CONNEXIONS },
   poo: { formatif: ONGLETS.POO_FORMATIF, progression: ONGLETS.POO_PROGRESSION, corriges: ONGLETS.POO_CORRIGES, sommatif: ONGLETS.POO_SOMMATIF, brouillons: ONGLETS.POO_BROUILLONS, connexions: ONGLETS.POO_CONNEXIONS },
+  pro: { formatif: ONGLETS.PRO_FORMATIF, progression: ONGLETS.PRO_PROGRESSION, corriges: ONGLETS.PRO_CORRIGES, sommatif: ONGLETS.PRO_SOMMATIF, brouillons: ONGLETS.PRO_BROUILLONS, connexions: ONGLETS.PRO_CONNEXIONS },
   uni: { formatif: ONGLETS.UNI_FORMATIF, progression: ONGLETS.UNI_PROGRESSION, corriges: ONGLETS.UNI_CORRIGES, sommatif: ONGLETS.UNI_SOMMATIF, brouillons: ONGLETS.UNI_BROUILLONS, connexions: ONGLETS.UNI_CONNEXIONS },
+  prj: { formatif: ONGLETS.PRJ_FORMATIF, progression: ONGLETS.PRJ_PROGRESSION, corriges: ONGLETS.PRJ_CORRIGES, sommatif: ONGLETS.PRJ_SOMMATIF, brouillons: ONGLETS.PRJ_BROUILLONS, connexions: ONGLETS.PRJ_CONNEXIONS },
   txt: { formatif: ONGLETS.TXT_FORMATIF, progression: ONGLETS.TXT_PROGRESSION, corriges: ONGLETS.TXT_CORRIGES, sommatif: ONGLETS.TXT_SOMMATIF, brouillons: ONGLETS.TXT_BROUILLONS, connexions: ONGLETS.TXT_CONNEXIONS },
 };
 function moduleDe(exId) { var m = /^([a-z]+)-/.exec(String(exId || "")); return m && ONGLETS_MODULES[m[1]] ? m[1] : "calc"; }
@@ -306,6 +322,13 @@ var ACTIONS = {
   "parchemin.etat": function (r) { return actionParcheminEtat(r); },
   "equipage.etat": function (r) { return actionEquipageEtat(r); },
   "admin.equipage.meteores": function (r) { return actionAdminEquipageMeteores(r); },
+  // Planète Projet des 5e (Projet.gs) : espace d'équipe du vrai projet
+  "projet.etat": function (r) { return actionProjetEtat(r); },
+  "projet.creer": function (r) { return actionProjetCreer(r); },
+  "projet.rejoindre": function (r) { return actionProjetRejoindre(r); },
+  "projet.quitter": function (r) { return actionProjetQuitter(r); },
+  "projet.agir": function (r) { return actionProjetAgir(r); },
+  "admin.projet": function (r) { return actionAdminProjet(r); },
 };
 
 // ============================================================================
@@ -378,8 +401,12 @@ ONGLETS_INDEXES[ONGLETS.PYT_PROGRESSION] = "qp";
 ONGLETS_INDEXES[ONGLETS.SEC_FORMATIF] = "sf";
 ONGLETS_INDEXES[ONGLETS.SEC_PROGRESSION] = "sp";
 ONGLETS_INDEXES[ONGLETS.UNI_PROGRESSION] = "up";
+ONGLETS_INDEXES[ONGLETS.PRJ_FORMATIF] = "jf";
+ONGLETS_INDEXES[ONGLETS.PRJ_PROGRESSION] = "jp";
 ONGLETS_INDEXES[ONGLETS.POO_FORMATIF] = "of";
 ONGLETS_INDEXES[ONGLETS.POO_PROGRESSION] = "op";
+ONGLETS_INDEXES[ONGLETS.PRO_FORMATIF] = "gf";
+ONGLETS_INDEXES[ONGLETS.PRO_PROGRESSION] = "gp";
 var INDEX_TTL_S = 600, LECTURE_FRAICHE = false, GENERATION_INDEX = null;
 
 function generationIndex() {
@@ -648,7 +675,7 @@ function planetesOuvertes(cfg) {
 }
 // Album de cartes de chaque planète (préfixe des exercices).
 var ALBUM_PLANETE = { clavier: "cla", materiel: "mat", logiciels: "log", cmd: "cmd", "traitement-texte": "txt", tableur: "calc", presentations: "dia", "html-css": "web",
-  blocs: "blo", "python-editeur": "mpy", python: "pyt", securite: "sec", csharp: "csh", unity: "uni", reseau: "res", poo: "poo" };
+  blocs: "blo", "python-editeur": "mpy", python: "pyt", securite: "sec", csharp: "csh", unity: "uni", reseau: "res", poo: "poo", projet: "prj", programmation: "pro" };
 /** L'album appartient-il à une planète que le professeur a masquée ? (false tant qu'aucun choix n'est enregistré) */
 function albumMasque(app, ouvertes) {
   if (!ouvertes) return false;
@@ -1666,7 +1693,7 @@ function formatifConnu(exId) {
   return !!(FORMATIFS[exId] || (typeof WEB_FORMATIFS !== "undefined" && WEB_FORMATIFS[exId]) || (typeof THEORIE_FORMATIFS !== "undefined" && THEORIE_FORMATIFS[exId]));
 }
 function tousLesFormatifs() {
-  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", uni: "Unity" };
+  var noms = { calc: "Tableur", web: "HTML/CSS", mat: "Matériel", log: "Logiciels", cla: "Clavier", txt: "Traitement de texte", dia: "Présentations", blo: "Blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", csh: "C#", res: "Réseau", poo: "Programmation orientée objet", pro: "Programmation", uni: "Unity", prj: "Projet" };
   var sources = [FORMATIFS, typeof WEB_FORMATIFS !== "undefined" ? WEB_FORMATIFS : {}, typeof THEORIE_FORMATIFS !== "undefined" ? THEORIE_FORMATIFS : {}];
   var liste = [];
   sources.forEach(function (src) {

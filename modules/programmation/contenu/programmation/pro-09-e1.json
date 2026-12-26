@@ -1,0 +1,212 @@
+{
+ "titre": "La brigade anti-bugs",
+ "enonce": "<p>Observe, trouve la ligne coupable, corrige une seule chose à la fois.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle sorte d'erreur ?",
+   "categories": [
+    "De syntaxe",
+    "D'exécution",
+    "De logique"
+   ],
+   "elements": [
+    "Il manque le « : » après while",
+    "Bipo se cogne à la ligne 4",
+    "Le programme affiche 12 au lieu de 15",
+    "Un guillemet n'est pas fermé",
+    "int() ne peut pas transformer « abc »",
+    "Bipo tourne à gauche au lieu de droite, sans se cogner"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bug n° 1 : Bipo s'arrête une case trop tôt. Corrige la boucle.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "structure",
+     "message": "Garde la boucle while.",
+     "contient": "while",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "n = 1\nwhile n < 5:\n    avancer()\n    n = n + 1\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D....A#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Combien de tours fait-il ? Combien en faut-il ?"
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Bug n° 2 : Bipo ne ramasse qu'un cristal sur trois. Une ligne est mal placée.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser les 3 cristaux.",
+     "cristaux": "tous"
+    },
+    {
+     "type": "structure",
+     "message": "Garde la boucle for.",
+     "contient": "for",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 1,
+   "depart": "for fois in range(3):\n    avancer(2)\nramasser()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#########",
+      "#D.*.*.*#",
+      "#########"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Le retrait décide de ce qui est répété."
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Bug n° 3 : ce programme marche dans le labyrinthe A, mais pas dans le B. Rends-le valable partout.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "labo",
+     "message": "Labyrinthe B : Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "######",
+        "#D...#",
+        "####.#",
+        "####.#",
+        "####A#",
+        "######"
+       ],
+       "cap": "est"
+      }
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "avancer(2)\ntourner_droite()\navancer(2)\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Remplace les nombres par des capteurs.",
+   "mondes": [
+    {
+     "nom": "Labyrinthe A",
+     "labo": {
+      "carte": [
+       "#####",
+       "#D..#",
+       "###.#",
+       "###A#",
+       "#####"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Labyrinthe B",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "####.#",
+       "####.#",
+       "####A#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Bug n° 4 : la moyenne de 10 et 16 devrait être 13.0, mais le programme affiche 18.0. Corrige le calcul.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Avec 10 et 16, il faut afficher 13.0",
+     "attendu": [
+      "13.0"
+     ],
+     "scenario": {
+      "entrees": [
+       "10",
+       "16"
+      ]
+     }
+    },
+    {
+     "type": "sortie",
+     "message": "Avec 6 et 8, il faut afficher 7.0",
+     "attendu": [
+      "7.0"
+     ],
+     "scenario": {
+      "entrees": [
+       "6",
+       "8"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "a = int(input(\"Note 1 ? \"))\nb = int(input(\"Note 2 ? \"))\nprint(a + b / 2)\n",
+   "astuce": "La division passe avant l'addition… sauf avec des parenthèses."
+  }
+ ]
+}

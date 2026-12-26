@@ -1,0 +1,470 @@
+{
+ "titre": "Ton plan de sauvegarde",
+ "enonce": "<p>Trois plans à bâtir, du plus simple au plus exigeant. Éprouve chacun au banc d'essai avant de le faire vérifier.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Faut-il lui réserver de la place dans la sauvegarde ?",
+   "categories": [
+    "Oui, en priorité",
+    "Non : ça se retrouve"
+   ],
+   "elements": [
+    "Les photos du voyage scolaire",
+    "Un jeu acheté en ligne",
+    "Ton travail de fin d'année, presque terminé",
+    "Le programme de traitement de texte",
+    "Les dessins que tu as faits toi-même",
+    "Un film disponible sur ta plateforme de vidéo"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 2,
+   "astuce": "Irremplaçable : personne ne peut le refaire à ta place. Retrouvable : il suffit de le réinstaller ou de le retélécharger."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "À quel rythme sauvegarder ?",
+   "gauche": [
+    "L'exposé que tu rédiges tous les soirs",
+    "Le carnet de recettes complété chaque dimanche",
+    "Les photos de l'an dernier, déjà triées"
+   ],
+   "droite": [
+    "Chaque jour, automatiquement",
+    "Chaque semaine",
+    "Une fois par mois, c'est bien assez"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 2,
+   "astuce": "On sauvegarde au rythme où la donnée change."
+  },
+  {
+   "id": "v1",
+   "type": "sauvegarde",
+   "consigne": "Premier plan, deux dangers seulement : le fichier effacé par erreur et la panne du disque. Léa a deux disques externes. Fais en sorte que son exposé et ses photos se récupèrent à temps dans les deux cas.",
+   "points": 3,
+   "donnees": [
+    {
+     "id": "expose",
+     "nom": "Exposé de sciences, en cours",
+     "icone": "📝",
+     "taille": 0.5,
+     "change": 1
+    },
+    {
+     "id": "photos",
+     "nom": "Photos de famille",
+     "icone": "📷",
+     "taille": 40
+    }
+   ],
+   "supports": [
+    {
+     "id": "disque",
+     "nom": "Disque externe toujours branché",
+     "icone": "💽",
+     "lieu": "sur place",
+     "capacite": 500,
+     "prix": 60,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true
+    },
+    {
+     "id": "tiroir",
+     "nom": "Disque externe rangé dans un tiroir",
+     "icone": "🗄️",
+     "lieu": "sur place",
+     "capacite": 250,
+     "prix": 50,
+     "rythmes": [
+      7,
+      30
+     ],
+     "manuel": true
+    }
+   ],
+   "verifs": [
+    {
+     "type": "survit",
+     "message": "L'exposé change chaque jour : après un sinistre, Léa ne doit pas perdre plus d'une journée de travail.",
+     "donnee": "expose"
+    },
+    {
+     "type": "survit",
+     "message": "Les photos ne se récupèrent pas dans tous les cas.",
+     "donnee": "photos"
+    },
+    {
+     "type": "capacite",
+     "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+    }
+   ],
+   "solution": {
+    "copies": {
+     "expose": {
+      "disque": 1
+     },
+     "photos": {
+      "disque": 30
+     }
+    }
+   },
+   "sinistres": [
+    "erreur",
+    "panne"
+   ],
+   "nomPlan": "Le poste de Léa",
+   "astuce": "Seul le disque toujours branché peut faire une copie chaque jour. Regarde le tableau « Résistance du plan » : chaque case doit passer au vert."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le dossier de Léa est synchronisé en ligne. Elle efface un fichier par erreur. Que devient la copie synchronisée ?",
+   "choix": [
+    "Elle est effacée aussi, presque aussitôt",
+    "Elle reste intacte pendant un an",
+    "Elle est mise de côté sur une clé USB"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "v2",
+   "type": "sauvegarde",
+   "consigne": "Le plan complet de Léa, face aux quatre sinistres. Son exposé et ses photos doivent toujours se récupérer à temps, et respecter la règle 3-2-1. Les jeux se retéléchargent : à toi de voir s'ils méritent de la place. Mission budget : dépense le moins possible !",
+   "points": 4,
+   "donnees": [
+    {
+     "id": "expose",
+     "nom": "Exposé de sciences, en cours",
+     "icone": "📝",
+     "taille": 0.5,
+     "change": 1
+    },
+    {
+     "id": "photos",
+     "nom": "Photos de famille",
+     "icone": "📷",
+     "taille": 40
+    },
+    {
+     "id": "jeux",
+     "nom": "Jeux installés",
+     "icone": "🎮",
+     "taille": 120,
+     "precieux": false
+    }
+   ],
+   "supports": [
+    {
+     "id": "disque",
+     "nom": "Disque externe toujours branché",
+     "icone": "💽",
+     "lieu": "sur place",
+     "capacite": 500,
+     "prix": 60,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true
+    },
+    {
+     "id": "tiroir",
+     "nom": "Disque externe rangé dans un tiroir",
+     "icone": "🗄️",
+     "lieu": "sur place",
+     "capacite": 250,
+     "prix": 50,
+     "rythmes": [
+      7,
+      30
+     ],
+     "manuel": true
+    },
+    {
+     "id": "mamie",
+     "nom": "Disque externe gardé chez mamie",
+     "icone": "🏡",
+     "lieu": "ailleurs",
+     "capacite": 250,
+     "prix": 50,
+     "rythmes": [
+      30
+     ],
+     "manuel": true,
+     "note": "On n'y passe qu'une fois par mois."
+    },
+    {
+     "id": "nuage",
+     "nom": "Espace de sauvegarde en ligne",
+     "icone": "☁️",
+     "lieu": "en ligne",
+     "capacite": 20,
+     "prix": 40,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true,
+     "versions": true
+    },
+    {
+     "id": "sync",
+     "nom": "Dossier synchronisé en ligne",
+     "icone": "🔁",
+     "lieu": "en ligne",
+     "capacite": 15,
+     "prix": 0,
+     "rythmes": [
+      0
+     ],
+     "miroir": true
+    }
+   ],
+   "verifs": [
+    {
+     "type": "survit",
+     "message": "L'exposé ne se récupère pas à temps dans tous les cas : il change chaque jour.",
+     "donnee": "expose"
+    },
+    {
+     "type": "survit",
+     "message": "Les photos ne se récupèrent pas dans tous les cas.",
+     "donnee": "photos"
+    },
+    {
+     "type": "regle321",
+     "message": "Règle 3-2-1 : chaque donnée irremplaçable doit avoir deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur. Un simple miroir ne compte pas."
+    },
+    {
+     "type": "capacite",
+     "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+    }
+   ],
+   "solution": {
+    "copies": {
+     "expose": {
+      "tiroir": 7,
+      "nuage": 1
+     },
+     "photos": {
+      "tiroir": 30,
+      "mamie": 30
+     }
+    }
+   },
+   "regle321": true,
+   "medailles": {
+    "or": 140,
+    "argent": 150
+   },
+   "nomPlan": "La maison de Léa",
+   "astuce": "Un seul support tient face aux quatre sinistres avec une copie par jour. Les photos sont trop grosses pour lui : il leur faut un disque dans un autre lieu, et une seconde sauvegarde. Le dossier synchronisé, lui, ne compte pas."
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Le disque de sauvegarde de Léa reste branché à son ordinateur jour et nuit. De quel sinistre ne la protège-t-il pas ? (plusieurs réponses)",
+   "choix": [
+    "Un cambriolage",
+    "La panne du disque de l'ordinateur",
+    "Un fichier effacé par erreur",
+    "Un rançongiciel"
+   ],
+   "bonnes": [
+    0,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "v3",
+   "type": "sauvegarde",
+   "consigne": "La station Orion te confie ses données. Le journal de bord, les mesures et les plans doivent se récupérer à temps face aux quatre sinistres, avec la règle 3-2-1. Mission budget : chaque crédit compte, là-haut.",
+   "points": 4,
+   "donnees": [
+    {
+     "id": "journal",
+     "nom": "Journal de bord",
+     "icone": "📓",
+     "taille": 1,
+     "change": 1
+    },
+    {
+     "id": "mesures",
+     "nom": "Mesures scientifiques",
+     "icone": "🔬",
+     "taille": 30,
+     "change": 7
+    },
+    {
+     "id": "plans",
+     "nom": "Plans de la station",
+     "icone": "📐",
+     "taille": 8
+    },
+    {
+     "id": "films",
+     "nom": "Films de la soirée cinéma",
+     "icone": "🎬",
+     "taille": 200,
+     "precieux": false
+    }
+   ],
+   "supports": [
+    {
+     "id": "baie",
+     "nom": "Baie de disques du module, toujours reliée",
+     "icone": "🗄️",
+     "lieu": "sur place",
+     "capacite": 300,
+     "prix": 80,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true
+    },
+    {
+     "id": "coffre",
+     "nom": "Cartouche rangée au coffre de la station",
+     "icone": "📼",
+     "lieu": "sur place",
+     "capacite": 100,
+     "prix": 30,
+     "rythmes": [
+      7,
+      30
+     ],
+     "manuel": true
+    },
+    {
+     "id": "lune",
+     "nom": "Cartouche confiée à la navette de la base lunaire",
+     "icone": "🚀",
+     "lieu": "ailleurs",
+     "capacite": 100,
+     "prix": 30,
+     "rythmes": [
+      30
+     ],
+     "manuel": true,
+     "note": "La navette ne passe qu'une fois par mois."
+    },
+    {
+     "id": "terre",
+     "nom": "Centre de données de la Terre",
+     "icone": "🌍",
+     "lieu": "en ligne",
+     "capacite": 35,
+     "prix": 60,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true,
+     "versions": true
+    },
+    {
+     "id": "miroir",
+     "nom": "Miroir sur l'ordinateur voisin",
+     "icone": "🔁",
+     "lieu": "sur place",
+     "capacite": 10,
+     "prix": 0,
+     "rythmes": [
+      0
+     ],
+     "miroir": true
+    }
+   ],
+   "verifs": [
+    {
+     "type": "survit",
+     "message": "Le journal de bord change chaque jour : il ne se récupère pas à temps dans tous les cas.",
+     "donnee": "journal"
+    },
+    {
+     "type": "survit",
+     "message": "Les mesures changent chaque semaine : elles ne se récupèrent pas à temps dans tous les cas.",
+     "donnee": "mesures"
+    },
+    {
+     "type": "survit",
+     "message": "Les plans de la station ne se récupèrent pas dans tous les cas.",
+     "donnee": "plans"
+    },
+    {
+     "type": "regle321",
+     "message": "Règle 3-2-1 : chaque donnée irremplaçable doit avoir deux vraies sauvegardes au moins, dont une hors du lieu de l'ordinateur. Un simple miroir ne compte pas."
+    },
+    {
+     "type": "capacite",
+     "message": "Un support est trop plein : ce qu'on y copie dépasse sa capacité."
+    }
+   ],
+   "solution": {
+    "copies": {
+     "journal": {
+      "coffre": 7,
+      "terre": 1
+     },
+     "mesures": {
+      "coffre": 7,
+      "terre": 7
+     },
+     "plans": {
+      "coffre": 30,
+      "lune": 30
+     }
+    }
+   },
+   "regle321": true,
+   "medailles": {
+    "or": 120,
+    "argent": 170
+   },
+   "nomPlan": "La station Orion",
+   "astuce": "Le centre de données de la Terre n'a que 35 Go : réserve-le aux données qui changent. Les plans ne changent plus : la navette mensuelle leur suffit."
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Ton plan est en place depuis un an. Comment savoir s'il fonctionne vraiment ?",
+   "choix": [
+    "En regardant si le disque clignote",
+    "En restaurant un fichier depuis chaque support, pour vérifier qu'il s'ouvre et qu'il est récent",
+    "On ne peut le savoir que le jour de la panne"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

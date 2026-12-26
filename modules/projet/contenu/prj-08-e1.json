@@ -1,0 +1,93 @@
+{
+ "titre": "À qui parles-tu ?",
+ "enonce": "<p>Le produit est prêt. Choisis comment le présenter.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque situation au mode de communication le mieux adapté.",
+   "gauche": [
+    "Le jury est dans la salle et veut voir le jeu fonctionner",
+    "La borne sera utilisée sans personne pour aider",
+    "Le correspondant étranger regardera quand il aura le temps",
+    "Les visiteurs passent dix secondes devant le stand",
+    "Le site du club doit proposer le jeu au téléchargement"
+   ],
+   "droite": [
+    "Démonstration en direct",
+    "Notice d'utilisation",
+    "Vidéo courte",
+    "Affiche",
+    "Page Web"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 5
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la présentation dans l'ordre conseillé.",
+   "elements": [
+    "Le bilan",
+    "La démonstration du produit",
+    "Les questions du public",
+    "Le besoin de départ",
+    "Le déroulement du projet"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le jeu refuse de démarrer pendant la présentation. Quelle précaution aide le plus ?",
+   "choix": [
+    "Avoir écrit un long texte",
+    "Avoir préparé des captures d'écran ou une courte vidéo",
+    "Avoir invité moins de monde",
+    "Avoir choisi une belle police"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Pour un public de 10 à 12 ans : à garder ou à éviter ?",
+   "categories": [
+    "À garder",
+    "À éviter"
+   ],
+   "elements": [
+    "Montrer le jeu dès la première minute",
+    "Lire quinze lignes de programme",
+    "Faire jouer un volontaire",
+    "Projeter un paragraphe entier",
+    "Expliquer les règles avec des images"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "points": 3
+  }
+ ]
+}

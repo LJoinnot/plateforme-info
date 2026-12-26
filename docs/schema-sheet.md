@@ -102,3 +102,7 @@ Créé au premier gain. `Code` · `Nom` · `Prénom` · `Classe` · `Cristaux` �
 ## `Équipage - Vaisseaux` (Equipage.gs : une ligne par classe)
 
 Créé à la première énergie gagnée. `Classe` · `Énergie` (total depuis le début) · `Étape` (nom, recalculé depuis l'énergie) · `Semaines (JSON)` (3 dernières semaines : énergie, réussites, shiny, cmd, codes des élèves qui ont aidé, mission finie) · `Journal de bord (JSON)` (30 derniers événements) · `Mis à jour`. Propriétés du script : `eq_j_<code>` (énergie du jour de l'élève, plafond 30) et `eq_meteores` (fin de la pluie de météores par classe, `*` = toutes).
+
+## `Projet 5e - Équipes` (Projet.gs : une ligne par équipe)
+
+Créé à la première ouverture de l'espace d'équipe des 5e (`#/projet/equipe`). Une ligne garde la classe, le nom du projet, les membres, le projet complet en JSON (cahier des charges, tâches, planning, contrôle, bilan), le journal de bord en JSON, un numéro de version, la date de la dernière modification et le commentaire du professeur. Le navigateur envoie des opérations (« ajouter la tâche », « déplacer la carte »…) que le script applique sous verrou : deux élèves peuvent travailler en même temps. Les codes personnels restent dans le classeur et ne partent jamais vers un autre élève. Ne pas modifier le JSON à la main : le professeur commente, retire un membre ou supprime un projet depuis la page.

@@ -1,0 +1,173 @@
+{
+ "titre": "La boucle for",
+ "enonce": "<p>Cherche le motif qui se répète.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Trois cristaux aux coins du carré : trois fois la même chose ! Utilise le bloc « répéter ».",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser les 3 cristaux.",
+     "cristaux": "tous"
+    },
+    {
+     "type": "structure",
+     "message": "Utilise le bloc « répéter … fois ».",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D.*#",
+      "#.#.#",
+      "#*.*#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot",
+    "r_repeter"
+   ],
+   "astuce": "Le motif : avancer de 2, ramasser, tourner à droite.",
+   "voirPython": true
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Descends l'escalier avec une boucle for.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "structure",
+     "message": "Il faut une boucle : pas question de tout recopier.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "for marche in range(1):\n    avancer()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D.###",
+      "##..##",
+      "###..#",
+      "####A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Une marche = avancer, tourner à droite, avancer, tourner à gauche. N'oublie pas le retrait."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "De combien de cases Bipo avance-t-il en tout ?",
+   "attendu": 9,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "tour vaut 0, 1 puis 2. Donc 2 cases, puis 3, puis 4.",
+   "html": "<pre class=\"code-lecon\"><code>for tour in range(3):\n    avancer(tour + 2)</code></pre>"
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Affiche les nombres de 1 à 6, un par ligne, avec une boucle.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "sortie",
+     "message": "Il faut afficher 1, 2, 3, 4, 5, 6.",
+     "attendu": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "type": "structure",
+     "message": "Il faut une boucle : pas question de tout recopier.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "astuce": "range(6) donne 0, 1, 2, 3, 4, 5. Il faut ajouter 1."
+  },
+  {
+   "id": "p4",
+   "type": "programme",
+   "consigne": "Défi : le grand escalier, avec le moins de lignes possible.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    },
+    {
+     "type": "structure",
+     "message": "Il faut une boucle : pas question de tout recopier.",
+     "contient": "for",
+     "min": 1
+    }
+   ],
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D.#####",
+      "##..####",
+      "###..###",
+      "####..##",
+      "#####..#",
+      "######A#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Cinq marches, un seul motif.",
+   "medailles": {
+    "or": 5,
+    "argent": 7
+   },
+   "mesure": "lignes"
+  }
+ ]
+}

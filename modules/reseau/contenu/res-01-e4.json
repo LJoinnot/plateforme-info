@@ -1,0 +1,211 @@
+{
+ "titre": "📟 Brancher la station sur Internet",
+ "enonce": "<p>La station a son réseau local. Il reste à la relier à Internet par la ligne du fournisseur d'accès, comme une box à la maison.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets dans l'ordre le chemin d'un message de PC1 vers un site web.",
+   "elements": [
+    "Routeur",
+    "Internet",
+    "PC1",
+    "Modem",
+    "Switch",
+    "Ligne du fournisseur"
+   ],
+   "ordre": [
+    2,
+    4,
+    0,
+    3,
+    5,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "À quoi sert le modem ?",
+   "choix": [
+    "À convertir le signal du réseau local pour la ligne du fournisseur, et inversement",
+    "À donner des adresses IP",
+    "À relier les PC de la salle entre eux"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "r1",
+   "type": "reseau",
+   "consigne": "Ajoute un modem MO1. Relie R1 à MO1 (câble droit), puis MO1 au modem du fournisseur avec la « Ligne (modem) ». Règle R1 : adresse publique 81.247.10.2/24 sur g1, une route vers tous les réseaux (réseau 0.0.0.0, masque 0.0.0.0) via 81.247.10.1, et coche le NAT. PC1 et PC2 doivent joindre le serveur WEB (193.190.1.80).",
+   "depart": {
+    "appareils": [
+     {
+      "id": "PC1",
+      "type": "pc",
+      "nom": "PC1",
+      "x": 6,
+      "y": 22,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.11",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "PC2",
+      "type": "pc",
+      "nom": "PC2",
+      "x": 6,
+      "y": 78,
+      "cfg": {
+       "mode": "statique",
+       "ip": "192.168.1.12",
+       "masque": "255.255.255.0",
+       "passerelle": "192.168.1.1",
+       "dns": ""
+      },
+      "fixe": true
+     },
+     {
+      "id": "SW1",
+      "type": "switch",
+      "nom": "SW1",
+      "x": 22,
+      "y": 50,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "R1",
+      "type": "routeur",
+      "nom": "R1",
+      "x": 40,
+      "y": 50,
+      "cfg": {
+       "interfaces": {
+        "g0": {
+         "ip": "192.168.1.1",
+         "masque": "255.255.255.0"
+        }
+       },
+       "routes": []
+      },
+      "fixe": true
+     },
+     {
+      "id": "MO2",
+      "type": "modem",
+      "nom": "Modem du fournisseur",
+      "x": 72,
+      "y": 22,
+      "cfg": {},
+      "fixe": true
+     },
+     {
+      "id": "FAI",
+      "type": "routeur",
+      "nom": "Fournisseur",
+      "x": 72,
+      "y": 72,
+      "cfg": {
+       "interfaces": {
+        "g0": {
+         "ip": "81.247.10.1",
+         "masque": "255.255.255.0"
+        },
+        "g1": {
+         "ip": "193.190.1.1",
+         "masque": "255.255.255.0"
+        }
+       },
+       "routes": [],
+       "internet": true
+      },
+      "fixe": true
+     },
+     {
+      "id": "WEB",
+      "type": "serveur",
+      "nom": "WEB",
+      "x": 94,
+      "y": 50,
+      "cfg": {
+       "mode": "statique",
+       "ip": "193.190.1.80",
+       "masque": "255.255.255.0",
+       "passerelle": "193.190.1.1",
+       "dns": "",
+       "web": true
+      },
+      "fixe": true
+     }
+    ],
+    "cables": [
+     {
+      "a": "PC1",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "PC2",
+      "b": "SW1",
+      "type": "droit"
+     },
+     {
+      "a": "SW1",
+      "b": "R1",
+      "type": "droit"
+     },
+     {
+      "a": "MO2",
+      "b": "FAI",
+      "type": "droit"
+     },
+     {
+      "a": "FAI",
+      "b": "WEB",
+      "type": "croise"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "relie",
+     "message": "R1 n'est pas relié à un modem.",
+     "a": "R1",
+     "typeB": "modem"
+    },
+    {
+     "type": "cablesCorrects",
+     "message": "Un lien est rouge : vérifie le type de câble."
+    },
+    {
+     "type": "ping",
+     "message": "PC1 ne joint pas le serveur WEB.",
+     "de": "PC1",
+     "vers": "193.190.1.80"
+    },
+    {
+     "type": "ping",
+     "message": "PC2 ne joint pas le serveur WEB.",
+     "de": "PC2",
+     "vers": "193.190.1.80"
+    }
+   ],
+   "points": 4,
+   "palette": [
+    "modem"
+   ],
+   "astuce": "Sans NAT, la réponse du serveur ne revient pas : les routeurs d'Internet ne transportent jamais un paquet destiné à une adresse privée (192.168…). Fais « tracert 193.190.1.80 » depuis PC1 pour suivre le chemin."
+  }
+ ]
+}

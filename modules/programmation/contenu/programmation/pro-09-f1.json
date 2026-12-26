@@ -1,0 +1,103 @@
+{
+ "titre": "Formatif : l'atelier de réparation",
+ "enonce": "<p>Reconnaître une erreur, la corriger, puis améliorer.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Un programme va jusqu'au bout sans message, mais affiche un mauvais résultat. C'est une erreur…",
+   "choix": [
+    "de logique",
+    "de syntaxe",
+    "d'exécution",
+    "de clavier"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Corrige : Bipo doit dire 1, 2, 3, 4.",
+   "langage": "robot",
+   "points": 1,
+   "depart": "n = 1\nwhile n < 4:\n    dire(n)\n    n = n + 1\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "####",
+      "#D.#",
+      "####"
+     ],
+     "cap": "est"
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Corrige les erreurs : Bipo doit peindre 4 cases en rouge.",
+   "langage": "robot",
+   "points": 1,
+   "depart": "peindre(rouge)\nfor fois in range(4)\n    avancer()\n    peindre(\"rouge\")\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D...#",
+      "######"
+     ],
+     "cap": "est",
+     "modele": [
+      "......",
+      ".rrrr.",
+      "......"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Améliore : Bipo va jusqu'au mur. Il doit maintenant s'arrêter plus tôt s'il trouve un cristal, et dire « Stop » à la fin.",
+   "langage": "robot",
+   "points": 2,
+   "depart": "while not mur_devant():\n    avancer()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "########",
+      "#D.*...#",
+      "########"
+     ],
+     "cap": "est"
+    }
+   },
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "########",
+       "#D.*...#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est"
+     }
+    }
+   ]
+  }
+ ]
+}

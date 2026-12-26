@@ -1,0 +1,154 @@
+{
+ "titre": "Planifier avec un diagramme de Gantt",
+ "sections": [
+  {
+   "titre": "L'ordre des tâches",
+   "html": "<p>Certaines tâches peuvent se faire <strong>en même temps</strong>, d'autres doivent <strong>attendre</strong>. On ne programme pas la porte tant que le plan n'existe pas : c'est une <strong>dépendance</strong>. Dans l'outil, elle est indiquée par ⛓ et par une flèche.</p>"
+  },
+  {
+   "titre": "Lire un diagramme de Gantt",
+   "html": "<p>Un <strong>diagramme de Gantt</strong> est un tableau : une ligne par tâche, une colonne par séance. Une barre montre quand la tâche commence et combien de temps elle dure. On y lit d'un coup d'œil :</p><ul><li>les tâches menées <strong>en parallèle</strong> ;</li><li>les <strong>dépendances</strong> ;</li><li>les <strong>jalons</strong> ◆, des moments où un résultat précis doit être prêt ;</li><li>la <strong>marge</strong> qui reste avant la fin.</li></ul>"
+  },
+  {
+   "titre": "Calculer la durée du projet",
+   "html": "<p>Suis la plus longue chaîne de tâches qui s'attendent. Exemple : plan (1 séance), puis déplacement (2), puis clés et porte (1). Cette chaîne dure 4 séances : le jeu ne peut pas être prêt avant la fin de la séance 4, même avec dix personnes. On l'appelle le <strong>chemin critique</strong>. Un retard sur ce chemin retarde tout le projet.</p><p>Autre règle : une personne ne mène pas deux tâches pendant la même séance.</p>"
+  },
+  {
+   "titre": "Prévoir l'imprévu",
+   "html": "<p>Un membre malade, un ordinateur en panne, une tâche sous-estimée : cela arrive dans tous les projets. Garde <strong>10 à 20 % du temps</strong> comme marge, et place les tâches risquées <strong>au début</strong> plutôt qu'à la fin.</p>"
+  }
+ ],
+ "demo": {
+  "type": "espace",
+  "id": "demo",
+  "titre": "Construire le planning",
+  "nomProjet": "Panique à la cantine",
+  "membres": [
+   {
+    "id": "sami",
+    "nom": "Sami",
+    "icone": "🧑‍💻",
+    "atouts": [
+     "programmation"
+    ]
+   },
+   {
+    "id": "jade",
+    "nom": "Jade",
+    "icone": "👩‍🎨",
+    "atouts": [
+     "graphisme"
+    ]
+   },
+   {
+    "id": "tom",
+    "nom": "Tom",
+    "icone": "🎧",
+    "atouts": [
+     "son",
+     "programmation",
+     "rédaction"
+    ]
+   }
+  ],
+  "taches": [
+   {
+    "id": "plan",
+    "nom": "Dessiner le plan de la cantine",
+    "duree": 1,
+    "atout": "graphisme"
+   },
+   {
+    "id": "perso",
+    "nom": "Programmer le déplacement",
+    "duree": 2,
+    "atout": "programmation",
+    "apres": [
+     "plan"
+    ]
+   },
+   {
+    "id": "cles",
+    "nom": "Programmer les clés et la porte",
+    "duree": 1,
+    "atout": "programmation",
+    "apres": [
+     "perso"
+    ]
+   },
+   {
+    "id": "sons",
+    "nom": "Enregistrer les sons",
+    "duree": 1,
+    "atout": "son"
+   }
+  ],
+  "seances": 6,
+  "vues": [
+   "gantt"
+  ],
+  "champs": [
+   "seance"
+  ],
+  "jalons": [
+   {
+    "seance": 5,
+    "nom": "jeu complet"
+   }
+  ],
+  "depart": {
+   "taches": {
+    "plan": {
+     "qui": "jade"
+    },
+    "perso": {
+     "qui": "sami"
+    },
+    "cles": {
+     "qui": "tom"
+    },
+    "sons": {
+     "qui": "tom"
+    }
+   },
+   "journal": []
+  },
+  "etapes": [
+   {
+    "action": "regler",
+    "tache": "plan",
+    "champ": "seance",
+    "valeur": 1,
+    "texte": "Le plan n'attend rien : il commence à la séance 1."
+   },
+   {
+    "action": "regler",
+    "tache": "perso",
+    "champ": "seance",
+    "valeur": 1,
+    "texte": "Le déplacement à la séance 1 ? Il attend le plan : la flèche devient rouge."
+   },
+   {
+    "action": "regler",
+    "tache": "perso",
+    "champ": "seance",
+    "valeur": 2,
+    "texte": "On le place à la séance 2. Il occupe les séances 2 et 3."
+   },
+   {
+    "action": "regler",
+    "tache": "cles",
+    "champ": "seance",
+    "valeur": 4,
+    "texte": "Les clés et la porte attendent le déplacement : séance 4."
+   },
+   {
+    "action": "regler",
+    "tache": "sons",
+    "champ": "seance",
+    "valeur": 1,
+    "texte": "Les sons n'attendent rien : ils se font en parallèle. Il reste deux séances de marge."
+   }
+  ]
+ }
+}

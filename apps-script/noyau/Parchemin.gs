@@ -17,11 +17,12 @@ function texteParchemin() {
 // Cartes du CMD (CARDS_CATALOG de modules/cmd/index.html)
 var CMD_CARTES = ["hub", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "astral",
   "c_cosmo", "c_bot7", "c_vega", "c_lyra", "c_kryx", "c_calmar", "c_tri", "c_joker", "c_tresor"];
-var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", csh: "C#", res: "Réseau", uni: "Création de jeux" };
+var NOMS_ALBUMS = { calc: "Tableur", web: "HTML et CSS", word: "Traitement de texte", commun: "Cartes communes", cmd: "Invite de commande", mat: "Le matériel", log: "Logiciels et systèmes", cla: "Utiliser le clavier", txt: "Traitement de texte (AstroTexte)", dia: "Présentations", blo: "Programmation par blocs", mpy: "Python de l'éditeur", pyt: "Python", sec: "Sécurité", poo: "Programmation orientée objet", pro: "Programmation", csh: "C#", res: "Réseau", uni: "Création de jeux", prj: "Projet" };
 // Albums des modules encore MASQUÉS aux élèves (modules/modules.json) : ils ne comptent pas pour le parchemin.
 // À l'ouverture d'un module, retirer son album de cette liste (sinon le parchemin s'obtiendrait sans lui).
-var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
-// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+var ALBUMS_HORS_PARCHEMIN = ["blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "prj", "pro"]; // albums des modules encore masqués (ne comptent pas pour le parchemin)
+// blo, mpy, pyt et sec appartiennent à la galaxie des 4e, csh à celle des 5e, res et poo à celle des 6e, uni et prj à celle des 5e : ils ne comptent jamais pour le parchemin des 3e.
+// pro (Programmation des 3e) en sort tant que la planète est masquée.
 
 function cleParchemin(code) { return "parchemin_" + code; }
 function parcheminDebloque(u) {

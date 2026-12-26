@@ -1,0 +1,94 @@
+{
+ "titre": "Le contrôle du projet entier",
+ "enonce": "<p>Le produit est contrôlé. Et le projet, a-t-il suivi son cahier des charges ?</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "À quel point de contrôle correspond chaque constat ?",
+   "categories": [
+    "Planification",
+    "Répartition des tâches",
+    "État d'avancement",
+    "Ressources matérielles"
+   ],
+   "elements": [
+    "Le jeu a été livré deux séances trop tard",
+    "Sami a fait 7 séances de travail, Tom 2",
+    "Le journal n'a plus été rempli après la séance 4",
+    "Le micro n'était pas réservé",
+    "La marge a suffi pour absorber une absence",
+    "Le tableau était mis à jour à chaque séance"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    2
+   ],
+   "points": 4
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque point à la preuve qui permet de le vérifier.",
+   "gauche": [
+    "Objectifs opérationnels",
+    "Planification",
+    "Répartition des tâches",
+    "État d'avancement"
+   ],
+   "droite": [
+    "La fiche de contrôle du produit",
+    "Le diagramme de Gantt comparé aux dates réelles",
+    "Le nombre de séances de travail par membre",
+    "Le journal de bord"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Un objectif opérationnel n'est atteint qu'en partie. Que fait l'équipe ?",
+   "choix": [
+    "Elle le dit clairement et explique ce qui manque",
+    "Elle l'efface du cahier des charges",
+    "Elle espère que personne ne le remarquera",
+    "Elle annule la présentation"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la démarche de contrôle dans l'ordre.",
+   "elements": [
+    "Noter le verdict et le constat",
+    "Les transformer en critères",
+    "Corriger, puis refaire l'essai",
+    "Reprendre les objectifs du cahier des charges",
+    "Essayer le produit"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

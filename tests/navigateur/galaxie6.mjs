@@ -10,7 +10,7 @@ const E = require("../../modules/theorie/js/moteur/theorie-engine.js");
 const { reponsesParfaites, SOLUTIONS_RESEAUX } = require("../aide-theorie.js");
 const B = process.env.BASE || "http://localhost:8080/?demo";
 const CAPTURES = process.env.CAPTURES || "";
-const SOURCE = process.env.GALAXIE6_FORMATIFS || "/mnt/project-files/corriges/galaxie6-formatifs.json";
+const SOURCE = process.env.GALAXIE6_FORMATIFS || "/mnt/project-files/corriges/galaxie6-v2/galaxie6-formatifs.json";
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"], protocolTimeout: 180000 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let echecs = 0;
@@ -126,7 +126,7 @@ await capture(pr, "reseau-album");
 // Téléphone
 const tel = await page(390);
 await login(tel, "DEMO-PROF-2026");
-for (const h of ["#/reseau", "#/reseau/lecon/res-01-l1", "#/reseau/lecon/res-03-l3", "#/reseau/lecon/res-07-l1", "#/reseau/exercice/res-02-e1", "#/reseau/exercice/res-06-e3", "#/reseau/exercice/res-03-e4", "#/reseau/exercice/res-03-e5", "#/reseau/exercice/res-05-e4", "#/reseau/exercice/res-05-e5", "#/reseau/exercice/res-06-e4", "#/reseau/exercice/res-07-e2"]) {
+for (const h of ["#/reseau", "#/reseau/lecon/res-01-l1", "#/reseau/lecon/res-03-l3", "#/reseau/lecon/res-07-l1", "#/reseau/exercice/res-02-e1", "#/reseau/exercice/res-06-e3", "#/reseau/exercice/res-03-e4", "#/reseau/exercice/res-03-e5", "#/reseau/exercice/res-05-e4", "#/reseau/exercice/res-05-e5", "#/reseau/exercice/res-06-e4", "#/reseau/exercice/res-07-e2", "#/reseau/exercice/res-01-e4", "#/reseau/exercice/res-01-e5", "#/reseau/exercice/res-01-e6", "#/reseau/exercice/res-03-e6", "#/reseau/exercice/res-03-e7"]) {
   await tel.goto(B + h); await wait(2500);
   const d = await tel.evaluate(verif); ok(d.length === 0, "390 px " + h + " : aucun débordement " + d.slice(0, 3).join(" | "));
   await capture(tel, "tel-" + h.replace(/[#/]+/g, "-"));

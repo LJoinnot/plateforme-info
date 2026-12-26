@@ -1,0 +1,61 @@
+{
+ "titre": "Demander une valeur : input",
+ "sections": [
+  {
+   "titre": "Le programme pose une question",
+   "html": "<pre class=\"code-lecon\"><code>prenom = input(\"Ton prénom ? \")\nprint(\"Bonjour\", prenom)</code></pre><p><code>input(…)</code> affiche la question, attend la réponse tapée au clavier et la range dans la variable.</p>"
+  },
+  {
+   "titre": "Attention, c'est un texte !",
+   "html": "<p><code>input</code> rend <strong>toujours un texte</strong>, même si on tape 3. Pour compter, il faut le <strong>convertir</strong> :</p><pre class=\"code-lecon\"><code>cases = int(input(\"Combien de cases ? \"))\navancer(cases)\n\ntaille = float(input(\"Ta taille en mètres ? \"))</code></pre><ul><li><code>int(…)</code> donne un entier ;</li><li><code>float(…)</code> donne un flottant (on tape 1.62, avec un point) ;</li><li><code>str(…)</code> donne un texte.</li></ul>"
+  },
+  {
+   "titre": "Le même programme, des résultats différents",
+   "html": "<p>Grâce aux variables et à <code>input</code>, un seul programme sert dans mille situations : c'est ce qui rend les programmes utiles.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Bipo t'obéit au clavier",
+  "langage": "robot",
+  "depart": "cases = int(input(\"Combien de cases ? \"))\navancer(cases)\nprint(\"Bipo a avancé de\", cases)\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "########",
+     "#D.....#",
+     "########"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Ligne 1 : une question, puis une conversion en entier.",
+    "pause": 2800
+   },
+   {
+    "texte": "▶ Exécuter : la console attend une réponse.",
+    "pause": 1500,
+    "action": "executer"
+   },
+   {
+    "texte": "On tape 4.",
+    "pause": 4500,
+    "action": "saisie",
+    "valeur": "4"
+   },
+   {
+    "texte": "Deuxième essai, même programme…",
+    "pause": 1500,
+    "action": "executer"
+   },
+   {
+    "texte": "… mais on tape 2.",
+    "pause": 3500,
+    "action": "saisie",
+    "valeur": "2"
+   }
+  ]
+ }
+}

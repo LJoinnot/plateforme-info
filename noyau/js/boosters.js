@@ -81,13 +81,15 @@ export const ALBUMS = {
   csh: { route: "#/csharp/album", parcours: "#/csharp", titre: "du C#", nom: "C#" },
   res: { route: "#/reseau/album", parcours: "#/reseau", titre: "du réseau", nom: "Réseau" },
   poo: { route: "#/poo/album", parcours: "#/poo", titre: "de la programmation orientée objet", nom: "Programmation orientée objet" },
+  pro: { route: "#/programmation/album", parcours: "#/programmation", titre: "de la programmation", nom: "Programmation" },
   uni: { route: "#/unity/album", parcours: "#/unity", titre: "de la création de jeux", nom: "Création de jeux" },
+  prj: { route: "#/projet/album", parcours: "#/projet", titre: "du projet", nom: "Projet" },
 };
 /** Album du module affiché, d'après l'adresse (#/web…, #/materiel…, #/logiciels…), tableur ailleurs. */
 export function appCourante() {
   const h = location.hash || "";
   return h.startsWith("#/web") ? "web" : h.startsWith("#/materiel") ? "mat" : h.startsWith("#/logiciels") ? "log" : h.startsWith("#/clavier") ? "cla" : h.startsWith("#/traitement-texte") ? "txt" : h.startsWith("#/presentations") ? "dia" :
-    h.startsWith("#/blocs") ? "blo" : h.startsWith("#/python-editeur") ? "mpy" : h.startsWith("#/python") ? "pyt" : h.startsWith("#/securite") ? "sec" : h.startsWith("#/csharp") ? "csh" : h.startsWith("#/reseau") ? "res" : h.startsWith("#/poo") ? "poo" : h.startsWith("#/unity") ? "uni" : "calc";
+    h.startsWith("#/blocs") ? "blo" : h.startsWith("#/python-editeur") ? "mpy" : h.startsWith("#/python") ? "pyt" : h.startsWith("#/securite") ? "sec" : h.startsWith("#/csharp") ? "csh" : h.startsWith("#/reseau") ? "res" : h.startsWith("#/poo") ? "poo" : h.startsWith("#/programmation") ? "pro" : h.startsWith("#/unity") ? "uni" : /^#\/projet(\/|$)/.test(h) ? "prj" : "calc";
 }
 
 /** Lien de l'en-tête « Album » (album du module en cours) avec le nombre de boosters à ouvrir. */

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 852" width="494" height="852" font-family="Segoe UI, Arial, sans-serif">
+<title>Logigramme : quatre fois, avancer de 2, jouer do, tourner à droite ; puis dire Tour complet</title><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker></defs><rect width="494" height="852" fill="#f8fafc"/>
+<g id="f1"><rect x="172.0" y="14" width="150" height="44" rx="22" fill="#0f766e" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="42.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">Début</text></g>
+<path d="M247.0 58 L247.0 92" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f2"><rect x="122.0" y="92" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="125.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n ← 0</text></g>
+<path d="M247.0 146 L247.0 180" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f3"><polygon points="247.0,180 392.0,232 247.0,284 102.0,232" fill="#b45309" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="238.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n &lt; 4 ?</text></g>
+<path d="M247.0 284 L247.0 318" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<text x="271.0" y="303.8" font-size="16" fill="#15803d" text-anchor="middle" font-weight="bold">oui</text>
+<g id="f4"><rect x="122.0" y="318" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="351.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">avancer de 2 cases</text></g>
+<path d="M247.0 372 L247.0 406" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f5"><polygon points="132.0,406 382.0,406 362.0,460 112.0,460" fill="#7c3aed" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="439.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">jouer la note « do »</text></g>
+<path d="M247.0 460 L247.0 494" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f6"><rect x="122.0" y="494" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="527.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">tourner à droite</text></g>
+<path d="M247.0 548 L247.0 582" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f7"><rect x="122.0" y="582" width="250" height="54" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="615.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">n ← n + 1</text></g>
+<path d="M247.0 636 L247.0 670" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<path id="boucle3" d="M247.0 636 L247.0 652 L72.0 652 L72.0 161.0 L244.0 161.0" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<path d="M392.0 232 L422.0 232 L422.0 672 L247.0 672" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+<text x="409.0" y="225.8" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="bold">non</text>
+<path d="M247.0 672 L247.0 706" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f8"><polygon points="132.0,706 382.0,706 362.0,760 112.0,760" fill="#7c3aed" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="739.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">dire « Tour complet »</text></g>
+<path d="M247.0 760 L247.0 794" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round" marker-end="url(#pointe)"/>
+<g id="f9"><rect x="172.0" y="794" width="150" height="44" rx="22" fill="#0f766e" stroke="#0f172a" stroke-width="2"/><text x="247.0" y="822.1" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">Fin</text></g>
+</svg>

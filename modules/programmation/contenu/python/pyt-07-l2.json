@@ -1,0 +1,124 @@
+{
+ "titre": "Relire, corriger, améliorer",
+ "sections": [
+  {
+   "titre": "Trois familles d'erreurs",
+   "html": "<p>Un programme qui ne fait pas ce qu'on attend contient une <strong>erreur</strong> (on dit aussi un <em>bug</em>). Toutes les erreurs ne se ressemblent pas : il en existe <strong>trois familles</strong>, et elles ne se cherchent pas de la même façon.</p><table><tr><th>Famille</th><th>Ce que tu observes</th><th>Exemples</th></tr><tr><td><strong>Erreur de syntaxe</strong></td><td>le programme <strong>ne démarre pas</strong> : une ligne est mal écrite, Python ne sait pas la lire</td><td>les deux-points oubliés après <code>if</code>, une parenthèse pas refermée, un retrait de travers</td></tr><tr><td><strong>Erreur d'exécution</strong></td><td>le programme démarre, puis <strong>s'arrête en route</strong> avec un message</td><td>une division par zéro, <code>int(\"douze\")</code>, une position qui n'existe pas dans une liste</td></tr><tr><td><strong>Erreur de logique</strong></td><td>le programme va jusqu'au bout, <strong>sans aucun message</strong>… mais son résultat est faux</td><td><code>&gt;=</code> à la place de <code>&gt;</code>, un compteur qui ne compte pas, un tour de boucle en trop</td></tr></table><p>Pour les deux premières familles, Python t'aide : il donne le <strong>nom de l'erreur</strong> et le <strong>numéro de la ligne</strong>.</p><table><tr><th>Nom de l'erreur</th><th>Ce qu'il veut dire</th></tr><tr><td><code>SyntaxError</code></td><td>une ligne mal écrite</td></tr><tr><td><code>IndentationError</code></td><td>un retrait en trop, ou en moins</td></tr><tr><td><code>NameError</code></td><td>un nom jamais créé, ou mal tapé</td></tr><tr><td><code>ValueError</code></td><td>une valeur impossible à convertir, comme <code>int(\"douze\")</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td>une division par zéro</td></tr><tr><td><code>IndexError</code></td><td>une position qui n'existe pas dans la liste</td></tr></table><p>L'erreur de logique est la plus sournoise : rien ne la signale. Seul un <strong>jeu d'essais</strong>, avec ses sorties attendues, peut la révéler.</p>"
+  },
+  {
+   "titre": "La méthode pour corriger",
+   "html": "<ol><li><strong>Reproduire</strong> l'erreur : note l'entrée qui fait échouer le programme.</li><li><strong>Lire le message</strong>, s'il y en a un : le nom de l'erreur et le numéro de la ligne.</li><li>Sans message, <strong>suivre l'état à la main</strong> : ligne par ligne, note la valeur de chaque variable, comme le fait la machine.</li><li><strong>Corriger une seule chose</strong> à la fois.</li><li><strong>Refaire tous les essais</strong> : une correction peut casser ce qui marchait.</li></ol><p>Exemple : ce programme doit afficher la moyenne des relevés. Avec deux relevés, 20 et 30, il affiche 15.0 au lieu de 25.0, et sans aucun message.</p><pre class=\"code-lecon\"><code>n = int(input(\"Combien de relevés ? \"))\ntotal = 0\nfor i in range(n):\n    total = int(input(\"Relevé ? \"))\nprint(total / n)</code></pre><table><tr><th>Moment</th><th>total vaut</th></tr><tr><td>après la ligne 2</td><td>0</td></tr><tr><td>après le premier tour (relevé 20)</td><td>20</td></tr><tr><td>après le deuxième tour (relevé 30)</td><td>30, alors qu'on attendait 50</td></tr></table><p>Le coupable est à la ligne 4 : chaque relevé <strong>remplace</strong> le total au lieu de s'y <strong>ajouter</strong>. Il fallait écrire <code>total = total + int(input(\"Relevé ? \"))</code>.</p>"
+  },
+  {
+   "titre": "Commenter utilement",
+   "html": "<p>Tout ce qui suit un <code>#</code> est un <strong>commentaire</strong> : Python l'ignore, il est écrit pour les humains. Pour toi dans trois mois, pour ton équipier, pour la personne qui devra corriger ton programme.</p><table><tr><th>Commentaire inutile</th><th>Commentaire utile</th></tr><tr><td><code>reserve = reserve - 25   # on retire 25</code></td><td><code>reserve = reserve - 25   # une journée consomme 25 litres</code></td></tr></table><p>Le premier répète ce que la ligne dit déjà. Le second explique <strong>pourquoi</strong>. Un bon commentaire est une courte phrase qui dit ce que le code ne dit pas :</p><ul><li>tout en haut, <strong>ce que fait le programme</strong> ;</li><li>avant une étape, <strong>ce que fait le bloc</strong> qui suit ;</li><li>à côté d'un nombre, <strong>ce qu'il représente</strong>, avec son unité.</li></ul><pre class=\"code-lecon\"><code># Prix d'un billet de navette, selon l'âge du passager\nage = int(input(\"Âge ? \"))\nif age &lt; 12:\n    prix = 0        # gratuit pour les moins de 12 ans\nelse:\n    prix = 6        # tarif normal, en crédits\nprint(prix)</code></pre><p>Inutile d'en mettre sur chaque ligne : trop de commentaires, et plus personne ne les lit.</p>"
+  },
+  {
+   "titre": "Améliorer sans rien casser",
+   "html": "<p>Un programme qui marche n'est pas encore un <strong>bon</strong> programme. On l'améliore pour le rendre plus <strong>lisible</strong>, plus <strong>solide</strong> et plus <strong>facile à modifier</strong> :</p><table><tr><th>Amélioration</th><th>Avant</th><th>Après</th></tr><tr><td>Des <strong>noms clairs</strong></td><td><code>b = a * 3</code></td><td><code>carburant = distance * 3</code></td></tr><tr><td>Une <strong>saisie vérifiée</strong></td><td>le programme accepte une réserve de −5 litres</td><td>il redemande tant que la valeur est impossible</td></tr><tr><td>Une <strong>fonction</strong> plutôt qu'un copier-coller</td><td>le même calcul écrit trois fois</td><td>un seul <code>def</code>, appelé trois fois</td></tr><tr><td>Des <strong>commentaires</strong> utiles</td><td>aucun</td><td>une courte phrase par étape</td></tr></table><p>La règle d'or : améliorer ne change pas <strong>ce que fait</strong> le programme. Après chaque amélioration, on refait <strong>le même jeu d'essais</strong>, et l'on doit retrouver <strong>les mêmes sorties</strong>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Trois erreurs dans la moyenne des relevés",
+  "langage": "python",
+  "depart": "n = int(input(\"Combien de relevés ? \"))\ntotal = 0\nfor i in range(n)\n    total = int(input(\"Relevé ? \"))\nprint(total / n)\n",
+  "etapes": [
+   {
+    "texte": "Ce programme doit afficher la moyenne des relevés de température. On le lance.",
+    "pause": 3800
+   },
+   {
+    "texte": "Il ne démarre même pas : erreur de syntaxe à la ligne 3. Il manque les deux-points.",
+    "action": "executer",
+    "pause": 5200
+   },
+   {
+    "texte": "On corrige cette seule ligne.",
+    "action": "code",
+    "valeur": "n = int(input(\"Combien de relevés ? \"))\ntotal = 0\nfor i in range(n):\n    total = int(input(\"Relevé ? \"))\nprint(total / n)\n",
+    "pause": 3200
+   },
+   {
+    "texte": "On relance, avec un essai dont on connaît la réponse : deux relevés, 20 et 30. Moyenne attendue : 25.",
+    "action": "executer",
+    "pause": 2600
+   },
+   {
+    "texte": "Deux relevés…",
+    "action": "saisie",
+    "valeur": "2",
+    "pause": 900
+   },
+   {
+    "texte": "… le premier vaut 20…",
+    "action": "saisie",
+    "valeur": "20",
+    "pause": 900
+   },
+   {
+    "texte": "… le second 30. Aucun message, mais le programme affiche 15.0 au lieu de 25.0 : c'est une erreur de logique.",
+    "action": "saisie",
+    "valeur": "30",
+    "pause": 6000
+   },
+   {
+    "texte": "En suivant total à la main, on trouve le coupable : chaque relevé remplaçait le total au lieu de s'y ajouter.",
+    "action": "code",
+    "valeur": "n = int(input(\"Combien de relevés ? \"))\ntotal = 0\nfor i in range(n):\n    total = total + int(input(\"Relevé ? \"))\nprint(total / n)\n",
+    "pause": 5200
+   },
+   {
+    "texte": "On refait le même essai.",
+    "action": "executer",
+    "pause": 1400
+   },
+   {
+    "texte": "Deux relevés…",
+    "action": "saisie",
+    "valeur": "2",
+    "pause": 700
+   },
+   {
+    "texte": "… 20…",
+    "action": "saisie",
+    "valeur": "20",
+    "pause": 700
+   },
+   {
+    "texte": "… et 30 : le programme affiche bien 25.0.",
+    "action": "saisie",
+    "valeur": "30",
+    "pause": 3800
+   },
+   {
+    "texte": "Reste un cas limite à essayer : aucun relevé.",
+    "action": "executer",
+    "pause": 1800
+   },
+   {
+    "texte": "Le programme démarre, puis s'arrête en route : division par zéro à la ligne 5. C'est une erreur d'exécution.",
+    "action": "saisie",
+    "valeur": "0",
+    "pause": 6000
+   },
+   {
+    "texte": "On prévoit ce cas, et l'on ajoute deux commentaires utiles.",
+    "action": "code",
+    "valeur": "# Moyenne des relevés de température de la serre\nn = int(input(\"Combien de relevés ? \"))\ntotal = 0\nfor i in range(n):\n    total = total + int(input(\"Relevé ? \"))\nif n == 0:\n    # Sans relevé, pas de moyenne possible\n    print(\"Aucun relevé\")\nelse:\n    print(total / n)\n",
+    "pause": 5200
+   },
+   {
+    "texte": "Dernier essai avec 0 relevé…",
+    "action": "executer",
+    "pause": 1400
+   },
+   {
+    "texte": "« Aucun relevé ». Trois familles d'erreurs, trois corrections : il reste à refaire tous les essais.",
+    "action": "saisie",
+    "valeur": "0",
+    "pause": 5200
+   }
+  ]
+ }
+}

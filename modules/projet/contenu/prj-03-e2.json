@@ -1,0 +1,120 @@
+{
+ "titre": "Ai-je le droit ?",
+ "enonce": "<p>Tu cherches des images et des sons pour ton jeu. Vérifie avant de copier.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Peux-tu utiliser ces éléments dans ton jeu ?",
+   "categories": [
+    "Oui, tel quel",
+    "Oui, en citant l'auteur",
+    "Non, sans autorisation"
+   ],
+   "elements": [
+    "Un dessin que tu as fait",
+    "Une image CC BY",
+    "La musique d'un film récent",
+    "Un tableau peint en 1650",
+    "Une icône CC BY-SA",
+    "La photo d'un magazine"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque sigle Creative Commons à sa condition.",
+   "gauche": [
+    "BY",
+    "NC",
+    "ND",
+    "SA"
+   ],
+   "droite": [
+    "Citer l'auteur",
+    "Pas d'utilisation commerciale",
+    "Pas de modification",
+    "Partager sous la même licence"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Tu veux recadrer et colorer une photo sous licence CC BY-ND. Est-ce permis ?",
+   "choix": [
+    "Oui, si tu cites l'auteur",
+    "Oui, si le jeu est gratuit",
+    "Oui, sans condition",
+    "Non : ND interdit de diffuser une version modifiée"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle citation est complète ?",
+   "choix": [
+    "« Couloir », M. Dubois, licence CC BY 4.0, avec l'adresse de la page",
+    "Image trouvée sur Internet",
+    "Merci au moteur de recherche",
+    "Photo : couloir.png"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Tu veux montrer dans le jeu la photo d'un camarade. Que faut-il d'abord ?",
+   "choix": [
+    "Rien, puisque tu as pris la photo",
+    "Son accord, et celui de ses parents s'il est trop jeune",
+    "Changer la couleur de ses cheveux",
+    "Attendre la fin du projet"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q4",
+   "type": "qcm",
+   "consigne": "Quels gestes protègent l'équipe et son travail ? Coche-les tous.",
+   "choix": [
+    "Poser sa boisson loin du clavier",
+    "Faire une pause pour les yeux toutes les 20 minutes",
+    "Copier le projet à un second endroit après chaque séance",
+    "Garder une seule version nommée « final »"
+   ],
+   "bonnes": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

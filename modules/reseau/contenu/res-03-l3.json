@@ -1,5 +1,5 @@
 {
- "titre": "L'algèbre de Boole : le ET logique",
+ "titre": "L'algèbre de Boole : ET, OU, NON",
  "sections": [
   {
    "titre": "Vrai ou faux, 1 ou 0",
@@ -8,6 +8,10 @@
   {
    "titre": "Le ET bit à bit",
    "html": "<p>On applique le ET à deux nombres binaires <strong>colonne par colonne</strong> :</p><pre>  11001000   (200)\nET 11110000  (240)\n= 11000000   (192)</pre><p>Partout où le second nombre a un 0, le résultat est 0 ; partout où il a un 1, on recopie le premier.</p>"
+  },
+  {
+   "titre": "Le OU et le NON",
+   "html": "<p>Trois opérations de base, sur des bits (1 = vrai, 0 = faux) :</p><table><tr><th>A</th><th>B</th><th>A ET B</th><th>A OU B</th><th>NON A</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table><ul><li><strong>ET</strong> : 1 seulement si les <strong>deux</strong> bits valent 1.</li><li><strong>OU</strong> : 1 si <strong>au moins un</strong> des deux vaut 1.</li><li><strong>NON</strong> : inverse le bit (0 devient 1, 1 devient 0).</li></ul><p>Sur un octet, on applique l'opération colonne par colonne : <code>00001100 OU 00001010 = 00001110</code> (12 OU 10 = 14) ; <code>NON 11110000 = 00001111</code>.</p><p>En réseau : l'adresse du réseau = adresse IP <strong>ET</strong> masque ; l'adresse de diffusion = adresse du réseau <strong>OU</strong> (<strong>NON</strong> masque). Exemple : NON 255.255.255.192 = 0.0.0.63, et 10.8.0.64 OU 0.0.0.63 = 10.8.0.127.</p>"
   },
   {
    "titre": "Trouver l'adresse du réseau",

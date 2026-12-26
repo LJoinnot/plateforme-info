@@ -1,0 +1,66 @@
+{
+ "titre": "Des blocs au texte : parler Python",
+ "sections": [
+  {
+   "titre": "Un bloc, une ligne",
+   "html": "<p>Les professionnels programment en <strong>texte</strong>. Chaque bloc de Bipo correspond à une ligne en <strong>Python</strong>, un langage utilisé partout, des sites web aux robots.</p><table><tr><th>Bloc</th><th>Python</th></tr><tr><td>avancer</td><td><code>avancer()</code></td></tr><tr><td>avancer de 3 cases</td><td><code>avancer(3)</code></td></tr><tr><td>tourner à droite</td><td><code>tourner_droite()</code></td></tr><tr><td>ramasser le cristal</td><td><code>ramasser()</code></td></tr><tr><td>dire « Bonjour »</td><td><code>dire(\"Bonjour\")</code></td></tr></table>"
+  },
+  {
+   "titre": "La syntaxe : des règles obligatoires",
+   "html": "<p>La <strong>syntaxe</strong>, c'est la grammaire du langage. Une seule faute et le programme ne démarre pas.</p><ul><li>un ordre par ligne ;</li><li>les <strong>parenthèses</strong> toujours, même vides : <code>avancer()</code> ;</li><li>les minuscules et les majuscules comptent : <code>Avancer()</code> n'existe pas ;</li><li>un <strong>texte</strong> se met entre guillemets : <code>dire(\"Salut\")</code> ;</li><li>la ligne commence tout à gauche (on verra les retraits avec les boucles).</li></ul>"
+  },
+  {
+   "titre": "Les conventions : des habitudes utiles",
+   "html": "<p>Une <strong>convention</strong> n'est pas obligatoire pour la machine, mais elle aide les humains. En Python : des noms en minuscules, avec <code>_</code> entre les mots (<code>tourner_droite</code>), pas d'accent, une ligne vide entre deux parties du programme.</p>"
+  },
+  {
+   "titre": "Les commentaires",
+   "html": "<pre class=\"code-lecon\"><code># Partie 1 : aller chercher le cristal\navancer(3)\nramasser()\n\n# Partie 2 : rentrer\nreculer(3)   # il recule sans se retourner</code></pre><p>Tout ce qui suit <code>#</code> est un <strong>commentaire</strong> : Python l'ignore. Il explique <em>pourquoi</em> on fait quelque chose, pour toi dans trois semaines ou pour un camarade.</p>"
+  },
+  {
+   "titre": "Lire un message d'erreur",
+   "html": "<p>Un message d'erreur est une aide : il donne le <strong>numéro de la ligne</strong> et la raison. Va voir cette ligne, et celle juste avant.</p><table><tr><th>Message</th><th>Cause habituelle</th></tr><tr><td>le nom « avencer » n'est pas défini</td><td>faute de frappe</td></tr><tr><td>il manque une parenthèse fermante</td><td>la ligne juste avant n'est pas refermée avec <code>)</code></td></tr><tr><td>Bipo se cogne contre un mur</td><td>la syntaxe est bonne, mais le trajet est faux</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Écrire, se tromper, corriger",
+  "langage": "robot",
+  "depart": "",
+  "monde": {
+   "labo": {
+    "carte": [
+     "######",
+     "#D.*.#",
+     "####A#",
+     "######"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "On écrit le programme en Python. D'abord un commentaire, puis les ordres.",
+    "pause": 1800,
+    "action": "taper",
+    "valeur": "# Aller au cristal\navancer(2)\nramaser()\n"
+   },
+   {
+    "texte": "▶ Exécuter. Aïe : regarde le message sous le labyrinthe.",
+    "pause": 5000,
+    "action": "executer"
+   },
+   {
+    "texte": "Ligne 3 : « ramaser ». Il manque un s. On corrige et on termine le trajet.",
+    "pause": 3800,
+    "action": "code",
+    "valeur": "# Aller au cristal\navancer(2)\nramasser()\n\n# Rejoindre le portail\navancer()\ntourner_droite()\navancer()\n"
+   },
+   {
+    "texte": "Cette fois, tout passe. La ligne en cours est surlignée.",
+    "pause": 6500,
+    "action": "executer"
+   }
+  ]
+ }
+}

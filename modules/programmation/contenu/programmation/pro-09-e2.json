@@ -1,0 +1,235 @@
+{
+ "titre": "Le programme évolue",
+ "enonce": "<p>Un nouveau besoin arrive : adapte le programme, puis vérifie-le.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "On teste « avancer jusqu'au mur ». Associe chaque cas de test au résultat attendu.",
+   "gauche": [
+    "Couloir de 5 cases libres",
+    "Un mur juste devant lui",
+    "Couloir de 1 case libre"
+   ],
+   "droite": [
+    "Il avance de 5 cases",
+    "Il ne bouge pas",
+    "Il avance de 1 case"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Bipo va jusqu'au mur. Nouveau besoin : il doit aussi peindre en vert toutes les cases, départ et arrivée compris.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Toutes les cases du couloir doivent être vertes.",
+     "dessin": true
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : Toutes les cases du couloir doivent être vertes.",
+     "dessin": true,
+     "scenario": {
+      "labo": {
+       "carte": [
+        "########",
+        "#D.....#",
+        "########"
+       ],
+       "cap": "est",
+       "modele": [
+        "........",
+        ".vvvvvv.",
+        "........"
+       ]
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Garde la boucle while.",
+     "contient": "while",
+     "min": 1,
+     "garde": true
+    }
+   ],
+   "points": 2,
+   "depart": "while not mur_devant():\n    avancer()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D...#",
+      "######"
+     ],
+     "cap": "est",
+     "modele": [
+      "......",
+      ".vvvv.",
+      "......"
+     ]
+    }
+   },
+   "astuce": "Attention à la première ou à la dernière case : l'une des deux est souvent oubliée.",
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "######",
+       "#D...#",
+       "######"
+      ],
+      "cap": "est",
+      "modele": [
+       "......",
+       ".vvvv.",
+       "......"
+      ]
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "########",
+       "#D.....#",
+       "########"
+      ],
+      "cap": "est",
+      "modele": [
+       "........",
+       ".vvvvvv.",
+       "........"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Ce programme est juste, mais très long. Rends-le plus court avec une boucle, et ajoute un commentaire.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit toujours ramasser les 3 cristaux.",
+     "cristaux": "tous",
+     "garde": true
+    },
+    {
+     "type": "structure",
+     "message": "Remplace la répétition par une boucle for.",
+     "contient": "for",
+     "min": 1
+    },
+    {
+     "type": "commentaires",
+     "message": "Ajoute un commentaire qui explique le motif.",
+     "min": 1
+    },
+    {
+     "type": "structure",
+     "message": "« ramasser » ne doit plus être écrit qu'une seule fois.",
+     "contient": "appel:ramasser",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "points": 3,
+   "depart": "avancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\navancer(3)\nramasser()\ntourner_droite()\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..*#",
+      "#.##.#",
+      "#.##.#",
+      "#*..*#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "astuce": "Repère le motif de trois lignes qui revient."
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la méthode du détective dans l'ordre.",
+   "elements": [
+    "Corriger une seule chose",
+    "Lancer le test et comparer",
+    "Relancer tous les tests",
+    "Écrire le résultat attendu",
+    "Chercher la ligne coupable en pas à pas"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Le programme demande une longueur et avance. Nouveau besoin : si la longueur demandée est trop grande, Bipo s'arrête au mur au lieu de se cogner.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Si on tape 2, Bipo avance de 2 cases.",
+     "pos": [
+      3,
+      1
+     ],
+     "scenario": {
+      "entrees": [
+       "2"
+      ]
+     }
+    },
+    {
+     "type": "labo",
+     "message": "Si on tape 50, Bipo s'arrête devant le mur.",
+     "pos": [
+      5,
+      1
+     ],
+     "scenario": {
+      "entrees": [
+       "50"
+      ]
+     }
+    }
+   ],
+   "points": 2,
+   "depart": "n = int(input(\"Combien de cases ? \"))\navancer(n)\n",
+   "astuce": "Avance case par case, tant qu'il en reste à faire ET que la voie est libre. Ou utilise min() et distance_mur()…",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D....#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   }
+  }
+ ]
+}

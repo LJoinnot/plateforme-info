@@ -1,0 +1,58 @@
+{
+ "titre": "Les fonctions prédéfinies : la boîte à outils",
+ "sections": [
+  {
+   "titre": "Des outils tout prêts",
+   "html": "<p>Une <strong>fonction prédéfinie</strong> est un petit programme déjà écrit par quelqu'un d'autre. Tu l'<strong>appelles</strong> par son nom, avec des parenthèses, sans savoir comment elle est faite à l'intérieur. Un ensemble de fonctions sur un même thème s'appelle une <strong>bibliothèque</strong>.</p>"
+  },
+  {
+   "titre": "Les paramètres",
+   "html": "<p>Entre les parenthèses, on donne les informations dont la fonction a besoin : ce sont les <strong>paramètres</strong> (on dit aussi arguments).</p><table><tr><th>Appel</th><th>Ce qui se passe</th></tr><tr><td><code>avancer(3)</code></td><td>un entier : le nombre de cases</td></tr><tr><td><code>peindre(\"bleu\")</code></td><td>un texte : la couleur</td></tr><tr><td><code>jouer(\"sol\", 0.8)</code></td><td>deux paramètres : la note et sa durée en secondes</td></tr><tr><td><code>tourner_droite()</code></td><td>aucun paramètre, mais les parenthèses restent obligatoires</td></tr></table>"
+  },
+  {
+   "titre": "Agir ou répondre",
+   "html": "<p>Certaines fonctions <strong>agissent</strong> (<code>avancer</code>, <code>dire</code>, <code>print</code>). D'autres <strong>répondent</strong> : elles rendent une valeur qu'on range dans une variable ou qu'on teste.</p><pre class=\"code-lecon\"><code>place = distance_mur()     # répond un entier\navancer(place)\nlibre = not mur_devant()   # répond un booléen</code></pre>"
+  },
+  {
+   "titre": "La boîte à outils de Bipo",
+   "html": "<table><tr><th>Fonction</th><th>Rôle</th></tr><tr><td><code>avancer(n)</code>, <code>reculer(n)</code></td><td>se déplacer de n cases</td></tr><tr><td><code>tourner_droite()</code>, <code>tourner_gauche()</code></td><td>pivoter sur place</td></tr><tr><td><code>ramasser()</code></td><td>prendre le cristal</td></tr><tr><td><code>peindre(couleur)</code></td><td>rouge, vert, bleu, jaune, orange, violet, blanc, noir</td></tr><tr><td><code>dire(texte)</code>, <code>jouer(note)</code>, <code>attendre(s)</code></td><td>parler, jouer do à do2, patienter</td></tr><tr><td><code>mur_devant()</code>, <code>cristal_ici()</code>, <code>est_arrive()</code></td><td>rendent vrai ou faux</td></tr><tr><td><code>couleur_ici()</code></td><td>rend un texte</td></tr><tr><td><code>distance_mur()</code>, <code>nb_cristaux()</code></td><td>rendent un entier</td></tr></table>"
+  },
+  {
+   "titre": "La boîte à outils de Python",
+   "html": "<table><tr><th>Fonction</th><th>Exemple</th><th>Résultat</th></tr><tr><td><code>round(x)</code></td><td><code>round(3.7)</code></td><td>4 (arrondi)</td></tr><tr><td><code>max</code>, <code>min</code></td><td><code>max(12, 15, 9)</code></td><td>15</td></tr><tr><td><code>abs(x)</code></td><td><code>abs(-6)</code></td><td>6 (sans le signe)</td></tr><tr><td><code>len(texte)</code></td><td><code>len(\"Bipo\")</code></td><td>4 (nombre de caractères)</td></tr><tr><td><code>type(x)</code></td><td><code>type(2.5)</code></td><td>le type : float</td></tr></table>"
+  }
+ ],
+ "demo": {
+  "type": "programme",
+  "titre": "Bipo artiste",
+  "langage": "robot",
+  "depart": "dire(\"Regardez !\")\nfor tour in range(4):\n    peindre(\"jaune\")\n    avancer(2)\n    peindre(\"violet\")\n    jouer(\"mi\")\n    tourner_droite()\nplace = distance_mur()\navancer(place)\n",
+  "monde": {
+   "labo": {
+    "carte": [
+     "#####",
+     "#D..#",
+     "#.#.#",
+     "#...#",
+     "#####"
+    ],
+    "cap": "est"
+   }
+  },
+  "etapes": [
+   {
+    "texte": "Aucune de ces fonctions n'est écrite par nous : on les appelle, avec leurs paramètres.",
+    "pause": 3600
+   },
+   {
+    "texte": "▶ Bipo parle, peint, joue et bouge. Tu peux repérer chaque paramètre ?",
+    "pause": 12000,
+    "action": "executer"
+   },
+   {
+    "texte": "À la fin, distance_mur() a répondu un entier, rangé dans la variable place.",
+    "pause": 4000
+   }
+  ]
+ }
+}

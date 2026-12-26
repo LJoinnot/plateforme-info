@@ -42,6 +42,106 @@
    ],
    "points": 1,
    "multiple": false
+  },
+  {
+   "id": "v1",
+   "type": "sauvegarde",
+   "consigne": "Le club photo te confie sa stratégie de sauvegarde. Le reportage en cours et les archives doivent se récupérer à temps face aux quatre sinistres, en respectant la règle 3-2-1, sans dépasser 150 crédits.",
+   "points": 4,
+   "donnees": [
+    {
+     "id": "reportage",
+     "nom": "Photos du reportage en cours",
+     "icone": "📷",
+     "taille": 6,
+     "change": 1
+    },
+    {
+     "id": "archives",
+     "nom": "Archives des années passées",
+     "icone": "🗃️",
+     "taille": 60
+    },
+    {
+     "id": "logiciel",
+     "nom": "Logiciel de retouche",
+     "icone": "🧰",
+     "taille": 3,
+     "precieux": false
+    }
+   ],
+   "supports": [
+    {
+     "id": "local",
+     "nom": "Disque du local, toujours branché",
+     "icone": "💽",
+     "lieu": "sur place",
+     "capacite": 200,
+     "prix": 50,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true
+    },
+    {
+     "id": "armoire",
+     "nom": "Disque rangé dans l'armoire du local",
+     "icone": "🗄️",
+     "lieu": "sur place",
+     "capacite": 200,
+     "prix": 50,
+     "rythmes": [
+      7,
+      30
+     ],
+     "manuel": true
+    },
+    {
+     "id": "prof",
+     "nom": "Disque gardé chez la professeure",
+     "icone": "🏡",
+     "lieu": "ailleurs",
+     "capacite": 200,
+     "prix": 50,
+     "rythmes": [
+      30
+     ],
+     "manuel": true,
+     "note": "Elle le rapporte une fois par mois."
+    },
+    {
+     "id": "ecole",
+     "nom": "Espace en ligne de l'école",
+     "icone": "☁️",
+     "lieu": "en ligne",
+     "capacite": 10,
+     "prix": 30,
+     "rythmes": [
+      1,
+      7,
+      30
+     ],
+     "branche": true,
+     "versions": true
+    },
+    {
+     "id": "sync",
+     "nom": "Dossier synchronisé du club",
+     "icone": "🔁",
+     "lieu": "en ligne",
+     "capacite": 5,
+     "prix": 0,
+     "rythmes": [
+      0
+     ],
+     "miroir": true
+    }
+   ],
+   "regle321": true,
+   "budget": 150,
+   "nomPlan": "Le club photo"
   }
  ]
 }

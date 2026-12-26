@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "modules": [
+  {
+   "id": "prj-01",
+   "titre": "Projet 1 — Trois phases, un cahier",
+   "description": "Ce qu'est un projet, ses phases et les composantes du cahier des charges.",
+   "etapes": [
+    {
+     "id": "prj-01-l1",
+     "type": "lecon",
+     "titre": "Un projet, trois phases"
+    },
+    {
+     "id": "prj-01-e1",
+     "type": "entrainement",
+     "titre": "Dans quelle phase sommes-nous ?"
+    },
+    {
+     "id": "prj-01-l2",
+     "type": "lecon",
+     "titre": "Les composantes du cahier des charges"
+    },
+    {
+     "id": "prj-01-e2",
+     "type": "entrainement",
+     "titre": "Reconnaître les composantes"
+    },
+    {
+     "id": "prj-01-e3",
+     "type": "entrainement",
+     "titre": "Ton premier chantier",
+     "missions": 1
+    },
+    {
+     "id": "prj-01-f1",
+     "type": "formatif",
+     "titre": "Formatif : le quiz des sciences"
+    }
+   ]
+  },
+  {
+   "id": "prj-02",
+   "titre": "Projet 2 — Contexte et objectifs",
+   "description": "Décrire un besoin, formuler l'objectif final et des objectifs opérationnels vérifiables.",
+   "etapes": [
+    {
+     "id": "prj-02-l1",
+     "type": "lecon",
+     "titre": "Du contexte à l'objectif final"
+    },
+    {
+     "id": "prj-02-e1",
+     "type": "entrainement",
+     "titre": "Pourquoi ? Quoi ?"
+    },
+    {
+     "id": "prj-02-l2",
+     "type": "lecon",
+     "titre": "Des objectifs opérationnels vérifiables"
+    },
+    {
+     "id": "prj-02-e2",
+     "type": "entrainement",
+     "titre": "La chasse aux objectifs flous"
+    },
+    {
+     "id": "prj-02-e3",
+     "type": "entrainement",
+     "titre": "Du but aux étapes"
+    },
+    {
+     "id": "prj-02-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'appli des casiers"
+    }
+   ]
+  },
+  {
+   "id": "prj-03",
+   "titre": "Projet 3 — Cadre et ressources",
+   "description": "Public cible, limites, délais ; ressources et droit d'auteur.",
+   "etapes": [
+    {
+     "id": "prj-03-l1",
+     "type": "lecon",
+     "titre": "Le cadre : pour qui, jusqu'où, pour quand"
+    },
+    {
+     "id": "prj-03-e1",
+     "type": "entrainement",
+     "titre": "Poser le cadre"
+    },
+    {
+     "id": "prj-03-l2",
+     "type": "lecon",
+     "titre": "Les ressources et le droit d'auteur"
+    },
+    {
+     "id": "prj-03-e2",
+     "type": "entrainement",
+     "titre": "Ai-je le droit ?"
+    },
+    {
+     "id": "prj-03-e3",
+     "type": "entrainement",
+     "titre": "Faire l'inventaire"
+    },
+    {
+     "id": "prj-03-f1",
+     "type": "formatif",
+     "titre": "Formatif : la radio de l'école"
+    }
+   ]
+  },
+  {
+   "id": "prj-04",
+   "titre": "Projet 4 — Le canevas complet",
+   "description": "Compléter le cahier des charges de A à Z et le relire.",
+   "etapes": [
+    {
+     "id": "prj-04-l1",
+     "type": "lecon",
+     "titre": "Compléter le canevas de A à Z"
+    },
+    {
+     "id": "prj-04-e1",
+     "type": "entrainement",
+     "titre": "Le canevas complet"
+    },
+    {
+     "id": "prj-04-e2",
+     "type": "entrainement",
+     "titre": "L'inspecteur des cahiers"
+    },
+    {
+     "id": "prj-04-e3",
+     "type": "entrainement",
+     "titre": "Prépare ton propre projet"
+    },
+    {
+     "id": "prj-04-f1",
+     "type": "formatif",
+     "titre": "Formatif : le cahier du club de théâtre"
+    }
+   ]
+  },
+  {
+   "id": "prj-05",
+   "titre": "Projet 5 — Répartir et planifier",
+   "description": "Tâches, responsables, testeurs, diagramme de Gantt, jalons et marge.",
+   "etapes": [
+    {
+     "id": "prj-05-l1",
+     "type": "lecon",
+     "titre": "Découper et répartir le travail"
+    },
+    {
+     "id": "prj-05-e1",
+     "type": "entrainement",
+     "titre": "Qui fait quoi ?"
+    },
+    {
+     "id": "prj-05-l2",
+     "type": "lecon",
+     "titre": "Planifier avec un diagramme de Gantt"
+    },
+    {
+     "id": "prj-05-e2",
+     "type": "entrainement",
+     "titre": "Le planning sans collision"
+    },
+    {
+     "id": "prj-05-e3",
+     "type": "entrainement",
+     "titre": "Chantier : la course aux portes ouvertes",
+     "missions": 1
+    },
+    {
+     "id": "prj-05-f1",
+     "type": "formatif",
+     "titre": "Formatif : le planning du club photo"
+    }
+   ]
+  },
+  {
+   "id": "prj-06",
+   "titre": "Projet 6 — Suivre l'avancement",
+   "description": "Tableau à quatre colonnes, journal de bord, rappels, réaction aux imprévus.",
+   "etapes": [
+    {
+     "id": "prj-06-l1",
+     "type": "lecon",
+     "titre": "Le tableau à quatre colonnes"
+    },
+    {
+     "id": "prj-06-e1",
+     "type": "entrainement",
+     "titre": "Le tableau dit la vérité"
+    },
+    {
+     "id": "prj-06-l2",
+     "type": "lecon",
+     "titre": "Garder des traces et réagir"
+    },
+    {
+     "id": "prj-06-e2",
+     "type": "entrainement",
+     "titre": "Le journal de bord"
+    },
+    {
+     "id": "prj-06-e3",
+     "type": "entrainement",
+     "titre": "Chantier : la semaine des imprévus",
+     "missions": 1
+    },
+    {
+     "id": "prj-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : le point d'équipe du club photo"
+    }
+   ]
+  },
+  {
+   "id": "prj-07",
+   "titre": "Projet 7 — Contrôler le produit",
+   "description": "Critères, essais, constats ; les sept points à vérifier.",
+   "etapes": [
+    {
+     "id": "prj-07-l1",
+     "type": "lecon",
+     "titre": "Contrôler le produit avec le cahier des charges"
+    },
+    {
+     "id": "prj-07-e1",
+     "type": "entrainement",
+     "titre": "Testeur de la borne"
+    },
+    {
+     "id": "prj-07-e2",
+     "type": "entrainement",
+     "titre": "Testeur du jeu"
+    },
+    {
+     "id": "prj-07-e3",
+     "type": "entrainement",
+     "titre": "Le contrôle du projet entier"
+    },
+    {
+     "id": "prj-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : le contrôle du site du club photo"
+    }
+   ]
+  },
+  {
+   "id": "prj-08",
+   "titre": "Projet 8 — Présenter et faire le bilan",
+   "description": "Choisir un mode de communication, présenter, améliorer.",
+   "etapes": [
+    {
+     "id": "prj-08-l1",
+     "type": "lecon",
+     "titre": "Choisir comment présenter"
+    },
+    {
+     "id": "prj-08-e1",
+     "type": "entrainement",
+     "titre": "À qui parles-tu ?"
+    },
+    {
+     "id": "prj-08-l2",
+     "type": "lecon",
+     "titre": "Faire un bilan honnête"
+    },
+    {
+     "id": "prj-08-e2",
+     "type": "entrainement",
+     "titre": "Le bilan et le diaporama"
+    },
+    {
+     "id": "prj-08-e3",
+     "type": "entrainement",
+     "titre": "Le grand chantier",
+     "missions": 1
+    },
+    {
+     "id": "prj-08-f1",
+     "type": "formatif",
+     "titre": "Formatif : la présentation de la borne"
+    }
+   ]
+  },
+  {
+   "id": "prj-eval",
+   "titre": "Évaluation — Projet",
+   "description": "Le sommatif, ouvert par ton professeur.",
+   "etapes": [
+    {
+     "id": "prj-eval-s1",
+     "type": "sommatif",
+     "titre": "Évaluation sommative : le projet « Objets trouvés »"
+    }
+   ]
+  }
+ ]
+}

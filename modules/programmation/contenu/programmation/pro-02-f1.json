@@ -1,0 +1,72 @@
+{
+ "titre": "Formatif : le traducteur de Bipo",
+ "enonce": "<p>Écrire, corriger et commenter un programme en Python.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle ligne est écrite correctement ?",
+   "choix": [
+    "dire(Bonjour",
+    "dire(\"Bonjour\")",
+    "Dire('Bonjour')",
+    "dire \"Bonjour\""
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "À quoi sert un commentaire ?",
+   "choix": [
+    "À faire parler le robot",
+    "À accélérer le programme",
+    "À expliquer le programme aux humains",
+    "À corriger les erreurs"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Corrige les 3 fautes de ce programme pour que Bipo atteigne le portail.",
+   "langage": "robot",
+   "points": 1,
+   "depart": "tourner_droite()\navancer[]\ntourner_gauch()\navancer 2\n",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D###",
+      "#..A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Écris le programme complet, avec au moins 2 commentaires : ramasse le cristal, puis rejoins le portail.",
+   "langage": "robot",
+   "points": 2,
+   "depart": "",
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#A...##",
+      "####.##",
+      "#D.*.##",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   }
+  }
+ ]
+}

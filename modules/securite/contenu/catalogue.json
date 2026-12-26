@@ -85,7 +85,7 @@
   {
    "id": "sec-04",
    "titre": "Sécurité 4 — Fichiers, droits et sauvegardes",
-   "description": "Extensions trompeuses, droits d'accès, partage, la règle 3-2-1.",
+   "description": "Extensions trompeuses, droits d'accès, partage, la règle 3-2-1, puis ta stratégie de sauvegarde : quoi, où, à quel rythme.",
    "etapes": [
     {
      "id": "sec-04-l1",
@@ -101,6 +101,18 @@
      "id": "sec-04-e2",
      "type": "entrainement",
      "titre": "Sauvegarder"
+    },
+    {
+     "id": "sec-04-l2",
+     "type": "lecon",
+     "titre": "Bâtir sa stratégie de sauvegarde"
+    },
+    {
+     "id": "sec-04-e3",
+     "type": "entrainement",
+     "titre": "Ton plan de sauvegarde",
+     "missions": 2,
+     "budget": true
     },
     {
      "id": "sec-04-f1",
@@ -220,12 +232,17 @@
   {
    "id": "sec-eval",
    "titre": "Évaluation — Sécurité",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Les sommatifs, ouverts par ton professeur. Le premier reprend tout le parcours ; le second porte sur l'administration d'un poste : profils, droits, certificats, authentification et stratégie de sauvegarde.",
    "etapes": [
     {
      "id": "sec-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : l'agent de sécurité"
+    },
+    {
+     "id": "sec-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : l'administrateur de la station"
     }
    ]
   }

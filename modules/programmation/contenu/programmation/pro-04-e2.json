@@ -1,0 +1,209 @@
+{
+ "titre": "Vrai ou faux ?",
+ "enonce": "<p>Comparer et combiner des conditions.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Si a = 5 et b = 8, que répond Python ?",
+   "categories": [
+    "True",
+    "False"
+   ],
+   "elements": [
+    "a < b",
+    "a == b",
+    "a != b",
+    "a >= 5",
+    "b <= 7",
+    "a + 3 == b"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "points": 2
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Range chaque opérateur dans sa famille.",
+   "categories": [
+    "mathématique",
+    "de comparaison",
+    "logique"
+   ],
+   "elements": [
+    "%",
+    "==",
+    "and",
+    "//",
+    ">=",
+    "not",
+    "**",
+    "or",
+    "!="
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "c3",
+   "type": "classer",
+   "consigne": "Il pleut (pluie = True) et il fait chaud (froid = False). Que vaut chaque expression ?",
+   "categories": [
+    "True",
+    "False"
+   ],
+   "elements": [
+    "pluie and froid",
+    "pluie or froid",
+    "not froid",
+    "not pluie",
+    "pluie and not froid"
+   ],
+   "solution": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "points": 2,
+   "astuce": "and : les deux. or : au moins une. not : le contraire."
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "L'attraction accepte les personnes de 12 ans ou plus QUI mesurent au moins 1.40 m. Range la réponse (vrai ou faux) dans la variable accepte.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "globale",
+     "message": "À 13 ans et 1.55 m, accepte doit valoir True.",
+     "nom": "accepte",
+     "valeur": true,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "13",
+       "1.55"
+      ]
+     }
+    },
+    {
+     "type": "globale",
+     "message": "À 13 ans et 1.30 m, accepte doit valoir False.",
+     "nom": "accepte",
+     "valeur": false,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "13",
+       "1.30"
+      ]
+     }
+    },
+    {
+     "type": "globale",
+     "message": "À 12 ans et 1.40 m (les limites), accepte doit valoir True.",
+     "nom": "accepte",
+     "valeur": true,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "12",
+       "1.40"
+      ]
+     }
+    },
+    {
+     "type": "structure",
+     "message": "Relie les deux conditions avec l'opérateur logique qui convient.",
+     "contient": "and",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": "age = int(input(\"Âge ? \"))\ntaille = float(input(\"Taille ? \"))\naccepte = False\nprint(accepte)\n",
+   "astuce": "« Au moins 1.40 » : 1.40 est accepté, donc >=."
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Le week-end, c'est samedi OU dimanche. Range la réponse dans la variable weekend.",
+   "langage": "robot",
+   "verifs": [
+    {
+     "type": "globale",
+     "message": "Pour samedi, weekend doit valoir True.",
+     "nom": "weekend",
+     "valeur": true,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "samedi"
+      ]
+     }
+    },
+    {
+     "type": "globale",
+     "message": "Pour dimanche, weekend doit valoir True.",
+     "nom": "weekend",
+     "valeur": true,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "dimanche"
+      ]
+     }
+    },
+    {
+     "type": "globale",
+     "message": "Pour lundi, weekend doit valoir False.",
+     "nom": "weekend",
+     "valeur": false,
+     "genre": "bool",
+     "scenario": {
+      "entrees": [
+       "lundi"
+      ]
+     }
+    }
+   ],
+   "points": 3,
+   "depart": "jour = input(\"Quel jour ? \")\n",
+   "astuce": "Il faut répéter la variable : jour == \"samedi\" or jour == \"dimanche\"."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle condition signifie « il n'y a pas de mur devant » ?",
+   "choix": [
+    "mur_devant() == True",
+    "not mur_devant()",
+    "mur_devant() and True",
+    "mur_devant()"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

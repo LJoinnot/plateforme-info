@@ -113,6 +113,52 @@
     "switch",
     "hub"
    ]
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Quelle est l'étendue de chaque réseau ?",
+   "categories": [
+    "PAN",
+    "LAN",
+    "MAN",
+    "WAN"
+   ],
+   "elements": [
+    "Montre et téléphone",
+    "Le réseau du labo",
+    "Les bibliothèques d'une ville",
+    "Un réseau entre deux continents"
+   ],
+   "points": 2
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Client-serveur ou pair-à-pair ?",
+   "categories": [
+    "Client-serveur",
+    "Pair-à-pair"
+   ],
+   "elements": [
+    "Consulter son bulletin sur le site de l'école",
+    "Partage de proximité entre deux téléphones",
+    "Imprimer via le serveur d'impression",
+    "Deux consoles reliées directement pour jouer"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quel appareil relie le routeur de la station à la ligne du fournisseur d'accès ?",
+   "choix": [
+    "Le modem",
+    "Le switch",
+    "Le point d'accès"
+   ],
+   "points": 1,
+   "multiple": false
   }
  ]
 }

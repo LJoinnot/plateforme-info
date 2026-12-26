@@ -1,0 +1,168 @@
+{
+ "titre": "Les premiers pas de Bipo",
+ "enonce": "<p>Pose les blocs sous « au départ », puis clique sur ▶ Exécuter.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Amène Bipo jusqu'au portail vert.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    }
+   ],
+   "points": 1,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D..A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "Compte les cases entre Bipo et le portail : il faut autant de blocs « avancer ».",
+   "voirPython": false
+  },
+  {
+   "id": "p2",
+   "type": "programme",
+   "consigne": "Il y a un virage ! Bipo doit tourner avant de descendre.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit finir sur la case d'arrivée.",
+     "arrivee": true
+    }
+   ],
+   "points": 1,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#####",
+      "#D..#",
+      "###.#",
+      "###A#",
+      "#####"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "« Tourner » ne fait pas avancer : après le virage, il faut encore des blocs « avancer ».",
+   "voirPython": false
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Qu'est-ce qu'une séquence ?",
+   "choix": [
+    "Un ordre que la machine répète sans fin",
+    "Une suite d'ordres exécutés un par un, dans l'ordre",
+    "Une question posée à la machine",
+    "Le nom du robot"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ramasse le cristal en chemin, puis rejoins le portail.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Bipo doit ramasser tous les cristaux et finir sur la case d'arrivée.",
+     "arrivee": true,
+     "cristaux": "tous"
+    }
+   ],
+   "points": 1,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "######",
+      "#D.*.#",
+      "####.#",
+      "####A#",
+      "######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot"
+   ],
+   "astuce": "Le bloc « ramasser » se place au moment où Bipo est SUR la case du cristal.",
+   "voirPython": false
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Bipo regarde vers la droite. Il doit avancer de 2 cases, descendre d'une case, puis ramasser le cristal. Remets les ordres dans l'ordre.",
+   "elements": [
+    "avancer de 1 case",
+    "avancer de 2 cases",
+    "ramasser le cristal",
+    "tourner à droite"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

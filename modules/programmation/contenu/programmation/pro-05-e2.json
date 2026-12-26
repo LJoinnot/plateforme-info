@@ -1,0 +1,153 @@
+{
+ "titre": "Suivre et traduire",
+ "enonce": "<p>Mets ton doigt sur Début, et suis les flèches.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "On remplace 20 par 50 dans le losange. Quelle valeur de n sera affichée ?",
+   "attendu": 64,
+   "tolerance": 0,
+   "points": 1,
+   "astuce": "1, 2, 4, 8, 16, 32… Continue tant que n est plus petit que 50.",
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-double.svg' alt='n reçoit 1. Tant que n est plus petit que 20, n est multiplié par 2. Puis on affiche n.'></p>"
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Bipo suit ce logigramme. Il voit un cristal sur sa case, et pas de mur devant. Que fait-il ?",
+   "choix": [
+    "Il avance",
+    "Il tourne à droite",
+    "Il recommence au début",
+    "Il ramasse le cristal"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1,
+   "astuce": "« pas de cristal » est faux : avec ET, une seule réponse fausse suffit pour que tout soit faux.",
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+  },
+  {
+   "id": "p1",
+   "type": "programme",
+   "consigne": "Traduis ce logigramme en blocs. Le même programme doit marcher dans les deux couloirs.",
+   "langage": "robot-blocs",
+   "verifs": [
+    {
+     "type": "labo",
+     "message": "Couloir A : Bipo doit s'arrêter sur le cristal et le ramasser.",
+     "cristaux": "tous"
+    },
+    {
+     "type": "labo",
+     "message": "Couloir B : Bipo doit s'arrêter sur le cristal et le ramasser.",
+     "cristaux": "tous",
+     "scenario": {
+      "labo": {
+       "carte": [
+        "########",
+        "#D...*.#",
+        "########"
+       ],
+       "cap": "est"
+      }
+     }
+    },
+    {
+     "type": "structure",
+     "message": "La flèche qui remonte se traduit par un bloc « tant que ».",
+     "contient": "while",
+     "min": 1
+    },
+    {
+     "type": "structure",
+     "message": "Le losange contient un ET.",
+     "contient": "and",
+     "min": 1
+    }
+   ],
+   "points": 4,
+   "depart": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "rb_depart",
+       "x": 20,
+       "y": 20
+      }
+     ]
+    }
+   },
+   "monde": {
+    "labo": {
+     "carte": [
+      "#######",
+      "#D.*..#",
+      "#######"
+     ],
+     "cap": "est"
+    }
+   },
+   "categories": [
+    "r_robot",
+    "r_capteurs",
+    "r_repeter",
+    "r_logique"
+   ],
+   "astuce": "« pas de mur » s'écrit avec le bloc « non » : non (mur devant ?).",
+   "voirPython": false,
+   "mondes": [
+    {
+     "nom": "Couloir A",
+     "labo": {
+      "carte": [
+       "#######",
+       "#D.*..#",
+       "#######"
+      ],
+      "cap": "est"
+     }
+    },
+    {
+     "nom": "Couloir B",
+     "labo": {
+      "carte": [
+       "########",
+       "#D...*.#",
+       "########"
+      ],
+      "cap": "est"
+     }
+    }
+   ],
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-cristal.svg' alt='Tant qu’il n’y a pas de mur ET pas de cristal, avancer. Ensuite, ramasser le cristal.'></p>"
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Bipo suit ce logigramme dans un couloir avec 2 cases libres devant lui. Remets les étapes dans l'ordre.",
+   "elements": [
+    "Test : pas de mur ? Non",
+    "Test : pas de mur ? Oui",
+    "Il dit « Fini »",
+    "Il avance : reste 1 case libre",
+    "Il tourne à droite",
+    "Test : encore oui, il avance"
+   ],
+   "ordre": [
+    1,
+    3,
+    5,
+    0,
+    4,
+    2
+   ],
+   "points": 3,
+   "html": "<p><img class='schema-consigne schema-logi' src='modules/programmation/contenu/programmation/medias/logi-couloir.svg' alt='Tant qu’il n’y a pas de mur devant, avancer. Ensuite, tourner à droite et dire Fini.'></p>"
+  }
+ ]
+}

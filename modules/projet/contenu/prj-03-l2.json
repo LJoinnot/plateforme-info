@@ -1,0 +1,91 @@
+{
+ "titre": "Les ressources et le droit d'auteur",
+ "sections": [
+  {
+   "titre": "Trois sortes de ressources",
+   "html": "<table><tr><th>Ressources</th><th>Exemples</th><th>À vérifier</th></tr><tr><td><strong>Humaines</strong></td><td>membres de l'équipe, professeur, élève de 6e qui aide, testeurs</td><td>les atouts et les disponibilités de chacun</td></tr><tr><td><strong>Matérielles</strong></td><td>ordinateurs, logiciels, espace de stockage, manette, projecteur</td><td>la réservation, les installations, les licences</td></tr><tr><td><strong>Documentaires</strong></td><td>cours, documentation en ligne, tutoriels, images, sons</td><td>la fiabilité et le droit d'utilisation</td></tr></table><p>Dresser cette liste au départ évite de découvrir à la séance 6 que le logiciel n'est pas installé.</p>"
+  },
+  {
+   "titre": "Le droit d'auteur",
+   "html": "<p>Une image, une musique, un texte ou un programme trouvés en ligne appartiennent à leur <strong>auteur</strong>. Sans autorisation, tu ne peux pas les mettre dans ton projet, même s'ils sont gratuits à regarder. Tu peux utiliser :</p><ul><li>ce que <strong>tu crées</strong> toi-même ;</li><li>ce qui est dans le <strong>domaine public</strong>, environ 70 ans après la mort de l'auteur en Belgique ;</li><li>ce qui a une <strong>licence libre</strong>, par exemple Creative Commons, en respectant ses conditions.</li></ul><table><tr><th>Condition</th><th>Signification</th></tr><tr><td><strong>BY</strong></td><td>citer l'auteur</td></tr><tr><td><strong>NC</strong></td><td>pas d'utilisation commerciale</td></tr><tr><td><strong>ND</strong></td><td>pas de modification</td></tr><tr><td><strong>SA</strong></td><td>partager le résultat sous la même licence</td></tr></table>"
+  },
+  {
+   "titre": "Citer ses sources, protéger les personnes",
+   "html": "<p>Note chaque source <strong>au moment où tu la prends</strong> : titre, auteur, adresse, licence. Exemple : « Porte de couloir », M. Dubois, licence CC BY 4.0, adresse de la page.</p><p>Deux réflexes en plus :</p><ul><li>une <strong>photo de quelqu'un</strong> demande son accord, et celui de ses parents s'il est trop jeune ;</li><li>si un générateur automatique de texte ou d'images t'a aidé, <strong>dis-le</strong> et vérifie le résultat.</li></ul>"
+  },
+  {
+   "titre": "Travailler en sécurité",
+   "html": "<p>Le matériel et les personnes sont aussi des ressources à protéger : écran à hauteur des yeux et à une longueur de bras, dos soutenu, <strong>pause pour les yeux toutes les 20 minutes</strong>, câbles rangés, boissons loin des appareils.</p><p>Pour les fichiers : une <strong>copie de sauvegarde</strong> à la fin de chaque séance, à un autre endroit que l'original, et un nom de version clair : <em>cantine_v04</em> plutôt que <em>final_final2</em>.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Trier les ressources",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "documentaires",
+    "nom": "Ressources documentaires",
+    "icone": "📚",
+    "aide": "cours, aides, médias"
+   },
+   {
+    "id": "humaines",
+    "nom": "Ressources humaines",
+    "icone": "🧑‍🚀",
+    "aide": "qui, avec quels atouts ?"
+   },
+   {
+    "id": "materielles",
+    "nom": "Ressources matérielles",
+    "icone": "🖥️",
+    "aide": "matériel et logiciels"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "Images de cantine sous licence CC BY"
+   },
+   {
+    "id": "b",
+    "texte": "Tom, à l'aise en dessin"
+   },
+   {
+    "id": "c",
+    "texte": "Trois ordinateurs de la salle 204"
+   },
+   {
+    "id": "d",
+    "texte": "Musique d'un film, trouvée en ligne"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "documentaires",
+    "texte": "Licence CC BY : on peut l'utiliser en citant l'auteur."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "humaines",
+    "texte": "Un membre et son atout : ressource humaine."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "materielles",
+    "texte": "Des appareils : ressources matérielles."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "",
+    "texte": "Aucune autorisation pour cette musique : on l'écarte."
+   }
+  ]
+ }
+}

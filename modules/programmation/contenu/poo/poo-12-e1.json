@@ -74,7 +74,7 @@
     }
    ],
    "points": 3,
-   "depart": "abstract class Figure\n{\n\n}\n\n",
+   "depart": "// Écris Figure, Rectangle et Disque ici\n",
    "objets": true
   },
   {

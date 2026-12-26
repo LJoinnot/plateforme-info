@@ -206,12 +206,12 @@ function reponseParfaite(t, E) {
     case "explorateur": return etatExplorateur(t);
     case "processus": return { fermes: t.verifs.filter((v) => v.type === "ferme").map((v) => v.id) };
     // Galaxie des 4e, compléments du référentiel : la réponse de référence accompagne les critères (champ « solution »)
-    case "systeme": case "projet": case "logigramme": return JSON.parse(JSON.stringify(t.solution));
+    case "systeme": case "projet": case "logigramme": case "canevas": case "espace": case "recette": case "chantier": case "sauvegarde": return JSON.parse(JSON.stringify(t.solution));
     case "frappe": return { texte: t.modele, duree: 5 };
     case "raccourci": case "touche": return t.acceptes[0];
     case "document": return documentParfait(t);
     case "diaporama": return diaporamaParfait(t, E);
-    case "bits": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"), n = Number(t.n) || 8; return t.cibles.map((c, k) => (t.et && t.et[k] ? R.binaire((Number(t.et[k][0]) & Number(t.et[k][1])) >>> 0, n) : R.valeurCible(c, n))); }
+    case "bits": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"), n = Number(t.n) || 8; return t.cibles.map((c, k) => R.cibleBits(t, k)); }
     case "rj45": { const R = require("../modules/reseau/js/moteur/astro-reseau.js"); return t.extremites.map((x) => R.NORMES[x].slice()); }
     case "chemin": return require("../modules/reseau/js/moteur/astro-reseau.js").meilleurChemin(t);
     case "tableau": return t.lignes.map((l, i) => l.map((c, j) => { const s = (t.solution[i] || [])[j]; return s === null || s === undefined || typeof c === "string" ? "" : Array.isArray(s) ? s[0] : String(s); }));
@@ -227,6 +227,9 @@ const fichierCsharp = require("path").join(__dirname, ".solutions-csharp.json");
 const fichierPoo = require("path").join(__dirname, ".solutions-poo.json");
 if (require("fs").existsSync(fichierPoo)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierPoo, "utf8")));
 if (require("fs").existsSync(fichierCsharp)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierCsharp, "utf8")));
+// Robot Bipo (planète Programmation des 3e) : idem, générateur PRIVÉ programmation3 (tests/.solutions-bipo.json, ignoré par Git).
+const fichierBipo = require("path").join(__dirname, ".solutions-bipo.json");
+if (require("fs").existsSync(fichierBipo)) SOLUTIONS_PROGRAMMES = Object.assign(SOLUTIONS_PROGRAMMES || {}, JSON.parse(require("fs").readFileSync(fichierBipo, "utf8")));
 // Réseaux (galaxie des 6e) : idem, réseaux de référence du générateur PRIVÉ galaxie6 (tests/.solutions-reseaux.json, ignoré par Git).
 const fichierReseaux = require("path").join(__dirname, ".solutions-reseaux.json");
 const SOLUTIONS_RESEAUX = require("fs").existsSync(fichierReseaux) ? JSON.parse(require("fs").readFileSync(fichierReseaux, "utf8")) : null;
