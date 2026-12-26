@@ -171,6 +171,31 @@ test("objets : verifier (classe, test, refus, arène)", () => {
   const A = (c) => v([{ type: "arene", message: "x" }], 'Robot r = new Robot("z");\n' + c + "\nclass Robot { public string Nom; public int X; public int Y; public Robot(string n) { Nom = n; } }", { arene });
   assert.ok(A("r.X = 4;").ok, "le cristal est ramassé au passage"); assert.match(A("r.X = 3;").message, /personne n'est sur/); assert.match(A("r.X = 5; r.X = 4;").message, /percute/); assert.match(A("r.Y = 1; r.X = 4; r.Y = 0;").message, /ramasser/); assert.match(A("r.X = 9;").message, /percute|sort/);
 });
+test("structure « attribut-lu » : lire un attribut d'un objet compte, le remplir ou le déclarer non", () => {
+  const lu = (c) => Cs.verifier({ objets: true, verifs: [{ type: "structure", contient: "attribut-lu", min: 1 }] }, { code: c + "\nclass Sac { public int Billes; }" }, {}).ok;
+  assert.ok(!lu("Sac s = new Sac(); s.Billes = 3; Console.WriteLine(3);"));
+  assert.ok(lu("Sac s = new Sac(); s.Billes = 3; Console.WriteLine($\"{s.Billes}\");"));
+  assert.ok(lu("Sac s = new Sac(); int t = 0; t += s.Billes; Console.WriteLine(t);"));
+});
+// Rendre le programme de départ sans y toucher ne rapporte rien : une vérification déjà vraie au départ doit être une garde.
+// Entraînements : fichiers publics ; formatifs et sommatifs : TheorieExercices.gs (privé), s'il est présent.
+test("planète POO : aucun programme de départ ne rapporte de points", () => {
+  const fs = require("fs"), path = require("path"), E = require("../modules/theorie/js/moteur/theorie-engine.js");
+  globalThis.AstroCsharp = globalThis.AstroCsharp || Cs;
+  const dossier = path.join(__dirname, "../modules/programmation/contenu/poo"), prive = path.join(__dirname, "../apps-script/theorie/TheorieExercices.gs"), exercices = {};
+  for (const f of fs.readdirSync(dossier)) if (/^poo-\d\d-e\d+\.json$/.test(f)) exercices[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(dossier, f), "utf8"));
+  if (fs.existsSync(prive)) {
+    const c = {}; require("vm").runInNewContext(fs.readFileSync(prive, "utf8"), c);
+    for (const [id, ex] of [...Object.entries(c.THEORIE_FORMATIFS_PRIVES), ...Object.entries(c.THEORIE_SOMMATIFS_PRIVES)]) if (id.startsWith("poo-")) exercices[id] = ex;
+  } else console.warn("(TheorieExercices.gs absent : épreuves de la planète POO non contrôlées)");
+  let vus = 0; const fautes = [];
+  for (const [id, ex] of Object.entries(exercices)) for (const t of ex.taches || []) {
+    if (t.type !== "programme" || !t.depart) continue;
+    vus++; const r = E.gradeTask(t, { code: t.depart });
+    if (r.ok || r.score > 0) fautes.push(`${id}/${t.id} : ${r.score} point(s) sur ${t.points}`);
+  }
+  assert.deepStrictEqual(fautes, []); assert.ok(vus >= 40, vus + " programmes de départ contrôlés");
+});
 test("compatible avec Apps Script : pas de champ de classe, de ?. ni de littéral 10n", () => {
   const s = require("fs").readFileSync(require.resolve("../modules/programmation/js/moteur/astro-csharp.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.ok(!/\?\.[a-zA-Z(\[]/.test(s.replace(/"[^"]*"/g, '""')) && !/[^\w"]\d+n\b/.test(s.replace(/"[^"]*"/g, '""')));

@@ -4070,7 +4070,7 @@ var CryptoEpreuve = (function () {
  */
 
 // Version du script : à changer à chaque modification des .gs (le test de charge vérifie que la bonne version est déployée).
-var VERSION_API = "2026-12-25.12";
+var VERSION_API = "2026-12-26.8";
 
 // Un seul classeur pour toute la plateforme : onglets communs (Élèves, Configuration, Périodes, Journal)
 // et onglets préfixés par application (« Tableur - … », plus tard « Texte - … », « CMD - … »), « Cartes - … » commun à toutes.
@@ -15394,6 +15394,7 @@ function projetPourCellule(projet) {
       if (k && k.genre !== "enum") {
         mb = this.membreDe(k, nom);
         if (mb && mb.stat) return this.err("CS0176", "Le membre '" + mb.cl.nom + "." + nom + "' n'est pas accessible avec une référence d'instance ; qualifiez-le avec un nom de type", e.j, "« " + nom + " » est static : il appartient à la classe. Écris " + mb.cl.nom + "." + nom + ".");
+        if (mb && !ecrit) this.n("attribut-lu"); // objet.Attribut lu (et non modifié)
         if (mb) return this.acceder(mb, { f: f, t: t, soi: e.o.k === "this" }, e.j, lit, ecrit);
         if (k.exc && nom === "Message") return { t: "string", f: function (fr) { var o = f(fr); if (!o) throw nulRef(true); return o.message; } };
         if (this.methodesK(k, nom).length || nom === "ToString") return this.err("CS0428", "Impossible de convertir le groupe de méthodes '" + nom + "' en valeur", e.j, "Ajoute des parenthèses pour appeler la méthode : ." + nom + "().");
@@ -46106,7 +46107,8 @@ var THEORIE_ENTRAINEMENTS = {
     "verifs": [
      {
       "type": "arene",
-      "message": "La mission n'est pas accomplie."
+      "message": "La mission n'est pas accomplie.",
+      "garde": true
      },
      {
       "type": "test",
@@ -46722,7 +46724,8 @@ var THEORIE_ENTRAINEMENTS = {
       "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
       "attendu": [
        "7 Nova 42"
-      ]
+      ],
+      "garde": true
      }
     ],
     "points": 3,
@@ -48190,7 +48193,8 @@ var THEORIE_ENTRAINEMENTS = {
        "0",
        "0",
        "70"
-      ]
+      ],
+      "garde": true
      },
      {
       "type": "structure",
@@ -48662,7 +48666,8 @@ var THEORIE_ENTRAINEMENTS = {
        "Zip : 90 km/h",
        "Léo : 50 km/h",
        "Wheeling ! 80"
-      ]
+      ],
+      "garde": true
      }
     ],
     "points": 3,
@@ -48866,7 +48871,7 @@ var THEORIE_ENTRAINEMENTS = {
      }
     ],
     "points": 3,
-    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "depart": "// Écris Figure, Rectangle et Disque ici\n",
     "objets": true
    },
    {
@@ -48959,8 +48964,20 @@ var THEORIE_ENTRAINEMENTS = {
     "verifs": [
      {
       "type": "classe",
-      "message": "Il faut l'interface ICibler.",
+      "message": "L'interface ICibler doit annoncer bool Toucher(int x, int y).",
       "nom": "ICibler",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Toucher",
+        "params": [
+         "int",
+         "int"
+        ],
+        "t": "bool",
+        "acces": "public"
+       }
+      ],
       "genre": "interface"
      },
      {

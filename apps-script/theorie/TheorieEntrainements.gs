@@ -28176,7 +28176,8 @@ var THEORIE_ENTRAINEMENTS = {
     "verifs": [
      {
       "type": "arene",
-      "message": "La mission n'est pas accomplie."
+      "message": "La mission n'est pas accomplie.",
+      "garde": true
      },
      {
       "type": "test",
@@ -28792,7 +28793,8 @@ var THEORIE_ENTRAINEMENTS = {
       "code": "Joueur j = new Joueur(7); j.Pseudo = \"Nova\"; j.Marquer(30); j.Marquer(12); Console.WriteLine($\"{j.Id} {j.Pseudo} {j.Score}\");",
       "attendu": [
        "7 Nova 42"
-      ]
+      ],
+      "garde": true
      }
     ],
     "points": 3,
@@ -30260,7 +30262,8 @@ var THEORIE_ENTRAINEMENTS = {
        "0",
        "0",
        "70"
-      ]
+      ],
+      "garde": true
      },
      {
       "type": "structure",
@@ -30732,7 +30735,8 @@ var THEORIE_ENTRAINEMENTS = {
        "Zip : 90 km/h",
        "Léo : 50 km/h",
        "Wheeling ! 80"
-      ]
+      ],
+      "garde": true
      }
     ],
     "points": 3,
@@ -30936,7 +30940,7 @@ var THEORIE_ENTRAINEMENTS = {
      }
     ],
     "points": 3,
-    "depart": "abstract class Figure\n{\n\n}\n\n",
+    "depart": "// Écris Figure, Rectangle et Disque ici\n",
     "objets": true
    },
    {
@@ -31029,8 +31033,20 @@ var THEORIE_ENTRAINEMENTS = {
     "verifs": [
      {
       "type": "classe",
-      "message": "Il faut l'interface ICibler.",
+      "message": "L'interface ICibler doit annoncer bool Toucher(int x, int y).",
       "nom": "ICibler",
+      "membres": [
+       {
+        "g": "methode",
+        "nom": "Toucher",
+        "params": [
+         "int",
+         "int"
+        ],
+        "t": "bool",
+        "acces": "public"
+       }
+      ],
       "genre": "interface"
      },
      {

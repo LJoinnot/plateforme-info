@@ -64,8 +64,20 @@
    "verifs": [
     {
      "type": "classe",
-     "message": "Il faut l'interface ICibler.",
+     "message": "L'interface ICibler doit annoncer bool Toucher(int x, int y).",
      "nom": "ICibler",
+     "membres": [
+      {
+       "g": "methode",
+       "nom": "Toucher",
+       "params": [
+        "int",
+        "int"
+       ],
+       "t": "bool",
+       "acces": "public"
+      }
+     ],
      "genre": "interface"
     },
     {
