@@ -1,0 +1,158 @@
+{
+ "titre": "Le bilan et le diaporama",
+ "enonce": "<p>Un bilan utile s'appuie sur des faits, et un diaporama utile reste lisible.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Range chaque phrase dans le bilan. Écarte ce qui attaque une personne ou ne dit rien.",
+   "nomProjet": "Panique à la cantine",
+   "rubriques": [
+    {
+     "id": "plus",
+     "nom": "Ce qui a fonctionné",
+     "icone": "👍",
+     "aide": "un fait précis"
+    },
+    {
+     "id": "moins",
+     "nom": "Ce qui devrait être amélioré",
+     "icone": "🔧",
+     "aide": "un défaut du produit ou de la méthode"
+    },
+    {
+     "id": "idee",
+     "nom": "Prochaine version",
+     "icone": "💡",
+     "aide": "une idée hors du cahier actuel"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "La réunion de cinq minutes a évité deux doublons"
+    },
+    {
+     "id": "f2",
+     "texte": "Le planning ne comptait aucune marge pour les tests"
+    },
+    {
+     "id": "f3",
+     "texte": "4 enfants sur 5 ont fini le niveau sans aide"
+    },
+    {
+     "id": "f4",
+     "texte": "Prévoir un mode à deux joueurs"
+    },
+    {
+     "id": "f5",
+     "texte": "Les sources des sons ont été notées trop tard"
+    },
+    {
+     "id": "f6",
+     "texte": "Jade n'est pas douée"
+    },
+    {
+     "id": "f7",
+     "texte": "C'était sympa"
+    }
+   ],
+   "solution": {
+    "f1": "plus",
+    "f2": "moins",
+    "f3": "plus",
+    "f4": "idee",
+    "f5": "moins",
+    "f6": "",
+    "f7": ""
+   },
+   "points": 4
+  },
+  {
+   "id": "d1",
+   "type": "diaporama",
+   "points": 4,
+   "consigne": "Prépare la diapositive du bilan. Ajoute une deuxième diapositive « Titre et contenu » avec le titre « Notre bilan » et exactement deux puces : « Tests croisés réussis » et « Marge trop courte ».",
+   "depart": {
+    "theme": "neutre",
+    "diapos": [
+     {
+      "disp": "titre",
+      "titre": "Panique à la cantine",
+      "sousTitre": "Sami, Jade et Tom"
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "nbDiapos",
+     "message": "Il faut exactement deux diapositives.",
+     "n": 2
+    },
+    {
+     "type": "titreDiapo",
+     "message": "La deuxième diapositive doit s'appeler « Notre bilan ».",
+     "diapo": 1,
+     "texte": "Notre bilan"
+    },
+    {
+     "type": "puce",
+     "message": "Il manque la puce « Tests croisés réussis ».",
+     "texte": "Tests croisés réussis",
+     "niv": 0
+    },
+    {
+     "type": "puce",
+     "message": "Il manque la puce « Marge trop courte ».",
+     "texte": "Marge trop courte",
+     "niv": 0
+    },
+    {
+     "type": "titreDiapo",
+     "message": "La première diapositive doit garder son titre.",
+     "diapo": 0,
+     "texte": "Panique à la cantine",
+     "garde": true
+    }
+   ],
+   "astuce": "Accueil › Nouvelle diapositive, puis clique dans les zones de texte. Entrée crée la puce suivante."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Complète le raisonnement : associe chaque fait à l'amélioration qui en découle.",
+   "gauche": [
+    "Le micro n'était pas libre le jour prévu",
+    "Deux membres ont programmé la même partie",
+    "Le public n'a pas compris le but du jeu"
+   ],
+   "droite": [
+    "Réserver le matériel pendant la préparation",
+    "Attribuer un seul responsable par tâche",
+    "Faire essayer le jeu plus tôt à des enfants"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle phrase a sa place dans un bilan ?",
+   "choix": [
+    "« Tom est lent »",
+    "« Tout est parfait, rien à changer »",
+    "« Les sons ont pris trois séances au lieu d'une ; il faudra mieux estimer »",
+    "« Ce n'est pas notre faute »"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

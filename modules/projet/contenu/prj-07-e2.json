@@ -1,0 +1,127 @@
+{
+ "titre": "Testeur du jeu",
+ "enonce": "<p>Une version de « Panique à la cantine » attend ton verdict.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "r1",
+   "type": "recette",
+   "consigne": "Joue plusieurs parties, puis remplis la fiche. Astuce de testeur : va jusqu'à la porte avec deux clés, et recommence une partie après avoir marqué des points.",
+   "nomProjet": "Panique à la cantine",
+   "produit": {
+    "type": "jeu",
+    "plan": [
+     "#########",
+     "#J..C...#",
+     "#.##.##.#",
+     "#...S...#",
+     "#.##.##.#",
+     "#C..C..P#",
+     "#########"
+    ],
+    "cles": 2,
+    "annonce": 3,
+    "points": 10,
+    "vies": 3,
+    "victoire": "Gagné ! Tu as quitté la cantine.",
+    "garde": 20
+   },
+   "criteres": [
+    {
+     "id": "k1",
+     "texte": "La porte ne s'ouvre qu'avec 3 clés."
+    },
+    {
+     "id": "k2",
+     "texte": "Chaque clé rapporte 10 points."
+    },
+    {
+     "id": "k3",
+     "texte": "Le joueur perd une vie quand le surveillant le touche."
+    },
+    {
+     "id": "k4",
+     "texte": "Les quatre directions répondent correctement."
+    },
+    {
+     "id": "k5",
+     "texte": "« Nouvelle partie » remet le score à 0."
+    },
+    {
+     "id": "k6",
+     "texte": "Un message de victoire apparaît à la sortie."
+    }
+   ],
+   "constats": [
+    "La porte s'ouvre déjà avec 2 clés.",
+    "Une clé rapporte 5 points.",
+    "La nouvelle partie commence avec 20 points.",
+    "Le bouton du haut fait descendre le personnage.",
+    "Le surveillant traverse les murs."
+   ],
+   "solution": {
+    "k1": {
+     "v": "non",
+     "c": 0
+    },
+    "k2": {
+     "v": "ok",
+     "c": null
+    },
+    "k3": {
+     "v": "ok",
+     "c": null
+    },
+    "k4": {
+     "v": "ok",
+     "c": null
+    },
+    "k5": {
+     "v": "non",
+     "c": 2
+    },
+    "k6": {
+     "v": "ok",
+     "c": null
+    }
+   },
+   "points": 6
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque critère au meilleur essai.",
+   "gauche": [
+    "« La porte ne s'ouvre qu'avec 3 clés »",
+    "« Le joueur perd une vie »",
+    "« Le score repart à 0 »"
+   ],
+   "droite": [
+    "Tenter de sortir avec 2 clés, puis avec 3",
+    "Se laisser toucher et compter les cœurs",
+    "Marquer des points, puis recommencer une partie"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel constat aide le mieux à corriger ?",
+   "choix": [
+    "« La porte est nulle »",
+    "« Il y a un bug quelque part »",
+    "« J'ai perdu »",
+    "« Avec 2 clés ramassées, la porte s'ouvre et la partie est gagnée »"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}

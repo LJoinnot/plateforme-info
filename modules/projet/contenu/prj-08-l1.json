@@ -1,0 +1,83 @@
+{
+ "titre": "Choisir comment présenter",
+ "sections": [
+  {
+   "titre": "Un mode de communication adapté",
+   "html": "<p>Un même produit ne se présente pas de la même façon à un jury, à des enfants ou à un client absent. Choisis le <strong>mode de communication</strong> d'après trois questions : <strong>à qui</strong> parles-tu ? <strong>où et combien de temps</strong> ? <strong>que doit-on retenir ou savoir faire</strong> ensuite ?</p><table><tr><th>Mode</th><th>Convient quand…</th></tr><tr><td>Démonstration en direct</td><td>le public est là et doit voir le produit fonctionner</td></tr><tr><td>Diaporama</td><td>il faut expliquer le projet devant un groupe</td></tr><tr><td>Vidéo courte</td><td>le public regarde à distance, quand il veut</td></tr><tr><td>Affiche ou infographie</td><td>les gens passent sans s'arrêter longtemps</td></tr><tr><td>Page Web</td><td>on veut un lien, des images et un téléchargement</td></tr><tr><td>Notice d'utilisation</td><td>quelqu'un doit utiliser le produit sans toi</td></tr></table>"
+  },
+  {
+   "titre": "Une présentation en cinq temps",
+   "html": "<ol><li><strong>Le besoin</strong> : pourquoi ce projet ? (30 secondes)</li><li><strong>Le produit</strong> : une démonstration préparée. (2 minutes)</li><li><strong>Le projet</strong> : qui a fait quoi, comment, avec quel planning. (1 minute)</li><li><strong>Le bilan</strong> : ce qui a fonctionné, ce qui devrait être amélioré. (1 minute)</li><li><strong>Les questions</strong> du public.</li></ol><p>Chaque membre prend la parole. Répétez une fois avec un chronomètre, et prévoyez une <strong>solution de secours</strong> : captures d'écran ou vidéo, si le produit refuse de démarrer.</p>"
+  },
+  {
+   "titre": "Des supports lisibles",
+   "html": "<p>Un support aide celui qui écoute, il ne remplace pas celui qui parle : une idée par diapositive, six mots par puce environ, texte d'au moins 24 points, contraste fort, sources des images citées. Personne ne peut lire un long paragraphe et t'écouter en même temps.</p>"
+  }
+ ],
+ "demo": {
+  "type": "activite",
+  "titre": "À chaque public son mode de communication",
+  "tache": {
+   "id": "demo",
+   "type": "associer",
+   "consigne": "Quel mode choisir ?",
+   "gauche": [
+    "Visiteurs qui passent dans le couloir",
+    "Client à l'étranger",
+    "Utilisateur seul devant la borne",
+    "Jury dans la salle"
+   ],
+   "droite": [
+    "Affiche",
+    "Vidéo courte",
+    "Notice d'utilisation",
+    "Démonstration et diaporama"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 1
+  },
+  "etapes": [
+   {
+    "valeur": [
+     0,
+     null,
+     null,
+     null
+    ],
+    "texte": "Des visiteurs qui passent : une affiche se lit en dix secondes."
+   },
+   {
+    "valeur": [
+     0,
+     1,
+     null,
+     null
+    ],
+    "texte": "Un client à distance : une vidéo qu'il regarde quand il veut."
+   },
+   {
+    "valeur": [
+     0,
+     1,
+     2,
+     null
+    ],
+    "texte": "Quelqu'un doit se débrouiller seul : une notice."
+   },
+   {
+    "valeur": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "texte": "Un jury présent : montrer le produit et expliquer le projet."
+   }
+  ]
+ }
+}

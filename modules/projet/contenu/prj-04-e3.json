@@ -1,0 +1,85 @@
+{
+ "titre": "Prépare ton propre projet",
+ "enonce": "<p>Ton vrai projet commence. Vérifie que l'idée choisie tient la route.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Ces sujets conviennent-ils à un projet de 5e ? L'objet doit porter sur la programmation ou la technologie du Web et être réalisable en 25 périodes environ.",
+   "categories": [
+    "Convient",
+    "À revoir"
+   ],
+   "elements": [
+    "Un jeu dans l'école, avec un niveau et un score",
+    "Un système d'exploitation complet",
+    "Un site Web pour le club photo",
+    "Un exposé oral sur les volcans, sans rien réaliser",
+    "Une application qui gère les prêts de la bibliothèque",
+    "Un robot humanoïde qui marche et parle"
+   ],
+   "solution": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "points": 3
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Dans quel ordre l'équipe avance-t-elle ?",
+   "elements": [
+    "Relire pour chercher les contradictions",
+    "Écarter ce qui est vague, interdit ou hors sujet",
+    "Faire accepter le cahier",
+    "Lister toutes les idées",
+    "Compléter les rubriques vides",
+    "Ranger le reste dans les rubriques"
+   ],
+   "ordre": [
+    3,
+    1,
+    5,
+    4,
+    0,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Deux idées plaisent à l'équipe. Comment choisir ?",
+   "choix": [
+    "Prendre la plus compliquée",
+    "Faire les deux à moitié",
+    "Comparer le besoin, la durée et les ressources de chacune",
+    "Laisser décider la personne qui parle le plus fort"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Où remplit-on le cahier des charges du vrai projet sur cette planète ?",
+   "choix": [
+    "Dans l'album",
+    "Dans le sommatif",
+    "Dans la boutique",
+    "Dans « Mon projet d'équipe »"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}

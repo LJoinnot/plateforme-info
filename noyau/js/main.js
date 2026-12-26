@@ -87,7 +87,8 @@ async function vueTheorie(mod, param, id) {
   if (param === "exercice") return (await import("../../modules/theorie/js/vues/exercice.js")).vueExercice(id, ctx, mod);
   if (param === "album") return vueAlbum(ctx, { app: mod.app });
   if (param === "defi") return (await import("../../modules/theorie/js/vues/defi.js")).vueDefi(id, ctx, mod);
-  return vueAccueil(ctx, { titre: mod.titre, sansRaccourcis: true, album: mod.app, lien: (e) => e.type === "sommatif" ? "#/sommatif" : `${mod.route}/${e.type === "lecon" ? "lecon" : "exercice"}/${e.id}` });
+  if (param === "equipe" && mod.equipe) return (await import("../../modules/projet/js/equipe.js")).vueEquipe();
+  return vueAccueil(ctx, { titre: mod.titre, sansRaccourcis: true, album: mod.app, raccourcis: mod.equipe ? [mod.equipe] : [], lien: (e) => e.type === "sommatif" ? "#/sommatif" : `${mod.route}/${e.type === "lecon" ? "lecon" : "exercice"}/${e.id}` });
 }
 
 // Une planète masquée (choix du professeur, voir planetes.js) n'est ouverte qu'au professeur, pour la préparation.

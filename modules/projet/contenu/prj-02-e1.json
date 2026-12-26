@@ -1,0 +1,78 @@
+{
+ "titre": "Pourquoi ? Quoi ?",
+ "enonce": "<p>La bibliothèque de l'école veut une application pour retrouver ses livres. Sépare le besoin du produit.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quel texte décrit le mieux le contexte ?",
+   "choix": [
+    "Nous allons programmer une application en C#.",
+    "Le projet sera noté sur 20.",
+    "L'application affichera l'étagère d'un livre.",
+    "Chaque semaine, une dizaine d'élèves ne trouvent pas un livre pourtant présent ; la bibliothécaire passe deux heures à chercher à leur place."
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle phrase est un bon objectif final ?",
+   "choix": [
+    "Une application qui permet aux élèves de savoir sur quelle étagère se trouve un livre",
+    "Travailler sérieusement pendant dix séances",
+    "Utiliser un tableau à deux dimensions",
+    "Rendre la bibliothèque meilleure"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "On doit reconnaître un produit, ce qu'il permet et pour qui."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Contexte, objectif final ou choix technique ?",
+   "categories": [
+    "Contexte",
+    "Objectif final",
+    "Choix technique"
+   ],
+   "elements": [
+    "La bibliothécaire perd deux heures par semaine",
+    "Une application de recherche de livres pour les élèves",
+    "Stocker les titres dans un tableau",
+    "Les étagères ont été réorganisées en septembre",
+    "Écrire une méthode Chercher()"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Pourquoi « apprendre à travailler en équipe » n'est-il pas un objectif final ?",
+   "choix": [
+    "C'est trop facile",
+    "Ce n'est pas un produit que quelqu'un pourra utiliser",
+    "C'est interdit par le règlement",
+    "C'est une ressource matérielle"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ]
+}

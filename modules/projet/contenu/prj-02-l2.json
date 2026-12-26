@@ -1,0 +1,75 @@
+{
+ "titre": "Des objectifs opérationnels vérifiables",
+ "sections": [
+  {
+   "titre": "Découper le but en résultats",
+   "html": "<p>L'objectif final est trop gros pour être atteint d'un coup. On le découpe en <strong>objectifs opérationnels</strong> : des résultats intermédiaires, concrets, que l'on peut <strong>vérifier un par un</strong>.</p><p>Pour « Panique à la cantine » :</p><ul><li>le personnage se déplace dans les quatre directions avec les flèches du clavier ;</li><li>la porte ne s'ouvre que si le joueur possède trois clés ;</li><li>le score augmente de 10 points par clé ;</li><li>une partie dure moins de cinq minutes.</li></ul>"
+  },
+  {
+   "titre": "Les cinq questions",
+   "html": "<p>Pour chaque objectif opérationnel, pose-toi cinq questions :</p><table><tr><th>Question</th><th>Contre-exemple</th></tr><tr><td><strong>Précis</strong> : parle-t-on d'une seule chose ?</td><td>« Faire les niveaux et les sons »</td></tr><tr><td><strong>Mesurable</strong> : comment saura-t-on que c'est réussi ?</td><td>« Un jeu amusant »</td></tr><tr><td><strong>Atteignable</strong> : en sommes-nous capables ?</td><td>« Un monde en 3D aussi grand qu'une ville »</td></tr><tr><td><strong>Utile</strong> : rapproche-t-il du but ?</td><td>« Dessiner le logo de notre équipe »</td></tr><tr><td><strong>Daté</strong> : pour quand ?</td><td>« Un jour »</td></tr></table>"
+  },
+  {
+   "titre": "Réécrire un objectif flou",
+   "html": "<p>Un mot comme <em>beau</em>, <em>rapide</em>, <em>facile</em> ou <em>bien</em> cache souvent un objectif invérifiable. Remplace-le par une <strong>mesure</strong> ou par un <strong>essai</strong> :</p><table><tr><th>Flou</th><th>Vérifiable</th></tr><tr><td>« Le site est rapide »</td><td>« Chaque page s'affiche en moins de 3 secondes sur les ordinateurs de l'école »</td></tr><tr><td>« Le jeu est facile à comprendre »</td><td>« 4 enfants sur 5 commencent à jouer sans demander d'aide »</td></tr><tr><td>« Le formulaire marche bien »</td><td>« Un formulaire incomplet affiche un message et n'est pas envoyé »</td></tr></table><p>Ces phrases deviendront, à la clôture, la liste de contrôle du produit.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Vérifiable ou trop flou ?",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "operationnels",
+    "nom": "Objectifs opérationnels",
+    "icone": "🪜",
+    "aide": "les étapes vérifiables"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "La porte s'ouvre avec trois clés"
+   },
+   {
+    "id": "b",
+    "texte": "Le jeu est amusant"
+   },
+   {
+    "id": "c",
+    "texte": "Une partie dure moins de cinq minutes"
+   },
+   {
+    "id": "d",
+    "texte": "Les couleurs sont jolies"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "operationnels",
+    "texte": "On ramasse trois clés et on essaie : c'est vérifiable."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "",
+    "texte": "Amusant pour qui ? Rien à mesurer : à réécrire."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "operationnels",
+    "texte": "Un chronomètre suffit pour le vérifier."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "",
+    "texte": "« Jolies » dépend des goûts de chacun : on écarte."
+   }
+  ]
+ }
+}

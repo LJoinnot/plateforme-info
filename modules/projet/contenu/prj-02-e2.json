@@ -1,0 +1,117 @@
+{
+ "titre": "La chasse aux objectifs flous",
+ "enonce": "<p>Un objectif opérationnel se vérifie. Trie, répare, relie.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Garde les objectifs que l'on peut vérifier et écarte les autres.",
+   "nomProjet": "la borne de la cantine",
+   "rubriques": [
+    {
+     "id": "operationnels",
+     "nom": "Objectifs opérationnels",
+     "icone": "🪜",
+     "aide": "les étapes vérifiables"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Le total affiché est égal à la somme des prix"
+    },
+    {
+     "id": "f2",
+     "texte": "La borne est agréable"
+    },
+    {
+     "id": "f3",
+     "texte": "Une commande vide est refusée avec un message"
+    },
+    {
+     "id": "f4",
+     "texte": "L'élève commande en moins de deux minutes"
+    },
+    {
+     "id": "f5",
+     "texte": "Le programme est bien écrit"
+    },
+    {
+     "id": "f6",
+     "texte": "Chaque commande reçoit un numéro de ticket différent"
+    },
+    {
+     "id": "f7",
+     "texte": "Tout le monde sera content"
+    }
+   ],
+   "solution": {
+    "f1": "operationnels",
+    "f2": "",
+    "f3": "operationnels",
+    "f4": "operationnels",
+    "f5": "",
+    "f6": "operationnels",
+    "f7": ""
+   },
+   "points": 4,
+   "astuce": "Imagine l'essai que tu ferais. Si tu n'en trouves pas, l'objectif est trop flou."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque objectif flou à sa version vérifiable.",
+   "gauche": [
+    "« Le site est lisible »",
+    "« Le menu fonctionne »",
+    "« Le quiz est assez long »",
+    "« Le chargement est rapide »"
+   ],
+   "droite": [
+    "Le texte a une taille d'au moins 16 pixels sur toutes les pages",
+    "Chaque lien du menu ouvre la page qui porte son nom",
+    "Le quiz contient 30 questions",
+    "La page s'affiche en moins de 3 secondes"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "« Dessiner les cinq niveaux, ajouter les sons et finir le menu. » Quel est le défaut de cet objectif ?",
+   "choix": [
+    "Il est trop facile",
+    "Il ne parle pas du public",
+    "Il mélange plusieurs résultats : il faut en faire trois objectifs",
+    "Il n'a aucun défaut"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelles formulations sont vérifiables ? Coche-les toutes.",
+   "choix": [
+    "Le meilleur score reste affiché après une partie",
+    "Le code est moderne",
+    "Le joueur perd une vie quand le surveillant le touche",
+    "Le personnage est sympathique"
+   ],
+   "bonnes": [
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

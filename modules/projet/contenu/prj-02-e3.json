@@ -1,0 +1,106 @@
+{
+ "titre": "Du but aux étapes",
+ "enonce": "<p>Descends l'échelle : de l'objectif final aux objectifs opérationnels, puis vérifie qu'ils suffisent.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Range les fiches du projet « Quiz des sciences ».",
+   "nomProjet": "Quiz des sciences",
+   "rubriques": [
+    {
+     "id": "contexte",
+     "nom": "Contexte",
+     "icone": "🌍",
+     "aide": "pourquoi ce projet ?"
+    },
+    {
+     "id": "final",
+     "nom": "Objectif final",
+     "icone": "🎯",
+     "aide": "le produit terminé"
+    },
+    {
+     "id": "operationnels",
+     "nom": "Objectifs opérationnels",
+     "icone": "🪜",
+     "aide": "les étapes vérifiables"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Un quiz qui aide les élèves de 2e à réviser les sciences"
+    },
+    {
+     "id": "f2",
+     "texte": "Le score s'affiche après chaque réponse"
+    },
+    {
+     "id": "f3",
+     "texte": "Deux élèves sur trois disent réviser sans savoir s'ils ont compris"
+    },
+    {
+     "id": "f4",
+     "texte": "Une mauvaise réponse affiche la correction"
+    },
+    {
+     "id": "f5",
+     "texte": "Les professeurs de sciences demandent un outil utilisable à la maison"
+    },
+    {
+     "id": "f6",
+     "texte": "Les 30 questions sont tirées dans un ordre différent à chaque partie"
+    },
+    {
+     "id": "f7",
+     "texte": "On aimerait avoir une bonne note"
+    }
+   ],
+   "solution": {
+    "f1": "final",
+    "f2": "operationnels",
+    "f3": "contexte",
+    "f4": "operationnels",
+    "f5": "contexte",
+    "f6": "operationnels",
+    "f7": ""
+   },
+   "points": 4
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "L'objectif final est « une application qui indique l'étagère d'un livre ». Quel objectif opérationnel manque absolument ?",
+   "choix": [
+    "Le logo de l'équipe est en couleurs",
+    "L'application démarre avec une musique",
+    "Le nom des programmeurs apparaît à la fin",
+    "La recherche d'un titre présent affiche son étagère"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Du plus général au plus précis.",
+   "elements": [
+    "La recherche ignore les majuscules et les minuscules",
+    "Les élèves perdent du temps à chercher leurs livres",
+    "Vérifier que « astérix » et « ASTÉRIX » donnent la même étagère",
+    "Une application qui indique l'étagère d'un livre"
+   ],
+   "ordre": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "points": 2
+  }
+ ]
+}

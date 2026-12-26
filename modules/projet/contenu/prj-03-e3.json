@@ -1,0 +1,121 @@
+{
+ "titre": "Faire l'inventaire",
+ "enonce": "<p>Avant de commencer, on vérifie qu'il ne manque rien.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Range les fiches du cadre et des ressources. Écarte ce qu'on ne peut pas utiliser et ce qui est trop vague.",
+   "nomProjet": "Panique à la cantine",
+   "rubriques": [
+    {
+     "id": "public",
+     "nom": "Public cible",
+     "icone": "👥",
+     "aide": "pour qui ?"
+    },
+    {
+     "id": "limites",
+     "nom": "Limites",
+     "icone": "🚧",
+     "aide": "ce qu'on ne fera pas"
+    },
+    {
+     "id": "delais",
+     "nom": "Délais",
+     "icone": "⏳",
+     "aide": "pour quand ?"
+    },
+    {
+     "id": "documentaires",
+     "nom": "Ressources documentaires",
+     "icone": "📚",
+     "aide": "cours, aides, médias"
+    },
+    {
+     "id": "humaines",
+     "nom": "Ressources humaines",
+     "icone": "🧑‍🚀",
+     "aide": "qui, avec quels atouts ?"
+    },
+    {
+     "id": "materielles",
+     "nom": "Ressources matérielles",
+     "icone": "🖥️",
+     "aide": "matériel et logiciels"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "Enfants de 10 à 12 ans en visite"
+    },
+    {
+     "id": "f2",
+     "texte": "Pas de mode à deux joueurs"
+    },
+    {
+     "id": "f3",
+     "texte": "Dix séances jusqu'aux portes ouvertes"
+    },
+    {
+     "id": "f4",
+     "texte": "Sami programme, Jade dessine, Tom compose les sons"
+    },
+    {
+     "id": "f5",
+     "texte": "Documentation du moteur de jeu et cours de C#"
+    },
+    {
+     "id": "f6",
+     "texte": "Trois ordinateurs avec le moteur de jeu installé"
+    },
+    {
+     "id": "f7",
+     "texte": "La chanson d'un groupe connu, sans autorisation"
+    },
+    {
+     "id": "f8",
+     "texte": "Un micro prêté par l'école"
+    },
+    {
+     "id": "f9",
+     "texte": "Sons de couverts sous licence libre"
+    },
+    {
+     "id": "f10",
+     "texte": "N'importe qui"
+    }
+   ],
+   "solution": {
+    "f1": "public",
+    "f2": "limites",
+    "f3": "delais",
+    "f4": "humaines",
+    "f5": "documentaires",
+    "f6": "materielles",
+    "f7": "",
+    "f8": "materielles",
+    "f9": "documentaires",
+    "f10": ""
+   },
+   "points": 5
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "À quelle étape vérifie-t-on que le logiciel est installé sur les ordinateurs ?",
+   "choix": [
+    "Le jour de la présentation",
+    "Quand la première tâche est terminée",
+    "Pendant la préparation, avant de planifier les tâches",
+    "Ce n'est pas nécessaire"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

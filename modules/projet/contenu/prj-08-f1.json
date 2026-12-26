@@ -1,0 +1,108 @@
+{
+ "titre": "Formatif : la présentation de la borne",
+ "enonce": "<p>La borne de la cantine est terminée. Prépare sa présentation et son bilan.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque public au mode de communication le mieux adapté.",
+   "gauche": [
+    "La direction, réunie dans une salle",
+    "Les élèves qui utiliseront la borne seuls",
+    "Les parents, chez eux",
+    "Les élèves qui passent dans le couloir"
+   ],
+   "droite": [
+    "Diaporama et démonstration",
+    "Notice affichée près de l'écran",
+    "Vidéo courte sur le site de l'école",
+    "Affiche"
+   ],
+   "points": 3
+  },
+  {
+   "id": "v1",
+   "type": "canevas",
+   "consigne": "Construis le bilan du projet et écarte les phrases qui n'y ont pas leur place.",
+   "nomProjet": "la borne de la cantine",
+   "rubriques": [
+    {
+     "id": "plus",
+     "nom": "Ce qui a fonctionné",
+     "icone": "👍",
+     "aide": "un fait précis"
+    },
+    {
+     "id": "moins",
+     "nom": "Ce qui devrait être amélioré",
+     "icone": "🔧",
+     "aide": "un défaut du produit ou de la méthode"
+    },
+    {
+     "id": "idee",
+     "nom": "Prochaine version",
+     "icone": "💡",
+     "aide": "une idée hors du cahier actuel"
+    }
+   ],
+   "fiches": [
+    {
+     "id": "f1",
+     "texte": "La file est passée de vingt à huit minutes"
+    },
+    {
+     "id": "f2",
+     "texte": "La remise a été oubliée jusqu'à la dernière séance"
+    },
+    {
+     "id": "f3",
+     "texte": "Permettre de commander la veille"
+    },
+    {
+     "id": "f4",
+     "texte": "Chaque tâche a été testée par une autre personne"
+    },
+    {
+     "id": "f5",
+     "texte": "Le mode d'emploi a été écrit trop tard pour être relu"
+    },
+    {
+     "id": "f6",
+     "texte": "Noé ne fait jamais rien"
+    },
+    {
+     "id": "f7",
+     "texte": "La borne est top"
+    }
+   ],
+   "points": 4
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la présentation dans l'ordre conseillé.",
+   "elements": [
+    "Expliquer comment l'équipe a travaillé",
+    "Répondre aux questions",
+    "Rappeler le problème de la file",
+    "Dire ce qui a fonctionné et ce qui devrait être amélioré",
+    "Commander un repas en direct"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "« La remise a été oubliée jusqu'à la dernière séance. » Quelle amélioration est la plus utile ?",
+   "choix": [
+    "Travailler plus vite",
+    "Supprimer la remise dans tous les projets",
+    "Ne plus faire de borne",
+    "Relire le cahier des charges à chaque point d'équipe"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

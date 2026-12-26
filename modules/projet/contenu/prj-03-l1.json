@@ -1,0 +1,87 @@
+{
+ "titre": "Le cadre : pour qui, jusqu'où, pour quand",
+ "sections": [
+  {
+   "titre": "Le public cible",
+   "html": "<p>Le <strong>public cible</strong> est l'ensemble des personnes à qui le produit est destiné. On le décrit par son âge, ses connaissances, ses besoins et le matériel qu'il utilise.</p><p>« Tout le monde » n'est jamais un public cible : une application pour des enfants de 6 ans qui ne lisent pas encore ne ressemble pas à une application pour des professeurs.</p><table><tr><th>Public</th><th>Conséquences pour le produit</th></tr><tr><td>Enfants de 10 à 12 ans, au clavier</td><td>consignes courtes, quatre touches au plus, parties rapides</td></tr><tr><td>Parents, souvent sur téléphone</td><td>page lisible sur petit écran, informations pratiques en haut</td></tr></table><p>Pense aussi à l'<strong>accessibilité</strong> : contrastes, taille du texte, information jamais donnée par la couleur seule.</p>"
+  },
+  {
+   "titre": "Les limites",
+   "html": "<p>Les <strong>limites</strong> disent ce que le projet <strong>ne fera pas</strong>. Elles protègent l'équipe des bonnes idées qui arrivent trop tard :</p><ul><li>« un seul niveau, pas de mode à deux joueurs » ;</li><li>« pas de paiement en ligne » ;</li><li>« fonctionne sur les ordinateurs de l'école, pas sur téléphone ».</li></ul><p>Une limite peut aussi venir de l'extérieur : le règlement de l'école, la loi, le budget.</p>"
+  },
+  {
+   "titre": "Les délais",
+   "html": "<p>Les <strong>délais</strong> donnent la date de fin et les grandes étapes. Compte en <strong>séances réelles</strong> : enlève les congés, les sorties et la semaine d'examens, puis garde une ou deux séances de <strong>marge</strong> pour les imprévus.</p><p>Exemple : du 5 janvier au 27 mars, il y a 12 semaines. Moins une semaine de congé et une semaine d'examens, il reste 10 séances. L'équipe en planifie 8 et garde 2 séances de marge.</p>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Fixer le cadre",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "public",
+    "nom": "Public cible",
+    "icone": "👥",
+    "aide": "pour qui ?"
+   },
+   {
+    "id": "limites",
+    "nom": "Limites",
+    "icone": "🚧",
+    "aide": "ce qu'on ne fera pas"
+   },
+   {
+    "id": "delais",
+    "nom": "Délais",
+    "icone": "⏳",
+    "aide": "pour quand ?"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "Enfants de 10 à 12 ans en visite"
+   },
+   {
+    "id": "b",
+    "texte": "Pas de mode à deux joueurs"
+   },
+   {
+    "id": "c",
+    "texte": "Dix séances, dont deux de marge"
+   },
+   {
+    "id": "d",
+    "texte": "Tout le monde"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "public",
+    "texte": "Un âge et une situation : le public est clair."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "",
+    "texte": "« Tout le monde » ne permet aucun choix : à écarter."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "limites",
+    "texte": "Ce qu'on ne fera pas : une limite."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "delais",
+    "texte": "Le temps disponible, avec une marge : les délais."
+   }
+  ]
+ }
+}

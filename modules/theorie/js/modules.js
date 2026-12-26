@@ -26,5 +26,9 @@ export const MODULES_THEORIE = {
   // Galaxie des 5e : kit de survie pour un projet de jeu en C# (2D, 3D ou 2D isométrique) qui se passe dans l'école. Ni formatif ni sommatif.
   // Activité « scene » : mini-éditeur AstroStudio (modules/unity/js/astrostudio.js), corrigé par le moteur de jeu simulé AstroMoteur.
   unity: { id: "unity", app: "uni", route: "#/unity", titre: "Unity : kit de survie", contenu: "modules/unity/contenu/", ambiance: "unity", css: "modules/unity/css/astrostudio.css" },
+  // Galaxie des 5e : projet et cahier des charges (unité 9 du référentiel). Activités « canevas », « espace » (tableau et Gantt), « recette »
+  // et « chantier » (modules/projet/js), corrigées par le moteur partagé AstroProjet ; espace d'équipe du vrai projet : #/projet/equipe.
+  projet: { id: "projet", app: "prj", route: "#/projet", titre: "Projet", contenu: "modules/projet/contenu/", ambiance: "projet", css: "modules/projet/css/projet5.css",
+    equipe: { id: "raccourciEquipe", href: "#/projet/equipe", titre: "🧑‍🚀 Mon projet d'équipe", texte: "Cahier des charges, tâches, planning et journal de ton vrai projet", texteProf: "Suivre et commenter les projets des équipes" } },
 };
 export const moduleParApp = (app) => Object.values(MODULES_THEORIE).find((m) => m.app === app) || null;

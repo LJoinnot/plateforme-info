@@ -1,6 +1,6 @@
 // Theorie.gs — Modules « Le matériel » (mat-…), « Logiciels et systèmes d'exploitation » (log-…), « Utiliser le clavier » (cla-…)
 // « Traitement de texte » (txt-…), « Présentations » (dia-…) et, pour la galaxie des 4e, « Blocs » (blo-…),
-// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
+// « Python de l'éditeur » (mpy-…), « Python » (pyt-…) et « Sécurité » (sec-…) , pour la galaxie des 5e, « C# » (csh-…) et, pour la galaxie des 5e, « Unity » (uni-…) et « Projet » (prj-…), pour la galaxie des 6e, « Réseau » (res-…) et « Programmation orientée objet » (poo-…) : correction côté serveur.
 // Les activités « programme » sont exécutées par AstroPython.gs (AstroCsharp.gs en C#), les activités « reseau » simulées par AstroReseau.gs.
 // Activités : QCM, associer, classer, remettre dans l'ordre, légender un schéma, nombre, configurateur, explorateur de
 // fichiers simulé, gestionnaire des tâches simulé. Le moteur (TheorieEngine.gs) est une COPIE AUTOMATIQUE de
@@ -14,8 +14,8 @@ var THEORIE_FORMATIFS = {};
 var THEORIE_SOMMATIFS = {};
 var SOURCE_THEORIE = { source: "vide", erreurs: [] };
 
-var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni"];
-function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni)-/.test(String(exId || "")); }
+var APPS_THEORIE = ["mat", "log", "cla", "txt", "dia", "blo", "mpy", "pyt", "sec", "csh", "res", "poo", "uni", "prj"];
+function estExerciceTheorie(exId) { return /^(mat|log|cla|txt|dia|blo|mpy|pyt|sec|csh|res|poo|uni|prj)-/.test(String(exId || "")); }
 function estAppTheorie(app) { return APPS_THEORIE.indexOf(String(app || "")) >= 0; }
 function ongletsTheorie(exId) { return ONGLETS_MODULES[moduleDe(exId)]; } // Code.gs
 
@@ -60,7 +60,7 @@ function importerCorrigesTheorie(formatifs, sommatifs) {
   var n = 0;
   [["formatif", formatifs || {}], ["sommatif", sommatifs || {}]].forEach(function (x) {
     Object.keys(x[1]).forEach(function (id) {
-      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-… ou uni-… attendu) : " + id);
+      if (!estExerciceTheorie(id)) throw new Error("Identifiant inattendu (mat-…, log-…, cla-…, txt-…, dia-…, blo-…, mpy-…, pyt-…, sec-…, csh-…, res-…, poo-…, uni-… ou prj-… attendu) : " + id);
       var nom = ongletsTheorie(id).corriges, sh = onglet(nom), existant = 0;
       lignes(nom).forEach(function (l, i) { if (String(l[0]) === id) existant = i + 2; });
       var ex = x[1][id];
@@ -176,11 +176,11 @@ function actionMissionMedaille(req) {
   var u = exigerEleve(req);
   var exId = String(req.exId || ""), tacheId = String(req.tache || "");
   var ex = typeof THEORIE_ENTRAINEMENTS !== "undefined" ? THEORIE_ENTRAINEMENTS[exId] : null;
-  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau") && x.medailles; })[0] : null;
+  var t = ex ? ex.taches.filter(function (x) { return x.id === tacheId && (x.type === "programme" || x.type === "reseau" || x.type === "chantier") && x.medailles; })[0] : null;
   if (!t) throw new ErreurUtilisateur("Mission inconnue.");
   var rep = {}; rep[t.id] = req.reponse;
   var d = TheorieEngine.gradeTask(t, TheorieEngine.nettoyerReponses([t], rep)[t.id], {});
-  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, enregistre: false };
+  var rendu = { ok: true, reussi: !!d.ok, medaille: d.ok && d.medaille ? d.medaille : null, temps: d.ok && d.temps !== undefined ? d.temps : null, cout: d.ok && d.cout !== undefined ? d.cout : null, seances: d.ok && d.seances !== undefined ? d.seances : null, enregistre: false };
   if (!rendu.medaille || u.role !== "eleve") return rendu;
   return avecEleve(u, function () {
     var gains = NIVEAUX_MEDAILLES.slice(0, NIVEAUX_MEDAILLES.indexOf(rendu.medaille) + 1).map(function (n) {

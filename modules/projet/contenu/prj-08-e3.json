@@ -1,0 +1,173 @@
+{
+ "titre": "Le grand chantier",
+ "enonce": "<p>Toute la méthode dans un seul projet : préparer, développer, tester, livrer.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "g1",
+   "type": "chantier",
+   "consigne": "Conduis la création du site de la radio de l'école, de la maquette à la mise en ligne. Une absence et une panne t'attendent.",
+   "nomProjet": "le site de la radio",
+   "membres": [
+    {
+     "id": "sami",
+     "nom": "Sami",
+     "icone": "🧑‍💻",
+     "atouts": [
+      "programmation"
+     ]
+    },
+    {
+     "id": "jade",
+     "nom": "Jade",
+     "icone": "👩‍🎨",
+     "atouts": [
+      "graphisme",
+      "rédaction"
+     ]
+    },
+    {
+     "id": "tom",
+     "nom": "Tom",
+     "icone": "🎧",
+     "atouts": [
+      "son",
+      "rédaction"
+     ]
+    }
+   ],
+   "taches": [
+    {
+     "id": "maq",
+     "nom": "Dessiner la maquette",
+     "duree": 1,
+     "atout": "graphisme"
+    },
+    {
+     "id": "txt",
+     "nom": "Rédiger les textes",
+     "duree": 1,
+     "atout": "rédaction"
+    },
+    {
+     "id": "emi",
+     "nom": "Enregistrer une émission",
+     "duree": 2,
+     "atout": "son"
+    },
+    {
+     "id": "pag",
+     "nom": "Programmer les pages",
+     "duree": 2,
+     "atout": "programmation",
+     "apres": [
+      "maq"
+     ]
+    },
+    {
+     "id": "lec",
+     "nom": "Programmer le lecteur audio",
+     "duree": 1,
+     "atout": "programmation",
+     "apres": [
+      "pag",
+      "emi"
+     ]
+    },
+    {
+     "id": "fin",
+     "nom": "Mettre en ligne",
+     "duree": 1,
+     "apres": [
+      "lec",
+      "txt"
+     ]
+    }
+   ],
+   "seances": 13,
+   "evenements": [
+    {
+     "seance": 3,
+     "type": "absent",
+     "qui": "tom",
+     "texte": "Tom est en sortie scolaire à cette séance."
+    },
+    {
+     "seance": 4,
+     "type": "retour",
+     "tache": "emi",
+     "plus": 1,
+     "texte": "Un fichier audio est abîmé : il faut refaire une partie de l'enregistrement."
+    }
+   ],
+   "points": 6,
+   "medailles": {
+    "or": 9,
+    "argent": 10
+   },
+   "solution": {
+    "tours": [
+     {
+      "sami": "emi",
+      "jade": "maq",
+      "tom": "txt"
+     },
+     {
+      "sami": "maq",
+      "jade": "txt",
+      "tom": "emi"
+     },
+     {
+      "sami": "pag",
+      "jade": "emi"
+     },
+     {
+      "sami": "emi",
+      "jade": "pag",
+      "tom": "pag"
+     },
+     {
+      "jade": "emi",
+      "tom": "pag"
+     },
+     {
+      "sami": "lec",
+      "jade": "lec",
+      "tom": "lec"
+     },
+     {
+      "jade": "lec",
+      "tom": "lec"
+     },
+     {
+      "sami": "fin",
+      "jade": "fin",
+      "tom": "fin"
+     },
+     {
+      "jade": "fin",
+      "tom": "fin"
+     }
+    ]
+   },
+   "astuce": "La mise en ligne attend le lecteur, qui attend les pages, qui attendent la maquette. Commence par ce qui se trouve au bout de cette chaîne."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quand un projet est-il vraiment clos ? Coche toutes les bonnes réponses.",
+   "choix": [
+    "Dès que le programme démarre une fois",
+    "Le produit et sa notice sont remis au demandeur",
+    "Le bilan est écrit",
+    "Les fichiers sont sauvegardés avec la liste des sources"
+   ],
+   "bonnes": [
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  }
+ ]
+}

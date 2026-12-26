@@ -47,6 +47,15 @@ const DEMOS_EXTERNES = {
   },
 };
 
+// Planète Projet des 5e : canevas, tableau d'équipe et Gantt, contrôle d'un produit, chantier
+for (const [type, classe] of [["canevas", "Canevas"], ["espace", "EspaceProjet"], ["recette", "Recette"], ["chantier", "Chantier"]]) {
+  DEMOS_EXTERNES[type] = async (d) => {
+    await Promise.all([chargerCss("modules/projet/css/projet5.css"), chargerScript("modules/projet/js/moteur/astro-projet.js")]);
+    const m = await import(`../../projet/js/${type}.js`);
+    return new m[classe](d, { lectureSeule: true });
+  };
+}
+
 export class Demo {
   constructor(hote, demo, { base = "" } = {}) {
     this.hote = hote;

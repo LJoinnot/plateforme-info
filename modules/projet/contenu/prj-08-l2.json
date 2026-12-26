@@ -1,0 +1,84 @@
+{
+ "titre": "Faire un bilan honnête",
+ "sections": [
+  {
+   "titre": "Ce qui a fonctionné",
+   "html": "<p>Le bilan porte sur le <strong>produit</strong> et sur la <strong>manière de travailler</strong>. Un bon point s'appuie sur un fait : « La réunion éclair nous a permis de voir dès la séance 4 que le décor prenait du retard. »</p>"
+  },
+  {
+   "titre": "Ce qui devrait être amélioré",
+   "html": "<p>Pour chaque point à améliorer, donne trois éléments :</p><ol><li>le <strong>fait</strong> : « Le jeu a été livré avec une séance de retard. »</li><li>la <strong>cause</strong> : « Nous avions prévu une séance pour les clés, il en a fallu deux. »</li><li>l'<strong>amélioration</strong> : « La prochaine fois, nous garderons deux séances de marge. »</li></ol><p>On critique le <strong>travail</strong>, jamais les personnes. « Tom est lent » blesse et n'apprend rien ; « les sons ont pris trois séances au lieu d'une » permet de progresser.</p>"
+  },
+  {
+   "titre": "Clôturer pour de bon",
+   "html": "<p>Le projet est clos quand :</p><ul><li>le produit et sa notice sont remis à la personne qui l'a demandé ;</li><li>la fiche de contrôle est remplie ;</li><li>les fichiers sont rangés et sauvegardés, avec la liste des sources ;</li><li>le bilan est écrit ;</li><li>les idées pour une <strong>prochaine version</strong> sont notées.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "canevas",
+  "id": "demo",
+  "titre": "Construire le bilan",
+  "nomProjet": "Panique à la cantine",
+  "rubriques": [
+   {
+    "id": "plus",
+    "nom": "Ce qui a fonctionné",
+    "icone": "👍"
+   },
+   {
+    "id": "moins",
+    "nom": "Ce qui devrait être amélioré",
+    "icone": "🔧"
+   },
+   {
+    "id": "idee",
+    "nom": "Prochaine version",
+    "icone": "💡"
+   }
+  ],
+  "fiches": [
+   {
+    "id": "a",
+    "texte": "Les tests croisés ont trouvé 6 défauts avant la livraison"
+   },
+   {
+    "id": "b",
+    "texte": "Les clés ont demandé 2 séances au lieu d'une"
+   },
+   {
+    "id": "c",
+    "texte": "Ajouter un second niveau"
+   },
+   {
+    "id": "d",
+    "texte": "Tom est lent"
+   }
+  ],
+  "etapes": [
+   {
+    "action": "poser",
+    "fiche": "a",
+    "rubrique": "plus",
+    "texte": "Un fait chiffré : c'est un vrai point fort."
+   },
+   {
+    "action": "poser",
+    "fiche": "b",
+    "rubrique": "moins",
+    "texte": "Un écart mesuré avec le planning : à améliorer."
+   },
+   {
+    "action": "poser",
+    "fiche": "c",
+    "rubrique": "idee",
+    "texte": "Une idée nouvelle va dans la prochaine version."
+   },
+   {
+    "action": "poser",
+    "fiche": "d",
+    "rubrique": "",
+    "texte": "Une attaque contre une personne n'a pas sa place dans un bilan."
+   }
+  ]
+ }
+}

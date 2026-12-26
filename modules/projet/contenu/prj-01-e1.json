@@ -1,0 +1,106 @@
+{
+ "titre": "Dans quelle phase sommes-nous ?",
+ "enonce": "<p>Une équipe crée le site du club de robotique. Remets de l'ordre dans son projet.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Laquelle de ces activités est un projet ?",
+   "choix": [
+    "Refaire l'exercice 4 pour s'entraîner",
+    "Créer un site pour le club de robotique avant le tournoi de mai",
+    "Relever ses messages tous les matins",
+    "Mettre à jour l'antivirus chaque semaine"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Un projet produit quelque chose de nouveau et a une fin."
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque activité dans sa phase.",
+   "categories": [
+    "1. Préparer",
+    "2. Développer",
+    "3. Clôturer"
+   ],
+   "elements": [
+    "Écrire le cahier des charges",
+    "Programmer le formulaire d'inscription",
+    "Présenter le site au club",
+    "Répartir les tâches",
+    "Noter l'état d'avancement",
+    "Discuter de ce qui a fonctionné",
+    "Tester le menu dès qu'il est prêt",
+    "Demander au club ce dont il a besoin"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "points": 4
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets ces étapes dans l'ordre.",
+   "elements": [
+    "Réaliser et tester les pages",
+    "Comprendre le besoin du club",
+    "Faire le bilan",
+    "Établir le planning",
+    "Contrôler le site avec le cahier des charges",
+    "Écrire le cahier des charges"
+   ],
+   "ordre": [
+    1,
+    5,
+    3,
+    0,
+    4,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "À quoi sert le cahier des charges pendant la phase de clôture ?",
+   "choix": [
+    "À choisir les membres de l'équipe",
+    "À rien, il est terminé depuis longtemps",
+    "À vérifier que le produit fait ce qui était prévu",
+    "À noter les absences"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "En plein développement, l'équipe veut ajouter une boutique en ligne qui n'était pas prévue. Que faire ?",
+   "choix": [
+    "La programmer sans rien dire",
+    "Recommencer tout le projet",
+    "Supprimer le planning",
+    "En discuter ensemble, vérifier les délais, puis noter la décision dans le cahier des charges"
+   ],
+   "bonnes": [
+    3
+   ],
+   "points": 1
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "titre": "Poser le cadre",
+ "enonce": "<p>Un produit réussi convient à son public, reste dans ses limites et arrive à temps.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Public cible, limite ou délai ?",
+   "categories": [
+    "Public cible",
+    "Limites",
+    "Délais"
+   ],
+   "elements": [
+    "Les élèves de 1re année",
+    "Pas de version en anglais",
+    "Prêt pour le 27 mars",
+    "Les parents, souvent sur téléphone",
+    "Budget de 0 €",
+    "Huit séances et deux de marge"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+   ],
+   "points": 3
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Associe chaque public au choix qui lui convient.",
+   "gauche": [
+    "Enfants qui apprennent à lire",
+    "Personnes qui voient mal",
+    "Professeurs pressés",
+    "Joueurs débutants"
+   ],
+   "droite": [
+    "Consignes dites à voix haute et grandes images",
+    "Fort contraste et textes agrandissables",
+    "Le résultat utile dès le premier écran",
+    "Un niveau d'essai sans surveillant"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 4
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le projet va du 5 janvier au 27 mars, soit 12 semaines avec une séance par semaine. Il y a une semaine de congé et une semaine d'examens. Combien de séances reste-t-il ?",
+   "attendu": 10,
+   "tolerance": 0,
+   "points": 1,
+   "unite": "séances"
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "L'équipe veut garder 20 % de ces séances comme marge. Combien de séances peut-elle planifier ?",
+   "attendu": 8,
+   "tolerance": 0,
+   "points": 1,
+   "unite": "séances",
+   "astuce": "20 % de 10 séances, c'est 2 séances. Le reste se planifie."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "À la séance 7 sur 10, un membre propose un mode à deux joueurs. Le cahier des charges dit « un seul joueur ». Que réponds-tu ?",
+   "choix": [
+    "D'accord, on supprime les tests pour gagner du temps",
+    "D'accord, sans changer le planning",
+    "C'est hors des limites fixées : on note l'idée pour une prochaine version",
+    "On arrête le projet"
+   ],
+   "bonnes": [
+    2
+   ],
+   "points": 1
+  }
+ ]
+}

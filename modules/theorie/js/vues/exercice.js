@@ -13,7 +13,7 @@ import { blocActivite } from "../activites.js";
 
 // Les moteurs AstroPython et AstroCsharp corrigent les activités « programme », le simulateur AstroReseau les activités « reseau », le moteur de jeu AstroMoteur les activités « scene » :
 // chargés avec le moteur des activités.
-export const chargerMoteur = () => Promise.all([chargerScript("modules/theorie/js/moteur/theorie-engine.js"), chargerScript("modules/programmation/js/moteur/astro-python.js"), chargerScript("modules/programmation/js/moteur/astro-csharp.js"), chargerScript("modules/reseau/js/moteur/astro-reseau.js"), chargerScript("modules/unity/js/moteur/astro-moteur.js")]);
+export const chargerMoteur = () => Promise.all([chargerScript("modules/theorie/js/moteur/theorie-engine.js"), chargerScript("modules/programmation/js/moteur/astro-python.js"), chargerScript("modules/programmation/js/moteur/astro-csharp.js"), chargerScript("modules/reseau/js/moteur/astro-reseau.js"), chargerScript("modules/unity/js/moteur/astro-moteur.js"), chargerScript("modules/projet/js/moteur/astro-projet.js")]);
 
 // Missions chronométrées (rover, drone) : la correction donne le temps de la mission et une médaille ;
 // missions budget (réseau) : le coût du matériel et des câbles
@@ -25,6 +25,8 @@ function texteMedaille(d, t) {
     const suiteB = d.medaille === "or" ? " Le meilleur prix : bravo, ingénieur !" : d.medaille === "argent" ? ` Pour l'or : ${seuils.or} crédits au plus.` : ` Pour l'argent : ${seuils.argent} crédits au plus.`;
     return `${m.icone} Médaille ${m.nom} : réseau construit pour ${d.cout} crédits.${suiteB}`;
   }
+  if (d.seances !== undefined) // chantier de la planète Projet : le projet livré le plus tôt gagne
+    return `${m.icone} Médaille ${m.nom} : projet livré à la séance ${d.seances}.` + (d.medaille === "or" ? " Impossible de faire mieux : bravo, chef de projet !" : d.medaille === "argent" ? ` Pour l'or : ${seuils.or} séances.` : ` Pour l'argent : ${seuils.argent} séances.`);
   const suite = d.medaille === "or" ? " Le meilleur niveau : bravo, pilote !" : d.medaille === "argent" ? ` Pour l'or : moins de ${enSecondes(seuils.or)}.` : ` Pour l'argent : moins de ${enSecondes(seuils.argent)}.`;
   return `${m.icone} Médaille ${m.nom} : mission accomplie en ${enSecondes(d.temps)}.${suite}`;
 }

@@ -202,6 +202,20 @@
    "parent": "csharp"
   },
   {
+   "id": "projet",
+   "titre": "Projet",
+   "icone": "🗂️",
+   "dossier": "projet",
+   "onglets": "Projet 5e",
+   "etat": "masque",
+   "catalogue": "modules/projet/contenu/catalogue.json",
+   "entree": "#/projet",
+   "apercu": "#/projet",
+   "description": "Mener un projet du cahier des charges au bilan, seul ou en équipe.",
+   "annee": "5e",
+   "parent": "csharp"
+  },
+  {
    "id": "reseau",
    "titre": "Réseau",
    "icone": "🌐",
