@@ -3327,6 +3327,8 @@ function ecrireLigneLancement(texte, cls) {
 }
 function demarrerLancement() {
   const u = lireSessionPlateforme();
+  // Planète masquée par le professeur (noyau/js/planetes.js) : retour à la carte stellaire.
+  if (u && u.role !== 'prof' && Array.isArray(u.planetes) && !u.planetes.includes('cmd')) { window.location.replace(ADRESSE_PLATEFORME); return; }
   const err = document.getElementById('auth-error');
   const bouton = document.getElementById('auth-submit');
   if (!u) {
