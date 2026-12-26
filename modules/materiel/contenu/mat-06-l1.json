@@ -1,0 +1,77 @@
+{
+ "titre": "Les cartes d'extension",
+ "sections": [
+  {
+   "titre": "Ajouter une fonction à l'ordinateur",
+   "html": "<p>Une <strong>carte d'extension</strong> est une carte électronique qu'on enfiche dans la carte mère pour <strong>ajouter</strong> une fonction ou <strong>améliorer</strong> celle qui existe déjà.</p><table><tr><th>Carte</th><th>Ce qu'elle apporte</th></tr><tr><td><strong>Carte graphique</strong></td><td>calcule les images : jeux, 3D, montage vidéo</td></tr><tr><td><strong>Carte son</strong></td><td>un son de meilleure qualité, des prises pour micros et instruments</td></tr><tr><td><strong>Carte réseau</strong></td><td>une prise réseau (RJ45) en plus ou plus rapide</td></tr><tr><td><strong>Carte Wi-Fi</strong></td><td>le sans-fil sur une tour qui n'en a pas</td></tr><tr><td><strong>Carte d'acquisition vidéo</strong></td><td>enregistrer l'image d'une console ou d'une caméra</td></tr><tr><td><strong>Carte contrôleur</strong></td><td>des prises USB ou des disques en plus</td></tr></table>"
+  },
+  {
+   "titre": "Intégré ou dédié ?",
+   "html": "<p>Beaucoup de ces fonctions sont déjà <strong>intégrées</strong> à la carte mère (son, réseau) ou au processeur (images). C'est suffisant pour l'école et la bureautique.</p><p>Une carte <strong>dédiée</strong> est une carte séparée, plus puissante, mais plus chère, plus encombrante et plus gourmande en électricité.</p>"
+  },
+  {
+   "titre": "Les emplacements : PCI Express",
+   "html": "<p>Les cartes se branchent dans des <strong>ports d'extension</strong> (en anglais <em>slots</em>), à la norme <strong>PCI Express</strong> (PCIe). Leur longueur change :</p><table><tr><th>Port</th><th>Longueur</th><th>Pour quelle carte ?</th></tr><tr><td><strong>x16</strong></td><td>le plus long</td><td>carte graphique</td></tr><tr><td><strong>x1</strong></td><td>le plus court</td><td>son, réseau, Wi-Fi, USB</td></tr><tr><td><strong>M.2</strong></td><td>petite fente, la carte se couche à plat</td><td>SSD, parfois Wi-Fi</td></tr></table><p class=\"encadre\">Une carte courte fonctionne aussi dans un port plus long. L'inverse n'est pas possible.</p>"
+  },
+  {
+   "titre": "Le pilote",
+   "html": "<p>Après le montage, le système a besoin d'un <strong>pilote</strong> (<em>driver</em>) : le petit programme qui lui apprend à parler à la carte. Il est souvent installé automatiquement ; sinon, on le télécharge sur le site du fabricant.</p>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Les emplacements de la carte mère",
+  "fichier": "medias/emplacements.svg",
+  "etapes": [
+   {
+    "texte": "Vue de dessus d'une carte mère : chaque composant a son emplacement.",
+    "allumer": []
+   },
+   {
+    "texte": "Le support du processeur.",
+    "allumer": [
+     "#m-cpu"
+    ]
+   },
+   {
+    "texte": "Les fentes de la mémoire vive, à côté.",
+    "allumer": [
+     "#m-ram"
+    ]
+   },
+   {
+    "texte": "Le port M.2 : le SSD s'y couche à plat, tenu par une vis.",
+    "allumer": [
+     "#m-m2"
+    ]
+   },
+   {
+    "texte": "Le port PCI Express x16, le plus long : la carte graphique.",
+    "allumer": [
+     "#m-x16"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Le port x1, court : carte son, carte réseau ou carte Wi-Fi.",
+    "allumer": [
+     "#m-x1"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Les prises SATA reçoivent les câbles des disques durs et des SSD de 2,5 pouces.",
+    "allumer": [
+     "#m-sata"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "Et la prise d'alimentation apporte le courant à toute la carte.",
+    "allumer": [
+     "#m-alim"
+    ]
+   }
+  ]
+ }
+}

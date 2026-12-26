@@ -157,14 +157,93 @@
    ]
   },
   {
+   "id": "log-06",
+   "titre": "Logiciels 6 — Chercher sur Internet",
+   "description": "Le navigateur et ses outils, les opérateurs de recherche, et juger si une source est fiable.",
+   "etapes": [
+    {
+     "id": "log-06-l1",
+     "type": "lecon",
+     "titre": "Le navigateur et ses outils"
+    },
+    {
+     "id": "log-06-l2",
+     "type": "lecon",
+     "titre": "Bien chercher : mots-clés et opérateurs"
+    },
+    {
+     "id": "log-06-l3",
+     "type": "lecon",
+     "titre": "Peut-on croire cette page ?"
+    },
+    {
+     "id": "log-06-e1",
+     "type": "entrainement",
+     "titre": "Les outils du navigateur"
+    },
+    {
+     "id": "log-06-e2",
+     "type": "entrainement",
+     "titre": "Mission recherche"
+    },
+    {
+     "id": "log-06-e3",
+     "type": "entrainement",
+     "titre": "Fiable ou pas fiable ?"
+    },
+    {
+     "id": "log-06-f1",
+     "type": "formatif",
+     "titre": "Formatif : l'exposé sur les abeilles"
+    }
+   ]
+  },
+  {
+   "id": "log-07",
+   "titre": "Logiciels 7 — Mes droits et mes comptes",
+   "description": "Vie privée, image, oubli, retrait, propriété, usage ; liberté d'expression ; sessions, comptes et confidentialité.",
+   "etapes": [
+    {
+     "id": "log-07-l1",
+     "type": "lecon",
+     "titre": "Tes droits en ligne… et ceux des autres"
+    },
+    {
+     "id": "log-07-l2",
+     "type": "lecon",
+     "titre": "Comptes, sessions et confidentialité"
+    },
+    {
+     "id": "log-07-e1",
+     "type": "entrainement",
+     "titre": "Quel droit est en jeu ?"
+    },
+    {
+     "id": "log-07-e2",
+     "type": "entrainement",
+     "titre": "Régler un compte"
+    },
+    {
+     "id": "log-07-f1",
+     "type": "formatif",
+     "titre": "Formatif : le compte du club photo"
+    }
+   ]
+  },
+  {
    "id": "log-eval",
    "titre": "Évaluation sommative",
-   "description": "L'évaluation reprend tout le parcours : rôle du système, démarrage, familles de systèmes, fichiers, logiciels et sécurité. Ton professeur l'ouvre quand toute la classe est prête.",
+   "description": "L'évaluation reprend tout le parcours : rôle du système, démarrage, familles de systèmes, fichiers, logiciels et sécurité. Ton professeur l'ouvre quand toute la classe est prête. L'évaluation 2 porte sur les chapitres 6 et 7 : recherche sur Internet, fiabilité, comptes et droits.",
    "etapes": [
     {
      "id": "log-eval-s1",
      "type": "sommatif",
      "titre": "Évaluation sommative : logiciels et systèmes"
+    },
+    {
+     "id": "log-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : recherche, comptes et droits"
     }
    ]
   }

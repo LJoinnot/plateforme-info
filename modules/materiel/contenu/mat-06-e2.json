@@ -1,0 +1,212 @@
+{
+ "titre": "Le bon composant",
+ "enonce": "<p>Compare avant d'acheter : connectique, technologie, encombrement.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Chaque information concerne quel critère ?",
+   "categories": [
+    "Connectique",
+    "Technologie",
+    "Encombrement"
+   ],
+   "elements": [
+    "Se branche en SATA",
+    "Port M.2 nécessaire",
+    "Plateaux magnétiques qui tournent",
+    "Puces de mémoire",
+    "Longueur : 31 cm",
+    "Format 2,5 pouces"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "La carte mère de Noa accepte la DDR4. Une barrette DDR5 est en promotion. Peut-on l'utiliser ?",
+   "choix": [
+    "Oui, elle sera juste plus rapide",
+    "Non, l'encoche et la génération sont différentes",
+    "Oui, avec un pilote"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Le SSD SATA lit 500 Mo par seconde. Combien de secondes pour lire un jeu de 20 Go (20 000 Mo) ?",
+   "attendu": 40,
+   "tolerance": 0,
+   "unite": "secondes",
+   "points": 1,
+   "astuce": "Temps = taille ÷ vitesse."
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "Un SSD NVMe lit 4 000 Mo par seconde. Combien de secondes pour le même jeu ?",
+   "attendu": 5,
+   "tolerance": 0,
+   "unite": "secondes",
+   "points": 1
+  },
+  {
+   "id": "k1",
+   "type": "configurateur",
+   "consigne": "Améliore la vieille tour de Sam pour 150 € au plus. Sa carte mère a un port M.2 libre et de la DDR4. Il veut un démarrage le plus rapide possible, 16 Go de mémoire et le Wi-Fi.",
+   "colonnes": [
+    {
+     "attr": "prise",
+     "libelle": "Connectique"
+    },
+    {
+     "attr": "vitesse",
+     "libelle": "Vitesse",
+     "unite": "Mo/s"
+    },
+    {
+     "attr": "go",
+     "libelle": "Capacité",
+     "unite": "Go"
+    }
+   ],
+   "categories": [
+    {
+     "id": "stockage",
+     "nom": "Stockage",
+     "options": [
+      {
+       "id": "hdd",
+       "nom": "Disque dur",
+       "prise": "SATA",
+       "vitesse": 150,
+       "go": 2000,
+       "prix": 55
+      },
+      {
+       "id": "sata",
+       "nom": "SSD 2,5 pouces",
+       "prise": "SATA",
+       "vitesse": 550,
+       "go": 500,
+       "prix": 45
+      },
+      {
+       "id": "nvme",
+       "nom": "SSD NVMe",
+       "prise": "M.2",
+       "vitesse": 3500,
+       "go": 500,
+       "prix": 55
+      }
+     ]
+    },
+    {
+     "id": "ram",
+     "nom": "Mémoire vive",
+     "options": [
+      {
+       "id": "d48",
+       "nom": "DIMM DDR4",
+       "prise": "DDR4",
+       "go": 8,
+       "prix": 25
+      },
+      {
+       "id": "d416",
+       "nom": "DIMM DDR4",
+       "prise": "DDR4",
+       "go": 16,
+       "prix": 45
+      },
+      {
+       "id": "d516",
+       "nom": "DIMM DDR5",
+       "prise": "DDR5",
+       "go": 16,
+       "prix": 40
+      },
+      {
+       "id": "so16",
+       "nom": "SO-DIMM DDR4 (portable)",
+       "prise": "DDR4 courte",
+       "go": 16,
+       "prix": 40
+      }
+     ]
+    },
+    {
+     "id": "carte",
+     "nom": "Carte d'extension",
+     "options": [
+      {
+       "id": "son",
+       "nom": "Carte son",
+       "prise": "PCI Express x1",
+       "prix": 30
+      },
+      {
+       "id": "wifi",
+       "nom": "Carte Wi-Fi",
+       "prise": "PCI Express x1",
+       "prix": 30
+      },
+      {
+       "id": "gpu",
+       "nom": "Carte graphique",
+       "prise": "PCI Express x16",
+       "prix": 220
+      }
+     ]
+    }
+   ],
+   "verifs": [
+    {
+     "type": "parmi",
+     "message": "Ce n'est pas le stockage le plus rapide.",
+     "categorie": "stockage",
+     "options": [
+      "nvme"
+     ]
+    },
+    {
+     "type": "parmi",
+     "message": "Cette mémoire ne convient pas : regarde la génération, le format et la capacité.",
+     "categorie": "ram",
+     "options": [
+      "d416"
+     ]
+    },
+    {
+     "type": "parmi",
+     "message": "Cette carte n'apporte pas le Wi-Fi.",
+     "categorie": "carte",
+     "options": [
+      "wifi"
+     ]
+    },
+    {
+     "type": "max",
+     "message": "Le budget de 150 € est dépassé.",
+     "attr": "prix",
+     "valeur": 150
+    }
+   ],
+   "points": 3,
+   "astuce": "Le port M.2 est libre, la carte mère est en DDR4 et c'est une tour, pas un portable."
+  }
+ ]
+}

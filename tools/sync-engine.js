@@ -14,7 +14,7 @@ console.log("Engine.gs mis à jour.");
 
 const dir = path.join(__dirname, "..", "apps-script");
 // Sous-dossier de chaque fichier serveur : noyau/ (commun à tous les modules) ou tableur/ (module Tableur)
-const SOUS_DOSSIER = { "TheorieEngine.gs": "theorie", "TheorieEntrainements.gs": "theorie", "CartesTheorie.gs": "theorie", "CartesClavierTexte.gs": "theorie", "CartesPresentations.gs": "theorie", "AstroPython.gs": "theorie", "CartesGalaxie4.gs": "theorie", "AstroCsharp.gs": "theorie", "CartesCsharp.gs": "theorie", "AstroReseau.gs": "theorie", "CartesReseau.gs": "theorie", "CartesPoo.gs": "theorie", "AstroMoteur.gs": "theorie", "CartesUnity.gs": "theorie", "Theorie.gs": "theorie", "WebEngine.gs": "html-css", "WebEntrainements.gs": "html-css", "Web.gs": "html-css", "Engine.gs": "tableur", "Exercices.exemple.gs": "tableur", "Exercices.gs": "tableur", "Entrainements.gs": "tableur", "Cartes.gs": "noyau", "Crypto.gs": "noyau", "Code.gs": "noyau", "Boosters.gs": "noyau", "Remediation.gs": "noyau", "Cmd.gs": "cmd", "Academie.gs": "noyau", "Equipage.gs": "noyau", "Parchemin.gs": "noyau" };
+const SOUS_DOSSIER = { "TheorieEngine.gs": "theorie", "TheorieEntrainements.gs": "theorie", "CartesTheorie.gs": "theorie", "CartesClavierTexte.gs": "theorie", "CartesPresentations.gs": "theorie", "AstroPython.gs": "theorie", "CartesGalaxie4.gs": "theorie", "AstroCsharp.gs": "theorie", "CartesCsharp.gs": "theorie", "AstroReseau.gs": "theorie", "CartesReseau.gs": "theorie", "CartesComplements3.gs": "theorie", "CartesPoo.gs": "theorie", "AstroMoteur.gs": "theorie", "CartesUnity.gs": "theorie", "Theorie.gs": "theorie", "WebEngine.gs": "html-css", "WebEntrainements.gs": "html-css", "Web.gs": "html-css", "Engine.gs": "tableur", "Exercices.exemple.gs": "tableur", "Exercices.gs": "tableur", "Entrainements.gs": "tableur", "Cartes.gs": "noyau", "Crypto.gs": "noyau", "Code.gs": "noyau", "Boosters.gs": "noyau", "Remediation.gs": "noyau", "Cmd.gs": "cmd", "Academie.gs": "noyau", "Equipage.gs": "noyau", "Parchemin.gs": "noyau" };
 
 // Entraînements (publics, sans enjeu) recopiés pour que le serveur les recorrige avant de donner un booster
 const catalogue = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", "tableur", "contenu", "catalogue.json"), "utf8"));
@@ -37,7 +37,7 @@ const catWeb = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", 
 const entrWeb = {};
 catWeb.modules.forEach((m) => m.etapes.filter((e) => e.type === "entrainement").forEach((e) => {
   const ex = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", "html-css", "contenu", e.id + ".json"), "utf8"));
-  entrWeb[e.id] = { titre: ex.titre, module: m.id, taches: ex.taches.map(({ astuce, consigne, ...t }) => t) };
+  entrWeb[e.id] = { titre: ex.titre, module: m.id, ...(ex.moteur ? { moteur: ex.moteur } : {}), taches: ex.taches.map(({ astuce, consigne, ...t }) => t) };
 }));
 fs.writeFileSync(path.join(dir, "html-css", "WebEntrainements.gs"),
   "// WebEntrainements.gs — COPIE AUTOMATIQUE des entraînements HTML/CSS publics (modules/html-css/contenu). Ne pas modifier : lancer node tools/sync-engine.js\n" +
@@ -79,7 +79,7 @@ fs.writeFileSync(path.join(dir, "theorie", "TheorieEntrainements.gs"),
 console.log("TheorieEngine.gs et TheorieEntrainements.gs mis à jour (" + Object.keys(entrTheorie).length + " entraînements Matériel / Logiciels / Clavier / Texte / Présentations / galaxies des 4e, 5e et 6e).");
 
 // Fichier unique à coller dans Apps Script (installation simplifiée) : moteur + exercices d'exemple + serveur
-const morceaux = ["Engine.gs", "Exercices.exemple.gs", "Entrainements.gs", "Cartes.gs", "Crypto.gs", "Code.gs", "Boosters.gs", "Remediation.gs", "Cmd.gs", "Academie.gs", "Equipage.gs", "Parchemin.gs", "WebEngine.gs", "WebEntrainements.gs", "Web.gs", "TheorieEngine.gs", "AstroPython.gs", "AstroCsharp.gs", "AstroReseau.gs", "AstroMoteur.gs", "TheorieEntrainements.gs", "CartesTheorie.gs", "CartesClavierTexte.gs", "CartesPresentations.gs", "CartesGalaxie4.gs", "CartesCsharp.gs", "CartesReseau.gs", "CartesPoo.gs", "CartesUnity.gs", "Theorie.gs"].map((f) => `// ===== ${f} =====\n` + fs.readFileSync(path.join(dir, SOUS_DOSSIER[f], f), "utf8"));
+const morceaux = ["Engine.gs", "Exercices.exemple.gs", "Entrainements.gs", "Cartes.gs", "Crypto.gs", "Code.gs", "Boosters.gs", "Remediation.gs", "Cmd.gs", "Academie.gs", "Equipage.gs", "Parchemin.gs", "WebEngine.gs", "WebEntrainements.gs", "Web.gs", "TheorieEngine.gs", "AstroPython.gs", "AstroCsharp.gs", "AstroReseau.gs", "AstroMoteur.gs", "TheorieEntrainements.gs", "CartesTheorie.gs", "CartesClavierTexte.gs", "CartesPresentations.gs", "CartesGalaxie4.gs", "CartesCsharp.gs", "CartesReseau.gs", "CartesPoo.gs", "CartesUnity.gs", "CartesComplements3.gs", "Theorie.gs"].map((f) => `// ===== ${f} =====\n` + fs.readFileSync(path.join(dir, SOUS_DOSSIER[f], f), "utf8"));
 fs.writeFileSync(path.join(dir, "Plateforme-tout-en-un.gs"),
   "// Plateforme-tout-en-un.gs — À COLLER TEL QUEL dans Apps Script (fichier Code.gs). Généré par tools/sync-engine.js.\n" +
   "// Les vraies épreuves et leurs corrigés vivent dans les onglets cachés « … - Corrigés » du classeur (Tableur, Web, Matériel, Logiciels, Clavier, Texte, Diapo, Blocs, Python éditeur, Python, Sécurité, C#, Réseau) (jamais ici) :\n" +

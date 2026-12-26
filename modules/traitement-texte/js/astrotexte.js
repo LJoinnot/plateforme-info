@@ -126,7 +126,7 @@ export class AstroTexte {
     this.menuSurlignage = this.nuancier("Surlignage", SURLIGNAGES, (h) => this.surligner(h), "Aucune couleur", () => this.surligner(null));
     const accueil = el("div", { className: "at-panneau", dataset: { onglet: "accueil" } },
       groupe("Presse-papiers",
-        b([el("span", { className: "at-ico-grand" }, "📋"), el("span", {}, "Coller")], "Coller (Ctrl+V)", () => this.message("Pour coller, utilise Ctrl+V (le texte est collé sans sa mise en forme)."), { className: "at-grand" }),
+        b([el("span", { className: "at-ico-grand" }, "📋"), el("span", {}, "Coller")], "Coller (Ctrl+V)", () => this.message("Pour coller, utilise Ctrl+V (le texte est collé sans sa mise en forme ; un tableau reste un tableau)."), { className: "at-grand" }),
         el("div", { className: "at-pile" },
           b("✂ Couper", "Couper (Ctrl+X)", () => { this.restaurerSelection(); document.execCommand("cut"); }),
           b("⧉ Copier", "Copier (Ctrl+C)", () => { this.restaurerSelection(); document.execCommand("copy"); }),
@@ -336,7 +336,9 @@ export class AstroTexte {
     c.addEventListener("paste", (e) => {
       e.preventDefault();
       if (this.verrou) return;
-      const t = (e.clipboardData || window.clipboardData).getData("text/plain");
+      const donnees = e.clipboardData || window.clipboardData;
+      const t = donnees.getData("text/plain");
+      if (this.collerTableau(donnees.getData("text/html"))) { this.collages = (this.collages || 0) + 1; return; }
       this.memoriser();
       document.execCommand("insertText", false, t);
       this.collages = (this.collages || 0) + 1;
@@ -553,6 +555,17 @@ export class AstroTexte {
     this.normaliser(); this.changement(true);
   }
   sautDePage() { this.insererBloc('<div class="at-saut" contenteditable="false">Saut de page</div>'); }
+  /** Un tableau copié ailleurs (tableur, page web) reste un tableau : on en garde le texte, cellule par cellule. */
+  collerTableau(html) {
+    const source = html && /<table/i.test(html) ? new DOMParser().parseFromString(html, "text/html").querySelector("table") : null;
+    if (!source) return false;
+    const lignes = [...source.rows].slice(0, 40).map((r) => [...r.cells].slice(0, 12).map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+    const n = Math.max(0, ...lignes.map((l) => l.length));
+    if (!n || this.plage && this.plage.startContainer.parentElement && this.plage.startContainer.parentElement.closest("td, th")) return false; // déjà dans un tableau : texte simple
+    const propre = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;") || "<br>";
+    this.insererBloc(`<table class="at-tableau"><tbody>${lignes.map((l) => "<tr>" + Array.from({ length: n }, (_, i) => `<td>${propre(l[i] || "")}</td>`).join("") + "</tr>").join("")}</tbody></table>`);
+    return true;
+  }
   insererTableau(l, c) {
     const ligne = () => `<tr>${"<td><br></td>".repeat(c)}</tr>`;
     this.insererBloc(`<table class="at-tableau"><tbody>${Array.from({ length: l }, ligne).join("")}</tbody></table>`);

@@ -1,0 +1,62 @@
+/* numerique.css — Octet à interrupteurs, mélangeur de couleurs, moteur de recherche et réglages simulés (activites-numerique.js).
+   Même règle que partout : aucun texte ne déborde. */
+
+/* Octet */
+.octet-rangee { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 4rem)); gap: clamp(.2rem, 1vw, .6rem); }
+.bit-colonne { display: grid; gap: .3rem; justify-items: center; min-width: 0; }
+.bit-poids { font-family: var(--police-code); font-size: clamp(.75rem, 2.6vw, 1rem); color: var(--texte-doux); }
+.bit { width: 100%; aspect-ratio: 3 / 4; border: 2px solid var(--bordure); border-radius: 10px; background: #0b1324; color: #94a3b8; font: 700 clamp(1.1rem, 4vw, 1.7rem) var(--police-code); cursor: pointer; padding: 0; transition: background .15s, color .15s; }
+.bit.allume { background: #facc15; border-color: #fde68a; color: #1c1917; }
+.bit:focus-visible, .bascule:focus-visible { outline: 3px solid var(--lien); outline-offset: 2px; }
+.octet-somme { margin: .8rem 0 0; font: 700 1.05rem var(--police-code); }
+
+/* Couleurs */
+.couleur-scene { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: .9rem; }
+.couleur-scene figure { margin: 0; flex: 1 1 9rem; min-width: 0; max-width: 15rem; }
+.couleur-scene figcaption { margin-top: .3rem; font-size: .9rem; color: var(--texte-doux); }
+.couleur-ecran { height: 6.5rem; border-radius: 10px; border: 1px solid var(--bordure); }
+.couleur-code { font-weight: 700; color: var(--texte); }
+.couleur-spots { position: relative; flex: none; width: 9rem; height: 8.5rem; background: #000; border-radius: 10px; isolation: isolate; }
+.spot { position: absolute; width: 5rem; height: 5rem; border-radius: 50%; mix-blend-mode: screen; }
+.spot-r { left: 2rem; top: .4rem; }
+.spot-v { left: .7rem; top: 2.8rem; }
+.spot-b { left: 3.3rem; top: 2.8rem; }
+.couleur-lampes { display: grid; gap: .5rem; }
+.couleur-lampe { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 5rem 2.6rem; gap: .6rem; align-items: center; }
+.couleur-lampe input[type="range"] { width: 100%; min-width: 0; color-scheme: dark; }
+.lampe-r input { accent-color: #ef4444; }
+.lampe-v input { accent-color: #22c55e; }
+.lampe-b input { accent-color: #3b82f6; }
+.couleur-nom { font-weight: 600; }
+.couleur-nombre { padding: .3rem .4rem; }
+@media (max-width: 480px) { .couleur-lampe { grid-template-columns: 3.2rem minmax(0, 1fr) 4.4rem; } .couleur-hexa { display: none; } }
+
+/* Fenêtres simulées */
+.activite-recherche, .activite-reglages { border: 1px solid var(--bordure); border-radius: 10px; overflow: hidden; }
+.sim-barre { padding: .5rem .8rem; background: var(--lecon-fond); color: var(--lecon); }
+.recherche-corps, .reglages-corps { padding: .8rem; display: grid; gap: .7rem; }
+.recherche-corps > *, .reglages-corps > * { min-width: 0; }
+.recherche-ligne { display: flex; flex-wrap: wrap; gap: .5rem; }
+.recherche-champ { flex: 1 1 14rem; width: auto; min-width: 0; }
+.recherche-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem; margin-top: .5rem; }
+.recherche-options label { display: grid; gap: .2rem; min-width: 0; font-size: .9rem; }
+.recherche-total { margin: 0; color: var(--texte-doux); }
+.recherche-resultats { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; max-height: 24rem; overflow-y: auto; }
+.recherche-resultats li { display: grid; gap: .1rem; padding: .5rem .6rem; border-left: 3px solid var(--lecon); min-width: 0; overflow-wrap: anywhere; }
+.recherche-adresse { font-size: .82rem; color: var(--succes); }
+.recherche-titre { color: var(--lien); }
+.recherche-texte { font-size: .93rem; }
+.recherche-meta { color: var(--texte-doux); }
+
+/* Réglages */
+.reglages-groupe { border: 1px solid var(--bordure); border-radius: 10px; margin: 0; padding: .3rem .8rem .6rem; min-width: 0; }
+.reglages-groupe legend { font-weight: 700; padding: 0 .3rem; }
+.reglages-ligne { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px dashed var(--bordure); }
+.reglages-ligne:last-child { border-bottom: 0; }
+.reglages-nom { flex: 1 1 14rem; min-width: 0; display: grid; }
+.reglages-nom small { color: var(--texte-doux); }
+.activite .reglages-ligne select.champ { flex: 0 1 15rem; width: auto; }
+.bascule { display: inline-flex; align-items: center; gap: .5rem; min-width: 8.5rem; padding: .3rem .6rem .3rem .3rem; border-radius: 999px; border: 1px solid var(--bordure); background: transparent; color: var(--texte); font: inherit; cursor: pointer; }
+.bascule-rond { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--texte-doux); }
+.bascule.active { background: var(--succes-fond); border-color: var(--succes); }
+.bascule.active .bascule-rond { background: var(--succes); }

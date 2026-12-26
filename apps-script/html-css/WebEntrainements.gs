@@ -617,5 +617,657 @@ var WEB_ENTRAINEMENTS = {
     "type": "valide"
    }
   ]
+ },
+ "web-08-e1": {
+  "titre": "L'octet à interrupteurs",
+  "module": "web-08",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "b1",
+    "type": "octet",
+    "attendu": 5,
+    "nbits": 8,
+    "poids": true,
+    "somme": true,
+    "points": 1
+   },
+   {
+    "id": "b2",
+    "type": "octet",
+    "attendu": 20,
+    "nbits": 8,
+    "poids": true,
+    "somme": true,
+    "points": 1
+   },
+   {
+    "id": "b3",
+    "type": "octet",
+    "attendu": 100,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 2
+   },
+   {
+    "id": "b4",
+    "type": "octet",
+    "attendu": 255,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 1
+   },
+   {
+    "id": "b5",
+    "type": "octet",
+    "attendu": 130,
+    "nbits": 8,
+    "poids": false,
+    "somme": false,
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 10,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 65,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n3",
+    "type": "nombre",
+    "attendu": 256,
+    "tolerance": 0,
+    "points": 1
+   }
+  ]
+ },
+ "web-08-e2": {
+  "titre": "Binaire et hexadécimal",
+  "module": "web-08",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "A",
+     "C",
+     "E",
+     "F"
+    ],
+    "droite": [
+     "10",
+     "12",
+     "14",
+     "15"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 1
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "3",
+     "8",
+     "A",
+     "F"
+    ],
+    "droite": [
+     "0011",
+     "1000",
+     "1010",
+     "1111"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 28,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 255,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "20",
+     "0x20",
+     "#20"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "acceptes": [
+     "F0",
+     "0xF0",
+     "#F0"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "texte",
+    "acceptes": [
+     "1001"
+    ],
+    "points": 1
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "10 en hexadécimal",
+     "FF en hexadécimal",
+     "111 en binaire",
+     "11111 en binaire",
+     "10 en décimal"
+    ],
+    "ordre": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "web-09-e1": {
+  "titre": "Le mélangeur de lumière",
+  "module": "web-09",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "couleur",
+    "attendu": [
+     255,
+     255,
+     0
+    ],
+    "tolerance": 5,
+    "hexa": true,
+    "points": 1
+   },
+   {
+    "id": "c2",
+    "type": "couleur",
+    "attendu": [
+     0,
+     255,
+     255
+    ],
+    "tolerance": 5,
+    "hexa": true,
+    "points": 1
+   },
+   {
+    "id": "c3",
+    "type": "couleur",
+    "attendu": [
+     255,
+     128,
+     0
+    ],
+    "tolerance": 30,
+    "cible": "#ff8000",
+    "hexa": false,
+    "points": 2
+   },
+   {
+    "id": "c4",
+    "type": "couleur",
+    "attendu": [
+     51,
+     102,
+     204
+    ],
+    "tolerance": 0,
+    "hexa": true,
+    "points": 2
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "#FF0080",
+     "FF0080"
+    ],
+    "points": 2
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "#FFFFFF",
+     "#000000",
+     "#00FF00",
+     "#777777",
+     "#FF00FF"
+    ],
+    "droite": [
+     "Blanc",
+     "Noir",
+     "Vert",
+     "Gris",
+     "Magenta"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "points": 2
+   }
+  ]
+ },
+ "web-09-e2": {
+  "titre": "La palette du club",
+  "module": "web-09",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "style",
+    "libelle": "la page <body>",
+    "selecteur": "body",
+    "propriete": "background-color",
+    "valeur": "#101040",
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "style",
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "propriete": "color",
+    "valeur": "#ffcc00",
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "style",
+    "libelle": "les paragraphes",
+    "selecteur": "p:not(.alerte)",
+    "propriete": "color",
+    "valeur": "#ffffff",
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "style",
+    "libelle": "l'alerte",
+    "selecteur": ".alerte",
+    "propriete": "color",
+    "valeur": "#ff8080",
+    "points": 1
+   }
+  ]
+ },
+ "web-09-e3": {
+  "titre": "Quelle image pour quel usage ?",
+  "module": "web-09",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Le nombre de pixels, largeur × hauteur",
+     "Le nombre de pixels par pouce",
+     "La façon d'enregistrer l'image : .jpg, .png, .svg…",
+     "Les nombres qui représentent chaque pixel"
+    ],
+    "droite": [
+     "Définition",
+     "Résolution",
+     "Format",
+     "Codage"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 480000,
+    "tolerance": 0,
+    "unite": "pixels",
+    "points": 1
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 1440000,
+    "tolerance": 0,
+    "unite": "octets",
+    "points": 1
+   },
+   {
+    "id": "n3",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "pouces",
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "JPEG",
+     "PNG",
+     "SVG",
+     "GIF"
+    ],
+    "elements": [
+     "Photo des vacances",
+     "Capture d'écran bien nette",
+     "Détourage d'un personnage sur fond transparent, avec 16 millions de couleurs",
+     "Logo affiché en petit et sur une bâche géante",
+     "Petite animation en boucle"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     2,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Elle gagne des détails",
+     "Elle devient floue ou pixelisée",
+     "Son format change"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e1": {
+  "titre": "Le détective des caractères",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "ASCII",
+     "ISO 8859-1",
+     "ISO 8859-15",
+     "UTF-8"
+    ],
+    "droite": [
+     "128 caractères, sans accent",
+     "1 octet, avec é et ç, mais sans €",
+     "1 octet, avec € et œ",
+     "1 à 4 octets, toutes les écritures"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "b1",
+    "type": "octet",
+    "attendu": 65,
+    "nbits": 8,
+    "poids": true,
+    "somme": false,
+    "points": 1
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 68,
+    "tolerance": 0,
+    "points": 1
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Le clavier est en anglais",
+     "Un fichier UTF-8 est lu comme de l'ISO 8859-1",
+     "La police de caractères manque"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "ASCII suffit",
+     "ASCII ne suffit pas"
+    ],
+    "elements": [
+     "Bonjour",
+     "robot-42",
+     "élève",
+     "ça va",
+     "12 €"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "n2",
+    "type": "nombre",
+    "attendu": 5,
+    "tolerance": 0,
+    "unite": "octets",
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e2": {
+  "titre": "Réparer les accents",
+  "module": "web-10",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "attribut",
+    "libelle": "la balise <meta charset>",
+    "selecteur": "head > meta[charset]",
+    "nom": "charset",
+    "motif": "^utf-8$",
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "contient": "Bibliothèque de l'école",
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "texte",
+    "libelle": "le paragraphe",
+    "selecteur": "p",
+    "contient": "à tous les élèves, de 8 h à 16 h",
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "texte",
+    "libelle": "le lien",
+    "selecteur": "a",
+    "contient": "réseau des bibliothèques",
+    "points": 1
+   },
+   {
+    "id": "t5",
+    "type": "attribut",
+    "libelle": "le lien",
+    "selecteur": "a",
+    "nom": "href",
+    "motif": "^https://www\\.bibliotheque\\.exemple/?$",
+    "points": 1
+   }
+  ]
+ },
+ "web-10-e3": {
+  "titre": "Relatif ou absolu ?",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Lien relatif",
+     "Lien absolu",
+     "Ne marchera pas en ligne"
+    ],
+    "elements": [
+     "pages/agenda.html",
+     "../index.html",
+     "https://www.musee.exemple",
+     "https://meteo.exemple/demain.html",
+     "C:/Documents/logo.svg"
+    ],
+    "solution": [
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "../images/logo.svg"
+    ],
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "texte",
+    "acceptes": [
+     "membres.html",
+     "./membres.html"
+    ],
+    "points": 1
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Ils sont plus colorés",
+     "Ils continuent de marcher si on déplace tout le site",
+     "Ils sont obligatoires en HTML"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "Une recette expliquée étape par étape",
+     "Le site de l'école, avec un menu",
+     "Une encyclopédie des animaux aux articles liés entre eux"
+    ],
+    "droite": [
+     "Linéaire",
+     "Hiérarchique",
+     "En réseau"
+    ],
+    "paires": [
+     0,
+     1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Créer les dossiers et les fichiers",
+     "Tester tous les liens",
+     "Dessiner l'arbre du site",
+     "Lister les pages nécessaires",
+     "Écrire le menu et les liens"
+    ],
+    "ordre": [
+     3,
+     2,
+     0,
+     4,
+     1
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
  }
 };

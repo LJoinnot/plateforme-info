@@ -1,0 +1,100 @@
+{
+ "titre": "Formatif : l'atelier de mise à niveau",
+ "enonce": "<p>Tu travailles à l'atelier informatique : trois clients attendent tes conseils.</p>",
+ "type": "formatif",
+ "taches": [
+  {
+   "id": "e1",
+   "type": "etiqueter",
+   "consigne": "Montre au premier client où iront ses nouvelles pièces.",
+   "schema": "medias/emplacements.svg",
+   "zones": [
+    {
+     "id": "x16",
+     "x": 36.9,
+     "y": 62.9
+    },
+    {
+     "id": "m2",
+     "x": 35.6,
+     "y": 49.1
+    },
+    {
+     "id": "ram",
+     "x": 45.6,
+     "y": 26.7
+    },
+    {
+     "id": "x1",
+     "x": 20,
+     "y": 76.2
+    }
+   ],
+   "etiquettes": [
+    "Carte graphique",
+    "SSD NVMe",
+    "Barrettes DIMM",
+    "Carte son",
+    "Processeur",
+    "Câble de disque dur"
+   ],
+   "points": 2
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range les caractéristiques du stockage du deuxième client.",
+   "categories": [
+    "Disque dur",
+    "SSD NVMe"
+   ],
+   "elements": [
+    "Plateaux qui tournent",
+    "Le moins cher pour 4 To",
+    "Se branche par un câble SATA",
+    "Se couche dans un port M.2",
+    "Plus de 3 000 Mo/s",
+    "Aucun bruit"
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quel est le problème ?",
+   "gauche": [
+    "La carte graphique fait 33 cm, le boîtier en accepte 28",
+    "La barrette est en DDR5, la carte mère en DDR4",
+    "Le SSD est au format M.2, la carte mère n'a que des prises SATA",
+    "La carte est montée, mais le système ne la reconnaît pas"
+   ],
+   "droite": [
+    "Encombrement",
+    "Génération de mémoire",
+    "Connectique",
+    "Pilote manquant"
+   ],
+   "points": 3
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Un disque dur lit 150 Mo par seconde. Combien de secondes pour lire un film de 3 Go (3 000 Mo) ?",
+   "unite": "secondes",
+   "points": 1
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quand une carte graphique dédiée est-elle vraiment utile ?",
+   "choix": [
+    "Pour écrire des textes",
+    "Pour les jeux 3D et le montage vidéo",
+    "Pour avoir Internet",
+    "Pour garder plus de fichiers"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

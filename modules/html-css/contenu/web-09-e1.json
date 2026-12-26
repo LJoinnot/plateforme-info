@@ -1,0 +1,103 @@
+{
+ "titre": "Le mélangeur de lumière",
+ "enonce": "<p>Règle les trois lampes, puis traduis les couleurs en hexadécimal.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "couleur",
+   "consigne": "Fais du jaune vif : deux lampes à fond, une éteinte.",
+   "attendu": [
+    255,
+    255,
+    0
+   ],
+   "tolerance": 5,
+   "hexa": true,
+   "points": 1,
+   "astuce": "Rouge + vert, en lumière."
+  },
+  {
+   "id": "c2",
+   "type": "couleur",
+   "consigne": "Fais du cyan vif.",
+   "attendu": [
+    0,
+    255,
+    255
+   ],
+   "tolerance": 5,
+   "hexa": true,
+   "points": 1,
+   "astuce": "La couleur opposée au rouge : vert + bleu."
+  },
+  {
+   "id": "c3",
+   "type": "couleur",
+   "consigne": "Imite cette couleur, à l'œil.",
+   "attendu": [
+    255,
+    128,
+    0
+   ],
+   "tolerance": 30,
+   "cible": "#ff8000",
+   "hexa": false,
+   "points": 2,
+   "astuce": "Du rouge à fond, à moitié du vert, pas de bleu."
+  },
+  {
+   "id": "c4",
+   "type": "couleur",
+   "consigne": "Affiche la couleur #3366CC.",
+   "attendu": [
+    51,
+    102,
+    204
+   ],
+   "tolerance": 0,
+   "hexa": true,
+   "points": 2,
+   "astuce": "33 = 3 × 16 + 3 = 51. Fais pareil pour 66 et CC."
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Écris en hexadécimal la couleur rgb(255, 0, 128).",
+   "acceptes": [
+    "#FF0080",
+    "FF0080"
+   ],
+   "points": 2,
+   "astuce": "255 = FF, 0 = 00, 128 = 8 × 16 + 0."
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Relie chaque code à sa couleur.",
+   "gauche": [
+    "#FFFFFF",
+    "#000000",
+    "#00FF00",
+    "#777777",
+    "#FF00FF"
+   ],
+   "droite": [
+    "Blanc",
+    "Noir",
+    "Vert",
+    "Gris",
+    "Magenta"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "points": 2
+  }
+ ],
+ "moteur": "theorie"
+}

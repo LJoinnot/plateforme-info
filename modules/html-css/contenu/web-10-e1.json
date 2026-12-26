@@ -1,0 +1,99 @@
+{
+ "titre": "Le détective des caractères",
+ "enonce": "<p>Des fichiers bizarres arrivent au bureau. Retrouve ce qui s'est passé.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Relie chaque code à sa description.",
+   "gauche": [
+    "ASCII",
+    "ISO 8859-1",
+    "ISO 8859-15",
+    "UTF-8"
+   ],
+   "droite": [
+    "128 caractères, sans accent",
+    "1 octet, avec é et ç, mais sans €",
+    "1 octet, avec € et œ",
+    "1 à 4 octets, toutes les écritures"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "b1",
+   "type": "octet",
+   "consigne": "La lettre A porte le numéro 65. Écris-le en binaire.",
+   "attendu": 65,
+   "nbits": 8,
+   "poids": true,
+   "somme": false,
+   "points": 1,
+   "astuce": "64 + 1."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "En ASCII, A vaut 65. Quel est le numéro de D ?",
+   "attendu": 68,
+   "tolerance": 0,
+   "points": 1
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Une page affiche « CrÃ©ation ». Quelle est la cause ?",
+   "choix": [
+    "Le clavier est en anglais",
+    "Un fichier UTF-8 est lu comme de l'ISO 8859-1",
+    "La police de caractères manque"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Le code ASCII suffit-il pour écrire ce mot ?",
+   "categories": [
+    "ASCII suffit",
+    "ASCII ne suffit pas"
+   ],
+   "elements": [
+    "Bonjour",
+    "robot-42",
+    "élève",
+    "ça va",
+    "12 €"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "n2",
+   "type": "nombre",
+   "consigne": "En UTF-8, é prend 2 octets et les autres lettres 1. Combien d'octets pour « été » ?",
+   "attendu": 5,
+   "tolerance": 0,
+   "unite": "octets",
+   "points": 1,
+   "astuce": "2 + 1 + 2."
+  }
+ ],
+ "moteur": "theorie"
+}

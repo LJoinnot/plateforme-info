@@ -1,0 +1,118 @@
+{
+ "titre": "Avant d'ouvrir la tour",
+ "sections": [
+  {
+   "titre": "Couper le courant",
+   "html": "<ol><li>Enregistre ton travail et <strong>éteins</strong> l'ordinateur par le menu.</li><li>Mets l'interrupteur de l'alimentation sur <strong>0</strong> et <strong>débranche</strong> le câble secteur.</li><li>Débranche les autres câbles (écran, réseau, USB).</li><li>Appuie quelques secondes sur le <strong>bouton de démarrage</strong> : le courant resté dans les composants se vide.</li></ol><p class=\"encadre\">⚠️ On n'ouvre <strong>jamais</strong> le bloc d'alimentation : il peut garder une charge dangereuse, même débranché.</p>"
+  },
+  {
+   "titre": "L'électricité statique",
+   "html": "<p>En marchant, ton corps se charge d'<strong>électricité statique</strong>. La petite décharge que tu sens parfois sur une poignée de porte peut <strong>détruire un composant</strong>, sans même que tu la sentes.</p><ul><li>Touche une <strong>partie métallique</strong> du boîtier avant de commencer, et souvent pendant le travail.</li><li>Ou porte un <strong>bracelet antistatique</strong> relié au boîtier.</li><li>Travaille sur une table, pas sur un tapis ; évite le pull en laine.</li><li>Laisse les composants dans leur <strong>sachet antistatique</strong> jusqu'au montage.</li></ul>"
+  },
+  {
+   "titre": "Tenir et poser les composants",
+   "html": "<ul><li>Tiens les cartes par les <strong>bords</strong>, sans toucher les contacts dorés ni les puces.</li><li>Repère l'<strong>encoche</strong> : une pièce ne rentre que dans un sens. Si ça force, arrête.</li><li>Ouvre le <strong>loquet</strong> avant de retirer une barrette ou une carte graphique.</li><li>Laisse <strong>refroidir</strong> avant de toucher : un radiateur peut être brûlant.</li><li>Range les <strong>vis</strong> dans une boîte et prends une <strong>photo</strong> avant de débrancher les câbles.</li></ul>"
+  },
+  {
+   "titre": "L'ordre des gestes",
+   "html": "<table><tr><th>Pour démonter</th><th>Pour monter</th></tr><tr><td>1. couper le courant, se décharger</td><td>1. processeur, mémoire et SSD sur la carte mère</td></tr><tr><td>2. retirer le panneau</td><td>2. ventirad sur le processeur</td></tr><tr><td>3. débrancher les câbles internes</td><td>3. carte mère dans le boîtier</td></tr><tr><td>4. retirer la carte graphique</td><td>4. alimentation et disques</td></tr><tr><td>5. retirer disques, mémoire…</td><td>5. carte graphique, puis câbles</td></tr><tr><td>6. la carte mère en dernier</td><td>6. vérifier, fermer, brancher le secteur en dernier</td></tr></table><p>On démonte donc à peu près dans l'<strong>ordre inverse</strong> du montage : ce qui est posé en dernier s'enlève en premier.</p>"
+  },
+  {
+   "titre": "Et après ?",
+   "html": "<ul><li>Rien ne s'allume ? On coupe de nouveau le courant, puis on vérifie les câbles et si chaque pièce est bien enfoncée.</li><li>Les vieux composants vont au <strong>recyclage</strong> (parc à conteneurs, magasin), jamais à la poubelle.</li><li>Une fois par an, on enlève la poussière, ordinateur débranché.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "schema",
+  "titre": "Démontons une tour, dans le bon ordre",
+  "fichier": "medias/boitier-iso.svg",
+  "etapes": [
+   {
+    "texte": "L'ordinateur est éteint et débranché, et on a touché le métal du boîtier. On peut commencer.",
+    "montrer": [
+     "#b-cartemere",
+     "#b-ports",
+     "#b-processeur",
+     "#b-ventirad",
+     "#b-ram",
+     "#b-ssd",
+     "#b-gpu",
+     "#b-alim",
+     "#b-hdd",
+     "#b-cables",
+     ".b-ventilateur"
+    ],
+    "pause": 4200
+   },
+   {
+    "texte": "On retire le panneau de côté. Une photo des câbles, avant de toucher à quoi que ce soit !",
+    "cacher": [
+     "#b-panneau"
+    ],
+    "pause": 3600
+   },
+   {
+    "texte": "D'abord les câbles internes : on tire sur la prise, jamais sur les fils.",
+    "allumer": [
+     "#b-cables"
+    ],
+    "pause": 3000
+   },
+   {
+    "texte": "Les câbles sont retirés : la place est libre.",
+    "cacher": [
+     "#b-cables"
+    ]
+   },
+   {
+    "texte": "La carte graphique : on ouvre le loquet du port, puis on la tire bien droit.",
+    "allumer": [
+     "#b-gpu"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "On la tient par les bords et on la pose sur son sachet antistatique.",
+    "cacher": [
+     "#b-gpu"
+    ]
+   },
+   {
+    "texte": "Le disque dur sort de sa baie.",
+    "allumer": [
+     "#b-hdd"
+    ]
+   },
+   {
+    "texte": "La mémoire vive : deux loquets, et la barrette se soulève.",
+    "cacher": [
+     "#b-hdd"
+    ],
+    "allumer": [
+     "#b-ram"
+    ],
+    "pause": 3200
+   },
+   {
+    "texte": "L'alimentation se retire entière. On ne l'ouvre jamais !",
+    "cacher": [
+     "#b-ram"
+    ],
+    "allumer": [
+     "#b-alim"
+    ],
+    "pause": 3400
+   },
+   {
+    "texte": "La carte mère vient en dernier. Pour remonter, on refait le chemin à l'envers.",
+    "cacher": [
+     "#b-alim"
+    ],
+    "allumer": [
+     "#b-cartemere"
+    ],
+    "pause": 3800
+   }
+  ]
+ }
+}

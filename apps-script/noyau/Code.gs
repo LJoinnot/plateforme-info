@@ -1725,7 +1725,8 @@ function competencesDeLigne(exId, detailJson, cumul) {
   detail.forEach(function (d) {
     var t = taches.filter(function (x) { return (d.i && x.id === d.i) || (!d.i && (x.cell === d.c || x.plage === d.c)); })[0];
     if (!t) return;
-    var k = estExerciceWeb(exId) ? WebEngine.competence(t) : estExerciceTheorie(exId) ? TheorieEngine.competence(t) : CalcEngine.competence(t);
+    var theorie = estExerciceTheorie(exId) || (estExerciceWeb(exId) && !t.selecteur && TheorieEngine.connait(t.type)); // un chapitre web peut utiliser les activités théoriques
+    var k = estExerciceWeb(exId) && !theorie ? WebEngine.competence(t) : theorie ? TheorieEngine.competence(t) : CalcEngine.competence(t);
     var c = cumul[k] || (cumul[k] = { ok: 0, total: 0 });
     c.total++;
     if (d.ok) c.ok++;

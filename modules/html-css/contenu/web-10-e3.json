@@ -1,0 +1,110 @@
+{
+ "titre": "Relatif ou absolu ?",
+ "enonce": "<p>Voici le site du club : <code>index.html</code>, <code>pages/agenda.html</code>, <code>pages/membres.html</code>, <code>images/logo.svg</code>.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range ces adresses.",
+   "categories": [
+    "Lien relatif",
+    "Lien absolu",
+    "Ne marchera pas en ligne"
+   ],
+   "elements": [
+    "pages/agenda.html",
+    "../index.html",
+    "https://www.musee.exemple",
+    "https://meteo.exemple/demain.html",
+    "C:/Documents/logo.svg"
+   ],
+   "solution": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Depuis pages/agenda.html, quel chemin relatif mène à images/logo.svg ?",
+   "acceptes": [
+    "../images/logo.svg"
+   ],
+   "points": 1,
+   "astuce": "Remonte d'un dossier, puis descends dans images."
+  },
+  {
+   "id": "t2",
+   "type": "texte",
+   "consigne": "Depuis pages/agenda.html, quel chemin relatif mène à pages/membres.html ?",
+   "acceptes": [
+    "membres.html",
+    "./membres.html"
+   ],
+   "points": 1,
+   "astuce": "Les deux fichiers sont dans le même dossier."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Pourquoi préférer les liens relatifs à l'intérieur de son site ?",
+   "choix": [
+    "Ils sont plus colorés",
+    "Ils continuent de marcher si on déplace tout le site",
+    "Ils sont obligatoires en HTML"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quelle structure de site choisir ?",
+   "gauche": [
+    "Une recette expliquée étape par étape",
+    "Le site de l'école, avec un menu",
+    "Une encyclopédie des animaux aux articles liés entre eux"
+   ],
+   "droite": [
+    "Linéaire",
+    "Hiérarchique",
+    "En réseau"
+   ],
+   "paires": [
+    0,
+    1,
+    2
+   ],
+   "points": 2
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la préparation d'un site dans l'ordre.",
+   "elements": [
+    "Créer les dossiers et les fichiers",
+    "Tester tous les liens",
+    "Dessiner l'arbre du site",
+    "Lister les pages nécessaires",
+    "Écrire le menu et les liens"
+   ],
+   "ordre": [
+    3,
+    2,
+    0,
+    4,
+    1
+   ],
+   "partiel": true,
+   "points": 2
+  }
+ ],
+ "moteur": "theorie"
+}

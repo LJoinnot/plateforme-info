@@ -6,11 +6,15 @@ const path = require("path");
 const W = require("../modules/html-css/js/moteur/web-engine.js");
 let n = 0; function t(name, fn) { try { fn(); n++; } catch (e) { console.error("ÉCHEC:", name, "\n ", e.message); process.exitCode = 1; } }
 const dir = path.join(__dirname, "..", "modules", "html-css", "contenu");
+const T = require("../modules/theorie/js/moteur/theorie-engine.js");
+const { reponsesParfaites } = require("./aide-theorie.js");
 const lire = (id) => JSON.parse(fs.readFileSync(path.join(dir, id + ".json"), "utf8"));
 const cat = JSON.parse(fs.readFileSync(path.join(dir, "catalogue.json"), "utf8"));
 const etapes = cat.modules.flatMap((m) => m.etapes);
 
 const PAGE = (titre, corps, css = "style.css") => `<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <title>${titre}</title>\n${css ? `  <link rel="stylesheet" href="${css}">\n` : ""}</head>\n<body>\n${corps}\n</body>\n</html>\n`;
+// « web-10-e2 » : la solution se déduit du charabia (UTF-8 lu comme de l'ISO 8859-1)
+const reparerAccents = (s) => s.replace(/[\u00c2-\u00c3][\u0080-\u00bf]/g, (x) => Buffer.from(x, "latin1").toString("utf8")).replace(/\u00c3 /g, "à ");
 const CLUB = (ex) => ex.projet["index.html"];
 // Solutions : fonction (projet de départ) → projet complet
 const SOLUTIONS = {
@@ -27,12 +31,39 @@ const SOLUTIONS = {
   "web-06-e1": (p) => ({ ...p, "style.css": "body {\n  background-color: #fff8ec;\n  font-family: Arial, sans-serif;\n}\nh1 {\n  color: navy;\n  text-align: center;\n}\nh2 {\n  font-size: 22px;\n}\n#menu a {\n  text-decoration: none;\n}\n" }),
   "web-06-e2": (p) => ({ ...p, "style.css": p["style.css"] + ".carte {\n  background-color: white;\n}\n.important {\n  background-color: lightyellow;\n}\n#menu {\n  background-color: #1f6f3f;\n}\n.note {\n  font-weight: bold;\n}\nfooter {\n  color: gray;\n}\n" }),
   "web-07-e1": (p) => ({ ...p, "style.css": p["style.css"] + "table, th, td {\n  border: 1px solid gray;\n}\ntable {\n  border-collapse: collapse;\n}\nth, td {\n  padding: 6px;\n}\nth {\n  background-color: lightgray;\n}\n" }),
+  "web-09-e2": (p) => ({ ...p, "style.css": p["style.css"] + "body {\n  background-color: #101040;\n}\nh1 {\n  color: #FFCC00;\n}\np {\n  color: #FFFFFF;\n}\n.alerte {\n  color: #FF8080;\n}\n" }),
+  "web-10-e2": (p) => ({ "index.html": reparerAccents(p["index.html"]).replace("ISO-8859-1", "UTF-8").replace('href="www', 'href="https://www') }),
   "web-07-e2": (p) => ({ ...p, "style.css": p["style.css"] + ".carte {\n  width: 300px;\n  border: 2px solid orange;\n  border-radius: 8px;\n  padding: 10px;\n  margin: 0 0 20px 0;\n}\n#menu {\n  border-bottom: 2px solid navy;\n}\n" }),
 };
 
+function theorie(e, ex) {
+  const texte = JSON.stringify(ex);
+  if (e.type === "lecon") {
+    t(`${e.id} : leçon de théorie, démonstration et images`, () => {
+      assert.ok(ex.titre && ex.sections.length >= 3 && ex.demo && ex.demo.etapes.length >= 3);
+      ex.demo.etapes.forEach((p) => assert.ok(p.texte));
+      if (ex.demo.type === "schema") {
+        const svg = fs.readFileSync(path.join(dir, ex.demo.fichier), "utf8");
+        ex.demo.etapes.forEach((p) => (p.allumer || []).forEach((s) => assert.ok(svg.includes(`id="${s.slice(1)}"`), s)));
+      } else assert.ok(ex.demo.type === "activite" && T.connait(ex.demo.tache.type));
+      for (const m of texte.matchAll(/src=\\"([^"\\]+)/g)) assert.ok(fs.existsSync(path.join(__dirname, "..", m[1])), m[1]);
+    });
+    return;
+  }
+  t(`${e.id} : exercice de théorie`, () => {
+    assert.ok(ex.moteur === "theorie" && ex.titre && ex.taches.length >= 3);
+    if (e.type === "formatif") { for (const champ of T.champsSolution()) assert.ok(!texte.includes(`"${champ}":`), champ); return; }
+    const r = T.gradeAll(ex.taches, reponsesParfaites(ex.taches, T, e.id), { detail: true });
+    assert.strictEqual(r.score, r.max, JSON.stringify(r.details.filter((x) => !x.ok)));
+    assert.strictEqual(T.gradeAll(ex.taches, {}, { detail: true }).score, 0);
+  });
+}
 etapes.forEach((e) => {
   if (e.type === "sommatif") return; // énoncé privé, envoyé à l'ouverture : tests/web-serveur.test.js
   const ex = lire(e.id);
+  // Étapes de théorie (moteur des modules théoriques) : le catalogue et le fichier l'annoncent tous les deux
+  if (e.moteur === "theorie") { theorie(e, ex); return; }
+  t(`${e.id} : moteur annoncé dans le catalogue`, () => assert.ok(ex.moteur !== "theorie"));
   if (e.type === "lecon") {
     t(`${e.id} : leçon complète`, () => {
       assert.ok(ex.titre && ex.sections.length >= 2 && ex.demo && ex.demo.etapes.length >= 3);

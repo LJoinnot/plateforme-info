@@ -1,0 +1,42 @@
+{
+ "titre": "Formatif : le site du musée",
+ "enonce": "<p>Le musée de la forêt a mis son site en ligne, mais les visiteurs se plaignent : accents cassés et liens morts. Répare les deux pages.</p>",
+ "type": "formatif",
+ "arborescence": true,
+ "projet": {
+  "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <title>Musee</title>\n</head>\n<body>\n  <h1>MusÃ©e de la forÃªt</h1>\n  <nav>\n    <a href=\"C:/site/pages/horaires.html\">Horaires</a>\n    <a href=\"www.foret.exemple\">Visiter la forêt</a>\n  </nav>\n</body>\n</html>\n",
+  "pages/horaires.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Horaires</title>\n</head>\n<body>\n  <h1>Horaires</h1>\n  <p>De 10 h à 17 h.</p>\n  <a href=\"index.html\">Accueil</a>\n</body>\n</html>\n"
+ },
+ "taches": [
+  {
+   "id": "t1",
+   "consigne": "La page d'accueil annonce le code de caractères UTF-8.",
+   "points": 2
+  },
+  {
+   "id": "t2",
+   "consigne": "Le grand titre de l'accueil s'affiche avec ses accents.",
+   "points": 1
+  },
+  {
+   "id": "t3",
+   "consigne": "Le lien « Horaires » mène à la page des horaires, avec un lien relatif.",
+   "points": 2
+  },
+  {
+   "id": "t4",
+   "consigne": "Le lien « Visiter la forêt » mène au site www.foret.exemple, avec un lien absolu.",
+   "points": 2
+  },
+  {
+   "id": "t5",
+   "consigne": "Dans la page des horaires, le lien « Accueil » ramène à l'accueil.",
+   "points": 2
+  },
+  {
+   "id": "t6",
+   "consigne": "Aucune erreur dans le panneau PROBLÈMES.",
+   "points": 1
+  }
+ ]
+}

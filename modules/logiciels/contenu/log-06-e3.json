@@ -1,0 +1,108 @@
+{
+ "titre": "Fiable ou pas fiable ?",
+ "enonce": "<p>Tu enquêtes sur des pages trouvées pour un travail de sciences.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Bon signe ou mauvais signe ?",
+   "categories": [
+    "Bon signe",
+    "Mauvais signe"
+   ],
+   "elements": [
+    "L'auteur est nommé et professeur de biologie",
+    "La page a été mise à jour ce mois-ci",
+    "Les sources sont citées en bas de page",
+    "Aucun auteur, aucun contact",
+    "Le titre est en majuscules : « ILS VOUS MENTENT !!! »",
+    "La page vend le produit dont elle vante les effets"
+   ],
+   "solution": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "associer",
+   "consigne": "Quelle question permet de découvrir le problème ?",
+   "gauche": [
+    "L'article sur les téléphones date de 2009",
+    "Le texte est signé « Anonyme »",
+    "L'article sur le chocolat est payé par un fabricant de chocolat",
+    "L'adresse est journal-info-officiel.gratuit.exemple au lieu de journal.exemple"
+   ],
+   "droite": [
+    "Quand ?",
+    "Qui ?",
+    "Pourquoi ?",
+    "Où ?"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Le site affiche un cadenas et https. Qu'est-ce que cela prouve ?",
+   "choix": [
+    "Les informations sont vraies",
+    "La connexion entre toi et le site est chiffrée",
+    "Le site appartient à l'État"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Quelle vérification est la meilleure ?",
+   "choix": [
+    "Trois sites qui recopient mot pour mot le même article",
+    "Une encyclopédie et le site d'un musée, écrits par des personnes différentes",
+    "Le nombre de « j'aime » sous la vidéo",
+    "La place de la page dans les résultats"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1,
+   "astuce": "Croiser, c'est comparer des sources indépendantes."
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets la recherche dans l'ordre.",
+   "elements": [
+    "Ouvrir plusieurs pages et les comparer",
+    "Choisir 2 ou 3 mots-clés",
+    "Noter les sources utilisées",
+    "Définir ce que je cherche",
+    "Lire la liste des résultats et l'ajuster"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "partiel": true,
+   "points": 2
+  }
+ ]
+}
