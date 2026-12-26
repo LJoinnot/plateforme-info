@@ -33,7 +33,7 @@ const pr = await page("DEMO-PROF-2026");
 await pr.waitForSelector("#profPlanetesEnregistrer", { timeout: 15000 });
 ok(await pr.$eval("#profPlanetesEnregistrer", (x) => x.disabled), "rien à enregistrer au départ");
 ok((await pr.$$eval("#profPlanetes input:checked", (x) => x.length)) === 8, "au départ : cases = état du registre (8 planètes de 3e)");
-ok((await pr.$$eval("#profPlanetes input:disabled", (x) => x.map((e) => e.value).sort().join())) === "blockly,projet-6e", "planètes pas encore construites : cases bloquées");
+ok((await pr.$$eval("#profPlanetes input:disabled", (x) => x.map((e) => e.value).sort().join())) === "projet-6e", "planètes pas encore construites : cases bloquées");
 
 const el = await page("DEMO-ELV1");
 ok((await planetes(el)).length === 8, "élève : 8 planètes, aucune planète grise : " + await planetes(el));
