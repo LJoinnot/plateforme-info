@@ -68,7 +68,8 @@
      "type": "structure",
      "message": "Il faut une boucle : pas question de tout recopier.",
      "contient": "for",
-     "min": 1
+     "min": 1,
+     "garde": true
     }
    ],
    "points": 2,

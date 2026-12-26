@@ -105,7 +105,8 @@
     {
      "type": "labo",
      "message": "Labyrinthe A : Bipo doit finir sur la case d'arrivée.",
-     "arrivee": true
+     "arrivee": true,
+     "garde": true
     },
     {
      "type": "labo",
