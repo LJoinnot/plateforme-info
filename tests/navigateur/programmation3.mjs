@@ -11,7 +11,7 @@ const { reponsesParfaites } = require("../aide-theorie.js");
 const B = process.env.BASE || "http://localhost:8080/?demo";
 const CAPTURES = process.env.CAPTURES || "";
 const SEULEMENT = new RegExp(process.env.SEULEMENT || ".");
-const SOURCE = process.env.PROGRAMMATION3_FORMATIFS || "/mnt/project-files/corriges/programmation3-formatifs.json";
+const SOURCE = process.env.PROGRAMMATION3_FORMATIFS || "/mnt/project-files/corriges/programmation3/programmation3-formatifs.json";
 const SOLUTIONS = fs.existsSync("tests/.solutions-bipo.json");
 const DOSSIER = "modules/programmation/contenu/programmation/";
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"], protocolTimeout: 180000 });
