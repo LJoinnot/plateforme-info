@@ -52,6 +52,28 @@
    ],
    "points": 1,
    "multiple": false
+  },
+  {
+   "id": "p3",
+   "type": "programme",
+   "consigne": "Ce programme ne compile pas : deux variables sont utilisées hors de leur portée. Répare-le sans changer les calculs. Total(int[] t) renvoie la somme des cases ; le programme affiche ensuite « Charge : 60 kg ».",
+   "langage": "csharp",
+   "points": 3,
+   "depart": "static int Total(int[] t)\n{\n    foreach (int x in t)\n    {\n        int somme = 0;\n        somme += x;\n    }\n    return somme;\n}\n\nint[] soute = { 10, 20, 30 };\nTotal(soute);\nConsole.WriteLine($\"Charge : {somme} kg\");\n"
+  },
+  {
+   "id": "q3",
+   "type": "qcm",
+   "consigne": "Quelle affirmation est correcte ?",
+   "choix": [
+    "i et n existent encore après la boucle",
+    "i n'existe plus après la boucle, n existe encore",
+    "n n'existe plus après la boucle",
+    "i vaut 4 après la boucle"
+   ],
+   "points": 1,
+   "html": "<pre class=\"code-lecon\"><code>int n = 0;\nfor (int i = 0; i &lt; 4; i++)\n{\n    n += i;\n}</code></pre>",
+   "multiple": false
   }
  ]
 }

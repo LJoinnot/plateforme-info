@@ -20989,6 +20989,240 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "csh-08-e4": {
+  "titre": "La portée des variables",
+  "module": "csh-08",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "Existe ici",
+     "N'existe pas ici"
+    ],
+    "elements": [
+     "energie",
+     "i",
+     "niveau",
+     "bilan"
+    ],
+    "solution": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "points": 2,
+    "html": "<pre class=\"code-lecon\"><code>int energie = 80;\nstring bilan = \"\";\nfor (int i = 0; i &lt; 3; i++)\n{\n    int niveau = energie - i * 10;\n    bilan += niveau + \" \";\n}\n// ICI</code></pre>"
+   },
+   {
+    "id": "p1",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Avec 12, il faut « Alerte rouge ».",
+      "attendu": [
+       "Alerte rouge"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "12"
+       ]
+      }
+     },
+     {
+      "type": "sortie",
+      "message": "Avec 20, il faut « Tout va bien ».",
+      "attendu": [
+       "Tout va bien"
+      ],
+      "exact": true,
+      "scenario": {
+       "entrees": [
+        "20"
+       ]
+      }
+     },
+     {
+      "type": "structure",
+      "message": "Garde un seul Console.WriteLine, après le if … else.",
+      "contient": "appel:Console.WriteLine",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "points": 3,
+    "depart": "int niveau = int.Parse(Console.ReadLine());\nif (niveau < 20)\n{\n    string message = \"Alerte rouge\";\n}\nelse\n{\n    string message = \"Tout va bien\";\n}\nConsole.WriteLine(message);\n"
+   },
+   {
+    "id": "p2",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "sortie",
+      "message": "Il faut une seule ligne : « Total : 30 ».",
+      "attendu": [
+       "Total : 30"
+      ],
+      "exact": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde la boucle.",
+      "contient": "boucle",
+      "min": 1,
+      "garde": true
+     },
+     {
+      "type": "structure",
+      "message": "Garde le tableau.",
+      "contient": "tableau",
+      "min": 1,
+      "garde": true
+     }
+    ],
+    "points": 1,
+    "depart": "int[] caisses = { 12, 8, 5, 5 };\nfor (int i = 0; i < caisses.Length; i++)\n{\n    int total = 0;\n    total += caisses[i];\n    if (i == caisses.Length - 1) Console.WriteLine($\"Total : {total}\");\n}\n"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 7,
+    "tolerance": 0,
+    "points": 1,
+    "html": "<pre class=\"code-lecon\"><code>static void Changer(int x)\n{\n    x = x + 100;\n    int y = x;\n}\n\nint x = 7;\nChanger(x);\nConsole.WriteLine(x);</code></pre>"
+   },
+   {
+    "id": "p3",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Restant(5, 40) doit renvoyer 35.",
+      "nom": "Restant",
+      "params": [
+       "int",
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         5,
+         40
+        ],
+        "retour": 35
+       },
+       {
+        "args": [
+         0,
+         12
+        ],
+        "retour": 12
+       },
+       {
+        "args": [
+         3,
+         3
+        ],
+        "retour": 0
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Reste : 35 ».",
+      "attendu": [
+       "Reste : 35"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "int stock = 40;\n\nstatic int Restant(int prises)\n{\n    return stock - prises;\n}\n\nConsole.WriteLine($\"Reste : {Restant(5)}\");\n"
+   },
+   {
+    "id": "p4",
+    "type": "programme",
+    "langage": "csharp",
+    "verifs": [
+     {
+      "type": "fonction",
+      "message": "Soigner(50) doit renvoyer 80, et le résultat ne dépasse jamais 100.",
+      "nom": "Soigner",
+      "params": [
+       "int"
+      ],
+      "retour": "int",
+      "appels": [
+       {
+        "args": [
+         50
+        ],
+        "retour": 80
+       },
+       {
+        "args": [
+         70
+        ],
+        "retour": 100
+       },
+       {
+        "args": [
+         95
+        ],
+        "retour": 100
+       },
+       {
+        "args": [
+         0
+        ],
+        "retour": 30
+       }
+      ]
+     },
+     {
+      "type": "sortie",
+      "message": "Le programme doit afficher « Vie : 80 ».",
+      "attendu": [
+       "Vie : 80"
+      ],
+      "exact": true
+     }
+    ],
+    "points": 2,
+    "depart": "static void Soigner(int vie)\n{\n    vie += 30;\n}\n\nint vie = 50;\nSoigner(vie);\nConsole.WriteLine($\"Vie : {vie}\");\n"
+   },
+   {
+    "id": "a1",
+    "type": "associer",
+    "gauche": [
+     "CS0103",
+     "CS0128",
+     "CS0165",
+     "CS8421"
+    ],
+    "droite": [
+     "Le nom n'existe pas à cet endroit",
+     "Déclarée deux fois dans le même bloc",
+     "Lue avant d'avoir reçu une valeur",
+     "Variable du programme lue dans une méthode static"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   }
+  ]
+ },
  "csh-09-e1": {
   "titre": "Fonctions sur un tableau",
   "module": "csh-09",
@@ -22717,9 +22951,15 @@ var THEORIE_ENTRAINEMENTS = {
         "retour": false
        }
       ]
+     },
+     {
+      "type": "structure",
+      "message": "Il manque une phrase de commentaire juste au-dessus de Installer.",
+      "contient": "commentaire:Installer",
+      "min": 1
      }
     ],
-    "points": 2,
+    "points": 3,
     "depart": "static bool Installer(bool[,] places, int t, int p)\n{\n    places[t, p] = true;\n    return true;\n}\n"
    },
    {
