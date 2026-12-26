@@ -26,7 +26,7 @@
   {
    "id": "p1",
    "type": "programme",
-   "consigne": "0 = siège libre, 1 = siège pris. Écris PlacesLibres(int[,] s), qui renvoie le nombre de sièges libres, et Reserver(int[,] s, int rang, int siege), qui prend le siège (1) et renvoie true. Elle renvoie false, sans rien changer, si le siège est déjà pris ou n'existe pas.",
+   "consigne": "0 = siège libre, 1 = siège pris. Écris PlacesLibres(int[,] s), qui renvoie le nombre de sièges libres, et Reserver(int[,] s, int rang, int siege), qui prend le siège (1) et renvoie true. Elle renvoie false, sans rien changer, si le siège est déjà pris ou n'existe pas. Place au-dessus de Reserver un commentaire (une phrase) qui explique son rôle.",
    "langage": "csharp",
    "points": 6,
    "depart": "// Écris ton programme ici\n"

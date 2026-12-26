@@ -271,6 +271,16 @@
      "titre": "Assembler ses méthodes"
     },
     {
+     "id": "csh-08-l3",
+     "type": "lecon",
+     "titre": "Qui voit quoi ? La portée"
+    },
+    {
+     "id": "csh-08-e4",
+     "type": "entrainement",
+     "titre": "La portée des variables"
+    },
+    {
      "id": "csh-08-f1",
      "type": "formatif",
      "titre": "Formatif : la boîte à outils"
@@ -349,12 +359,17 @@
   {
    "id": "csh-eval",
    "titre": "Évaluation — C#",
-   "description": "Le sommatif, ouvert par ton professeur.",
+   "description": "Les deux sommatifs, ouverts par ton professeur.",
    "etapes": [
     {
      "id": "csh-eval-s1",
      "type": "sommatif",
-     "titre": "Évaluation sommative : la mission Aurora"
+     "titre": "Évaluation sommative 1 : la mission Aurora"
+    },
+    {
+     "id": "csh-eval-s2",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 2 : la méthode du programmeur"
     }
    ]
   }
