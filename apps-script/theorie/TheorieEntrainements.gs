@@ -5244,6 +5244,179 @@ var THEORIE_ENTRAINEMENTS = {
    }
   ]
  },
+ "dia-06-e2": {
+  "titre": "De l'enquête à l'exposé",
+  "module": "dia-06",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "texte",
+    "acceptes": [
+     "=SOMME(B2:B5)",
+     "=somme(b2 : b5)",
+     "=B2+B3+B4+B5",
+     "=SOMME(B2;B3;B4;B5)"
+    ],
+    "points": 1,
+    "html": "<table><tr><th></th><th>A</th><th>B</th></tr><tr><td><strong>1</strong></td><td>Moyen</td><td>Élèves</td></tr><tr><td><strong>2</strong></td><td>Bus</td><td>42</td></tr><tr><td><strong>3</strong></td><td>Voiture</td><td>30</td></tr><tr><td><strong>4</strong></td><td>Vélo</td><td>18</td></tr><tr><td><strong>5</strong></td><td>À pied</td><td>30</td></tr><tr><td><strong>6</strong></td><td>Total</td><td></td></tr></table>"
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 35,
+    "tolerance": 0,
+    "unite": "%",
+    "points": 1
+   },
+   {
+    "id": "d1",
+    "type": "document",
+    "depart": "<p>Comment venons-nous à l'école ?</p><p>Nous avons interrogé 120 élèves :</p>",
+    "verifs": [
+     {
+      "type": "tableau",
+      "message": "Il faut un tableau de 5 lignes et 2 colonnes.",
+      "lignes": 5,
+      "colonnes": 2
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 1, colonne 1 : on attend « Moyen ».",
+      "ligne": 0,
+      "colonne": 0,
+      "texte": "Moyen"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 2, colonne 2 : on attend « 42 ».",
+      "ligne": 1,
+      "colonne": 1,
+      "texte": "42"
+     },
+     {
+      "type": "cellule",
+      "message": "Ligne 5, colonne 1 : on attend « À pied ».",
+      "ligne": 4,
+      "colonne": 0,
+      "texte": "À pied"
+     },
+     {
+      "type": "ligneTableau",
+      "message": "La première ligne n'est pas en gras.",
+      "ligne": 0,
+      "prop": "g",
+      "valeur": true
+     },
+     {
+      "type": "contient",
+      "message": "La source n'est pas écrite.",
+      "texte": "Source : enquête de la classe"
+     },
+     {
+      "type": "contient",
+      "message": "La phrase d'introduction a disparu.",
+      "texte": "Nous avons interrogé 120 élèves",
+      "garde": true
+     }
+    ],
+    "points": 4,
+    "html": "<p>Sélectionne ce tableau, copie-le, puis colle-le dans le document.</p><table><tr><th>Moyen</th><th>Élèves</th></tr><tr><td>Bus</td><td>42</td></tr><tr><td>Voiture</td><td>30</td></tr><tr><td>Vélo</td><td>18</td></tr><tr><td>À pied</td><td>30</td></tr></table>"
+   },
+   {
+    "id": "p1",
+    "type": "diaporama",
+    "depart": {
+     "theme": "neutre",
+     "diapos": [
+      {
+       "disp": "titre",
+       "titre": "Comment venons-nous à l'école ?"
+      },
+      {
+       "disp": "titre-contenu",
+       "titre": "Résultats",
+       "contenu": [
+        "Parmi les 120 élèves interrogés, 42 viennent en bus, 30 en voiture, 18 à vélo et 30 à pied, ce qui fait 120 élèves au total."
+       ]
+      }
+     ]
+    },
+    "verifs": [
+     {
+      "type": "titreDiapo",
+      "message": "Le titre de la diapositive 2 n'est pas « Le bus en tête ».",
+      "diapo": 1,
+      "texte": "Le bus en tête"
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Bus : 35 % ».",
+      "diapo": 1,
+      "texte": "Bus : 35 %",
+      "niv": 0
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Voiture : 25 % ».",
+      "diapo": 1,
+      "texte": "Voiture : 25 %",
+      "niv": 0
+     },
+     {
+      "type": "puce",
+      "message": "Il manque la puce « Vélo : 15 % ».",
+      "diapo": 1,
+      "texte": "Vélo : 15 %",
+      "niv": 0
+     },
+     {
+      "type": "absent",
+      "message": "La longue phrase est encore là.",
+      "texte": "Parmi les 120"
+     },
+     {
+      "type": "tailleMin",
+      "message": "Un texte de la diapositive 2 fait moins de 28 points.",
+      "diapo": 1,
+      "valeur": 28
+     },
+     {
+      "type": "notes",
+      "message": "La source n'est pas dans les notes.",
+      "diapo": 1,
+      "texte": "Source : enquête de la classe"
+     },
+     {
+      "type": "nbDiapos",
+      "message": "Garde les deux diapositives.",
+      "n": 2,
+      "garde": true
+     }
+    ],
+    "points": 4
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Choisir trois chiffres pour la diapositive",
+     "Calculer les totaux dans le tableur",
+     "Présenter devant la classe",
+     "Récolter les réponses de l'enquête",
+     "Coller le tableau dans le rapport"
+    ],
+    "ordre": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
  "blo-01-e1": {
   "titre": "Au démarrage et toujours",
   "module": "blo-01",

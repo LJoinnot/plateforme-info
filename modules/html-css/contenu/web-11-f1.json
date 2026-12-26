@@ -1,0 +1,92 @@
+{
+ "titre": "Formatif : le plan du club d'escalade",
+ "enonce": "<p>Le club d'escalade t'écrit :</p><blockquote><p>Nous cherchons des membres de 12 à 18 ans. Sur le site, on doit trouver nos cours (débutants et confirmés), les prix, des photos du mur et notre adresse. Le logo est orange : garde cette couleur. Le site doit être prêt pour la rentrée.</p></blockquote><p>Prépare le plan du site.</p>",
+ "type": "formatif",
+ "moteur": "theorie",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque information.",
+   "categories": [
+    "But",
+    "Public",
+    "Contenu",
+    "Contrainte"
+   ],
+   "elements": [
+    "Trouver de nouveaux membres",
+    "Des jeunes de 12 à 18 ans",
+    "Les prix",
+    "Des photos du mur",
+    "La couleur orange",
+    "Prêt pour la rentrée"
+   ],
+   "points": 2
+  },
+  {
+   "id": "a1",
+   "type": "arbre",
+   "consigne": "Dessine l'arbre : quatre rubriques sous l'accueil (Cours, Prix, Photos, Contact), et les deux niveaux de cours sous leur rubrique. Une page n'a pas été demandée : laisse-la de côté.",
+   "pages": [
+    "Photos",
+    "Débutants",
+    "Contact",
+    "Recettes de cuisine",
+    "Accueil",
+    "Confirmés",
+    "Prix",
+    "Cours"
+   ],
+   "points": 3
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Combien de liens le menu contient-il, avec l'accueil et les quatre rubriques ?",
+   "unite": "liens",
+   "points": 1
+  },
+  {
+   "id": "c2",
+   "type": "classer",
+   "consigne": "Ce nom de fichier convient-il ?",
+   "categories": [
+    "Oui",
+    "Non"
+   ],
+   "elements": [
+    "cours.html",
+    "nos-prix.html",
+    "Photos du mur.html",
+    "débutants.html",
+    "contact.html"
+   ],
+   "points": 2
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle structure as-tu dessinée ?",
+   "choix": [
+    "Linéaire",
+    "Hiérarchique",
+    "En réseau"
+   ],
+   "points": 1,
+   "multiple": false
+  },
+  {
+   "id": "q2",
+   "type": "qcm",
+   "consigne": "Le site est terminé. Que fais-tu avant de l'envoyer au club ?",
+   "choix": [
+    "Je le compare à la demande, point par point, et je teste chaque lien",
+    "J'ajoute une page de jeux pour faire joli",
+    "Je supprime la feuille de style"
+   ],
+   "points": 1,
+   "multiple": false
+  }
+ ]
+}

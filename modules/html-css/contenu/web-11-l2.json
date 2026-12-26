@@ -1,0 +1,69 @@
+{
+ "titre": "Du plan au site terminé",
+ "sections": [
+  {
+   "titre": "Une page modèle",
+   "html": "<p>Toutes les pages d'un site se ressemblent. On fait donc <strong>une seule</strong> page complète, l'accueil, avec :</p><ul><li>le <code>&lt;head&gt;</code> : <code>charset</code>, <code>title</code>, lien vers la feuille de style ;</li><li>l'en-tête et le <strong>menu</strong> dans <code>&lt;nav&gt;</code> ;</li><li>un <code>&lt;main&gt;</code> encore vide et un pied de page.</li></ul><p>On la teste, puis on la <strong>copie</strong> pour créer les autres pages.</p>"
+  },
+  {
+   "titre": "Adapter chaque copie",
+   "html": "<ol><li>Change le <code>&lt;title&gt;</code> et le <code>&lt;h1&gt;</code>.</li><li>Corrige les chemins si la page est dans un dossier : <code>../index.html</code>, <code>../css/style.css</code>.</li><li>Remplis le <code>&lt;main&gt;</code> avec la bonne balise : liste, tableau, image, paragraphes.</li></ol><p class=\"encadre\">Le menu mène aux mêmes pages partout. Si tu ajoutes une page, corrige le menu de toutes les autres.</p>"
+  },
+  {
+   "titre": "Une seule feuille de style",
+   "html": "<p>Toutes les pages sont liées au <strong>même</strong> fichier CSS. Tu changes une couleur une fois, tout le site suit.</p>"
+  },
+  {
+   "titre": "Contrôler avant de livrer",
+   "html": "<p>Relis la demande et coche :</p><ul><li>Chaque contenu demandé est quelque part dans le site.</li><li>Tous les liens du menu marchent, depuis chaque page.</li><li>Chaque page a un titre, chaque image a un texte <code>alt</code>.</li><li>Le panneau PROBLÈMES est vide.</li><li>Une autre personne trouve l'information demandée en moins de trois clics.</li></ul>"
+  }
+ ],
+ "demo": {
+  "type": "editeur",
+  "titre": "Une page modèle, puis sa copie",
+  "projet": {
+   "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Refuge</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <h1>Le refuge</h1>\n\n</body>\n</html>\n",
+   "css/style.css": "body {\n  background-color: #eef6ff;\n  font-family: Arial, sans-serif;\n}\nh1 {\n  color: #1f4e79;\n}\n"
+  },
+  "etapes": [
+   {
+    "action": "taper",
+    "fichier": "index.html",
+    "apres": "<body>\n",
+    "code": "  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"balades.html\">Balades</a>\n  </nav>\n",
+    "vitesse": 22,
+    "texte": "Dans l'accueil, on écrit d'abord le menu prévu par l'arbre. La page Balades n'existe pas encore."
+   },
+   {
+    "action": "creer",
+    "chemin": "balades.html",
+    "texte": "On crée la page qui manque."
+   },
+   {
+    "action": "taper",
+    "fichier": "balades.html",
+    "code": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Balades</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"balades.html\">Balades</a>\n  </nav>\n  <h1>Nos balades</h1>\n</body>\n</html>\n",
+    "vitesse": 6,
+    "texte": "On y copie la page modèle : même menu, même feuille de style. Seuls le titre et le contenu changent."
+   },
+   {
+    "action": "taper",
+    "fichier": "balades.html",
+    "apres": "</h1>\n",
+    "code": "  <ul>\n    <li>Le tour du lac : 2 heures</li>\n    <li>Les crêtes : 5 heures</li>\n  </ul>\n",
+    "vitesse": 20,
+    "texte": "On remplit avec le contenu demandé."
+   },
+   {
+    "action": "naviguer",
+    "href": "index.html",
+    "texte": "On teste le menu dans les deux sens…"
+   },
+   {
+    "action": "naviguer",
+    "href": "balades.html",
+    "texte": "… et tout fonctionne. Aucun problème signalé : la page est prête."
+   }
+  ]
+ }
+}

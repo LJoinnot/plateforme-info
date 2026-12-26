@@ -1,0 +1,183 @@
+{
+ "titre": "De l'enquête à l'exposé",
+ "enonce": "<p>120 élèves ont dit comment ils viennent à l'école. Suis le travail du début à la fin : calculer dans le tableur, rédiger le rapport, puis préparer la diapositive.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "t1",
+   "type": "texte",
+   "consigne": "Tableur : quelle formule écris-tu en B6 pour additionner tous les élèves ?",
+   "acceptes": [
+    "=SOMME(B2:B5)",
+    "=somme(b2 : b5)",
+    "=B2+B3+B4+B5",
+    "=SOMME(B2;B3;B4;B5)"
+   ],
+   "points": 1,
+   "html": "<table><tr><th></th><th>A</th><th>B</th></tr><tr><td><strong>1</strong></td><td>Moyen</td><td>Élèves</td></tr><tr><td><strong>2</strong></td><td>Bus</td><td>42</td></tr><tr><td><strong>3</strong></td><td>Voiture</td><td>30</td></tr><tr><td><strong>4</strong></td><td>Vélo</td><td>18</td></tr><tr><td><strong>5</strong></td><td>À pied</td><td>30</td></tr><tr><td><strong>6</strong></td><td>Total</td><td></td></tr></table>",
+   "astuce": "Une formule commence par =. La fonction SOMME reçoit la plage de B2 à B5."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "42 élèves sur 120 prennent le bus. Quel pourcentage est-ce ?",
+   "attendu": 35,
+   "tolerance": 0,
+   "unite": "%",
+   "points": 1,
+   "astuce": "42 ÷ 120, puis × 100."
+  },
+  {
+   "id": "d1",
+   "type": "document",
+   "consigne": "Traitement de texte : copie le tableau dans le rapport, sous la phrase, mets sa première ligne en gras, puis écris sous le tableau « Source : enquête de la classe ».",
+   "depart": "<p>Comment venons-nous à l'école ?</p><p>Nous avons interrogé 120 élèves :</p>",
+   "verifs": [
+    {
+     "type": "tableau",
+     "message": "Il faut un tableau de 5 lignes et 2 colonnes.",
+     "lignes": 5,
+     "colonnes": 2
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 1, colonne 1 : on attend « Moyen ».",
+     "ligne": 0,
+     "colonne": 0,
+     "texte": "Moyen"
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 2, colonne 2 : on attend « 42 ».",
+     "ligne": 1,
+     "colonne": 1,
+     "texte": "42"
+    },
+    {
+     "type": "cellule",
+     "message": "Ligne 5, colonne 1 : on attend « À pied ».",
+     "ligne": 4,
+     "colonne": 0,
+     "texte": "À pied"
+    },
+    {
+     "type": "ligneTableau",
+     "message": "La première ligne n'est pas en gras.",
+     "ligne": 0,
+     "prop": "g",
+     "valeur": true
+    },
+    {
+     "type": "contient",
+     "message": "La source n'est pas écrite.",
+     "texte": "Source : enquête de la classe"
+    },
+    {
+     "type": "contient",
+     "message": "La phrase d'introduction a disparu.",
+     "texte": "Nous avons interrogé 120 élèves",
+     "garde": true
+    }
+   ],
+   "points": 4,
+   "html": "<p>Sélectionne ce tableau, copie-le, puis colle-le dans le document.</p><table><tr><th>Moyen</th><th>Élèves</th></tr><tr><td>Bus</td><td>42</td></tr><tr><td>Voiture</td><td>30</td></tr><tr><td>Vélo</td><td>18</td></tr><tr><td>À pied</td><td>30</td></tr></table>",
+   "astuce": "Sélectionne le tableau à la souris, Ctrl+C, clique sous la phrase, Ctrl+V. Clique ensuite sous le tableau pour écrire la source."
+  },
+  {
+   "id": "p1",
+   "type": "diaporama",
+   "consigne": "Présentation : sur la diapositive 2, le tableau recopié en phrases est illisible. Donne-lui le titre « Le bus en tête », remplace le texte par trois puces, « Bus : 35 % », « Voiture : 25 % » et « Vélo : 15 % », en 28 points au moins, et écris dans les notes « Source : enquête de la classe ».",
+   "depart": {
+    "theme": "neutre",
+    "diapos": [
+     {
+      "disp": "titre",
+      "titre": "Comment venons-nous à l'école ?"
+     },
+     {
+      "disp": "titre-contenu",
+      "titre": "Résultats",
+      "contenu": [
+       "Parmi les 120 élèves interrogés, 42 viennent en bus, 30 en voiture, 18 à vélo et 30 à pied, ce qui fait 120 élèves au total."
+      ]
+     }
+    ]
+   },
+   "verifs": [
+    {
+     "type": "titreDiapo",
+     "message": "Le titre de la diapositive 2 n'est pas « Le bus en tête ».",
+     "diapo": 1,
+     "texte": "Le bus en tête"
+    },
+    {
+     "type": "puce",
+     "message": "Il manque la puce « Bus : 35 % ».",
+     "diapo": 1,
+     "texte": "Bus : 35 %",
+     "niv": 0
+    },
+    {
+     "type": "puce",
+     "message": "Il manque la puce « Voiture : 25 % ».",
+     "diapo": 1,
+     "texte": "Voiture : 25 %",
+     "niv": 0
+    },
+    {
+     "type": "puce",
+     "message": "Il manque la puce « Vélo : 15 % ».",
+     "diapo": 1,
+     "texte": "Vélo : 15 %",
+     "niv": 0
+    },
+    {
+     "type": "absent",
+     "message": "La longue phrase est encore là.",
+     "texte": "Parmi les 120"
+    },
+    {
+     "type": "tailleMin",
+     "message": "Un texte de la diapositive 2 fait moins de 28 points.",
+     "diapo": 1,
+     "valeur": 28
+    },
+    {
+     "type": "notes",
+     "message": "La source n'est pas dans les notes.",
+     "diapo": 1,
+     "texte": "Source : enquête de la classe"
+    },
+    {
+     "type": "nbDiapos",
+     "message": "Garde les deux diapositives.",
+     "n": 2,
+     "garde": true
+    }
+   ],
+   "points": 4,
+   "astuce": "Trois chiffres en grand valent mieux qu'un paragraphe."
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets le travail dans l'ordre.",
+   "elements": [
+    "Choisir trois chiffres pour la diapositive",
+    "Calculer les totaux dans le tableur",
+    "Présenter devant la classe",
+    "Récolter les réponses de l'enquête",
+    "Coller le tableau dans le rapport"
+   ],
+   "ordre": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "partiel": true,
+   "points": 2
+  }
+ ]
+}

@@ -289,6 +289,12 @@
      "moteur": "theorie"
     },
     {
+     "id": "web-10-e4",
+     "type": "entrainement",
+     "titre": "Dessiner l'arbre d'un site",
+     "moteur": "theorie"
+    },
+    {
      "id": "web-10-f1",
      "type": "formatif",
      "titre": "Formatif : le site du musée"
@@ -296,9 +302,49 @@
    ]
   },
   {
+   "id": "web-11",
+   "titre": "HTML et CSS 11 — Concevoir un site de A à Z",
+   "description": "Partir d'une demande : la comprendre, dessiner l'arbre du site, créer les pages et tout contrôler, sans être guidé.",
+   "etapes": [
+    {
+     "id": "web-11-l1",
+     "type": "lecon",
+     "titre": "De la demande au plan",
+     "moteur": "theorie"
+    },
+    {
+     "id": "web-11-l2",
+     "type": "lecon",
+     "titre": "Du plan au site terminé"
+    },
+    {
+     "id": "web-11-e1",
+     "type": "entrainement",
+     "titre": "Comprendre une demande",
+     "moteur": "theorie"
+    },
+    {
+     "id": "web-11-e2",
+     "type": "entrainement",
+     "titre": "À toi de concevoir : le refuge de montagne"
+    },
+    {
+     "id": "web-11-f1",
+     "type": "formatif",
+     "titre": "Formatif : le plan du club d'escalade",
+     "moteur": "theorie"
+    },
+    {
+     "id": "web-11-f2",
+     "type": "formatif",
+     "titre": "Formatif : le site de l'atelier vélo"
+    }
+   ]
+  },
+  {
    "id": "web-eval",
    "titre": "Évaluation sommative",
-   "description": "L'évaluation reprend tout le parcours : arborescence et chemins, structure d'une page, listes, liens, images, tableaux, zones et div, CSS de base. Ton professeur l'ouvre quand toute la classe est prête. L'évaluation 2 porte sur les chapitres 8 à 10 : bases, couleurs, images, encodage et liens.",
+   "description": "L'évaluation reprend tout le parcours : arborescence et chemins, structure d'une page, listes, liens, images, tableaux, zones et div, CSS de base. Ton professeur l'ouvre quand toute la classe est prête. L'évaluation 2 porte sur les chapitres 8 à 10 : bases, couleurs, images, encodage et liens. L'évaluation 3 demande de concevoir un site complet à partir d'une demande (chapitre 11).",
    "etapes": [
     {
      "id": "web-eval-s1",
@@ -310,6 +356,11 @@
      "type": "sommatif",
      "titre": "Évaluation sommative 2 : bases, couleurs, images, caractères",
      "moteur": "theorie"
+    },
+    {
+     "id": "web-eval-s3",
+     "type": "sommatif",
+     "titre": "Évaluation sommative 3 : concevoir un site"
     }
    ]
   }

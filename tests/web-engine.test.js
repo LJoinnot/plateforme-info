@@ -147,4 +147,26 @@ t("tâches chemin et fichier", () => {
   assert.deepStrictEqual(r.details.map((d) => d.ok), [true, false, true, false, true, true], JSON.stringify(r.details));
 });
 
+// Tâches sur le site entier (concevoir un site librement)
+{
+  const nav = (l) => `<nav>${l.map((x) => `<a href="${x}">${x}</a>`).join("")}</nav>`;
+  const P = (l, corps = "<h1>Titre</h1>") => `<!DOCTYPE html><html><head><title>x</title></head><body>${nav(l)}${corps}</body></html>`;
+  const note = (tache, projet) => W.gradeTask({ id: "x", ...tache }, W.analyser({ projet, page: "index.html" }));
+  const bon = { "index.html": P(["index.html", "pages/a.html"]), "pages/a.html": P(["../index.html", "a.html"], "<h1>A</h1><ul><li>un</li></ul>") };
+  t("site : pages, menu commun, accès et noms", () => {
+    for (const x of [{ type: "nbPages", min: 2 }, { type: "menuCommun", min: 2 }, { type: "accessible", min: 2 }, { type: "nomsFichiers", min: 2 }, { type: "liensValides", portee: "toutes", pages: 2 }, { type: "element", selecteur: "h1", max: 1, portee: "toutes", pages: 2 }, { type: "element", selecteur: "li:not(nav li)", portee: "une" }])
+      assert.ok(note(x, bon).ok, x.type + " : " + note(x, bon).message);
+  });
+  t("site : chaque défaut est signalé", () => {
+    const seul = { "index.html": bon["index.html"] };
+    assert.ok(!note({ type: "nbPages", min: 2 }, seul).ok);
+    assert.ok(/une? page|1 page/.test(note({ type: "valide", portee: "toutes", pages: 2 }, seul).message));
+    assert.ok(/a\.html/.test(note({ type: "menuCommun", min: 2 }, { ...bon, "pages/a.html": P(["a.html"]) }).message), "menus différents");
+    assert.ok(/pas de menu/.test(note({ type: "menuCommun", min: 2 }, { ...bon, "pages/a.html": P(["index.html"]) }).message), "lien mort depuis un dossier");
+    assert.ok(/Aucun chemin/.test(note({ type: "accessible", min: 2 }, { ...bon, "perdue.html": P(["index.html"]) }).message));
+    assert.ok(/minuscules/.test(note({ type: "nomsFichiers" }, { ...bon, "Mes Photos.html": "" }).message));
+    assert.ok(/pages\/a\.html/.test(note({ type: "element", selecteur: "h1", max: 1, portee: "toutes" }, { ...bon, "pages/a.html": P(["../index.html"], "<h1>1</h1><h1>2</h1>") }).message));
+    assert.ok(!note({ type: "element", selecteur: "table", portee: "une" }, bon).ok);
+  });
+}
 console.log(n + " tests moteur HTML/CSS réussis");

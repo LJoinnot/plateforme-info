@@ -12,7 +12,7 @@ const DOSSIER = process.env.COMPLEMENTS3 || "/mnt/project-files/corriges/complem
 const CAPTURES = process.env.CAPTURES || "", SEUL = process.env.SEUL || "";
 const lire = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const source = { ...lire(`${DOSSIER}/complements3-formatifs.json`), ...lire(`${DOSSIER}/complements3-web-formatifs.json`) };
-const PLANETES = [["logiciels", "logiciels", ["log-06", "log-07"]], ["materiel", "materiel", ["mat-06", "mat-07"]], ["presentations", "presentations", ["dia-06"]], ["html-css", "web", ["web-08", "web-09", "web-10"]]];
+const PLANETES = [["logiciels", "logiciels", ["log-06", "log-07"]], ["materiel", "materiel", ["mat-06", "mat-07"]], ["presentations", "presentations", ["dia-06"]], ["html-css", "web", ["web-08", "web-09", "web-10", "web-11"]]];
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--no-sandbox"], protocolTimeout: 120000 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let echecs = 0, reussis = 0;
@@ -76,6 +76,22 @@ for (const largeur of (process.env.LARGEURS || "1366,390").split(",").map(Number
         await pr.click("#boutonVerifier"); await wait(900);
         ok(await pr.$eval("#retourCorrection", (x) => x.innerText.length > 5 && !/Tout est juste/.test(x.innerText)), `${nom} : copie vide refusée`);
       }
+      // Arbre d'un site dessiné comme le fait l'élève : une page, puis la page du dessus
+      for (const t of taches.filter((x) => x.type === "arbre")) {
+        const zone = `[data-tache="${t.id}"] `, clic = (s) => pr.$eval(zone + s, (x) => x.click());
+        const etage = (i) => (t.solution[i] === -1 ? 0 : 1 + etage(t.solution[i]));
+        for (const i of t.pages.map((_, k) => k).filter((k) => t.solution[k] !== null).sort((a, c) => etage(a) - etage(c))) {
+          await clic(`.arbre-page[data-page="${i}"]`);
+          await clic(t.solution[i] === -1 ? ".arbre-place" : `.arbre-dessin .arbre-page[data-page="${t.solution[i]}"]`);
+        }
+        const r = JSON.parse(JSON.stringify(await pr.evaluate(() => window.__zoneTheorie.valeurs())));
+        ok(E.gradeTask(t, r[t.id]).ok, `${nom} ${t.id} : arbre dessiné au clic ${JSON.stringify(r[t.id])}`);
+        const racine = t.solution.indexOf(-1), fille = t.solution.indexOf(racine);
+        await clic(`.arbre-page[data-page="${racine}"]`); await clic(`.arbre-page[data-page="${fille}"]`);
+        ok(await pr.$eval(zone + ".aide-activite", (x) => x.textContent.startsWith("Impossible")), `${nom} ${t.id} : une page ne va pas sous sa propre branche`);
+        await clic(`.arbre-page[data-page="${racine}"]`); await clic(".arbre-retirer");
+        ok(await pr.$$eval(zone + ".arbre-dessin .arbre-page", (x) => x.length) === 0, `${nom} ${t.id} : retirer l'accueil vide l'arbre`);
+      }
       await pr.evaluate((r) => window.__zoneTheorie.restaurer(r), reponsesParfaites(taches, E, e.id)); await wait(300);
       const g = E.gradeAll(taches, JSON.parse(JSON.stringify(await pr.evaluate(() => window.__zoneTheorie.valeurs()))));
       ok(g.score === g.max, `${nom} : réponses gardées par les activités ${g.score}/${g.max}`);
@@ -85,9 +101,9 @@ for (const largeur of (process.env.LARGEURS || "1366,390").split(",").map(Number
       await sansDebordement(pr, `${nom} (corrigé)`);
     }
   }
-  if (SEUL) continue;
+  if (SEUL && SEUL !== "eval") continue; // SEUL=eval : seulement les sommatifs
   // Sommatifs 2 : ouverts par le professeur, rendus par un élève
-  for (const [i, idS] of ["log-eval-s2", "mat-eval-s2", "web-eval-s2"].entries()) {
+  for (const [i, idS] of ["log-eval-s2", "mat-eval-s2", "web-eval-s2", "dia-eval-s2", "web-eval-s3"].entries()) {
     await pr.goto(B + "#/prof"); await pr.waitForSelector("#boutonOuvrir, #boutonFermer");
     if (await pr.$("#boutonFermer")) { await pr.click("#boutonFermer"); await pr.waitForSelector("#boutonOuvrir", { timeout: 15000 }); }
     await pr.select("#profChoixEpreuve", idS);
@@ -100,6 +116,15 @@ for (const largeur of (process.env.LARGEURS || "1366,390").split(",").map(Number
     ok(!!(await el.$("#boutonCommencer")), `${largeur} ${idS} : épreuve annoncée`);
     if (!(await el.$("#boutonCommencer"))) { await capture(el, `${largeur}-${idS}-echec`); await el.close(); continue; }
     await el.click("#boutonCommencer");
+    if (source[idS].moteur !== "theorie" && idS.startsWith("web-")) { // site libre : l'élève part d'une page vide et rend un site complet
+      await el.waitForFunction(() => window.__editeurWeb && document.querySelector("#sommatifTableur .cm-editor"), { timeout: 20000 }).catch(() => ok(false, `${largeur} ${idS} : éditeur absent`));
+      await sansDebordement(el, `${largeur} ${idS}`); await capture(el, `${largeur}-${idS}`);
+      await el.evaluate((x) => window.__editeurWeb.remplacerTout(x), source[idS].solution); await wait(500);
+      await el.click("#boutonRendre"); await el.waitForSelector("#modaleOk"); await el.click("#modaleOk");
+      await el.waitForSelector("#sommatifConfirmation", { timeout: 20000 }).catch(() => {});
+      ok(await el.evaluate((id) => new RegExp(id + '",20,20').test(JSON.stringify((JSON.parse(localStorage.getItem("plateforme-calc:demo:classeur") || "{}").feuilles || {})["Web - Sommatif"] || [])), idS), `${largeur} ${idS} : copie notée 20/20`);
+      await el.close(); continue;
+    }
     await el.waitForFunction(() => window.__zoneTheorie && document.querySelector(".sommatif-theorie .activite"), { timeout: 20000 }).catch(() => {});
     ok(!!(await el.$(".sommatif-theorie .activite")), `${largeur} ${idS} : activités affichées`);
     await sansDebordement(el, `${largeur} ${idS}`);

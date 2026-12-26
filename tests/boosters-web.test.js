@@ -53,9 +53,9 @@ const SOLUTIONS = {
   "web-css-1996": (p) => ({ "index.html": p["index.html"].replace(' style="color: navy"', ""), "style.css": "h1 { color: navy; }\n" }),
 };
 
-t("catalogue web : 7 séries, une légendaire chacune, aucun nom de marque", () => {
+t("catalogue web : 8 séries, une légendaire chacune, aucun nom de marque", () => {
   const series = C.SERIES_CARTES.filter((s) => s.app === "web");
-  assert.strictEqual(series.length, 7);
+  assert.strictEqual(series.length, 8);
   series.forEach((s) => assert.strictEqual(C.carteParId(s.legendaire).rarete, "legendaire"));
   const MARQUES = /chrome|firefox|edge|safari|opera|google|microsoft|apple|mozilla|netscape|vs ?code|visual studio|notepad|dreamweaver|cern/i;
   WEB.forEach((c) => {

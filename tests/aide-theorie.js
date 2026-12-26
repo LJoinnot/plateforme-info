@@ -192,6 +192,7 @@ function reponseParfaite(t, E) {
   switch (t.type) {
     case "octet": return [...Number(t.attendu).toString(2).padStart(t.nbits || 8, "0")].map(Number);
     case "couleur": return t.attendu.slice();
+    case "arbre": return t.solution.map((s) => (Array.isArray(s) ? s[0] : s));
     case "recherche": return E.nettoyerReponses([t], { [t.id]: rechercheParfaite(t, E) })[t.id];
     case "reglages": return Object.fromEntries(t.groupes.flatMap((g) => g.options).map((o) => { const x = t.verifs.find((w) => w.id === o.id); return [o.id, !x ? o.depart : x.type === "parmi" ? x.valeurs[0] : x.valeur]; }));
     case "qcm": return t.bonnes.slice();

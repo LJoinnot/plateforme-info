@@ -1,0 +1,158 @@
+{
+ "titre": "À toi de concevoir : le refuge de montagne",
+ "enonce": "<p>Personne ne te dit quoi écrire : c'est ton site ! Dessine d'abord ton arbre sur une feuille, puis code. Voici la demande :</p><blockquote><p>Notre refuge veut attirer des familles qui aiment marcher. Sur le site, on doit trouver les prix des chambres (dortoir 24 €, chambre double 62 €), au moins trois balades, et notre adresse : refuge@troislacs.exemple.</p><p>Il faut un accueil avec notre dessin, et une page pour chaque sujet.</p></blockquote><p>Tu choisis les noms des pages, les textes et les couleurs.</p>",
+ "arborescence": true,
+ "medias": {
+  "images/refuge.svg": "modules/html-css/contenu/medias/refuge.svg"
+ },
+ "projet": {
+  "index.html": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Accueil</title>\n</head>\n<body>\n\n</body>\n</html>\n",
+  "images/refuge.svg": ""
+ },
+ "taches": [
+  {
+   "id": "t1",
+   "type": "nbPages",
+   "min": 4,
+   "consigne": "Le site a au moins 4 pages, dont l'accueil index.html.",
+   "points": 1,
+   "astuce": "Bouton +🗎 en haut de l'explorateur."
+  },
+  {
+   "id": "t2",
+   "type": "nomsFichiers",
+   "min": 4,
+   "consigne": "Les noms de fichiers et de dossiers sont en minuscules, sans espace ni accent.",
+   "points": 1,
+   "astuce": "Exemple : infos-pratiques.html"
+  },
+  {
+   "id": "t3",
+   "type": "menuCommun",
+   "min": 4,
+   "consigne": "Chaque page a le même menu dans <nav>, avec un lien vers chacune des 4 pages.",
+   "points": 1,
+   "astuce": "Copie le menu de l'accueil. Dans un dossier, les chemins commencent par ../"
+  },
+  {
+   "id": "t4",
+   "type": "element",
+   "portee": "toutes",
+   "pages": 4,
+   "libelle": "<h1>",
+   "selecteur": "h1",
+   "min": 1,
+   "max": 1,
+   "consigne": "Chaque page a un seul grand titre <h1>.",
+   "points": 1,
+   "astuce": "Change le titre dans chaque copie."
+  },
+  {
+   "id": "t5",
+   "type": "lienCss",
+   "portee": "toutes",
+   "pages": 4,
+   "consigne": "Toutes les pages sont liées à une feuille de style.",
+   "points": 1,
+   "astuce": "<link rel=\"stylesheet\" href=\"css/style.css\"> dans <head>."
+  },
+  {
+   "id": "t6",
+   "type": "element",
+   "portee": "une",
+   "consigne": "Les prix sont dans un tableau, avec des cellules d'en-tête.",
+   "libelle": "<table> avec des en-têtes",
+   "selecteur": "table th",
+   "min": 2,
+   "points": 1,
+   "astuce": "<table> avec une ligne de <th>, puis une ligne de <td> par chambre."
+  },
+  {
+   "id": "t7",
+   "type": "texte",
+   "portee": "une",
+   "consigne": "Le tableau donne le prix du dortoir et celui de la chambre double.",
+   "libelle": "le tableau",
+   "selecteur": "table",
+   "motif": "24[\\s\\S]*62|62[\\s\\S]*24",
+   "points": 1,
+   "astuce": "Les prix sont dans la demande."
+  },
+  {
+   "id": "t8",
+   "type": "element",
+   "portee": "une",
+   "consigne": "Au moins trois balades sont présentées dans une liste.",
+   "libelle": "les éléments <li> de la liste",
+   "selecteur": "li:not(nav li)",
+   "min": 3,
+   "points": 1,
+   "astuce": "<ul> et trois <li>, en dehors du menu."
+  },
+  {
+   "id": "t9",
+   "type": "texte",
+   "portee": "une",
+   "consigne": "L'adresse refuge@troislacs.exemple est dans une page.",
+   "libelle": "la page",
+   "selecteur": "body",
+   "contient": "refuge@troislacs.exemple",
+   "points": 1,
+   "astuce": "Recopie-la exactement."
+  },
+  {
+   "id": "t10",
+   "type": "chemin",
+   "portee": "une",
+   "libelle": "l'image",
+   "selecteur": "img[alt]",
+   "attribut": "src",
+   "vers": "images/refuge.svg",
+   "consigne": "L'image images/refuge.svg est affichée, avec un texte alt.",
+   "points": 1,
+   "astuce": "<img src=\"images/refuge.svg\" alt=\"…\">"
+  },
+  {
+   "id": "t11",
+   "type": "style",
+   "portee": "toutes",
+   "pages": 4,
+   "libelle": "la page <body>",
+   "selecteur": "body",
+   "propriete": "background-color",
+   "different": [
+    "transparent",
+    "#ffffff"
+   ],
+   "sansEnLigne": true,
+   "consigne": "Toutes les pages ont la même couleur de fond, choisie dans le CSS (pas du blanc).",
+   "points": 1,
+   "astuce": "body { background-color: … ; }"
+  },
+  {
+   "id": "t12",
+   "type": "style",
+   "portee": "toutes",
+   "pages": 4,
+   "libelle": "le titre <h1>",
+   "selecteur": "h1",
+   "propriete": "color",
+   "different": [
+    "#000000"
+   ],
+   "sansEnLigne": true,
+   "consigne": "Les grands titres ont une couleur choisie dans le CSS (pas du noir).",
+   "points": 1,
+   "astuce": "h1 { color: … ; }"
+  },
+  {
+   "id": "t13",
+   "type": "valide",
+   "portee": "toutes",
+   "pages": 4,
+   "consigne": "Aucune erreur de syntaxe, dans aucune page.",
+   "points": 1,
+   "astuce": "Ouvre le panneau PROBLÈMES."
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "titre": "Comprendre une demande",
+ "enonce": "<p>Voici le message reçu par le club informatique :</p><blockquote><p>Bonjour ! Notre ludothèque prête des jeux aux familles du quartier. Trop peu de gens nous connaissent : un site nous ferait venir du monde.</p><p>Il faudrait nos heures d'ouverture et nos prix, la liste des jeux (jeux de cartes et jeux de plateau), et de quoi nous écrire. Pas plus de six pages, en vert et blanc, pour le 1er mars.</p></blockquote><p>Analyse la demande, puis dessine le plan.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "c1",
+   "type": "classer",
+   "consigne": "Range chaque information.",
+   "categories": [
+    "But",
+    "Public",
+    "Contenu",
+    "Contrainte"
+   ],
+   "elements": [
+    "Faire connaître la ludothèque",
+    "Les familles du quartier",
+    "Les heures d'ouverture",
+    "La liste des jeux",
+    "Six pages au maximum",
+    "En vert et blanc",
+    "Pour le 1er mars"
+   ],
+   "solution": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3
+   ],
+   "points": 3,
+   "astuce": "Une contrainte est imposée : couleur, taille, date."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelle question faut-il encore poser à la ludothèque ?",
+   "choix": [
+    "Quelles sont vos heures d'ouverture exactes ?",
+    "De quelle couleur voulez-vous le site ?",
+    "Combien de pages au maximum ?"
+   ],
+   "bonnes": [
+    0
+   ],
+   "points": 1,
+   "astuce": "Deux réponses sont déjà dans le message."
+  },
+  {
+   "id": "a1",
+   "type": "arbre",
+   "consigne": "Dessine l'arbre : trois rubriques sous l'accueil (Infos pratiques, Nos jeux, Contact), et les deux sortes de jeux sous Nos jeux. Une page n'a rien à faire dans ce site.",
+   "pages": [
+    "Nos jeux",
+    "Jeux de plateau",
+    "Accueil",
+    "Météo du jour",
+    "Contact",
+    "Jeux de cartes",
+    "Infos pratiques"
+   ],
+   "solution": [
+    2,
+    0,
+    -1,
+    null,
+    2,
+    0,
+    2
+   ],
+   "points": 3,
+   "astuce": "Laisse de côté la page que personne n'a demandée."
+  },
+  {
+   "id": "a2",
+   "type": "associer",
+   "consigne": "Quel fichier pour quelle page ?",
+   "gauche": [
+    "Accueil",
+    "Nos jeux",
+    "Les couleurs du site",
+    "La photo de la salle"
+   ],
+   "droite": [
+    "index.html",
+    "pages/nos-jeux.html",
+    "css/style.css",
+    "images/salle.jpg"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "a3",
+   "type": "associer",
+   "consigne": "Quelle balise pour quel contenu ?",
+   "gauche": [
+    "Le menu",
+    "Les prix par durée de prêt",
+    "La liste des jeux",
+    "La photo"
+   ],
+   "droite": [
+    "<nav>",
+    "<table>",
+    "<ul>",
+    "<img>"
+   ],
+   "paires": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "points": 2
+  },
+  {
+   "id": "o1",
+   "type": "ordonner",
+   "consigne": "Remets les étapes dans l'ordre.",
+   "elements": [
+    "Copier le modèle et remplir chaque page",
+    "Lire la demande et poser des questions",
+    "Contrôler le site avec la demande sous les yeux",
+    "Coder une page modèle et la tester",
+    "Choisir les pages et dessiner l'arbre"
+   ],
+   "ordre": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "partiel": true,
+   "points": 2
+  }
+ ],
+ "moteur": "theorie"
+}

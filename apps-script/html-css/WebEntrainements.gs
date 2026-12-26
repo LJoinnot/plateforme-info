@@ -1269,5 +1269,376 @@ var WEB_ENTRAINEMENTS = {
     "points": 2
    }
   ]
+ },
+ "web-10-e4": {
+  "titre": "Dessiner l'arbre d'un site",
+  "module": "web-10",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "a1",
+    "type": "arbre",
+    "pages": [
+     "Matchs",
+     "Accueil",
+     "Contact",
+     "Équipe"
+    ],
+    "solution": [
+     1,
+     -1,
+     1,
+     1
+    ],
+    "points": 2
+   },
+   {
+    "id": "a2",
+    "type": "arbre",
+    "pages": [
+     "Cantine",
+     "Options",
+     "Accueil",
+     "Informatique",
+     "Vie à l'école",
+     "Clubs",
+     "Contact",
+     "Sciences"
+    ],
+    "solution": [
+     4,
+     2,
+     -1,
+     1,
+     2,
+     4,
+     2,
+     1
+    ],
+    "points": 3
+   },
+   {
+    "id": "n1",
+    "type": "nombre",
+    "attendu": 2,
+    "tolerance": 0,
+    "unite": "clics",
+    "points": 1
+   },
+   {
+    "id": "a3",
+    "type": "arbre",
+    "pages": [
+     "soupes.html",
+     "index.html",
+     "brouillon.html",
+     "recettes.html",
+     "tartes.html",
+     "astuces.html"
+    ],
+    "solution": [
+     3,
+     -1,
+     null,
+     1,
+     3,
+     1
+    ],
+    "points": 3,
+    "html": "<table><tr><th>Dans la page…</th><th>… il y a des liens vers</th></tr><tr><td>index.html</td><td>recettes.html, astuces.html</td></tr><tr><td>recettes.html</td><td>tartes.html, soupes.html</td></tr></table>"
+   },
+   {
+    "id": "a4",
+    "type": "arbre",
+    "pages": [
+     "Chapitre 2",
+     "Fin",
+     "Accueil",
+     "Chapitre 1"
+    ],
+    "solution": [
+     3,
+     0,
+     -1,
+     2
+    ],
+    "points": 2
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Toutes les pages, même les plus petites",
+     "L'accueil et les rubriques, juste sous l'accueil",
+     "Seulement la dernière page"
+    ],
+    "bonnes": [
+     1
+    ],
+    "points": 1
+   }
+  ]
+ },
+ "web-11-e1": {
+  "titre": "Comprendre une demande",
+  "module": "web-11",
+  "moteur": "theorie",
+  "taches": [
+   {
+    "id": "c1",
+    "type": "classer",
+    "categories": [
+     "But",
+     "Public",
+     "Contenu",
+     "Contrainte"
+    ],
+    "elements": [
+     "Faire connaître la ludothèque",
+     "Les familles du quartier",
+     "Les heures d'ouverture",
+     "La liste des jeux",
+     "Six pages au maximum",
+     "En vert et blanc",
+     "Pour le 1er mars"
+    ],
+    "solution": [
+     0,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "points": 3
+   },
+   {
+    "id": "q1",
+    "type": "qcm",
+    "choix": [
+     "Quelles sont vos heures d'ouverture exactes ?",
+     "De quelle couleur voulez-vous le site ?",
+     "Combien de pages au maximum ?"
+    ],
+    "bonnes": [
+     0
+    ],
+    "points": 1
+   },
+   {
+    "id": "a1",
+    "type": "arbre",
+    "pages": [
+     "Nos jeux",
+     "Jeux de plateau",
+     "Accueil",
+     "Météo du jour",
+     "Contact",
+     "Jeux de cartes",
+     "Infos pratiques"
+    ],
+    "solution": [
+     2,
+     0,
+     -1,
+     null,
+     2,
+     0,
+     2
+    ],
+    "points": 3
+   },
+   {
+    "id": "a2",
+    "type": "associer",
+    "gauche": [
+     "Accueil",
+     "Nos jeux",
+     "Les couleurs du site",
+     "La photo de la salle"
+    ],
+    "droite": [
+     "index.html",
+     "pages/nos-jeux.html",
+     "css/style.css",
+     "images/salle.jpg"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "a3",
+    "type": "associer",
+    "gauche": [
+     "Le menu",
+     "Les prix par durée de prêt",
+     "La liste des jeux",
+     "La photo"
+    ],
+    "droite": [
+     "<nav>",
+     "<table>",
+     "<ul>",
+     "<img>"
+    ],
+    "paires": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "points": 2
+   },
+   {
+    "id": "o1",
+    "type": "ordonner",
+    "elements": [
+     "Copier le modèle et remplir chaque page",
+     "Lire la demande et poser des questions",
+     "Contrôler le site avec la demande sous les yeux",
+     "Coder une page modèle et la tester",
+     "Choisir les pages et dessiner l'arbre"
+    ],
+    "ordre": [
+     1,
+     4,
+     3,
+     0,
+     2
+    ],
+    "partiel": true,
+    "points": 2
+   }
+  ]
+ },
+ "web-11-e2": {
+  "titre": "À toi de concevoir : le refuge de montagne",
+  "module": "web-11",
+  "taches": [
+   {
+    "id": "t1",
+    "type": "nbPages",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t2",
+    "type": "nomsFichiers",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t3",
+    "type": "menuCommun",
+    "min": 4,
+    "points": 1
+   },
+   {
+    "id": "t4",
+    "type": "element",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "<h1>",
+    "selecteur": "h1",
+    "min": 1,
+    "max": 1,
+    "points": 1
+   },
+   {
+    "id": "t5",
+    "type": "lienCss",
+    "portee": "toutes",
+    "pages": 4,
+    "points": 1
+   },
+   {
+    "id": "t6",
+    "type": "element",
+    "portee": "une",
+    "libelle": "<table> avec des en-têtes",
+    "selecteur": "table th",
+    "min": 2,
+    "points": 1
+   },
+   {
+    "id": "t7",
+    "type": "texte",
+    "portee": "une",
+    "libelle": "le tableau",
+    "selecteur": "table",
+    "motif": "24[\\s\\S]*62|62[\\s\\S]*24",
+    "points": 1
+   },
+   {
+    "id": "t8",
+    "type": "element",
+    "portee": "une",
+    "libelle": "les éléments <li> de la liste",
+    "selecteur": "li:not(nav li)",
+    "min": 3,
+    "points": 1
+   },
+   {
+    "id": "t9",
+    "type": "texte",
+    "portee": "une",
+    "libelle": "la page",
+    "selecteur": "body",
+    "contient": "refuge@troislacs.exemple",
+    "points": 1
+   },
+   {
+    "id": "t10",
+    "type": "chemin",
+    "portee": "une",
+    "libelle": "l'image",
+    "selecteur": "img[alt]",
+    "attribut": "src",
+    "vers": "images/refuge.svg",
+    "points": 1
+   },
+   {
+    "id": "t11",
+    "type": "style",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "la page <body>",
+    "selecteur": "body",
+    "propriete": "background-color",
+    "different": [
+     "transparent",
+     "#ffffff"
+    ],
+    "sansEnLigne": true,
+    "points": 1
+   },
+   {
+    "id": "t12",
+    "type": "style",
+    "portee": "toutes",
+    "pages": 4,
+    "libelle": "le titre <h1>",
+    "selecteur": "h1",
+    "propriete": "color",
+    "different": [
+     "#000000"
+    ],
+    "sansEnLigne": true,
+    "points": 1
+   },
+   {
+    "id": "t13",
+    "type": "valide",
+    "portee": "toutes",
+    "pages": 4,
+    "points": 1
+   }
+  ]
  }
 };

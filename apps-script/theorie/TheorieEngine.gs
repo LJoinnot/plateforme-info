@@ -34,6 +34,8 @@
  *   recherche     pages[{ titre, adresse, texte, annee, format? }], avancee? (options avancées), verifs[]
  *                 réponse : { requete, site, depuis, format } — le moteur de recherche est simulé par chercher()
  *   reglages      cadre? (titre de la fenêtre), groupes[{ titre, options[{ id, nom, aide?, depart, choix?[] }] }], verifs[]   réponse : { idOption: valeur }
+ *   arbre         pages[] (noms), solution[] (indice de la page parente, ou liste d'indices acceptés ; -1 : tout en haut ; null : page intruse, à ne pas placer)
+ *                 réponse : [indice de la page parente, -1 ou null par page] — l'arbre d'un site dessiné par l'élève
  *   scene         vue ("2d" | "3d" | "iso"), depart (projet de départ), verifs[]  réponse : projet { objets, scripts, scenes }
  *                 Le projet est JOUÉ par AstroMoteur (modules/unity/js/moteur/astro-moteur.js, AstroMoteur.gs) : scripts C#
  *                 interprétés, physique et déclencheurs simulés, touches appuyées selon les scénarios des vérifications.
@@ -46,7 +48,7 @@
   "use strict";
 
   var CHAMPS_SOLUTION = ["bonnes", "paires", "solution", "ordre", "attendu", "tolerance", "acceptes", "verifs", "astuce"];
-  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1 };
+  var MULTI = { associer: 1, classer: 1, etiqueter: 1, configurateur: 1, explorateur: 1, processus: 1, document: 1, diaporama: 1, frappe: 1, programme: 1, reseau: 1, scene: 1, bits: 1, rj45: 1, chemin: 1, tableau: 1, couleur: 1, recherche: 1, reglages: 1, arbre: 1 };
 
   function sansAccents(s) {
     return String(s == null ? "" : s).normalize ? String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "") : String(s == null ? "" : s);
@@ -908,6 +910,22 @@
         if (!r.ok) r.message = !rc.some(function (x) { return x; }) ? "Les trois lampes sont encore éteintes." : "À régler : " + liste(rates) + ".";
         break;
       }
+      case "arbre": {
+        // Une page intruse placée dans l'arbre coûte la moitié des points gagnés ; ne pas la placer ne rapporte rien.
+        var solA = tableau(t.solution), repA = tableau(reponse).map(entier), intruses = 0, placees = 0;
+        solA.forEach(function (s, k3) {
+          var pa = repA[k3] === undefined ? null : repA[k3];
+          if (pa !== null) placees++;
+          if (s === null) { if (pa !== null) { intruses++; rates.push("« " + t.pages[k3] + " » (cette page n'a pas sa place dans le site)"); } return; }
+          total++;
+          if (Object.prototype.toString.call(s) === "[object Array]" ? s.indexOf(pa) >= 0 : pa === s) bons++;
+          else rates.push("« " + t.pages[k3] + " »" + (pa === null ? " (pas encore placée)" : ""));
+        });
+        r.ok = total > 0 && bons === total && !intruses;
+        if (!r.ok) r.message = !placees ? "Ton arbre est vide : place d'abord la page tout en haut." : detail ? "À revoir : " + liste(rates) + "." : rates.length + " page" + (rates.length > 1 ? "s" : "") + " à revoir dans ton arbre.";
+        if (intruses) bons = bons / 2;
+        break;
+      }
       case "configurateur": case "explorateur": case "processus": case "recherche": case "reglages": {
         var verifs = tableau(t.verifs);
         total = verifs.length;
@@ -1145,7 +1163,7 @@
     return propres;
   }
 
-  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils" };
+  var COMPETENCES = { qcm: "Connaissances", associer: "Associer les notions", classer: "Classer", ordonner: "Étapes dans l'ordre", etiqueter: "Reconnaître sur un schéma", nombre: "Calculer et convertir", texte: "Vocabulaire", configurateur: "Choisir du matériel", explorateur: "Gérer fichiers et dossiers", processus: "Entretenir son ordinateur", frappe: "Taper juste", raccourci: "Raccourcis clavier", touche: "Connaître le clavier", document: "Mettre en forme un document", diaporama: "Créer une présentation", programme: "Programmer", reseau: "Construire et dépanner un réseau", scene: "Construire et programmer une scène de jeu", bits: "Calculer en binaire", rj45: "Câbler", chemin: "Choisir un chemin", tableau: "Compléter un tableau", octet: "Compter en binaire", couleur: "Mélanger les couleurs", recherche: "Chercher sur Internet", reglages: "Régler ses comptes et ses outils", arbre: "Dessiner le plan d'un site" };
   function connait(type) { return !!COMPETENCES[type]; }
   function competence(t) { return t.competence || COMPETENCES[t.type] || "Autre"; }
 

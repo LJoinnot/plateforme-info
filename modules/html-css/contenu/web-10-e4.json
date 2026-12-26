@@ -1,0 +1,121 @@
+{
+ "titre": "Dessiner l'arbre d'un site",
+ "enonce": "<p>Avant de coder, on dessine. Accroche chaque page sous celle qui y mène : clique sur une page, puis sur la page du dessus.</p>",
+ "type": "entrainement",
+ "taches": [
+  {
+   "id": "a1",
+   "type": "arbre",
+   "consigne": "Le club de foot veut un accueil et trois rubriques dans le menu : Équipe, Matchs, Contact.",
+   "pages": [
+    "Matchs",
+    "Accueil",
+    "Contact",
+    "Équipe"
+   ],
+   "solution": [
+    1,
+    -1,
+    1,
+    1
+   ],
+   "points": 2,
+   "astuce": "L'accueil va tout en haut. Les trois rubriques sont juste en dessous."
+  },
+  {
+   "id": "a2",
+   "type": "arbre",
+   "consigne": "L'école veut trois rubriques : Options, Vie à l'école et Contact. Dans Options, on trouve Sciences et Informatique. Dans Vie à l'école, on trouve Cantine et Clubs.",
+   "pages": [
+    "Cantine",
+    "Options",
+    "Accueil",
+    "Informatique",
+    "Vie à l'école",
+    "Clubs",
+    "Contact",
+    "Sciences"
+   ],
+   "solution": [
+    4,
+    2,
+    -1,
+    1,
+    2,
+    4,
+    2,
+    1
+   ],
+   "points": 3,
+   "astuce": "Commence par l'accueil et les trois rubriques. Place ensuite les pages de chaque rubrique."
+  },
+  {
+   "id": "n1",
+   "type": "nombre",
+   "consigne": "Dans l'arbre de l'école, combien de clics faut-il pour aller de l'accueil à la page Cantine, en suivant les branches ?",
+   "attendu": 2,
+   "tolerance": 0,
+   "unite": "clics",
+   "points": 1,
+   "astuce": "Un clic par étage descendu."
+  },
+  {
+   "id": "a3",
+   "type": "arbre",
+   "consigne": "Lis les liens de ce site, puis dessine son arbre. Une page n'est reliée à rien : laisse-la de côté.",
+   "pages": [
+    "soupes.html",
+    "index.html",
+    "brouillon.html",
+    "recettes.html",
+    "tartes.html",
+    "astuces.html"
+   ],
+   "solution": [
+    3,
+    -1,
+    null,
+    1,
+    3,
+    1
+   ],
+   "points": 3,
+   "html": "<table><tr><th>Dans la page…</th><th>… il y a des liens vers</th></tr><tr><td>index.html</td><td>recettes.html, astuces.html</td></tr><tr><td>recettes.html</td><td>tartes.html, soupes.html</td></tr></table>",
+   "astuce": "Cherche d'abord la page d'accueil : son nom est toujours le même."
+  },
+  {
+   "id": "a4",
+   "type": "arbre",
+   "consigne": "Une histoire se lit page après page : de l'accueil au chapitre 1, du chapitre 1 au chapitre 2, et ainsi de suite. Dessine cette structure linéaire.",
+   "pages": [
+    "Chapitre 2",
+    "Fin",
+    "Accueil",
+    "Chapitre 1"
+   ],
+   "solution": [
+    3,
+    0,
+    -1,
+    2
+   ],
+   "points": 2,
+   "astuce": "Une seule page sous chaque page."
+  },
+  {
+   "id": "q1",
+   "type": "qcm",
+   "consigne": "Quelles pages mets-tu dans le menu d'un site hiérarchique ?",
+   "choix": [
+    "Toutes les pages, même les plus petites",
+    "L'accueil et les rubriques, juste sous l'accueil",
+    "Seulement la dernière page"
+   ],
+   "bonnes": [
+    1
+   ],
+   "points": 1
+  }
+ ],
+ "moteur": "theorie"
+}
