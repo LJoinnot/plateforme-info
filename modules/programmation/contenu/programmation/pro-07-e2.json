@@ -58,7 +58,8 @@
       1,
       1
      ],
-     "pasMax": 8
+     "pasMax": 8,
+     "garde": true
     },
     {
      "type": "structure",

@@ -201,7 +201,8 @@
       "entrees": [
        "2"
       ]
-     }
+     },
+     "garde": true
     },
     {
      "type": "labo",
